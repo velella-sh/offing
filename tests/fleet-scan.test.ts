@@ -287,6 +287,62 @@ test("fleet scans pinned GitLab subgroup archives, resumes by SHA and redacts cr
   await assert.rejects(cli(["--json"]), /GitLab denied access.*read_api and read_repository/);
 });
 
+test("GitHub fleet reads repository metadata and resolves reusable workflow refs through read-only API calls", async () => {
+  const calls: string[] = [];
+  const host = githubFleetHost(token, {
+    api: "https://api.example.test/",
+    request(input, options) {
+      const url = new URL(input instanceof Request ? input.url : input);
+      assert.equal(url.origin, "https://api.example.test");
+      assert.equal(options?.method ?? "GET", "GET");
+      assert.equal(new Headers(options?.headers).get("authorization"), `Bearer ${token}`);
+      calls.push(url.pathname);
+      switch (url.pathname) {
+        case "/repos/owner/template":
+          return Promise.resolve(
+            Response.json({
+              full_name: "owner/template",
+              default_branch: "release",
+              archived: true,
+              fork: true,
+              topics: ["ci"],
+            }),
+          );
+        case "/repos/owner/template/commits/release%2Fstable":
+          return Promise.resolve(Response.json({ sha: commit }));
+        case "/repos/owner/template/commits/malformed":
+          return Promise.resolve(Response.json({ sha: "not-an-object-id" }));
+        default:
+          return Promise.resolve(new Response(null, { status: 404 }));
+      }
+    },
+  });
+  const { readRepository, resolveWorkflowRef } = host;
+  assert.ok(readRepository);
+  assert.ok(resolveWorkflowRef);
+
+  assert.deepEqual(await readRepository("owner/template"), {
+    name: "owner/template",
+    defaultBranch: "release",
+    archived: true,
+    disabled: false,
+    fork: true,
+    topics: ["ci"],
+  });
+  assert.equal(await resolveWorkflowRef("owner/template", "release/stable"), commit);
+  await assert.rejects(resolveWorkflowRef("owner/template", "malformed"), /Invalid fleet commit SHA/u);
+  await assert.rejects(readRepository("owner/missing"), /GitHub denied access/u);
+  await assert.rejects(readRepository("owner"), /Invalid GitHub repository name/u);
+  await assert.rejects(resolveWorkflowRef("owner/template", "invalid ref"), /Invalid reusable workflow reference/u);
+  await assert.rejects(resolveWorkflowRef("owner/invalid repo", "main"), /Invalid reusable workflow reference/u);
+  assert.deepEqual(calls, [
+    "/repos/owner/template",
+    "/repos/owner/template/commits/release%2Fstable",
+    "/repos/owner/template/commits/malformed",
+    "/repos/owner/missing",
+  ]);
+});
+
 test("fleet follows GitHub pagination, retries API limits, filters forks and compares one pinned Git checkout", async (t) => {
   const root = await workspace(t);
   const repoPath = join(root, "api.git");

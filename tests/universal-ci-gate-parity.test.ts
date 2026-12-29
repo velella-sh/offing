@@ -7,7 +7,7 @@ import { Ajv2020 } from "ajv/dist/2020.js";
 import { parseAllDocuments } from "yaml";
 import { test, type TestContext } from "node:test";
 
-const cli = resolve("dist/src/cli.js");
+const cli = resolve(process.env.OFFING_018_CLI ?? "dist/src/cli.js");
 const action = resolve("dist/src/action.js");
 
 async function repository(t: TestContext) {

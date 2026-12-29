@@ -158,4 +158,5 @@ otherwise. Records are numbered in the order they were written; this page groups
 | [0137](0137-portable-ci-gate.md) | Run the portable CI decision on provider event commits | Reuse the v1 decision across generic CI, GitHub Actions and GitLab CI. |
 | [0138](0138-instruction-audit.md) | Report lifecycle evidence in agent instruction files | Share original locations and Ebb evidence without including raw commands or blocks. |
 | [0139](0139-answer-check.md) | Report lifecycle evidence in Markdown answers | Check typed blocks and install examples with a shared source map and report per-block coverage. |
+| [0140](0140-org-ci-adoption-plan.md) | Stage GitHub CI adoption against immutable repository bases | Pin shared workflows, retain unknown coverage and journal local apply and rollback. |
 | [0141](0141-agent-memory.md) | Opt-in local agent memory and the agent event contract | Record hook rejections per project outside the repository and suggest an instruction only while Ebb's verdict is unchanged. |

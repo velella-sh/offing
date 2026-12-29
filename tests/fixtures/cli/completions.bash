@@ -47,8 +47,8 @@ _offing() {
     mcp) opts="" ;;
     data) opts="--json --data-version" ;;
     watch) opts="--weekly --board --json" ;;
-    init) opts="--agents --hooks --personal --hooks-for --list --remove --file --fail-on --yes --dry-run --agent-memory --clear-agent-memory" ;;
-    setup) opts="--yes --dry-run" ;;
+    init) opts="--ci --session --agents --hooks --personal --hooks-for --list --remove --file --fail-on --yes --dry-run --agent-memory --clear-agent-memory" ;;
+    setup) opts="--yes --dry-run --proposal --output --public-snapshot --replay-evidence" ;;
     new-detector) opts="--ecosystem" ;;
     new-fixtures) opts="--ecosystem" ;;
     rules) opts="" ;;
@@ -65,7 +65,7 @@ _offing() {
     codemod) opts="" ;;
     config) opts="--json" ;;
     drivers) opts="" ;;
-    fleet) opts="--include --exclude --topic --repos --jobs --policy --gitlab --gitlab-url --include-forks --include-archived --json --image-lineage --html --format --no-cache --fail-on --progress --forecast-input --campaign-input --what-if-target --as-of --actions --pr" ;;
+    fleet) opts="--include --exclude --topic --repos --jobs --policy --gitlab --gitlab-url --include-forks --include-archived --json --image-lineage --html --format --no-cache --fail-on --progress --forecast-input --campaign-input --what-if-target --as-of --actions --pr --adoption-plan --rollout-template --rollout-pilot --rollout-wave --rollout-max-failures --rollout-checkouts --rollout-apply --rollout-rollback --rollout-journal" ;;
     hook) opts="--fail-on" ;;
     lineage) opts="--json --format --resolve-digests" ;;
     lsp) opts="" ;;

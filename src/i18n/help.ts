@@ -3,6 +3,13 @@
 import type { Entries } from "./types.js";
 
 export const HELP: Entries = {
+  "plan a staged CI rollout": [
+    "规划分阶段的 CI 推出",
+    "CI の段階的な展開を計画する",
+    "planifica el despliegue gradual de CI",
+    "planeia a implantação gradual de CI",
+    "برای استقرار مرحله‌ای CI برنامه‌ریزی می‌کند",
+  ],
   "find what reaches end of life": [
     "查找即将到达支持终止的内容",
     "サポート終了を迎えるものを見つける",

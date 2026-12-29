@@ -18,6 +18,8 @@ import type { CliCommand, CommandContext } from "./types.js";
 export const command: CliCommand = {
   name: "init",
   flags: [
+    "--ci",
+    "--session",
     "--agents",
     "--hooks",
     "--personal",
@@ -39,6 +41,7 @@ export const command: CliCommand = {
     "  offing init --hooks [path] [--fail-on <severity>] [--dry-run]   # git pre-push hook; combine with --agents",
     "  offing init --personal [--fail-on <severity>] [--yes] [--dry-run]   # global config and pre-push hook for every repository",
     "  offing init --hooks-for <host> [path] [--dry-run]   # post-edit hook for one detected agent host\n  offing init --hooks --list [path]   # show agent hook stability and availability\n  offing init --hooks --remove [--hooks-for <host>] [path] [--dry-run]   # remove managed agent hooks",
+    "  offing init --ci <observe|protect|enforce|remove> [path] [--dry-run | --yes]",
     "  offing init --agent-memory [path] [--dry-run]   # remember repeated hook rejections for this project, locally; off by default\n  offing init --agents --agent-memory [path]   # write the suggestions into a managed block; --agents --dry-run previews them\n  offing init --clear-agent-memory [path] [--dry-run]   # delete this project's memory and turn it off",
   ],
   usageSlots: [49, 50, 51, 52, 53],
@@ -390,6 +393,10 @@ async function applyInit(options: InitOptions, ctx: CommandContext): Promise<num
 }
 
 async function runInit(args: string[], ctx: CommandContext): Promise<number> {
+  if (args.some((arg) => arg === "--ci" || arg.startsWith("--ci="))) {
+    const { runCiInstallation } = await import("./internal/adoption.js");
+    return runCiInstallation(args, ctx);
+  }
   if (args[0] === "agent") return runInitAgent(args, ctx);
   const hostIds = args.includes("--hooks-for") ? (await builtInHostHooks()).map((hook) => hook.adapter.id) : [];
   const options = parseInitOptions(args, hostIds, ctx);

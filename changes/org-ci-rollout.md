@@ -1,0 +1,1 @@
+- Stage GitHub CI adoption with pinned Fleet plans, reviewable single-repository proposals, managed installation modes, and journaled local rollout and rollback.

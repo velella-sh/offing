@@ -1,0 +1,53 @@
+import { createHash } from "node:crypto";
+import { stringify } from "yaml";
+import type { InstallationMode, SharedWorkflow } from "./contracts.js";
+import { workflowPath } from "../fleet/rollout/topology.js";
+import { validRepositoryPath } from "../fleet/remote.js";
+
+const checkout = "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1";
+const offing = "velella-sh/offing@d2b8f705353ef7b9d64d9c03c4b43c4c8c9009cf";
+const ownership = /^# Offing managed workflow v1 ([a-f\d]{64})\n/u;
+const permissions = { contents: "read" };
+
+function digest(body: string): string {
+  return createHash("sha256").update(body).digest("hex");
+}
+
+export function intactManagedWorkflow(source: string): boolean {
+  const marker = ownership.exec(source);
+  return marker !== null && digest(source.slice(marker[0].length)) === marker[1];
+}
+
+export function sharedWorkflowRef({ repository, commit, path }: SharedWorkflow): string {
+  if (
+    !validRepositoryPath(repository) ||
+    repository.split("/").length !== 2 ||
+    !workflowPath.test(path) ||
+    !/^[a-f\d]{40}$/u.test(commit)
+  ) {
+    throw new Error("Shared workflow requires an owner/repository, workflow path and GitHub commit SHA.");
+  }
+  return `${repository}/${path}@${commit}`;
+}
+
+export function renderInstallation(
+  level: InstallationMode,
+  scope: { baseline?: string; paths?: string; path?: string } = {},
+  template?: SharedWorkflow,
+): string {
+  const full = level === "enforce";
+  const inputs = { ...scope, mode: full ? "scan" : "diff", "fail-on-severity": level === "observe" ? "none" : "high" };
+  const job = template
+    ? { uses: sharedWorkflowRef(template), permissions: { ...permissions }, with: inputs }
+    : {
+        "runs-on": "ubuntu-latest",
+        "timeout-minutes": 15,
+        steps: [
+          { uses: checkout, with: { "persist-credentials": false, "fetch-depth": full ? 1 : 0 } },
+          { uses: offing, with: inputs },
+        ],
+      };
+  const yaml = stringify({ name: "Offing", on: ["pull_request"], permissions, jobs: { lifecycle: job } });
+  const body = template ? yaml : yaml.replace(checkout, `${checkout} # v7`).replace(offing, `${offing} # v0.1.7`);
+  return `# Offing managed workflow v1 ${digest(body)}\n${body}`;
+}

@@ -3,7 +3,7 @@
 #
 #   jobs:
 #     lifecycle:
-#       uses: velella-sh/offing/.github/workflows/offing-reusable.yml@v0.8.0
+#       uses: velella-sh/offing/.github/workflows/offing-reusable.yml@<commit-sha>
 #
 # The scan stays offline. Only `contents: read` is required. Features that need
 # write permissions (pull-request comments, SARIF upload, fix pull requests) stay
@@ -88,7 +88,7 @@ jobs:
           fetch-depth: ${{ inputs.mode != 'scan' && '0' || '1' }}
           persist-credentials: false
       - id: offing
-        uses: velella-sh/offing@af42440ae91a52e3480de4b47b5cd9a6de2f796e # v0.1.1
+        uses: velella-sh/offing@d2b8f705353ef7b9d64d9c03c4b43c4c8c9009cf # v0.1.7
         with:
           path: ${{ inputs.path }}
           paths: ${{ inputs.paths }}

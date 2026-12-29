@@ -27,7 +27,6 @@ const hashes = Object.fromEntries(builtInDetectors.map((detector) => [detector.i
 // The bundle copies these packages, so it carries their license notices.
 const notices = await Promise.all(
   [
-    ["yaml", "yaml", "../LICENSE"],
     ["smol-toml", "smol-toml", "../LICENSE"],
     ["jsonc-parser", "jsonc-parser/package.json", "LICENSE.md"],
   ].map(async ([name = "", entry = "", file = ""]) => {
@@ -43,14 +42,15 @@ await build({
   bundle: true,
   platform: "node",
   format: "esm",
-  external: ["@velella/ebb", "@velella/ebb/*"],
+  // Load the installed YAML parser to avoid shipping the same parser in both the bundle and its dependency.
+  external: ["@velella/ebb", "@velella/ebb/*", "yaml"],
   plugins: [keepInPlace],
   // `jsonc-parser` ships a UMD `main` whose relative requires do not survive bundling.
   mainFields: ["module", "main"],
   define: { OFFING_DETECTOR_CODE: JSON.stringify(hashes) },
   // Keeps the release tarball, which adds release-manifest.json, within its size budget.
   minify: true,
-  // `yaml` is CommonJS and requires Node built-ins.
+  // Bundled CommonJS modules can require Node built-ins.
   banner: {
     js: `/*\n${notices.join("\n")}*/\nimport { createRequire } from "node:module";\nconst require = createRequire(import.meta.url);`,
   },

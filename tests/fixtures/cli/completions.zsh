@@ -44,8 +44,8 @@ _offing() {
         guard) _arguments '--fail-on' '--allow' '--force' '--verbose' '--data-version' '--protocol' '*:path:_files' ;;
         usage) _arguments '--file' '--json' '*:path:_files' ;;
         mcp) _arguments  '*:path:_files' ;;
-        init) _arguments '--agents' '--hooks' '--personal' '--hooks-for' '--list' '--remove' '--file' '--fail-on' '--yes' '--dry-run' '--agent-memory' '--clear-agent-memory' '*:path:_files' ;;
-        setup) _arguments '--yes' '--dry-run' '*:path:_files' ;;
+        init) _arguments '--ci' '--session' '--agents' '--hooks' '--personal' '--hooks-for' '--list' '--remove' '--file' '--fail-on' '--yes' '--dry-run' '--agent-memory' '--clear-agent-memory' '*:path:_files' ;;
+        setup) _arguments '--yes' '--dry-run' '--proposal' '--output' '--public-snapshot' '--replay-evidence' '*:path:_files' ;;
         new-detector) _arguments '--ecosystem' '*:path:_files' ;;
         new-fixtures) _arguments '--ecosystem' '*:path:_files' ;;
         rules) _arguments  '*:path:_files' ;;
@@ -57,7 +57,7 @@ _offing() {
         autopilot) _arguments '--dry-run' '--prepare' '--replay' '--run-replay' '--resume' '--allow-red-baseline' '--test-only' '--container' '--undo' '--wave' '--finding' '--to' '--agent' '*:path:_files' ;;
         campaign-board) _arguments '--out' '*:path:_files' ;;
         campaign) _arguments '--fleet' '--json' '--inputs' '--hosts' '--operations' '--one-batch' '--failed' '*:path:_files' ;;
-        fleet) _arguments '--include' '--exclude' '--topic' '--repos' '--jobs' '--policy' '--gitlab' '--gitlab-url' '--include-forks' '--include-archived' '--json' '--image-lineage' '--html' '--format' '--no-cache' '--fail-on' '--progress' '--forecast-input' '--campaign-input' '--what-if-target' '--as-of' '--actions' '--pr' '*:path:_files' ;;
+        fleet) _arguments '--include' '--exclude' '--topic' '--repos' '--jobs' '--policy' '--gitlab' '--gitlab-url' '--include-forks' '--include-archived' '--json' '--image-lineage' '--html' '--format' '--no-cache' '--fail-on' '--progress' '--forecast-input' '--campaign-input' '--what-if-target' '--as-of' '--actions' '--pr' '--adoption-plan' '--rollout-template' '--rollout-pilot' '--rollout-wave' '--rollout-max-failures' '--rollout-checkouts' '--rollout-apply' '--rollout-rollback' '--rollout-journal' '*:path:_files' ;;
         hook) _arguments '--fail-on' '*:path:_files' ;;
         lineage) _arguments '--json' '--format' '--resolve-digests' '*:path:_files' ;;
         lsp) _arguments  '*:path:_files' ;;

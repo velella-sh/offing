@@ -212,6 +212,8 @@ complete -c offing -n '__fish_seen_subcommand_from data' -l data-version
 complete -c offing -n '__fish_seen_subcommand_from watch' -l weekly
 complete -c offing -n '__fish_seen_subcommand_from watch' -l board
 complete -c offing -n '__fish_seen_subcommand_from watch' -l json
+complete -c offing -n '__fish_seen_subcommand_from init' -l ci
+complete -c offing -n '__fish_seen_subcommand_from init' -l session
 complete -c offing -n '__fish_seen_subcommand_from init' -l agents
 complete -c offing -n '__fish_seen_subcommand_from init' -l hooks
 complete -c offing -n '__fish_seen_subcommand_from init' -l personal
@@ -226,6 +228,10 @@ complete -c offing -n '__fish_seen_subcommand_from init' -l agent-memory
 complete -c offing -n '__fish_seen_subcommand_from init' -l clear-agent-memory
 complete -c offing -n '__fish_seen_subcommand_from setup' -l yes
 complete -c offing -n '__fish_seen_subcommand_from setup' -l dry-run
+complete -c offing -n '__fish_seen_subcommand_from setup' -l proposal
+complete -c offing -n '__fish_seen_subcommand_from setup' -l output
+complete -c offing -n '__fish_seen_subcommand_from setup' -l public-snapshot
+complete -c offing -n '__fish_seen_subcommand_from setup' -l replay-evidence
 complete -c offing -n '__fish_seen_subcommand_from new-detector' -l ecosystem
 complete -c offing -n '__fish_seen_subcommand_from new-fixtures' -l ecosystem
 complete -c offing -n '__fish_seen_subcommand_from explain' -l json
@@ -288,6 +294,15 @@ complete -c offing -n '__fish_seen_subcommand_from fleet' -l what-if-target
 complete -c offing -n '__fish_seen_subcommand_from fleet' -l as-of
 complete -c offing -n '__fish_seen_subcommand_from fleet' -l actions
 complete -c offing -n '__fish_seen_subcommand_from fleet' -l pr
+complete -c offing -n '__fish_seen_subcommand_from fleet' -l adoption-plan
+complete -c offing -n '__fish_seen_subcommand_from fleet' -l rollout-template
+complete -c offing -n '__fish_seen_subcommand_from fleet' -l rollout-pilot
+complete -c offing -n '__fish_seen_subcommand_from fleet' -l rollout-wave
+complete -c offing -n '__fish_seen_subcommand_from fleet' -l rollout-max-failures
+complete -c offing -n '__fish_seen_subcommand_from fleet' -l rollout-checkouts
+complete -c offing -n '__fish_seen_subcommand_from fleet' -l rollout-apply
+complete -c offing -n '__fish_seen_subcommand_from fleet' -l rollout-rollback
+complete -c offing -n '__fish_seen_subcommand_from fleet' -l rollout-journal
 complete -c offing -n '__fish_seen_subcommand_from hook' -l fail-on
 complete -c offing -n '__fish_seen_subcommand_from lineage' -l json
 complete -c offing -n '__fish_seen_subcommand_from lineage' -l format
