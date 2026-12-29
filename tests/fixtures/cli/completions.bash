@@ -47,7 +47,7 @@ _offing() {
     mcp) opts="" ;;
     data) opts="--json --data-version" ;;
     watch) opts="--weekly --board --json" ;;
-    init) opts="--ci --session --agents --hooks --personal --hooks-for --list --remove --file --fail-on --yes --dry-run --agent-memory --clear-agent-memory" ;;
+    init) opts="--ci --job --session --agents --hooks --personal --hooks-for --list --remove --file --fail-on --yes --dry-run --agent-memory --clear-agent-memory" ;;
     setup) opts="--yes --dry-run --proposal --output --public-snapshot --replay-evidence" ;;
     new-detector) opts="--ecosystem" ;;
     new-fixtures) opts="--ecosystem" ;;
