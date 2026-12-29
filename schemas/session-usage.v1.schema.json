@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://offing.velella.sh/schemas/session-usage.v1.schema.json",
+  "$id": "https://velella.sh/offing/schemas/session-usage.v1.schema.json",
   "type": "object",
   "properties": {
     "schemaVersion": {

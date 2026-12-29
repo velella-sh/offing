@@ -1,20 +1,31 @@
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { lstat, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
-import { join } from "node:path";
-import { z } from "zod/v4";
-import { git } from "../diff.js";
+import { dirname, join, resolve } from "node:path";
 import type { Finding } from "../domain.js";
 import { getActiveData } from "../ebb-data.js";
 
 const maxEvents = 128;
 const memoryName = "offing-memory-v1";
 const idPattern = /^[a-z\d][a-z\d_.-]{0,127}$/iu;
-const token = z.string().regex(/^[a-z\d][a-z\d_.-]{0,159}$/iu);
-const eventSchema = z.object({
-  dataVersion: z.string().max(128),
-  rules: z.array(token).max(64),
-});
-type Event = z.infer<typeof eventSchema>;
+const rulePattern = /^[a-z\d][a-z\d_.-]{0,159}$/iu;
+
+interface Event {
+  readonly dataVersion: string;
+  readonly rules: readonly string[];
+}
+
+function ruleId(value: unknown): value is string {
+  return typeof value === "string" && rulePattern.test(value);
+}
+
+function parseEvent(value: unknown): Event | undefined {
+  if (typeof value !== "object" || value === null || !("dataVersion" in value) || !("rules" in value)) return undefined;
+  const { dataVersion, rules } = value;
+  if (typeof dataVersion !== "string" || dataVersion.length > 128 || !Array.isArray(rules)) return undefined;
+  if (rules.length > 64 || !rules.every(ruleId)) return undefined;
+  return { dataVersion, rules };
+}
 
 export function validSession(value: unknown): value is string {
   return typeof value === "string" && idPattern.test(value);
@@ -39,7 +50,15 @@ async function directory(path: string): Promise<boolean> {
 }
 
 function location(root: string): string {
-  return join(git(root, ["rev-parse", "--absolute-git-dir"], undefined, 65536).toString().trimEnd(), memoryName);
+  const gitDir = execFileSync("git", ["-C", resolve(root), "rev-parse", "--absolute-git-dir"], {
+    cwd: dirname(process.execPath),
+    encoding: "utf8",
+    timeout: 1000,
+    maxBuffer: 65536,
+    stdio: ["ignore", "pipe", "ignore"],
+    windowsHide: true,
+  }).trimEnd();
+  return join(gitDir, memoryName);
 }
 
 export async function changeMemory(root: string, operation: "enable" | "clear", dryRun: boolean): Promise<string> {
@@ -77,9 +96,7 @@ export async function recordMemory(
     const prefix = hash(identity.id);
     const entries = await readdir(path);
     if (entries.length >= maxEvents) return;
-    const rules = [...new Set(findings.map(({ ruleId }) => ruleId).filter((rule) => token.safeParse(rule).success))]
-      .sort()
-      .slice(0, 64);
+    const rules = [...new Set(findings.map(({ ruleId }) => ruleId).filter(ruleId))].sort().slice(0, 64);
     const event: Event = { dataVersion: (await getActiveData()).info.version, rules };
     await writeFile(join(path, `${prefix}-${hash(identity.eventId)}.json`), JSON.stringify(event), {
       flag: "wx",
@@ -94,7 +111,7 @@ async function readEvent(path: string): Promise<Event | undefined> {
   try {
     const stat = await lstat(path);
     if (!stat.isFile() || stat.size > 16384) return undefined;
-    return eventSchema.parse(JSON.parse(await readFile(path, "utf8")));
+    return parseEvent(JSON.parse(await readFile(path, "utf8")));
   } catch {
     return undefined;
   }
