@@ -30,6 +30,6 @@ test("all formats carry equal counts and no identity or path", () => {
 test("markup in a rule ID is escaped even if it reaches a renderer", () => {
   const report = aggregateSession({ projectId, sessionId: "a", events: [] });
   report.rules = [{ ruleId: "<script>|x", rejections: 1, status: "remaining", suggested: true }];
-  assert.doesNotMatch(renderSessionReport(report, "svg"), /<script>/);
+  assert.doesNotMatch(renderSessionReport(report, "svg"), /<script>/i);
   assert.match(renderSessionReport(report, "markdown"), /\\<script\\>\\\|x/);
 });
