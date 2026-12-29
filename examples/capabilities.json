@@ -216,6 +216,14 @@
       "detectorIds": [
         "shell"
       ]
+    },
+    {
+      "id": "nix-bazel",
+      "status": "supported",
+      "maturity": "experimental",
+      "detectorIds": [
+        "nix-bazel"
+      ]
     }
   ],
   "capabilities": [
@@ -239,6 +247,7 @@
         "go",
         "java",
         "kubernetes",
+        "nix-bazel",
         "nodejs",
         "npm",
         "php",
@@ -272,6 +281,7 @@
         "go",
         "java",
         "kubernetes",
+        "nix-bazel",
         "nodejs",
         "npm",
         "php",
@@ -305,6 +315,7 @@
         "go",
         "java",
         "kubernetes",
+        "nix-bazel",
         "nodejs",
         "npm",
         "php",
@@ -338,6 +349,7 @@
         "go",
         "java",
         "kubernetes",
+        "nix-bazel",
         "nodejs",
         "npm",
         "php",
@@ -371,6 +383,7 @@
         "go",
         "java",
         "kubernetes",
+        "nix-bazel",
         "nodejs",
         "npm",
         "php",
@@ -411,6 +424,7 @@
         "go",
         "java",
         "kubernetes",
+        "nix-bazel",
         "nodejs",
         "npm",
         "php",

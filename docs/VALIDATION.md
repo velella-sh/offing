@@ -288,6 +288,7 @@ Measured on 1657 pinned repositories at commit `7916188eb1ed6a0996dd3f5e6d635a5e
 | go | Supported | 195 | 0 | 0 | 1.000 | 1.000 |
 | java | Supported | 79 | 0 | 0 | 1.000 | 1.000 |
 | kubernetes | Supported | 186 | 0 | 0 | 1.000 | 1.000 |
+| nix-bazel | Experimental | — | — | — | — | — |
 | nodejs | Supported | 1159 | 0 | 0 | 1.000 | 1.000 |
 | npm | Supported | 495 | 0 | 0 | 1.000 | 1.000 |
 | php | Supported | 201 | 0 | 0 | 1.000 | 1.000 |

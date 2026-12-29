@@ -11,6 +11,7 @@ import githubActions from "./github-actions.js";
 import go from "./go.js";
 import java from "./java.js";
 import kubernetes from "./kubernetes.js";
+import nixBazel from "./nix-bazel.js";
 import nodejs from "./nodejs.js";
 import npm from "./npm.js";
 import php from "./php.js";
@@ -54,6 +55,7 @@ export const ecosystems = [
   terraform,
   database,
   shell,
+  nixBazel,
 ] as const;
 
 /**

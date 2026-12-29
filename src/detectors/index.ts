@@ -14,6 +14,7 @@ import { scalaDetector } from "./scala/index.js";
 import { javaDetector } from "./java/index.js";
 import { githubActionsDetector } from "./github-actions.js";
 import { kubernetesDetector } from "./kubernetes/index.js";
+import { nixBazelDetector } from "./nix-bazel.js";
 import { npmDetector } from "./npm/index.js";
 import { phpDetector } from "./php/index.js";
 import { pythonDetector } from "./python/index.js";
@@ -49,4 +50,5 @@ export const builtInDetectors: readonly Detector[] = [
   databaseDetector,
   shellDetector,
   denoDetector,
+  nixBazelDetector,
 ];
