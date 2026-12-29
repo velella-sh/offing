@@ -116,6 +116,14 @@
     },
     {
       "ecosystems": [
+        "nix-bazel"
+      ],
+      "name": "Nix and Bazel",
+      "reads": "`flake.lock`, `.bazelversion`, `bazel_compatibility` in `MODULE.bazel`",
+      "reports": "NixOS channels and Bazel LTS lines past end of life. See [Nix and Bazel](detectors/nix-bazel.md)."
+    },
+    {
+      "ecosystems": [
         "elixir"
       ],
       "name": "Elixir and Mix",

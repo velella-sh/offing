@@ -173,6 +173,8 @@ main:
         url: /detectors/java/
       - title: "Kubernetes APIs"
         url: /detectors/kubernetes/
+      - title: "Nix and Bazel"
+        url: /detectors/nix-bazel/
       - title: "Rust"
         url: /detectors/rust/
       - title: "Scala and sbt"

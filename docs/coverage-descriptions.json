@@ -97,6 +97,11 @@
       "coverage": "Image tags of `postgres`, `mysql`, `mariadb`, `redis`, and `mongo` services in Compose files, and literal engine versions on AWS (`engine` and `engine_version`), Azure (`version`), and Google Cloud SQL (`database_version`) managed database resources in `*.tf`, for major and minor lines past end of life or standard support. Bundled rules cover PostgreSQL 11 through 13 and MySQL 5.7 and 8.0, Azure Database for PostgreSQL 11 through 13 and MySQL 5.7, and Cloud SQL for PostgreSQL 9.6 through 13 and MySQL 5.6 and 5.7. Variables in Terraform version attributes are listed as unclassified. See [Database runtimes](detectors/database.md)."
     },
     {
+      "ecosystems": ["nix-bazel"],
+      "name": "Nix and Bazel",
+      "coverage": "The nixpkgs channel pinned in `flake.lock`, and the Bazel version in `.bazelversion` or the `bazel_compatibility` upper bound in `MODULE.bazel`, for NixOS channels and Bazel LTS lines past end of life. See [Nix and Bazel](detectors/nix-bazel.md)."
+    },
+    {
       "ecosystems": ["elixir"],
       "name": "Elixir and Mix",
       "coverage": "Pinned Elixir and Erlang/OTP versions in `.tool-versions`, the project `elixir:` constraint and direct Hex deps in `mix.exs`, and resolved Hex packages in `mix.lock`, for Elixir and OTP release lines past end of support and retired Hex packages. See [Elixir and Mix](detectors/elixir.md)."

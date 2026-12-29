@@ -129,6 +129,11 @@
       "level": "experimental",
       "stable": false,
       "minPrecision": 0.95
+    },
+    "nix-bazel": {
+      "level": "experimental",
+      "stable": false,
+      "minPrecision": 0.95
     }
   },
   "lastFullRun": {

@@ -19,6 +19,7 @@
     "go": 1000,
     "java": 1000,
     "kubernetes": 750,
+    "nix-bazel": 750,
     "npm": 750,
     "php": 2000,
     "python": 1000,
