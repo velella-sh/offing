@@ -149,7 +149,7 @@ Usage:
   offing scan [path] --ci --ci-provider gitlab [--code-quality-report <file>]
   offing scan [path] --instructions [--json | --format markdown]
   offing scan [path] --why-red <log>   # say whether a failed run's log or annotations show an end of life; repeatable
-  offing setup <path|owner/repo> --proposal --output <new-directory> [--public-snapshot] [--replay-evidence <file>]
+  offing setup <path|owner/repo> --proposal --output <directory> [--public-snapshot] [--replay-evidence <file>]
   offing upgrade <name> <version> [path] [--dry-run | --pr]   # move a runtime, image or direct npm package to a version; --pr opens a pull request
   offing verify [path]   # check the installed release's files against its manifest and say what it cannot check offline
   offing verify <offing-proof.json> [--repo <path>]   # check a pull request receipt, the same as offing proof verify

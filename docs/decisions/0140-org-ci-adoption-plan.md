@@ -1,4 +1,4 @@
-# 0139. Stage GitHub CI adoption against immutable repository bases
+# 0140. Stage GitHub CI adoption against immutable repository bases
 
 Status: accepted
 

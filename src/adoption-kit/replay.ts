@@ -3,7 +3,7 @@ import type { AdoptionProvenance } from "./contracts.js";
 
 const count = z.number().int().nonnegative();
 const benchmark = z.object({
-  provenance: z.object({
+  provenance: z.looseObject({
     evaluatedAt: z.string(),
     engineVersion: z.string(),
     ebbDataVersion: z.string(),
@@ -19,7 +19,7 @@ const benchmark = z.object({
     pending: count,
     policies: z.array(
       z.object({
-        policy: z.object({
+        policy: z.looseObject({
           id: z.string(),
           mode: z.enum(["observe", "protect", "enforce"]),
           threshold: z.string().optional(),
