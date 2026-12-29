@@ -112,6 +112,60 @@
         "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
         "note": "At 2467f43f118177c68e3eba4100aa6d3c6eee5ba6, .github/workflows/build_and_test.yml:58 reads `uses: actions/cache@v2`. Retired actions/cache service (deadline 2025-03-01)."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-10-15",
+      "path": ".github/workflows/build_and_test.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 18 of .github/workflows/build_and_test.yml reads os: [ubuntu-20.04, macos-10.15]."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-10-15",
+      "path": ".github/workflows/release.yml",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 21 of .github/workflows/release.yml reads os: [ubuntu-20.04, windows-2019, macos-10.15]."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/build_and_test.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 18 of .github/workflows/build_and_test.yml reads os: [ubuntu-20.04, macos-10.15]."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/release.yml",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 21 of .github/workflows/release.yml reads os: [ubuntu-20.04, windows-2019, macos-10.15]."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/release.yml",
+      "line": 62,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 62 of .github/workflows/release.yml reads runs-on: ubuntu-20.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.windows-2019",
+      "path": ".github/workflows/release.yml",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 21 of .github/workflows/release.yml reads os: [ubuntu-20.04, windows-2019, macos-10.15]."
+      }
     }
   ]
 }

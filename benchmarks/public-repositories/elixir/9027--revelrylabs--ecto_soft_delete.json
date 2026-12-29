@@ -61,6 +61,24 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 22 of .github/workflows/test.yml is `- otp: \"26\"`, a matrix value a setup step or job image reads."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/publish.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 16 of .github/workflows/publish.yml reads runs-on: ubuntu-20.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/test.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 16 of .github/workflows/test.yml reads runs-on: ubuntu-20.04."
+      }
     }
   ]
 }

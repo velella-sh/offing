@@ -3,5 +3,24 @@
   "commit": "15428566222ff85cefef522377ab995d518c5c2b",
   "ecosystem": "ruby",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "container.ruby.eol-3.2-and-older",
+      "path": ".travis.yml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 3 of .travis.yml reads - 1.9.3."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.3.2.support",
+      "path": "Gemfile.lock",
+      "line": 105,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 105 of Gemfile.lock reads rails (3.2.13)."
+      }
+    }
+  ]
 }

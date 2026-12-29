@@ -557,6 +557,96 @@
         "url": "https://github.com/actions/upload-release-asset",
         "note": "At 8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93, .github/workflows/release.yml:455 reads \"uses: actions/upload-release-asset@v1\". Ebb 0.2.2: actions/upload-release-asset is archived."
       }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/actions/flutter_build/action.yml",
+      "line": 33,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 33 of .github/actions/flutter_build/action.yml reads uses: actions-rs/toolchain@v1."
+      }
+    },
+    {
+      "ruleId": "github-actions.archived.actions-rs.toolchain",
+      "path": ".github/actions/flutter_integration_test/action.yml",
+      "line": 30,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 30 of .github/actions/flutter_integration_test/action.yml reads uses: actions-rs/toolchain@v1."
+      }
+    },
+    {
+      "ruleId": "github-actions.checkout.node20",
+      "path": ".github/actions/flutter_build/action.yml",
+      "line": 29,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 29 of .github/actions/flutter_build/action.yml reads uses: actions/checkout@v4."
+      }
+    },
+    {
+      "ruleId": "github-actions.checkout.node20",
+      "path": ".github/actions/flutter_integration_test/action.yml",
+      "line": 26,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 26 of .github/actions/flutter_integration_test/action.yml reads uses: actions/checkout@v4."
+      }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/actions/flutter_integration_test/action.yml",
+      "line": 63,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 63 of .github/actions/flutter_integration_test/action.yml reads - uses: actions/download-artifact@v4."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-13",
+      "path": ".github/workflows/release.yml",
+      "line": 138,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 138 of .github/workflows/release.yml reads - { target: x86_64-apple-darwin, os: macos-13, extra-build-args: \"\" }."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-14",
+      "path": ".github/workflows/release.yml",
+      "line": 243,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 243 of .github/workflows/release.yml reads os: macos-14,."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/release.yml",
+      "line": 348,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 348 of .github/workflows/release.yml reads os: ubuntu-22.04,."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.windows-2019",
+      "path": ".github/workflows/release.yml",
+      "line": 52,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 52 of .github/workflows/release.yml reads - { target: x86_64-pc-windows-msvc, os: windows-2019 }."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/actions/flutter_build/action.yml",
+      "line": 99,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 99 of .github/actions/flutter_build/action.yml reads - uses: actions/upload-artifact@v4."
+      }
     }
   ]
 }

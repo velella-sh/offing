@@ -281,6 +281,15 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 23 of .github/workflows/ci.yml is `php-version: \"8.1\"`, a matrix value a setup step or job image reads."
       }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/actions/report-coverage/action.yml",
+      "line": 94,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 94 of .github/actions/report-coverage/action.yml reads uses: actions/upload-artifact@v4."
+      }
     }
   ]
 }

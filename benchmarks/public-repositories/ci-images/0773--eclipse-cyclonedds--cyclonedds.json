@@ -21,6 +21,51 @@
         "kind": "maintainer-review",
         "note": "Read scripts/docker/Dockerfile:11 at this commit: `FROM ubuntu:jammy`: tag 22.04 is at or below the rule's 22.04 bound."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-14",
+      "path": ".github/workflows/macos.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 18 of .github/workflows/macos.yml reads os: \"macos-14\",."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-14",
+      "path": ".github/workflows/macos.yml",
+      "line": 29,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 29 of .github/workflows/macos.yml reads os: \"macos-14\",."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-14",
+      "path": ".github/workflows/macos.yml",
+      "line": 39,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 39 of .github/workflows/macos.yml reads os: \"macos-14\",."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/cxx_bindings.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 16 of .github/workflows/cxx_bindings.yml reads - { name: \"CXX bindings\", os: \"ubuntu-22.04\", build_type: \"Debug\" }."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/linux.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 18 of .github/workflows/linux.yml reads os: \"ubuntu-22.04\",."
+      }
     }
   ]
 }

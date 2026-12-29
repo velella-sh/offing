@@ -49,6 +49,24 @@
         "url": "https://www.npmjs.com/package/eslint",
         "note": "At 9e7de2a6d917591f10a66389e62e1dc053c04fec, package.json:42 reads \"\\\"eslint\\\": \\\"^6.1.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
       }
+    },
+    {
+      "ruleId": "github-actions.github-pages-deploy-action.node20",
+      "path": ".github/workflows/docs.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 16 of .github/workflows/docs.yml reads - uses: JamesIves/github-pages-deploy-action@3.7.1. The action itself declares node12, not node20."
+      }
+    },
+    {
+      "ruleId": "npm.framework.electron.electron.7.support",
+      "path": "package.json",
+      "line": 41,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 41 of package.json reads \"electron\": \"^7.1.9\",."
+      }
     }
   ]
 }

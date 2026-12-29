@@ -215,6 +215,15 @@
         "url": "https://raw.githubusercontent.com/aws/aws-sdk-js/master/README.md",
         "note": "At 3433936c5a6400aa6406cec61b977e0b6768aadd, package.json:27 matches Ebb 0.2.10 rule npm.package.aws-sdk.end-of-support-2 (AWS SDK for JavaScript v2 end of support)."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-18-04",
+      "path": ".github/workflows/nodejs.yaml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 11 of .github/workflows/nodejs.yaml reads runs-on: ubuntu-18.04."
+      }
     }
   ]
 }

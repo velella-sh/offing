@@ -32,6 +32,24 @@
         "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
         "note": "At 24f7f4ba539b4763a610a8a45d0b3265ebd6ee28, .github/workflows/release.yml:229 reads `node-version: 24`. Node.js 24 reaches end-of-life on 2028-04-30 (deadline 2028-04-30)."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/release.yml",
+      "line": 102,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 102 of .github/workflows/release.yml reads os: ubuntu-22.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/release.yml",
+      "line": 107,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 107 of .github/workflows/release.yml reads os: ubuntu-22.04."
+      }
     }
   ]
 }

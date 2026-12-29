@@ -85,6 +85,78 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 429 of .github/workflows/publish.yaml is `java-version: \"22\"`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/publish.yaml",
+      "line": 125,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 125 of .github/workflows/publish.yaml reads - platform: \"macos-15\" # for Arm based macs (M1 and above).."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/publish.yaml",
+      "line": 127,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 127 of .github/workflows/publish.yaml reads - platform: \"macos-15\" # for Intel based macs.."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/publish.yaml",
+      "line": 567,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 567 of .github/workflows/publish.yaml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04-arm",
+      "path": ".github/workflows/publish.yaml",
+      "line": 227,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 227 of .github/workflows/publish.yaml reads runs-on: ubuntu-22.04-arm # Use 22.04 for glibc 2.35 compatibility."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/cn-release.yml",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 23 of .github/workflows/cn-release.yml reads runs-on: ubuntu-22.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/cn-release.yml",
+      "line": 44,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 44 of .github/workflows/cn-release.yml reads - platform: \"ubuntu-22.04\" # 22.04 for glibc 2.35 compatibility."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/cn-release.yml",
+      "line": 95,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 95 of .github/workflows/cn-release.yml reads runs-on: ubuntu-22.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/publish.yaml",
+      "line": 129,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 129 of .github/workflows/publish.yaml reads - platform: \"ubuntu-22.04\" # Use 22.04 for glibc 2.35 compatibility."
+      }
     }
   ]
 }

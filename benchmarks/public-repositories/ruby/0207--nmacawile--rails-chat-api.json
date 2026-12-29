@@ -48,6 +48,15 @@
         "kind": "maintainer-review",
         "note": "Read Gemfile.lock:222 at this commit: `ruby 2.7.4p191`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.5.2.support",
+      "path": "Gemfile.lock",
+      "line": 122,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 122 of Gemfile.lock reads rails (5.2.8)."
+      }
     }
   ]
 }

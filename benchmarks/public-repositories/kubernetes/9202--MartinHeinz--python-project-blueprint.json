@@ -93,6 +93,15 @@
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.8 to actions/setup-python at .github/workflows/build-test.yml line 19."
       }
+    },
+    {
+      "ruleId": "github-actions.archived.sonarsource.sonarcloud-github-action",
+      "path": ".github/workflows/build-test.yml",
+      "line": 43,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 43 of .github/workflows/build-test.yml reads uses: sonarsource/sonarcloud-github-action@master."
+      }
     }
   ]
 }

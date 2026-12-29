@@ -254,6 +254,15 @@
         "url": "https://www.nuget.org/packages/xunit",
         "note": "At 1833384d44a9b850bde1d13570a7a96d70df5d1a, test/omnisharp/omnisharpIntegrationTests/testAssets/slnWithCsproj/test/test.csproj:13 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.4.2\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
       }
+    },
+    {
+      "ruleId": "github-actions.create-pull-request.node20",
+      "path": ".github/workflows/branch-snap.yml",
+      "line": 31,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 31 of .github/workflows/branch-snap.yml reads uses: peter-evans/create-pull-request@v4. The action itself declares node16, not node20."
+      }
     }
   ]
 }

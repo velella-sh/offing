@@ -22,6 +22,15 @@
         "url": "https://ubuntu.com/about/release-cycle",
         "note": "At b4eca6a3888bf504cb991b1898ba8542109ded4f, .github/workflows/linux.yml:10 reads `image: ubuntu:20.04`; this is inside the release line container.ubuntu.eol-20.04-and-older covers (deadline 2025-05-29). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04-arm",
+      "path": ".github/workflows/linux-arm64.yml",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 8 of .github/workflows/linux-arm64.yml reads runs-on: ubuntu-22.04-arm."
+      }
     }
   ]
 }

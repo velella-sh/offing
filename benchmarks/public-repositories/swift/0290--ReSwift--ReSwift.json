@@ -39,6 +39,42 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/update-docs.yml:17 at this commit: `uses: actions/checkout@v2`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-11",
+      "path": ".github/workflows/update-docs.yml",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 13 of .github/workflows/update-docs.yml reads runs-on: macos-11."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-12",
+      "path": ".github/workflows/test.yml",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 14 of .github/workflows/test.yml reads runs-on: macos-12."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-12",
+      "path": ".github/workflows/test.yml",
+      "line": 29,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 29 of .github/workflows/test.yml reads runs-on: macos-12."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-12",
+      "path": ".github/workflows/test.yml",
+      "line": 44,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 44 of .github/workflows/test.yml reads runs-on: macos-12."
+      }
     }
   ]
 }

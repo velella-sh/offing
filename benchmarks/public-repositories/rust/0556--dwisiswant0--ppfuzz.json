@@ -123,6 +123,24 @@
         "url": "https://github.com/actions-rs/toolchain",
         "note": "At 80982ec3984dd2ae4ab16a701e39aaee8027f9be, .github/workflows/pr.yaml:23 reads \"uses: actions-rs/toolchain@v1.0.7\". Ebb 0.2.2: actions-rs/toolchain is archived."
       }
+    },
+    {
+      "ruleId": "github-actions.paths-filter.node20",
+      "path": ".github/workflows/build.yaml",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 17 of .github/workflows/build.yaml reads uses: dorny/paths-filter@v2.10.2. The action itself declares node12, not node20."
+      }
+    },
+    {
+      "ruleId": "github-actions.paths-filter.node20",
+      "path": ".github/workflows/pr.yaml",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 13 of .github/workflows/pr.yaml reads uses: dorny/paths-filter@v2.10.2. The action itself declares node12, not node20."
+      }
     }
   ]
 }

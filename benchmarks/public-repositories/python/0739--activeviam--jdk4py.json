@@ -59,6 +59,42 @@
         "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
         "note": "At d50c00c85b49e1ab1c9dd0f8dcfbd54767fc9b00, .github/workflows/platform-specific-build.yaml:31 reads `- uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
+    },
+    {
+      "ruleId": "github-actions.download-artifact.node20",
+      "path": ".github/actions/install-java-runtime/action.yaml",
+      "line": 6,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 6 of .github/actions/install-java-runtime/action.yaml reads - uses: actions/download-artifact@v5."
+      }
+    },
+    {
+      "ruleId": "github-actions.setup-uv.node20",
+      "path": ".github/actions/build-java-runtime/action.yaml",
+      "line": 6,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 6 of .github/actions/build-java-runtime/action.yaml reads - uses: astral-sh/setup-uv@v6."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/actions/build-conda-packages/action.yaml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 18 of .github/actions/build-conda-packages/action.yaml reads - uses: actions/upload-artifact@v4."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": ".github/actions/build-python-wheel/action.yaml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 16 of .github/actions/build-python-wheel/action.yaml reads - uses: actions/upload-artifact@v4."
+      }
     }
   ]
 }

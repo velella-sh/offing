@@ -108,6 +108,24 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/test-install-qt.yml:35 at this commit: `py: \"3.14\"` declares a runtime or runner label the reviewed rule python.runtime.eol-3.14 covers. Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15-intel",
+      "path": ".github/workflows/upload-release-artifacts.yml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 22 of .github/workflows/upload-release-artifacts.yml reads {os: macos-15-intel, arch: x64, output_file: 'aqt_x64', primary_artifact: 'aqt-macos', secondary_artifact: 'aqt-macos_x6."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/upload-release-artifacts.yml",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 23 of .github/workflows/upload-release-artifacts.yml reads {os: macos-15, arch: arm64, output_file: 'aqt_arm64', primary_artifact: '', secondary_artifact: 'aqt-macos_arm64'}."
+      }
     }
   ]
 }

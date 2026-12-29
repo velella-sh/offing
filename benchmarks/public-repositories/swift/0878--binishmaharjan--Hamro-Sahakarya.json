@@ -49,6 +49,15 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 210 of Gemfile.lock is `xcpretty-travis-formatter (1.0.1)`; the lockfile installs the `xcpretty-travis-formatter` gem, whose repository is archived."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-13",
+      "path": ".github/workflows/pullRequest.yml",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 14 of .github/workflows/pullRequest.yml reads runs-on: macOS-13."
+      }
     }
   ]
 }

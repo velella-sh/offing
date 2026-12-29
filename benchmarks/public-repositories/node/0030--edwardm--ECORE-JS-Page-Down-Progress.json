@@ -31,6 +31,15 @@
         "url": "https://www.npmjs.com/package/lodash.template",
         "note": "At 66b9c59bf6ea9775e960c365f96bb62cc523114b, package.json:48 reads \"\\\"lodash.template\\\": \\\"^4.5.0\\\"\". Ebb 0.2.2: lodash.template is deprecated."
       }
+    },
+    {
+      "ruleId": "container.node.eol-21-and-older",
+      "path": ".travis.yml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 3 of .travis.yml reads - \"7\"."
+      }
     }
   ]
 }

@@ -322,6 +322,15 @@
         "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client/page/1.0.303251350-alpha/4.17.2.json",
         "note": "At e83c2e3d70687c74cf9e0d6eb983a1432b44460e, src/Libraries/Nop.Services/Nop.Services.csproj:24 reads \"<PackageReference Include=\\\"Microsoft.Identity.Client\\\" Version=\\\"4.60.3\\\" />\". Ebb 0.2.2: Microsoft.Identity.Client is deprecated on NuGet."
       }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".travis.yml",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 4 of .travis.yml reads dist: xenial."
+      }
     }
   ]
 }

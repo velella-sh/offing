@@ -67,6 +67,15 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 3405101c8bcaf1e4e2e3b64a18c2e918e67b76fe, .github/workflows/release-plugin.yml:28 reads `python-version: '3.12'`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-14",
+      "path": ".github/workflows/release-app.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 15 of .github/workflows/release-app.yml reads runs-on: macos-14."
+      }
     }
   ]
 }

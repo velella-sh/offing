@@ -3,5 +3,15 @@
   "commit": "849e04bb7ece3c401a5e93293288886c7e1e8a7a",
   "ecosystem": "ruby",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "ruby.framework.rails.rails.6.1.support",
+      "path": "Gemfile.lock",
+      "line": 175,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 175 of Gemfile.lock reads rails (6.1.7.10)."
+      }
+    }
+  ]
 }

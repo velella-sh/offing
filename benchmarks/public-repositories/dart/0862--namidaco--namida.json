@@ -31,6 +31,24 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 968346ffc48e23d40a3f9ee92500077be66f53f4, .github/workflows/readme_badges.yml:41 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/release_beta.yml",
+      "line": 190,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 190 of .github/workflows/release_beta.yml reads runs-on: ubuntu-22.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/release_beta.yml",
+      "line": 205,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 205 of .github/workflows/release_beta.yml reads runs-on: ubuntu-22.04."
+      }
     }
   ]
 }

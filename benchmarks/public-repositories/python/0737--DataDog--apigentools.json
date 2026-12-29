@@ -84,6 +84,15 @@
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.9 to actions/setup-python at .github/workflows/test.yml line 31."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/release.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 16 of .github/workflows/release.yml reads runs-on: ubuntu-20.04."
+      }
     }
   ]
 }

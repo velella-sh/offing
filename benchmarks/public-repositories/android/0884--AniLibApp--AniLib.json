@@ -76,6 +76,24 @@
         "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
         "note": "At a22659244b48d326d88592a2f05ab7cd410f3f2d, .github/workflows/build.yml:52 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
+    },
+    {
+      "ruleId": "github-actions.create-pull-request.node20",
+      "path": ".github/workflows/translate_progress.yml",
+      "line": 60,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 60 of .github/workflows/translate_progress.yml reads uses: peter-evans/create-pull-request@v7."
+      }
+    },
+    {
+      "ruleId": "github-actions.create-pull-request.node20",
+      "path": ".github/workflows/update_translation.yml",
+      "line": 50,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 50 of .github/workflows/update_translation.yml reads uses: peter-evans/create-pull-request@v7."
+      }
     }
   ]
 }

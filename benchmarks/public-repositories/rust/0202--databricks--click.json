@@ -283,6 +283,15 @@
         "url": "https://github.com/actions/upload-release-asset",
         "note": "At 47ff7d1b93432e285f86f3c77cfa0e610a65b0a5, .github/workflows/release.yml:132 reads \"uses: actions/upload-release-asset@v1.0.1\". Ebb 0.2.2: actions/upload-release-asset is archived."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.windows-2019",
+      "path": ".github/workflows/release.yml",
+      "line": 66,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 66 of .github/workflows/release.yml reads os: windows-2019."
+      }
     }
   ]
 }

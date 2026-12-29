@@ -39,6 +39,15 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 17 of pyproject.toml reads `requires-python = \">=3.8\"`. Python 3.9 and older are end-of-life. These Python release lines no longer receive security or bug fixes from the Python core team. Source: https://devguide.python.org/versions/. The pinned file was re-fetched at the recorded commit and the cited line matches. Outcome: confirmed."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-14",
+      "path": ".github/workflows/ci.yml",
+      "line": 31,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 31 of .github/workflows/ci.yml reads os: [ubuntu-latest, windows-latest, macos-14]."
+      }
     }
   ]
 }

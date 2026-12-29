@@ -158,6 +158,42 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 64068f7a78158a09babd5880f1384610ffc710c8, tox.ini:7 reads `py{38,39,310,311,312}-django-{32,40,41,42,50}`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
       }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".travis.yml",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 5 of .travis.yml reads - python: 3.6."
+      }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".travis.yml",
+      "line": 6,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 6 of .travis.yml reads - python: 3.7."
+      }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".travis.yml",
+      "line": 7,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 7 of .travis.yml reads - python: 3.8."
+      }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".travis.yml",
+      "line": 2,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 2 of .travis.yml reads dist: xenial."
+      }
     }
   ]
 }

@@ -39,6 +39,42 @@
         "kind": "maintainer-review",
         "note": "Read package.json:12 at this commit: `\"node\": \">=0.10.0\"`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "container.node.eol-21-and-older",
+      "path": ".travis.yml",
+      "line": 6,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 6 of .travis.yml reads - \"0.10\"."
+      }
+    },
+    {
+      "ruleId": "container.node.eol-21-and-older",
+      "path": ".travis.yml",
+      "line": 7,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 7 of .travis.yml reads - \"0.12\"."
+      }
+    },
+    {
+      "ruleId": "container.node.eol-21-and-older",
+      "path": ".travis.yml",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 8 of .travis.yml reads - \"4\"."
+      }
+    },
+    {
+      "ruleId": "container.node.eol-21-and-older",
+      "path": ".travis.yml",
+      "line": 9,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 9 of .travis.yml reads - \"5\"."
+      }
     }
   ]
 }

@@ -108,6 +108,24 @@
         "url": "https://www.npmjs.com/package/supertest",
         "note": "At 1f830fe7f5c881a1519d8211d64a4ca87347d6f0, package.json:87 reads \"\\\"supertest\\\": \\\"^6.3.3\\\",\". Ebb 0.2.2: supertest majors 0–6 are deprecated."
       }
+    },
+    {
+      "ruleId": "container.node.eol-21-and-older",
+      "path": ".travis.yml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 3 of .travis.yml reads - 18."
+      }
+    },
+    {
+      "ruleId": "container.node.eol-21-and-older",
+      "path": "bitbucket-pipelines.yml",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 1 of bitbucket-pipelines.yml reads image: node:20-alpine."
+      }
     }
   ]
 }

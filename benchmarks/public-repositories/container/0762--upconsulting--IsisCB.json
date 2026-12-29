@@ -191,6 +191,24 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/production_deploy.yml:10 at this commit: `image: postgres:16`; the image tag is inside the release range container.postgres.eol-16 covers. Reviewed by AI agent (Claude Code) under maintainer direction on 2026-12-23."
       }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".travis.yml",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 5 of .travis.yml reads - '3.8'."
+      }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".travis.yml",
+      "line": 2,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 2 of .travis.yml reads dist: focal."
+      }
     }
   ]
 }

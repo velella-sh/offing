@@ -623,6 +623,33 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/ci.yml:120 at this commit: `image: redis:5.0`; the image tag is inside the release range container.redis.eol-6.0-and-older covers. Reviewed by AI agent (Claude Code) under maintainer direction on 2026-12-23."
       }
+    },
+    {
+      "ruleId": "github-actions.create-pull-request.node20",
+      "path": ".github/workflows/calibreapp-image-actions.yml",
+      "line": 56,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 56 of .github/workflows/calibreapp-image-actions.yml reads uses: peter-evans/create-pull-request@v3. The action itself declares node12, not node20."
+      }
+    },
+    {
+      "ruleId": "github-actions.git-auto-commit-action.node20",
+      "path": ".github/workflows/lint.yml",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 28 of .github/workflows/lint.yml reads uses: stefanzweifel/git-auto-commit-action@v5."
+      }
+    },
+    {
+      "ruleId": "github-actions.paths-filter.node20",
+      "path": ".github/workflows/ci.yml",
+      "line": 69,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 69 of .github/workflows/ci.yml reads - uses: dorny/paths-filter@v2. The action itself declares node16, not node20."
+      }
     }
   ]
 }

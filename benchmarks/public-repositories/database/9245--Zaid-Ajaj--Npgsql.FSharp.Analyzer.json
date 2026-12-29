@@ -57,6 +57,15 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 5 of tests/NpgsqlFSharpAnalyzer.Tests/NpgsqlFSharpAnalyzer.Tests.fsproj reads `<TargetFramework>net5.0</TargetFramework>`. .NET 5 (Standard Term Support) reached the end of its support on 2022-05-10. Microsoft no longer ships security or quality fixes for it. The same line applies to the SDK that carries it, so a global.json pinning an SDK 5.0.x is reported too. (.NET and .NET Core official support policy, https://dotnet.microsoft.com/platform/support/policy/dotnet-core)."
       }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".travis.yml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 3 of .travis.yml reads dist: xenial."
+      }
     }
   ]
 }

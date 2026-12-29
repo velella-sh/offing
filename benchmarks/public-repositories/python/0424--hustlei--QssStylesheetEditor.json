@@ -12,6 +12,33 @@
         "kind": "maintainer-review",
         "note": "Read setup.py:23 at this commit: python_requires='>=3.0.*, <4'; the floor still admits release lines 3.7-3.9, all past end of life (https://devguide.python.org/versions/)."
       }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".travis.yml",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 10 of .travis.yml reads - 3.8."
+      }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": "modules/preimport/.travis.yml",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 10 of modules/preimport/.travis.yml reads - 3.8."
+      }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".travis.yml",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 8 of .travis.yml reads dist: bionic."
+      }
     }
   ]
 }

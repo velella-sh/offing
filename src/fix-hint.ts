@@ -62,7 +62,7 @@ export async function fixHint(finding: Hinted, purl?: string, runtimes = true): 
   };
 }
 
-/** `runtimes: false` leaves runtime versions out: reading a release schedule breaks the edit hook's 200 ms budget. */
+/** `runtimes: false` leaves runtime versions out: reading a release schedule breaks the edit hook's 250 ms budget. */
 export function withFixHints<T extends Hinted>(findings: readonly T[], runtimes = true): Promise<(T & FixHint)[]> {
   return Promise.all(
     findings.map(async (finding) => ({ ...finding, ...(await fixHint(finding, undefined, runtimes)) })),

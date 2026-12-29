@@ -131,6 +131,33 @@
         "url": "https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule",
         "note": "At fa98bfb0a19f8ed27431c056caece0336ffe48ac, docs/app.yaml:2 reads `runtime: nodejs20`; this is inside the release line serverless.google-appengine-runtime.nodejs20 covers (deadline 2026-04-30). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
       }
+    },
+    {
+      "ruleId": "github-actions.cache.node20",
+      "path": ".github/actions/setup/action.yml",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 14 of .github/actions/setup/action.yml reads uses: actions/cache@v3. The action itself declares node16, not node20."
+      }
+    },
+    {
+      "ruleId": "github-actions.setup-node.node20",
+      "path": ".github/actions/setup/action.yml",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 8 of .github/actions/setup/action.yml reads uses: actions/setup-node@v3. The action itself declares node16, not node20."
+      }
+    },
+    {
+      "ruleId": "github-actions.setup-gcloud.node20",
+      "path": ".github/workflows/update-docs.yml",
+      "line": 33,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 33 of .github/workflows/update-docs.yml reads uses: 'google-github-actions/setup-gcloud@v1'. The action itself declares node16, not node20."
+      }
     }
   ]
 }

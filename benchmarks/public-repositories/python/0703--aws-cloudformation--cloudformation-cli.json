@@ -103,6 +103,15 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 232d2983fcba15ff8f7da026c116efa51f5ae486, .github/workflows/pr-ci.yaml:16 reads `python: [ 3.8, 3.9, \"3.10\", \"3.11\" ]`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
       }
+    },
+    {
+      "ruleId": "github-actions.create-pull-request.node20",
+      "path": ".github/workflows/schema-updater.yaml",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 19 of .github/workflows/schema-updater.yaml reads - uses: peter-evans/create-pull-request@v5. The action itself declares node16, not node20."
+      }
     }
   ]
 }

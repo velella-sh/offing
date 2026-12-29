@@ -219,6 +219,15 @@
         "kind": "maintainer-review",
         "note": "The pinned pyproject.toml explicitly advertises Python 3.9 compatibility in a Trove classifier at pyproject.toml line 33."
       }
+    },
+    {
+      "ruleId": "github-actions.archived.skx.github-action-publish-binaries",
+      "path": ".github/workflows/publish.yml",
+      "line": 74,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 74 of .github/workflows/publish.yml reads uses: skx/github-action-publish-binaries@master."
+      }
     }
   ]
 }

@@ -1161,6 +1161,60 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 5f9ca55e7b2aad024f8b4045fd8b16ab081054c5, .github/workflows/windows-migration-e2e-checks.yml:26 reads `python-version: '3.12'`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
       }
+    },
+    {
+      "ruleId": "github-actions.cache.node20",
+      "path": ".github/actions/cache/action.yml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 22 of .github/actions/cache/action.yml reads uses: actions/cache@v4."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-14",
+      "path": ".github/workflows/release.yml",
+      "line": 981,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 981 of .github/workflows/release.yml reads runs-on: macos-14."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/swift-compile-check.yml",
+      "line": 63,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 63 of .github/workflows/swift-compile-check.yml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.setup-go.node20",
+      "path": ".github/actions/setup-go/action.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 15 of .github/actions/setup-go/action.yml reads uses: actions/setup-go@v5."
+      }
+    },
+    {
+      "ruleId": "github-actions.setup-java.node20",
+      "path": ".github/actions/setup-android/action.yml",
+      "line": 20,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 20 of .github/actions/setup-android/action.yml reads uses: actions/setup-java@v4."
+      }
+    },
+    {
+      "ruleId": "github-actions.setup-gcloud.node20",
+      "path": ".github/workflows/firebase-test-lab.yml",
+      "line": 92,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 92 of .github/workflows/firebase-test-lab.yml reads uses: google-github-actions/setup-gcloud@v2."
+      }
     }
   ]
 }

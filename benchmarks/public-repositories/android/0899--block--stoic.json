@@ -51,6 +51,15 @@
         "url": "https://developer.android.com/google/play/requirements/target-sdk",
         "note": "At 9e14ad16dc52456d18f1c898d5c293a66d330d5e, prebuilt/template/plugin-template/build.gradle.kts:18 reads \"targetSdk = 35\". Ebb 0.2.2: Google Play requires targetSdk 36+ for new phone and tablet apps and updates (deadline 2026-08-31)."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/build.yaml",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 13 of .github/workflows/build.yaml reads runs-on: macos-15."
+      }
     }
   ]
 }

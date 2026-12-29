@@ -6,6 +6,7 @@
 // by the GitHub Actions SHA map for github-actions findings). A change nothing explains fails the run: data
 // updates must not cause surprises. Scans stay offline; only fetching the pinned checkouts uses the network.
 
+import { isPulledIn } from "../src/domain.js";
 import { parseRegistry } from "../src/parse-registry.js";
 import { execFile } from "node:child_process";
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
@@ -351,7 +352,7 @@ async function scanAll(checkouts: ReadonlyMap<string, string>, scannedAt: string
   const rows = await inBatches([...checkouts], resolveCorpusConcurrency(), async ([repository, path]) => {
     const scan = await scanRepository(path, builtInDetectors, { noCache: true, scannedAt });
     const findings = scan.findings
-      .filter((finding) => finding.dependencyPath === undefined)
+      .filter((finding) => !isPulledIn(finding))
       .map((finding) => ({
         ruleId: finding.ruleId,
         path: finding.location.path,

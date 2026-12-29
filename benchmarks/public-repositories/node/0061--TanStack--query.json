@@ -786,6 +786,15 @@
         "url": "https://v21.angular.dev/reference/releases",
         "note": "At a636462b853438903567c9907c188a068021c633, integrations/angular-cli-20/package.json:16 matches Ebb 0.2.10 rule npm.framework.angular.angular.router.20.support (@angular/router 20 upstream LTS ended)."
       }
+    },
+    {
+      "ruleId": "npm.framework.react-native.react-native.0.86.support",
+      "path": "examples/react/react-native/package.json",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 24 of examples/react/react-native/package.json reads \"react-native\": \"^0.86.3\",."
+      }
     }
   ]
 }

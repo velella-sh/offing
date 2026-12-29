@@ -3,5 +3,15 @@
   "commit": "833964f51364cd7d53991dbc04555a7a91e9d4d6",
   "ecosystem": "node",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "container.node.eol-21-and-older",
+      "path": ".travis.yml",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 5 of .travis.yml reads - 6."
+      }
+    }
+  ]
 }

@@ -140,6 +140,15 @@
         "kind": "maintainer-review",
         "note": "Read .github/docker/Dockerfile_debian-buster:33 at this commit: `ENV ZUV_JAR /opt/zuv/ZUV-0.8.3.jar`: legacy `ENV key value` form (no `=`)."
       }
+    },
+    {
+      "ruleId": "github-actions.paths-filter.node20",
+      "path": ".github/workflows/publish-image.yml",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 40 of .github/workflows/publish-image.yml reads - uses: dorny/paths-filter@v2. The action itself declares node16, not node20."
+      }
     }
   ]
 }

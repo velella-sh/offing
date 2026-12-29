@@ -87,11 +87,11 @@ jobs:
       - name: Install the pinned agent CLI
         env:
           AGENT: ${{ matrix.pair.agent }}
-        run: |
+        run: | # zizmor: ignore[adhoc-packages] -- exact pinned agent CLIs under test
           set -euo pipefail
           case "$AGENT" in
-            claude) npm install --global @anthropic-ai/claude-code@2.1.358 ;; # zizmor: ignore[adhoc-packages] -- exact pinned agent CLI under test
-            codex) npm install --global @openai/codex@0.171.0 ;; # zizmor: ignore[adhoc-packages] -- exact pinned agent CLI under test
+            claude) npm install --global @anthropic-ai/claude-code@2.1.358 ;;
+            codex) npm install --global @openai/codex@0.171.0 ;;
             *) exit 1 ;;
           esac
           npm run build --silent

@@ -66,6 +66,15 @@
         "kind": "maintainer-review",
         "note": "Read Dockerfile-1.8-DTLS1_2:39 at this commit: `FROM ubuntu:18.04`: the image tag is at or below the bound of rule container.ubuntu.eol-20.04-and-older."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/build-image.yaml",
+      "line": 9,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 9 of .github/workflows/build-image.yaml reads runs-on: ubuntu-20.04."
+      }
     }
   ]
 }

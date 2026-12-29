@@ -5,6 +5,7 @@
 // line, and only for the families in the file's `scope`. Unlike the main corpus, the run reports its numbers
 // and never fails the build: a mismatch is information about generalization, not a regression.
 
+import { isPulledIn } from "../src/domain.js";
 import { execFileSync } from "node:child_process";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -103,7 +104,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
           })();
       const scan = await scanRepository(path, builtInDetectors);
       const findings = scan.findings
-        .filter((finding) => finding.dependencyPath === undefined)
+        .filter((finding) => !isPulledIn(finding))
         .map((finding) => ({
           ruleId: finding.ruleId,
           path: finding.location.path,

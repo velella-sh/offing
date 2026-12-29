@@ -39,6 +39,15 @@
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.7 to actions/setup-python at .github/workflows/ci.yml line 16."
       }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".travis.yml",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 13 of .travis.yml reads - \"3.7\"."
+      }
     }
   ]
 }

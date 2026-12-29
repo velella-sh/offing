@@ -7,7 +7,7 @@ import { record } from "../agent-drivers/result.js";
 import { undatedReason } from "../cooldown.js";
 import { loadShaRegistry } from "../detectors/github-actions.js";
 import { SHA_PATTERN } from "../detectors/github-actions-reference.js";
-import type { Finding, ScanResult } from "../domain.js";
+import { type Finding, isPulledIn, type ScanResult } from "../domain.js";
 import { actionBump, newestPin } from "./github-actions.js";
 import { planFixReport } from "./index.js";
 import { fixers } from "./registry.generated.js";
@@ -250,8 +250,7 @@ async function judgeSuccessor(
 async function compareSuccessors(result: ScanResult, source: ActionSource): Promise<Swaps> {
   const swaps: Swaps = { ready: new Map(), held: new Map(), warnings: [] };
   const archived = result.findings.filter(
-    ({ ruleId, replacement, dependencyPath }) =>
-      ruleId.startsWith("github-actions.archived.") && replacement && !dependencyPath,
+    (finding) => finding.ruleId.startsWith("github-actions.archived.") && finding.replacement && !isPulledIn(finding),
   );
   if (archived.length === 0 || (await undatedReason(result.root, "A newer action release"))) return swaps;
   const shas = await loadShaRegistry();

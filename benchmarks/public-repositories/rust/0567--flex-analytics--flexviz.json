@@ -21,6 +21,33 @@
         "kind": "maintainer-review",
         "note": "The pinned pyproject.toml explicitly advertises Python 3.10 compatibility in a Trove classifier at pyproject.toml line 18."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15-intel",
+      "path": ".github/workflows/release-plugin.yml",
+      "line": 113,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 113 of .github/workflows/release-plugin.yml reads - {os: macos-15-intel, target: x86_64}."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15-intel",
+      "path": ".github/workflows/release-plugin.yml",
+      "line": 79,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 79 of .github/workflows/release-plugin.yml reads - {os: macos-15-intel, target: x86_64}."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04-arm",
+      "path": ".github/workflows/codspeed.yml",
+      "line": 32,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 32 of .github/workflows/codspeed.yml reads runs-on: ubuntu-22.04-arm."
+      }
     }
   ]
 }

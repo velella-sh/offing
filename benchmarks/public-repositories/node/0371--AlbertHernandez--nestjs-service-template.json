@@ -203,6 +203,24 @@
         "url": "https://www.npmjs.com/package/eslint",
         "note": "At 74daaf0f42430483d9c47afcb31b9a596d22aa21, package.json:68 reads \"\\\"eslint\\\": \\\"^8.57.1\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
       }
+    },
+    {
+      "ruleId": "github-actions.cache.node20",
+      "path": ".github/actions/setup-node/action.yml",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 23 of .github/actions/setup-node/action.yml reads uses: actions/cache@v4."
+      }
+    },
+    {
+      "ruleId": "github-actions.setup-node.node20",
+      "path": ".github/actions/setup-node/action.yml",
+      "line": 31,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 31 of .github/actions/setup-node/action.yml reads uses: actions/setup-node@v4."
+      }
     }
   ]
 }

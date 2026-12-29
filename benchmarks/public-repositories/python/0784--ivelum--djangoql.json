@@ -552,6 +552,168 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 99 of .github/workflows/tests.yaml is `- {django: '3.0.*', python: '3.8', ubuntu: '24.04'}`, a matrix value a setup step or job image reads."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/tests.yaml",
+      "line": 102,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 102 of .github/workflows/tests.yaml reads - {django: '3.1.*', python: '3.6', ubuntu: '22.04'}."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/tests.yaml",
+      "line": 103,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 103 of .github/workflows/tests.yaml reads - {django: '3.1.*', python: '3.7', ubuntu: '22.04'}."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/tests.yaml",
+      "line": 107,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 107 of .github/workflows/tests.yaml reads - {django: '3.2.*', python: '3.6', ubuntu: '22.04'}."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/tests.yaml",
+      "line": 108,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 108 of .github/workflows/tests.yaml reads - {django: '3.2.*', python: '3.7', ubuntu: '22.04'}."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/tests.yaml",
+      "line": 76,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 76 of .github/workflows/tests.yaml reads - {django: '1.8.*', python: '2.7', ubuntu: '22.04'}."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/tests.yaml",
+      "line": 78,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 78 of .github/workflows/tests.yaml reads - {django: '1.9.*', python: '2.7', ubuntu: '22.04'}."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/tests.yaml",
+      "line": 80,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 80 of .github/workflows/tests.yaml reads - {django: '1.10.*', python: '2.7', ubuntu: '22.04'}."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/tests.yaml",
+      "line": 82,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 82 of .github/workflows/tests.yaml reads - {django: '1.11.*', python: '2.7', ubuntu: '22.04'}."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/tests.yaml",
+      "line": 83,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 83 of .github/workflows/tests.yaml reads - {django: '1.11.*', python: '3.6', ubuntu: '22.04'}."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/tests.yaml",
+      "line": 84,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 84 of .github/workflows/tests.yaml reads - {django: '1.11.*', python: '3.7', ubuntu: '22.04'}."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/tests.yaml",
+      "line": 86,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 86 of .github/workflows/tests.yaml reads - {django: '2.0.*', python: '3.6', ubuntu: '22.04'}."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/tests.yaml",
+      "line": 87,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 87 of .github/workflows/tests.yaml reads - {django: '2.0.*', python: '3.7', ubuntu: '22.04'}."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/tests.yaml",
+      "line": 89,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 89 of .github/workflows/tests.yaml reads - {django: '2.1.*', python: '3.6', ubuntu: '22.04'}."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/tests.yaml",
+      "line": 90,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 90 of .github/workflows/tests.yaml reads - {django: '2.1.*', python: '3.7', ubuntu: '22.04'}."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/tests.yaml",
+      "line": 92,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 92 of .github/workflows/tests.yaml reads - {django: '2.2.*', python: '3.6', ubuntu: '22.04'}."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/tests.yaml",
+      "line": 93,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 93 of .github/workflows/tests.yaml reads - {django: '2.2.*', python: '3.7', ubuntu: '22.04'}."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/tests.yaml",
+      "line": 97,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 97 of .github/workflows/tests.yaml reads - {django: '3.0.*', python: '3.6', ubuntu: '22.04'}."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/tests.yaml",
+      "line": 98,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 98 of .github/workflows/tests.yaml reads - {django: '3.0.*', python: '3.7', ubuntu: '22.04'}."
+      }
     }
   ]
 }

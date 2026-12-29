@@ -76,6 +76,24 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 7bfd4d64da636500db688befbb64851078913589, .github/workflows/main.yml:32 reads `python-version: [\"3.8\", \"3.9\", \"3.10\", \"3.11\"]`. Python 3.11 reaches end-of-life in October 2027 (deadline 2027-10-31)."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-12",
+      "path": ".github/workflows/main.yml",
+      "line": 39,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 39 of .github/workflows/main.yml reads image: macos-12."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/main.yml",
+      "line": 35,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 35 of .github/workflows/main.yml reads image: ubuntu-22.04."
+      }
     }
   ]
 }

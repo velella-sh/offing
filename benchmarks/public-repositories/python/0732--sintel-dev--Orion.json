@@ -482,6 +482,15 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 10b76ac4830af1750c67c85e002a0f36f4395807, tutorials/pipelines/matrixprofile.ipynb:659 reads `\"version\": \"3.7.16\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
       }
+    },
+    {
+      "ruleId": "github-actions.create-pull-request.node20",
+      "path": ".github/workflows/latest-dependencies.yml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 22 of .github/workflows/latest-dependencies.yml reads uses: peter-evans/create-pull-request@v3. The action itself declares node12, not node20."
+      }
     }
   ]
 }

@@ -250,6 +250,33 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 4f6d149ceb69cdce6f0be3cde2d3e053b9db0f52, .github/workflows/updates.yml:21 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
       }
+    },
+    {
+      "ruleId": "github-actions.create-pull-request.node20",
+      "path": ".github/workflows/updates.yml",
+      "line": 32,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 32 of .github/workflows/updates.yml reads - uses: peter-evans/create-pull-request@v6.0.5."
+      }
+    },
+    {
+      "ruleId": "github-actions.create-pull-request.node20",
+      "path": ".github/workflows/updates.yml",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 40 of .github/workflows/updates.yml reads - uses: peter-evans/create-pull-request@v6.0.5."
+      }
+    },
+    {
+      "ruleId": "github-actions.paths-filter.node20",
+      "path": ".github/workflows/code.yml",
+      "line": 48,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 48 of .github/workflows/code.yml reads uses: dorny/paths-filter@v3.0.2."
+      }
     }
   ]
 }

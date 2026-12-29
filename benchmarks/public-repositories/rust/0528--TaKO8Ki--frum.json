@@ -206,6 +206,24 @@
         "url": "https://github.com/actions/upload-release-asset",
         "note": "At ffc76de236aae595f389de1c89c87ce996cd52c3, .github/workflows/release.yml:173 reads \"uses: actions/upload-release-asset@v1.0.1\". Ebb 0.2.2: actions/upload-release-asset is archived."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-18-04",
+      "path": ".github/workflows/release.yml",
+      "line": 77,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 77 of .github/workflows/release.yml reads os: ubuntu-18.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-18-04",
+      "path": ".github/workflows/release.yml",
+      "line": 81,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 81 of .github/workflows/release.yml reads os: ubuntu-18.04."
+      }
     }
   ]
 }

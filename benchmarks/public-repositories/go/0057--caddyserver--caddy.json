@@ -12,6 +12,24 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 3 of go.mod is `go 1.25.1`, a Go release line that no longer receives fixes. The maintainers raised the floor to Go 1.26 in https://github.com/caddyserver/caddy/commit/90ccea768fc192ba0feff7a8df4344916eb7331f."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-14",
+      "path": ".github/workflows/ci.yml",
+      "line": 52,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 52 of .github/workflows/ci.yml reads OS_LABEL: macos-14."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-14",
+      "path": ".github/workflows/lint.yml",
+      "line": 39,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 39 of .github/workflows/lint.yml reads OS_LABEL: macos-14."
+      }
     }
   ]
 }

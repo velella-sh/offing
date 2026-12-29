@@ -225,6 +225,15 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 258e225efa89e46e92e9676864f8c07976b4ccf2, JPF/postgres/postgres.skeleton.ipynb:2379 carries metadata.language_info.version `2.7.12`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.9-and-older covers (deadline 2025-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
       }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.4.2.support",
+      "path": "angular-rails-app/Gemfile.lock",
+      "line": 165,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 165 of angular-rails-app/Gemfile.lock reads rails (4.2.6)."
+      }
     }
   ]
 }

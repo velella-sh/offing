@@ -290,6 +290,78 @@
         "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
         "note": "At 0eb16763761e46f55c6223439ca1ad20216bc4ab, .github/workflows/mnnsr-linux.yml:211 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
+    },
+    {
+      "ruleId": "container.debian.eol-11-and-older",
+      "path": ".github/workflows/libmnn-linux.yml",
+      "line": 52,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 52 of .github/workflows/libmnn-linux.yml reads - image: debian:bullseye."
+      }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".github/workflows/libmnn-linux.yml",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 12 of .github/workflows/libmnn-linux.yml reads - image: ubuntu:20.04."
+      }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".github/workflows/libmnn-linux.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 15 of .github/workflows/libmnn-linux.yml reads - image: ubuntu:20.04."
+      }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".github/workflows/libmnn-linux.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 18 of .github/workflows/libmnn-linux.yml reads - image: ubuntu:20.04."
+      }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".github/workflows/libmnn-linux.yml",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 21 of .github/workflows/libmnn-linux.yml reads - image: ubuntu:20.04."
+      }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-22.04",
+      "path": ".github/workflows/libmnn-linux.yml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 24 of .github/workflows/libmnn-linux.yml reads - image: ubuntu:22.04."
+      }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-22.04",
+      "path": ".github/workflows/libmnn-linux.yml",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 27 of .github/workflows/libmnn-linux.yml reads - image: ubuntu:22.04."
+      }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-22.04",
+      "path": ".github/workflows/libmnn-linux.yml",
+      "line": 30,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 30 of .github/workflows/libmnn-linux.yml reads - image: ubuntu:22.04."
+      }
     }
   ]
 }

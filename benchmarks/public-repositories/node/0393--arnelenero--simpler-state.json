@@ -79,6 +79,15 @@
         "url": "https://www.npmjs.com/package/sinon",
         "note": "At 7bd0f35d2be99f218a860c846d48cf1467944923, package.json:74 reads \"\\\"sinon\\\": \\\"^7.5.0\\\"\". Ebb 0.2.2: sinon majors 0–15 are deprecated."
       }
+    },
+    {
+      "ruleId": "container.node.eol-21-and-older",
+      "path": ".travis.yml",
+      "line": 2,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 2 of .travis.yml reads node_js: 16."
+      }
     }
   ]
 }

@@ -365,6 +365,15 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 71 of .github/workflows/build-playstore.yaml is `ruby-version: '2.7'`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/build-linux.yaml",
+      "line": 30,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 30 of .github/workflows/build-linux.yaml reads runs-on: ubuntu-22.04."
+      }
     }
   ]
 }

@@ -816,6 +816,69 @@
         "url": "https://symfony.com/releases/7.2.json",
         "note": "At 144b4f9ab1c3943af4dfe76d3c79d91263f5b465, examples/php-laravel-84/composer.lock:7956 matches Ebb 0.2.10 rule php.framework.symfony.symfony.yaml.7.2.support (symfony/yaml 7.2 upstream security support ended)."
       }
+    },
+    {
+      "ruleId": "github-actions.create-pull-request.node20",
+      "path": ".github/workflows/publish.yml",
+      "line": 77,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 77 of .github/workflows/publish.yml reads uses: peter-evans/create-pull-request@v7."
+      }
+    },
+    {
+      "ruleId": "github-actions.create-pull-request.node20",
+      "path": ".github/workflows/update-nixpkgs-archive.yml",
+      "line": 45,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 45 of .github/workflows/update-nixpkgs-archive.yml reads uses: peter-evans/create-pull-request@v7."
+      }
+    },
+    {
+      "ruleId": "php.framework.laravel.laravel.framework.9.support",
+      "path": "examples/php-laravel-81/composer.lock",
+      "line": 898,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 898 of examples/php-laravel-81/composer.lock reads \"version\": \"v9.17.0\",."
+      }
+    },
+    {
+      "ruleId": "php.framework.laravel.laravel.framework.9.support",
+      "path": "examples/php-laravel-ext-json/composer.lock",
+      "line": 898,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 898 of examples/php-laravel-ext-json/composer.lock reads \"version\": \"v9.17.0\",."
+      }
+    },
+    {
+      "ruleId": "php.framework.laravel.laravel.framework.9.support",
+      "path": "examples/php-laravel-ext-mongodb/composer.lock",
+      "line": 898,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 898 of examples/php-laravel-ext-mongodb/composer.lock reads \"version\": \"v9.17.0\",."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.7.0.support",
+      "path": "examples/ruby-rails-api-app/Gemfile.lock",
+      "line": 111,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 111 of examples/ruby-rails-api-app/Gemfile.lock reads rails (7.0.4.3)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.7.0.support",
+      "path": "examples/ruby-rails-postgres/Gemfile.lock",
+      "line": 147,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 147 of examples/ruby-rails-postgres/Gemfile.lock reads rails (7.0.4.3)."
+      }
     }
   ]
 }

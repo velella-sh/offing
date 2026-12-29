@@ -75,6 +75,24 @@
         "kind": "maintainer-review",
         "note": "The pinned workflow supplies Python 3.8 to actions/setup-python at .github/workflows/inject-sidecar.yaml line 36."
       }
+    },
+    {
+      "ruleId": "github-actions.create-pull-request.node20",
+      "path": ".github/workflows/inject-sidecar.yaml",
+      "line": 88,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 88 of .github/workflows/inject-sidecar.yaml reads uses: peter-evans/create-pull-request@v3. The action itself declares node12, not node20."
+      }
+    },
+    {
+      "ruleId": "github-actions.create-pull-request.node20",
+      "path": ".github/workflows/update-istio.yaml",
+      "line": 39,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 39 of .github/workflows/update-istio.yaml reads uses: peter-evans/create-pull-request@v3. The action itself declares node12, not node20."
+      }
     }
   ]
 }
