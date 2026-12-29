@@ -1,0 +1,10 @@
+[
+  { "eventId": "a-end", "sessionId": "a", "action": "session-end", "at": "2026-12-29T12:09:00Z" },
+  { "eventId": "a-fix", "sessionId": "a", "changeId": "c3", "outcome": "passed", "rule": "rule.fixed", "at": "2026-12-29T12:03:00Z" },
+  { "eventId": "a-1", "sessionId": "a", "changeId": "c1", "outcome": "rejected", "rule": "rule.fixed", "at": "2026-12-29T12:01:00Z" },
+  { "eventId": "a-1", "sessionId": "a", "changeId": "c1", "outcome": "rejected", "rule": "rule.fixed", "at": "2026-12-29T12:01:00Z" },
+  { "eventId": "a-2", "sessionId": "a", "changeId": "c2", "outcome": "rejected", "rule": "rule.open", "at": "2026-12-29T12:02:00Z" },
+  { "eventId": "a-other", "sessionId": "a", "changeId": "c4", "outcome": "passed", "at": "2026-12-29T12:04:00Z" },
+  { "eventId": "b-1", "sessionId": "b", "changeId": "c1", "outcome": "rejected", "rule": "rule.open", "at": "2026-12-29T12:01:00Z" },
+  { "eventId": "b-2", "sessionId": "b", "outcome": "passed", "at": "2026-12-29T12:05:00Z" }
+]

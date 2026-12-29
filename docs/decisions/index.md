@@ -159,3 +159,4 @@ otherwise. Records are numbered in the order they were written; this page groups
 | [0138](0138-instruction-audit.md) | Report lifecycle evidence in agent instruction files | Share original locations and Ebb evidence without including raw commands or blocks. |
 | [0139](0139-answer-check.md) | Report lifecycle evidence in Markdown answers | Check typed blocks and install examples with a shared source map and report per-block coverage. |
 | [0141](0141-agent-memory.md) | Opt-in local agent memory and the agent event contract | Record hook rejections per project outside the repository and suggest an instruction only while Ebb's verdict is unchanged. |
+| [0142](0142-session-report.md) | The session report contract | Count a fix only when a later pass names the rule; share counts and rule IDs, not session identity. |

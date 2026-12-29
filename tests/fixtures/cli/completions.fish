@@ -207,6 +207,8 @@ complete -c offing -n '__fish_seen_subcommand_from guard' -l data-version
 complete -c offing -n '__fish_seen_subcommand_from guard' -l protocol
 complete -c offing -n '__fish_seen_subcommand_from usage' -l file
 complete -c offing -n '__fish_seen_subcommand_from usage' -l json
+complete -c offing -n '__fish_seen_subcommand_from usage' -l session
+complete -c offing -n '__fish_seen_subcommand_from usage' -l format
 complete -c offing -n '__fish_seen_subcommand_from data' -l json
 complete -c offing -n '__fish_seen_subcommand_from data' -l data-version
 complete -c offing -n '__fish_seen_subcommand_from watch' -l weekly

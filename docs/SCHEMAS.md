@@ -64,6 +64,12 @@ Vendor schemas keep the compatibility policies of their respective standards.
 
 ::schema-table{data="publicSchemas/agent-event" label="Agent event fields"}
 
+### Session report
+
+[Schema source](https://github.com/velella-sh/offing/blob/main/schemas/session-report.v1.schema.json) · [Guide](AGENT_SESSION_REPORT.md)
+
+::schema-table{data="publicSchemas/session-report" label="Session report fields"}
+
 ### Markdown answer check
 
 [Schema source](https://github.com/velella-sh/offing/blob/main/schemas/answer-check.v1.schema.json) · [CLI reference](ANSWER_CHECK.md)

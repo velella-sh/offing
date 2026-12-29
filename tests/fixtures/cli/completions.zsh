@@ -42,7 +42,7 @@ _offing() {
         fix) _arguments '--dry-run' '--show' '--no-animation' '--data-version' '--actions' '--pr' '--lockfile' '--runtime' '--kube-version' '--check-inputs' '*:path:_files' ;;
         check-snippet) _arguments '--path' '--project-file' '--markdown' '--json' '*:path:_files' ;;
         guard) _arguments '--fail-on' '--allow' '--force' '--verbose' '--data-version' '--protocol' '*:path:_files' ;;
-        usage) _arguments '--file' '--json' '*:path:_files' ;;
+        usage) _arguments '--file' '--json' '--session' '--format' '*:path:_files' ;;
         mcp) _arguments  '*:path:_files' ;;
         init) _arguments '--agents' '--hooks' '--personal' '--hooks-for' '--list' '--remove' '--file' '--fail-on' '--yes' '--dry-run' '--agent-memory' '--clear-agent-memory' '*:path:_files' ;;
         setup) _arguments '--yes' '--dry-run' '*:path:_files' ;;
