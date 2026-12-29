@@ -1,1 +1,0 @@
-- Skip CI files vendored under `bower_components`, which the repository's CI never runs.

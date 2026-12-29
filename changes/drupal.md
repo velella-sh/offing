@@ -1,1 +1,0 @@
-- Report end-of-life Drupal core requirements in `composer.json`, `*.info.yml`, and `*.info`.

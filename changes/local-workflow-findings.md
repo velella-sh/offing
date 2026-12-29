@@ -1,1 +1,0 @@
-- Treat a finding in a locally called workflow or action as declared, not pulled in: `offing fix` replaces archived actions there too.

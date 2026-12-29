@@ -1,1 +1,0 @@
-- `check-snippet` reports a removed API once, not also as deprecated.

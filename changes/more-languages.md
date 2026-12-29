@@ -1,1 +1,0 @@
-- Report end-of-life Lua and Perl requirements in `*.rockspec` and `cpanfile`.

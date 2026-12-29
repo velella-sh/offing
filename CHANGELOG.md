@@ -2,6 +2,33 @@
 
 ## Unreleased
 
+## 0.1.8 - 2026-12-30
+
+- Add a read-only audit of repository agent instructions with source locations, Ebb evidence, and shareable JSON or Markdown.
+- Add opt-in local agent memory: `offing init --agent-memory` records repeated hook rejections per project, `init --agents --dry-run` previews suggestions, and `init --clear-agent-memory` deletes them.
+- Add `offing usage --session <id>` to report one agent session from opt-in local memory as JSON, Markdown, or SVG.
+- Check multi-block Markdown answers with `offing check-snippet --markdown`, with original source lines, lifecycle evidence and per-block coverage in Markdown or JSON.
+- Report Manifest V2 and replaced or deprecated keys in a browser extension's `manifest.json`.
+- Add the Offing check to an existing job with `offing init --ci <level> --job <workflow>#<job>`, and use the baseline inside the scanned `path` for Enforce.
+- Rerun `offing setup --proposal` into the same directory: earlier proposal files are removed, absent replay evidence is reported with a typed reason, and the proposal JSON files have a published schema.
+- Skip CI files vendored under `bower_components`, which the repository's CI never runs.
+- Add `offing diff --replay --last 100` to measure historical CI policy impact, and let `offing diff` review a patch from a file or stdin against a Git commit.
+- Translate the text output and errors of `init`, `setup`, `doctor`, `watch`, `plan`, `fleet`, `receipt` and `fix` into the five CLI languages.
+- Report end-of-life Drupal core requirements in `composer.json`, `*.info.yml`, and `*.info`.
+- Refresh bundled lifecycle rules and evidence with Ebb 0.3.3.
+- Report end-of-life Godot versions in `project.godot`.
+- Treat a finding in a locally called workflow or action as declared, not pulled in: `offing fix` replaces archived actions there too.
+- Report end-of-life Lua and Perl requirements in `*.rockspec` and `cpanfile`.
+- Report end-of-life nixpkgs channels in `flake.lock` and Bazel versions in `.bazelversion` and `MODULE.bazel`.
+- Report an end-of-life Node.js pinned in `.nvmrc` or `.node-version` in a repository that has no `package.json`, including `nvm use` examples in the instruction audit.
+- Stage GitHub CI adoption with pinned Fleet plans, reviewable single-repository proposals, managed installation modes, and journaled local rollout and rollback.
+- Replace `paperclip` with `kt-paperclip` in a `Gemfile` without a lockfile in `offing fix`, the RubyGems successor Ebb names. (#1994)
+- `offing diff --patch` and `--stdin` no longer report a finding as new and resolved when its file is only renamed.
+- Report confirmed fixes and closed sessions in `offing usage --session` from the built-in hooks; run `offing init --hooks` again to install the session-end hook.
+- `check-snippet` reports a removed API once, not also as deprecated.
+- Add an opt-in portable CI policy gate for explicit Git commit pairs, GitHub Actions events, and the GitLab CI Component.
+- Fix the CI gate on Windows when GNU tar is first on `PATH`: a base commit now unpacks.
+
 ## 0.1.7 - 2026-12-28
 
 - **Breaking:** The Action has 19 inputs instead of 55. Settings moved to the `action` key of `.offing.json`; `kube-version`, `auto-merge` and `policy` use the existing `kubeVersion`, `autoMerge` and `policy`/`extends` keys; `image-pull`, `sarif`, `upload-report`, `report-name`, `why-red-log`, `attribution` and the four `autopilot-*` caps are removed. (#1873)

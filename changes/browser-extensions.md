@@ -1,1 +1,0 @@
-- Report Manifest V2 and replaced or deprecated keys in a browser extension's `manifest.json`.

@@ -1,1 +1,0 @@
-- Add the Offing check to an existing job with `offing init --ci <level> --job <workflow>#<job>`, and use the baseline inside the scanned `path` for Enforce.

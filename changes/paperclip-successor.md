@@ -1,1 +1,0 @@
-- Replace `paperclip` with `kt-paperclip` in a `Gemfile` without a lockfile in `offing fix`, the RubyGems successor Ebb names. (#1994)

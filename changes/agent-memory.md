@@ -1,1 +1,0 @@
-- Add opt-in local agent memory: `offing init --agent-memory` records repeated hook rejections per project, `init --agents --dry-run` previews suggestions, and `init --clear-agent-memory` deletes them.
