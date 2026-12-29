@@ -16,7 +16,7 @@ import { buildManifestPatch, manifestSource } from "./index.js";
 /**
  * Successors reviewed as drop-in: the code builds unchanged apart from a Go import path. A rule is applied only while
  * its active data still names exactly this successor. Maven relocations and these NuGet renames publish the declared
- * version under the new name, so the version stays. No RubyGems rule names a single successor yet.
+ * version under the new name, so the version stays. A gem successor takes the floor Ebb names for it.
  */
 export const reviewedSuccessors: Readonly<Record<string, string>> = {
   "java.maven.mysql.mysql-connector-java.relocated": "pkg:maven/com.mysql/mysql-connector-j",
@@ -27,6 +27,7 @@ export const reviewedSuccessors: Readonly<Record<string, string>> = {
   "dotnet.package.stackexchange-redis-strongname.80b09be31d7b.deprecated": "pkg:nuget/StackExchange.Redis",
   "dotnet.package.polly-signed.640ed781fbe7.deprecated": "pkg:nuget/Polly",
   "go.module.github.com.streadway.amqp.deprecated": "pkg:golang/github.com/rabbitmq/amqp091-go",
+  "ruby.gem.paperclip.deprecated": "pkg:gem/kt-paperclip",
 };
 
 // The first release of the fork has streadway/amqp's API and no dependencies. Hashes are from sum.golang.org.
@@ -241,21 +242,14 @@ async function changesFor(root: string, finding: Finding, swap: Swap): Promise<C
   return typeof edits === "string" ? edits : [{ path, before: source.text, edits }];
 }
 
-/** `reviewed` and `load` let tests supply a successor the bundled data does not have yet. */
-export async function planCoordinateReplacements(
-  result: ScanResult,
-  refuse: Refuse | undefined,
-  reviewed: Readonly<Record<string, string>> = reviewedSuccessors,
-  load = async (registry: string): Promise<readonly RegistryV2Rule[]> =>
-    validateRegistryV2(await loadDataFile(`registry/${registry}.json`)).rules,
-): Promise<FilePatch[]> {
+export async function planCoordinateReplacements(result: ScanResult, refuse: Refuse | undefined): Promise<FilePatch[]> {
   const rules = new Map<string, readonly RegistryV2Rule[]>();
   const files = new Map<string, { before: string; edits: Edit[]; findings: Finding[]; changed: boolean }>();
   for (const finding of result.findings) {
-    const to = reviewed[finding.ruleId];
+    const to = reviewedSuccessors[finding.ruleId];
     const registry = registries[finding.ruleId.split(".")[0] ?? ""];
     if (!to || !registry) continue;
-    const active = rules.get(registry) ?? (await load(registry));
+    const active = rules.get(registry) ?? validateRegistryV2(await loadDataFile(`registry/${registry}.json`)).rules;
     rules.set(registry, active);
     const swap = swapFor(
       active.find(({ id }) => id === finding.ruleId),

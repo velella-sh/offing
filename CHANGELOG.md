@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Replace `paperclip` with `kt-paperclip` in a `Gemfile` without a lockfile in `offing fix`, the RubyGems successor Ebb names. (#1546)
+
 ## 0.1.7 - 2026-12-28
 
 - **Breaking:** The Action has 19 inputs instead of 55. Settings moved to the `action` key of `.offing.json`; `kube-version`, `auto-merge` and `policy` use the existing `kubeVersion`, `autoMerge` and `policy`/`extends` keys; `image-pull`, `sarif`, `upload-report`, `report-name`, `why-red-log`, `attribution` and the four `autopilot-*` caps are removed. (#1873)

@@ -9,6 +9,8 @@ Every release is listed below, newest first. Each heading has a stable anchor, s
 
 ## Unreleased {#unreleased}
 
+- Replace `paperclip` with `kt-paperclip` in a `Gemfile` without a lockfile in `offing fix`, the RubyGems successor Ebb names. (#1546)
+
 <a id="v0.1.7"></a>
 
 ## 0.1.7 - 2026-12-28 {#v0.1.7}
