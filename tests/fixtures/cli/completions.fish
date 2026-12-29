@@ -69,6 +69,15 @@ complete -c offing -n '__fish_seen_subcommand_from scan' -l format -x -a 'text j
 complete -c offing -n '__fish_seen_subcommand_from forecast' -l format -x -a 'text json sarif rdjson compact html mermaid'
 complete -c offing -n '__fish_seen_subcommand_from forecast' -l min-confidence -x -a 'low medium high'
 complete -c offing -n '__fish_seen_subcommand_from scan' -l on-expired -x -a 'resurface fail'
+complete -c offing -n '__fish_seen_subcommand_from scan' -l ci
+complete -c offing -n '__fish_seen_subcommand_from scan' -l instructions
+complete -c offing -n '__fish_seen_subcommand_from scan' -l base
+complete -c offing -n '__fish_seen_subcommand_from scan' -l head
+complete -c offing -n '__fish_seen_subcommand_from scan' -l ci-mode
+complete -c offing -n '__fish_seen_subcommand_from scan' -l ci-provider
+complete -c offing -n '__fish_seen_subcommand_from scan' -l ci-full
+complete -c offing -n '__fish_seen_subcommand_from scan' -l ci-fetch-depth
+complete -c offing -n '__fish_seen_subcommand_from scan' -l code-quality-report
 complete -c offing -n '__fish_seen_subcommand_from scan' -l demo
 complete -c offing -n '__fish_seen_subcommand_from scan' -l sbom
 complete -c offing -n '__fish_seen_subcommand_from scan' -l image

@@ -1,7 +1,13 @@
-import { evaluateBaseline, findingFingerprint, type Baseline } from "../baseline.js";
+import {
+  evaluateBaseline,
+  expiredSuppressionsFail,
+  findingFingerprint,
+  type Baseline,
+  type ApplyBaselineOptions,
+} from "../baseline.js";
 import { applyIgnore, type OffingConfig } from "../config.js";
 import { compareFindings } from "../diff.js";
-import type { Finding, LifecyclePolicy, ScanResult } from "../domain.js";
+import type { Finding, LifecyclePolicy, PolicyRule, ScanResult } from "../domain.js";
 import { fixers, planFixReport } from "../fix/index.js";
 import { applyRepositoryPolicy, matchingPolicyException } from "../policy.js";
 import type { CiGateEvidence, CiGateFinding } from "./contracts.js";
@@ -11,6 +17,10 @@ export interface CiGateConfiguration {
   policy?: LifecyclePolicy | undefined;
   baseline?: Baseline | undefined;
   today: string;
+  baselineOptions?: ApplyBaselineOptions | undefined;
+  rules?: readonly PolicyRule[] | undefined;
+  includePredictions?: boolean;
+  enforceIntroducedRules?: boolean;
 }
 
 export async function collectCiEvidence(
@@ -18,26 +28,54 @@ export async function collectCiEvidence(
   head: ScanResult,
   setup: CiGateConfiguration,
 ): Promise<CiGateEvidence> {
+  return (await evaluateCiEvidence(base, head, setup, true)).evidence;
+}
+
+export async function evaluateCiEvidence(
+  base: ScanResult,
+  head: ScanResult,
+  setup: CiGateConfiguration,
+  planFixes = false,
+) {
   const before = applyIgnore(base, setup.config?.ignore ?? []);
   const after = applyIgnore(head, setup.config?.ignore ?? []);
   const { introduced, fixed } = compareFindings(before.findings, after.findings);
   const added = new Set(introduced);
-  const scoped = setup.baseline ? evaluateBaseline(after, setup.baseline, { today: setup.today }).result : after;
-  const policyResult = await applyRepositoryPolicy(scoped, setup.policy, setup.today, [], {});
+  const suppression = setup.baseline
+    ? evaluateBaseline(after, setup.baseline, { today: setup.today, ...setup.baselineOptions })
+    : undefined;
+  const scoped = suppression?.result ?? after;
+  const policyResult = await applyRepositoryPolicy(
+    scoped,
+    setup.policy,
+    setup.today,
+    setup.rules,
+    setup.includePredictions === false ? undefined : {},
+  );
   const scopedFindings = new Set(scoped.findings);
-  const fixable = await fixableFindings(scoped);
+  const fixable = planFixes ? await fixableFindings(scoped) : new Set<Finding>();
   const describe = (finding: Finding): CiGateFinding => ({
     id: findingFingerprint(finding),
     severity: finding.severity,
     fixable: fixable.has(finding),
     eligible: scopedFindings.has(finding) && !excepted(finding, setup),
   });
-  return {
+  const violations = policyResult.policy?.violations ?? [];
+  const expiredFailure = Number(expiredSuppressionsFail(setup.baselineOptions?.onExpired, suppression?.expired ?? []));
+  const introducedIds = new Set(introduced.map(({ id }) => id));
+  const evidence: CiGateEvidence = {
     introduced: introduced.map(describe),
     existing: after.findings.filter((finding) => !added.has(finding)).map(describe),
     resolved: fixed.map(findingFingerprint),
-    policyViolations: policyResult.policy?.violations.length ?? 0,
+    policyViolations: violations.length + expiredFailure,
+    ...(setup.enforceIntroducedRules
+      ? {
+          introducedPolicyViolations:
+            violations.filter((violation) => introducedIds.has(violation.findingId)).length + expiredFailure,
+        }
+      : {}),
   };
+  return { evidence, report: policyResult };
 }
 
 function excepted(finding: Finding, setup: CiGateConfiguration): boolean {

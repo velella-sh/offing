@@ -1,0 +1,1 @@
+- Add a read-only audit of repository agent instructions with source locations, Ebb evidence, and shareable JSON or Markdown.

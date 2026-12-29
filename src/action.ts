@@ -692,10 +692,26 @@ async function publishForecast(outcome: RunOutcome, ctx: RunContext, months?: nu
   return forecast?.summary;
 }
 
+async function runConfiguredScan(ctx: RunContext): Promise<GitHubActionOutcome> {
+  const { root, workspace } = ctx;
+  if (ctx.env.OFFING_DATA_VERSION) configureActiveData({ pinnedVersion: ctx.env.OFFING_DATA_VERSION });
+  return runGitHubAction({
+    root: ctx.scanPaths ? resolve(workspace, root) : root,
+    reportPath: ctx.reportPaths.reportPath,
+    ...scanOptionsFor(ctx),
+    ...policyOptionsFor(ctx),
+  });
+}
+
 async function main(): Promise<void> {
   try {
     const env: Env = process.env;
     keepTokenOnForge(env);
+    if (env.INPUT_MODE === "ci") {
+      const { runGitHubCiGate } = await import("./github-action/ci.js");
+      await runGitHubCiGate(env);
+      return;
+    }
     await applyActionSettings(env);
     if ((env.INPUT_AUTOPILOT ?? env.OFFING_ACTION_AUTOPILOT) === "true") {
       const { runActionAutopilot } = await import("./action-autopilot.js");
@@ -717,13 +733,7 @@ async function main(): Promise<void> {
     const reviewEvent = readAgentReviewEvent(env);
     const months = env.INPUT_FORECAST === "true" ? readForecastMonths(env["INPUT_FORECAST-MONTHS"]) : undefined;
     const { ctx, proposeBaselinePath } = await prepareRun(env, root, workspace);
-    if (env.OFFING_DATA_VERSION) configureActiveData({ pinnedVersion: env.OFFING_DATA_VERSION });
-    const outcome = await runGitHubAction({
-      root: ctx.scanPaths ? resolve(workspace, root) : root,
-      reportPath: ctx.reportPaths.reportPath,
-      ...scanOptionsFor(ctx),
-      ...policyOptionsFor(ctx),
-    });
+    const outcome = await runConfiguredScan(ctx);
     const reviewed = await reportAgentReview(outcome, env, ctx.event.pull_request, reviewEvent);
     await reportOutcome(reviewed, ctx, proposeBaselinePath, months);
   } catch (error) {

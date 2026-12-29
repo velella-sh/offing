@@ -87,6 +87,8 @@
     "docs/spec/exposure",
     "docs/spec/what-if",
     "docs/spec/stack-context",
+    "docs/spec/universal-ci-gate/v1",
+    "templates/offing.yml",
     "templates/campaign-board",
     "templates/org-dashboard",
     "templates/workflows/offing-org-dashboard.yml",

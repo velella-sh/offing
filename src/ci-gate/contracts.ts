@@ -1,3 +1,4 @@
+import type { CiEvent, CiProvider } from "./context.js";
 import type { Severity } from "../domain.js";
 
 export type CiGatePolicy =
@@ -15,6 +16,7 @@ export interface CiGateEvidence {
   existing: CiGateFinding[];
   resolved: string[];
   policyViolations: number;
+  introducedPolicyViolations?: number;
 }
 
 export type CiGateStatus = "pass" | "report-only" | "policy-fail" | "inconclusive" | "error";
@@ -31,5 +33,18 @@ export interface CiGateDecision {
   exitCode: 0 | 1 | 3 | 5;
   reason: string;
   context?: CiGateContext;
+  provenance?: CiGateContext["provenance"];
+  policyDigest?: string;
+  severityThreshold?: Severity | "none";
+  event?: {
+    provider: CiProvider;
+    event: CiEvent;
+    comparison: "commit-pair" | "full" | "unavailable";
+    baseSource: "explicit" | "provider" | "none";
+    headSource: "explicit" | "provider" | "checkout" | "none";
+    forcePush: boolean | null;
+    head?: string;
+  };
+  coverage?: { ecosystems: string[]; filesRead: string[]; unsupportedFiles: string[]; truncated: boolean };
   findings: { introduced: string[]; existing: string[]; resolved: string[] };
 }

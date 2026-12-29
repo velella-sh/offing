@@ -1,0 +1,1 @@
+- Add an opt-in portable CI policy gate for explicit Git commit pairs, GitHub Actions events, and the GitLab CI Component.

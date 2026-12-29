@@ -86,7 +86,7 @@ Every workflow input is optional. The wrapper preserves the defaults shown below
 | `baseline` | empty | Baseline path relative to `path`. |
 | `fail-on-severity` | empty | Starting in 0.1.3, uses the repository's `failOn`, then `none`. Set `high` explicitly to retain the previous default. |
 | `fail-on-eol` | `false` | Fail on known deadlines on or before the current UTC date. |
-| `mode` | empty | `scan` or `diff`; empty runs `diff` on pull requests and `scan` otherwise (diff mode checks out full history here). |
+| `mode` | empty | `scan`, `diff`, or [`ci`](spec/universal-ci-gate/v1/README.md); empty runs `diff` on pull requests and `scan` otherwise. |
 
 The wrapper always uploads the JSON report as the `offing-report` artifact. Other settings come from [`.offing.json`](#settings-in-offingjson).
 

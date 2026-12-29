@@ -120,6 +120,122 @@
         }
       },
       "additionalProperties": false
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    },
+    "policyDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "event": {
+      "type": "object",
+      "required": [
+        "provider",
+        "event",
+        "comparison",
+        "baseSource",
+        "headSource",
+        "forcePush"
+      ],
+      "properties": {
+        "provider": {
+          "enum": [
+            "generic",
+            "github",
+            "gitlab"
+          ]
+        },
+        "event": {
+          "enum": [
+            "explicit",
+            "pull-request",
+            "fork-pull-request",
+            "merge-group",
+            "merge-request",
+            "merged-result",
+            "merge-train",
+            "push",
+            "unsupported"
+          ]
+        },
+        "comparison": {
+          "enum": [
+            "commit-pair",
+            "full",
+            "unavailable"
+          ]
+        },
+        "baseSource": {
+          "enum": [
+            "explicit",
+            "provider",
+            "none"
+          ]
+        },
+        "headSource": {
+          "enum": [
+            "explicit",
+            "provider",
+            "checkout",
+            "none"
+          ]
+        },
+        "forcePush": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "head": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "ecosystems",
+        "filesRead",
+        "unsupportedFiles",
+        "truncated"
+      ],
+      "properties": {
+        "ecosystems": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "filesRead": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unsupportedFiles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "severityThreshold": {
+      "enum": [
+        "none",
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
     }
   },
   "additionalProperties": false,
@@ -226,6 +342,29 @@
           "additionalProperties": false
         }
       ]
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "evaluatedAt",
+        "engineVersion",
+        "ebbDataVersion"
+      ],
+      "properties": {
+        "evaluatedAt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "engineVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ebbDataVersion": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
     }
   }
 }

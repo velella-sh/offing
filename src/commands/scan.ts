@@ -1,9 +1,14 @@
+import { ciOnlyFlags, runCiCli } from "../ci-gate/cli.js";
+import { runInstructionAudit } from "../instruction-audit/cli.js";
 import { runScanPipeline } from "./runtime.js";
 import type { CliCommand } from "./types.js";
 
 export const command: CliCommand = {
   name: "scan",
   flags: [
+    "--ci",
+    "--instructions",
+    ...ciOnlyFlags,
     "--demo",
     "--sbom",
     "--image",
@@ -59,10 +64,26 @@ export const command: CliCommand = {
     "  offing scan [path] [--fail-on-eol] [--fail-within <days>]   # block ended or upcoming deadlines",
     "  offing scan [path] --policy <ref> [--policy-online]   # apply an inherited fleet policy",
     "  offing scan --image <image:ref|archive.tar> [--image-pull] [--json]   # scan a Linux container image",
+    "  offing scan [path] --ci [--json] [--base <sha> --head <sha>] [--ci-mode <observe|protect|enforce>] [--ci-full] [--ci-fetch-depth <n>]",
+    "  offing scan [path] --ci --ci-provider gitlab [--code-quality-report <file>]",
+    "  offing scan [path] --instructions [--json | --format markdown]",
     "  offing scan [path] --why-red <log>   # say whether a failed run's log or annotations show an end of life; repeatable",
   ],
-  usageSlots: [0, 0.5, 1, 2, 3, 4, 4.5, 5, 6, 7, 8, 9, 10, 11, 12, 30, 30.1, 30.2, 30.21, 30.3, 30.4, 30.5],
-  run(args, ctx) {
+  usageSlots: [
+    0, 0.5, 1, 2, 3, 4, 4.5, 5, 6, 7, 8, 9, 10, 11, 12, 30, 30.1, 30.2, 30.21, 30.3, 30.4, 30.45, 30.46, 30.47, 30.5,
+  ],
+  async run(args, ctx) {
+    const end = args.indexOf("--");
+    const optionArgs = end === -1 ? args : args.slice(0, end);
+    if (optionArgs.includes("--ci") || optionArgs.includes("--instructions")) {
+      try {
+        return optionArgs.includes("--instructions") ? await runInstructionAudit(args) : await runCiCli(args, ctx);
+      } catch (error) {
+        return ctx.fail("usage", error instanceof Error ? error.message : "Invalid scan options.");
+      }
+    }
+    const ciFlag = ciOnlyFlags.find((flag) => optionArgs.includes(flag));
+    if (ciFlag) return ctx.fail("usage", `${ciFlag} requires --ci.`);
     const target = args[0];
     if (target?.startsWith("image:")) return runScanPipeline("scan", ["--image", target, ...args.slice(1)], ctx);
     return runScanPipeline("scan", args, ctx);
