@@ -683,6 +683,15 @@
         "kind": "maintainer-review",
         "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 37 of .github/actions/verify-template-ios/action.yml reads ruby-version: '3.2'."
       }
+    },
+    {
+      "ruleId": "github-actions.paths-filter.node20",
+      "path": ".github/workflows/ci.yml",
+      "line": 56,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 56 of .github/workflows/ci.yml reads uses: dorny/paths-filter@v3."
+      }
     }
   ]
 }

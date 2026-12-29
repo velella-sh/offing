@@ -201,6 +201,15 @@
         "url": "https://www.nuget.org/packages/xunit",
         "note": "At cfc5e1fcb1452853e95c0ad902b429372a68e2f2, src/NetCore2Blockly/NetCore2BlocklyUnitTests/NetCore2BlocklyUnitTests.csproj:12 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.8.0\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
       }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-entityframeworkcore.end-of-support-3.1",
+      "path": "src/NetCore2Blockly/GraphQLDemo/GraphQLDemo.csproj",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 11 of src/NetCore2Blockly/GraphQLDemo/GraphQLDemo.csproj reads <PackageReference Include=\"Microsoft.EntityFrameworkCore\" Version=\"3.1.4\" />."
+      }
     }
   ]
 }

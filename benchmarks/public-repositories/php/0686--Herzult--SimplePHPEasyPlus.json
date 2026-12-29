@@ -52,6 +52,15 @@
         "url": "https://packagist.org/packages/symfony/debug",
         "note": "At be27402d892e46c27302af6d957af485b5ee88f3, composer.lock:862 reads \"\\\"version\\\": \\\"v2.3.6\\\",\". Ebb 0.2.2: symfony/debug is abandoned."
       }
+    },
+    {
+      "ruleId": "php.framework.phpunit.phpunit.phpunit.3.support",
+      "path": "composer.lock",
+      "line": 653,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read composer.lock:653 at this commit: `\"version\": \"3.7.28\",`. The enclosing package is `\"name\": \"phpunit/phpunit\"`. The declaration matches the rule's affected range."
+      }
     }
   ]
 }

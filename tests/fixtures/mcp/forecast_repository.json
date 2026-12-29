@@ -18,7 +18,7 @@
         "to": 3,
         "until": "2025-12-01",
         "label": "0-3 months",
-        "total": 13,
+        "total": 27,
         "affecting": 0,
         "events": []
       },
@@ -27,7 +27,7 @@
         "to": 6,
         "until": "2026-03-01",
         "label": "3-6 months",
-        "total": 3,
+        "total": 7,
         "affecting": 0,
         "events": []
       },
@@ -36,7 +36,7 @@
         "to": 12,
         "until": "2026-09-01",
         "label": "6-12 months",
-        "total": 12,
+        "total": 22,
         "affecting": 1,
         "events": [
           {
@@ -62,6 +62,15 @@
         "month": "2025-09",
         "events": [
           {
+            "date": "2025-09-02",
+            "ruleId": "npm.framework.electron.electron.35.support",
+            "ecosystem": "npm",
+            "title": "electron 35 upstream support ended",
+            "severity": "high",
+            "source": "https://releases.electronjs.org/schedule",
+            "findings": []
+          },
+          {
             "date": "2025-09-08",
             "ruleId": "npm.package.aws-sdk.end-of-support-2",
             "ecosystem": "npm",
@@ -80,96 +89,10 @@
             "findings": []
           }
         ]
-      },
-      {
-        "month": "2025-10",
-        "events": [
-          {
-            "date": "2025-10-07",
-            "ruleId": "python.symbol.sysconfig.expand-makefile-vars",
-            "ecosystem": "python",
-            "title": "Sysconfig.expand_makefile_vars is deprecated",
-            "severity": "low",
-            "source": "https://docs.python.org/3/deprecations/pending-removal-in-3.16.html",
-            "findings": []
-          },
-          {
-            "date": "2025-10-15",
-            "ruleId": "nodejs.symbol.assert.calltracker",
-            "ecosystem": "nodejs",
-            "title": "Assert.CallTracker has been removed",
-            "severity": "high",
-            "source": "https://nodejs.org/api/deprecations.html",
-            "findings": []
-          },
-          {
-            "date": "2025-10-15",
-            "ruleId": "nodejs.symbol.crypto.rsa-pss-options",
-            "ecosystem": "nodejs",
-            "title": "The hash and mgf1Hash options of RSA-PSS key generation have been removed",
-            "severity": "high",
-            "source": "https://nodejs.org/api/deprecations.html",
-            "findings": []
-          },
-          {
-            "date": "2025-10-15",
-            "ruleId": "nodejs.symbol.fs.access-constants",
-            "ecosystem": "nodejs",
-            "title": "Fs.F_OK, fs.R_OK, fs.W_OK and fs.X_OK have been removed",
-            "severity": "high",
-            "source": "https://nodejs.org/api/deprecations.html",
-            "findings": []
-          },
-          {
-            "date": "2025-10-15",
-            "ruleId": "nodejs.symbol.fs.rmdir-recursive",
-            "ecosystem": "nodejs",
-            "title": "The recursive option of fs.rmdir has been removed",
-            "severity": "high",
-            "source": "https://nodejs.org/api/deprecations.html",
-            "findings": []
-          },
-          {
-            "date": "2025-10-15",
-            "ruleId": "nodejs.symbol.slowbuffer",
-            "ecosystem": "nodejs",
-            "title": "SlowBuffer has been removed",
-            "severity": "high",
-            "source": "https://nodejs.org/api/deprecations.html",
-            "findings": []
-          },
-          {
-            "date": "2025-10-26",
-            "ruleId": "npm.package.next.14.support-end",
-            "ecosystem": "npm",
-            "title": "Next.js 14 is out of support",
-            "severity": "high",
-            "source": "https://nextjs.org/support-policy",
-            "findings": []
-          },
-          {
-            "date": "2025-10-31",
-            "ruleId": "python.runtime.eol-3.10-and-older",
-            "ecosystem": "python",
-            "title": "Python 3.10 and older are end-of-life",
-            "severity": "high",
-            "source": "https://devguide.python.org/versions/",
-            "findings": []
-          },
-          {
-            "date": "2025-10-31",
-            "ruleId": "python.runtime.eol-3.9-and-older",
-            "ecosystem": "python",
-            "title": "Python 3.9 and older are end-of-life",
-            "severity": "high",
-            "source": "https://devguide.python.org/versions/",
-            "findings": []
-          }
-        ]
       }
     ],
     "affecting": 1,
-    "total": 28,
+    "total": 56,
     "noData": [],
     "more": {
       "truncated": true,
@@ -177,13 +100,13 @@
       "omitted": [
         {
           "path": "groups",
-          "shown": 2,
-          "total": 9
+          "shown": 1,
+          "total": 12
         },
         {
           "path": "groups[].events",
-          "shown": 11,
-          "total": 28
+          "shown": 3,
+          "total": 56
         },
         {
           "path": "groups[].events[].findings",
@@ -191,7 +114,7 @@
           "total": 1
         }
       ],
-      "estimatedTokens": 1847
+      "estimatedTokens": 947
     }
   }
 }

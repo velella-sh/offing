@@ -203,6 +203,15 @@
         "kind": "maintainer-review",
         "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 4 of ansible/playbooks/roles/sansible.mosquitto/.travis.yml reads dist: trusty."
       }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.6.1.support",
+      "path": "Gemfile.lock",
+      "line": 199,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 199 of Gemfile.lock reads rails (6.1.7.6)."
+      }
     }
   ]
 }

@@ -233,6 +233,15 @@
         "url": "https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule",
         "note": "At e33533bc6eaa6db7226d19a19f66657f26778329, app.yaml:3 reads `runtime: php55`; this is inside the release line serverless.google-appengine-runtime.php55 covers (deadline 2024-01-30). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
       }
+    },
+    {
+      "ruleId": "php.framework.phpunit.phpunit.phpunit.6.support",
+      "path": "composer.lock",
+      "line": 4210,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read composer.lock:4210 at this commit: `\"version\": \"6.4.4\",`. The enclosing package is `\"name\": \"phpunit/phpunit\"`. The declaration matches the rule's affected range."
+      }
     }
   ]
 }

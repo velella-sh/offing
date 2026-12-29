@@ -139,6 +139,15 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/deploy-xbarappcom.yaml:23 at this commit: `go-version: \"1.22\"`; the setup action installs this version, which is in the rule's affected range."
       }
+    },
+    {
+      "ruleId": "github-actions.setup-gcloud.node20",
+      "path": ".github/workflows/deploy-xbarappcom.yaml",
+      "line": 37,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 37 of .github/workflows/deploy-xbarappcom.yaml reads uses: google-github-actions/setup-gcloud@v2."
+      }
     }
   ]
 }

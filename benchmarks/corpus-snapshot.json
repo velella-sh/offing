@@ -10,8 +10,8 @@
       "repositories": 30
     },
     "container": {
-      "findings": 1677,
-      "repositories": 279
+      "findings": 1717,
+      "repositories": 290
     },
     "cpp": {
       "findings": 276,
@@ -38,8 +38,8 @@
       "repositories": 37
     },
     "github-actions": {
-      "findings": 4906,
-      "repositories": 651
+      "findings": 4915,
+      "repositories": 653
     },
     "go": {
       "findings": 230,
@@ -62,7 +62,7 @@
       "repositories": 187
     },
     "php": {
-      "findings": 469,
+      "findings": 481,
       "repositories": 69
     },
     "python": {

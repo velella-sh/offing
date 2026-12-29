@@ -19,7 +19,7 @@
       "line": 19,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 19 of .github/workflows/static-analysis.yml reads runs-on: \"ubuntu-22.04\"."
+        "note": "Read .github/workflows/static-analysis.yml:19 at this commit: `runs-on: \"ubuntu-22.04\"`; the job runs on the label the rule names."
       }
     }
   ]

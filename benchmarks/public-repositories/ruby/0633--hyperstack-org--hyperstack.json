@@ -282,6 +282,42 @@
         "kind": "maintainer-review",
         "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 1 of ruby/rails-hyperstack/.travis.yml reads dist: trusty."
       }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.5.2.support",
+      "path": "docs/specs/Gemfile.lock",
+      "line": 265,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 265 of docs/specs/Gemfile.lock reads rails (5.2.4.5)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.5.2.support",
+      "path": "ruby/examples/docs/home-page/Gemfile.lock",
+      "line": 215,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 215 of ruby/examples/docs/home-page/Gemfile.lock reads rails (5.2.3)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.5.2.support",
+      "path": "ruby/examples/misc/stock-tickers/Gemfile.lock",
+      "line": 221,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 221 of ruby/examples/misc/stock-tickers/Gemfile.lock reads rails (5.2.3)."
+      }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.5.2.support",
+      "path": "ruby/examples/tutorials/todos/Gemfile.lock",
+      "line": 210,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 210 of ruby/examples/tutorials/todos/Gemfile.lock reads rails (5.2.3)."
+      }
     }
   ]
 }

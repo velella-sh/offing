@@ -194,6 +194,15 @@
         "url": "https://github.com/actions/upload-release-asset",
         "note": "At 62ab39cf82ec4d358c1f08f348cd0dc44768f412, .github/workflows/release.yml:190 reads \"uses: actions/upload-release-asset@v1\". Ebb 0.2.2: actions/upload-release-asset is archived."
       }
+    },
+    {
+      "ruleId": "github-actions.github-pages-deploy-action.node20",
+      "path": ".github/workflows/book.yml",
+      "line": 44,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 44 of .github/workflows/book.yml reads uses: JamesIves/github-pages-deploy-action@v4.4.1. The action itself declares node16, not node20."
+      }
     }
   ]
 }

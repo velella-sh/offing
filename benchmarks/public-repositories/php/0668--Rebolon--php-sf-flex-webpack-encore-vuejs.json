@@ -137,16 +137,6 @@
       }
     },
     {
-      "ruleId": "php.package.php-cs-fixer.diff.abandoned",
-      "path": "composer.lock",
-      "line": 7753,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "url": "https://packagist.org/packages/php-cs-fixer/diff",
-        "note": "At 74a48217d176ceb2b97008f3d73b653057b14fd3, composer.lock:7753 reads \"\\\"version\\\": \\\"v1.3.1\\\",\". Ebb 0.2.2: php-cs-fixer/diff is abandoned."
-      }
-    },
-    {
       "ruleId": "php.package.sensio.framework-extra-bundle.abandoned",
       "path": "composer.json",
       "line": 17,

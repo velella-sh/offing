@@ -143,6 +143,15 @@
         "url": "https://raw.githubusercontent.com/laravel/docs/8.x/releases.md",
         "note": "At ff97dfe709e4dd71d5c08c16ede35d54637a0c04, composer.lock:1398 matches Ebb 0.2.10 rule php.framework.laravel.laravel.framework.8.support (laravel/framework 8 upstream security support ended)."
       }
+    },
+    {
+      "ruleId": "php.framework.phpunit.phpunit.phpunit.7.support",
+      "path": "composer.lock",
+      "line": 7188,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read composer.lock:7188 at this commit: `\"version\": \"7.5.20\",`. The enclosing package is `\"name\": \"phpunit/phpunit\"`. The declaration matches the rule's affected range."
+      }
     }
   ]
 }

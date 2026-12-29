@@ -39,6 +39,15 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/main.yml:18 at this commit: `- '3.2.2'`; the setup action installs this version, which is in the rule's affected range."
       }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.7.1.support",
+      "path": "Gemfile.lock",
+      "line": 150,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 150 of Gemfile.lock reads rails (7.1.1)."
+      }
     }
   ]
 }

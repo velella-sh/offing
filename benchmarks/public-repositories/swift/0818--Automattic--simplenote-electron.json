@@ -95,6 +95,15 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 342 of Gemfile.lock is `xcpretty-travis-formatter (1.0.1)`; the lockfile installs the `xcpretty-travis-formatter` gem, whose repository is archived."
       }
+    },
+    {
+      "ruleId": "npm.framework.electron.electron.34.support",
+      "path": "package.json",
+      "line": 83,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 83 of package.json reads \"electron\": \"34.1.1\",."
+      }
     }
   ]
 }

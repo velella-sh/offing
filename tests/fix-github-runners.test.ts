@@ -111,7 +111,7 @@ test("an unsure rewrite is refused with a reason and changes nothing", async () 
 });
 
 test("a rule without a replacement label is refused and produces no patch", async () => {
-  const result = await scanRepository(await repository(job("    runs-on: ubuntu-20.04\n")), detectors);
+  const result = await scanRepository(await repository(job("    runs-on: macos-15-large\n")), detectors);
   const reasons: string[] = [];
   assert.deepEqual(await githubActionsUsesFixer.plan(result, (_, reason) => reasons.push(reason)), []);
   assert.deepEqual(reasons, ["The rule names no replacement runner label."]);

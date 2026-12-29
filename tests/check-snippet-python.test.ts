@@ -16,7 +16,7 @@ test("checks standalone Python imports and calls without executing them", async 
       "symbol.datetime.utcfromtimestamp",
       "datetime.fromtimestamp(timestamp, datetime.UTC)",
     ],
-    ["platform.java_ver()", "symbol.platform.java-ver", null],
+    ["platform.java_ver()", "symbol.platform.java-ver.removed", null],
   ] as const;
   const { findings } = await checkSnippet({
     path: "src/app.py",

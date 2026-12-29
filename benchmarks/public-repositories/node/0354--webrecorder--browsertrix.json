@@ -529,6 +529,69 @@
         "kind": "maintainer-review",
         "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 9 of .github/workflows/release.yaml reads runs-on: ubuntu-22.04."
       }
+    },
+    {
+      "ruleId": "github-actions.git-auto-commit-action.node20",
+      "path": ".github/workflows/weblate-reformat.yaml",
+      "line": 81,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 81 of .github/workflows/weblate-reformat.yaml reads uses: stefanzweifel/git-auto-commit-action@v5."
+      }
+    },
+    {
+      "ruleId": "github-actions.paths-filter.node20",
+      "path": ".github/workflows/ansible-lint.yaml",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 28 of .github/workflows/ansible-lint.yaml reads - uses: dorny/paths-filter@v3."
+      }
+    },
+    {
+      "ruleId": "github-actions.paths-filter.node20",
+      "path": ".github/workflows/backend-lint.yaml",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 28 of .github/workflows/backend-lint.yaml reads - uses: dorny/paths-filter@v3."
+      }
+    },
+    {
+      "ruleId": "github-actions.paths-filter.node20",
+      "path": ".github/workflows/emails-build.yaml",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 27 of .github/workflows/emails-build.yaml reads - uses: dorny/paths-filter@v3."
+      }
+    },
+    {
+      "ruleId": "github-actions.paths-filter.node20",
+      "path": ".github/workflows/frontend-lint-test-build.yaml",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 28 of .github/workflows/frontend-lint-test-build.yaml reads - uses: dorny/paths-filter@v3."
+      }
+    },
+    {
+      "ruleId": "github-actions.paths-filter.node20",
+      "path": ".github/workflows/k3d-ci.yaml",
+      "line": 31,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 31 of .github/workflows/k3d-ci.yaml reads - uses: dorny/paths-filter@v3."
+      }
+    },
+    {
+      "ruleId": "github-actions.paths-filter.node20",
+      "path": ".github/workflows/weblate-reformat.yaml",
+      "line": 29,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 29 of .github/workflows/weblate-reformat.yaml reads - uses: dorny/paths-filter@v3."
+      }
     }
   ]
 }

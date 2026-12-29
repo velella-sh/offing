@@ -169,6 +169,15 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At d186f2233f4aa0071a5e3fc46c4d2ffd9186ca14, ganga/GangaCore/test/GPI/Notebook/Test.ipynb:43 reads `\"version\": \"2.7.12\"` in metadata.language_info, the Python that last ran the notebook. Python 3.9 and older have reached end of life. Read with Python's json module, independently of Offing, by AI agent (Claude Code)."
       }
+    },
+    {
+      "ruleId": "github-actions.create-pull-request.node20",
+      "path": ".github/workflows/ci_push_testing.yml",
+      "line": 94,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 94 of .github/workflows/ci_push_testing.yml reads uses: peter-evans/create-pull-request@v5.0.2. The action itself declares node16, not node20."
+      }
     }
   ]
 }

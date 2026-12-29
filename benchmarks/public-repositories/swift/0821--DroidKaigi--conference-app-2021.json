@@ -524,6 +524,15 @@
         "kind": "maintainer-review",
         "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 16 of .github/workflows/test-ios.yml reads runs-on: macos-11."
       }
+    },
+    {
+      "ruleId": "github-actions.create-pull-request.node20",
+      "path": ".github/workflows/ios-commit-snapshots.yml",
+      "line": 62,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 62 of .github/workflows/ios-commit-snapshots.yml reads uses: peter-evans/create-pull-request@v3. The action itself declares node12, not node20."
+      }
     }
   ]
 }

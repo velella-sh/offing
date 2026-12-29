@@ -57,6 +57,15 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 42 of .github/workflows/tuist-sdk.yml reads `      - uses: actions/checkout@v4`. This matches the github-actions.checkout.node20 lifecycle rule recorded in Offing's GitHub Actions registry (Node.js 20 runner and deprecated action majors)."
       }
+    },
+    {
+      "ruleId": "github-actions.git-auto-commit-action.node20",
+      "path": ".github/workflows/release.yml",
+      "line": 80,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 80 of .github/workflows/release.yml reads uses: stefanzweifel/git-auto-commit-action@v6."
+      }
     }
   ]
 }

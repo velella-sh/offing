@@ -1016,6 +1016,15 @@
         "kind": "maintainer-review",
         "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 23 of .github/actions/prepare-spark-env/action.yml reads uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4.8.0."
       }
+    },
+    {
+      "ruleId": "github-actions.actions-gh-pages.node16",
+      "path": ".github/workflows/disabled_publish-swagger-docs.yml",
+      "line": 29,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 29 of .github/workflows/disabled_publish-swagger-docs.yml reads uses: peaceiris/actions-gh-pages@373f7f263a76c20808c831209c920827a82a2847 # v3.9.3."
+      }
     }
   ]
 }

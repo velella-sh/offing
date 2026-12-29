@@ -68,7 +68,7 @@
       "line": 40,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 40 of .travis.yml reads node_js: 10."
+        "note": "Read .travis.yml:40 at this commit: `node_js: 10`; Travis CI runs on the version the rule names."
       }
     },
     {
@@ -77,7 +77,7 @@
       "line": 6,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 6 of resources/spa/.travis.yml reads - \"8\"."
+        "note": "Read resources/spa/.travis.yml:6 at this commit: `- \"8\"`; Travis CI runs on the version the rule names."
       }
     },
     {
@@ -86,7 +86,7 @@
       "line": 7,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 7 of resources/spa/.travis.yml reads - \"10\"."
+        "note": "Read resources/spa/.travis.yml:7 at this commit: `- \"10\"`; Travis CI runs on the version the rule names."
       }
     }
   ]

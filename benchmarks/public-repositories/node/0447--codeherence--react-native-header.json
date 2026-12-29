@@ -149,6 +149,15 @@
         "kind": "maintainer-review",
         "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 8 of .github/actions/setup/action.yml reads uses: actions/setup-node@v3. The action itself declares node16, not node20."
       }
+    },
+    {
+      "ruleId": "github-actions.setup-gcloud.node20",
+      "path": ".github/workflows/update-docs.yml",
+      "line": 33,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 33 of .github/workflows/update-docs.yml reads uses: 'google-github-actions/setup-gcloud@v1'. The action itself declares node16, not node20."
+      }
     }
   ]
 }

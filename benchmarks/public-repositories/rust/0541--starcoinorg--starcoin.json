@@ -601,6 +601,15 @@
         "kind": "maintainer-review",
         "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 16 of .github/workflows/release_asset.yml reads - ubuntu-22.04."
       }
+    },
+    {
+      "ruleId": "github-actions.create-pull-request.node20",
+      "path": ".github/workflows/update-networks-submodule.yml",
+      "line": 62,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 62 of .github/workflows/update-networks-submodule.yml reads uses: peter-evans/create-pull-request@v6."
+      }
     }
   ]
 }

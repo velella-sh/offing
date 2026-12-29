@@ -66,6 +66,15 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 88 of Gemfile.lock is `htmlentities (4.3.3)`; the lockfile installs the `htmlentities` gem, whose repository is archived."
       }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.4.2.support",
+      "path": "Gemfile.lock",
+      "line": 121,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 121 of Gemfile.lock reads rails (4.2.8)."
+      }
     }
   ]
 }

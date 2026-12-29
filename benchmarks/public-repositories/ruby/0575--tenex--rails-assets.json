@@ -85,6 +85,15 @@
         "kind": "maintainer-review",
         "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 7 of .github/workflows/verify.yaml reads runs-on: ubuntu-20.04 # prod = 16 unfortunately."
       }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.4.2.support",
+      "path": "Gemfile.lock",
+      "line": 192,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 192 of Gemfile.lock reads rails (4.2.11.3)."
+      }
     }
   ]
 }

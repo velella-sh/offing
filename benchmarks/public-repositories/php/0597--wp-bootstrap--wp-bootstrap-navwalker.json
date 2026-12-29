@@ -28,7 +28,7 @@
       "line": 25,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 25 of .travis.yml reads dist: xenial."
+        "note": "Read .travis.yml:25 at this commit: `dist: xenial`; Travis CI runs on the version the rule names."
       }
     },
     {
@@ -37,7 +37,7 @@
       "line": 29,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 29 of .travis.yml reads dist: xenial."
+        "note": "Read .travis.yml:29 at this commit: `dist: xenial`; Travis CI runs on the version the rule names."
       }
     },
     {
@@ -46,7 +46,7 @@
       "line": 33,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 33 of .travis.yml reads dist: xenial."
+        "note": "Read .travis.yml:33 at this commit: `dist: xenial`; Travis CI runs on the version the rule names."
       }
     },
     {
@@ -55,7 +55,7 @@
       "line": 37,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 37 of .travis.yml reads dist: xenial."
+        "note": "Read .travis.yml:37 at this commit: `dist: xenial`; Travis CI runs on the version the rule names."
       }
     },
     {
@@ -64,7 +64,7 @@
       "line": 6,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 6 of .travis.yml reads dist: bionic."
+        "note": "Read .travis.yml:6 at this commit: `dist: bionic`; Travis CI runs on the version the rule names."
       }
     }
   ]

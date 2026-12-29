@@ -28,7 +28,7 @@
       "line": 3,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 3 of .travis.yml reads dist: trusty."
+        "note": "Read .travis.yml:3 at this commit: `dist: trusty`; Travis CI runs on the version the rule names."
       }
     }
   ]

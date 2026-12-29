@@ -102,6 +102,14 @@ async function guardFindings(
   return [...findings.values()];
 }
 
+/** One usage can match both `<id>` (deprecated) and `<id>.removed`; the removal says more, so keep only that one. */
+function withoutSuperseded(findings: Finding[]): Finding[] {
+  const ids = new Set(findings.map((finding) => finding.id));
+  return findings.filter(
+    ({ ruleId, location }) => !ids.has(`${ruleId}.removed:${location.path}:${location.line}:${location.column}`),
+  );
+}
+
 export async function snippetSymbolFindings(
   path: string,
   content: string,
@@ -114,13 +122,15 @@ export async function snippetSymbolFindings(
   const candidates = await usageRules(registry);
   const rules = event ? candidates.filter((rule) => rule.event === event) : candidates;
   if (registry !== "nodejs" && registry !== "python")
-    return guardFindings(path, content, language, registry, rules, project);
+    return withoutSuperseded(await guardFindings(path, content, language, registry, rules, project));
   const matches = await parsedUsages(
     { absolutePath: path, path, language },
     content,
     rules.map((rule) => ({ id: rule.id, matchers: rule.usage ?? [] })),
   );
-  return rules.flatMap((rule) =>
-    (matches?.get(rule.id) ?? []).map(({ location }) => symbolFinding(rule, location, registry)),
+  return withoutSuperseded(
+    rules.flatMap((rule) =>
+      (matches?.get(rule.id) ?? []).map(({ location }) => symbolFinding(rule, location, registry)),
+    ),
   );
 }

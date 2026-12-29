@@ -253,6 +253,15 @@
         "kind": "maintainer-review",
         "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 345 of .github/workflows/ci.yml reads os: [ubuntu-22.04]."
       }
+    },
+    {
+      "ruleId": "github-actions.actions-gh-pages.node20",
+      "path": ".github/workflows/ci.yml",
+      "line": 401,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 401 of .github/workflows/ci.yml reads uses: peaceiris/actions-gh-pages@v4.0.0."
+      }
     }
   ]
 }

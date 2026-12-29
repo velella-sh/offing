@@ -90,6 +90,24 @@
         "url": "https://packagist.org/packages/symfony/debug",
         "note": "At 050a5fb6621a55b391e978243364983ba634ff92, composer.lock:2309 reads \"\\\"version\\\": \\\"v4.2.7\\\",\". Ebb 0.2.2: symfony/debug is abandoned."
       }
+    },
+    {
+      "ruleId": "php.framework.laravel.laravel.framework.5.8.support",
+      "path": "composer.lock",
+      "line": 784,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read composer.lock:784 at this commit: `\"version\": \"v5.8.13\",`. The enclosing package is `\"name\": \"laravel/framework\"`. The declaration matches the rule's affected range."
+      }
+    },
+    {
+      "ruleId": "php.framework.phpunit.phpunit.phpunit.7.support",
+      "path": "composer.lock",
+      "line": 4334,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read composer.lock:4334 at this commit: `\"version\": \"7.5.8\",`. The enclosing package is `\"name\": \"phpunit/phpunit\"`. The declaration matches the rule's affected range."
+      }
     }
   ]
 }

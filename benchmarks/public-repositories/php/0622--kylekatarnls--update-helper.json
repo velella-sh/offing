@@ -10,7 +10,7 @@
       "line": 28,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 28 of .travis.yml reads dist: precise."
+        "note": "Read .travis.yml:28 at this commit: `dist: precise`; Travis CI runs on the version the rule names."
       }
     },
     {
@@ -19,7 +19,7 @@
       "line": 31,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 31 of .travis.yml reads dist: precise."
+        "note": "Read .travis.yml:31 at this commit: `dist: precise`; Travis CI runs on the version the rule names."
       }
     },
     {
@@ -28,7 +28,7 @@
       "line": 33,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 33 of .travis.yml reads dist: trusty."
+        "note": "Read .travis.yml:33 at this commit: `dist: trusty`; Travis CI runs on the version the rule names."
       }
     },
     {
@@ -37,7 +37,7 @@
       "line": 35,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 35 of .travis.yml reads dist: trusty."
+        "note": "Read .travis.yml:35 at this commit: `dist: trusty`; Travis CI runs on the version the rule names."
       }
     }
   ]

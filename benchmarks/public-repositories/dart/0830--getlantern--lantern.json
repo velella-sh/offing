@@ -1206,6 +1206,15 @@
         "kind": "maintainer-review",
         "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 20 of .github/actions/setup-android/action.yml reads uses: actions/setup-java@v4."
       }
+    },
+    {
+      "ruleId": "github-actions.setup-gcloud.node20",
+      "path": ".github/workflows/firebase-test-lab.yml",
+      "line": 92,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 92 of .github/workflows/firebase-test-lab.yml reads uses: google-github-actions/setup-gcloud@v2."
+      }
     }
   ]
 }

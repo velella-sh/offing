@@ -1210,6 +1210,15 @@
         "kind": "maintainer-review",
         "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 28 of .github/workflows/tunnelbroker_tests.yml reads runs-on: ubuntu-22.04."
       }
+    },
+    {
+      "ruleId": "npm.framework.electron.electron.25.support",
+      "path": "desktop/package.json",
+      "line": 46,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 46 of desktop/package.json reads \"electron\": \"^25.8.4\",."
+      }
     }
   ]
 }

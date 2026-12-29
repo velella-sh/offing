@@ -102,6 +102,15 @@
         "kind": "maintainer-review",
         "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 39 of .github/workflows/linters.yml reads runs-on: ubuntu-22.04."
       }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.7.0.support",
+      "path": "Gemfile.lock",
+      "line": 189,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 189 of Gemfile.lock reads rails (7.0.8)."
+      }
     }
   ]
 }

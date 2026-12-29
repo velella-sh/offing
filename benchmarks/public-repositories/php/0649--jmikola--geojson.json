@@ -92,7 +92,7 @@
       "line": 16,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 16 of .github/workflows/coding-standards.yml reads runs-on: \"ubuntu-20.04\"."
+        "note": "Read .github/workflows/coding-standards.yml:16 at this commit: `runs-on: \"ubuntu-20.04\"`; the job runs on the label the rule names."
       }
     },
     {
@@ -101,7 +101,7 @@
       "line": 10,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 10 of .github/workflows/tests.yml reads runs-on: ubuntu-20.04."
+        "note": "Read .github/workflows/tests.yml:10 at this commit: `runs-on: ubuntu-20.04`; the job runs on the label the rule names."
       }
     }
   ]

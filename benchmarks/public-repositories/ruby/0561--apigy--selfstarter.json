@@ -12,6 +12,15 @@
         "kind": "maintainer-review",
         "note": "Read Gemfile:3 at this commit: `ruby '2.0.0'`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.4.0.support",
+      "path": "Gemfile.lock",
+      "line": 75,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 75 of Gemfile.lock reads rails (4.0.0)."
+      }
     }
   ]
 }

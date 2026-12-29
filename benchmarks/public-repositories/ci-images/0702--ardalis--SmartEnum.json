@@ -627,6 +627,15 @@
         "url": "https://www.nuget.org/packages/xunit",
         "note": "At e06da550950b347f0ee47b1ec370a7416e79b030, Directory.Packages.props:31 reads \"<PackageVersion Include=\\\"xunit\\\" Version=\\\"2.9.2\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
       }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-entityframeworkcore.end-of-support-7.0",
+      "path": "Directory.Packages.props",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 18 of Directory.Packages.props reads <PackageVersion Include=\"Microsoft.EntityFrameworkCore\" Version=\"7.0.13\" />."
+      }
     }
   ]
 }

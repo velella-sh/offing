@@ -113,6 +113,15 @@
       }
     },
     {
+      "ruleId": "php.framework.phpunit.phpunit.phpunit.6.support",
+      "path": "composer.lock",
+      "line": 9877,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read composer.lock:9877 at this commit: `\"version\": \"6.5.14\",`. The enclosing package is `\"name\": \"phpunit/phpunit\"`. The declaration matches the rule's affected range."
+      }
+    },
+    {
       "ruleId": "container.node.eol-21-and-older",
       "path": "common/widgets/adminlet/resources/bower_components/Flot/.travis.yml",
       "line": 3,

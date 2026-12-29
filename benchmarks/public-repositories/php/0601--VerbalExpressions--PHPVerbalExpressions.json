@@ -10,7 +10,7 @@
       "line": 13,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 13 of .travis.yml reads dist: precise."
+        "note": "Read .travis.yml:13 at this commit: `dist: precise`; Travis CI runs on the version the rule names."
       }
     }
   ]

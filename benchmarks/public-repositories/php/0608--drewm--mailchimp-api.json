@@ -10,7 +10,7 @@
       "line": 3,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 3 of .travis.yml reads dist: trusty # Required for PHP 5.4/5.5 support."
+        "note": "Read .travis.yml:3 at this commit: `dist: trusty # Required for PHP 5.4/5.5 support`; Travis CI runs on the version the rule names."
       }
     }
   ]

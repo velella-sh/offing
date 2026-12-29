@@ -30,6 +30,15 @@
         "kind": "maintainer-review",
         "note": "Read Gemfile.lock:434 at this commit: `ruby 3.1.4p223`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.7.0.support",
+      "path": "Gemfile.lock",
+      "line": 249,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 249 of Gemfile.lock reads rails (7.0.4)."
+      }
     }
   ]
 }

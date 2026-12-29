@@ -104,6 +104,15 @@
         "url": "https://www.npmjs.com/package/@react-navigation/native",
         "note": "At 2a79ece91316e573f69baa983e852e08d0ef4b5f, package.json:22 reads \"\\\"@react-navigation/native\\\": \\\"^6.0.10\\\",\". Ebb 0.2.2: @react-navigation/native majors 5–6 are deprecated."
       }
+    },
+    {
+      "ruleId": "npm.framework.react-native.react-native.0.68.support",
+      "path": "package.json",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 34 of package.json reads \"react-native\": \"0.68.2\",."
+      }
     }
   ]
 }
