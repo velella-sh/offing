@@ -136,6 +136,12 @@ Vendor schemas keep the compatibility policies of their respective standards.
 
 ::schema-table{data="publicSchemas/fleet-policy" label="Organization fleet policy fields"}
 
+## Instruction audit
+
+[Schema source](https://github.com/velella-sh/offing/blob/main/schemas/instruction-audit.v1.schema.json)
+
+::schema-table{data="publicSchemas/instruction-audit" label="Instruction audit fields"}
+
 ## Fix plan
 
 [Schema source](https://github.com/velella-sh/offing/blob/main/schemas/fix.v1.schema.json)
