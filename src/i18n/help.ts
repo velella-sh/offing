@@ -339,6 +339,13 @@ export const HELP: Entries = {
     "fornece evidência de ciclo de vida em cache no início da sessão",
     "شواهد چرخهٔ عمرِ ذخیره‌شده را در آغاز نشست می‌دهد",
   ],
+  "close the session in local agent memory": [
+    "在本地代理记忆中结束会话",
+    "ローカルのエージェントメモリでセッションを終了する",
+    "cierra la sesión en la memoria local del agente",
+    "encerra a sessão na memória local do agente",
+    "نشست را در حافظهٔ محلی عامل می‌بندد",
+  ],
   "ask what to set up; apply the defaults for CI, the pre-push hook, and agents": [
     "询问要配置什么；为 CI、pre-push 钩子和代理应用默认值",
     "何を設定するか確認し、CI、pre-push フック、エージェントの既定値を適用する",

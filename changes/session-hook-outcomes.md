@@ -1,0 +1,1 @@
+- Report confirmed fixes and closed sessions in `offing usage --session` from the built-in hooks; run `offing init --hooks` again to install the session-end hook.

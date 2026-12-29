@@ -80,7 +80,8 @@ export function aggregateSession(input: SessionInput): SessionReport {
       status: state.fixed ? "fixed" : "remaining",
       suggested: suggested.has(ruleId),
     }));
-  const closed = events.some((event) => event.action === "session-end");
+  // A resumed session records edits after its end, so only a trailing end closes it.
+  const closed = events.at(-1)?.action === "session-end";
   return {
     schemaVersion: SESSION_REPORT_SCHEMA_VERSION,
     session: sessionLabel(input.sessionId),

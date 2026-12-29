@@ -75,7 +75,7 @@ function parseEvent(text: string): AgentEvent | undefined {
   }
 }
 
-function retentionMs(env: NodeJS.ProcessEnv): number {
+export function retentionMs(env: NodeJS.ProcessEnv): number {
   const days = Number(env.OFFING_AGENT_MEMORY_DAYS);
   return (days > 0 ? days : DEFAULT_RETENTION_DAYS) * 86_400_000;
 }
