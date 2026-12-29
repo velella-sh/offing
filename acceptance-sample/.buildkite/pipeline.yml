@@ -1,5 +1,0 @@
-steps:
-  - command: npm test
-    plugins:
-      - docker#v5.0.0:
-          image: node:14
