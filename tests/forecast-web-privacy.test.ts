@@ -103,14 +103,14 @@ test("forecast-island file and paste modes stay local and reject tampered signed
     mimeType: "application/json",
     buffer: Buffer.from(lock),
   });
-  await page.getByRole("button", { name: "Run" }).click();
+  await page.getByRole("button", { name: "Run", exact: true }).click();
   await page.locator(".tool-island-result-heading").waitFor({ state: "visible" });
   assert.equal(await page.locator("[data-tool-status]").textContent(), "Forecast ready.");
   assert.ok(requests.slice(beforeRun).some((request) => request.url().includes("ebb-data-")));
   assertPrivacy(requests, allowed, lock);
 
   await page.locator("[data-tool-paste-input]").fill('{"dependencies":{"next":"15.0.0"}}');
-  await page.getByRole("button", { name: "Run" }).click();
+  await page.getByRole("button", { name: "Run", exact: true }).click();
   await page.locator(".tool-island-result-heading").waitFor({ state: "visible" });
   assert.equal(await page.locator("[data-tool-status]").textContent(), "Forecast ready.");
   assertPrivacy(requests, allowed, lock);
@@ -124,7 +124,7 @@ test("forecast-island file and paste modes stay local and reject tampered signed
   await corruptPage.goto(origin + app);
   await corruptPage.locator("[data-tool-frame]").waitFor({ state: "visible" });
   await corruptPage.locator("[data-tool-paste-input]").fill('{"dependencies":{"next":"15.0.0"}}');
-  await corruptPage.getByRole("button", { name: "Run" }).click();
+  await corruptPage.getByRole("button", { name: "Run", exact: true }).click();
   await corruptPage
     .locator(".tool-island-message-error")
     .getByText("The Ebb data signature could not be verified.", { exact: true })
