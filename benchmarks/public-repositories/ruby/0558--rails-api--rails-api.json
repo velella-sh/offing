@@ -3,5 +3,69 @@
   "commit": "91c6c35a3babfcec535e7e2469eca8aa49289b4a",
   "ecosystem": "ruby",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "container.ruby.eol-3.2-and-older",
+      "path": ".travis.yml",
+      "line": 10,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 10 of .travis.yml reads - 1.8.7."
+      }
+    },
+    {
+      "ruleId": "container.ruby.eol-3.2-and-older",
+      "path": ".travis.yml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 11 of .travis.yml reads - 1.9.3."
+      }
+    },
+    {
+      "ruleId": "container.ruby.eol-3.2-and-older",
+      "path": ".travis.yml",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 12 of .travis.yml reads - 2.0.0."
+      }
+    },
+    {
+      "ruleId": "container.ruby.eol-3.2-and-older",
+      "path": ".travis.yml",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 13 of .travis.yml reads - 2.1."
+      }
+    },
+    {
+      "ruleId": "container.ruby.eol-3.2-and-older",
+      "path": ".travis.yml",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 14 of .travis.yml reads - 2.2.6."
+      }
+    },
+    {
+      "ruleId": "container.ruby.eol-3.2-and-older",
+      "path": ".travis.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 15 of .travis.yml reads - 2.3.3."
+      }
+    },
+    {
+      "ruleId": "container.ruby.eol-3.2-and-older",
+      "path": ".travis.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 16 of .travis.yml reads - 2.4.0."
+      }
+    }
+  ]
 }

@@ -41,10 +41,10 @@ jobs:
         run: node -e 'fetch("https://api.github.com").then(() => process.exit(1), () => console.log("network blocked"))'
       - name: Run the Action with its default inputs
         id: default
-        uses: ./
+        uses: ./ # zizmor: ignore[self-repository] -- the point is to run the checked-out action.yml
       - name: Run a full scan
         id: scan
-        uses: ./
+        uses: ./ # zizmor: ignore[self-repository] -- the point is to run the checked-out action.yml
         with:
           path: fixture
           mode: scan

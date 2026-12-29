@@ -135,6 +135,15 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 11991a2c5a098b6e82068ab81328b2134ceb2866, .github/workflows/pytest.yml:99 reads `python-version: 3.12`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/pytest.yml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 22 of .github/workflows/pytest.yml reads runs-on: ubuntu-22.04  # 3.7 needs 22.04, can move to -latest when we drop 3.7 support."
+      }
     }
   ]
 }

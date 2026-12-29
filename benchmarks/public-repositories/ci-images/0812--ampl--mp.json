@@ -84,6 +84,15 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/build-and-test.yaml:33 at this commit: `runs-on: ubuntu-20.04` declares a runtime or runner label the reviewed rule github-actions.runner.ubuntu-20-04 covers. Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/build-and-test.yaml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 11 of .github/workflows/build-and-test.yaml reads os: [ubuntu-20.04, windows-2022, macos-latest]."
+      }
     }
   ]
 }

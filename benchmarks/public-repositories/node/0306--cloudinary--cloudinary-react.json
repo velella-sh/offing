@@ -68,6 +68,33 @@
         "url": "https://www.npmjs.com/package/eslint",
         "note": "At cf7b68bc3a71f3d94992a26fd557e3eaf3f89766, package.json:52 reads \"\\\"eslint\\\": \\\"^7.20.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
       }
+    },
+    {
+      "ruleId": "container.node.eol-21-and-older",
+      "path": ".travis.yml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 3 of .travis.yml reads - 14."
+      }
+    },
+    {
+      "ruleId": "container.node.eol-21-and-older",
+      "path": ".travis.yml",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 4 of .travis.yml reads - 12."
+      }
+    },
+    {
+      "ruleId": "container.node.eol-21-and-older",
+      "path": ".travis.yml",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 5 of .travis.yml reads - 10."
+      }
     }
   ]
 }

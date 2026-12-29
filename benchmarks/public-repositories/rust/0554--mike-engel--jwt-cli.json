@@ -75,6 +75,15 @@
         "kind": "maintainer-review",
         "note": "Reviewed line 35 of Cargo.toml at this commit: `tempdir = \"0.3.7\"`. The RustSec advisory database lists tempdir as unmaintained (https://rustsec.org/advisories/RUSTSEC-2018-0017.html)."
       }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".travis.yml",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 4 of .travis.yml reads dist: trusty."
+      }
     }
   ]
 }

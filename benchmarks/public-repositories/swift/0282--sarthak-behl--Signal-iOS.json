@@ -77,6 +77,33 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 287 of Gemfile.lock is `xcpretty-travis-formatter (1.0.1)`; the lockfile installs the `xcpretty-travis-formatter` gem, whose repository is archived."
       }
+    },
+    {
+      "ruleId": "github-actions.checkout.node20",
+      "path": ".github/actions/clone-everything/action.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 15 of .github/actions/clone-everything/action.yml reads uses: actions/checkout@v4."
+      }
+    },
+    {
+      "ruleId": "github-actions.checkout.node20",
+      "path": ".github/actions/clone-everything/action.yml",
+      "line": 31,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 31 of .github/actions/clone-everything/action.yml reads uses: actions/checkout@v4."
+      }
+    },
+    {
+      "ruleId": "github-actions.checkout.node20",
+      "path": ".github/actions/clone-everything/action.yml",
+      "line": 46,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 46 of .github/actions/clone-everything/action.yml reads uses: actions/checkout@v4."
+      }
     }
   ]
 }

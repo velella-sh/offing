@@ -243,6 +243,42 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At 3ffa9616868b80ac05ca377dcfffc007d645962c, infra/ml/playground/YOLOv5Face/yoloface_onnx.ipynb:1085 carries metadata.language_info.version `3.12.6`, the Python that last ran the notebook; this is inside the release line python.runtime.eol-3.12 covers (deadline 2028-10-31). Read from the pinned checkout, independently of Offing, by AI agent (Claude Code) on 2026-12-24."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15-intel",
+      "path": ".github/workflows/ente-cli-release.yml",
+      "line": 68,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 68 of .github/workflows/ente-cli-release.yml reads - { runner: macos-15-intel, target: x86_64-apple-darwin, suffix: macos-amd64.tar.gz }."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/auth-build.yml",
+      "line": 574,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 574 of .github/workflows/auth-build.yml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/auth-build.yml",
+      "line": 222,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 222 of .github/workflows/auth-build.yml reads runs-on: ubuntu-22.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/ensu-build.yml",
+      "line": 107,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 107 of .github/workflows/ensu-build.yml reads - os: ubuntu-22.04."
+      }
     }
   ]
 }

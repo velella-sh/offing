@@ -103,6 +103,51 @@
         "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
         "note": "At 273de94a11753a2cde8848e9a421457f07bce862, .github/workflows/ci.yml:155 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/cd.yml",
+      "line": 26,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 26 of .github/workflows/cd.yml reads runs-on: ubuntu-22.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/release.yml",
+      "line": 173,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 173 of .github/workflows/release.yml reads runs-on: \"ubuntu-22.04\"."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/release.yml",
+      "line": 224,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 224 of .github/workflows/release.yml reads runs-on: \"ubuntu-22.04\"."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/release.yml",
+      "line": 297,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 297 of .github/workflows/release.yml reads runs-on: \"ubuntu-22.04\"."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/release.yml",
+      "line": 50,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 50 of .github/workflows/release.yml reads runs-on: \"ubuntu-22.04\"."
+      }
     }
   ]
 }

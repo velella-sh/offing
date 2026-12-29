@@ -965,6 +965,222 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 61 of .github/workflows/ruby-cumo-integration.yml is `ruby-version: \"3.3\"`; it pins the runtime version that the workflow's setup step installs, and the rule covers that version."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/apple-integration.yml",
+      "line": 129,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 129 of .github/workflows/apple-integration.yml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/apple-integration.yml",
+      "line": 43,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 43 of .github/workflows/apple-integration.yml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/apple-integration.yml",
+      "line": 81,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 81 of .github/workflows/apple-integration.yml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/build-and-test.yml",
+      "line": 99,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 99 of .github/workflows/build-and-test.yml reads os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15]."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/convertmodel-ep-placement.yml",
+      "line": 68,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 68 of .github/workflows/convertmodel-ep-placement.yml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/convertmodel-ep-placement.yml",
+      "line": 87,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 87 of .github/workflows/convertmodel-ep-placement.yml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/convertmodel-webgpu-demo.yml",
+      "line": 109,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 109 of .github/workflows/convertmodel-webgpu-demo.yml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/convertmodel-webgpu-demo.yml",
+      "line": 131,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 131 of .github/workflows/convertmodel-webgpu-demo.yml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/convertmodel-webgpu-demo.yml",
+      "line": 156,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 156 of .github/workflows/convertmodel-webgpu-demo.yml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/convertmodel-webgpu-demo.yml",
+      "line": 86,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 86 of .github/workflows/convertmodel-webgpu-demo.yml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/convertmodel-webgpu-kernel-dispatcher.yml",
+      "line": 284,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 284 of .github/workflows/convertmodel-webgpu-kernel-dispatcher.yml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/convertmodel-webgpu-kernel-dispatcher.yml",
+      "line": 303,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 303 of .github/workflows/convertmodel-webgpu-kernel-dispatcher.yml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/convertmodel-webgpu-kernel-dispatcher.yml",
+      "line": 322,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 322 of .github/workflows/convertmodel-webgpu-kernel-dispatcher.yml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/convertmodel-webgpu-kernel-dispatcher.yml",
+      "line": 341,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 341 of .github/workflows/convertmodel-webgpu-kernel-dispatcher.yml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/convertmodel-webgpu-kernel-dispatcher.yml",
+      "line": 362,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 362 of .github/workflows/convertmodel-webgpu-kernel-dispatcher.yml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/convertmodel-webgpu-kernel-dispatcher.yml",
+      "line": 381,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 381 of .github/workflows/convertmodel-webgpu-kernel-dispatcher.yml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/convertmodel-webgpu-kernel-dispatcher.yml",
+      "line": 416,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 416 of .github/workflows/convertmodel-webgpu-kernel-dispatcher.yml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/convertmodel-webgpu-kernel-dispatcher.yml",
+      "line": 435,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 435 of .github/workflows/convertmodel-webgpu-kernel-dispatcher.yml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/coreml-integration.yml",
+      "line": 132,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 132 of .github/workflows/coreml-integration.yml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/coreml-integration.yml",
+      "line": 189,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 189 of .github/workflows/coreml-integration.yml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/coreml-integration.yml",
+      "line": 251,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 251 of .github/workflows/coreml-integration.yml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/coreml-integration.yml",
+      "line": 516,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 516 of .github/workflows/coreml-integration.yml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.11",
+      "path": ".github/workflows/build-and-test.yml",
+      "line": 314,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 314 of .github/workflows/build-and-test.yml reads - { py_ver: '3.11', abi3: '0', artifact: cp311 }   # version-specific (below abi3 floor)."
+      }
+    },
+    {
+      "ruleId": "python.runtime.eol-3.12",
+      "path": ".github/workflows/build-and-test.yml",
+      "line": 315,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 315 of .github/workflows/build-and-test.yml reads - { py_ver: '3.12', abi3: '1', artifact: abi3 }    # abi3: also serves 3.13+."
+      }
     }
   ]
 }

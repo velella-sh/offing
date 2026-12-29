@@ -49,6 +49,15 @@
         "url": "https://github.blog/changelog/2024-09-16-notice-of-upcoming-deprecations-and-changes-in-github-actions-services/",
         "note": "At 5558654eb9cf7f8aa68acda80088ac1dfbbc4e23, .github/workflows/auto_release.yml:17 reads `- uses: actions/cache@v2`. Retired actions/cache service (deadline 2025-03-01)."
       }
+    },
+    {
+      "ruleId": "github-actions.archived.marvinpinto.action-automatic-releases",
+      "path": ".github/workflows/auto_release.yml",
+      "line": 34,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 34 of .github/workflows/auto_release.yml reads uses: \"marvinpinto/action-automatic-releases@latest\"."
+      }
     }
   ]
 }

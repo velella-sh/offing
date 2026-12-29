@@ -3,5 +3,33 @@
   "commit": "231090bd690cd365a9486c17b00eec1e73ec37ec",
   "ecosystem": "ruby",
   "selection": "blind",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "container.ruby.eol-3.2-and-older",
+      "path": ".travis.yml",
+      "line": 2,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 2 of .travis.yml reads - 1.9.3."
+      }
+    },
+    {
+      "ruleId": "container.ruby.eol-3.2-and-older",
+      "path": ".travis.yml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 3 of .travis.yml reads - 2.0.0."
+      }
+    },
+    {
+      "ruleId": "container.ruby.eol-3.2-and-older",
+      "path": ".travis.yml",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 4 of .travis.yml reads - 2.1.4."
+      }
+    }
+  ]
 }

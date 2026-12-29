@@ -119,6 +119,24 @@
         "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.net.sdk.functions/index.json",
         "note": "At ef150e141a5a1db361e287db3d650099996b5aa4, Source/Microsoft.Teams.Apps.Timesheet.ReminderFunction/Microsoft.Teams.Apps.Timesheet.ReminderFunction.csproj:27 reads \"<PackageReference Include=\\\"Microsoft.NET.Sdk.Functions\\\" Version=\\\"3.0.11\\\" />\". Ebb 0.2.2: Microsoft.NET.Sdk.Functions is deprecated on NuGet."
       }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-entityframeworkcore.end-of-support-3.1",
+      "path": "Source/Microsoft.Teams.Apps.Timesheet.Common/Microsoft.Teams.Apps.Timesheet.Common.csproj",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 18 of Source/Microsoft.Teams.Apps.Timesheet.Common/Microsoft.Teams.Apps.Timesheet.Common.csproj reads <PackageReference Include=\"Microsoft.EntityFrameworkCore\" Version=\"3.1.12\" />."
+      }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-entityframeworkcore.end-of-support-3.1",
+      "path": "Source/Microsoft.Teams.Apps.Timesheet/Microsoft.Teams.Apps.Timesheet.csproj",
+      "line": 26,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 26 of Source/Microsoft.Teams.Apps.Timesheet/Microsoft.Teams.Apps.Timesheet.csproj reads <PackageReference Include=\"Microsoft.EntityFrameworkCore\" Version=\"3.1.12\" />."
+      }
     }
   ]
 }

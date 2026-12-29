@@ -494,6 +494,159 @@
         "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
         "note": "At 28058005d30294fa8466491c845875703009d67d, .github/workflows/Package.yml:346 reads `uses: actions/upload-artifact@v4`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-14",
+      "path": ".github/workflows/Release.yml",
+      "line": 80,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 80 of .github/workflows/Release.yml reads host: macos-14."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.23",
+      "path": ".github/workflows/Package.yml",
+      "line": 32,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 32 of .github/workflows/Package.yml reads go_version: '1.23'."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.23",
+      "path": ".github/workflows/Package.yml",
+      "line": 36,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 36 of .github/workflows/Package.yml reads go_version: '1.23'."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.23",
+      "path": ".github/workflows/Package.yml",
+      "line": 40,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 40 of .github/workflows/Package.yml reads go_version: '1.23'."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.23",
+      "path": ".github/workflows/Release.yml",
+      "line": 70,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 70 of .github/workflows/Release.yml reads go_version: '1.23'."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.23",
+      "path": ".github/workflows/Release.yml",
+      "line": 74,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 74 of .github/workflows/Release.yml reads go_version: '1.23'."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.23",
+      "path": ".github/workflows/Release.yml",
+      "line": 78,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 78 of .github/workflows/Release.yml reads go_version: '1.23'."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.24",
+      "path": ".github/workflows/Package.core.yml",
+      "line": 7,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 7 of .github/workflows/Package.core.yml reads GO_VERSION: \"1.24\"."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.24",
+      "path": ".github/workflows/Package.yml",
+      "line": 44,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 44 of .github/workflows/Package.yml reads go_version: '1.24'."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.24",
+      "path": ".github/workflows/Package.yml",
+      "line": 48,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 48 of .github/workflows/Package.yml reads go_version: '1.24'."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.24",
+      "path": ".github/workflows/Package.yml",
+      "line": 53,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 53 of .github/workflows/Package.yml reads go_version: '1.24'."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.24",
+      "path": ".github/workflows/Package.yml",
+      "line": 58,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 58 of .github/workflows/Package.yml reads go_version: '1.24'."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.24",
+      "path": ".github/workflows/Release.core.yml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 11 of .github/workflows/Release.core.yml reads GO_VERSION: \"1.24\"."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.24",
+      "path": ".github/workflows/Release.yml",
+      "line": 82,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 82 of .github/workflows/Release.yml reads go_version: '1.24'."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.24",
+      "path": ".github/workflows/Release.yml",
+      "line": 86,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 86 of .github/workflows/Release.yml reads go_version: '1.24'."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.24",
+      "path": ".github/workflows/Release.yml",
+      "line": 91,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 91 of .github/workflows/Release.yml reads go_version: '1.24'."
+      }
+    },
+    {
+      "ruleId": "go.runtime.end-of-support-1.24",
+      "path": ".github/workflows/Release.yml",
+      "line": 96,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 96 of .github/workflows/Release.yml reads go_version: '1.24'."
+      }
     }
   ]
 }

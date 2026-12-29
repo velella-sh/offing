@@ -75,6 +75,15 @@
         "kind": "maintainer-review",
         "note": "Read go.mod:5 at this commit: `toolchain go1.22.3`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "container.golang.eol-1.25-and-older",
+      "path": ".travis.yml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 3 of .travis.yml reads - 1.14.x."
+      }
     }
   ]
 }

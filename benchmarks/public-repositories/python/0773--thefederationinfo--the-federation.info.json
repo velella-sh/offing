@@ -116,6 +116,33 @@
         "url": "https://www.npmjs.com/package/vue",
         "note": "At 73d08e52c6f5b764fd04cd6f09624dc9fac727e1, package.json:21 reads \"\\\"vue\\\": \\\"^2.6.10\\\",\". Ebb 0.2.2: vue majors 2 are deprecated."
       }
+    },
+    {
+      "ruleId": "container.postgres.eol-14-and-older",
+      "path": ".woodpecker/main.yml",
+      "line": 9,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 9 of .woodpecker/main.yml reads image: docker.io/library/postgres:14."
+      }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".woodpecker/main.yml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 24 of .woodpecker/main.yml reads image: docker.io/library/python:3.9."
+      }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": ".woodpecker/main.yml",
+      "line": 35,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 35 of .woodpecker/main.yml reads image: docker.io/library/python:3.9."
+      }
     }
   ]
 }

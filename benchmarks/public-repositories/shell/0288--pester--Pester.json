@@ -40,6 +40,24 @@
         "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.testing.extensions.trxreport/index.json",
         "note": "At 98e56d65da1642a7158992b50ded240c42a3ac18, src/csharp/PesterTests/packages.lock.json:19 reads \"\\\"resolved\\\": \\\"2.2.3\\\",\". Ebb 0.2.2: Microsoft.Testing.Extensions.TrxReport is deprecated on NuGet."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-14",
+      "path": ".github/workflows/ci.yml",
+      "line": 253,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 253 of .github/workflows/ci.yml reads - { name: 'PS7 - macOS 14',         id: ps7-macos-14,        os: macos-14,       psexe: pwsh }."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/ci.yml",
+      "line": 251,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 251 of .github/workflows/ci.yml reads - { name: 'PS7 - Ubuntu 22.04',     id: ps7-ubuntu-2204,     os: ubuntu-22.04,   psexe: pwsh }."
+      }
     }
   ]
 }

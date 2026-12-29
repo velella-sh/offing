@@ -49,6 +49,24 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 22 of .github/workflows/ci.yaml is `PYTHON_VERSION: \"3.13\"`, an env value a setup step or job image reads."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-14",
+      "path": ".github/workflows/release-build.yaml",
+      "line": 270,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 270 of .github/workflows/release-build.yaml reads - os: macos-14."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-14",
+      "path": ".github/workflows/release-build.yaml",
+      "line": 306,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 306 of .github/workflows/release-build.yaml reads runs-on: macos-14."
+      }
     }
   ]
 }

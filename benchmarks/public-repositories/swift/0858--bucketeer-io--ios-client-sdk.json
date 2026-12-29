@@ -313,6 +313,123 @@
         "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
         "note": "At 2f6b1cd1884b2599cdf5559e51eb96848979fbde, .github/workflows/generate-xcode-project.yml:62 reads `uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2`. Unsupported actions/upload-artifact runtime (deadline 2026-09-23)."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15-xlarge",
+      "path": ".github/workflows/build-xcframework-scipio.yml",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 27 of .github/workflows/build-xcframework-scipio.yml reads runs-on: macos-15-xlarge."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15-xlarge",
+      "path": ".github/workflows/build.yml",
+      "line": 22,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 22 of .github/workflows/build.yml reads runs-on: macos-15-xlarge."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15-xlarge",
+      "path": ".github/workflows/build.yml",
+      "line": 42,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 42 of .github/workflows/build.yml reads runs-on: macos-15-xlarge."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15-xlarge",
+      "path": ".github/workflows/build.yml",
+      "line": 68,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 68 of .github/workflows/build.yml reads runs-on: macos-15-xlarge."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15-xlarge",
+      "path": ".github/workflows/e2e.yml",
+      "line": 20,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 20 of .github/workflows/e2e.yml reads runs-on: macos-15-xlarge."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15-xlarge",
+      "path": ".github/workflows/generate-xcode-project.yml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 11 of .github/workflows/generate-xcode-project.yml reads runs-on: macos-15-xlarge."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15-xlarge",
+      "path": ".github/workflows/publish-cocoapods.yml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 11 of .github/workflows/publish-cocoapods.yml reads runs-on: macos-15-xlarge."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15-xlarge",
+      "path": ".github/workflows/pull-request.yml",
+      "line": 112,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 112 of .github/workflows/pull-request.yml reads runs-on: macos-15-xlarge."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15-xlarge",
+      "path": ".github/workflows/pull-request.yml",
+      "line": 26,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 26 of .github/workflows/pull-request.yml reads runs-on: macos-15-xlarge."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15-xlarge",
+      "path": ".github/workflows/pull-request.yml",
+      "line": 58,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 58 of .github/workflows/pull-request.yml reads runs-on: macos-15-xlarge."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15-xlarge",
+      "path": ".github/workflows/pull-request.yml",
+      "line": 66,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 66 of .github/workflows/pull-request.yml reads runs-on: macos-15-xlarge."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15-xlarge",
+      "path": ".github/workflows/pull-request.yml",
+      "line": 86,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 86 of .github/workflows/pull-request.yml reads runs-on: macos-15-xlarge."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15-xlarge",
+      "path": ".github/workflows/upload-framework.yml",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 14 of .github/workflows/upload-framework.yml reads runs-on: macos-15-xlarge."
+      }
     }
   ]
 }

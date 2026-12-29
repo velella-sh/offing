@@ -81,6 +81,42 @@
         "url": "https://www.debian.org/releases/bookworm/",
         "note": "At ad4f2dd5060ebf0154dda95b0867ed2f5a2f608a, assets/templates/web-wasm-workspace/Dockerfile.j2:24 reads `FROM debian:bookworm-slim`. Debian 12 image long-term support ends on June 30, 2028 (deadline 2028-06-30)."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/release.yml",
+      "line": 173,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 173 of .github/workflows/release.yml reads runs-on: \"ubuntu-22.04\"."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/release.yml",
+      "line": 224,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 224 of .github/workflows/release.yml reads runs-on: \"ubuntu-22.04\"."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/release.yml",
+      "line": 289,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 289 of .github/workflows/release.yml reads runs-on: \"ubuntu-22.04\"."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/release.yml",
+      "line": 50,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 50 of .github/workflows/release.yml reads runs-on: \"ubuntu-22.04\"."
+      }
     }
   ]
 }

@@ -120,6 +120,24 @@
         "kind": "maintainer-review",
         "note": "The pinned asdf nodejs entry names 20.19.0 at .tool-versions line 1."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/ci-macos.yml",
+      "line": 36,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 36 of .github/workflows/ci-macos.yml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/release.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 18 of .github/workflows/release.yml reads runs-on: macos-15."
+      }
     }
   ]
 }

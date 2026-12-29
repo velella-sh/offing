@@ -58,6 +58,24 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/phpstan.yml:21 at this commit: `php-version: '8.2'`; the setup action installs this version, which is in the rule's affected range."
       }
+    },
+    {
+      "ruleId": "github-actions.git-auto-commit-action.node20",
+      "path": ".github/workflows/fix-php-code-style-issues.yml",
+      "line": 26,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 26 of .github/workflows/fix-php-code-style-issues.yml reads uses: stefanzweifel/git-auto-commit-action@v6."
+      }
+    },
+    {
+      "ruleId": "github-actions.git-auto-commit-action.node20",
+      "path": ".github/workflows/update-changelog.yml",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 28 of .github/workflows/update-changelog.yml reads uses: stefanzweifel/git-auto-commit-action@v6."
+      }
     }
   ]
 }

@@ -21,6 +21,24 @@
         "kind": "maintainer-review",
         "note": "Read doc/.ruby-version:1 at this commit: `2.7.7`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/build.yml",
+      "line": 83,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 83 of .github/workflows/build.yml reads - os: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/build.yml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 24 of .github/workflows/build.yml reads - ubuntu-22.04."
+      }
     }
   ]
 }

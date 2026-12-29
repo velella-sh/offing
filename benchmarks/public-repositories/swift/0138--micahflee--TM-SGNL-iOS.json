@@ -58,6 +58,60 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 288 of Gemfile.lock is `xcpretty-travis-formatter (1.0.1)`; the lockfile installs the `xcpretty-travis-formatter` gem, whose repository is archived."
       }
+    },
+    {
+      "ruleId": "github-actions.checkout.node20",
+      "path": ".github/actions/clone-everything/action.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 15 of .github/actions/clone-everything/action.yml reads uses: actions/checkout@v4."
+      }
+    },
+    {
+      "ruleId": "github-actions.checkout.node20",
+      "path": ".github/actions/clone-everything/action.yml",
+      "line": 31,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 31 of .github/actions/clone-everything/action.yml reads uses: actions/checkout@v4."
+      }
+    },
+    {
+      "ruleId": "github-actions.checkout.node20",
+      "path": ".github/actions/clone-everything/action.yml",
+      "line": 46,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 46 of .github/actions/clone-everything/action.yml reads uses: actions/checkout@v4."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15-xlarge",
+      "path": ".github/workflows/main.yml",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 27 of .github/workflows/main.yml reads runs-on: macos-15-xlarge."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/main.yml",
+      "line": 101,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 101 of .github/workflows/main.yml reads runs-on: macos-15."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.macos-15",
+      "path": ".github/workflows/main.yml",
+      "line": 83,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 83 of .github/workflows/main.yml reads runs-on: macos-15."
+      }
     }
   ]
 }

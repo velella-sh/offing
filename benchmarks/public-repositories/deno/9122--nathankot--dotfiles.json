@@ -43,6 +43,15 @@
         "url": "https://www.ruby-lang.org/en/downloads/branches/",
         "note": "Reviewed at this commit: line 3 of home/.tool-versions reads `ruby 3.1.2`. Ruby 3.1 is end-of-life (https://www.ruby-lang.org/en/downloads/branches/)."
       }
+    },
+    {
+      "ruleId": "python.package.ansible-core-2.13.eol",
+      "path": "requirements.txt",
+      "line": 1,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 1 of requirements.txt reads ansible-core==2.13.1."
+      }
     }
   ]
 }

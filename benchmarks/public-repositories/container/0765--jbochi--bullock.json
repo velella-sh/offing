@@ -57,6 +57,15 @@
         "kind": "maintainer-review",
         "note": "Read Dockerfile-3.7:1 at this commit: `FROM python:3.7-alpine`: the image tag is at or below the bound of rule container.python.eol-3.10-and-older."
       }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".travis.yml",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 5 of .travis.yml reads dist: trusty."
+      }
     }
   ]
 }

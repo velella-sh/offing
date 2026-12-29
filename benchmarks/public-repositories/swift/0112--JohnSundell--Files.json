@@ -3,5 +3,15 @@
   "commit": "e85f2b4a8dfa0f242889f45236f3867d16e40480",
   "ecosystem": "swift",
   "selection": "targeted",
-  "expected": []
+  "expected": [
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".travis.yml",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 4 of .travis.yml reads dist: trusty."
+      }
+    }
+  ]
 }

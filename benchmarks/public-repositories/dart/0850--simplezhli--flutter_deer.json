@@ -48,6 +48,15 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 14 of .github/workflows/flutter-web-deploy.yml reads `- uses: actions/checkout@v2.3.1`. The cited workflow pin is below the supported major for that Action under Offing's reviewed GitHub Actions lifecycle rules."
       }
+    },
+    {
+      "ruleId": "github-actions.github-pages-deploy-action.node20",
+      "path": ".github/workflows/flutter-web-deploy.yml",
+      "line": 26,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 26 of .github/workflows/flutter-web-deploy.yml reads uses: JamesIves/github-pages-deploy-action@4.0.0. The action itself declares node12, not node20."
+      }
     }
   ]
 }

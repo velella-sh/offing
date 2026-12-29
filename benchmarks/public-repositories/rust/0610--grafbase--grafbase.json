@@ -532,6 +532,51 @@
         "url": "https://www.postgresql.org/support/versioning/",
         "note": "At b8223903090f38b50d74c6678656d90d4e8dadb7, examples/postgres-extension/compose.yaml:3 reads \"image: postgres:18\". Ebb 0.2.2: PostgreSQL 18 reaches end of life on 2030-11-14 (deadline 2030-11-14)."
       }
+    },
+    {
+      "ruleId": "github-actions.paths-filter.node20",
+      "path": ".github/workflows/binaries.yml",
+      "line": 43,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 43 of .github/workflows/binaries.yml reads uses: dorny/paths-filter@de90cc6fb38fc0963ad72b210f1f284cd68cea36 # v3."
+      }
+    },
+    {
+      "ruleId": "github-actions.paths-filter.node20",
+      "path": ".github/workflows/build-gateway-chart.yml",
+      "line": 27,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 27 of .github/workflows/build-gateway-chart.yml reads - uses: dorny/paths-filter@de90cc6fb38fc0963ad72b210f1f284cd68cea36 # v3."
+      }
+    },
+    {
+      "ruleId": "github-actions.paths-filter.node20",
+      "path": ".github/workflows/cargo-hakari.yml",
+      "line": 21,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 21 of .github/workflows/cargo-hakari.yml reads uses: dorny/paths-filter@de90cc6fb38fc0963ad72b210f1f284cd68cea36 # v3."
+      }
+    },
+    {
+      "ruleId": "github-actions.paths-filter.node20",
+      "path": ".github/workflows/federation-audit.yml",
+      "line": 46,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 46 of .github/workflows/federation-audit.yml reads uses: dorny/paths-filter@de90cc6fb38fc0963ad72b210f1f284cd68cea36 # v3."
+      }
+    },
+    {
+      "ruleId": "github-actions.paths-filter.node20",
+      "path": ".github/workflows/rust-prs.yml",
+      "line": 59,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 59 of .github/workflows/rust-prs.yml reads uses: dorny/paths-filter@de90cc6fb38fc0963ad72b210f1f284cd68cea36 # v3."
+      }
     }
   ]
 }

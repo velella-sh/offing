@@ -401,6 +401,15 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 29 of .github/workflows/ci.yml is `python-version: 3.8`, a matrix value a setup step or job image reads."
       }
+    },
+    {
+      "ruleId": "github-actions.setup-gcloud.node20",
+      "path": ".github/workflows/ci.yml",
+      "line": 84,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 84 of .github/workflows/ci.yml reads uses: google-github-actions/setup-gcloud@v0. The action itself declares node16, not node20."
+      }
     }
   ]
 }

@@ -90,6 +90,24 @@
         "url": "https://www.npmjs.com/package/eslint",
         "note": "At 89b0d20655ca521e55ae65097c2da4285c87a403, package.json:57 reads \"\\\"eslint\\\": \\\"^9.25.1\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/docker-publish.yml",
+      "line": 28,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 28 of .github/workflows/docker-publish.yml reads runs-on: ubuntu-22.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/lint.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 15 of .github/workflows/lint.yml reads runs-on: ubuntu-22.04."
+      }
     }
   ]
 }

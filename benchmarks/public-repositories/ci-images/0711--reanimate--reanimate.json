@@ -57,6 +57,15 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/playground.yml:23 at this commit: `uses: actions/cache@v3.0.11` is a `uses:` declaration of cache; the pinned ref is in the rule's affected range."
       }
+    },
+    {
+      "ruleId": "github-actions.github-pages-deploy-action.node20",
+      "path": ".github/workflows/gh-pages.yml",
+      "line": 105,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 105 of .github/workflows/gh-pages.yml reads uses: JamesIves/github-pages-deploy-action@v4.4.0. The action itself declares node12, not node20."
+      }
     }
   ]
 }

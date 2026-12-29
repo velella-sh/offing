@@ -30,6 +30,60 @@
         "kind": "maintainer-review",
         "note": "Reviewed line 3 of go.mod at this commit: `go 1.13`. Go supports only its two newest release lines (https://go.dev/doc/devel/release#policy); the declared 1.13 line is older than both and receives no security fixes."
       }
+    },
+    {
+      "ruleId": "container.golang.eol-1.25-and-older",
+      "path": ".travis.yml",
+      "line": 15,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 15 of .travis.yml reads - 1.19.x."
+      }
+    },
+    {
+      "ruleId": "container.golang.eol-1.25-and-older",
+      "path": ".travis.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 16 of .travis.yml reads - 1.18.x."
+      }
+    },
+    {
+      "ruleId": "container.golang.eol-1.25-and-older",
+      "path": ".travis.yml",
+      "line": 17,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 17 of .travis.yml reads - 1.17.x."
+      }
+    },
+    {
+      "ruleId": "container.golang.eol-1.25-and-older",
+      "path": ".travis.yml",
+      "line": 18,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 18 of .travis.yml reads - 1.16.x."
+      }
+    },
+    {
+      "ruleId": "container.golang.eol-1.25-and-older",
+      "path": ".travis.yml",
+      "line": 19,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 19 of .travis.yml reads - 1.15.x."
+      }
+    },
+    {
+      "ruleId": "container.golang.eol-1.25-and-older",
+      "path": ".travis.yml",
+      "line": 20,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 20 of .travis.yml reads - 1.14.x."
+      }
     }
   ]
 }

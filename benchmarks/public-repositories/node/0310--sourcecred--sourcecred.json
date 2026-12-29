@@ -153,6 +153,15 @@
         "url": "https://nodejs.org/en/about/eol",
         "note": "Reviewed at this commit: line 11 of .circleci/config.yml declares `image: circleci/node:12`, a release the reviewed rule container.node.eol-21-and-older covers (https://nodejs.org/en/about/eol). Checked by AI agent (Claude Code) on 2026-12-28 against the file and the rule; the vendor page was not re-read."
       }
+    },
+    {
+      "ruleId": "github-actions.github-pages-deploy-action.node20",
+      "path": ".github/workflows/generate-docs.yml",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 23 of .github/workflows/generate-docs.yml reads uses: JamesIves/github-pages-deploy-action@4.1.4. The action itself declares node12, not node20."
+      }
     }
   ]
 }

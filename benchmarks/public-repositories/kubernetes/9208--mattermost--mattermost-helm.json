@@ -57,6 +57,24 @@
         "kind": "maintainer-review",
         "note": "Read charts/mattermost-team-edition/Chart.yaml:17 at this commit: `- name: mysql`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/pull-request.yml",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 12 of .github/workflows/pull-request.yml reads runs-on: ubuntu-22.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/pull-request.yml",
+      "line": 24,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 24 of .github/workflows/pull-request.yml reads runs-on: ubuntu-22.04."
+      }
     }
   ]
 }

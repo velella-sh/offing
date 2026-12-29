@@ -86,6 +86,15 @@
         "url": "https://www.npmjs.com/package/eslint",
         "note": "At a2f7be59eb3f118d0ff47d06c29e11e9f27115bf, package.json:77 reads \"\\\"eslint\\\": \\\"^9.35.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
       }
+    },
+    {
+      "ruleId": "github-actions.setup-node.node20",
+      "path": ".github/actions/setup/action.yml",
+      "line": 8,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 8 of .github/actions/setup/action.yml reads uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0."
+      }
     }
   ]
 }

@@ -93,6 +93,15 @@
         "note": "Dockerfile:5. RUBY_VERSION=3.2.2 supplies the ruby:3.2.2-slim base.",
         "url": "https://github.com/stadacone/orenda/blob/feaa6ce97ecebc1bde639624391c2d70e524c680/Dockerfile#L4-L5"
       }
+    },
+    {
+      "ruleId": "ruby.framework.rails.rails.7.1.support",
+      "path": "Gemfile.lock",
+      "line": 229,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 229 of Gemfile.lock reads rails (7.1.1)."
+      }
     }
   ]
 }

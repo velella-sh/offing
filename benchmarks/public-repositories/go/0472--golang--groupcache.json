@@ -21,6 +21,42 @@
         "kind": "maintainer-review",
         "note": "Reviewed line 5 of go.mod at this commit: `require github.com/golang/protobuf v1.5.4`. The module page at https://pkg.go.dev/github.com/golang/protobuf marks github.com/golang/protobuf deprecated in favour of google.golang.org/protobuf, which is why the require line is retired."
       }
+    },
+    {
+      "ruleId": "container.golang.eol-1.25-and-older",
+      "path": ".travis.yml",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 12 of .travis.yml reads - 1.9.x."
+      }
+    },
+    {
+      "ruleId": "container.golang.eol-1.25-and-older",
+      "path": ".travis.yml",
+      "line": 13,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 13 of .travis.yml reads - 1.10.x."
+      }
+    },
+    {
+      "ruleId": "container.golang.eol-1.25-and-older",
+      "path": ".travis.yml",
+      "line": 14,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 14 of .travis.yml reads - 1.11.x."
+      }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".travis.yml",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 5 of .travis.yml reads dist: trusty."
+      }
     }
   ]
 }

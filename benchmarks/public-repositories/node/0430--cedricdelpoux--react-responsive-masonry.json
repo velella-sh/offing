@@ -22,6 +22,15 @@
         "url": "https://www.npmjs.com/package/eslint",
         "note": "At 9c24809d900568d731a4c574154f8a033dda3b98, package.json:54 reads \"\\\"eslint\\\": \\\"^8.2.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
       }
+    },
+    {
+      "ruleId": "container.node.eol-21-and-older",
+      "path": ".travis.yml",
+      "line": 4,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 4 of .travis.yml reads node_js: 13."
+      }
     }
   ]
 }

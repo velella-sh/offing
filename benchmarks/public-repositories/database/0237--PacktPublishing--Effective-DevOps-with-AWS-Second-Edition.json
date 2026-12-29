@@ -120,6 +120,60 @@
         "kind": "maintainer-review",
         "note": "Read Chapter08/outputs.tf:3 at this commit: `output \"alb_url\" { value = \"${module.webapp-playground.dns_name}\"}`; the declaration matches the rule's affected range."
       }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": "Chapter03/ansible/roles/helloworld/.travis.yml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 3 of Chapter03/ansible/roles/helloworld/.travis.yml reads python: \"2.7\"."
+      }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": "Chapter03/ansible/roles/nodejs/.travis.yml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 3 of Chapter03/ansible/roles/nodejs/.travis.yml reads python: \"2.7\"."
+      }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": "Chapter05/ansible/roles/codedeploy/.travis.yml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 3 of Chapter05/ansible/roles/codedeploy/.travis.yml reads python: \"2.7\"."
+      }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": "Chapter05/ansible/roles/helloworld/.travis.yml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 3 of Chapter05/ansible/roles/helloworld/.travis.yml reads python: \"2.7\"."
+      }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": "Chapter05/ansible/roles/jenkins/.travis.yml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 3 of Chapter05/ansible/roles/jenkins/.travis.yml reads python: \"2.7\"."
+      }
+    },
+    {
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": "Chapter05/ansible/roles/nodejs/.travis.yml",
+      "line": 3,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 3 of Chapter05/ansible/roles/nodejs/.travis.yml reads python: \"2.7\"."
+      }
     }
   ]
 }

@@ -271,6 +271,15 @@
         "url": "https://www.nuget.org/packages/xunit",
         "note": "At 88a6784662a5a4d68268dc72cfd8a4245f0e1b22, src/NetLearner.SharedLib.Tests/NetLearner.SharedLib.Tests.csproj:12 reads \"<PackageReference Include=\\\"xunit\\\" Version=\\\"2.4.0\\\" />\". Ebb 0.2.2: xunit is deprecated on NuGet."
       }
+    },
+    {
+      "ruleId": "dotnet.package.microsoft-entityframeworkcore.end-of-support-3.1",
+      "path": "src/NetLearner.SharedLib/NetLearner.SharedLib.csproj",
+      "line": 9,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 9 of src/NetLearner.SharedLib/NetLearner.SharedLib.csproj reads <PackageReference Include=\"Microsoft.EntityFrameworkCore\" Version=\"3.1.0\" />."
+      }
     }
   ]
 }

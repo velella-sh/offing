@@ -112,6 +112,24 @@
         "kind": "maintainer-review",
         "note": "The pinned asdf nodejs entry names 16.20.2 at .tool-versions line 3."
       }
+    },
+    {
+      "ruleId": "github-actions.cache.node20",
+      "path": ".github/actions/setup_elixir/action.yml",
+      "line": 11,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 11 of .github/actions/setup_elixir/action.yml reads - uses: actions/cache@v4."
+      }
+    },
+    {
+      "ruleId": "github-actions.cache.node20",
+      "path": ".github/actions/setup_elixir/action.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 16 of .github/actions/setup_elixir/action.yml reads - uses: actions/cache@v4."
+      }
     }
   ]
 }

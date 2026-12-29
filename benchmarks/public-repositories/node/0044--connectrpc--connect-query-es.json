@@ -69,6 +69,24 @@
         "url": "https://www.npmjs.com/package/eslint",
         "note": "At 584732abf870b5561ba50052d02caf0c85635204, package.json:36 reads \"\\\"eslint\\\": \\\"8.57.0\\\",\". Ebb 0.2.2: eslint majors 0–9 are deprecated."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/ci.yaml",
+      "line": 20,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 20 of .github/workflows/ci.yaml reads runs-on: ubuntu-22.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/ci.yaml",
+      "line": 53,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 53 of .github/workflows/ci.yaml reads runs-on: ubuntu-22.04."
+      }
     }
   ]
 }

@@ -57,6 +57,15 @@
         "kind": "maintainer-review",
         "note": "Read .travis.yml:10 at this commit: `- 17`; the declaration matches the rule."
       }
+    },
+    {
+      "ruleId": "npm.framework.electron.electron.13.support",
+      "path": "package.json",
+      "line": 61,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 61 of package.json reads \"electron\": \"^13.6.9\",."
+      }
     }
   ]
 }

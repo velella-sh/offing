@@ -102,6 +102,15 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 29 of .github/workflows/ci.yml is `- python-version: \"3.7\"`, a matrix value a setup step or job image reads."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/ci.yml",
+      "line": 23,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 23 of .github/workflows/ci.yml reads runs-on: ubuntu-22.04."
+      }
     }
   ]
 }

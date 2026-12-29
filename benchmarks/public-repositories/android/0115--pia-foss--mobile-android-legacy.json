@@ -102,6 +102,33 @@
         "kind": "maintainer-review",
         "note": "Reviewed at this commit: line 3 of app/tools/libwg-go/go.mod reads `go 1.18`. The cited Go declaration matches a reviewed end-of-life rule."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/build-playstore-android.yaml",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 5 of .github/workflows/build-playstore-android.yaml reads runs-on: ubuntu-22.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/build-web-android.yaml",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 5 of .github/workflows/build-web-android.yaml reads runs-on: ubuntu-22.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-22-04",
+      "path": ".github/workflows/test-android.yaml",
+      "line": 5,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 5 of .github/workflows/test-android.yaml reads runs-on: ubuntu-22.04."
+      }
     }
   ]
 }

@@ -54,7 +54,8 @@ jobs:
         run: |
           set -euo pipefail
           dir="$RUNNER_TEMP/offing-local-first-fix"
-          node .github/scripts/install-published.ts "$VERSION" "$dir"
+          ebb="$(node -p "require('./package-lock.json').packages['node_modules/@velella/ebb'].version")"
+          node .github/scripts/install-published.ts "$VERSION" "$dir" "$ebb"
           cli="$dir/node_modules/@velella/offing/dist/src/cli.js"
           test "$(node "$cli" --version)" = "$VERSION"
           # shellcheck disable=SC2016

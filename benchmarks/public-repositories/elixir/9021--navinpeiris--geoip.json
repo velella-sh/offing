@@ -117,6 +117,15 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/ci.yml:50 at this commit: `elixir: [\"1.15\", \"1.14\", \"1.13\", \"1.12\"]`; the setup action installs this version, which is in the rule's affected range."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/ci.yml",
+      "line": 20,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 20 of .github/workflows/ci.yml reads os: [\"ubuntu-20.04\"]."
+      }
     }
   ]
 }

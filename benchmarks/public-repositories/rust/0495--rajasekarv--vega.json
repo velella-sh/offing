@@ -30,6 +30,15 @@
         "kind": "maintainer-review",
         "note": "Reviewed line 39 of docker/Dockerfile at this commit: `FROM ubuntu:18.04`. The vendor lifecycle record Ubuntu release cycle (https://ubuntu.com/about/release-cycle) lists this image release line as end-of-life."
       }
+    },
+    {
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": ".travis.yml",
+      "line": 2,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 2 of .travis.yml reads dist: xenial."
+      }
     }
   ]
 }

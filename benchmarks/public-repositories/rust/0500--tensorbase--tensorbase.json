@@ -98,6 +98,15 @@
         "url": "https://rustsec.org/advisories/RUSTSEC-2024-0436.html",
         "note": "At 7b071a88a175da64e5c8cca7f1710940fe9b75ab, crates/tests_integ/Cargo.toml:20 declares `paste = \"1.0.1\"` under `[dev-dependencies]`. RustSec RUSTSEC-2024-0436 lists paste as unmaintained."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/base_integ_sanity_checks.yml",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 16 of .github/workflows/base_integ_sanity_checks.yml reads runs-on: ubuntu-20.04."
+      }
     }
   ]
 }

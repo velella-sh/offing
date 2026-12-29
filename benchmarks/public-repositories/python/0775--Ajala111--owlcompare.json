@@ -151,6 +151,33 @@
         "url": "https://devguide.python.org/versions/",
         "note": "At ab1a8f6bda61b2df18deecd0e0b9138b52ee7b9a, .github/workflows/release.yml:44 reads `python-version: \"3.12\"`. Python 3.12 reaches end-of-life in October 2028 (deadline 2028-10-31)."
       }
+    },
+    {
+      "ruleId": "github-actions.github-script.node20",
+      "path": "action.yml",
+      "line": 412,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 412 of action.yml reads uses: actions/github-script@v7."
+      }
+    },
+    {
+      "ruleId": "github-actions.setup-python.node20",
+      "path": "action.yml",
+      "line": 116,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 116 of action.yml reads uses: actions/setup-python@v5."
+      }
+    },
+    {
+      "ruleId": "github-actions.upload-artifact.node20",
+      "path": "action.yml",
+      "line": 398,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 398 of action.yml reads uses: actions/upload-artifact@v4."
+      }
     }
   ]
 }

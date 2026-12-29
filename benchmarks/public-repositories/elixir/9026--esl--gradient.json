@@ -79,6 +79,24 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/build-and-test.yml:18 at this commit: `otp: [\"23.3.4.15\", \"24.3.4.2\", \"25.0.3\"]`; the setup action installs this version, which is in the rule's affected range."
       }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/build-and-test-asdf.yml",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 12 of .github/workflows/build-and-test-asdf.yml reads runs-on: ubuntu-20.04."
+      }
+    },
+    {
+      "ruleId": "github-actions.runner.ubuntu-20-04",
+      "path": ".github/workflows/build-and-test.yml",
+      "line": 12,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 12 of .github/workflows/build-and-test.yml reads runs-on: ubuntu-20.04."
+      }
     }
   ]
 }

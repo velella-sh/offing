@@ -113,7 +113,10 @@ export interface Finding {
   severity: Severity;
   confidence: Confidence;
   location: SourceLocation;
-  /** For a package that is pulled in rather than declared: the shortest chain from a declared dependency to it. */
+  /**
+   * The chain to a finding: from a declared dependency to a pulled-in one, or from a workflow to the local file it
+   * calls. Use `isPulledIn` to tell them apart.
+   */
   dependencyPath?: string[];
   replacement?: string;
   requires?: ReplacementRequirements;
@@ -335,4 +338,11 @@ export function riskScore(
     advisories: Math.min(RISK_SCORE_CAPS.advisories, inputs.advisories * 5),
   };
   return { score: points.endOfLife + points.usage + points.advisories, inputs, points };
+}
+
+/** True when a dependency or action pulls the finding in; a chain of local CI files still ends at a declared line. */
+export function isPulledIn({ dependencyPath }: { dependencyPath?: string[] }): boolean {
+  if (dependencyPath === undefined) return false;
+  const [start = "", ...calls] = dependencyPath;
+  return !/\.ya?ml$/.test(start) || !calls.every((call) => /^[.$]\//.test(call));
 }
