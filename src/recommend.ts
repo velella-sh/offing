@@ -1,4 +1,4 @@
-import { releaseStart, runtimeSchedule } from "./runtime-lines.js";
+import { runtimeSchedule } from "./runtime-lines.js";
 import type { RuntimeLine, RuntimeSchedule, RuntimeScheduleKey } from "./runtime-lines.js";
 import type { EvidenceSource } from "./domain.js";
 import { OffingError } from "./offing-error.js";
@@ -195,7 +195,6 @@ function scheduleCandidate(line: RuntimeLine, findings: readonly LookupFinding[]
 function classifyFindings(
   findings: readonly LookupFinding[],
   query: RecommendResult["query"],
-  key: RuntimeScheduleKey | undefined,
   thresholdDay: number,
   schedule: RuntimeSchedule | undefined,
   qualifyingLines: ReadonlySet<string>,
@@ -205,8 +204,7 @@ function classifyFindings(
   const avoid: AvoidedLine[] = [];
   for (const finding of findings) {
     const candidate = toCandidate(finding);
-    const start = finding.releaseDate ?? (candidate && key ? releaseStart(key, candidate.line) : undefined);
-    if (start && start > query.asOf) continue;
+    if (finding.releaseDate && finding.releaseDate > query.asOf) continue;
     if (candidate && qualifyingLines.has(candidate.line)) continue;
     if (!schedule && candidate !== undefined && dayNumber(candidate.endDate) >= thresholdDay)
       qualifying.push(candidate);
@@ -215,14 +213,8 @@ function classifyFindings(
   return { qualifying, avoid };
 }
 
-function classify(
-  findings: readonly LookupFinding[],
-  query: RecommendResult["query"],
-  purl: string,
-  schedule?: RuntimeSchedule,
-) {
+function classify(findings: readonly LookupFinding[], query: RecommendResult["query"], schedule?: RuntimeSchedule) {
   const thresholdDay = dayNumber(query.asOf) + query.minimumSupportDays;
-  const key = scheduleKey(purl);
   const scheduled =
     schedule?.lines
       .filter((line) => line.end !== undefined && dayNumber(line.end) >= thresholdDay)
@@ -230,7 +222,6 @@ function classify(
   const fromFindings = classifyFindings(
     findings,
     query,
-    key,
     thresholdDay,
     schedule,
     new Set(scheduled.map((candidate) => candidate.line)),
@@ -263,7 +254,7 @@ export async function recommendVersion(input: RecommendInput): Promise<Recommend
 
   const key = scheduleKey(purl);
   const schedule = key === undefined ? undefined : await runtimeSchedule(key, query.asOf);
-  const { qualifying, avoid } = classify(lookup.findings, query, purl, schedule);
+  const { qualifying, avoid } = classify(lookup.findings, query, schedule);
   const [best, ...others] = qualifying;
   const pick = best === undefined ? {} : { recommended: best.line, supportedUntil: best.endDate };
   const status: RecommendStatus = best === undefined ? "no-qualifying-line" : "recommended";
