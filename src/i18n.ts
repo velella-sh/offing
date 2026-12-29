@@ -1,10 +1,13 @@
 // CLI message catalog. The English sentence is the key, so an untranslated message falls back to English.
+import { COMMAND_MESSAGES } from "./i18n/commands.js";
+import { DOCTOR_MESSAGES } from "./i18n/doctor.js";
 import { HELP } from "./i18n/help.js";
 import { MESSAGES } from "./i18n/messages.js";
+import { SETUP_MESSAGES } from "./i18n/setup.js";
 
 export type Catalog = Readonly<Record<string, string>>;
 
-const entries = Object.entries({ ...HELP, ...MESSAGES });
+const entries = Object.entries({ ...HELP, ...MESSAGES, ...COMMAND_MESSAGES, ...SETUP_MESSAGES, ...DOCTOR_MESSAGES });
 const column = (index: 0 | 1 | 2 | 3 | 4): Catalog =>
   Object.fromEntries(entries.map(([message, translations]) => [message, translations[index]]));
 
@@ -43,7 +46,18 @@ export function takeLanguageFlag(args: readonly string[], limit: number): { args
 }
 
 /** Commands whose human output is translated. Everything else stays English: agents and files read it. */
-const TRANSLATED_COMMANDS = new Set(["scan", "explain"]);
+const TRANSLATED_COMMANDS = new Set([
+  "scan",
+  "explain",
+  "init",
+  "setup",
+  "doctor",
+  "watch",
+  "plan",
+  "fleet",
+  "receipt",
+  "fix",
+]);
 
 /** True when the invocation prints for a person: never for `--json` or another `--format`. */
 export function isTranslatable(args: readonly string[], known: boolean): boolean {

@@ -11,6 +11,7 @@ import { renderReceiptMarkdown } from "../receipt-markdown.js";
 import { buildVerifyResult, identifyScan, isGitCommit } from "../verify-result.js";
 import { afterGates, repositoryPhase, type Gated } from "./runtime.js";
 import type { CliCommand } from "./types.js";
+import { t } from "../i18n.js";
 
 export const command: CliCommand = {
   name: "receipt",
@@ -24,21 +25,26 @@ export const command: CliCommand = {
     return afterGates("receipt", args, ctx, async (state) => {
       const early = await repositoryPhase(state, ctx);
       if (early !== undefined) return early;
-      const receiptUsage =
-        "Usage: offing receipt [path] --before <scan.json> [--format markdown|json|verify-result] [--fail-on-introduced]";
+      const receiptUsage = t("Usage: {command}", {
+        command:
+          "offing receipt [path] --before <scan.json> [--format markdown|json|verify-result] [--fail-on-introduced]",
+      });
       const beforeIndex = state.args.indexOf("--before");
       const beforePath = beforeIndex === -1 ? undefined : state.args[beforeIndex + 1];
       if (beforePath === undefined || beforePath.startsWith("-")) return ctx.fail("usage", receiptUsage);
       if (state.positional.length > 1) return ctx.fail("usage", receiptUsage);
       const before = await readReceiptBaseline(resolve(beforePath));
-      if (typeof before === "string") return ctx.fail("usage", `Cannot use --before: ${before}`, `\n${receiptUsage}`);
+      if (typeof before === "string")
+        return ctx.fail("usage", t("Cannot use --before: {reason}", { reason: before }), `\n${receiptUsage}`);
       const after = await scanRepository(resolve(state.pathArgument), builtInDetectors, { noCache: state.noCache });
       const receipt = buildReceipt(before, after);
       process.stdout.write(await renderRequestedReceipt(state, beforePath, receipt, before, after));
       if (state.args.includes("--fail-on-introduced") && receipt.counts.introduced > 0) {
         return ctx.fail(
           "policy",
-          `${receipt.counts.introduced} finding${receipt.counts.introduced === 1 ? "" : "s"} introduced (--fail-on-introduced).`,
+          receipt.counts.introduced === 1
+            ? t("1 finding introduced (--fail-on-introduced).")
+            : t("{count} findings introduced (--fail-on-introduced).", { count: receipt.counts.introduced }),
         );
       }
       return 0;
@@ -77,22 +83,24 @@ const requiredFindingFields = ["id", "ruleId", "detector", "title", "summary"];
 /** Why one finding's `location` breaks the scan output contract, or undefined when it does not. */
 function findingLocationProblem(location: unknown): string | undefined {
   if (!isJsonObject(location) || typeof location.path !== "string") {
-    return `"location.path" is missing or not a string.`;
+    return t('"{field}" is missing or not a string.', { field: "location.path" });
   }
   const line = location.line;
   if (line !== undefined && (!Number.isInteger(line) || (line as number) < 1)) {
-    return `"location.line" is not a positive integer.`;
+    return t('"{field}" is not a positive integer.', { field: "location.line" });
   }
   return undefined;
 }
 
 /** Why one `migration.verification` entry breaks the scan output contract, or undefined when they all match. */
 function verificationEntriesProblem(verification: unknown): string | undefined {
-  if (!Array.isArray(verification)) return `"migration.verification" is not an array.`;
+  if (!Array.isArray(verification)) return t('"{field}" is not an array.', { field: "migration.verification" });
   for (let index = 0; index < verification.length; index += 1) {
     const command = verification[index];
     if (!isJsonObject(command) || typeof command.command !== "string" || typeof command.purpose !== "string") {
-      return `"migration.verification[${index}]" is not an object with command and purpose strings.`;
+      return t('"{field}" is not an object with command and purpose strings.', {
+        field: `migration.verification[${index}]`,
+      });
     }
   }
   return undefined;
@@ -100,37 +108,38 @@ function verificationEntriesProblem(verification: unknown): string | undefined {
 
 /** Why one finding's `migration` block breaks the scan output contract, or undefined when it does not. */
 function findingMigrationProblem(migration: unknown): string | undefined {
-  if (!isJsonObject(migration)) return `"migration" is not an object.`;
+  if (!isJsonObject(migration)) return t('"{field}" is not an object.', { field: "migration" });
   const verification = migration.verification;
   return verification === undefined ? undefined : verificationEntriesProblem(verification);
 }
 
 /** Why one entry of a saved scan's `findings` does not match the scan output contract, or undefined when it does. */
 function scanFindingProblem(value: unknown): string | undefined {
-  if (!isJsonObject(value)) return "the entry is not an object.";
+  if (!isJsonObject(value)) return t("the entry is not an object.");
   for (const field of requiredFindingFields) {
-    if (typeof value[field] !== "string") return `"${field}" is missing or not a string.`;
+    if (typeof value[field] !== "string") return t('"{field}" is missing or not a string.', { field });
   }
   if (!severityValues.includes(value.severity as Severity))
-    return `"severity" is not one of ${severityValues.join(", ")}.`;
+    return t('"{field}" is not one of {list}.', { field: "severity", list: severityValues.join(", ") });
   const location = findingLocationProblem(value.location);
   if (location !== undefined) return location;
-  if (!Array.isArray(value.sources)) return `"sources" is missing or not an array.`;
+  if (!Array.isArray(value.sources)) return t('"{field}" is missing or not an array.', { field: "sources" });
   return value.migration === undefined ? undefined : findingMigrationProblem(value.migration);
 }
 
 /** Why the saved scan's `data` does not match the scan output contract, or undefined when it does. */
 function scanDataProblem(value: unknown): string | undefined {
-  if (!isJsonObject(value)) return `"data" is not an object.`;
+  if (!isJsonObject(value)) return t('"{field}" is not an object.', { field: "data" });
   if (value.source !== "bundled" && value.source !== "cache" && value.source !== "pinned")
-    return `"data.source" is not bundled, cache, or pinned.`;
-  if (typeof value.version !== "string") return `"data.version" is missing or not a string.`;
+    return t('"data.source" is not bundled, cache, or pinned.');
+  if (typeof value.version !== "string") return t('"{field}" is missing or not a string.', { field: "data.version" });
   if (value.createdAt !== null && typeof value.createdAt !== "string")
-    return `"data.createdAt" is neither a string nor null.`;
-  if (typeof value.reviewedThrough !== "string") return `"data.reviewedThrough" is missing or not a string.`;
+    return t('"{field}" is neither a string nor null.', { field: "data.createdAt" });
+  if (typeof value.reviewedThrough !== "string")
+    return t('"{field}" is missing or not a string.', { field: "data.reviewedThrough" });
   if (!Number.isInteger(value.ageDays) || (value.ageDays as number) < 0)
-    return `"data.ageDays" is not a non-negative integer.`;
-  if (typeof value.stale !== "boolean") return `"data.stale" is missing or not a boolean.`;
+    return t('"{field}" is not a non-negative integer.', { field: "data.ageDays" });
+  if (typeof value.stale !== "boolean") return t('"{field}" is missing or not a boolean.', { field: "data.stale" });
   return undefined;
 }
 
@@ -144,19 +153,20 @@ function isScanIdentity(value: unknown): boolean {
 
 /** Why a document is not an `offing.scan.v1` report, or undefined when it matches the contract. */
 function scanReportProblem(value: unknown): string | undefined {
-  if (!isJsonObject(value)) return "the document is not a JSON object.";
-  if (value.schemaVersion !== "offing.scan.v1") return `"schemaVersion" is not "offing.scan.v1".`;
-  if (typeof value.root !== "string") return `"root" is missing or not a string.`;
-  if (typeof value.scannedAt !== "string") return `"scannedAt" is missing or not a string.`;
+  if (!isJsonObject(value)) return t("the document is not a JSON object.");
+  if (value.schemaVersion !== "offing.scan.v1") return t('"schemaVersion" is not "offing.scan.v1".');
+  if (typeof value.root !== "string") return t('"{field}" is missing or not a string.', { field: "root" });
+  if (typeof value.scannedAt !== "string") return t('"{field}" is missing or not a string.', { field: "scannedAt" });
   if (!Array.isArray(value.diagnostics) || value.diagnostics.some((entry) => typeof entry !== "string")) {
-    return `"diagnostics" is missing or not an array of strings.`;
+    return t('"diagnostics" is missing or not an array of strings.');
   }
-  if (!Array.isArray(value.findings)) return `"findings" is missing or not an array.`;
+  if (!Array.isArray(value.findings)) return t('"{field}" is missing or not an array.', { field: "findings" });
   for (let index = 0; index < value.findings.length; index += 1) {
     const problem = scanFindingProblem(value.findings[index]);
     if (problem !== undefined) return `findings[${index}] ${problem}`;
   }
-  if (value.identity !== undefined && !isScanIdentity(value.identity)) return `"identity" is not a scan identity.`;
+  if (value.identity !== undefined && !isScanIdentity(value.identity))
+    return t('"{field}" is not a scan identity.', { field: "identity" });
   if (value.data !== undefined) {
     const problem = scanDataProblem(value.data);
     if (problem !== undefined) return problem;
@@ -173,13 +183,15 @@ async function readReceiptBaseline(path: string): Promise<ScanResult | string> {
   try {
     read = await readBoundedFile(path);
   } catch (error) {
-    return `${path} could not be read (${(error as Error).message}).`;
+    return t("{path} could not be read ({error}).", { path, error: (error as Error).message });
   }
-  if (read === undefined) return `${path} does not exist.`;
+  if (read === undefined) return t("{path} does not exist.", { path });
   if (read.skipped) return `${path}: ${read.skipped.detail}.`;
   const parsed = parseBoundedJson(read.contents);
-  if (parsed === undefined) return `${path} is not valid JSON.`;
+  if (parsed === undefined) return t("{path} is not valid JSON.", { path });
   if (parsed.skipped) return `${path}: ${parsed.skipped.detail}.`;
   const problem = scanReportProblem(parsed.value);
-  return problem === undefined ? (parsed.value as ScanResult) : `${path} is not an offing.scan.v1 report: ${problem}`;
+  return problem === undefined
+    ? (parsed.value as ScanResult)
+    : t("{path} is not an offing.scan.v1 report: {problem}", { path, problem });
 }

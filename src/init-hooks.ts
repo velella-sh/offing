@@ -8,6 +8,7 @@ import { promisify } from "node:util";
 import { AgentFileError, renderDiff } from "./agent-instructions.js";
 import type { HostHook } from "./agent-hooks/types.js";
 import type { Severity } from "./domain.js";
+import { t } from "./i18n.js";
 
 const execute = promisify(execFile);
 
@@ -99,7 +100,7 @@ const exists = (path: string) =>
 export async function initHooks(options: InitHooksOptions): Promise<InitHooksResult> {
   const root = resolve(options.root);
   const info = await lstat(root).catch(() => undefined);
-  if (!info?.isDirectory()) throw new AgentFileError(`${root} is not a directory.`);
+  if (!info?.isDirectory()) throw new AgentFileError(t("{path} is not a directory.", { path: root }));
 
   const command = `npx --no-install offing scan . --fail-on ${options.gate} --format compact`;
   if (await exists(resolve(root, ".husky"))) {
@@ -117,7 +118,9 @@ export async function initHooks(options: InitHooksOptions): Promise<InitHooksRes
     const { stdout } = await execute("git", ["rev-parse", "--git-path", "hooks"], { cwd: root });
     hooksDirectory = resolve(root, stdout.trim());
   } catch {
-    throw new AgentFileError(`${root} is not inside a Git repository, so there is no hook to install.`);
+    throw new AgentFileError(
+      t("{path} is not inside a Git repository, so there is no hook to install.", { path: root }),
+    );
   }
   const path = resolve(hooksDirectory, "pre-push");
   const file = ".git/hooks/pre-push";

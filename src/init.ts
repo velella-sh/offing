@@ -11,6 +11,7 @@ import { CI_PLATFORMS, ciTemplate } from "./ci-templates.js";
 import { findPackageFile, readBoundedFile } from "./package-files.js";
 import { planSetup } from "./setup.js";
 import type { SetupEntry } from "./setup.js";
+import { t } from "./i18n.js";
 
 export const CI_WORKFLOW_FILE = ".github/workflows/offing.yml";
 
@@ -134,7 +135,7 @@ async function planSiteStarter(root: string): Promise<SiteStarterSuggestion | un
 
 /** The lines `init` prints for a detected site stack: the stack, the exact copy command, and that nothing was copied. */
 export function siteSuggestion(site: SiteStarterSuggestion): string {
-  return `Detected a ${site.stack} site. Offing ships a starter for it; copy it with:\n\n  ${site.command}\n\nNothing was copied.\n`;
+  return `${t("Detected a {stack} site. Offing ships a starter for it; copy it with:", { stack: site.stack })}\n\n  ${site.command}\n\n${t("Nothing was copied.")}\n`;
 }
 
 /**
@@ -147,7 +148,7 @@ export function siteSuggestion(site: SiteStarterSuggestion): string {
 export async function planInitSetup(input: InitSetupInput): Promise<InitSetupPlan> {
   const root = resolve(input.root);
   if (!(await lstat(root).catch(() => undefined))?.isDirectory())
-    throw new AgentFileError(`${root} is not a directory.`);
+    throw new AgentFileError(t("{path} is not a directory.", { path: root }));
 
   const steps: InitStep[] = [];
   const detectedCi = new Set<string>();
@@ -191,6 +192,13 @@ export async function planInitSetup(input: InitSetupInput): Promise<InitSetupPla
 }
 
 /** One-line summary of what a plan writes, used for the confirmation prompt. */
+/** "a", "a and b", or "a, b, and c" in the active language. */
+export function listAnd(parts: readonly string[]): string {
+  if (parts.length < 2) return parts.join("");
+  const values = { list: parts.slice(0, -1).join(", "), last: parts.at(-1) ?? "" };
+  return parts.length === 2 ? t("{list} and {last}", values) : t("{list}, and {last}", values);
+}
+
 export function planSummary(plan: InitSetupPlan): string {
   const touches: string[] = [];
   const writableSteps = plan.steps.filter(
@@ -199,17 +207,14 @@ export function planSummary(plan: InitSetupPlan): string {
   if (writableSteps.some((step) => step.kind === "ci")) {
     const ciFiles = new Set(writableSteps.filter((step) => step.kind === "ci").map((step) => step.file));
     const labels = CI_PLATFORMS.filter((platform) => ciFiles.has(platform.file)).map((platform) => platform.label);
-    touches.push(`CI at ${labels.join(" and ")}`);
+    touches.push(t("CI at {list}", { list: listAnd(labels) }));
   }
-  if (writableSteps.some((step) => step.kind === "hooks")) touches.push("the Git pre-push hook");
+  if (writableSteps.some((step) => step.kind === "hooks")) touches.push(t("the Git pre-push hook"));
   const files = [...new Set(writableSteps.filter((step) => step.kind === "agents").map((step) => step.file))];
-  if (files.length > 0) touches.push(`the Offing section in ${listAnd(files)}`);
-  return touches.length === 0 ? "Nothing to write." : `This writes ${listAnd(touches)}. No network access is used.`;
-}
-
-function listAnd(parts: string[]): string {
-  if (parts.length <= 1) return parts.join("");
-  return `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}`;
+  if (files.length > 0) touches.push(t("the Offing section in {file}", { file: listAnd(files) }));
+  return touches.length === 0
+    ? t("Nothing to write.")
+    : t("This writes {list}. No network access is used.", { list: listAnd(touches) });
 }
 
 const WRITABLE = new Set<InitStepChange>(["created", "added", "updated"]);
@@ -283,7 +288,7 @@ export interface InitAgentResult {
 export async function initAgent(options: InitAgentOptions): Promise<InitAgentResult> {
   const root = resolve(options.root);
   if (!(await lstat(root).catch(() => undefined))?.isDirectory())
-    throw new AgentFileError(`${root} is not a directory.`);
+    throw new AgentFileError(t("{path} is not a directory.", { path: root }));
 
   const plan = await planSetup(root);
   const detected = plan.detected;

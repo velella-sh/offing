@@ -4,18 +4,19 @@ import { AgentFileError } from "../agent-instructions.js";
 import { applySetup, installSetupSkills, planSetup } from "../setup.js";
 import type { SetupEntry, SetupPlan } from "../setup.js";
 import type { CliCommand, CommandContext } from "./types.js";
+import { t } from "../i18n.js";
 
-const USAGE = "Usage: offing setup [path] [--yes] [--dry-run]";
+const usage = (): string => t("Usage: {command}", { command: "offing setup [path] [--yes] [--dry-run]" });
 
 /** What `setup` accepts besides a path. */
 const FLAGS = new Set(["--yes", "-y", "--dry-run"]);
 
 /** The line printed for each planned change to one instruction file. */
-const CHANGE_VERBS: Readonly<Record<SetupEntry["change"], string>> = {
-  created: "create",
-  added: "add the Offing section to",
-  updated: "update the Offing section in",
-  unchanged: "leave unchanged",
+const PLAN_LINES: Readonly<Record<SetupEntry["change"], (file: string) => string>> = {
+  created: (file) => t("Would create {file}", { file }),
+  added: (file) => t("Would add the Offing section to {file}", { file }),
+  updated: (file) => t("Would update the Offing section in {file}", { file }),
+  unchanged: (file) => t("Already current: {file}", { file }),
 };
 
 /** The flags and the single path, or `undefined` when the arguments are not `setup`'s. */
@@ -32,16 +33,13 @@ function readChoice(args: readonly string[]): { root: string; dryRun: boolean; y
 
 /** Prints the detected hosts, one verb line per instruction file with its diff, and the Skill offers. */
 function printPlan(plan: SetupPlan): void {
-  process.stdout.write(`Detected: ${plan.detected.join(", ")}\n\n`);
+  process.stdout.write(`${t("Detected: {list}", { list: plan.detected.join(", ") })}\n\n`);
   for (const entry of plan.entries) {
-    const verb = CHANGE_VERBS[entry.change];
-    process.stdout.write(
-      `${entry.change === "unchanged" ? "Already current:" : `Would ${verb}`} ${entry.file} (${entry.hosts.join(", ")})\n`,
-    );
+    process.stdout.write(`${PLAN_LINES[entry.change](entry.file)} (${entry.hosts.join(", ")})\n`);
     if (entry.diff) process.stdout.write(`\n${entry.diff}\n\n`);
   }
   if (plan.skills.length > 0) {
-    process.stdout.write("\nSkill install (supported hosts):\n");
+    process.stdout.write(`\n${t("Skill install (supported hosts):")}\n`);
     for (const offer of plan.skills) process.stdout.write(`  ${offer.host}: ${offer.command}\n`);
   }
 }
@@ -54,14 +52,14 @@ async function confirmWrite(ctx: CommandContext): Promise<number | undefined> {
   if (!process.stdin.isTTY)
     return ctx.fail(
       "usage",
-      "Confirmation needed: pass --yes to write these changes, or --dry-run to only print them.",
+      t("Confirmation needed: pass --yes to write these changes, or --dry-run to only print them."),
     );
   const readline = await import("node:readline/promises");
   const prompt = readline.createInterface({ input: process.stdin, output: process.stdout });
-  const answer = await prompt.question("Apply these changes? [y/N] ");
+  const answer = await prompt.question(`${t("Apply these changes?")} [y/N] `);
   prompt.close();
   if (/^y(es)?$/i.test(answer.trim())) return undefined;
-  process.stdout.write("Nothing was written.\n");
+  process.stdout.write(`${t("Nothing was written.")}\n`);
   return 0;
 }
 
@@ -72,15 +70,19 @@ async function confirmWrite(ctx: CommandContext): Promise<number | undefined> {
 function installSkills(plan: SetupPlan, root: string, yes: boolean, ctx: CommandContext): number {
   if (plan.skills.length === 0) return 0;
   if (!yes) {
-    process.stdout.write("Pass --yes to install the Skill, or run the command above.\n");
+    process.stdout.write(`${t("Pass --yes to install the Skill, or run the command above.")}\n`);
     return 0;
   }
   const result = installSetupSkills(plan, { cwd: root });
-  if (result.installed.length > 0) process.stdout.write(`Installed the Skill for ${result.installed.join(", ")}.\n`);
+  if (result.installed.length > 0)
+    process.stdout.write(`${t("Installed the Skill for {list}.", { list: result.installed.join(", ") })}\n`);
   for (const failure of result.failed)
-    process.stderr.write(`Skill install failed for ${failure.host}: ${failure.detail}\n`);
+    process.stderr.write(`${t("Skill install failed for {list}.", { list: `${failure.host}: ${failure.detail}` })}\n`);
   if (result.failed.length > 0)
-    return ctx.fail("internal", `Skill install failed for ${result.failed.map((item) => item.host).join(", ")}.`);
+    return ctx.fail(
+      "internal",
+      t("Skill install failed for {list}.", { list: result.failed.map((item) => item.host).join(", ") }),
+    );
   return 0;
 }
 
@@ -100,24 +102,24 @@ export const command: CliCommand = {
       return runSetupProposal(args, ctx);
     }
     const choice = readChoice(args);
-    if (!choice) return ctx.fail("usage", USAGE);
+    if (!choice) return ctx.fail("usage", usage());
     const { root, dryRun, yes } = choice;
     try {
       const plan = await planSetup(root);
       if (plan.entries.length === 0) {
         process.stdout.write(
-          "No agent host configuration found (looked for Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, Kilo Code, Windsurf, Cline, and Aider).\nRun `offing init --agents` to add the section to AGENTS.md or CLAUDE.md.\n",
+          `${t("No agent host configuration found (looked for Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, Kilo Code, Windsurf, Cline, and Aider).")}\n${t("Run `offing init --agents` to add the section to AGENTS.md or CLAUDE.md.")}\n`,
         );
         return 0;
       }
       printPlan(plan);
       const filesNeedWrite = plan.entries.some((entry) => entry.change !== "unchanged");
       if (!filesNeedWrite && plan.skills.length === 0) {
-        process.stdout.write("Nothing to change.\n");
+        process.stdout.write(`${t("Nothing to change.")}\n`);
         return 0;
       }
       if (dryRun) {
-        process.stdout.write("Dry run: nothing was written.\n");
+        process.stdout.write(`${t("Dry run: nothing was written.")}\n`);
         return 0;
       }
       if (filesNeedWrite && !yes) {
@@ -126,9 +128,9 @@ export const command: CliCommand = {
       }
       if (filesNeedWrite) {
         const written = await applySetup(root, plan);
-        process.stdout.write(`Updated ${written.join(", ")}.\n`);
+        process.stdout.write(`${t("Updated {file}.", { file: written.join(", ") })}\n`);
       } else {
-        process.stdout.write("Instruction files are already current.\n");
+        process.stdout.write(`${t("Instruction files are already current.")}\n`);
       }
       return installSkills(plan, root, yes, ctx);
     } catch (error) {

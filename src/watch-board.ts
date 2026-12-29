@@ -13,6 +13,7 @@ import {
   type WatchProjectSummary,
   type WatchTrend,
 } from "./watch.js";
+import { t } from "./i18n.js";
 
 const ANSI = {
   reset: "\u001b[0m",
@@ -154,7 +155,7 @@ export async function runWatchBoard(detectors: readonly Detector[], options: Wat
 
 export function renderWatchBoardText(board: WatchBoard, options: { color?: boolean } = {}): string {
   const color = options.color === true;
-  if (board.projects === 0) return "No projects are watched. Add one with `offing watch add <path>`.";
+  if (board.projects === 0) return t("No projects are watched. Add one with `offing watch add <path>`.");
 
   const lines: string[] = [];
   if (board.rows.length > 0) {
@@ -173,9 +174,10 @@ export function renderWatchBoardText(board: WatchBoard, options: { color?: boole
       lines.push(`${String(row.rank).padStart(4)}  ${row.name.padEnd(nameWidth)}  ${bars}  ${next}  ${row.trendArrow}`);
     }
   } else {
-    lines.push("No projects could be ranked.");
+    lines.push(t("No projects could be ranked."));
   }
-  for (const entry of board.failed) lines.push(`Could not scan ${entry.project}: ${entry.reason}`);
+  for (const entry of board.failed)
+    lines.push(t("Could not scan {project}: {reason}", { project: entry.project, reason: entry.reason }));
   return lines.join("\n");
 }
 

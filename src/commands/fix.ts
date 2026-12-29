@@ -21,6 +21,7 @@ import type { FilePatch, FixPlan } from "../fix/types.js";
 import type { CliCommand, CommandContext } from "./types.js";
 import { buildReceipt } from "../receipt.js";
 import { buildVerifyResult, identifyScan } from "../verify-result.js";
+import { t } from "../i18n.js";
 
 const execute = promisify(execFile);
 const FIX_FLAGS = new Set([
@@ -68,9 +69,6 @@ interface FixRun {
   patches: FilePatch[];
 }
 
-const files = (count: number): string => `${count} file${count === 1 ? "" : "s"}`;
-const patchCount = (count: number): string => `${count} patch${count === 1 ? "" : "es"}`;
-
 async function show(run: FixRun, after: number): Promise<void> {
   await playFixShow(
     run.plan,
@@ -94,8 +92,12 @@ function usageProblem(
   runtime: UpgradeRuntime | undefined,
 ): string | undefined {
   if (!validFixArguments(args, positional))
-    return "Usage: offing fix [path] [--actions [--pr] | --runtime <name> [--pr]] [--dry-run | --branch] [--json | --show [--no-animation]] [--lockfile] [--check-inputs]";
-  if (args.includes("--runtime") && !runtime) return `--runtime needs one of: ${UPGRADE_RUNTIMES.join(", ")}.`;
+    return t("Usage: {command}", {
+      command:
+        "offing fix [path] [--actions [--pr] | --runtime <name> [--pr]] [--dry-run | --branch] [--json | --show [--no-animation]] [--lockfile] [--check-inputs]",
+    });
+  if (args.includes("--runtime") && !runtime)
+    return t("--runtime needs one of: {list}.", { list: UPGRADE_RUNTIMES.join(", ") });
   return undefined;
 }
 
@@ -116,20 +118,31 @@ async function planFor(
 function reportRefusals(args: readonly string[], refusals: FixPlan["refusals"]): void {
   if (!["--actions", "--check-inputs", "--lockfile", "--runtime"].some((flag) => args.includes(flag))) return;
   for (const { path, line, reason } of refusals)
-    process.stderr.write(`warning: ${path}${line ? `:${line}` : ""}: ${reason}\n`);
+    process.stderr.write(`${t("warning: {message}", { message: `${path}${line ? `:${line}` : ""}: ${reason}` })}\n`);
 }
 
 function reportWarnings(patches: FixPlan["patches"]): void {
-  for (const warning of patches.flatMap((patch) => patch.warnings ?? [])) process.stderr.write(`warning: ${warning}\n`);
+  for (const warning of patches.flatMap((patch) => patch.warnings ?? []))
+    process.stderr.write(`${t("warning: {message}", { message: warning })}\n`);
+}
+
+function committedLine(count: number, branch: string, commit: string): string {
+  return count === 1
+    ? t("Committed 1 file on branch {branch} ({commit}). Nothing was pushed; undo with: git branch -D {branch}", {
+        branch,
+        commit,
+      })
+    : t(
+        "Committed {count} files on branch {branch} ({commit}). Nothing was pushed; undo with: git branch -D {branch}",
+        { count, branch, commit },
+      );
 }
 
 async function fixOnBranch(run: FixRun): Promise<number> {
   const applied = await applyOnBranch(run.root, run.patches);
   const rescanned = await scanRepository(run.root, detectorsFor(run.args), { noCache: run.noCache });
   if (run.args.includes("--show")) await show(run, rescanned.findings.length);
-  process.stderr.write(
-    `Committed ${files(applied.files.length)} on branch ${applied.branch} (${applied.commit}). Nothing was pushed; undo with: git branch -D ${applied.branch}\n`,
-  );
+  process.stderr.write(`${committedLine(applied.files.length, applied.branch, applied.commit)}\n`);
   if (run.args.includes("--json")) printVerificationResult(run.scanned, await identifyScan(rescanned));
   else process.stderr.write(renderVerification(verifyFix(run.scanned, rescanned)));
   return 0;
@@ -139,7 +152,7 @@ async function fixOnBranch(run: FixRun): Promise<number> {
 async function fixWithPullRequest(root: string, ctx: CommandContext, runtime?: UpgradeRuntime): Promise<number> {
   const { describeRescue, originRepository, rescueCheckout } = await import("../actions-rescue.js");
   const token = await githubFleetToken();
-  if (!token) return ctx.fail("usage", "Set GITHUB_TOKEN or GH_TOKEN, or run gh auth login.");
+  if (!token) return ctx.fail("usage", t("Set GITHUB_TOKEN or GH_TOKEN, or run gh auth login."));
   try {
     // The configured address still names the repository when a `url.insteadOf` rule routes it through a mirror.
     const urls = await Promise.all(
@@ -149,7 +162,7 @@ async function fixWithPullRequest(root: string, ctx: CommandContext, runtime?: U
       ].map(async (args) => (await execute("git", args, { cwd: root })).stdout.trim()),
     );
     const repository = urls.map((url) => originRepository(url)).find(Boolean);
-    if (!repository) return ctx.fail("usage", "--pr needs a github.com origin remote.");
+    if (!repository) return ctx.fail("usage", t("--pr needs a github.com origin remote."));
     const outcome = runtime
       ? await (await import("../runtime-upgrade-pr.js")).upgradeCheckout(root, repository, runtime, { token })
       : await rescueCheckout(root, repository, { token });
@@ -168,12 +181,24 @@ function printVerificationResult(before: ScanResult, after: ScanResult): void {
 async function fixDryRun(run: FixRun): Promise<number> {
   if (run.args.includes("--show")) {
     await show(run, await countFindingsAfter(run.root, run.patches, { noCache: run.noCache }));
-    process.stderr.write(`${patchCount(run.patches.length)} shown; nothing was written.\n`);
+    process.stderr.write(
+      `${
+        run.patches.length === 1
+          ? t("1 patch shown; nothing was written.")
+          : t("{count} patches shown; nothing was written.", { count: run.patches.length })
+      }\n`,
+    );
     return 0;
   }
   process.stdout.write(renderPatches(run.patches));
   process.stderr.write(
-    `${patchCount(run.patches.length)} printed; nothing was written. Apply with: offing fix | git apply\n`,
+    `${
+      run.patches.length === 1
+        ? t("1 patch printed; nothing was written. Apply with: offing fix | git apply")
+        : t("{count} patches printed; nothing was written. Apply with: offing fix | git apply", {
+            count: run.patches.length,
+          })
+    }\n`,
   );
   return 0;
 }
@@ -231,7 +256,7 @@ export const command: CliCommand = {
       const patches = plan.patches.map(({ path, diff }) => ({ path, diff }));
       if (patches.length === 0) {
         if (branch && json) printVerificationResult(scanned, scanned);
-        process.stderr.write("No deterministic fixes found.\n");
+        process.stderr.write(`${t("No deterministic fixes found.")}\n`);
         return 0;
       }
       const run: FixRun = {

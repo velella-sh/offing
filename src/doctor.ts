@@ -12,6 +12,7 @@ import { createDependencyChecker, systemToolRules } from "./check-dependency.js"
 import { inspectDiscoveredConfig, renderConfigDiagnostic, type ConfigValidationResult } from "./config-validate.js";
 import { selectTestPlan, type TestPlan } from "./test-runners/detect.js";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
+import { t } from "./i18n.js";
 
 export const doctorCategories = ["runtime", "package", "mcp", "skill", "plugin", "ci", "system", "config"] as const;
 export type DoctorCategory = (typeof doctorCategories)[number];
@@ -130,17 +131,17 @@ async function runtimeCheck(nodeVersion: string, manifest?: PackageManifest): Pr
       id: "runtime.node",
       category: "runtime",
       status: "pass",
-      summary: `Node.js ${nodeVersion} satisfies ${required}.`,
-      details: "The current runtime can execute this Offing installation.",
+      summary: t("Node.js {version} satisfies {required}.", { version: nodeVersion, required }),
+      details: t("The current runtime can execute this Offing installation."),
     };
   }
   return {
     id: "runtime.node",
     category: "runtime",
     status: "fail",
-    summary: `Node.js ${nodeVersion} does not satisfy ${required}.`,
-    details: "Offing cannot reliably run on this Node.js version.",
-    remediation: `Install a Node.js release matching ${required}, then run offing doctor again.`,
+    summary: t("Node.js {version} does not satisfy {required}.", { version: nodeVersion, required }),
+    details: t("Offing cannot reliably run on this Node.js version."),
+    remediation: t("Install a Node.js release matching {required}, then run offing doctor again.", { required }),
   };
 }
 
@@ -150,17 +151,17 @@ function packageCheck(manifest?: PackageManifest): DoctorCheck {
       id: "package.installation",
       category: "package",
       status: "pass",
-      summary: "The Offing package and CLI entry point are present.",
-      details: `CLI entry: ${manifest.bin.offing}`,
+      summary: t("The Offing package and CLI entry point are present."),
+      details: t("CLI entry: {path}", { path: manifest.bin.offing }),
     };
   }
   return {
     id: "package.installation",
     category: "package",
     status: "fail",
-    summary: "The Offing package metadata or CLI entry point is incomplete.",
-    details: "Expected package @velella/offing with an offing executable.",
-    remediation: "Reinstall offing from npm or rebuild the source checkout.",
+    summary: t("The Offing package metadata or CLI entry point is incomplete."),
+    details: t("Expected package @velella/offing with an offing executable."),
+    remediation: t("Reinstall offing from npm or rebuild the source checkout."),
   };
 }
 
@@ -171,19 +172,19 @@ async function mcpCheck(installationRoot: string, manifest?: PackageManifest): P
       id: "mcp.stdio-server",
       category: "mcp",
       status: "pass",
-      summary: "The local MCP stdio server is available.",
-      details: `MCP entry: ${entry}; no network listener or credentials are required.`,
+      summary: t("The local MCP stdio server is available."),
+      details: t("MCP entry: {path}; no network listener or credentials are required.", { path: entry }),
     };
   }
   return {
     id: "mcp.stdio-server",
     category: "mcp",
     status: "fail",
-    summary: "The local MCP stdio server entry point is unavailable.",
+    summary: t("The local MCP stdio server entry point is unavailable."),
     details: entry
-      ? `Missing built entry: ${entry}`
-      : "The offing CLI entry (which serves `offing mcp`) is not declared.",
-    remediation: "Reinstall the package or run npm run build in an Offing source checkout.",
+      ? t("Missing built entry: {path}", { path: entry })
+      : t("The offing CLI entry (which serves `offing mcp`) is not declared."),
+    remediation: t("Reinstall the package or run npm run build in an Offing source checkout."),
   };
 }
 
@@ -201,8 +202,8 @@ async function skillCheck(installationRoot: string): Promise<DoctorCheck> {
         id: "skill.portable-bundle",
         category: "skill",
         status: "pass",
-        summary: "The portable Offing Agent Skill is available.",
-        details: "The skill has valid frontmatter and can be copied or linked into a compatible host.",
+        summary: t("The portable Offing Agent Skill is available."),
+        details: t("The skill has valid frontmatter and can be copied or linked into a compatible host."),
       };
     }
   } catch {
@@ -212,9 +213,9 @@ async function skillCheck(installationRoot: string): Promise<DoctorCheck> {
     id: "skill.portable-bundle",
     category: "skill",
     status: "fail",
-    summary: "The portable Offing Agent Skill is missing or invalid.",
-    details: "Expected skills/offing/SKILL.md with Offing frontmatter.",
-    remediation: "Reinstall the package or restore the packaged skills/offing directory.",
+    summary: t("The portable Offing Agent Skill is missing or invalid."),
+    details: t("Expected skills/offing/SKILL.md with Offing frontmatter."),
+    remediation: t("Reinstall the package or restore the packaged skills/offing directory."),
   };
 }
 
@@ -227,18 +228,18 @@ function pluginCheck(checks: DoctorCheck[]): DoctorCheck {
       id: "plugin.foundation",
       category: "plugin",
       status: "fail",
-      summary: "Plugin prerequisites are incomplete.",
-      details: "Offing plugins require both the local MCP server and portable Agent Skill.",
-      remediation: "Repair the failed MCP and Skill checks before configuring a host plugin.",
+      summary: t("Plugin prerequisites are incomplete."),
+      details: t("Offing plugins require both the local MCP server and portable Agent Skill."),
+      remediation: t("Repair the failed MCP and Skill checks before configuring a host plugin."),
     };
   }
   return {
     id: "plugin.foundation",
     category: "plugin",
     status: "warning",
-    summary: "Shared plugin prerequisites are ready; host-specific plugins remain experimental.",
-    details: "The MCP server and portable skill are available, but no stable host plugin is bundled yet.",
-    remediation: "Use the CLI, MCP server, or portable skill until a host-specific plugin is published.",
+    summary: t("Shared plugin prerequisites are ready; host-specific plugins remain experimental."),
+    details: t("The MCP server and portable skill are available, but no stable host plugin is bundled yet."),
+    remediation: t("Use the CLI, MCP server, or portable skill until a host-specific plugin is published."),
   };
 }
 
@@ -251,8 +252,8 @@ async function ciCheck(
       id: "ci.environment",
       category: "ci",
       status: "pass",
-      summary: "Local execution detected; no CI workspace variables are required.",
-      details: "Use offing doctor inside CI to validate runner-specific variables.",
+      summary: t("Local execution detected; no CI workspace variables are required."),
+      details: t("Use offing doctor inside CI to validate runner-specific variables."),
     };
   }
   const variable = context === "github-actions" ? "GITHUB_WORKSPACE" : "CI_PROJECT_DIR";
@@ -264,8 +265,10 @@ async function ciCheck(
           id: "ci.environment",
           category: "ci",
           status: "pass",
-          summary: `${context === "github-actions" ? "GitHub Actions" : "GitLab CI"} workspace is available.`,
-          details: `${variable} points to an accessible directory.`,
+          summary: t("{ci} workspace is available.", {
+            ci: context === "github-actions" ? "GitHub Actions" : "GitLab CI",
+          }),
+          details: t("{variable} points to an accessible directory.", { variable }),
         };
       }
     } catch {
@@ -276,9 +279,11 @@ async function ciCheck(
     id: "ci.environment",
     category: "ci",
     status: "fail",
-    summary: `${context === "github-actions" ? "GitHub Actions" : "GitLab CI"} workspace is unavailable.`,
-    details: `${variable} is missing or does not point to an accessible directory.`,
-    remediation: `Run Offing after checkout and ensure ${variable} points to the checked-out repository.`,
+    summary: t("{ci} workspace is unavailable.", { ci: context === "github-actions" ? "GitHub Actions" : "GitLab CI" }),
+    details: t("{variable} is missing or does not point to an accessible directory.", { variable }),
+    remediation: t("Run Offing after checkout and ensure {variable} points to the checked-out repository.", {
+      variable,
+    }),
   };
 }
 
@@ -391,6 +396,16 @@ export async function diagnoseSystem(options: DoctorOptions = {}): Promise<Syste
   });
 }
 
+function outOfSupportSummary(label: string, { status, deadline: date }: SystemTool): string {
+  if (status === "scheduled-end-of-life")
+    return date
+      ? t("{label} reaches end of support on {date}.", { label, date })
+      : t("{label} reaches end of support.", { label });
+  return date
+    ? t("{label} is out of support since {date}.", { label, date })
+    : t("{label} is out of support.", { label });
+}
+
 function systemCheck(entry: SystemTool): DoctorCheck {
   const label = `${entry.tool} ${entry.version} (line ${entry.line})`;
   if (entry.status === "supported") {
@@ -398,18 +413,17 @@ function systemCheck(entry: SystemTool): DoctorCheck {
       id: `system.${entry.tool}`,
       category: "system",
       status: "pass",
-      summary: `${label} is supported.`,
-      details: "No end-of-life or end-of-support rule covers this release line.",
+      summary: t("{label} is supported.", { label }),
+      details: t("No end-of-life or end-of-support rule covers this release line."),
     };
   }
-  const when = entry.deadline ? ` ${entry.status === "scheduled-end-of-life" ? "on" : "since"} ${entry.deadline}` : "";
   return {
     id: `system.${entry.tool}`,
     category: "system",
     status: "warning",
-    summary: `${label} ${entry.status === "scheduled-end-of-life" ? "reaches end of support" : "is out of support"}${when}.`,
-    details: `Matched rule ${entry.ruleId}.`,
-    ...(entry.replacement ? { remediation: `Replacement: ${entry.replacement}.` } : {}),
+    summary: outOfSupportSummary(label, entry),
+    details: t("Matched rule {rule}.", { rule: entry.ruleId ?? "" }),
+    ...(entry.replacement ? { remediation: t("Replacement: {replacement}.", { replacement: entry.replacement }) } : {}),
   };
 }
 
@@ -420,12 +434,12 @@ function configCheck(result: ConfigValidationResult): DoctorCheck | undefined {
     id: "config.validation",
     category: "config",
     status,
-    summary: `Offing configuration ${result.file}`,
+    summary: t("Offing configuration {file}", { file: result.file }),
     details:
       result.diagnostics.length > 0
         ? result.diagnostics.map(renderConfigDiagnostic).join("\n")
-        : "The config matches the Offing schema.",
-    ...(status === "pass" ? {} : { remediation: "Apply the suggested changes, then run offing config validate." }),
+        : t("The config matches the Offing schema."),
+    ...(status === "pass" ? {} : { remediation: t("Apply the suggested changes, then run offing config validate.") }),
   };
 }
 
@@ -485,23 +499,23 @@ export async function diagnoseEnvironment(root = ".", options: DoctorOptions = {
 export function renderDoctorText(result: DoctorResult): string {
   const symbols: Record<DoctorStatus, string> = { pass: "PASS", warning: "WARN", fail: "FAIL" };
   const lines = [
-    "Offing doctor",
-    `Repository: ${result.root}`,
-    `Environment: ${result.context.kind} on ${result.context.platform}`,
-    `Status: ${result.summary.status}`,
+    t("Offing doctor"),
+    t("Repository: {path}", { path: result.root }),
+    t("Environment: {kind} on {platform}", { kind: result.context.kind, platform: result.context.platform }),
+    t("Status: {status}", { status: result.summary.status }),
   ];
   for (const check of result.checks) {
     lines.push("", `[${symbols[check.status]}] ${check.category}: ${check.summary}`, check.details);
-    if (check.remediation) lines.push(`Next: ${check.remediation}`);
+    if (check.remediation) lines.push(t("Next: {step}", { step: check.remediation }));
   }
   if (result.tests) {
-    lines.push("", "Test and build plan (no project commands were run)");
+    lines.push("", t("Test and build plan (no project commands were run)"));
     for (const { tool, kind, command } of result.tests.steps) {
       lines.push(`  [${tool}] ${kind}: ${command.map(displayArgument).join(" ")}`);
     }
     for (const note of result.tests.notes) lines.push(`  ${note}`);
   }
-  lines.push("", "Privacy: no repository data was uploaded and no configuration was changed.");
+  lines.push("", t("Privacy: no repository data was uploaded and no configuration was changed."));
   return lines.join("\n");
 }
 

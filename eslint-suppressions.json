@@ -72,9 +72,6 @@
     }
   },
   "src/commands/init.ts": {
-    "@typescript-eslint/no-unnecessary-type-assertion": {
-      "count": 2
-    },
     "@typescript-eslint/no-unsafe-type-assertion": {
       "count": 7
     },

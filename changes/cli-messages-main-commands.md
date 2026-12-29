@@ -1,0 +1,1 @@
+- Translate the text output and errors of `init`, `setup`, `doctor`, `watch`, `plan`, `fleet`, `receipt` and `fix` into the five CLI languages.

@@ -9,6 +9,7 @@ import { builtInDetectors } from "./detectors/index.js";
 import { scanRepository } from "./engine/index.js";
 import { renderPatches } from "./fix/render-patches.js";
 import type { FilePatch, FixPlan, FixRefusal } from "./fix/types.js";
+import { t } from "./i18n.js";
 
 const execute = promisify(execFile);
 
@@ -74,7 +75,7 @@ export function buildShowLines(plan: FixPlan, counts: ShowCounts): ShowLine[] {
     lines.push({ text: "", style: "plain", typed: false });
   }
   if (plan.refusals.length > 0) {
-    lines.push({ text: "Left unchanged:", style: "dim", typed: false });
+    lines.push({ text: t("Left unchanged:"), style: "dim", typed: false });
     for (const refusal of plan.refusals) {
       lines.push({
         text: `  ${refusal.ruleId} at ${location(refusal)}: ${refusal.reason}`,
@@ -84,9 +85,11 @@ export function buildShowLines(plan: FixPlan, counts: ShowCounts): ShowLine[] {
     }
     lines.push({ text: "", style: "plain", typed: false });
   }
-  const word = counts.after === 1 ? "finding" : "findings";
   lines.push({
-    text: `${counts.before} → ${counts.after} ${word}`,
+    text:
+      counts.after === 1
+        ? t("{before} → 1 finding", { before: counts.before })
+        : t("{before} → {after} findings", { before: counts.before, after: counts.after }),
     style: "bold",
     typed: false,
   });

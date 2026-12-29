@@ -4,6 +4,7 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 
 import { insertHook, removeHook, type HookJson } from "./agent-hooks/json-edit.js";
 import { AgentFileError, renderDiff, withAgentSection } from "./agent-instructions.js";
+import { t } from "./i18n.js";
 
 export type AgentFileName = "AGENTS.md" | "CLAUDE.md";
 
@@ -50,7 +51,7 @@ async function assertInside(root: string, path: string): Promise<void> {
   const target = await realpath(existing);
   const inside = relative(await realpath(root), target);
   if (inside.startsWith("..") || inside.split(sep)[0] === "..") {
-    throw new AgentFileError(`${path} is a link to a file outside the repository, so it was not changed.`);
+    throw new AgentFileError(t("{path} is a link to a file outside the repository, so it was not changed.", { path }));
   }
 }
 
@@ -117,7 +118,7 @@ async function hookFileResult(
 ): Promise<InitClaudeHooksResult> {
   const root = resolve(options.root);
   const info = await lstat(root).catch(() => undefined);
-  if (!info?.isDirectory()) throw new AgentFileError(`${root} is not a directory.`);
+  if (!info?.isDirectory()) throw new AgentFileError(t("{path} is not a directory.", { path: root }));
   const path = join(root, file);
   await assertInside(root, path);
   const before = await read(path);
@@ -704,7 +705,7 @@ export async function agentFileName(root: string, asked?: AgentFileName): Promis
 export async function initAgents(options: InitAgentsOptions): Promise<InitAgentsResult> {
   const root = resolve(options.root);
   const info = await lstat(root).catch(() => undefined);
-  if (!info?.isDirectory()) throw new AgentFileError(`${root} is not a directory.`);
+  if (!info?.isDirectory()) throw new AgentFileError(t("{path} is not a directory.", { path: root }));
 
   const file = await agentFileName(root, options.file);
   return updateAgentFile(root, file, options.dryRun === undefined ? {} : { dryRun: options.dryRun });
