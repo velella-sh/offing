@@ -120,24 +120,6 @@
         "kind": "maintainer-review",
         "note": "Read composer.lock:9877 at this commit: `\"version\": \"6.5.14\",`. The enclosing package is `\"name\": \"phpunit/phpunit\"`. The declaration matches the rule's affected range."
       }
-    },
-    {
-      "ruleId": "container.node.eol-21-and-older",
-      "path": "common/widgets/adminlet/resources/bower_components/Flot/.travis.yml",
-      "line": 3,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 3 of common/widgets/adminlet/resources/bower_components/Flot/.travis.yml reads - 0.8."
-      }
-    },
-    {
-      "ruleId": "container.node.eol-21-and-older",
-      "path": "common/widgets/adminlet/resources/bower_components/morris.js/.travis.yml",
-      "line": 3,
-      "groundTruthSource": {
-        "kind": "maintainer-review",
-        "note": "Line check by Claude Code at this commit, awaiting maintainer review: line 3 of common/widgets/adminlet/resources/bower_components/morris.js/.travis.yml reads - 0.10."
-      }
     }
   ]
 }

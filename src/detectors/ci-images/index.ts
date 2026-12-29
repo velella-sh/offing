@@ -42,6 +42,7 @@ const MAXIMUM_FILES = 500;
 const SKIPPED_DIRECTORIES = new Set([
   ".git",
   "node_modules",
+  "bower_components",
   "vendor",
   "dist",
   "build",

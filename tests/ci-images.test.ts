@@ -311,3 +311,13 @@ test("Jenkins, Bitbucket, Travis, Buildkite, Woodpecker, Drone and Cloud Build a
     /uses node 14\. This is about the runtime version, not a Travis CI retirement\./,
   );
 });
+
+test("ci-images does not read CI files vendored under bower_components", async () => {
+  const travis = "language: node_js\nnode_js:\n  - 0.10\n";
+  const root = await repository({ ".travis.yml": travis, "assets/bower_components/Flot/.travis.yml": travis });
+  const findings = await detector.scan({ root });
+  assert.deepEqual(
+    findings.map((finding) => finding.location.path),
+    [".travis.yml"],
+  );
+});
