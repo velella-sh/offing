@@ -28,7 +28,7 @@ function unclassifiedFromUsageSkips(skips: readonly string[]): DetectorUnclassif
   });
 }
 
-async function scanToolVersionsOnly(root: string): Promise<DetectorAnalysis> {
+async function scanRuntimePinsOnly(root: string): Promise<DetectorAnalysis> {
   const unclassified: DetectorUnclassifiedReference[] = [];
   const { judgeRuntimeDeclarations, toolRuntimeDeclarations, runtimeRuleContext } = await import("./runtime.js");
   const declarations = await toolRuntimeDeclarations(root, "", unclassified);
@@ -58,7 +58,7 @@ async function npmRuntimeFindings(
 
 export class NpmDetector implements Detector {
   readonly apiVersion = DETECTOR_API_VERSION;
-  readonly version = "4";
+  readonly version = "5";
   readonly id = "npm";
   /** The files `scan` may read; conformance fails a scan that reads another. */
   readonly inputs: DetectorInputs = {
@@ -119,7 +119,7 @@ export class NpmDetector implements Detector {
     const rootManifest = await readOptional(resolve(context.root, "package.json"));
     const workspaceDirectories = await discoverNpmWorkspaces(context.root);
     const unclassified: DetectorUnclassifiedReference[] = [];
-    if (!rootManifest && workspaceDirectories.length === 0) return scanToolVersionsOnly(context.root);
+    if (!rootManifest && workspaceDirectories.length === 0) return scanRuntimePinsOnly(context.root);
     const [usage, lockfiles, projectFiles, rules] = await Promise.all([
       import("../../source-usage.js"),
       import("./lockfiles/index.js"),

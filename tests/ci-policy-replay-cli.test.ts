@@ -125,3 +125,18 @@ test("patch file, pipe and refs agree and an apply error is distinct", async (t)
   assert.equal(JSON.parse(conflict.stdout).status, "conflict");
   assert.equal(git(root, "status", "--porcelain"), "");
 });
+
+test("O18-01 a pure rename reports no new or resolved risk", async (t) => {
+  const { root, cache, temp } = await repository(t);
+  await writeFile(join(root, "Dockerfile"), "FROM node:16-alpine\n");
+  git(root, "add", ".");
+  git(root, "commit", "-qm", "image");
+  git(root, "mv", "Dockerfile", "app.Dockerfile");
+  const name = join(temp, "rename.patch");
+  await writeFile(name, git(root, "diff", "--cached", "-M") + "\n");
+  git(root, "reset", "-q", "--hard");
+  const result = invoke(root, cache, ["--patch", name, "--base", "HEAD", "--json"]);
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+  const review = JSON.parse(result.stdout);
+  assert.deepEqual([review.introduced, review.fixed], [[], []]);
+});

@@ -1,0 +1,1 @@
+- `offing diff --patch` and `--stdin` no longer report a finding as new and resolved when its file is only renamed.
