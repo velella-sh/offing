@@ -49,7 +49,7 @@
     {
       "ecosystems": ["php"],
       "name": "PHP",
-      "coverage": "Pinned runtime declarations in `.php-version`, `.tool-versions`, `composer.json`, and `composer.lock`, for PHP release lines past end of support and abandoned Composer packages. See [PHP](#php-detector)."
+      "coverage": "Pinned runtime declarations in `.php-version`, `.tool-versions`, `composer.json`, and `composer.lock`, for PHP release lines past end of support and abandoned Composer packages. Drupal core constraints in `composer.json`, `*.info.yml`, and `*.info` are reported when no supported major is allowed. See [PHP](#php-detector)."
     },
     {
       "ecosystems": ["python"],
@@ -100,6 +100,16 @@
       "ecosystems": ["nix-bazel"],
       "name": "Nix and Bazel",
       "coverage": "The nixpkgs channel pinned in `flake.lock`, and the Bazel version in `.bazelversion` or the `bazel_compatibility` upper bound in `MODULE.bazel`, for NixOS channels and Bazel LTS lines past end of life. See [Nix and Bazel](detectors/nix-bazel.md)."
+    },
+    {
+      "ecosystems": ["game-engines"],
+      "name": "Game engines",
+      "coverage": "The Godot version a `project.godot` records in `config/features`, for Godot release lines past end of life. See [Game engines](detectors/game-engines.md)."
+    },
+    {
+      "ecosystems": ["more-languages"],
+      "name": "Lua and Perl",
+      "coverage": "The `lua` dependency in `*.rockspec` and the `perl` requirement in `cpanfile`, when the newest release line the constraint allows is past end of life. A minimum version alone is not judged. See [Lua and Perl](detectors/more-languages.md)."
     },
     {
       "ecosystems": ["elixir"],

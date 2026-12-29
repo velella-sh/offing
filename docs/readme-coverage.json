@@ -124,6 +124,22 @@
     },
     {
       "ecosystems": [
+        "game-engines"
+      ],
+      "name": "Game engines",
+      "reads": "`config/features` in Godot `project.godot`",
+      "reports": "Godot release lines past end of life. See [Game engines](detectors/game-engines.md)."
+    },
+    {
+      "ecosystems": [
+        "more-languages"
+      ],
+      "name": "Lua and Perl",
+      "reads": "The `lua` dependency in `*.rockspec` and the `perl` requirement in `cpanfile`",
+      "reports": "Lua and Perl release lines past end of life, when the constraint allows no newer line. A minimum version alone is not judged. See [Lua and Perl](detectors/more-languages.md)."
+    },
+    {
+      "ecosystems": [
         "elixir"
       ],
       "name": "Elixir and Mix",
@@ -199,8 +215,8 @@
         "php"
       ],
       "name": "PHP",
-      "reads": "`.php-version`, `.tool-versions`, `composer.json`, `composer.lock`",
-      "reports": "PHP release lines past end of support and abandoned Composer packages. See [Compatibility](COMPATIBILITY.md#php-detector)"
+      "reads": "`.php-version`, `.tool-versions`, `composer.json`, `composer.lock`, Drupal `*.info.yml` and `*.info`",
+      "reports": "PHP release lines past end of support, abandoned Composer packages, and Drupal core majors past end of life. See [Compatibility](COMPATIBILITY.md#php-detector)"
     },
     {
       "ecosystems": [

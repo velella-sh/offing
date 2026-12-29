@@ -76,6 +76,9 @@ export const DETECTOR_ECOSYSTEMS: Readonly<Record<string, readonly string[]>> = 
   java: ["java"],
   kubernetes: ["kubernetes"],
   "nix-bazel": [],
+  "game-engines": [],
+  "more-languages": [],
+  "declaration-detector": [],
   npm: ["node"],
   php: ["php"],
   python: ["python"],
@@ -172,6 +175,11 @@ export const SHARED_FILE_ECOSYSTEMS: ReadonlyArray<{ pattern: RegExp; ecosystems
       pattern: /^src\/lineage\/(?:index|inputs|render)\.ts$/,
       ecosystems: ["container", "dotnet", "elixir", "deno"],
       reason: "container image lineage",
+    },
+    {
+      pattern: /^src\/version-ceiling\.ts$/,
+      ecosystems: ["php"],
+      reason: "newest release line a constraint allows",
     },
     {
       pattern: /^src\/forecast-version\.ts$/,

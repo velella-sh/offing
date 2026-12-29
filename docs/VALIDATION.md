@@ -285,10 +285,12 @@ Measured on 1657 pinned repositories at commit `7916188eb1ed6a0996dd3f5e6d635a5e
 | deno | Supported | 75 | 0 | 0 | 1.000 | 1.000 |
 | dotnet | Supported | 1134 | 0 | 0 | 1.000 | 1.000 |
 | elixir | Supported | 90 | 0 | 0 | 1.000 | 1.000 |
+| game-engines | Experimental | — | — | — | — | — |
 | github-actions | Supported | 4894 | 0 | 0 | 1.000 | 1.000 |
 | go | Supported | 195 | 0 | 0 | 1.000 | 1.000 |
 | java | Supported | 79 | 0 | 0 | 1.000 | 1.000 |
 | kubernetes | Supported | 186 | 0 | 0 | 1.000 | 1.000 |
+| more-languages | Experimental | — | — | — | — | — |
 | nix-bazel | Experimental | — | — | — | — | — |
 | nodejs | Supported | 1159 | 0 | 0 | 1.000 | 1.000 |
 | npm | Supported | 495 | 0 | 0 | 1.000 | 1.000 |
