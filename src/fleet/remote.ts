@@ -155,6 +155,16 @@ async function branchHead(transport: FleetTransport, repo: FleetRepository): Pro
   return commit;
 }
 
+async function workflowCommit(transport: FleetTransport, repository: string, ref: string): Promise<string> {
+  if (!validRepositoryPath(repository) || !validRepositoryPath(ref)) {
+    throw new FleetHostError("Invalid reusable workflow reference.");
+  }
+  const path = new URL(`repos/${repository}/commits/${encodeURIComponent(ref)}`, transport.api);
+  const value = object(await fleetJson(await transport.request(path))).sha;
+  if (typeof value !== "string" || !validCommit(value)) throw new FleetHostError("Invalid fleet commit SHA.");
+  return value;
+}
+
 async function fetchPinned(
   transport: FleetTransport,
   repo: FleetRepository,
@@ -227,6 +237,7 @@ function remoteFleetHost(
     origin: base.href.replace(/\/$/u, ""),
     listRepositories: (namespace) => listRepositories(transport, namespace),
     readDefaultBranchHead: (repo) => branchHead(transport, repo),
+    ...(!gitlab ? { resolveWorkflowRef: (name: string, ref: string) => workflowCommit(transport, name, ref) } : {}),
     fetchFilesAtCommit: (repo, commit, directory, selection) =>
       fetchPinned(transport, repo, commit, directory, selection),
   };

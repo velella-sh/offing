@@ -95,7 +95,7 @@ function inRequestedList(name: string, repositories?: readonly string[]): boolea
   return repositories === undefined || repositories.includes(name) || repositories.includes(posix.basename(name));
 }
 
-function skipReason(repo: FleetRepository, options: FleetOptions, pinned: boolean): string | undefined {
+export function fleetSkipReason(repo: FleetRepository, options: FleetOptions, pinned: boolean): string | undefined {
   if (repo.disabled) return "Repository is disabled.";
   if (repo.archived && !options.includeArchived) return "Repository is archived.";
   if (repo.fork && !options.includeForks) return "Repository is a fork.";
@@ -188,7 +188,7 @@ async function scanOne(
   pin?: string,
 ): Promise<RepositoryScan> {
   const state = { name: repo.name, host: context.host.origin, defaultBranch: repo.defaultBranch };
-  const skip = skipReason(repo, options, pin !== undefined);
+  const skip = fleetSkipReason(repo, options, pin !== undefined);
   if (skip)
     return { state: { ...state, commit: null, status: "skipped", reason: skip }, findings: [], bytesFetched: 0 };
 
@@ -267,7 +267,7 @@ async function fleetContext(host: FleetHost, options: FleetOptions): Promise<Fle
   };
 }
 
-async function fleetInputs(host: FleetHost, namespace: string, pins?: readonly FleetPin[]) {
+export async function fleetInputs(host: FleetHost, namespace: string, pins?: readonly FleetPin[]) {
   if (pins)
     return pins.map(({ repository, branch, commit }) => ({
       repo: {
