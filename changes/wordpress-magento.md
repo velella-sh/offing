@@ -1,1 +1,0 @@
-- Report ended WordPress core and `Tested up to` versions, ended `Requires PHP` minimums in WordPress plugins, and end-of-life Magento core.

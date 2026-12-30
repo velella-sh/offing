@@ -9,6 +9,25 @@ Every release is listed below, newest first. Each heading has a stable anchor, s
 
 ## Unreleased {#unreleased}
 
+<a id="v0.1.9"></a>
+
+## 0.1.9 - 2026-12-30 {#v0.1.9}
+
+- Add `offing scan --actions-lock` to list offline GitHub Actions lockfile coverage and lockfile-only changes. (#2060)
+- Add opt-in `offing scan --ci --ci-incremental`, which scans only what a change reaches in the Actions graph and falls back to a full evaluation otherwise. (#2060)
+- Download only the signed daily delta in `offing data update` when the cached data is its base.
+- Take every detector's end-of-life verdict from Ebb, and report a deprecated npm package declared as a prerelease range such as `^7.0.0-alpha.1`.
+- Update Ebb to 0.3.4: `actions/checkout`, `setup-node` and other action findings now name the Node.js runtime of the exact major you use.
+- Report end-of-life Godot and Unity versions in `project.godot` and `ProjectVersion.txt`.
+- Report incompatible versions a repository states in `scan`: JavaScript, Python, database driver, build tool and Bioconductor pairs, Kubernetes version skew, and CUDA, driver and framework pairs. They are informational and do not change the exit code.
+- Report end-of-life Haskell (GHC), Julia, Lua, and Perl versions in `stack.yaml`, `*.cabal`, `Project.toml`, `Manifest.toml`, `*.rockspec`, and `cpanfile`.
+- Report operating system packages whose support differs from their distribution, with their own date: RHEL Application Streams, Alpine `main` and `community`, and Debian and Ubuntu exceptions, from Ebb's distribution claims.
+- Declare purchased or extended support, such as Ubuntu Pro or Debian ELTS, under `support` in `.offing.json`. A result that relies on it names it in text, JSON and HTML.
+- Add opt-in upgrade review to `offing diff --upgrades` for GitHub Actions and scoped Node and Python runtime references, with lockfile and merge-result evidence.
+- Verify selected `offing fix` targets in an isolated copy, inspect required-check readiness and merge-queue setup, and show read-only dependency upgrade evidence in the GitHub Actions Job Summary.
+- Report weakened upgrade validation and lost runtime support coverage in opt-in diffs and GitHub Actions summaries.
+- Report ended WordPress core and `Tested up to` versions, ended `Requires PHP` minimums in WordPress plugins, and end-of-life Magento core.
+
 <a id="v0.1.8"></a>
 
 ## 0.1.8 - 2026-12-30 {#v0.1.8}

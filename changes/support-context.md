@@ -1,1 +1,0 @@
-- Declare purchased or extended support, such as Ubuntu Pro or Debian ELTS, under `support` in `.offing.json`. A result that relies on it names it in text, JSON and HTML.

@@ -1,1 +1,0 @@
-- Take every detector's end-of-life verdict from Ebb, and report a deprecated npm package declared as a prerelease range such as `^7.0.0-alpha.1`.

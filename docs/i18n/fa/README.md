@@ -82,7 +82,7 @@ Source: https://www.npmjs.com/package/request
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: velella-sh/offing@v0.1.8
+- uses: velella-sh/offing@v0.1.9
 ```
 
 یک بار روی pull request کامنت می‌گذارد و با هر push همان کامنت را به‌روز می‌کند.
