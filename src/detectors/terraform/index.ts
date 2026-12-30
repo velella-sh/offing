@@ -17,7 +17,7 @@ import type {
   DetectorInputs,
   DetectorUnclassifiedReference,
 } from "../../sdk.js";
-import { parseVersLenient, versContains } from "@velella/ebb/purl";
+import { parseVersLenient } from "@velella/ebb/purl";
 import { parseManagedKubernetes } from "./kubernetes.js";
 import type { ManagedKubernetesDeclaration, ManagedKubernetesProduct } from "./kubernetes.js";
 import { parseTerraformLock } from "./parse-lock.js";
@@ -26,6 +26,7 @@ import type { TerraformDeclaration, TerraformLegacyDeclaration } from "./parse-t
 import { jsonStringLines, parseTerraformPlanJson, planDeclarationLine } from "./plan.js";
 import type { TerraformPlanDeclaration } from "./plan.js";
 import { parseTerraformVersionFile, parseToolVersionsTerraform, TERRAFORM_VERSION } from "./parse-version-files.js";
+import { ruleCovers } from "../../verdict.js";
 
 /**
  * Terraform lifecycle detector.
@@ -195,7 +196,7 @@ function rulesByPurl(rules: readonly RegistryV2Rule[]): Map<string, RegistryV2Ru
 
 function containsAll(rule: RegistryV2Rule, versions: readonly string[]): boolean {
   try {
-    return versions.every((version) => versContains(rule.vers, version));
+    return versions.every((version) => ruleCovers(rule, version));
   } catch {
     return false;
   }

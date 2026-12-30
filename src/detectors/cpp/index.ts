@@ -8,13 +8,14 @@ import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { DETECTOR_API_VERSION } from "../../sdk.js";
 import type { Detector, DetectorAnalysis, DetectorContext, DetectorFinding, DetectorInputs } from "../../sdk.js";
-import { parseVersLenient, versContains } from "@velella/ebb/purl";
+import { parseVersLenient } from "@velella/ebb/purl";
 import { parseCmakeLists } from "./parse-cmakelists.js";
 import type { CmakeDeclaration } from "./parse-cmakelists.js";
 import { parseConanfilePy, parseConanfileTxt } from "./parse-conan.js";
 import type { ConanDeclaration } from "./parse-conan.js";
 import { parseVcpkgJson } from "./parse-vcpkg.js";
 import type { VcpkgDeclaration } from "./parse-vcpkg.js";
+import { ruleCovers } from "../../verdict.js";
 
 /**
  * C and C++ lifecycle detector.
@@ -127,7 +128,7 @@ function rulesByPurl(rules: readonly RegistryV2Rule[]): Map<string, RegistryV2Ru
 function firstMatchingRule(rules: readonly RegistryV2Rule[], version: string): RegistryV2Rule | undefined {
   for (const rule of rules) {
     try {
-      if (versContains(rule.vers, version)) return rule;
+      if (ruleCovers(rule, version)) return rule;
     } catch {
       continue;
     }

@@ -9,9 +9,9 @@ import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { DETECTOR_API_VERSION } from "../../sdk.js";
 import type { Detector, DetectorAnalysis, DetectorContext, DetectorFinding, DetectorInputs } from "../../sdk.js";
 import { ruleFinding, sortFindings } from "../../rule-finding.js";
-import { versContains } from "@velella/ebb/purl";
 import { parsePowerShell } from "./parse-powershell.js";
 import { parseWorkflow } from "./parse-workflow.js";
+import { ruleCovers } from "../../verdict.js";
 
 /**
  * Shell and PowerShell lifecycle detector.
@@ -97,7 +97,7 @@ function powershellRules(rules: readonly RegistryV2Rule[]): RegistryV2Rule[] {
 
 function containsAll(rule: RegistryV2Rule, versions: readonly string[]): boolean {
   try {
-    return versions.every((version) => versContains(rule.vers, version));
+    return versions.every((version) => ruleCovers(rule, version));
   } catch {
     return false;
   }

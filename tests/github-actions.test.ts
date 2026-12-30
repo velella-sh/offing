@@ -114,7 +114,7 @@ test("classifies a SHA-pinned checkout from its trailing version comment", async
   const findings = await new GitHubActionsDetector().scan({ root });
 
   assert.equal(findings.length, 1);
-  assert.equal(findings[0]?.ruleId, "github-actions.checkout.node20");
+  assert.equal(findings[0]?.ruleId, "github-actions.checkout.node16");
   assert.equal(findings[0]?.location.line, 4);
   assert.equal(findings[0]?.location.path, ".github/workflows/ci.yml");
   assert.match(
@@ -244,7 +244,7 @@ test("a comment on a tag ref is ignored; the ref decides", async () => {
   const findings = await new GitHubActionsDetector().scan({ root });
 
   assert.equal(findings.length, 1);
-  assert.equal(findings[0]?.ruleId, "github-actions.checkout.node20");
+  assert.equal(findings[0]?.ruleId, "github-actions.checkout.node16");
   assert.equal(findings[0]?.location.line, 4);
   assert.match(findings[0]?.summary ?? "", /^actions\/checkout@v3: /);
 });
@@ -299,8 +299,8 @@ test("two pinned refs in one file get their own lines", async () => {
   assert.deepEqual(
     findings.map((finding) => [finding.ruleId, finding.location.line]),
     [
-      ["github-actions.checkout.node20", 4],
-      ["github-actions.setup-node.node20", 5],
+      ["github-actions.checkout.node16", 4],
+      ["github-actions.setup-node.node16", 5],
     ],
   );
 });

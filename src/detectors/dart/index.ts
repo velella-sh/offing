@@ -9,13 +9,14 @@ import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { DETECTOR_API_VERSION } from "../../sdk.js";
 import type { Detector, DetectorAnalysis, DetectorContext, DetectorFinding, DetectorInputs } from "../../sdk.js";
 import { analyzeSourceUsage, findDartDynamicReferences } from "../../source-usage.js";
-import { parseVersLenient, versContains } from "@velella/ebb/purl";
+import { parseVersLenient } from "@velella/ebb/purl";
 import { allowedDartLines } from "./parse-dart-constraint.js";
 import { parseFvmConfigJson, parseFvmrc } from "./parse-fvm.js";
 import { parsePubspec } from "./parse-pubspec.js";
 import type { PubspecDeclaration } from "./parse-pubspec.js";
 import { parsePubspecLock } from "./parse-pubspec-lock.js";
 import type { PubspecLockDeclaration } from "./parse-pubspec-lock.js";
+import { ruleCovers } from "../../verdict.js";
 
 /**
  * Dart and Flutter lifecycle detector.
@@ -114,7 +115,7 @@ function rulesByPurl(rules: readonly RegistryV2Rule[]): Map<string, RegistryV2Ru
 function firstMatchingRule(rules: readonly RegistryV2Rule[], version: string): RegistryV2Rule | undefined {
   for (const rule of rules) {
     try {
-      if (versContains(rule.vers, version)) return rule;
+      if (ruleCovers(rule, version)) return rule;
     } catch {
       continue;
     }

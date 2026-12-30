@@ -2,11 +2,10 @@ import { codename } from "@velella/ebb/compat";
 import { isComponentImpactRule } from "../../lifecycle-event.js";
 import { loadDataFile } from "../../ebb-data.js";
 import { validateRegistryV2, type RegistryV2Rule } from "@velella/ebb/registry";
-import { versContains } from "@velella/ebb/purl";
-import semver from "semver";
 
 import { required } from "../../required.js";
 import type { ImageReference } from "./parse-image.js";
+import { ruleCovers, ruleOverlaps } from "../../verdict.js";
 
 const VARIANT =
   /^(?:alpine(?:\d+(?:\.\d+)*)?|slim|bookworm|bullseye|buster|stretch|trixie|jessie|jammy|noble|focal|oracle|oraclelinux\d*|debian|ubuntu|minimal)$/;
@@ -186,18 +185,6 @@ export async function loadImageRules(): Promise<ImageRules> {
   };
 }
 
-function ruleOverlapsTag(vers: string, lowest: string, highest: string): boolean {
-  if (vers.startsWith("vers:semver/")) {
-    const range = vers.slice("vers:semver/".length).replaceAll("|", " ").trim();
-    try {
-      return semver.intersects(range, `>=${lowest} <=${highest}`);
-    } catch {
-      // Fall back to endpoint checks for constraints semver cannot parse.
-    }
-  }
-  return versContains(vers, lowest) || versContains(vers, highest);
-}
-
 export interface ImageLifecycleResult {
   rule?: RegistryV2Rule;
   version?: string;
@@ -233,17 +220,14 @@ export function imageLifecycle(image: ImageReference, rules: ImageRules): ImageL
       : undefined;
   if (otp) {
     const otpRule = candidates.find(
-      (item) =>
-        item.id.startsWith("elixir.erlang.") &&
-        versContains(item.vers, otp.lowest) &&
-        versContains(item.vers, otp.highest),
+      (item) => item.id.startsWith("elixir.erlang.") && ruleCovers(item, otp.lowest) && ruleCovers(item, otp.highest),
     );
     if (otpRule) extra.push({ rule: otpRule, version: otp.version });
   }
   const extraField = extra.length > 0 ? { extra } : {};
-  const rule = candidates.find((item) => versContains(item.vers, tag.lowest) && versContains(item.vers, tag.highest));
+  const rule = candidates.find((item) => ruleCovers(item, tag.lowest) && ruleCovers(item, tag.highest));
   if (rule) return { rule, version: tag.version, ...extraField };
-  if (candidates.some((item) => ruleOverlapsTag(item.vers, tag.lowest, tag.highest))) {
+  if (candidates.some((item) => ruleOverlaps(item, `>=${tag.lowest} <=${tag.highest}`))) {
     return {
       reason: `the tag "${image.tag}" is a floating release line that spans supported and unsupported versions`,
       ...extraField,

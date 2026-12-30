@@ -104,7 +104,7 @@ test("CLI scan --demo scans an in-memory fixture without shipping a manifest", a
   assert.match(textResult.stdout, /Offing scan/);
   assert.match(textResult.stdout, /Repository: demo/);
   assert.match(textResult.stdout, /Findings: 5/);
-  assert.match(textResult.stdout, /HIGH Unsupported actions\/checkout runtime/);
+  assert.match(textResult.stdout, /HIGH Unsupported actions\/checkout Node.js 20 runtime/);
   assert.match(textResult.stdout, /HIGH request is deprecated/);
   assert.match(textResult.stdout, /MEDIUM Node\.js 18 is end-of-life/);
   assert.match(textResult.stdout, /Confidence:/);

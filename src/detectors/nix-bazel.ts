@@ -1,7 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-import { purlIdentity, versContains } from "@velella/ebb/purl";
+import { purlIdentity } from "@velella/ebb/purl";
 import { validateRegistryV2, type RegistryV2Rule } from "@velella/ebb/registry";
 
 import { loadDataFile } from "../ebb-data.js";
@@ -11,6 +11,7 @@ import { ruleFinding, sortFindings } from "../rule-finding.js";
 import { defineDetector, DETECTOR_API_VERSION } from "../sdk.js";
 import type { DetectorContext, DetectorFinding } from "../sdk.js";
 import { parseBazelVersion, parseFlakeLock, parseModuleBazel } from "./nix-bazel/parse.js";
+import { ruleCovers } from "../verdict.js";
 
 /**
  * Nix and Bazel lifecycle detector.
@@ -66,7 +67,7 @@ async function declarationFiles(root: string): Promise<{ file: string; name: key
 
 function contains(rule: RegistryV2Rule, version: string): boolean {
   try {
-    return versContains(rule.vers, version);
+    return ruleCovers(rule, version);
   } catch {
     return false;
   }

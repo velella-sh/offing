@@ -10,9 +10,9 @@ import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { DETECTOR_API_VERSION } from "../../sdk.js";
 import { ruleFinding } from "../../rule-finding.js";
 import type { Detector, DetectorAnalysis, DetectorContext, DetectorFinding, DetectorInputs } from "../../sdk.js";
-import { versContains } from "@velella/ebb/purl";
 import { parseGoMod } from "./parse-go-mod.js";
 import { parseGoWork } from "./parse-go-work.js";
+import { ruleCovers } from "../../verdict.js";
 
 /**
  * Finds Go release lines that no longer receive fixes, and direct modules with a lifecycle rule.
@@ -170,7 +170,7 @@ function judgeDeclarations(
       });
       continue;
     }
-    const rule = runtimeRules.find((item) => versContains(item.vers, version));
+    const rule = runtimeRules.find((item) => ruleCovers(item, version));
     if (!rule) continue;
     const what = declaration.kind === "toolchain" ? "toolchain" : "go directive";
     const summary = `${path} ${what} ${declaration.value} is on Go ${version.split(".").slice(0, 2).join(".")}. ${rule.summary}`;
@@ -190,7 +190,7 @@ export function matchModule(
 ): RegistryV2Rule | undefined {
   const plain = version.replace(/^v/, "").replace(/\+incompatible$/, "");
   try {
-    return rules.find((item) => item.purl === `pkg:golang/${module}` && versContains(item.vers, plain));
+    return rules.find((item) => item.purl === `pkg:golang/${module}` && ruleCovers(item, plain));
   } catch {
     return undefined;
   }

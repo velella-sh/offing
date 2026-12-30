@@ -9,12 +9,13 @@ import { validateRegistryV2 } from "@velella/ebb/registry";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { DETECTOR_API_VERSION } from "../../sdk.js";
 import type { Detector, DetectorAnalysis, DetectorContext, DetectorFinding, DetectorInputs } from "../../sdk.js";
-import { parseVersLenient, versContains } from "@velella/ebb/purl";
+import { parseVersLenient } from "@velella/ebb/purl";
 import { parseCargoLock } from "./parse-cargo-lock.js";
 import type { CargoLockPackage } from "./parse-cargo-lock.js";
 import { parseCargoToml } from "./parse-cargo-toml.js";
 import type { CargoDependencyDeclaration } from "./parse-cargo-toml.js";
 import { parseRustToolchain } from "./parse-rust-toolchain.js";
+import { ruleCovers } from "../../verdict.js";
 
 /**
  * Finds a pinned Rust toolchain that is no longer supported, direct dependencies on abandoned crates, and a
@@ -181,7 +182,7 @@ function scanToolchain(state: ScanState, toolchainRules: RegistryV2Rule[], path:
       });
       continue;
     }
-    const rule = toolchainRules.find((item) => versContains(item.vers, version));
+    const rule = toolchainRules.find((item) => ruleCovers(item, version));
     if (rule)
       pushFinding(
         state.findings,
@@ -233,7 +234,7 @@ function reportYanked(state: ScanState, crateRules: CrateRules): void {
     for (const pkg of lock.packages) {
       if (!declared.has(pkg.crate)) continue;
       for (const rule of crateRules.get(pkg.crate) ?? []) {
-        if (!coversEveryVersion(rule) && rule.event === "removed" && versContains(rule.vers, pkg.value)) {
+        if (!coversEveryVersion(rule) && rule.event === "removed" && ruleCovers(rule, pkg.value)) {
           pushFinding(
             state.findings,
             rule,

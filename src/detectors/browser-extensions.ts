@@ -1,6 +1,5 @@
 import { basename } from "node:path";
 
-import { versContains } from "@velella/ebb/purl";
 import { validateRegistryV2, type RegistryV2Rule } from "@velella/ebb/registry";
 
 import { loadDataFile } from "../ebb-data.js";
@@ -10,6 +9,7 @@ import type { DetectorContext, DetectorFinding } from "../sdk.js";
 import { sourceFiles } from "../source-files.js";
 import { parseBrowserExtensions, type ExtensionManifest } from "./browser-extensions/parse.js";
 import { readOptional } from "./read-optional.js";
+import { ruleCovers } from "../verdict.js";
 
 /**
  * Browser extensions lifecycle detector: Manifest V2 and deprecated keys in a WebExtension `manifest.json`.
@@ -27,7 +27,7 @@ function target(rule: RegistryV2Rule): [string, string] {
 }
 
 function manifestFindings(rules: readonly RegistryV2Rule[], path: string, manifest: ExtensionManifest) {
-  const applicable = rules.filter((rule) => rule.vers && versContains(rule.vers, manifest.version));
+  const applicable = rules.filter((rule) => rule.vers && ruleCovers(rule, manifest.version));
   const findings = applicable
     .filter((rule) => target(rule)[1] === "manifest")
     .map((rule) => {

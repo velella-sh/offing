@@ -403,7 +403,7 @@ test("the migrate-finding prompt drives a finding from packet to verification", 
     const text = messages[0]!.content.text;
     assert.match(
       text,
-      /Migrate this Offing finding: Unsupported actions\/checkout runtime \(high\) at \.github\/workflows\/ci\.yml:4/,
+      /Migrate this Offing finding: Unsupported actions\/checkout Node.js 20 runtime \(high\) at \.github\/workflows\/ci\.yml:4/,
     );
     assert.match(text, /Upgrade the checkout action/);
     assert.match(text, /verify_migration tool with finding_id/);

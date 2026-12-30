@@ -17,10 +17,10 @@ import type {
   DetectorInputs,
 } from "../../sdk.js";
 import { ruleFinding, sortFindings } from "../../rule-finding.js";
-import { versContains } from "@velella/ebb/purl";
 import { exactVersionPin, parseBunVersion, parseBunfig, parseDenoJson } from "./parse.js";
 import type { DenoDeclaration } from "./parse.js";
 import { parseToolVersions } from "./parse-tool-versions.js";
+import { ruleCovers } from "../../verdict.js";
 
 /**
  * Deno and Bun runtime detector.
@@ -116,7 +116,7 @@ function rulesByPurl(rules: readonly RegistryV2Rule[]): Map<string, RegistryV2Ru
 function firstMatchingRule(rules: readonly RegistryV2Rule[], version: string): RegistryV2Rule | undefined {
   for (const rule of rules) {
     try {
-      if (versContains(rule.vers, version)) return rule;
+      if (ruleCovers(rule, version)) return rule;
     } catch {
       continue;
     }

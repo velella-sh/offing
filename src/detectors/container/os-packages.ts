@@ -1,6 +1,5 @@
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { validateRegistryV2 } from "@velella/ebb/registry";
-import { versContains } from "@velella/ebb/purl";
 
 import { loadDataFile } from "../../ebb-data.js";
 import { isComponentImpactRule } from "../../lifecycle-event.js";
@@ -11,6 +10,7 @@ import { lineAt, logicalLines, parseDockerfileBuild } from "./parse-dockerfile.j
 import type { DockerfileStage, LogicalLine } from "./parse-dockerfile.js";
 import { parseImageReference } from "./parse-image.js";
 import type { ImageReference } from "./parse-image.js";
+import { ruleCovers } from "../../verdict.js";
 
 /**
  * System packages installed by `apt`, `apk` and `yum`, judged with Ebb's distribution rules.
@@ -151,7 +151,7 @@ export function distributionRule(
   const purl = `pkg:${PURL_TYPE[distribution]}/${distribution}/${name.toLowerCase()}`;
   return rules.get(purl)?.find((rule) => {
     try {
-      return versContains(rule.vers, version);
+      return ruleCovers(rule, version);
     } catch {
       return false;
     }

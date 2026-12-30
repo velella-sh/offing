@@ -44,7 +44,7 @@ test("a workflow pinning actions/checkout@v2 is flagged with the snippet-relativ
     path: ".github/workflows/ci.yml",
     content: "jobs:\n  test:\n    steps:\n      - uses: actions/checkout@v2\n",
   });
-  const checkout = check.findings.find((finding) => finding.ruleId === "github-actions.checkout.node20");
+  const checkout = check.findings.find((finding) => finding.ruleId === "github-actions.checkout.node12");
   assert.ok(checkout, "the checkout rule fired");
   assert.equal(checkout.location.path, ".github/workflows/ci.yml");
   assert.equal(checkout.location.line, 4, "the line counts from the top of the snippet");

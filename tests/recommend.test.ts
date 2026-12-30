@@ -77,7 +77,7 @@ test("a GitHub Action by package URL lists the ended majors to avoid", async () 
   });
   assert.equal(result.product?.purl, "pkg:github/actions/checkout");
   assert.equal(result.status, "no-qualifying-line");
-  const ended = result.avoid.find((entry) => entry.line === "<5.0.0");
+  const ended = result.avoid.find((entry) => entry.line === "4");
   assert.deepEqual({ reason: ended?.reason, endDate: ended?.endDate }, { reason: "ended", endDate: "2026-09-23" });
   const sameProduct = await recommendVersion({
     name: "pkg:github/actions/checkout",
