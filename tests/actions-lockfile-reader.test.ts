@@ -8,7 +8,7 @@ const officialPin = "actions/checkout@v4.2.2";
 const officialCommit = "11bd71901bbe5b1630ceea73d27597364c9af683";
 
 test("parses the v0.5.1 generator fixture with exact commit and enrollment location", async () => {
-  const text = await readFile("tests/fixtures/actions-lockfile/official/actions.lock", "utf8");
+  const text = await readFile("tests/fixtures/actions-lockfile/official/actions.lock.fixture", "utf8");
   const report = parseActionsLockfile(text);
   assert.equal(report.status, "parsed");
   if (report.status !== "parsed") return;

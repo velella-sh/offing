@@ -7,7 +7,7 @@ import { resolveActionLock } from "../src/actions-lockfile/resolve.js";
 import type { UpgradeOccurrence } from "../src/upgrade-completeness/scope.js";
 
 test("pins each covered workflow independently and conservatively follows ref-bound local composites", async () => {
-  const text = await readFile("tests/fixtures/actions-lockfile/official/actions.lock", "utf8");
+  const text = await readFile("tests/fixtures/actions-lockfile/official/actions.lock.fixture", "utf8");
   const lock = parseActionsLockfile(text);
   const a: UpgradeOccurrence = {
     ecosystem: "actions",

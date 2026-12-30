@@ -7,7 +7,7 @@ import { parseActionsLockfile } from "../src/actions-lockfile/reader.js";
 import { collectWorkflowRefs } from "../src/workflow-version-consistency/collect.js";
 
 test("unchanged YAML detects one attributable lock-only update and distinguishes coverage changes", async () => {
-  const lock = await readFile("tests/fixtures/actions-lockfile/official/actions.lock", "utf8");
+  const lock = await readFile("tests/fixtures/actions-lockfile/official/actions.lock.fixture", "utf8");
   const contents = await readFile("tests/fixtures/actions-lockfile/official/ci.yml", "utf8");
   const files = [
     { path: ".github/workflows/ci.yml", contents },
