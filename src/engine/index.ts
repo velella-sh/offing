@@ -6,7 +6,9 @@ import { join, resolve } from "node:path";
 import { getActiveData } from "../ebb-data.js";
 import { dataInfoFrom } from "@velella/ebb/data";
 import { staleDataWarning } from "../data-text.js";
+import { loadConfig } from "../config.js";
 import { applyKubeTarget } from "../kube-target.js";
+import { applyPaidSupport, type SupportDeclaration } from "../paid-support.js";
 import { applySelfHostedLabels } from "../self-hosted-labels.js";
 import type { DataInfo, Finding, ScanResult, UnclassifiedReference } from "../domain.js";
 import type { ScanFileSystem } from "../file-system.js";
@@ -45,6 +47,7 @@ export interface ScanOptions {
   readonly repositorySettings?: {
     readonly kubeVersion?: string | undefined;
     readonly selfHostedLabels?: readonly string[] | undefined;
+    readonly support?: readonly SupportDeclaration[] | undefined;
   };
 }
 
@@ -190,8 +193,12 @@ async function applyRepositorySettings(
   root: string,
   findings: readonly Finding[],
   settings?: ScanOptions["repositorySettings"],
+  scannedAt: string = new Date().toISOString(),
 ): Promise<Finding[]> {
-  return applySelfHostedLabels(root, await applyKubeTarget(root, findings, settings), settings);
+  const kept = await applySelfHostedLabels(root, await applyKubeTarget(root, findings, settings), settings);
+  // An invalid configuration file is reported by the command that loads it; here it just declares nothing.
+  const config = settings ?? (await loadConfig(root).catch(() => undefined));
+  return applyPaidSupport(kept, config?.support ?? [], scannedAt.slice(0, 10));
 }
 
 /** Runs the same detectors and cache as a full scan for consumers that only need lifecycle findings. */
@@ -243,7 +250,12 @@ export async function scanRepository(
     root: workspace.context.root,
     scannedAt: workspace.context.scannedAt,
     detectors,
-    findings: await applyRepositorySettings(workspace.context.root, findings, options.repositorySettings),
+    findings: await applyRepositorySettings(
+      workspace.context.root,
+      findings,
+      options.repositorySettings,
+      workspace.context.scannedAt,
+    ),
     references,
     repoFiles,
     fileSystem: workspace.fileSystem,

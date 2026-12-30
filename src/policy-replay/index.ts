@@ -42,6 +42,7 @@ async function pinReplayInputs({ root, config }: ReplayOptions, today: string) {
   const settings = {
     kubeVersion: process.env.OFFING_KUBE_VERSION || config?.kubeVersion,
     selfHostedLabels: config?.selfHostedLabels,
+    support: config?.support,
   };
   return {
     settings,

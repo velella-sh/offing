@@ -141,6 +141,8 @@ export interface Finding {
   replacement?: string;
   requires?: ReplacementRequirements;
   deadline?: string;
+  /** The declared paid support the deadline relies on. */
+  support?: { provider: string; plan?: string };
   sources: EvidenceSource[];
   /**
    * OSV advisory identifiers that apply to this finding's package and have no fixed version in OSV.

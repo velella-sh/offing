@@ -8,6 +8,7 @@ import { packageGroups } from "../monorepo.js";
 import { policyViolationText } from "../policy.js";
 import type { MigrationPacket, UpgradePath } from "../migration-packet.js";
 import { REPORTER_API_VERSION, displayLocation, compare, describeData, type Reporter } from "./shared.js";
+import { supportName } from "../paid-support.js";
 
 /** How many paths the empty-scan text report lists before saying "... and N more". JSON coverage stays complete. */
 export const EMPTY_SCAN_PATH_LIST_LIMIT = 10;
@@ -132,6 +133,7 @@ function findingTextLines(finding: ScanResult["findings"][number]): string[] {
   if (finding.dependencyPath) lines.push(t("Path: {value}", { value: finding.dependencyPath.join(" > ") }));
   if (finding.replacement) lines.push(t("Replacement: {value}", { value: finding.replacement }));
   if (finding.deadline) lines.push(t("Deadline: {value}", { value: finding.deadline }));
+  if (finding.support) lines.push(t("Relies on support: {value}", { value: supportName(finding.support) }));
   if (finding.advisoryIds?.length) lines.push(t("Advisories: {value}", { value: finding.advisoryIds.join(", ") }));
   if (finding.impact) {
     lines.push(impactLine(finding.impact));
@@ -253,6 +255,7 @@ export function renderFindingText(finding: ScanResult["findings"][number]): stri
   if (finding.dependencyPath) lines.push("", t("Path: {value}", { value: finding.dependencyPath.join(" > ") }));
   if (finding.replacement) lines.push("", t("Replacement: {value}", { value: finding.replacement }));
   if (finding.deadline) lines.push(t("Deadline: {value}", { value: finding.deadline }));
+  if (finding.support) lines.push(t("Relies on support: {value}", { value: supportName(finding.support) }));
   if (finding.advisoryIds?.length) lines.push(t("Advisories: {value}", { value: finding.advisoryIds.join(", ") }));
   if (finding.impact) {
     lines.push(impactLine(finding.impact));

@@ -526,6 +526,22 @@
                 "minItems": 1,
                 "description": "Monorepo only: the workspace packages holding the declaration or a usage."
               },
+              "support": {
+                "type": "object",
+                "required": [
+                  "provider"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "provider": {
+                    "type": "string"
+                  },
+                  "plan": {
+                    "type": "string"
+                  }
+                },
+                "description": "Declared paid support the deadline relies on."
+              },
               "affectedPackages": {
                 "type": "integer",
                 "minimum": 0,
@@ -1598,6 +1614,22 @@
           "minItems": 1,
           "description": "Monorepo only: the workspace packages holding the declaration or a usage."
         },
+        "support": {
+          "type": "object",
+          "required": [
+            "provider"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "provider": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            }
+          },
+          "description": "Declared paid support the deadline relies on."
+        },
         "affectedPackages": {
           "type": "integer",
           "minimum": 0,
@@ -2092,6 +2124,22 @@
               },
               "minItems": 1,
               "description": "Monorepo only: the workspace packages holding the declaration or a usage."
+            },
+            "support": {
+              "type": "object",
+              "required": [
+                "provider"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "provider": {
+                  "type": "string"
+                },
+                "plan": {
+                  "type": "string"
+                }
+              },
+              "description": "Declared paid support the deadline relies on."
             },
             "affectedPackages": {
               "type": "integer",
@@ -2853,6 +2901,22 @@
                 },
                 "minItems": 1,
                 "description": "Monorepo only: the workspace packages holding the declaration or a usage."
+              },
+              "support": {
+                "type": "object",
+                "required": [
+                  "provider"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "provider": {
+                    "type": "string"
+                  },
+                  "plan": {
+                    "type": "string"
+                  }
+                },
+                "description": "Declared paid support the deadline relies on."
               },
               "affectedPackages": {
                 "type": "integer",
@@ -6050,6 +6114,22 @@
                 },
                 "minItems": 1,
                 "description": "Monorepo only: the workspace packages holding the declaration or a usage."
+              },
+              "support": {
+                "type": "object",
+                "required": [
+                  "provider"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "provider": {
+                    "type": "string"
+                  },
+                  "plan": {
+                    "type": "string"
+                  }
+                },
+                "description": "Declared paid support the deadline relies on."
               },
               "affectedPackages": {
                 "type": "integer",

@@ -9,6 +9,7 @@ import { OffingError } from "./offing-error.js";
 import { parseKubeVersion } from "./kube-release.js";
 import { parsePullRequestLimits, type PullRequestLimits } from "./pull-request-limits.js";
 import { parseActionKey } from "./config-action.js";
+import type { SupportDeclaration } from "./paid-support.js";
 
 export const CONFIG_FILE_NAME = ".offing.json";
 
@@ -39,6 +40,8 @@ export interface OffingConfig {
   kubeVersion?: string;
   /** Runner labels of the repository's own machines; no GitHub runner finding is reported for them. */
   selfHostedLabels?: string[];
+  /** Purchased or extended support, such as Ubuntu Pro. */
+  support?: SupportDeclaration[];
   /** GitHub Action settings, keyed by name, as the strings the Action reads. */
   action?: Record<string, string>;
   configPath?: string;
@@ -68,6 +71,7 @@ export const KNOWN_CONFIG_KEYS = new Set([
   "pullRequests",
   "kubeVersion",
   "selfHostedLabels",
+  "support",
   "action",
 ]);
 
@@ -83,7 +87,7 @@ export function validateConfig(raw: unknown, filePath = CONFIG_FILE_NAME): Offin
   const unknownKeys = Object.keys(record).filter((key) => !KNOWN_CONFIG_KEYS.has(key));
   if (unknownKeys.length > 0) {
     throw new ConfigError(
-      `Unknown key in ${filePath}: "${unknownKeys[0]}" (allowed keys: fail-on, ignore, data-version, baseline, policy, extends, autopilot, autoMerge, cooldown, pullRequests, kubeVersion, selfHostedLabels, action).`,
+      `Unknown key in ${filePath}: "${unknownKeys[0]}" (allowed keys: fail-on, ignore, data-version, baseline, policy, extends, autopilot, autoMerge, cooldown, pullRequests, kubeVersion, selfHostedLabels, support, action).`,
     );
   }
 
@@ -120,6 +124,7 @@ export function validateConfig(raw: unknown, filePath = CONFIG_FILE_NAME): Offin
     ...parsePullRequests(record.pullRequests, filePath),
     ...parseKubeSetting(record.kubeVersion, filePath),
     ...parseSelfHostedLabels(record.selfHostedLabels, filePath),
+    ...parseSupport(record.support, filePath),
     ...parseAction(record.action, filePath),
   };
 }
@@ -153,6 +158,39 @@ function parseKubeSetting(value: unknown, filePath: string): Pick<OffingConfig, 
   if (typeof value !== "string" || !parseKubeVersion(value))
     throw new ConfigError(`Invalid kubeVersion in ${filePath}: expected a Kubernetes version such as "1.29".`);
   return { kubeVersion: value };
+}
+
+const SUPPORT_KEYS = new Set(["provider", "plan", "distribution", "release", "entitlement"]);
+
+function supportDeclaration(item: unknown, invalid: (reason: string) => ConfigError): SupportDeclaration {
+  if (typeof item !== "object" || item === null || Array.isArray(item)) throw invalid("expected an object");
+  const entry = new Map<string, string>();
+  for (const [key, text] of Object.entries(item)) {
+    if (!SUPPORT_KEYS.has(key)) throw invalid(`unknown field "${key}" (allowed: ${[...SUPPORT_KEYS].join(", ")})`);
+    if (typeof text !== "string" || !text.trim()) throw invalid(`"${key}" must be a non-empty string`);
+    entry.set(key, text.trim().toLowerCase());
+  }
+  const provider = entry.get("provider");
+  const entitlement = entry.get("entitlement");
+  if (!provider) throw invalid('"provider" is required, such as "ubuntu-pro"');
+  if (entitlement !== "active" && entitlement !== "inactive" && entitlement !== "unknown") {
+    throw invalid('"entitlement" must be "active", "inactive" or "unknown"');
+  }
+  const [plan, distribution, release] = ["plan", "distribution", "release"].map((key) => entry.get(key));
+  return {
+    provider,
+    entitlement,
+    ...(plan ? { plan } : {}),
+    ...(distribution ? { distribution } : {}),
+    ...(release ? { release } : {}),
+  };
+}
+
+function parseSupport(value: unknown, filePath: string): Pick<OffingConfig, "support"> {
+  if (value === undefined) return {};
+  const invalid = (reason: string) => new ConfigError(`Invalid support in ${filePath}: ${reason}.`);
+  if (!Array.isArray(value)) throw invalid("expected an array of support declarations");
+  return { support: value.map((item: unknown) => supportDeclaration(item, invalid)) };
 }
 
 function parseSelfHostedLabels(value: unknown, filePath: string): Pick<OffingConfig, "selfHostedLabels"> {

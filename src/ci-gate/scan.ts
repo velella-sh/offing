@@ -103,7 +103,7 @@ export async function scanCiRange(
         scannedAt: provenance.evaluatedAt,
         dataVersion: provenance.ebbDataVersion,
         noCache: true,
-        repositorySettings: { kubeVersion: config?.kubeVersion, selfHostedLabels: config?.selfHostedLabels },
+        repositorySettings: config ?? {},
       });
     const { before, after } = await scanPair({ directory, repository, head, range, scan, paths: partial?.base });
     const evaluated = await evaluateCiEvidence(before, after, {

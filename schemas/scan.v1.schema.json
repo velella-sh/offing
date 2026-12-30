@@ -399,6 +399,13 @@
             }
           },
           "packages": {"type": "array", "items": {"type": "string"}, "minItems": 1, "description": "Monorepo only: the workspace packages holding the declaration or a usage."},
+          "support": {
+            "type": "object",
+            "required": ["provider"],
+            "additionalProperties": false,
+            "properties": { "provider": { "type": "string" }, "plan": { "type": "string" } },
+            "description": "Declared paid support the deadline relies on."
+          },
           "affectedPackages": {"type": "integer", "minimum": 0, "description": "Monorepo only: those packages plus every package that depends on them."},
           "effort": {
             "type": "object",

@@ -8,7 +8,8 @@ import type { RegistryV2Rule } from "@velella/ebb/registry";
 import { DETECTOR_API_VERSION } from "../../sdk.js";
 import type { Detector, DetectorAnalysis, DetectorContext, DetectorFinding, DetectorInputs } from "../../sdk.js";
 import { jdkRuleVersion, parseJdkVersion } from "../java/jdk-version.js";
-import { judgeDockerfilePackages, judgeInstalledPackages, loadDistributionRules } from "./os-packages.js";
+import { judgeDockerfilePackages, judgeInstalledPackages, loadDistributionData } from "./os-packages.js";
+import { withPaidSupport } from "../../paid-support.js";
 import type { PackageResults } from "./os-packages.js";
 import type { Runtime } from "./parse-dockerfile.js";
 import { parseImageReference } from "./parse-image.js";
@@ -422,19 +423,59 @@ async function osPackages(
   documents: LineageInputs["documents"],
   rootfs: readonly RootfsSnapshot[],
 ): Promise<PackageResults> {
-  const rules = await loadDistributionRules();
+  const data = await loadDistributionData();
   const results: PackageResults[] = rootfs.flatMap(({ packages, osRelease }) =>
-    packages ? [judgeInstalledPackages(packages, osRelease?.id, rules)] : [],
+    packages ? [judgeInstalledPackages(packages, osRelease, data)] : [],
   );
   for (const { path, kind } of documents) {
     if (kind !== "dockerfile") continue;
     const contents = await readFile(join(root, path), "utf8").catch(() => "");
-    results.push(judgeDockerfilePackages(contents, path, rules));
+    results.push(judgeDockerfilePackages(contents, path, data));
   }
   return {
     findings: results.flatMap(({ findings }) => findings),
     unclassified: results.flatMap(({ unclassified }) => unclassified),
   };
+}
+
+/** The paid support a distribution's `end-of-extended-support` rule describes; it applies only when declared. */
+const EXTENDED_SUPPORT: Readonly<Record<string, { provider: string; plan?: string }>> = {
+  ubuntu: { provider: "ubuntu-pro", plan: "esm-legacy" },
+  debian: { provider: "debian-elts" },
+};
+
+/** Every container rule, including the extended support ones that no scan reports on its own. */
+async function containerRules(): Promise<readonly RegistryV2Rule[]> {
+  return validateRegistryV2(await loadDataFile("registry/container.json")).rules;
+}
+
+function offerExtendedSupport(findings: readonly DetectorFinding[], rules: readonly RegistryV2Rule[]): void {
+  for (const finding of findings) {
+    const rule = rules.find(({ id }) => id === finding.ruleId);
+    const distribution = /^pkg:docker\/library\/(debian|ubuntu)$/.exec(rule?.purl ?? "")?.[1];
+    const release = forecastVersion(finding);
+    const provider = distribution && EXTENDED_SUPPORT[distribution];
+    if (!distribution || !provider || !release) continue;
+    const [major = "0", minor = "0"] = release.split(".");
+    const extended = rules.find(
+      (candidate) =>
+        candidate.purl === rule?.purl &&
+        candidate.event === "end-of-extended-support" &&
+        ruleCovers(candidate, `${Number(major)}.${Number(minor)}.0`),
+    );
+    if (!extended?.deadline) continue;
+    withPaidSupport(finding, {
+      dated: false,
+      options: [
+        {
+          ...provider,
+          distribution,
+          release: `${major}${distribution === "ubuntu" ? `.${minor}` : ""}`,
+          until: extended.deadline,
+        },
+      ],
+    });
+  }
 }
 
 export class ContainerDetector implements Detector {
@@ -499,6 +540,7 @@ export class ContainerDetector implements Detector {
     linked.push(...rootfsFindings(rootfs, rules, runtimeRules));
     const packages = await osPackages(context.root, inputs.documents, rootfs);
     linked.push(...packages.findings);
+    offerExtendedSupport(linked, await containerRules());
     unclassified.push(...packages.unclassified);
     return { findings: linked, unclassified };
   }

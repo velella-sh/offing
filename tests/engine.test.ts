@@ -1,3 +1,7 @@
+import { dpkg, tree } from "./os-depth-fixtures.js";
+import { renderHtml } from "../src/reporters/html.js";
+import type { Finding } from "../src/domain.js";
+import { containerDetector } from "../src/detectors/container/index.js";
 import assert from "node:assert/strict";
 import { readdir } from "node:fs/promises";
 import { after, afterEach, beforeEach, test } from "node:test";
@@ -5,6 +9,7 @@ import { after, afterEach, beforeEach, test } from "node:test";
 import { configureActiveData } from "@velella/ebb/data";
 import { scanRepository } from "../src/engine/index.js";
 import { renderJson, renderText } from "../src/reporters.js";
+import { renderFindingText } from "../src/reporters/text.js";
 import { DETECTOR_API_VERSION } from "../src/sdk.js";
 import type { Detector } from "../src/sdk.js";
 import { cleanupScratch, detectorOf, scratch } from "./engine-helpers.js";
@@ -121,4 +126,42 @@ test("a scan without detectors does not write a scan manifest", async () => {
   const cacheDirectory = await scratch("cache-no-detector");
   await scanRepository(root, [], { cacheDirectory });
   assert.deepEqual(await readdir(cacheDirectory), []);
+});
+
+async function scanWithSupport(files: Record<string, string>, support?: object[]) {
+  const root = await tree({ ...files, ...(support ? { ".offing.json": JSON.stringify({ support }) } : {}) });
+  return scanRepository(root, [containerDetector], { noCache: true, scannedAt: "2026-07-01T00:00:00.000Z" });
+}
+
+const pro = { provider: "ubuntu-pro", entitlement: "active" };
+const redis = {
+  "etc/os-release": "ID=ubuntu\nVERSION_ID=24.04\n",
+  "var/lib/dpkg/status": dpkg("redis", "5:7.0.15-1build2"),
+};
+const find = (findings: readonly Finding[], prefix: string) => findings.find(({ ruleId }) => ruleId.startsWith(prefix));
+
+test("Ubuntu Pro changes a package result only when it is declared and active", async () => {
+  const without = find((await scanWithSupport(redis)).findings, "distro.ubuntu.redis");
+  assert.equal(without?.severity, "high");
+  assert.equal(without?.support, undefined);
+  for (const other of [
+    { ...pro, entitlement: "inactive" },
+    { ...pro, release: "22.04" },
+  ]) {
+    assert.deepEqual(
+      find((await scanWithSupport(redis, [other])).findings, "distro.ubuntu.redis")?.deadline,
+      without?.deadline,
+    );
+  }
+  const result = await scanWithSupport(redis, [{ ...pro, plan: "esm-apps" }]);
+  const declared = find(result.findings, "distro.ubuntu.redis");
+  assert.equal(declared?.deadline, "2034-04-25");
+  assert.equal(declared?.severity, "low");
+  assert.deepEqual(declared?.support, { provider: "ubuntu-pro", plan: "esm-apps" });
+  const line = /Relies on support: ubuntu-pro esm-apps/;
+  assert.match(renderText(result), line);
+  assert.ok(declared);
+  assert.match(renderFindingText(declared), line);
+  assert.match(renderHtml(result), /Relies on support.*ubuntu-pro esm-apps/);
+  assert.equal(JSON.stringify(result).includes("offingSupport"), false);
 });
