@@ -1,0 +1,1 @@
+- Report end-of-life Haskell (GHC), Julia, Lua, and Perl versions in `stack.yaml`, `*.cabal`, `Project.toml`, `Manifest.toml`, `*.rockspec`, and `cpanfile`.

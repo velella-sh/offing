@@ -127,16 +127,16 @@
         "game-engines"
       ],
       "name": "Game engines",
-      "reads": "`config/features` in Godot `project.godot`",
-      "reports": "Godot release lines past end of life. See [Game engines](detectors/game-engines.md)."
+      "reads": "`config/features` in Godot `project.godot` and `m_EditorVersion` in Unity `ProjectVersion.txt`",
+      "reports": "Godot and Unity release lines past end of life. See [Game engines](detectors/game-engines.md)."
     },
     {
       "ecosystems": [
         "more-languages"
       ],
-      "name": "Lua and Perl",
-      "reads": "The `lua` dependency in `*.rockspec` and the `perl` requirement in `cpanfile`",
-      "reports": "Lua and Perl release lines past end of life, when the constraint allows no newer line. A minimum version alone is not judged. See [Lua and Perl](detectors/more-languages.md)."
+      "name": "Haskell, Julia, Lua, and Perl",
+      "reads": "GHC in `stack.yaml` and `*.cabal`, Julia in `Project.toml` and `Manifest.toml`, the `lua` dependency in `*.rockspec`, and the `perl` requirement in `cpanfile`",
+      "reports": "Julia, Lua, and Perl release lines past end of life and GHC series no longer recommended, when the constraint allows no newer line. A minimum version alone is not judged. See [Haskell, Julia, Lua, and Perl](detectors/more-languages.md)."
     },
     {
       "ecosystems": [
@@ -215,8 +215,8 @@
         "php"
       ],
       "name": "PHP",
-      "reads": "`.php-version`, `.tool-versions`, `composer.json`, `composer.lock`, Drupal `*.info.yml` and `*.info`",
-      "reports": "PHP release lines past end of support, abandoned Composer packages, and Drupal core majors past end of life. See [Compatibility](COMPATIBILITY.md#php-detector)"
+      "reads": "`.php-version`, `.tool-versions`, `composer.json`, `composer.lock`, Drupal `*.info.yml` and `*.info`, WordPress plugin headers, `readme.txt`, and `wp-includes/version.php`",
+      "reports": "PHP release lines past end of support, abandoned Composer packages, Drupal core majors past end of life, ended WordPress core lines, and Magento core. See [Compatibility](COMPATIBILITY.md#php-detector)"
     },
     {
       "ecosystems": [

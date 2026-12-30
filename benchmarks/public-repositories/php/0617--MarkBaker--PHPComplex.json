@@ -5,75 +5,75 @@
   "selection": "blind",
   "expected": [
     {
-      "ruleId": "github-actions.cache.node20",
+      "ruleId": "github-actions.cache.node16",
       "path": ".github/workflows/main.yml",
       "line": 114,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/main.yml:114 at this commit: `uses: actions/cache@v3`; the declaration matches the rule's affected range."
+        "note": "Reviewed at this commit: line 114 of .github/workflows/main.yml reads `uses: actions/cache@v3`; that action version declares the Node.js 16 runtime."
       }
     },
     {
-      "ruleId": "github-actions.cache.node20",
+      "ruleId": "github-actions.cache.node16",
       "path": ".github/workflows/main.yml",
       "line": 143,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/main.yml:143 at this commit: `uses: actions/cache@v3`; the declaration matches the rule's affected range."
+        "note": "Reviewed at this commit: line 143 of .github/workflows/main.yml reads `uses: actions/cache@v3`; that action version declares the Node.js 16 runtime."
       }
     },
     {
-      "ruleId": "github-actions.cache.node20",
+      "ruleId": "github-actions.cache.node16",
       "path": ".github/workflows/main.yml",
       "line": 39,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/main.yml:39 at this commit: `uses: actions/cache@v3`; the declaration matches the rule's affected range."
+        "note": "Reviewed at this commit: line 39 of .github/workflows/main.yml reads `uses: actions/cache@v3`; that action version declares the Node.js 16 runtime."
       }
     },
     {
-      "ruleId": "github-actions.cache.node20",
+      "ruleId": "github-actions.cache.node16",
       "path": ".github/workflows/main.yml",
       "line": 84,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/main.yml:84 at this commit: `uses: actions/cache@v3`; the declaration matches the rule's affected range."
+        "note": "Reviewed at this commit: line 84 of .github/workflows/main.yml reads `uses: actions/cache@v3`; that action version declares the Node.js 16 runtime."
       }
     },
     {
-      "ruleId": "github-actions.checkout.node20",
+      "ruleId": "github-actions.checkout.node16",
       "path": ".github/workflows/main.yml",
       "line": 100,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/main.yml:100 at this commit: `uses: actions/checkout@v3`; the declaration matches the rule's affected range."
+        "note": "Reviewed at this commit: line 100 of .github/workflows/main.yml reads `uses: actions/checkout@v3`; that action version declares the Node.js 16 runtime."
       }
     },
     {
-      "ruleId": "github-actions.checkout.node20",
+      "ruleId": "github-actions.checkout.node16",
       "path": ".github/workflows/main.yml",
       "line": 130,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/main.yml:130 at this commit: `uses: actions/checkout@v3`; the declaration matches the rule's affected range."
+        "note": "Reviewed at this commit: line 130 of .github/workflows/main.yml reads `uses: actions/checkout@v3`; that action version declares the Node.js 16 runtime."
       }
     },
     {
-      "ruleId": "github-actions.checkout.node20",
+      "ruleId": "github-actions.checkout.node16",
       "path": ".github/workflows/main.yml",
       "line": 26,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/main.yml:26 at this commit: `uses: actions/checkout@v3`; the declaration matches the rule's affected range."
+        "note": "Reviewed at this commit: line 26 of .github/workflows/main.yml reads `uses: actions/checkout@v3`; that action version declares the Node.js 16 runtime."
       }
     },
     {
-      "ruleId": "github-actions.checkout.node20",
+      "ruleId": "github-actions.checkout.node16",
       "path": ".github/workflows/main.yml",
       "line": 70,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/main.yml:70 at this commit: `uses: actions/checkout@v3`; the declaration matches the rule's affected range."
+        "note": "Reviewed at this commit: line 70 of .github/workflows/main.yml reads `uses: actions/checkout@v3`; that action version declares the Node.js 16 runtime."
       }
     },
     {

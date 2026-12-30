@@ -23,57 +23,57 @@
       }
     },
     {
-      "ruleId": "github-actions.build-push-action.node20",
+      "ruleId": "github-actions.build-push-action.node16",
       "path": ".github/workflows/docker-publish.yml",
       "line": 80,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/docker-publish.yml:80 at this commit: `uses: docker/build-push-action@v3`; the declaration matches the rule's affected range."
+        "note": "Reviewed at this commit: line 80 of .github/workflows/docker-publish.yml reads `uses: docker/build-push-action@v3`; that action version declares the Node.js 16 runtime."
       }
     },
     {
-      "ruleId": "github-actions.checkout.node20",
+      "ruleId": "github-actions.checkout.node16",
       "path": ".github/workflows/docker-publish.yml",
       "line": 38,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/docker-publish.yml:38 at this commit: `uses: actions/checkout@v3`; the declaration matches the rule's affected range."
+        "note": "Reviewed at this commit: line 38 of .github/workflows/docker-publish.yml reads `uses: actions/checkout@v3`; that action version declares the Node.js 16 runtime."
       }
     },
     {
-      "ruleId": "github-actions.login-action.node20",
+      "ruleId": "github-actions.login-action.node12",
       "path": ".github/workflows/docker-publish.yml",
       "line": 62,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/docker-publish.yml:62 at this commit: `uses: docker/login-action@28218f9b04b4f3f62068d7b6ce6ca5b26e35336c`; the declaration matches the rule's affected range."
+        "note": "Reviewed at this commit: line 62 of .github/workflows/docker-publish.yml reads `uses: docker/login-action@28218f9b04b4f3f62068d7b6ce6ca5b26e35336c`; that action version declares the Node.js 12 runtime."
       }
     },
     {
-      "ruleId": "github-actions.metadata-action.node20",
+      "ruleId": "github-actions.metadata-action.node12",
       "path": ".github/workflows/docker-publish.yml",
       "line": 72,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/docker-publish.yml:72 at this commit: `uses: docker/metadata-action@98669ae865ea3cffbcbaa878cf57c20bbf1c6c38`; the declaration matches the rule's affected range."
+        "note": "Reviewed at this commit: line 72 of .github/workflows/docker-publish.yml reads `uses: docker/metadata-action@98669ae865ea3cffbcbaa878cf57c20bbf1c6c38`; that action version declares the Node.js 12 runtime."
       }
     },
     {
-      "ruleId": "github-actions.setup-buildx-action.node20",
+      "ruleId": "github-actions.setup-buildx-action.node16",
       "path": ".github/workflows/docker-publish.yml",
       "line": 53,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/docker-publish.yml:53 at this commit: `uses: docker/setup-buildx-action@v2`; the declaration matches the rule's affected range."
+        "note": "Reviewed at this commit: line 53 of .github/workflows/docker-publish.yml reads `uses: docker/setup-buildx-action@v2`; that action version declares the Node.js 16 runtime."
       }
     },
     {
-      "ruleId": "github-actions.setup-qemu-action.node20",
+      "ruleId": "github-actions.setup-qemu-action.node16",
       "path": ".github/workflows/docker-publish.yml",
       "line": 49,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/docker-publish.yml:49 at this commit: `uses: docker/setup-qemu-action@v2`; the declaration matches the rule's affected range."
+        "note": "Reviewed at this commit: line 49 of .github/workflows/docker-publish.yml reads `uses: docker/setup-qemu-action@v2`; that action version declares the Node.js 16 runtime."
       }
     },
     {
