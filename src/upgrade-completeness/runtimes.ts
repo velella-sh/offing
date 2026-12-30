@@ -56,7 +56,7 @@ function setupSlot(document: Document, version: Scalar): { workspace: string; sl
     if (workspace === undefined) return undefined;
     const id = step.get("id");
     const name = step.get("name");
-    const slot = typeof id === "string" ? `id:${id}` : `name:${String(name ?? "")}`;
+    const slot = typeof id === "string" ? `id:${id}` : typeof name === "string" ? `name:${name}` : "anonymous";
     return { workspace, slot, job };
   }
   return undefined;
