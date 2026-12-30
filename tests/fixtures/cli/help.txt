@@ -101,6 +101,7 @@ Usage:
   offing campaign retry <state.json> <repository|--failed> [--json]
   offing codemod test <dir>    # check a codemod and its fixtures
   offing config validate [path] [--json]
+  offing diff <base>..<head> [path] --upgrades [--merge-result] [--json]
   offing diff --replay [path] [--last <n>] [--protect <severity,...>] [--json]
   offing diff --replay [--remote <provider:repo>] [--budget-ms <n>] [--concurrency <n>] [--compare <report.json>]
   offing diff (--patch <file> | --stdin) --base <commit> [path] [--json]
