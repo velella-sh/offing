@@ -9,14 +9,6 @@
 *.zip binary
 *.woff2 binary
 tests/fixtures/sigstore/* -text
-# Keep GitHub's language bar to TypeScript; the other files are fixtures, vendored code and tooling.
-*.js linguist-detectable=false
-*.mjs linguist-detectable=false
-*.cjs linguist-detectable=false
-*.py linguist-detectable=false
-*.sh linguist-detectable=false
-*.css linguist-detectable=false
-Dockerfile* linguist-detectable=false
 # The GitHub Actions runner downloads this repository as an archive before every `uses:` step, so
 # leave out what the Action never reads. A workflow that needs these paths from `git archive` must
 # first turn this off: echo '* -export-ignore' > .git/info/attributes
