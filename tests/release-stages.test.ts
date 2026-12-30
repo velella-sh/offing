@@ -226,8 +226,13 @@ test("release publication and consumer workflows wire the same opt-in lifecycle 
   assert.match(release.jobs["first-minute"].if, /!cancelled\(\).*needs\.npm-candidate\.result == 'success'/);
   assert.doesNotMatch(release.jobs["first-minute"].if, /dry_run/);
   assert.equal(release.jobs["first-minute"].with.candidate, true);
-  assert.deepEqual(release.jobs["npm-publish"].needs, ["first-minute"]);
-  assert.match(release.jobs["npm-publish"].if, /!cancelled\(\).*needs\.first-minute\.result == 'success'/);
+  assert.deepEqual(release.jobs["npm-publish"].needs, ["first-minute", "macos"]);
+  assert.match(
+    release.jobs["npm-publish"].if,
+    /!cancelled\(\).*needs\.first-minute\.result == 'success' && needs\.macos\.result == 'success'/,
+  );
+  assert.equal(release.jobs.macos.uses, "./.github/workflows/macos.yml");
+  assert.match(release.jobs.macos.if, /refs\/tags\/v.*workflow_dispatch' && inputs\.dry_run/);
   assert.match(steps[gateIndex]?.env?.USE_BLOCKED_FIXTURE ?? "", /inputs.dry_run.*inputs.release_gate_fixture/);
   const script = await readFile(".github/scripts/release-gate.sh", "utf8");
   assert.match(script, /set -euo pipefail/);

@@ -10,7 +10,7 @@ import { runCli } from "./cli-runner.js";
 import { copyFixtureTree } from "./fixture-copies.js";
 
 // Exit criteria of the drift epic that span every collector: the examples drift, the consistent fixtures do not,
-// and `--json` is byte-identical on every platform CI runs (`check` on Linux, `check-cross-os` on Windows and macOS).
+// and `--json` is byte-identical on every platform CI runs (`check` on Linux, `check-cross-os` on Windows, `macos.yml` on macOS).
 
 const GOLDEN = resolve("tests/fixtures/drift-golden/examples.json");
 const roots: string[] = [];

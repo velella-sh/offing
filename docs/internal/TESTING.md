@@ -250,7 +250,7 @@ Use this kind when a budget, a report, or a benchmark evaluator changes. Never a
 
 ## Cross-platform tests
 
-The tests run on Windows for every code pull request and on Windows and macOS on `main` and in the merge queue (`check-cross-os` in `.github/workflows/ci.yml:234`). That job also sets `core.autocrlf false` so patches in temporary repositories keep their line endings.
+The Git conformance tests run on Windows for every code pull request, and the whole suite runs there on `main` (`check-cross-os` in `.github/workflows/ci.yml`). `.github/workflows/macos.yml` runs the suite on macOS nightly and for a release. Both jobs also set `core.autocrlf false` so patches in temporary repositories keep their line endings.
 
 Write path tests against the path module, not the host. `tests/detector-inputs.test.ts:61` passes `path.win32` explicitly so the cross-drive case runs on Linux and macOS too:
 

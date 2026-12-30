@@ -4,6 +4,12 @@ name: Zero permission
 # `pull_request` also runs for forks, whose token is read-only whatever a workflow asks for.
 on:
   pull_request:
+    paths-ignore:
+      - "crates/**"
+      - "rust/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
 
 permissions:
   contents: read

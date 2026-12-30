@@ -18,12 +18,13 @@ Scans in this repository stay offline. No CI lane adds network access to the sca
 Branch protection and the merge queue require **one** status check: **`ci-ok`**.
 
 `ci-ok` is a job in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml). It runs after the
-other jobs in that workflow, fails when any needed job failed or was cancelled, and passes when
-every needed job succeeded or was skipped. Keep individual jobs, the public corpus, Scorecard,
+other jobs in that workflow, fails when any needed job failed, was cancelled, or was skipped without the
+`changes` job or the event asking for it, and passes otherwise. Keep individual jobs, the public corpus, Scorecard,
 fuzz, mutation, and package smoke **out** of the required list so the matrix can change without
 editing repository settings.
 
-The ruleset and the merge queue are on; details and the (absent) release-bot exception: [MAINTAINERS.md](../MAINTAINERS.md#branch-protection-and-the-merge-queue).
+The ruleset is on. The merge queue is not in use: its last run was on 2026-11-16, so until it is used
+again the push to `main` is the only full run, and what this page says about the queue is the target. Details and the (absent) release-bot exception: [MAINTAINERS.md](../MAINTAINERS.md#branch-protection-and-the-merge-queue).
 Contributor-facing note: [CONTRIBUTING.md](../CONTRIBUTING.md#quality-standards).
 
 ## Lanes at a glance
@@ -86,7 +87,7 @@ Do not raise it to make a single change pass.
   before Node assigns LCOV branch IDs, then enforces the coverage floors and diff.
 - `npm run check` on Windows with Node 24 (path and line-ending bugs before merge).
 - The Action conformance check on that Windows runner, with the bundle built from the source under
-  test; `main` and the merge queue run it on macOS too.
+  test; [`macos.yml`](../.github/workflows/macos.yml) runs it on macOS nightly and for a release.
 - Quality gate against `origin/main`, dependency audit, Action cold-start budget, generated docs
   and data checks, coverage floors and per-file coverage diff — on the Linux Node 24 job.
 - Dogfood the Action against this repository's baseline on that same job.
@@ -103,6 +104,12 @@ Do not raise it to make a single change pass.
 **Docs-only pull requests.** Skip the test matrix. Verify `llms-full.txt`, `dashboard/data.json`,
 and `sitemap.xml` are buildable, generate `llms-full.txt`, `sitemap.xml`, and `dashboard/data.json`
 for the Mizzen site, and build the site instead.
+
+**Rust-only pull requests.** When every changed file is under `crates/` or `rust/`, or is `Cargo.toml`,
+`Cargo.lock`, or `rust-toolchain.toml`, only the `changes` checks and the Rust jobs run: format, clippy,
+tests, and a compile check for macOS on Linux, and the tests on Windows. Any other path runs the full code
+lane, and the Rust jobs are skipped when no Rust path changed. Nothing counts as Rust while the repository
+has no `Cargo.toml`.
 
 **When site files change** (`docs/` site sources, theme config, and Lighthouse config).
 
@@ -128,9 +135,9 @@ for the Mizzen site, and build the site instead.
 
 - The full code gate from the pull-request lane, including Windows — and the whole test suite,
   never the affected subset the pull-request lane runs.
-- macOS with Node 24 (`check-cross-os`), because that runner is scarce and belongs on the landing
-  proof rather than every pull-request push. Its tarball hash joins the Linux and Windows records,
-  so the merge-queue comparison covers all three runners.
+- Not macOS: that runner often never arrives, so nothing that blocks a merge depends on one.
+  [`macos.yml`](../.github/workflows/macos.yml) runs the full check there nightly and for a release, and
+  compares its tarball hash with a Linux build.
 - Self-scan: fail on findings outside `.offing-baseline.json`.
 - Performance budget on the fixed fixture.
 - Package smoke (npm tarball, Docker image, local Action) when the lane still lists it on
@@ -181,6 +188,7 @@ stays a follow-up; the queue is already the landing proof.
 | CodeQL (scheduled scan) | `codeql.yml` | Weekly (also runs on every PR and main push) |
 | Open alerts gate | `open-alerts.yml` | Daily |
 | Node 22 check shards | `ci.yml` | Nightly |
+| Full check on macOS | `macos.yml` | Nightly (+ every release) |
 | MCP listings | `mcp-listings.yml` | Weekly |
 | Label sync | `labels.yml` | Weekly + path pushes |
 
@@ -203,7 +211,8 @@ a green queue. Affected, full, and record corpus runs live in one file (`corpus.
 
 **Stages.** `release.yml` is a thin orchestrator that calls reusable stage workflows (verify, build,
 publish per channel including npm via the `npm-publish` job, smoke). A version tag runs the full chain in
-one workflow run so a failed stage is safe to re-run. A manual run with `dry_run` exercises every
+one workflow run so a failed stage is safe to re-run. The npm publish waits for the full check on macOS
+(`macos.yml`). A manual run with `dry_run` exercises every
 stage and publishes nothing. Those tasks keep this lane's budget and the rule that `main` does not
 carry the Action bundle.
 
@@ -216,10 +225,10 @@ both the workflow and this page.
 ### Start at `ci-ok`
 
 `ci-ok` is the only required check, and its own log never explains the failure — it only says that a
-needed job failed or was cancelled:
+needed job did not succeed:
 
 ```
-::error::A job that ci-ok needs failed or was cancelled.
+::error::A job that ci-ok needs failed, was cancelled, or was skipped unasked: check (failure)
 ```
 
 To find the real failure:
@@ -642,7 +651,8 @@ just because a later task will fold it.
 | `corpus.yml` | Pull request / nightly | `pull_request` on detector paths; weekly + twice-monthly schedules; `workflow_dispatch` with `mode` (`affected` / `full` / `record`) | Affected-ecosystem signal; full public corpus validate in eight shards plus a merge job; recorded full-run PR |
 | `scorecard.yml` | Nightly | Weekly schedule; `branch_protection_rule`; `workflow_dispatch` | OpenSSF Scorecard publish + SARIF upload |
 | `scorecard-floor.yml` | Nightly | Weekly schedule (after Scorecard); `workflow_dispatch` | Alert when the published Scorecard score is below the QUALITY.md floor |
-| `codeql.yml` | Pull request / main / nightly | Every `pull_request`; `push` to `main`; weekly schedule; `workflow_dispatch` | CodeQL analysis of every proposed change and `main` |
+| `macos.yml` | Nightly / release | Nightly schedule; `workflow_call` from `release.yml`; `workflow_dispatch` | Full check, Action conformance, and Rust tests on macOS |
+| `codeql.yml` | Pull request / main / nightly | Every `pull_request` that is not Rust-only; `push` to `main`; weekly schedule; `workflow_dispatch` | CodeQL analysis of every proposed change and `main` |
 | `open-alerts.yml` | Nightly | Daily schedule; `workflow_dispatch` | Fail on any open code-scanning or Dependabot alert on `main` that `tools/open-alerts-baseline.json` does not accept |
 | `mcp-listings.yml` | Nightly | Weekly schedule; `workflow_dispatch` | Compare tracked MCP directory listings to `server.json` |
 | `publish.yml` | Release | `workflow_call` from `release.yml` | package smoke and MCP Registry (the npm publish itself is in `release.yml`) |

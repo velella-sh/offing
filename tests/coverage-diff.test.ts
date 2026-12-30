@@ -212,7 +212,10 @@ test("the CI workflow replays raw pull-request coverage and gates a single repor
   const record = workflow.jobs["coverage-record"];
   assert.equal(record.needs, "changes");
   assert.equal(record.needs, workflow.jobs.check.needs);
-  assert.equal(workflow.jobs.check.if, "needs.changes.outputs.docs_only != 'true'");
+  assert.equal(
+    workflow.jobs.check.if,
+    "needs.changes.outputs.docs_only != 'true' && needs.changes.outputs.rust_only != 'true'",
+  );
   assert.equal(record.if, `github.event_name == 'pull_request' && ${workflow.jobs.check.if}`);
   assert.equal(record["runs-on"], "ubuntu-latest");
   assert.deepEqual(record.strategy?.matrix?.shard, [0, 1, 2]);
