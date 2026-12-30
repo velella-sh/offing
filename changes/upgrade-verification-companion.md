@@ -1,0 +1,1 @@
+- Verify selected `offing fix` targets in an isolated copy, inspect required-check readiness and merge-queue setup, and show read-only dependency upgrade evidence in the GitHub Actions Job Summary.

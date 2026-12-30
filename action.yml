@@ -59,6 +59,9 @@ inputs:
   ci-full:
     description: Explicitly scan the head commit without a base in mode ci.
     default: "false"
+  upgrade-review:
+    description: Include read-only dependency upgrade evidence in the Job Summary in mode ci.
+    default: "false"
   ci-fetch-depth:
     description: Opt in to fetching missing event commits from origin at a depth from 1 to 100.
     default: ""
@@ -191,6 +194,7 @@ runs:
         INPUT_MODE: ${{ inputs.mode }}
         INPUT_CI-MODE: ${{ inputs.ci-mode }}
         INPUT_CI-FULL: ${{ inputs.ci-full }}
+        INPUT_UPGRADE-REVIEW: ${{ inputs.upgrade-review }}
         INPUT_CI-FETCH-DEPTH: ${{ inputs.ci-fetch-depth }}
         INPUT_UPLOAD-SARIF: ${{ inputs.upload-sarif }}
         INPUT_PR-COMMENT: ${{ inputs.pr-comment }}

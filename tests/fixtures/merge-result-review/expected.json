@@ -1,0 +1,7 @@
+{
+  "original": { "updated": 8, "total": 8 },
+  "result": { "updated": 8, "total": 9, "remaining": 1 },
+  "destinationOnly": ".github/workflows/ninth.yml",
+  "unavailable": "result-object-unavailable",
+  "conflict": "missing-result"
+}

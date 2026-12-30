@@ -20,6 +20,7 @@ function ciArguments(args: string[]) {
     options: {
       ci: { type: "string" },
       job: { type: "string" },
+      "merge-queue": { type: "boolean" },
       "dry-run": { type: "boolean" },
       yes: { type: "boolean", short: "y" },
     },
@@ -30,7 +31,12 @@ function ciArguments(args: string[]) {
   }
   const job = values.job === undefined ? undefined : jobTarget(values.job);
   if (values.job !== undefined && !job) throw new Error("--job must be .github/workflows/<file>#<job-id>.");
-  return { mode, root: positionals[0] ?? ".", dryRun: values["dry-run"] === true, options: job ? { job } : {} };
+  return {
+    mode,
+    root: positionals[0] ?? ".",
+    dryRun: values["dry-run"] === true,
+    options: { ...(job ? { job } : {}), ...(values["merge-queue"] ? { mergeQueue: true } : {}) },
+  };
 }
 
 export async function runCiInstallation(args: string[], ctx: CommandContext): Promise<number> {

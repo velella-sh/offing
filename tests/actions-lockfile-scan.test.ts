@@ -58,7 +58,7 @@ test("scan reports a lock-only change of an indirect dependency and an uncovered
     },
   ]);
 
-  const cli = join(process.cwd(), "dist/src/cli.js");
+  const cli = process.env.OFFING_CANDIDATE_CLI ?? join(process.cwd(), "dist/src/cli.js");
   const run = (...args: string[]) =>
     execFileSync(process.execPath, [cli, "scan", ".", "--actions-lock", ...args], { cwd: root, encoding: "utf8" });
   assert.deepEqual(JSON.parse(run("--base", base, "--head", head, "--json")), report);

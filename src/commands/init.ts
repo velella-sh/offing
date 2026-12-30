@@ -29,6 +29,7 @@ export const command: CliCommand = {
   flags: [
     "--ci",
     "--job",
+    "--merge-queue",
     "--session",
     "--agents",
     "--hooks",
@@ -51,7 +52,7 @@ export const command: CliCommand = {
     "  offing init --hooks [path] [--fail-on <severity>] [--dry-run]   # git pre-push hook; combine with --agents",
     "  offing init --personal [--fail-on <severity>] [--yes] [--dry-run]   # global config and pre-push hook for every repository",
     "  offing init --hooks-for <host> [path] [--dry-run]   # post-edit hook for one detected agent host\n  offing init --hooks --list [path]   # show agent hook stability and availability\n  offing init --hooks --remove [--hooks-for <host>] [path] [--dry-run]   # remove managed agent hooks",
-    "  offing init --ci <observe|protect|enforce|remove> [path] [--job <workflow>#<job>] [--dry-run | --yes]",
+    "  offing init --ci <observe|protect|enforce|remove> [path] [--job <workflow>#<job> | --merge-queue] [--dry-run | --yes]",
     "  offing init --agent-memory [path] [--dry-run]   # remember repeated hook rejections for this project, locally; off by default\n  offing init --agents --agent-memory [path]   # write the suggestions into a managed block; --agents --dry-run previews them\n  offing init --clear-agent-memory [path] [--dry-run]   # delete this project's memory and turn it off",
   ],
   usageSlots: [49, 50, 51, 52, 53],

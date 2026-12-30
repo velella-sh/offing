@@ -1,9 +1,24 @@
-import { type Evidence, metrics } from "./evaluate.js";
+import { type Case, type Evidence, metrics } from "./evaluate.js";
+
+function rawCounts(values: readonly (boolean | null | undefined)[]) {
+  const count = (value: boolean) => values.filter((entry) => entry === value).length;
+  const passed = count(true);
+  const failed = count(false);
+  return { passed, failed, unscorable: values.length - passed - failed };
+}
+
+function comparison(cases: readonly Case[]) {
+  return {
+    legacy: rawCounts(cases.map(({ metrics }) => metrics.resolved)),
+    targeted: rawCounts(cases.map(({ targetOutcomes }) => targetOutcomes?.resolvedAll)),
+  };
+}
 
 export function summarize(evidence: readonly Evidence[], fixers: readonly string[]) {
   const checks = evidence.flatMap(({ id, cases }) => cases.map((entry) => ({ id, entry })));
   return {
     schemaVersion: "offing.fix-evals.v1",
+    targetComparison: comparison(checks.map(({ entry }) => entry)),
     repositories: evidence.filter(({ repository, excluded }) => repository !== null && excluded === undefined).length,
     excluded: evidence
       .filter(({ excluded }) => excluded !== undefined)
