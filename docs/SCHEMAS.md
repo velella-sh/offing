@@ -218,6 +218,12 @@ Vendor schemas keep the compatibility policies of their respective standards.
 
 ::schema-table{data="publicSchemas/upgrade-paths" label="Upgrade paths fields"}
 
+### Upgrade review
+
+[Schema source](https://github.com/velella-sh/offing/blob/main/schemas/upgrade-review.v1.schema.json)
+
+::schema-table{data="publicSchemas/upgrade-review" label="Upgrade review fields"}
+
 ### Stack inventory
 
 [Schema source](https://github.com/velella-sh/offing/blob/main/schemas/inventory.v1.schema.json)
