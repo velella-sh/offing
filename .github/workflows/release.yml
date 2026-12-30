@@ -42,6 +42,9 @@ jobs:
     with:
       dry_run: ${{ github.event_name == 'workflow_dispatch' }}
       release_gate_fixture: ${{ inputs.release_gate_fixture || false }}
+  macos: # no merge waits for a macOS runner, so the release does
+    if: (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) || (github.event_name == 'workflow_dispatch' && inputs.dry_run)
+    uses: ./.github/workflows/macos.yml # zizmor: ignore[self-repository] -- check this release candidate on macOS
   first-minute:
     needs: [npm-candidate]
     if: ${{ !cancelled() && needs.npm-candidate.result == 'success' }}
@@ -50,8 +53,8 @@ jobs:
       candidate: true
   # The npm publish lives here, not in a reusable stage: Scorecard's Packaging check needs a publish in a workflow with its own runs.
   npm-publish:
-    needs: [first-minute]
-    if: ${{ !cancelled() && needs.first-minute.result == 'success' }}
+    needs: [first-minute, macos]
+    if: ${{ !cancelled() && needs.first-minute.result == 'success' && needs.macos.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: npm # shows the publish under Deployments; the npm Trusted Publisher must name this environment
@@ -85,9 +88,7 @@ jobs:
     needs: [npm-publish]
     if: ${{ !cancelled() && needs.npm-publish.result == 'success' && ((github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) || (github.event_name == 'workflow_dispatch' && inputs.dry_run)) }}
     uses: ./.github/workflows/publish.yml # zizmor: ignore[self-repository] -- it calls a stage of this same release pipeline
-    permissions:
-      contents: read
-      id-token: write
+    permissions: {contents: read, id-token: write}
     with:
       dry_run: ${{ github.event_name == 'workflow_dispatch' }}
   verify:
@@ -176,8 +177,7 @@ jobs:
     needs: [publish-binaries]
     if: ${{ always() && !cancelled() && needs.publish-binaries.result == 'success' }}
     uses: ./.github/workflows/release-notes.yml # zizmor: ignore[self-repository] -- it calls a stage of this same release pipeline
-    permissions:
-      contents: write
+    permissions: {contents: write}
     with:
       dry_run: ${{ github.event_name == 'workflow_dispatch' }}
       release_tag: ${{ github.event_name == 'push' && github.ref_name || '' }}

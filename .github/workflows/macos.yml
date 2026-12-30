@@ -1,0 +1,72 @@
+name: macOS
+
+# The full check on macOS. A macOS runner is not always available, so no pull request and no push to
+# main waits for this. release.yml calls it and does not publish without it.
+
+on:
+  schedule:
+    - cron: "47 3 * * *"
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  # One job for both languages: each macOS job waits for its own scarce runner.
+  check:
+    name: check (macos-latest, node 24)
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: git config --global core.autocrlf false
+      - uses: $/.github/actions/setup
+        with:
+          cache: npm
+      - name: npm run check
+        env:
+          OFFING_HOOK_LATENCY: "0"
+        run: npm run check
+      - name: Record the packed tarball hash
+        run: npm run record:reproducible --silent -- "$RUNNER_TEMP/reproducible-macOS.json" --label macOS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: reproducible-macOS
+          path: ${{ runner.temp }}/reproducible-macOS.json
+          retention-days: 1
+          if-no-files-found: error
+      # After the tarball record, so the rebuilt bundle cannot change what was hashed.
+      - name: Build the Action bundle
+        run: npm run build:action --silent
+      - name: acc-action-v1
+        uses: $/.github/actions/action-conformance
+      # No crate yet means nothing to build.
+      - name: cargo clippy
+        if: ${{ !cancelled() && hashFiles('Cargo.toml') != '' }}
+        run: cargo clippy --all-targets --locked -- -D warnings
+      - name: cargo test
+        if: ${{ !cancelled() && hashFiles('Cargo.toml') != '' }}
+        run: cargo test --locked
+
+  # Only another machine can show a build step that depends on the host.
+  reproducible:
+    name: compare the macOS tarball with Linux
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/setup
+        with:
+          cache: npm
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: reproducible-macOS
+          path: ${{ runner.temp }}/reproducible
+      - run: npm run record:reproducible --silent -- "$RUNNER_TEMP/reproducible/reproducible-Linux.json" --label Linux
+      - run: node tools/compare-build-hashes.ts "$RUNNER_TEMP/reproducible"

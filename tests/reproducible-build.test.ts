@@ -147,8 +147,7 @@ test("CI records the tarball hash on Linux and the cross-OS runner, and ci-ok co
     );
     assert.ok(upload, `${job} does not upload the hash record as reproducible-\${{ runner.os }}`);
   };
-  // `check` builds on Linux; check-cross-os builds on Windows for pull requests and macOS on main and
-  // in the merge queue. Both upload a record under the same artifact prefix.
+  // `check` builds on Linux and check-cross-os on Windows. Both upload a record under the same artifact prefix.
   recordStep("check");
   recordStep("check-cross-os");
 

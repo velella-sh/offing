@@ -6,6 +6,13 @@ name: CodeQL
 # SARIF uploads. Pinned to full commit SHAs; see SECURITY.md for token scopes.
 on:
   pull_request:
+    # It analyzes only JavaScript and TypeScript.
+    paths-ignore:
+      - "crates/**"
+      - "rust/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
   merge_group:
   push:
     branches: [main]
@@ -24,7 +31,7 @@ jobs:
   analyze:
     name: analyze (javascript-typescript)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     permissions:
       # Checkout the repository.
       contents: read

@@ -1,9 +1,9 @@
 name: CI
 
-# The repository ruleset on main requires the merge queue and the ci-ok check from this
-# workflow. merge_group is the landing proof; pull_request is feedback; push to main is
-# post-merge (and still re-runs the gate until a follow-up thins it). The nightly schedule adds
-# the Node 22 shards. See MAINTAINERS.md.
+# The repository ruleset on main requires the ci-ok check from this workflow on the pull request. It
+# does not use the merge queue: the last merge_group run was on 2026-11-16. Until the queue is used
+# again, the push to main is the only place the full suite runs. The nightly schedule adds the Node 22
+# shards. macOS runs in macos.yml, so a missing macOS runner cannot block a merge.
 
 on:
   pull_request:
@@ -26,8 +26,8 @@ concurrency:
 
 jobs:
   # Classifies the change set so pull requests and the merge queue run only what they need.
-  # A docs-only pull request skips the test job; a code-only one runs no site job. push and
-  # merge_group always run the test matrix.
+  # A docs-only pull request skips the test job; a code-only one runs no site job; a Rust-only one runs
+  # only the Rust jobs. push and merge_group always run the test matrix.
   changes:
     name: changes
     runs-on: ubuntu-latest
@@ -35,6 +35,8 @@ jobs:
     outputs:
       docs_only: ${{ steps.classify.outputs.docs_only }}
       site: ${{ steps.classify.outputs.site }}
+      rust_only: ${{ steps.classify.outputs.rust_only }}
+      rust: ${{ steps.classify.outputs.rust }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -50,22 +52,25 @@ jobs:
         run: |
           set -euo pipefail
 
+          # Without a Cargo.toml there is nothing to build, so no change counts as Rust.
+          crate=false
+          if [ -f Cargo.toml ]; then crate=true; fi
+
           if [ "$EVENT_NAME" != "pull_request" ] && [ "$EVENT_NAME" != "merge_group" ]; then
-            echo "docs_only=false" >> "$GITHUB_OUTPUT"
-            echo "site=false" >> "$GITHUB_OUTPUT"
+            printf '%s\n' docs_only=false site=false rust_only=false "rust=$crate" >> "$GITHUB_OUTPUT"
             echo "Event is $EVENT_NAME; the full check matrix runs."
             exit 0
           fi
 
           if [ -z "${BASE_SHA:-}" ]; then
-            echo "docs_only=false" >> "$GITHUB_OUTPUT"
-            echo "site=false" >> "$GITHUB_OUTPUT"
+            printf '%s\n' docs_only=false site=false rust_only=false "rust=$crate" >> "$GITHUB_OUTPUT"
             echo "No base SHA; treating as a code change."
             exit 0
           fi
 
           git fetch --no-tags --depth=1 origin "$BASE_SHA"
-          mapfile -t CHANGED < <(git diff --name-only --diff-filter=ACMRD "$BASE_SHA" HEAD)
+          # Both sides of a rename count, so moving a file out of src/ is still a code change.
+          mapfile -t CHANGED < <(git diff --name-only --no-renames "$BASE_SHA" HEAD)
 
           # The same paths site-budget.yml and docs-doctor.yml filter on for pull requests. The
           # merge queue ignores `paths`, so ci.yml calls those workflows when one of these changed.
@@ -94,6 +99,13 @@ jobs:
             [[ "$path" == *.md ]]
           }
 
+          is_rust() {
+            case "$1" in
+              crates/*|rust/*|Cargo.toml|Cargo.lock|rust-toolchain.toml) return 0 ;;
+              *) return 1 ;;
+            esac
+          }
+
           site=false
           for path in "${CHANGED[@]}"; do
             if is_site "$path"; then
@@ -113,13 +125,35 @@ jobs:
             done
           fi
 
-          echo "docs_only=$docs_only" >> "$GITHUB_OUTPUT"
-          echo "site=$site" >> "$GITHUB_OUTPUT"
+          rust_only=false
+          rust=$crate
+          if [ "$crate" = true ] && [ "$EVENT_NAME" = "pull_request" ] && [ "${#CHANGED[@]}" -gt 0 ]; then
+            rust_only=true
+            rust=false
+            for path in "${CHANGED[@]}"; do
+              if is_rust "$path"; then
+                rust=true
+                continue
+              fi
+              rust_only=false
+              # This file defines the Rust jobs too.
+              if [ "$path" = .github/workflows/ci.yml ]; then rust=true; fi
+            done
+          fi
+
+          {
+            echo "docs_only=$docs_only"
+            echo "site=$site"
+            echo "rust_only=$rust_only"
+            echo "rust=$rust"
+          } >> "$GITHUB_OUTPUT"
           {
             echo "Changed files (${#CHANGED[@]}):"
             printf '%s\n' "${CHANGED[@]}"
             echo "docs_only=$docs_only"
             echo "site=$site"
+            echo "rust_only=$rust_only"
+            echo "rust=$rust"
           } >> "$GITHUB_STEP_SUMMARY"
       # Refuses a pull request that commits a build output back into the tree. The list and the marker
       # convention come from docs/internal/generated-files.md. It runs on documentation-only changes too,
@@ -146,7 +180,7 @@ jobs:
     # Node 22 runs for releases and nightly only, to save runners.
     name: check (${{ matrix.os }}, node ${{ matrix.node }}, shard ${{ matrix.shard }})
     needs: changes
-    if: needs.changes.outputs.docs_only != 'true'
+    if: needs.changes.outputs.docs_only != 'true' && needs.changes.outputs.rust_only != 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -306,7 +340,7 @@ jobs:
           fail-on-severity: high
           upload-sarif: ${{ github.event_name == 'push' }}
       - name: Record the packed tarball hash
-        # ci-ok compares this record with the one check-cross-os uploads from Windows and macOS: two
+        # ci-ok compares this record with the one check-cross-os uploads from Windows: two
         # builds on one machine share any host-dependent step, so only another runner can prove it gone.
         if: runner.os == 'Linux' && matrix.node == 24 && matrix.shard == 0
         run: npm run record:reproducible --silent -- "${{ runner.temp }}/reproducible-${{ runner.os }}.json" --label "${{ runner.os }}"
@@ -327,7 +361,7 @@ jobs:
     # The release pack still enforces it.
     continue-on-error: true
     needs: changes
-    if: needs.changes.outputs.docs_only != 'true'
+    if: needs.changes.outputs.docs_only != 'true' && needs.changes.outputs.rust_only != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 4
     permissions:
@@ -350,7 +384,7 @@ jobs:
   coverage-record:
     name: coverage-record (shard ${{ matrix.shard }})
     needs: changes
-    if: github.event_name == 'pull_request' && needs.changes.outputs.docs_only != 'true'
+    if: github.event_name == 'pull_request' && needs.changes.outputs.docs_only != 'true' && needs.changes.outputs.rust_only != 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -538,15 +572,15 @@ jobs:
       - *coverage-diff
 
   # Pull requests compare Windows and Linux tarballs. The merge queue and main also run the
-  # full suite on Windows and macOS to catch platform-specific failures before landing.
+  # full suite on Windows. macos.yml does the same on macOS, nightly and for a release.
   check-cross-os:
     needs: changes
-    if: github.event_name != 'pull_request' || needs.changes.outputs.docs_only != 'true'
+    if: github.event_name != 'pull_request' || (needs.changes.outputs.docs_only != 'true' && needs.changes.outputs.rust_only != 'true')
     name: check (${{ matrix.os }}, node ${{ matrix.node }})
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ fromJSON(github.event_name == 'pull_request' && '["windows-latest"]' || '["windows-latest","macos-latest"]') }}
+        os: [windows-latest]
         node: [24]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
@@ -569,8 +603,7 @@ jobs:
           OFFING_VERIFY_ACTION_BUNDLE: "${{ startsWith(github.event.head_commit.message, 'chore: release') && '1' || '' }}"
         run: npm run check
       - name: Record the packed tarball hash
-        # The comparison runs in ci-ok against the Linux record from `check`. macOS joins on main and
-        # in the merge queue, where that scarce runner already runs the suite. `runner.temp` keeps the
+        # The comparison runs in ci-ok against the Linux record from `check`. `runner.temp` keeps the
         # step shell-agnostic: the runner's default shell on Windows is PowerShell, which has no
         # RUNNER_TEMP variable.
         run: npm run record:reproducible --silent -- "${{ runner.temp }}/reproducible-${{ runner.os }}.json" --label "${{ runner.os }}"
@@ -596,6 +629,40 @@ jobs:
         run: npm run build:action --silent
       - name: acc-action-v1
         uses: $/.github/actions/action-conformance
+
+  rust:
+    name: rust (ubuntu-latest)
+    needs: changes
+    if: needs.changes.outputs.rust == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      # rust-toolchain.toml pins the version and its components; rustup installs them on first use.
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --locked
+      # Catches most macOS compile errors without a macOS runner.
+      - run: rustup target add aarch64-apple-darwin
+      - run: cargo check --all-targets --locked --target aarch64-apple-darwin
+
+  rust-windows:
+    name: rust (windows-latest)
+    needs: changes
+    if: needs.changes.outputs.rust == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 7
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: cargo test --locked
 
   # Documentation-only pull requests skip the test matrix and run these checks instead.
   docs:
@@ -780,18 +847,39 @@ jobs:
     if: always()
     # Site budget and docs doctor are called above when a queued change touches site files.
     # Lighthouse runs in pages.yml against the Pages build artifact.
-    needs: [changes, check, hook-latency, coverage-record, coverage-pr, coverage, docs, check-cross-os, site-budget, docs-doctor, self-scan, perf-budget, coverage-badge]
+    needs: [changes, check, hook-latency, coverage-record, coverage-pr, coverage, docs, check-cross-os, rust, rust-windows, site-budget, docs-doctor, self-scan, perf-budget, coverage-badge]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: read
       actions: read # download the build records the check jobs upload
     steps:
-      - name: Fail when a needed job failed or was cancelled
-        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+      - name: Fail when a needed job failed, was cancelled, or was skipped unasked
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          NEEDS: ${{ toJSON(needs) }}
         run: |
-          echo "::error::A job that ci-ok needs failed or was cancelled."
-          exit 1
+          # $runs repeats each job's `if`. A job missing from it may never be skipped.
+          bad=$(jq -r --arg event "$EVENT_NAME" '
+            .changes.outputs as $on
+            | ($event == "pull_request") as $pr
+            | ($event == "merge_group" and $on.site == "true") as $site
+            | ($on.docs_only != "true" and $on.rust_only != "true") as $code
+            | {
+                check: $code, "hook-latency": $code, "check-cross-os": $code,
+                "coverage-record": ($pr and $code), "coverage-pr": ($pr and $code),
+                coverage: ($pr | not), "self-scan": ($pr | not), "perf-budget": ($pr | not),
+                "coverage-badge": ($event == "push"),
+                docs: ($on.docs_only == "true"), "site-budget": $site, "docs-doctor": $site,
+                rust: ($on.rust != "false"), "rust-windows": ($on.rust != "false")
+              } as $runs
+            | to_entries[]
+            | select(.value.result != "success" and (.value.result != "skipped" or $runs[.key] != false))
+            | "\(.key) (\(.value.result))"' <<< "$NEEDS")
+          if [ -n "$bad" ]; then
+            echo "::error::A job that ci-ok needs failed, was cancelled, or was skipped unasked: ${bad//$'\n'/, }"
+            exit 1
+          fi
       - name: Check out the build-record comparison
         # Only when both recording jobs succeeded; a docs-only change runs neither and has nothing to compare.
         if: needs.check.result == 'success' && needs.check-cross-os.result == 'success'
@@ -809,5 +897,5 @@ jobs:
         # A host-dependent build step shows up here and nowhere else: each record comes from another runner.
         if: needs.check.result == 'success' && needs.check-cross-os.result == 'success'
         run: node tools/compare-build-hashes.ts "${{ runner.temp }}/reproducible"
-      - name: Pass when every needed job succeeded or was skipped
-        run: echo "Every needed job succeeded or was skipped."
+      - name: Pass when every needed job succeeded or was rightly skipped
+        run: echo "Every needed job succeeded, or the change set did not ask for it."
