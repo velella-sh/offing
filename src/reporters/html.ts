@@ -1,6 +1,7 @@
 import type { Finding, ScanResult, Severity } from "../domain.js";
 import { severityValues } from "../domain.js";
 import { ciMapHtml, CI_MAP_STYLE } from "../ci-map.js";
+import { incompatibilityHtml } from "../compat-check/render.js";
 import type { Forecast } from "@velella/ebb/forecast";
 import { renderForecastSvg } from "../forecast-svg.js";
 import { renderTreemapSvg, treemapFileId } from "../treemap.js";
@@ -219,6 +220,7 @@ export function renderHtml(result: ScanResult, options: HtmlOptions = {}): strin
     ...(options.forecast ? [htmlForecast(options.forecast)] : []),
     ...(result.jobs ? [ciMapHtml(result.jobs, result.asOf ?? result.scannedAt.slice(0, 10), escapeHtml)] : []),
     ...(count === 0 ? ['<p class="meta">No lifecycle risks found.</p>'] : [htmlGroups(result.findings)]),
+    ...incompatibilityHtml(result.incompatibilities, escapeHtml),
     ...notes,
     `<script type="application/json" id="offing-report">${data}</script>`,
     "</body>",

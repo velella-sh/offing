@@ -471,9 +471,14 @@ export function applyIgnore(result: ScanResult, patterns: readonly string[]): Sc
     };
   }
 
+  const incompatibilities = result.incompatibilities?.filter(
+    ({ subject, requires }) => !isIgnored(subject.location.path) && !isIgnored(requires.location.path),
+  );
+
   return {
     ...result,
     findings,
+    ...(incompatibilities ? { incompatibilities } : {}),
     ...(coverage ? { coverage } : {}),
   };
 }

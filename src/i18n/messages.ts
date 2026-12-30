@@ -562,6 +562,20 @@ export const MESSAGES: Entries = {
     "Achados: {count}",
     "یافته‌ها: {count}",
   ],
+  "Incompatible versions (informational): {count}": [
+    "不兼容的版本（仅供参考）：{count}",
+    "互換性のないバージョン（参考情報）: {count}",
+    "Versiones incompatibles (informativo): {count}",
+    "Versões incompatíveis (informativo): {count}",
+    "نسخه‌های ناسازگار (صرفاً اطلاعی): {count}",
+  ],
+  "Constraint: {value}": [
+    "约束：{value}",
+    "制約: {value}",
+    "Restricción: {value}",
+    "Restrição: {value}",
+    "محدودیت: {value}",
+  ],
   "Unclassified: 1 pinned reference (use JSON output for details)": [
     "未分类：1 个固定版本引用（详情请使用 JSON 输出）",
     "未分類: 固定された参照 1 件（詳細は JSON 出力を参照）",

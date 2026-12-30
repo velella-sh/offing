@@ -406,3 +406,22 @@ test("the one-finding text names the reach and its packages", () => {
   assert.ok(finding);
   assert.ok(renderFindingText(finding).includes("\nAffected packages: 3 (found in a, b)\n"));
 });
+
+test("the text report lists incompatible versions", () => {
+  const side = (purl: string, version: string, path: string) => ({ purl, version, location: { path, line: 1 } });
+  const text = renderText(
+    emptyScan({
+      incompatibilities: [
+        {
+          domain: "javascript",
+          subject: side("pkg:npm/next", "15.0.0", "package.json"),
+          requires: side("pkg:generic/nodejs", "16", ".nvmrc"),
+          constraint: "vers:semver/>=18.18.0",
+          source: { url: "https://example.com/next", title: "Next.js" },
+        },
+      ],
+    }),
+  );
+  assert.match(text, /Incompatible versions \(informational\): 1/);
+  assert.match(text, /next 15\.0\.0 \(package\.json:1\) × nodejs 16 \(\.nvmrc:1\)/);
+});

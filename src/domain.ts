@@ -103,6 +103,26 @@ export interface Effort {
   methodUrl: string;
 }
 
+export type IncompatibilityDomain =
+  "javascript" | "python" | "database-driver" | "build-tool" | "bioconductor" | "kubernetes" | "gpu";
+
+/** A version a repository states, and where it states it. */
+export interface StatedVersion {
+  purl: string;
+  version: string;
+  location: SourceLocation;
+}
+
+/** Two stated versions that a sourced Ebb compatibility row rejects together. Informational: it fails no gate. */
+export interface Incompatibility {
+  domain: IncompatibilityDomain;
+  subject: StatedVersion;
+  requires: StatedVersion;
+  /** The range or rule the pair breaks. */
+  constraint: string;
+  source: { url: string; title: string };
+}
+
 /** One confirmed lifecycle risk in the scanned repository, with its evidence and location. */
 export interface Finding {
   id: string;
@@ -289,6 +309,8 @@ export interface ScanResult {
   asOf?: string;
   /** Present when the engine recorded what the scan checked. */
   coverage?: ScanCoverage;
+  /** Present only when a scan of a checkout found version pairs an Ebb compatibility row rejects. */
+  incompatibilities?: Incompatibility[];
 }
 
 /** The most points each input of a risk score can add; they sum to 100. */
