@@ -46,7 +46,7 @@ test("every entry names an existing consumer or a reason", async () => {
   }
   for (const [name, { consumer }] of Object.entries(list.entryPoints)) {
     if (!consumer) continue;
-    const specifier = `@velella/ebb${name.slice(1).replace("*", "")}`;
+    const specifier = `@velella/ebb${name.slice(1).replace(/\*$/, "")}`;
     const text = await readFile(resolve(consumer), "utf8");
     assert.ok(
       text.includes(`"${specifier}${name.endsWith("*") ? "" : '"'}`),
