@@ -1,0 +1,9 @@
+Offing — 本地优先的弃用情报
+
+用法：
+  offing scan [path]   # 查找即将到达支持终止的内容
+  offing fix [path] --dry-run   # 预览修复
+  offing guard npm install <package>   # 在安装前拦截已弃用的包
+
+  offing --help --all   # 列出所有命令和选项
+  offing --version

@@ -1,0 +1,1 @@
+Cannot read image "absent.tar": ENOENT: no such file or directory, realpath '[CWD]/absent.tar'

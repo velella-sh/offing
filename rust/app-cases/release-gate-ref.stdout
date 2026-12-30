@@ -1,0 +1,5 @@
+Release gate as of [..]
+BLOCK HEAD (git-ref)
+  [block] pkg:github/actions/checkout at .github/workflows/build.yml:7: github-actions.checkout.node20 ends 2026-09-23 (-98 days left)
+  [block] pkg:github/actions/setup-node at .github/workflows/test.yml:7: github-actions.setup-node.node20 ends 2026-09-23 (-98 days left)
+  [block] pkg:github/nodejs/node at .nvmrc:1: nodejs.runtime.eol-20 ends 2026-04-30 (-244 days left)

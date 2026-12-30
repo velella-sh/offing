@@ -1,0 +1,7 @@
+## Offing CI decision
+
+**policy-fail** · qualifying-new-finding · protect · exit 1
+
+Scope: gitlab / unsupported / commit-pair.
+
+4 introduced, 1 existing, 1 resolved.

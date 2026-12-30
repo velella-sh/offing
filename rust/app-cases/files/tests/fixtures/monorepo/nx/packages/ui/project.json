@@ -1,0 +1,6 @@
+{
+  "name": "ui",
+  "implicitDependencies": [
+    "@s/core"
+  ]
+}

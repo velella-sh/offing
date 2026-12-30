@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "offing.doctor.v1",
+  "root": "[CWD]/repo",
+  "context": {
+    "kind": "local",
+    "platform": "linux",
+    "nodeVersion": "24.24.0"
+  },
+  "summary": {
+    "status": "ready-with-warnings",
+    "passed": 5,
+    "warnings": 1,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "id": "runtime.node",
+      "category": "runtime",
+      "status": "pass",
+      "summary": "Node.js 24.24.0 satisfies >=22.",
+      "details": "The current runtime can execute this Offing installation."
+    },
+    {
+      "id": "package.installation",
+      "category": "package",
+      "status": "pass",
+      "summary": "The Offing package and CLI entry point are present.",
+      "details": "CLI entry: dist/src/cli.js"
+    },
+    {
+      "id": "mcp.stdio-server",
+      "category": "mcp",
+      "status": "pass",
+      "summary": "The local MCP stdio server is available.",
+      "details": "MCP entry: dist/src/cli.js; no network listener or credentials are required."
+    },
+    {
+      "id": "skill.portable-bundle",
+      "category": "skill",
+      "status": "pass",
+      "summary": "The portable Offing Agent Skill is available.",
+      "details": "The skill has valid frontmatter and can be copied or linked into a compatible host."
+    },
+    {
+      "id": "plugin.foundation",
+      "category": "plugin",
+      "status": "warning",
+      "summary": "Shared plugin prerequisites are ready; host-specific plugins remain experimental.",
+      "details": "The MCP server and portable skill are available, but no stable host plugin is bundled yet.",
+      "remediation": "Use the CLI, MCP server, or portable skill until a host-specific plugin is published."
+    },
+    {
+      "id": "ci.environment",
+      "category": "ci",
+      "status": "pass",
+      "summary": "Local execution detected; no CI workspace variables are required.",
+      "details": "Use offing doctor inside CI to validate runner-specific variables."
+    }
+  ],
+  "tests": {
+    "steps": [],
+    "notes": [
+      "Point doctor --tests at a directory with a supported project manifest."
+    ]
+  },
+  "privacy": {
+    "repositoryDataUploaded": false,
+    "configurationMutated": false
+  }
+}

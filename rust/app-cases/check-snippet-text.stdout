@@ -1,0 +1,16 @@
+1 lifecycle finding in this snippet.
+
+HIGH request is deprecated
+ID: npm.package.request.deprecated:package.json:1
+Rule: npm.package.request.deprecated
+[..]
+
+request is declared in dependencies as 2.88.2; resolved: not found in a supported lockfile. The package is fully deprecated and no new changes are expected.
+
+Replacement: Native fetch or a maintained HTTP client
+Deadline: 2020-02-11
+Advisories: GHSA-p8p7-x288-28g6
+Impact: none (0 usages across 0 files)
+
+Sources:
+- request package deprecation notice: https://www.npmjs.com/package/request

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "offing.upgrade.v1",
+  "target": {
+    "runtime": "go",
+    "version": "1.26"
+  },
+  "verdict": "ready",
+  "analyzers": [
+    "go-modules"
+  ],
+  "issues": []
+}

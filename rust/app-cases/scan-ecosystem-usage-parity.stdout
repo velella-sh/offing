@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "offing.scan.v1",
+  "root": "[CWD]/tests/fixtures/usage-parity",
+  "scannedAt": "[..]",
+  "findings": [],
+  "unclassified": {
+    "count": 0,
+    "references": []
+  },
+  "diagnostics": [],
+  "data": {
+    "source": "bundled",
+    "version": "0.3.4",
+    "createdAt": null,
+    "reviewedThrough": "2026-12-30",
+    [..],
+    "stale": false
+  },
+  "coverage": {
+    "ecosystems": [
+      "serverless"
+    ],
+    "filesRead": [
+      "client.mts",
+      "legacy.js",
+      "modern.mts",
+      "modern.py",
+      "service.py"
+    ],
+    "unsupportedFiles": []
+  },
+  "asOf": "2026-12-30",
+  "identity": {
+    "commit": null,
+    "offingVersion": "0.1.9"
+  }
+}

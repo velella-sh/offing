@@ -1,0 +1,16 @@
+--- a/.github/workflows/build.yml
++++ b/.github/workflows/build.yml
+@@ -5,3 +5,3 @@
+     runs-on: ubuntu-latest
+     steps:
+-      - uses: actions/checkout@v4
++      - uses: actions/checkout@v5
+--- a/.github/workflows/test.yml
++++ b/.github/workflows/test.yml
+@@ -5,5 +5,5 @@
+     runs-on: ubuntu-latest
+     steps:
+-      - uses: actions/setup-node@v4
++      - uses: actions/setup-node@v5
+         with:
+           node-version: "24"

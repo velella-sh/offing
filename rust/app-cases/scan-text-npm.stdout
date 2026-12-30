@@ -1,0 +1,16 @@
+No lifecycle risks found. Offing checked this repository and it looks healthy.
+Next: run `offing init --personal` to check every repository before you push.
+
+Offing scan
+Repository: [CWD]/tests/fixtures/npm
+Findings: 0
+Data: bundled 0.3.4, evidence reviewed through [..] — Ebb: https://github.com/velella-sh/ebb
+
+No lifecycle risks found.
+Ecosystems detected: npm, serverless
+Files read: bun-package-manager/clean/package.json, bun-package-manager/match/package.json, node-sass-deprecated/negative/package-lock.json, node-sass-deprecated/negative/package.json, node-sass-deprecated/negative/src/mention.ts, node-sass-deprecated/positive/package-lock.json, node-sass-deprecated/positive/package.json, types-stubs/negative/package-lock.json, types-stubs/negative/package.json, types-stubs/negative/src/mention.ts, ... and 2 more
+Data version: 0.3.4
+Unsupported files: none
+
+Next: run `offing scan --demo` to see what a finding looks like.
+Next: after a scan reports findings, run `offing explain <finding-id>` for details.

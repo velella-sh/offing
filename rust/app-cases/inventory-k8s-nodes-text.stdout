@@ -1,0 +1,9 @@
+examples/inventory/k8s-nodes.json
+  ip-10-0-1-20.ec2.internal  1.31.8  affected  kubernetes.release.end-of-life-1.31  /items/0/status/nodeInfo/kubeletVersion
+  ip-10-0-1-20.ec2.internal  20.04.6  affected  container.host-ubuntu.eol-22.04-and-older  /items/0/status/nodeInfo/osImage
+  ip-10-0-1-21.ec2.internal  1.35.2  affected  kubernetes.release.end-of-life-1.35  /items/1/status/nodeInfo/kubeletVersion
+  ip-10-0-1-21.ec2.internal  24.04.1  affected  container.host-ubuntu.eol-24.04  /items/1/status/nodeInfo/osImage
+
+No lifecycle data (not a statement that it is safe)
+  ip-10-0-1-20.ec2.internal  1.6.32  /items/0/status/nodeInfo/containerRuntimeVersion
+  ip-10-0-1-21.ec2.internal  1.7.22  /items/1/status/nodeInfo/containerRuntimeVersion

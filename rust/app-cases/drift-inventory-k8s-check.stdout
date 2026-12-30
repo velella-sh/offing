@@ -1,0 +1,2 @@
+shop/Deployment/private  pkg:generic/kubernetes/apps/Deployment  code ?  running ?  unknown: The export names no image version Offing reads for this workload.
+shop/Deployment/web  library/node  code 22  running 16.20.2  behind by 6 major  (deploy.yaml:1)

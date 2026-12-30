@@ -1,0 +1,237 @@
+{
+  "schemaVersion": "offing.lineage.v1",
+  "chains": [
+    {
+      "path": ".devcontainer/devcontainer.json",
+      "line": 4,
+      "stage": null,
+      "image": "ghcr.io/acme/base:3",
+      "links": [
+        {
+          "path": ".devcontainer/devcontainer.json",
+          "line": 4,
+          "stage": null,
+          "reference": "ghcr.io/acme/base:3",
+          "relationship": "image",
+          "parents": [],
+          "status": "no-data",
+          "reason": "No reviewed lifecycle rule covers this release line.",
+          "producer": {
+            "path": ".github/workflows/base.yml",
+            "line": 8,
+            "source": "https://github.com/acme/base"
+          }
+        },
+        {
+          "reference": "debian:buster",
+          "path": "images/base.Dockerfile",
+          "line": 1,
+          "stage": "published",
+          "relationship": "from",
+          "parents": [
+            0
+          ],
+          "status": "end-of-life",
+          "ruleId": "container.debian.eol-11-and-older",
+          "deadline": "2026-08-31"
+        }
+      ]
+    },
+    {
+      "image": "app.Dockerfile:0",
+      "path": "app.Dockerfile",
+      "line": 1,
+      "stage": "0",
+      "links": [
+        {
+          "reference": "ghcr.io/acme/base:3",
+          "path": "app.Dockerfile",
+          "line": 1,
+          "stage": "0",
+          "relationship": "from",
+          "parents": [],
+          "status": "no-data",
+          "reason": "No reviewed lifecycle rule covers this release line.",
+          "producer": {
+            "path": ".github/workflows/base.yml",
+            "line": 8,
+            "source": "https://github.com/acme/base"
+          }
+        },
+        {
+          "reference": "debian:buster",
+          "path": "images/base.Dockerfile",
+          "line": 1,
+          "stage": "published",
+          "relationship": "from",
+          "parents": [
+            0
+          ],
+          "status": "end-of-life",
+          "ruleId": "container.debian.eol-11-and-older",
+          "deadline": "2026-08-31"
+        }
+      ]
+    },
+    {
+      "path": "compose.yaml",
+      "line": 3,
+      "stage": null,
+      "image": "${IMAGE}",
+      "links": [
+        {
+          "path": "compose.yaml",
+          "line": 3,
+          "stage": null,
+          "reference": "${IMAGE}",
+          "relationship": "image",
+          "parents": [],
+          "status": "unknown",
+          "reason": "A build argument or variable has no usable literal default."
+        }
+      ]
+    },
+    {
+      "path": "compose.yaml",
+      "line": 5,
+      "stage": null,
+      "image": "node@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "links": [
+        {
+          "path": "compose.yaml",
+          "line": 5,
+          "stage": null,
+          "reference": "node@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "relationship": "image",
+          "parents": [],
+          "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "status": "unknown",
+          "reason": "Add the release tag next to the digest to identify the release line."
+        }
+      ]
+    },
+    {
+      "path": "compose.yaml",
+      "line": 7,
+      "stage": null,
+      "image": "node:18@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "links": [
+        {
+          "path": "compose.yaml",
+          "line": 7,
+          "stage": null,
+          "reference": "node:18@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "relationship": "image",
+          "parents": [],
+          "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "status": "end-of-life",
+          "ruleId": "container.node.eol-21-and-older",
+          "deadline": "2026-04-30",
+          "baseOs": "no-data"
+        }
+      ]
+    },
+    {
+      "image": "Dockerfile:final",
+      "path": "Dockerfile",
+      "line": 6,
+      "stage": "final",
+      "links": [
+        {
+          "reference": "empty",
+          "path": "Dockerfile",
+          "line": 6,
+          "stage": "final",
+          "relationship": "from",
+          "parents": [],
+          "status": "not-applicable"
+        },
+        {
+          "reference": "scratch",
+          "path": "Dockerfile",
+          "line": 5,
+          "stage": "empty",
+          "relationship": "from",
+          "parents": [
+            0
+          ],
+          "status": "not-applicable"
+        },
+        {
+          "reference": "0",
+          "path": "Dockerfile",
+          "line": 7,
+          "stage": "final",
+          "relationship": "copy",
+          "parents": [
+            0
+          ],
+          "status": "not-applicable"
+        },
+        {
+          "reference": "build",
+          "path": "Dockerfile",
+          "line": 8,
+          "stage": "final",
+          "relationship": "copy",
+          "parents": [
+            0
+          ],
+          "status": "not-applicable"
+        },
+        {
+          "reference": "${BASE}",
+          "path": "Dockerfile",
+          "line": 3,
+          "stage": "build",
+          "relationship": "from",
+          "resolvedReference": "node:18",
+          "parents": [
+            2,
+            3
+          ],
+          "status": "end-of-life",
+          "ruleId": "container.node.eol-21-and-older",
+          "deadline": "2026-04-30",
+          "baseOs": "no-data"
+        }
+      ]
+    },
+    {
+      "image": "ghcr.io/acme/base:3",
+      "path": "images/base.Dockerfile",
+      "line": 1,
+      "stage": "published",
+      "links": [
+        {
+          "reference": "debian:buster",
+          "path": "images/base.Dockerfile",
+          "line": 1,
+          "stage": "published",
+          "relationship": "from",
+          "parents": [],
+          "status": "end-of-life",
+          "ruleId": "container.debian.eol-11-and-older",
+          "deadline": "2026-08-31"
+        }
+      ]
+    },
+    {
+      "image": "images/base.Dockerfile:other",
+      "path": "images/base.Dockerfile",
+      "line": 3,
+      "stage": "other",
+      "links": [
+        {
+          "reference": "scratch",
+          "path": "images/base.Dockerfile",
+          "line": 3,
+          "stage": "other",
+          "relationship": "from",
+          "parents": [],
+          "status": "not-applicable"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "offing.drift.v1",
+  "runtimes": [
+    {
+      "runtime": "elixir",
+      "pins": [
+        {
+          "path": ".elixir-version",
+          "line": 1,
+          "source": ".elixir-version",
+          "raw": "1.18.4-otp-28",
+          "kind": "pin",
+          "release": "1.18"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "line": 10,
+          "source": "GitHub Actions erlef/setup-beam elixir-version",
+          "raw": "1.17.3",
+          "kind": "pin",
+          "release": "1.17"
+        },
+        {
+          "path": ".tool-versions",
+          "line": 1,
+          "source": ".tool-versions",
+          "raw": "1.17.3-otp-27",
+          "kind": "pin",
+          "release": "1.17"
+        },
+        {
+          "path": "Dockerfile",
+          "line": 1,
+          "source": "Dockerfile FROM",
+          "raw": "1.18.4-otp-28",
+          "kind": "pin",
+          "release": "1.18"
+        },
+        {
+          "path": "mix.exs",
+          "line": 8,
+          "source": "mix.exs elixir",
+          "raw": "~> 1.16",
+          "kind": "floor",
+          "release": "1.16"
+        }
+      ],
+      "releases": [
+        "1.17",
+        "1.18"
+      ],
+      "floorConflicts": [],
+      "drifted": true
+    },
+    {
+      "runtime": "erlang",
+      "pins": [
+        {
+          "path": ".elixir-version",
+          "line": 1,
+          "source": ".elixir-version",
+          "raw": "1.18.4-otp-28",
+          "kind": "pin",
+          "release": "28"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "line": 11,
+          "source": "GitHub Actions erlef/setup-beam otp-version",
+          "raw": "27",
+          "kind": "pin",
+          "release": "27"
+        },
+        {
+          "path": ".tool-versions",
+          "line": 1,
+          "source": ".tool-versions",
+          "raw": "1.17.3-otp-27",
+          "kind": "pin",
+          "release": "27"
+        },
+        {
+          "path": "Dockerfile",
+          "line": 1,
+          "source": "Dockerfile FROM",
+          "raw": "1.18.4-otp-28",
+          "kind": "pin",
+          "release": "28"
+        }
+      ],
+      "releases": [
+        "27",
+        "28"
+      ],
+      "floorConflicts": [],
+      "drifted": true
+    }
+  ]
+}

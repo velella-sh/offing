@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "offing.drift.v1",
+  "runtimes": [
+    {
+      "runtime": "python",
+      "pins": [
+        {
+          "path": ".python-version",
+          "line": 1,
+          "source": ".python-version",
+          "raw": "3.9",
+          "kind": "pin",
+          "group": ".python-version:.python-version",
+          "release": "3.9"
+        },
+        {
+          "path": "Dockerfile",
+          "line": 1,
+          "source": "Dockerfile FROM",
+          "raw": "python:3.12-slim",
+          "kind": "pin",
+          "release": "3.12"
+        },
+        {
+          "path": "pyproject.toml",
+          "line": 4,
+          "source": "pyproject.toml requires-python",
+          "raw": ">=3.12",
+          "kind": "floor",
+          "release": "3.12"
+        }
+      ],
+      "releases": [
+        "3.9",
+        "3.12"
+      ],
+      "floorConflicts": [
+        {
+          "path": "pyproject.toml",
+          "line": 4,
+          "source": "pyproject.toml requires-python",
+          "raw": ">=3.12",
+          "kind": "floor",
+          "release": "3.12"
+        }
+      ],
+      "drifted": true
+    }
+  ]
+}

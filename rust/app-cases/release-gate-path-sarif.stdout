@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Offing",
+          "version": "0.1.9",
+          "informationUri": "https://github.com/velella-sh/offing",
+          "rules": [
+            {
+              "id": "nodejs.runtime.eol-20",
+              "name": "nodejs.runtime.eol-20",
+              "shortDescription": {
+                "text": "Lifecycle deadline"
+              },
+              "help": {
+                "text": "Lifecycle deadline\n\nDeadline: 2026-04-30\n\nSources:\n- Lifecycle evidence: https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+                "markdown": "**Lifecycle deadline**\n\n**Deadline:** 2026-04-30\n\n**Sources**\n\n- [Lifecycle evidence](https://raw.githubusercontent.com/nodejs/Release/main/schedule.json)"
+              },
+              "helpUri": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "lifecycle",
+                  "release-gate"
+                ],
+                "security-severity": "7.0",
+                "offingLifecycle": {
+                  "severity": "high",
+                  "endOfLifeDate": "2026-04-30",
+                  "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "offing-release-gate/"
+      },
+      "properties": {
+        "offingSarifProfile": "offing.sarif.v1",
+        "offingReleaseGate": {
+          "schemaVersion": "offing.release-gate.v1",
+          "asOf": "2026-12-30",
+          "supportUntil": "2027-01-29",
+          "noData": "warn",
+          "decisions": [
+            {
+              "input": {
+                "kind": "path",
+                "target": "examples/forecast/node-before"
+              },
+              "verdict": "block",
+              "reasons": [
+                {
+                  "component": "pkg:github/nodejs/node",
+                  "location": {
+                    "path": ".nvmrc",
+                    "line": 1
+                  },
+                  "code": "lifecycle",
+                  "outcome": "block",
+                  "ruleId": "nodejs.runtime.eol-20",
+                  "deadline": "2026-04-30",
+                  "daysLeft": -244,
+                  "sources": [
+                    "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "nodejs.runtime.eol-20",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "pkg:github/nodejs/node at .nvmrc:1: nodejs.runtime.eol-20 ends 2026-04-30 (-244 days left)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".nvmrc",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "offingFindingId/v1": "nodejs.runtime.eol-20:examples/forecast/node-before:0"
+          },
+          "properties": {
+            "confidence": "exact",
+            "security-severity": "7.0",
+            "offingLifecycle": {
+              "severity": "high",
+              "endOfLifeDate": "2026-04-30",
+              "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

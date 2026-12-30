@@ -1,0 +1,5 @@
+Content-Length: 368
+
+{"jsonrpc":"2.0","id":0,"result":{"capabilities":{"positionEncoding":"utf-16","textDocumentSync":{"openClose":true,"change":1,"save":{"includeText":false}},"hoverProvider":true,"codeActionProvider":{"codeActionKinds":["quickfix"]},"executeCommandProvider":{"commands":["offing.explainFinding","offing.openEvidence"]}},"serverInfo":{"name":"offing","version":"0.1.9"}}}Content-Length: 39
+
+{"jsonrpc":"2.0","id":99,"result":null}

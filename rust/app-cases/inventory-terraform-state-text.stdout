@@ -1,0 +1,10 @@
+examples/inventory/terraform-state.json
+  aws_lambda_function.worker  python3.7  affected  serverless.aws-lambda.python3.7  /values/root_module/child_modules/0/resources/0/values/runtime
+  aws_lambda_function.checkout  nodejs14.x  affected  serverless.aws-lambda.nodejs14.x  /values/root_module/resources/0/values/runtime
+  aws_db_instance.orders  12.22  affected  database.aws-rds-postgres.end-of-support-12,database.managed.aws-rds.postgres.12.22.standard  /values/root_module/resources/1/values/engine_version
+  aws_db_instance.orders  12.22  affected  database.postgresql.end-of-life-12  /values/root_module/resources/1/values/engine_version
+  aws_elasticache_cluster.sessions  6.2.6  affected  database.aws-elasticache-redis.scheduled-end-of-support-6  /values/root_module/resources/2/values/engine_version
+  aws_elasticache_cluster.sessions  6.2.6  affected  database.redis.end-of-life-6.2  /values/root_module/resources/2/values/engine_version
+  aws_eks_cluster.main  1.29  affected  kubernetes.amazon-eks.1-30-and-older  /values/root_module/resources/3/values/version
+  google_container_cluster.gke  1.29.7-gke.1000  affected  kubernetes.google-gke.1.29-and-older  /values/root_module/resources/4/values/master_version
+  azurerm_linux_function_app.reports  3.8  affected  serverless.azure-app-service.python-below-3-10  /values/root_module/resources/5/values/site_config/0/application_stack/0/python_version

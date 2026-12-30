@@ -1,0 +1,11 @@
+steps:
+  - command: true
+    plugins:
+      - docker#v5.9.0:
+          image: node:14
+  - group: g
+    steps:
+      - command: true
+        plugins:
+          docker#v5.9.0:
+            image: python:3.8

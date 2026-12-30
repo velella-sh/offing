@@ -1,0 +1,9 @@
+Created the fixtures for npm.package.node-sass.deprecated (defined in @velella/ebb/registry/npm.json):
+  tests/fixtures/npm.package.node-sass.deprecated/match/index.js
+  tests/fixtures/npm.package.node-sass.deprecated/match/README.md
+  tests/fixtures/npm.package.node-sass.deprecated/clean/index.js
+  tests/fixtures/npm.package.node-sass.deprecated/clean/README.md
+
+Next:
+  1. Put the smallest repository the rule must report in tests/fixtures/npm.package.node-sass.deprecated/match, and a lookalike in clean.
+  2. Run offing rules test npm.package.node-sass.deprecated, then npm run check.

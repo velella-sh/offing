@@ -1,0 +1,1272 @@
+{
+  "schemaVersion": "offing.scan.v1",
+  "root": "[CWD]/tests/fixtures/dotnet",
+  "scannedAt": "[..]",
+  "findings": [
+    {
+      "id": "dotnet.package.windowsazure-storage.deprecated:positive/app/App.csproj:10",
+      "ruleId": "dotnet.package.windowsazure-storage.deprecated",
+      "title": "WindowsAzure.Storage is deprecated on NuGet",
+      "summary": "positive/app/App.csproj references WindowsAzure.Storage 9.3.3. Microsoft marked every version of WindowsAzure.Storage as deprecated (reason: Legacy) because the package has been obsolete since 2023-03-31 and is no longer maintained or monitored. The deprecation names Azure.Storage.Common as the replacement.",
+      "severity": "medium",
+      "location": {
+        "path": "positive/app/App.csproj",
+        "line": 10
+      },
+      "replacement": "Azure.Storage.Blobs, Azure.Storage.Queues, Azure.Storage.Files.Shares, or Azure.Data.Tables, with Azure.Storage.Common",
+      "deadline": "2023-03-31",
+      "migration": {
+        "constraints": [
+          "Keep the data format and the blob, queue, and table names the same; only the client library changes."
+        ],
+        "steps": [
+          {
+            "id": "replace-windowsazure-storage",
+            "title": "Move to the Azure.Storage.* packages",
+            "instructions": "Replace WindowsAzure.Storage with the package for each service in use (Azure.Storage.Blobs, Azure.Storage.Queues, Azure.Storage.Files.Shares, or Azure.Data.Tables) and update CloudStorageAccount and CloudBlobClient code to the new client types.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet build && dotnet test",
+            "purpose": "Build and test after the client library change."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "WindowsAzure.Storage on NuGet (deprecation metadata)",
+          "url": "https://www.nuget.org/packages/WindowsAzure.Storage",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261116055909/https://www.nuget.org/packages/WindowsAzure.Storage/",
+          "archivedAt": "2026-11-16"
+        },
+        {
+          "title": "NuGet package deprecation",
+          "url": "https://learn.microsoft.com/nuget/nuget-org/deprecate-packages",
+          "accessedAt": "2026-10-17",
+          "archiveUrl": "https://web.archive.org/web/20261017000000/https://learn.microsoft.com/nuget/nuget-org/deprecate-packages",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "Azure SDK support policies",
+          "url": "https://azure.github.io/azure-sdk/policies_support.html",
+          "accessedAt": "2026-10-17",
+          "archiveUrl": "https://web.archive.org/web/20261001033621/https://azure.github.io/azure-sdk/policies_support.html",
+          "archivedAt": "2026-10-01"
+        },
+        {
+          "title": "Azure Table Storage SDK migration guide",
+          "url": "https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/tables/Azure.Data.Tables/MigrationGuide.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/11d99156352edc21959e930b793e4ff5680c7407/sdk/tables/Azure.Data.Tables/MigrationGuide.md",
+          "archivedAt": "2026-12-04"
+        }
+      ],
+      "usages": [
+        {
+          "kind": "import",
+          "language": "csharp",
+          "symbol": "Microsoft.WindowsAzure.Storage",
+          "location": {
+            "path": "positive/app/Program.cs",
+            "line": 2,
+            "column": 1
+          },
+          "excerpt": "using Microsoft.WindowsAzure.Storage;"
+        },
+        {
+          "kind": "import",
+          "language": "csharp",
+          "symbol": "Microsoft.WindowsAzure.Storage",
+          "location": {
+            "path": "positive/app/Program.cs",
+            "line": 3,
+            "column": 1
+          },
+          "excerpt": "using Microsoft.WindowsAzure.Storage.Blob;"
+        },
+        {
+          "kind": "import",
+          "language": "csharp",
+          "symbol": "Microsoft.WindowsAzure.Storage",
+          "location": {
+            "path": "positive/app/Program.cs",
+            "line": 4,
+            "column": 1
+          },
+          "excerpt": "using Az = Microsoft.WindowsAzure.Storage.Queue;"
+        },
+        {
+          "kind": "call",
+          "language": "csharp",
+          "symbol": "Microsoft.WindowsAzure.Storage.CloudStorageAccount.Parse",
+          "location": {
+            "path": "positive/app/Program.cs",
+            "line": 13,
+            "column": 27
+          },
+          "excerpt": "var account = CloudStorageAccount.Parse(\"UseDevelopmentStorage=true\");"
+        },
+        {
+          "kind": "call",
+          "language": "csharp",
+          "symbol": "Microsoft.WindowsAzure.Storage.Blob.CloudBlobContainer",
+          "location": {
+            "path": "positive/app/Program.cs",
+            "line": 15,
+            "column": 33
+          },
+          "excerpt": "var container = new CloudBlobContainer(new Uri(\"https://x\"));"
+        },
+        {
+          "kind": "call",
+          "language": "csharp",
+          "symbol": "Microsoft.WindowsAzure.Storage.Queue.CloudQueueClient",
+          "location": {
+            "path": "positive/app/Program.cs",
+            "line": 16,
+            "column": 30
+          },
+          "excerpt": "var queues = new Az.CloudQueueClient(new Uri(\"https://x\"), null);"
+        },
+        {
+          "kind": "call",
+          "language": "csharp",
+          "symbol": "Microsoft.WindowsAzure.Storage.Table.CloudTableClient",
+          "location": {
+            "path": "positive/app/Program.cs",
+            "line": 17,
+            "column": 30
+          },
+          "excerpt": "var tables = new Microsoft.WindowsAzure.Storage.Table.CloudTableClient(new Uri(\"https://x\"), null);"
+        }
+      ],
+      "impact": {
+        "usageCount": 7,
+        "affectedFiles": 1,
+        "level": "medium"
+      },
+      "detector": "dotnet",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 4,
+        "likelyHours": 8.5,
+        "highHours": 16.5,
+        "affectedFiles": 2,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "2 affected files"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "5 breaking APIs at 7 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "dotnet.package.windowsazure-storage.deprecated:positive/central/Directory.Packages.props:4",
+      "ruleId": "dotnet.package.windowsazure-storage.deprecated",
+      "title": "WindowsAzure.Storage is deprecated on NuGet",
+      "summary": "positive/central/Directory.Packages.props references WindowsAzure.Storage 9.3.3 (central package version). Microsoft marked every version of WindowsAzure.Storage as deprecated (reason: Legacy) because the package has been obsolete since 2023-03-31 and is no longer maintained or monitored. The deprecation names Azure.Storage.Common as the replacement.",
+      "severity": "medium",
+      "location": {
+        "path": "positive/central/Directory.Packages.props",
+        "line": 4
+      },
+      "replacement": "Azure.Storage.Blobs, Azure.Storage.Queues, Azure.Storage.Files.Shares, or Azure.Data.Tables, with Azure.Storage.Common",
+      "deadline": "2023-03-31",
+      "migration": {
+        "constraints": [
+          "Keep the data format and the blob, queue, and table names the same; only the client library changes."
+        ],
+        "steps": [
+          {
+            "id": "replace-windowsazure-storage",
+            "title": "Move to the Azure.Storage.* packages",
+            "instructions": "Replace WindowsAzure.Storage with the package for each service in use (Azure.Storage.Blobs, Azure.Storage.Queues, Azure.Storage.Files.Shares, or Azure.Data.Tables) and update CloudStorageAccount and CloudBlobClient code to the new client types.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet build && dotnet test",
+            "purpose": "Build and test after the client library change."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "WindowsAzure.Storage on NuGet (deprecation metadata)",
+          "url": "https://www.nuget.org/packages/WindowsAzure.Storage",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261116055909/https://www.nuget.org/packages/WindowsAzure.Storage/",
+          "archivedAt": "2026-11-16"
+        },
+        {
+          "title": "NuGet package deprecation",
+          "url": "https://learn.microsoft.com/nuget/nuget-org/deprecate-packages",
+          "accessedAt": "2026-10-17",
+          "archiveUrl": "https://web.archive.org/web/20261017000000/https://learn.microsoft.com/nuget/nuget-org/deprecate-packages",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "Azure SDK support policies",
+          "url": "https://azure.github.io/azure-sdk/policies_support.html",
+          "accessedAt": "2026-10-17",
+          "archiveUrl": "https://web.archive.org/web/20261001033621/https://azure.github.io/azure-sdk/policies_support.html",
+          "archivedAt": "2026-10-01"
+        },
+        {
+          "title": "Azure Table Storage SDK migration guide",
+          "url": "https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/tables/Azure.Data.Tables/MigrationGuide.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/11d99156352edc21959e930b793e4ff5680c7407/sdk/tables/Azure.Data.Tables/MigrationGuide.md",
+          "archivedAt": "2026-12-04"
+        }
+      ],
+      "usages": [
+        {
+          "kind": "import",
+          "language": "csharp",
+          "symbol": "Microsoft.WindowsAzure.Storage",
+          "location": {
+            "path": "positive/app/Program.cs",
+            "line": 2,
+            "column": 1
+          },
+          "excerpt": "using Microsoft.WindowsAzure.Storage;"
+        },
+        {
+          "kind": "import",
+          "language": "csharp",
+          "symbol": "Microsoft.WindowsAzure.Storage",
+          "location": {
+            "path": "positive/app/Program.cs",
+            "line": 3,
+            "column": 1
+          },
+          "excerpt": "using Microsoft.WindowsAzure.Storage.Blob;"
+        },
+        {
+          "kind": "import",
+          "language": "csharp",
+          "symbol": "Microsoft.WindowsAzure.Storage",
+          "location": {
+            "path": "positive/app/Program.cs",
+            "line": 4,
+            "column": 1
+          },
+          "excerpt": "using Az = Microsoft.WindowsAzure.Storage.Queue;"
+        },
+        {
+          "kind": "call",
+          "language": "csharp",
+          "symbol": "Microsoft.WindowsAzure.Storage.CloudStorageAccount.Parse",
+          "location": {
+            "path": "positive/app/Program.cs",
+            "line": 13,
+            "column": 27
+          },
+          "excerpt": "var account = CloudStorageAccount.Parse(\"UseDevelopmentStorage=true\");"
+        },
+        {
+          "kind": "call",
+          "language": "csharp",
+          "symbol": "Microsoft.WindowsAzure.Storage.Blob.CloudBlobContainer",
+          "location": {
+            "path": "positive/app/Program.cs",
+            "line": 15,
+            "column": 33
+          },
+          "excerpt": "var container = new CloudBlobContainer(new Uri(\"https://x\"));"
+        },
+        {
+          "kind": "call",
+          "language": "csharp",
+          "symbol": "Microsoft.WindowsAzure.Storage.Queue.CloudQueueClient",
+          "location": {
+            "path": "positive/app/Program.cs",
+            "line": 16,
+            "column": 30
+          },
+          "excerpt": "var queues = new Az.CloudQueueClient(new Uri(\"https://x\"), null);"
+        },
+        {
+          "kind": "call",
+          "language": "csharp",
+          "symbol": "Microsoft.WindowsAzure.Storage.Table.CloudTableClient",
+          "location": {
+            "path": "positive/app/Program.cs",
+            "line": 17,
+            "column": 30
+          },
+          "excerpt": "var tables = new Microsoft.WindowsAzure.Storage.Table.CloudTableClient(new Uri(\"https://x\"), null);"
+        }
+      ],
+      "impact": {
+        "usageCount": 7,
+        "affectedFiles": 1,
+        "level": "medium"
+      },
+      "detector": "dotnet",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 4,
+        "likelyHours": 8.5,
+        "highHours": 16.5,
+        "affectedFiles": 2,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "2 affected files"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "5 breaking APIs at 7 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "dotnet.runtime.end-of-support-10.0:negative/Targets.csproj:4",
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "title": ".NET 10 reaches end of support on 2028-11-14",
+      "summary": "negative/Targets.csproj targets net10.0. .NET 10 (Long Term Support) is scheduled to reach end of support on 2028-11-14 per the official .NET support policy. Microsoft will stop shipping security and quality fixes for that line after that date.",
+      "severity": "low",
+      "location": {
+        "path": "negative/Targets.csproj",
+        "line": 4
+      },
+      "deadline": "2028-11-14",
+      "migration": {
+        "constraints": [
+          "Move the project files, global.json, CI images, and container base images to the same release line; a mix hides the old runtime.",
+          "Read the breaking-changes list of each release between the old and new line before raising the target.",
+          "This line is still supported today; the rule is a warning ahead of the announced date, so plan the move before it."
+        ],
+        "steps": [
+          {
+            "id": "raise-target-framework",
+            "title": "Raise the target framework",
+            "instructions": "Change the reported TargetFramework (or TargetFrameworks entry) from the 10.0 line to a supported LTS line (see the replacement), for example net10.0.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-sdk-pin",
+            "title": "Raise the SDK pin",
+            "instructions": "Update the sdk version in global.json to an SDK of the same supported line, or remove the pin if the repository does not need one.",
+            "targets": "all"
+          },
+          {
+            "id": "align-ci-and-images",
+            "title": "Align CI and container images",
+            "instructions": "Update setup-dotnet versions in CI and the mcr.microsoft.com/dotnet images in Dockerfiles to the new line.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet --list-sdks && dotnet --list-runtimes",
+            "purpose": "Confirm the SDK and runtime in use are the intended supported release."
+          },
+          {
+            "command": "dotnet build && dotnet test",
+            "purpose": "Build and test every project on the new target."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft .NET release metadata",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
+        },
+        {
+          "title": "Microsoft .NET support policy",
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
+        }
+      ],
+      "detector": "dotnet",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "dotnet.runtime.end-of-support-10.0:zero/global.json:3",
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "title": ".NET 10 reaches end of support on 2028-11-14",
+      "summary": "zero/global.json pins .NET SDK 10.0.100. .NET 10 (Long Term Support) is scheduled to reach end of support on 2028-11-14 per the official .NET support policy. Microsoft will stop shipping security and quality fixes for that line after that date.",
+      "severity": "low",
+      "location": {
+        "path": "zero/global.json",
+        "line": 3
+      },
+      "deadline": "2028-11-14",
+      "migration": {
+        "constraints": [
+          "Move the project files, global.json, CI images, and container base images to the same release line; a mix hides the old runtime.",
+          "Read the breaking-changes list of each release between the old and new line before raising the target.",
+          "This line is still supported today; the rule is a warning ahead of the announced date, so plan the move before it."
+        ],
+        "steps": [
+          {
+            "id": "raise-target-framework",
+            "title": "Raise the target framework",
+            "instructions": "Change the reported TargetFramework (or TargetFrameworks entry) from the 10.0 line to a supported LTS line (see the replacement), for example net10.0.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-sdk-pin",
+            "title": "Raise the SDK pin",
+            "instructions": "Update the sdk version in global.json to an SDK of the same supported line, or remove the pin if the repository does not need one.",
+            "targets": "all"
+          },
+          {
+            "id": "align-ci-and-images",
+            "title": "Align CI and container images",
+            "instructions": "Update setup-dotnet versions in CI and the mcr.microsoft.com/dotnet images in Dockerfiles to the new line.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet --list-sdks && dotnet --list-runtimes",
+            "purpose": "Confirm the SDK and runtime in use are the intended supported release."
+          },
+          {
+            "command": "dotnet build && dotnet test",
+            "purpose": "Build and test every project on the new target."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft .NET release metadata",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
+        },
+        {
+          "title": "Microsoft .NET support policy",
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
+        }
+      ],
+      "detector": "dotnet",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "dotnet.runtime.end-of-support-10.0:zero/Zero.csproj:4",
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "title": ".NET 10 reaches end of support on 2028-11-14",
+      "summary": "zero/Zero.csproj targets net10.0. .NET 10 (Long Term Support) is scheduled to reach end of support on 2028-11-14 per the official .NET support policy. Microsoft will stop shipping security and quality fixes for that line after that date.",
+      "severity": "low",
+      "location": {
+        "path": "zero/Zero.csproj",
+        "line": 4
+      },
+      "deadline": "2028-11-14",
+      "migration": {
+        "constraints": [
+          "Move the project files, global.json, CI images, and container base images to the same release line; a mix hides the old runtime.",
+          "Read the breaking-changes list of each release between the old and new line before raising the target.",
+          "This line is still supported today; the rule is a warning ahead of the announced date, so plan the move before it."
+        ],
+        "steps": [
+          {
+            "id": "raise-target-framework",
+            "title": "Raise the target framework",
+            "instructions": "Change the reported TargetFramework (or TargetFrameworks entry) from the 10.0 line to a supported LTS line (see the replacement), for example net10.0.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-sdk-pin",
+            "title": "Raise the SDK pin",
+            "instructions": "Update the sdk version in global.json to an SDK of the same supported line, or remove the pin if the repository does not need one.",
+            "targets": "all"
+          },
+          {
+            "id": "align-ci-and-images",
+            "title": "Align CI and container images",
+            "instructions": "Update setup-dotnet versions in CI and the mcr.microsoft.com/dotnet images in Dockerfiles to the new line.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet --list-sdks && dotnet --list-runtimes",
+            "purpose": "Confirm the SDK and runtime in use are the intended supported release."
+          },
+          {
+            "command": "dotnet build && dotnet test",
+            "purpose": "Build and test every project on the new target."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft .NET release metadata",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
+        },
+        {
+          "title": "Microsoft .NET support policy",
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
+        }
+      ],
+      "detector": "dotnet",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "dotnet.runtime.end-of-support-3.1:positive/app/App.csproj:5",
+      "ruleId": "dotnet.runtime.end-of-support-3.1",
+      "title": ".NET Core 3.1 is no longer supported",
+      "summary": "positive/app/App.csproj targets netcoreapp3.1. .NET Core 3.1 (Long Term Support) reached the end of its support on 2022-12-13. Microsoft no longer ships security or quality fixes for it. The same line applies to the SDK that carries it, so a global.json pinning an SDK 3.1.x is reported too.",
+      "severity": "high",
+      "location": {
+        "path": "positive/app/App.csproj",
+        "line": 5
+      },
+      "replacement": ".NET 10 (LTS), or the newest supported .NET release",
+      "deadline": "2022-12-13",
+      "migration": {
+        "constraints": [
+          "Move the project files, global.json, CI images, and container base images to the same release line; a mix hides the old runtime.",
+          "Read the breaking-changes list of each release between the old and new line before raising the target."
+        ],
+        "steps": [
+          {
+            "id": "raise-target-framework",
+            "title": "Raise the target framework",
+            "instructions": "Change the reported TargetFramework (or TargetFrameworks entry) from the 3.1 line to a supported one, for example net10.0.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-sdk-pin",
+            "title": "Raise the SDK pin",
+            "instructions": "Update the sdk version in global.json to an SDK of the same supported line, or remove the pin if the repository does not need one.",
+            "targets": "all"
+          },
+          {
+            "id": "align-ci-and-images",
+            "title": "Align CI and container images",
+            "instructions": "Update setup-dotnet versions in CI and the mcr.microsoft.com/dotnet images in Dockerfiles to the new line.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet --list-sdks && dotnet --list-runtimes",
+            "purpose": "Confirm the SDK and runtime in use are the intended supported release."
+          },
+          {
+            "command": "dotnet build && dotnet test",
+            "purpose": "Build and test every project on the new target."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft .NET release metadata",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
+        },
+        {
+          "title": "Microsoft .NET support policy",
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
+        }
+      ],
+      "detector": "dotnet",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "dotnet.runtime.end-of-support-3.1:positive/global.json:3",
+      "ruleId": "dotnet.runtime.end-of-support-3.1",
+      "title": ".NET Core 3.1 is no longer supported",
+      "summary": "positive/global.json pins .NET SDK 3.1.426. .NET Core 3.1 (Long Term Support) reached the end of its support on 2022-12-13. Microsoft no longer ships security or quality fixes for it. The same line applies to the SDK that carries it, so a global.json pinning an SDK 3.1.x is reported too.",
+      "severity": "high",
+      "location": {
+        "path": "positive/global.json",
+        "line": 3
+      },
+      "replacement": ".NET 10 (LTS), or the newest supported .NET release",
+      "deadline": "2022-12-13",
+      "migration": {
+        "constraints": [
+          "Move the project files, global.json, CI images, and container base images to the same release line; a mix hides the old runtime.",
+          "Read the breaking-changes list of each release between the old and new line before raising the target."
+        ],
+        "steps": [
+          {
+            "id": "raise-target-framework",
+            "title": "Raise the target framework",
+            "instructions": "Change the reported TargetFramework (or TargetFrameworks entry) from the 3.1 line to a supported one, for example net10.0.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-sdk-pin",
+            "title": "Raise the SDK pin",
+            "instructions": "Update the sdk version in global.json to an SDK of the same supported line, or remove the pin if the repository does not need one.",
+            "targets": "all"
+          },
+          {
+            "id": "align-ci-and-images",
+            "title": "Align CI and container images",
+            "instructions": "Update setup-dotnet versions in CI and the mcr.microsoft.com/dotnet images in Dockerfiles to the new line.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet --list-sdks && dotnet --list-runtimes",
+            "purpose": "Confirm the SDK and runtime in use are the intended supported release."
+          },
+          {
+            "command": "dotnet build && dotnet test",
+            "purpose": "Build and test every project on the new target."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft .NET release metadata",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
+        },
+        {
+          "title": "Microsoft .NET support policy",
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
+        }
+      ],
+      "detector": "dotnet",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "dotnet.runtime.end-of-support-5.0:positive/lib/Win.vbproj:4",
+      "ruleId": "dotnet.runtime.end-of-support-5.0",
+      "title": ".NET 5 is no longer supported",
+      "summary": "positive/lib/Win.vbproj targets net5.0-windows. .NET 5 (Standard Term Support) reached the end of its support on 2022-05-10. Microsoft no longer ships security or quality fixes for it. The same line applies to the SDK that carries it, so a global.json pinning an SDK 5.0.x is reported too.",
+      "severity": "high",
+      "location": {
+        "path": "positive/lib/Win.vbproj",
+        "line": 4
+      },
+      "replacement": ".NET 10 (LTS), or the newest supported .NET release",
+      "deadline": "2022-05-10",
+      "migration": {
+        "constraints": [
+          "Move the project files, global.json, CI images, and container base images to the same release line; a mix hides the old runtime.",
+          "Read the breaking-changes list of each release between the old and new line before raising the target."
+        ],
+        "steps": [
+          {
+            "id": "raise-target-framework",
+            "title": "Raise the target framework",
+            "instructions": "Change the reported TargetFramework (or TargetFrameworks entry) from the 5.0 line to a supported one, for example net10.0.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-sdk-pin",
+            "title": "Raise the SDK pin",
+            "instructions": "Update the sdk version in global.json to an SDK of the same supported line, or remove the pin if the repository does not need one.",
+            "targets": "all"
+          },
+          {
+            "id": "align-ci-and-images",
+            "title": "Align CI and container images",
+            "instructions": "Update setup-dotnet versions in CI and the mcr.microsoft.com/dotnet images in Dockerfiles to the new line.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet --list-sdks && dotnet --list-runtimes",
+            "purpose": "Confirm the SDK and runtime in use are the intended supported release."
+          },
+          {
+            "command": "dotnet build && dotnet test",
+            "purpose": "Build and test every project on the new target."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft .NET release metadata",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
+        },
+        {
+          "title": "Microsoft .NET support policy",
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
+        }
+      ],
+      "detector": "dotnet",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "dotnet.runtime.end-of-support-6.0:positive/central/Directory.Build.props:4",
+      "ruleId": "dotnet.runtime.end-of-support-6.0",
+      "title": ".NET 6 is no longer supported",
+      "summary": "positive/central/Directory.Build.props targets net6.0. .NET 6 (Long Term Support) reached the end of its support on 2024-11-12. Microsoft no longer ships security or quality fixes for it. The same line applies to the SDK that carries it, so a global.json pinning an SDK 6.0.x is reported too.",
+      "severity": "high",
+      "location": {
+        "path": "positive/central/Directory.Build.props",
+        "line": 4
+      },
+      "replacement": ".NET 10 (LTS), or the newest supported .NET release",
+      "deadline": "2024-11-12",
+      "migration": {
+        "constraints": [
+          "Move the project files, global.json, CI images, and container base images to the same release line; a mix hides the old runtime.",
+          "Read the breaking-changes list of each release between the old and new line before raising the target."
+        ],
+        "steps": [
+          {
+            "id": "raise-target-framework",
+            "title": "Raise the target framework",
+            "instructions": "Change the reported TargetFramework (or TargetFrameworks entry) from the 6.0 line to a supported one, for example net10.0.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-sdk-pin",
+            "title": "Raise the SDK pin",
+            "instructions": "Update the sdk version in global.json to an SDK of the same supported line, or remove the pin if the repository does not need one.",
+            "targets": "all"
+          },
+          {
+            "id": "align-ci-and-images",
+            "title": "Align CI and container images",
+            "instructions": "Update setup-dotnet versions in CI and the mcr.microsoft.com/dotnet images in Dockerfiles to the new line.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet --list-sdks && dotnet --list-runtimes",
+            "purpose": "Confirm the SDK and runtime in use are the intended supported release."
+          },
+          {
+            "command": "dotnet build && dotnet test",
+            "purpose": "Build and test every project on the new target."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft .NET release metadata",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
+        },
+        {
+          "title": "Microsoft .NET support policy",
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
+        }
+      ],
+      "detector": "dotnet",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "dotnet.runtime.end-of-support-6.0:positive/lib/Lib.fsproj:4",
+      "ruleId": "dotnet.runtime.end-of-support-6.0",
+      "title": ".NET 6 is no longer supported",
+      "summary": "positive/lib/Lib.fsproj targets net6.0. .NET 6 (Long Term Support) reached the end of its support on 2024-11-12. Microsoft no longer ships security or quality fixes for it. The same line applies to the SDK that carries it, so a global.json pinning an SDK 6.0.x is reported too.",
+      "severity": "high",
+      "location": {
+        "path": "positive/lib/Lib.fsproj",
+        "line": 4
+      },
+      "replacement": ".NET 10 (LTS), or the newest supported .NET release",
+      "deadline": "2024-11-12",
+      "migration": {
+        "constraints": [
+          "Move the project files, global.json, CI images, and container base images to the same release line; a mix hides the old runtime.",
+          "Read the breaking-changes list of each release between the old and new line before raising the target."
+        ],
+        "steps": [
+          {
+            "id": "raise-target-framework",
+            "title": "Raise the target framework",
+            "instructions": "Change the reported TargetFramework (or TargetFrameworks entry) from the 6.0 line to a supported one, for example net10.0.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-sdk-pin",
+            "title": "Raise the SDK pin",
+            "instructions": "Update the sdk version in global.json to an SDK of the same supported line, or remove the pin if the repository does not need one.",
+            "targets": "all"
+          },
+          {
+            "id": "align-ci-and-images",
+            "title": "Align CI and container images",
+            "instructions": "Update setup-dotnet versions in CI and the mcr.microsoft.com/dotnet images in Dockerfiles to the new line.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet --list-sdks && dotnet --list-runtimes",
+            "purpose": "Confirm the SDK and runtime in use are the intended supported release."
+          },
+          {
+            "command": "dotnet build && dotnet test",
+            "purpose": "Build and test every project on the new target."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft .NET release metadata",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
+        },
+        {
+          "title": "Microsoft .NET support policy",
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
+        }
+      ],
+      "detector": "dotnet",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "dotnet.runtime.end-of-support-8.0:positive/lib/Lib.fsproj:4",
+      "ruleId": "dotnet.runtime.end-of-support-8.0",
+      "title": ".NET 8 is no longer supported",
+      "summary": "positive/lib/Lib.fsproj targets net8.0. .NET 8 (Long Term Support) reached the end of its support on 2026-11-10. Microsoft no longer ships security or quality fixes for it. The same line applies to the SDK that carries it, so a global.json pinning an SDK 8.0.x is reported too.",
+      "severity": "high",
+      "location": {
+        "path": "positive/lib/Lib.fsproj",
+        "line": 4
+      },
+      "replacement": ".NET 10 (LTS), or the newest supported .NET release",
+      "deadline": "2026-11-10",
+      "migration": {
+        "constraints": [
+          "Move the project files, global.json, CI images, and container base images to the same release line; a mix hides the old runtime.",
+          "Read the breaking-changes list of each release between the old and new line before raising the target.",
+          "This line is still supported today; the rule is a warning ahead of the announced date, so plan the move before it."
+        ],
+        "steps": [
+          {
+            "id": "raise-target-framework",
+            "title": "Raise the target framework",
+            "instructions": "Change the reported TargetFramework (or TargetFrameworks entry) from the 8.0 line to a line that will still be supported after 2026-11-10, for example net10.0.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-sdk-pin",
+            "title": "Raise the SDK pin",
+            "instructions": "Update the sdk version in global.json to an SDK of the same supported line, or remove the pin if the repository does not need one.",
+            "targets": "all"
+          },
+          {
+            "id": "align-ci-and-images",
+            "title": "Align CI and container images",
+            "instructions": "Update setup-dotnet versions in CI and the mcr.microsoft.com/dotnet images in Dockerfiles to the new line.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet --list-sdks && dotnet --list-runtimes",
+            "purpose": "Confirm the SDK and runtime in use are the intended supported release."
+          },
+          {
+            "command": "dotnet build && dotnet test",
+            "purpose": "Build and test every project on the new target."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Microsoft .NET release metadata",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
+        },
+        {
+          "title": "Microsoft .NET support policy",
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
+        }
+      ],
+      "detector": "dotnet",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    }
+  ],
+  "unclassified": {
+    "count": 4,
+    "references": [
+      {
+        "component": "dotnet",
+        "reference": "$(Tfm)",
+        "reason": "the target framework is an MSBuild property, which Offing does not evaluate",
+        "location": {
+          "path": "negative/Dynamic.csproj",
+          "line": 5
+        },
+        "detector": "dotnet"
+      },
+      {
+        "component": "dotnet",
+        "reference": "net48",
+        "reason": "this is .NET Framework, which follows the Windows lifecycle and is not judged",
+        "location": {
+          "path": "negative/Targets.csproj",
+          "line": 4
+        },
+        "detector": "dotnet"
+      },
+      {
+        "component": "Microsoft.Extensions.Logging",
+        "reference": "5.*",
+        "reason": "the version is an MSBuild property, a floating version, or a range, so Offing does not judge it",
+        "location": {
+          "path": "negative/Dynamic.csproj",
+          "line": 12
+        },
+        "detector": "dotnet"
+      },
+      {
+        "component": "WindowsAzure.Storage",
+        "reference": "$(StorageVersion)",
+        "reason": "the version is an MSBuild property, a floating version, or a range, so Offing does not judge it",
+        "location": {
+          "path": "negative/Dynamic.csproj",
+          "line": 11
+        },
+        "detector": "dotnet"
+      }
+    ]
+  },
+  "diagnostics": [],
+  "data": {
+    "source": "bundled",
+    "version": "0.3.4",
+    "createdAt": null,
+    "reviewedThrough": "2026-12-30",
+    [..],
+    "stale": false
+  },
+  "coverage": {
+    "ecosystems": [
+      "dotnet"
+    ],
+    "filesRead": [
+      "malformed/Broken.csproj",
+      "malformed/Directory.Packages.props",
+      "malformed/global.json",
+      "malformed/packages.lock.json",
+      "negative/Dynamic.csproj",
+      "negative/global.json",
+      "negative/packages.lock.json",
+      "negative/Targets.csproj",
+      "negative/Unrelated.cs",
+      "positive/app/App.csproj",
+      "positive/app/Program.cs",
+      "positive/central/Directory.Build.props",
+      "positive/central/Directory.Packages.props",
+      "positive/global.json",
+      "positive/lib/Lib.fsproj",
+      "positive/lib/Win.vbproj",
+      "positive/lock/packages.lock.json",
+      "README.md",
+      "zero/global.json",
+      "zero/Zero.csproj"
+    ],
+    "unsupportedFiles": [
+      "negative/Dynamic.csproj",
+      "negative/Targets.csproj"
+    ]
+  },
+  "asOf": "2026-12-30",
+  "identity": {
+    "commit": null,
+    "offingVersion": "0.1.9"
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "schemaVersion": "offing.scan.v1",
+  "root": "[CWD]",
+  "scannedAt": "[..]",
+  "findings": [
+    {
+      "id": "npm.package.request.deprecated:tests/fixtures/spdx/input.json#/packages/0",
+      "ruleId": "npm.package.request.deprecated",
+      "title": "request is deprecated",
+      "summary": "The package is fully deprecated and no new changes are expected.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "request package deprecation notice",
+          "url": "https://www.npmjs.com/package/request",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260325022525/https://www.npmjs.com/package/request",
+          "archivedAt": "2026-03-25"
+        }
+      ],
+      "detector": "sbom",
+      "confidence": "exact",
+      "location": {
+        "path": "tests/fixtures/spdx/input.json",
+        "jsonPointer": "/packages/0"
+      },
+      "deadline": "2020-02-11",
+      "replacement": "Native fetch or a maintained HTTP client",
+      "migration": {
+        "constraints": [
+          "Preserve request method, headers, authentication, redirects, timeouts, retries, proxy behavior, streaming, and response/error semantics used by each call site."
+        ],
+        "steps": [
+          {
+            "id": "choose-http-client",
+            "title": "Choose the target HTTP client",
+            "instructions": "Select native fetch or one maintained client whose behavior covers the affected request usages.",
+            "targets": "all"
+          },
+          {
+            "id": "replace-request-calls",
+            "title": "Rewrite request usages",
+            "instructions": "Translate callbacks, options, response handling, errors, and streams at every reported import and call.",
+            "targets": "usages"
+          },
+          {
+            "id": "replace-request-dependency",
+            "title": "Replace the dependency",
+            "instructions": "Remove request from package metadata and add the selected maintained client only if native fetch is insufficient.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm run test --if-present",
+            "purpose": "Run HTTP behavior and repository tests when defined."
+          },
+          {
+            "command": "npm run build --if-present",
+            "purpose": "Verify imports, types, and the build remain valid."
+          }
+        ]
+      },
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "python.package.django-nose.maintenance-only:tests/fixtures/spdx/input.json#/packages/1",
+      "ruleId": "python.package.django-nose.maintenance-only",
+      "title": "django-nose is maintenance-only",
+      "summary": "The package states that it is in maintenance mode and recommends pytest or Django unittest for new projects.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "django-nose project notice",
+          "url": "https://pypi.org/project/django-nose/",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260317091353/https://pypi.org/project/django-nose/",
+          "archivedAt": "2026-03-17"
+        }
+      ],
+      "detector": "sbom",
+      "confidence": "exact",
+      "location": {
+        "path": "tests/fixtures/spdx/input.json",
+        "jsonPointer": "/packages/1"
+      },
+      "replacement": "pytest-django or Django unittest",
+      "migration": {
+        "constraints": [
+          "Preserve Django settings selection, database setup, fixture loading, test labels, and any django-nose plugin behavior."
+        ],
+        "steps": [
+          {
+            "id": "choose-django-runner",
+            "title": "Choose the Django test runner",
+            "instructions": "Select pytest-django or Django's built-in test runner and document the chosen invocation.",
+            "targets": "all"
+          },
+          {
+            "id": "migrate-django-nose-configuration",
+            "title": "Migrate runner configuration",
+            "instructions": "Replace TEST_RUNNER, imports, plugins, and django-nose-specific options at every reported usage.",
+            "targets": "usages"
+          },
+          {
+            "id": "replace-django-nose-dependency",
+            "title": "Replace the dependency",
+            "instructions": "Remove django-nose and add only the target runner and plugins required by the suite.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "python manage.py test",
+            "purpose": "Run Django's configured test suite."
+          },
+          {
+            "command": "python -m pytest",
+            "purpose": "Run the suite through pytest-django when selected."
+          },
+          {
+            "command": "python -m pip check",
+            "purpose": "Check installed dependency compatibility."
+          }
+        ]
+      },
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    }
+  ],
+  "diagnostics": [
+    "Skipped \"infra\" at /packages/6: missing PURL."
+  ],
+  "data": {
+    "source": "bundled",
+    "version": "0.3.4",
+    "createdAt": null,
+    "reviewedThrough": "2026-12-30",
+    [..],
+    "stale": false
+  },
+  "unclassified": {
+    "count": 1,
+    "references": [
+      {
+        "detector": "sbom",
+        "component": "infra",
+        "reference": "/packages/6",
+        "reason": "Missing PURL",
+        "location": {
+          "path": "tests/fixtures/spdx/input.json",
+          "jsonPointer": "/packages/6"
+        }
+      }
+    ]
+  },
+  "coverage": {
+    "ecosystems": [],
+    "filesRead": [
+      "tests/fixtures/spdx/input.json"
+    ],
+    "unsupportedFiles": []
+  },
+  "asOf": "2026-12-30",
+  "identity": {
+    "commit": null,
+    "offingVersion": "0.1.9"
+  }
+}

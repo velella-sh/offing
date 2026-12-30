@@ -1,0 +1,6 @@
+Lifecycle status as of 2024-03-01 UTC (4 observations, built 2024-02-28)
+- "pkg:npm/request@2.88.2": affected, npm.package.request.eol: -1 days left, npm.package.request.deprecated
+- "pkg:github/actions/checkout@4": not-affected
+- "pkg:npm/not-in-registry@1.0.0": no-data
+- "component without PURL" ("/components/3"): no-data
+Cryptographic verification requires an external verifier.

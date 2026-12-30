@@ -1,0 +1,6 @@
+nodejs@24: blocked (1 blockers, 1 warnings, 0 unknown)
+  1 blocker for nodejs@24
+    No recorded dependency path
+      util.isString · first supporting release: unknown
+app.js:4  util.isString  Node.js removed util.isString() (DEP0045 to DEP0058 group, end-of-life since v23.0.0), so calls throw a TypeError.  [rule: nodejs.symbol.util.isstring]
+app.js:5  util.isArray  Node.js deprecates util.isArray() (DEP0044): documentation-only since v4.0.0, runtime warning since v22.0.0.  [rule: nodejs.symbol.util.isarray]

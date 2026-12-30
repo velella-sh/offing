@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "offing.usage.v1",
+  "file": "usage.jsonl",
+  "checks": 1,
+  "byStatus": {
+    "affected": 1,
+    "version-dependent": 0,
+    "not-affected": 0,
+    "no-data": 0
+  },
+  "blocked": [
+    {
+      "purl": "pkg:npm/request",
+      "count": 1,
+      "severity": "medium",
+      "ruleIds": [
+        "npm.package.request.deprecated"
+      ]
+    }
+  ],
+  "skipped": 1,
+  "firstAt": "[..]",
+  "lastAt": "[..]"
+}

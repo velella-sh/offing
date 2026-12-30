@@ -1,0 +1,81 @@
+Detected: GitHub Actions; no agent hosts
+Would create .github/workflows/offing.yml; it scans pull requests and pushes to main.
+
+--- a/.github/workflows/offing.yml
++++ b/.github/workflows/offing.yml
+@@ -1,1 +1,37 @@
++# Copy this file and offing.properties.json into workflow-templates/ in the
++# organization's .github repository to offer Offing in the New workflow gallery.
++# For one repository, copy it to .github/workflows/offing.yml.
++
++name: Offing
++
++on:
++  pull_request:
++  push:
++    branches: [main]
++  schedule:
++    - cron: "0 4 * * 1"
++  workflow_dispatch:
++    inputs:
++      image:
++        description: Image archive under the repository or image:<ref> from Docker to scan instead of the checkout
++        type: string
++        default: ""
++
++permissions:
++  contents: read
++
++jobs:
++  lifecycle:
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
++        with:
++          persist-credentials: false
++      - uses: velella-sh/offing@v0.1.9
++        with:
++          baseline: .offing-baseline.json
++          fail-on-severity: high
++          fail-on-eol: "true"
++          # To also fail on deadlines within 30 days, add {"action": {"fail-within": 30}} to .offing.json.
++          image: ${{ github.event.inputs.image }}
+ 
+Would create .git/hooks/pre-push; it blocks a push at high or above.
+
+--- a/.git/hooks/pre-push
++++ b/.git/hooks/pre-push
+@@ -1,1 +1,14 @@
++#!/bin/sh
++
++# >>> offing pre-push >>>
++# Managed by `offing init --hooks`. Bypass once with `git push --no-verify` or `OFFING_SKIP=1 git push`.
++if [ -z "$OFFING_SKIP" ]; then
++  npx --no-install offing scan . --fail-on high --format compact
++  offing_status=$?
++  if [ "$offing_status" -eq 1 ]; then
++    echo "Offing found a lifecycle risk at or above \"high\". Push blocked; bypass with --no-verify or OFFING_SKIP=1." >&2
++    exit 1
++  fi
++fi
++# <<< offing pre-push <<<
+ 
+Bypass it once with `git push --no-verify` or `OFFING_SKIP=1 git push`.
+Would create AGENTS.md.
+
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,1 +1,12 @@
++<!-- offing:begin -->
++<!-- This section is maintained by `offing init --agents`. Edit around it, not inside it. -->
++## Offing dependency check
++
++Before you add a new package, runtime, or GitHub Action to this project, or pick one to replace another, check it with Ebb.
++
++- Run `npx @velella/ebb check <purl>` with a Package URL, for example `pkg:npm/request@2.88.2`, `pkg:pypi/nose@1.3.7`, or `pkg:github/actions/checkout@v4`. With Ebb's MCP server, call its `check` tool.
++- If it reports the package as affected, prefer the replacement it names and tell the user why, citing the evidence links it returns.
++- Give the version you intend to use. No data means Ebb has no rule for that package; it is not a claim that the package is safe.
++- Do not use this check for security vulnerability audits or for routine upgrades of dependencies the project already uses.
++<!-- offing:end -->
+ 
+Dry run: nothing was written.

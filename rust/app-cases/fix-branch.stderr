@@ -1,0 +1,8 @@
+warning: .github/workflows/test.yml:9: The runtime is not a literal end-of-life version at the finding.
+Committed 2 files on branch offing/fix (7f5bb0f). Nothing was pushed; undo with: git branch -D offing/fix
+Re-scan: 2 resolved, 1 remaining, 0 new.
+Verify the migration yourself; Offing did not run these:
+  git diff --check  # Validate the edited workflow diff.
+  node --version  # Confirm the active Node.js runtime is supported.
+  npm run test --if-present  # Run the repository test suite on the target runtime when defined.
+  npm run build --if-present  # Verify the project builds on the target runtime.

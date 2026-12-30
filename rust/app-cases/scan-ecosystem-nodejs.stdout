@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "offing.scan.v1",
+  "root": "[CWD]/tests/fixtures/nodejs",
+  "scannedAt": "[..]",
+  "findings": [],
+  "unclassified": {
+    "count": 0,
+    "references": []
+  },
+  "diagnostics": [],
+  "data": {
+    "source": "bundled",
+    "version": "0.3.4",
+    "createdAt": null,
+    "reviewedThrough": "2026-12-30",
+    [..],
+    "stale": false
+  },
+  "coverage": {
+    "ecosystems": [
+      "npm"
+    ],
+    "filesRead": [
+      "engines/negative/package.json",
+      "engines/negative/packages/range/package.json",
+      "engines/negative/packages/supported/package.json",
+      "engines/positive/package.json"
+    ],
+    "unsupportedFiles": []
+  },
+  "asOf": "2026-12-30",
+  "identity": {
+    "commit": null,
+    "offingVersion": "0.1.9"
+  }
+}

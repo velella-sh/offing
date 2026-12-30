@@ -1,0 +1,3 @@
+Failed npm.package.request.deprecated (@velella/ebb/registry/npm.json)
+  match: missing fixture: tests/fixtures/npm.package.request.deprecated/match is not a directory. Create both tests/fixtures/npm.package.request.deprecated/match and clean; see docs/RULES.md.
+  clean: missing fixture: tests/fixtures/npm.package.request.deprecated/clean is not a directory. Create both tests/fixtures/npm.package.request.deprecated/match and clean; see docs/RULES.md.

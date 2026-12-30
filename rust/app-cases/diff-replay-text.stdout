@@ -1,0 +1,16 @@
+# Offing policy replay
+
+Today's pinned policy and Ebb data applied to historical code.
+Evaluation: [..] · Offing 0.1.9 · Ebb 0.3.4
+
+| Policy | Would block |
+| --- | ---: |
+| observe | 0/1 |
+| protect-high | 1/1 |
+| enforce | 1/1 |
+
+Evaluated: 1 · Unknown: 1 · Excluded: 0 · No data: 0
+Unsupported: 0 · Errors: 0 · Pending: 0 · Stop: complete
+Scans: 1 · Cache hits: 0 · [..] · [..]
+
+Suggested mode: observe. Review incomplete coverage before enabling a blocking policy.

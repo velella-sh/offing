@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "offing.fix.v1",
+  "patches": [
+    {
+      "path": "input.js",
+      "diff": "--- a/input.js\n+++ b/input.js\n@@ -1,7 +1,7 @@\n const { SlowBuffer } = require(\"buffer\");\n \n-const sized = new Buffer(8);\n-const copied = Buffer(\"hello\");\n-const encoded = new Buffer(\"aGVsbG8=\", \"base64\");\n-const fromArray = new Buffer([1, 2, 3]);\n-const slow = new SlowBuffer(16);\n+const sized = Buffer.alloc(8);\n+const copied = Buffer.from(\"hello\");\n+const encoded = Buffer.from(\"aGVsbG8=\", \"base64\");\n+const fromArray = Buffer.from([1, 2, 3]);\n+const slow = Buffer.allocUnsafeSlow(16);",
+      "fixer": "node-buffer"
+    }
+  ],
+  "refusals": []
+}

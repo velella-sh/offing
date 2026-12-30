@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "offing.upgrade.v1",
+  "target": {
+    "runtime": "python",
+    "version": "3.14"
+  },
+  "verdict": "blocked",
+  "analyzers": [
+    "poetry-lock"
+  ],
+  "issues": [
+    {
+      "analyzer": "poetry-lock",
+      "level": "blocker",
+      "subject": "numpy@1.24.0",
+      "path": "poetry.lock",
+      "line": 6,
+      "reason": "numpy@1.24.0 declares python-versions \">=3.8,<3.12\", which excludes Python 3.14.",
+      "evidence": {
+        "kind": "lockfile",
+        "value": "python-versions: >=3.8,<3.12"
+      },
+      "chain": [
+        "numpy@1.24.0"
+      ]
+    }
+  ]
+}

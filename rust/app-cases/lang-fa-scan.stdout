@@ -1,0 +1,33 @@
+2 ریسک چرخهٔ عمر پیدا شد. فوری‌ترین‌ها:
+  HIGH request is deprecated (package.json:5)
+  HIGH Node.js 20 is end-of-life (.nvmrc:1)
+گام بعد: `offing init --personal` را اجرا کنید تا هر مخزن پیش از push بررسی شود.
+
+اسکن Offing
+مخزن: [CWD]/examples/forecast/node-before
+یافته‌ها: 2
+داده: bundled 0.3.4، شواهد تا [..] — Ebb: https://github.com/velella-sh/ebb
+
+HIGH request is deprecated
+package.json:5
+اطمینان: range
+request is declared in dependencies as 2.88.2; resolved: not found in a supported lockfile. The package is fully deprecated and no new changes are expected.
+جایگزین: Native fetch or a maintained HTTP client
+مهلت: 2020-02-11
+هشدارهای امنیتی: GHSA-p8p7-x288-28g6
+اثر: low (2 استفاده در 1 فایل)
+برآورد کار: 1.5 تا 6 ساعت، به احتمال زیاد 3
+  دلیل: 2 affected files; 1 breaking API at 2 call sites; no codemod; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+استفاده: status.cjs:1 — import request
+استفاده: status.cjs:3 — call request
+منبع: https://www.npmjs.com/package/request
+
+HIGH Node.js 20 is end-of-life
+.nvmrc:1
+اطمینان: exact
+pinned runtime 20 includes Node.js 20. Node.js 20 no longer receives security or bug fixes.
+جایگزین: Node.js 22 LTS or later
+مهلت: 2026-04-30
+برآورد کار: 0.5 تا 2.5 ساعت، به احتمال زیاد 1
+  دلیل: 1 affected file; 0 breaking APIs at 0 call sites; a codemod covers this rule and may still refuse a site; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+منبع: https://raw.githubusercontent.com/nodejs/Release/main/schedule.json

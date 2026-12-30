@@ -1,0 +1,38 @@
+flowchart TD
+  chain0["ghcr.io/acme/base#58;3 (.devcontainer/devcontainer.json#58;4)"]
+  chain0_0["IMAGE ghcr.io/acme/base#58;3 (.devcontainer/devcontainer.json#58;4) [no-data, No reviewed lifecycle rule covers this release line.#59; build#58; .github/workflows/base.yml#58;8]"]
+  chain0 --> chain0_0
+  chain0_1["FROM debian#58;buster (images/base.Dockerfile#58;1) [end-of-life, 2026-08-31]"]
+  chain0_0 --> chain0_1
+  chain1["app.Dockerfile#58;0 (app.Dockerfile#58;1)"]
+  chain1_0["FROM ghcr.io/acme/base#58;3 (app.Dockerfile#58;1) [no-data, No reviewed lifecycle rule covers this release line.#59; build#58; .github/workflows/base.yml#58;8]"]
+  chain1 --> chain1_0
+  chain1_1["FROM debian#58;buster (images/base.Dockerfile#58;1) [end-of-life, 2026-08-31]"]
+  chain1_0 --> chain1_1
+  chain2["${IMAGE} (compose.yaml#58;3)"]
+  chain2_0["IMAGE ${IMAGE} (compose.yaml#58;3) [unknown, A build argument or variable has no usable literal default.]"]
+  chain2 --> chain2_0
+  chain3["node@sha256#58;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (compose.yaml#58;5)"]
+  chain3_0["IMAGE node@sha256#58;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (compose.yaml#58;5) [unknown, Add the release tag next to the digest to identify the release line.]"]
+  chain3 --> chain3_0
+  chain4["node#58;18@sha256#58;bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb (compose.yaml#58;7)"]
+  chain4_0["IMAGE node#58;18@sha256#58;bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb (compose.yaml#58;7) [end-of-life, 2026-04-30#59; base OS#58; no-data]"]
+  chain4 --> chain4_0
+  chain5["Dockerfile#58;final (Dockerfile#58;6)"]
+  chain5_0["FROM empty (Dockerfile#58;6) [not-applicable]"]
+  chain5 --> chain5_0
+  chain5_1["FROM scratch (Dockerfile#58;5) [not-applicable]"]
+  chain5_0 --> chain5_1
+  chain5_2["COPY 0 (Dockerfile#58;7) [not-applicable]"]
+  chain5_0 --> chain5_2
+  chain5_3["COPY build (Dockerfile#58;8) [not-applicable]"]
+  chain5_0 --> chain5_3
+  chain5_4["FROM ${BASE} → node#58;18 (Dockerfile#58;3) [end-of-life, 2026-04-30#59; base OS#58; no-data]"]
+  chain5_2 --> chain5_4
+  chain5_3 --> chain5_4
+  chain6["ghcr.io/acme/base#58;3 (images/base.Dockerfile#58;1)"]
+  chain6_0["FROM debian#58;buster (images/base.Dockerfile#58;1) [end-of-life, 2026-08-31]"]
+  chain6 --> chain6_0
+  chain7["images/base.Dockerfile#58;other (images/base.Dockerfile#58;3)"]
+  chain7_0["FROM scratch (images/base.Dockerfile#58;3) [not-applicable]"]
+  chain7 --> chain7_0

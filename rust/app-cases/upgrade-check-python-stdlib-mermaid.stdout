@@ -1,0 +1,5 @@
+flowchart TD
+  target["2 blockers for python@3.14"]
+  target --> root0["No recorded dependency path"]
+  root0 --> root0blocker0["cgi · first supporting release#58; unknown"]
+  root0 --> root0blocker1["telnetlib · first supporting release#58; unknown"]

@@ -1,0 +1,2 @@
+php@8.4: blocked (1 blockers, 0 warnings, 0 unknown)
+composer.lock:9  acme/http-client@2.1.0  acme/http-client@2.1.0 requires php ^7.4, which excludes PHP 8.4.  [lockfile: require.php: ^7.4]

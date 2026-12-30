@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "offing.ci-decision.v1",
+  "policy": {
+    "id": "protect",
+    "mode": "protect",
+    "threshold": "high"
+  },
+  "status": "error",
+  "exitCode": 5,
+  "reason": "full-scan-with-base",
+  "findings": {
+    "introduced": [],
+    "existing": [],
+    "resolved": []
+  },
+  "event": {
+    "provider": "generic",
+    "event": "explicit",
+    "comparison": "unavailable",
+    "baseSource": "none",
+    "headSource": "explicit",
+    "forcePush": null
+  }
+}

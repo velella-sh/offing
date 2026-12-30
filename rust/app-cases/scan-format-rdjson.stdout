@@ -1,0 +1,88 @@
+{
+  "source": {
+    "name": "Offing",
+    "url": "https://github.com/velella-sh/offing"
+  },
+  "diagnostics": [
+    {
+      "message": "actions/checkout@v4: Releases 4.0.0 to 4.4.0 of actions/checkout run on Node.js 20. GitHub removed Node.js 20 from Actions runners on 2026-09-23.",
+      "location": {
+        "path": ".github/workflows/ci.yml",
+        "range": {
+          "start": {
+            "line": 9
+          }
+        }
+      },
+      "severity": "ERROR",
+      "code": {
+        "value": "github-actions.checkout.node20",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/"
+      }
+    },
+    {
+      "message": "compatibility range >=18 includes Node.js 18. Node.js 18 no longer receives security or bug fixes.",
+      "location": {
+        "path": "package.json",
+        "range": {
+          "start": {
+            "line": 5
+          }
+        }
+      },
+      "severity": "WARNING",
+      "code": {
+        "value": "nodejs.runtime.eol-18",
+        "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+      }
+    },
+    {
+      "message": "compatibility range >=18 includes Node.js 19. Node.js 19 no longer receives security or bug fixes.",
+      "location": {
+        "path": "package.json",
+        "range": {
+          "start": {
+            "line": 5
+          }
+        }
+      },
+      "severity": "WARNING",
+      "code": {
+        "value": "nodejs.runtime.eol-19",
+        "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+      }
+    },
+    {
+      "message": "compatibility range >=18 includes Node.js 20. Node.js 20 no longer receives security or bug fixes.",
+      "location": {
+        "path": "package.json",
+        "range": {
+          "start": {
+            "line": 5
+          }
+        }
+      },
+      "severity": "WARNING",
+      "code": {
+        "value": "nodejs.runtime.eol-20",
+        "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+      }
+    },
+    {
+      "message": "request is declared in dependencies as 2.88.2; resolved: not found in a supported lockfile. The package is fully deprecated and no new changes are expected.",
+      "location": {
+        "path": "package.json",
+        "range": {
+          "start": {
+            "line": 8
+          }
+        }
+      },
+      "severity": "ERROR",
+      "code": {
+        "value": "npm.package.request.deprecated",
+        "url": "https://www.npmjs.com/package/request"
+      }
+    }
+  ]
+}

@@ -1,0 +1,495 @@
+{
+  "schemaVersion": "offing.scan.v1",
+  "root": "[CWD]/tests/fixtures/deno",
+  "scannedAt": "[..]",
+  "findings": [
+    {
+      "id": "deno.bun.runtime.eol-0.x:bun-1/bunfig.toml:1",
+      "ruleId": "deno.bun.runtime.eol-0.x",
+      "title": "Bun 0.x pre-release is end-of-life",
+      "summary": "bun-1/bunfig.toml pins Bun 0.8.0. Bun 0.x pre-release versions are obsolete and end-of-life following the Bun 1.0.0 release.",
+      "severity": "high",
+      "location": {
+        "path": "bun-1/bunfig.toml",
+        "line": 1
+      },
+      "replacement": "Bun 1.4.5 or the current stable release",
+      "deadline": "2023-09-08",
+      "migration": {
+        "constraints": [
+          "Use the current stable Bun release."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-bun-runtime",
+            "title": "Upgrade Bun runtime",
+            "instructions": "Update the project’s Bun version pin and CI to the current stable Bun release.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "bun --version",
+            "purpose": "Confirm active Bun runtime version."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Bun 1.0.0 Release",
+          "url": "https://github.com/oven-sh/bun/releases/tag/bun-v1.0.0",
+          "accessedAt": "2026-12-03",
+          "archiveUrl": "https://web.archive.org/web/20260727060947/https://github.com/oven-sh/bun/releases/tag/bun-v1.0.0",
+          "archivedAt": "2026-07-27"
+        },
+        {
+          "title": "Bun v1.4.5 security release",
+          "url": "https://bun.com/blog/release-notes/bun-v1.4.5",
+          "accessedAt": "2026-12-03",
+          "archiveUrl": "https://web.archive.org/web/20261119095030/https://bun.com/blog/release-notes/bun-v1.4.5",
+          "archivedAt": "2026-11-19"
+        }
+      ],
+      "detector": "deno",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "deno.bun.runtime.eol-0.x:tool-versions/.tool-versions:4",
+      "ruleId": "deno.bun.runtime.eol-0.x",
+      "title": "Bun 0.x pre-release is end-of-life",
+      "summary": "tool-versions/.tool-versions pins Bun 0.8.1. Bun 0.x pre-release versions are obsolete and end-of-life following the Bun 1.0.0 release.",
+      "severity": "high",
+      "location": {
+        "path": "tool-versions/.tool-versions",
+        "line": 4
+      },
+      "replacement": "Bun 1.4.5 or the current stable release",
+      "deadline": "2023-09-08",
+      "migration": {
+        "constraints": [
+          "Use the current stable Bun release."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-bun-runtime",
+            "title": "Upgrade Bun runtime",
+            "instructions": "Update the project’s Bun version pin and CI to the current stable Bun release.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "bun --version",
+            "purpose": "Confirm active Bun runtime version."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Bun 1.0.0 Release",
+          "url": "https://github.com/oven-sh/bun/releases/tag/bun-v1.0.0",
+          "accessedAt": "2026-12-03",
+          "archiveUrl": "https://web.archive.org/web/20260727060947/https://github.com/oven-sh/bun/releases/tag/bun-v1.0.0",
+          "archivedAt": "2026-07-27"
+        },
+        {
+          "title": "Bun v1.4.5 security release",
+          "url": "https://bun.com/blog/release-notes/bun-v1.4.5",
+          "accessedAt": "2026-12-03",
+          "archiveUrl": "https://web.archive.org/web/20261119095030/https://bun.com/blog/release-notes/bun-v1.4.5",
+          "archivedAt": "2026-11-19"
+        }
+      ],
+      "detector": "deno",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "deno.bun.runtime.eol-1.0:bun-1/.bun-version:1",
+      "ruleId": "deno.bun.runtime.eol-1.0",
+      "title": "Bun 1.0.x is end-of-life",
+      "summary": "bun-1/.bun-version pins Bun 1.0.0. Bun 1.0.x was superseded by Bun 1.1.0 and is end-of-life.",
+      "severity": "high",
+      "location": {
+        "path": "bun-1/.bun-version",
+        "line": 1
+      },
+      "replacement": "Bun 1.4.5 or the current stable release",
+      "deadline": "2024-04-01",
+      "migration": {
+        "constraints": [
+          "Use the current stable Bun release."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-bun-runtime",
+            "title": "Upgrade Bun runtime",
+            "instructions": "Update the project’s Bun version pin and CI to the current stable Bun release.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "bun --version",
+            "purpose": "Confirm active Bun runtime version."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Bun 1.1.0 Release",
+          "url": "https://github.com/oven-sh/bun/releases/tag/bun-v1.1.0",
+          "accessedAt": "2026-12-03",
+          "archiveUrl": "https://web.archive.org/web/20260530224847/https://github.com/oven-sh/bun/releases/tag/bun-v1.1.0",
+          "archivedAt": "2026-05-30"
+        },
+        {
+          "title": "Bun v1.4.5 security release",
+          "url": "https://bun.com/blog/release-notes/bun-v1.4.5",
+          "accessedAt": "2026-12-03",
+          "archiveUrl": "https://web.archive.org/web/20261119095030/https://bun.com/blog/release-notes/bun-v1.4.5",
+          "archivedAt": "2026-11-19"
+        }
+      ],
+      "detector": "deno",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "deno.bun.runtime.eol-1.0:tool-versions/.tool-versions:4",
+      "ruleId": "deno.bun.runtime.eol-1.0",
+      "title": "Bun 1.0.x is end-of-life",
+      "summary": "tool-versions/.tool-versions pins Bun 1.0.29. Bun 1.0.x was superseded by Bun 1.1.0 and is end-of-life.",
+      "severity": "high",
+      "location": {
+        "path": "tool-versions/.tool-versions",
+        "line": 4
+      },
+      "replacement": "Bun 1.4.5 or the current stable release",
+      "deadline": "2024-04-01",
+      "migration": {
+        "constraints": [
+          "Use the current stable Bun release."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-bun-runtime",
+            "title": "Upgrade Bun runtime",
+            "instructions": "Update the project’s Bun version pin and CI to the current stable Bun release.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "bun --version",
+            "purpose": "Confirm active Bun runtime version."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Bun 1.1.0 Release",
+          "url": "https://github.com/oven-sh/bun/releases/tag/bun-v1.1.0",
+          "accessedAt": "2026-12-03",
+          "archiveUrl": "https://web.archive.org/web/20260530224847/https://github.com/oven-sh/bun/releases/tag/bun-v1.1.0",
+          "archivedAt": "2026-05-30"
+        },
+        {
+          "title": "Bun v1.4.5 security release",
+          "url": "https://bun.com/blog/release-notes/bun-v1.4.5",
+          "accessedAt": "2026-12-03",
+          "archiveUrl": "https://web.archive.org/web/20261119095030/https://bun.com/blog/release-notes/bun-v1.4.5",
+          "archivedAt": "2026-11-19"
+        }
+      ],
+      "detector": "deno",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "deno.runtime.eol-1.x:deno-1/deno.json:2",
+      "ruleId": "deno.runtime.eol-1.x",
+      "title": "Deno 1.x is end-of-life",
+      "summary": "deno-1/deno.json pins Deno 1.38.0. Deno 1.x was superseded by Deno 2.0 (released October 2024). Deno 1.x is end-of-life and no longer receives feature updates or bug fixes.",
+      "severity": "high",
+      "location": {
+        "path": "deno-1/deno.json",
+        "line": 2
+      },
+      "replacement": "Deno 2.0 or later",
+      "deadline": "2024-10-09",
+      "migration": {
+        "constraints": [
+          "Upgrade to Deno 2.0 or later while verifying compatibility with Deno 2 breaking changes."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-deno-runtime",
+            "title": "Upgrade Deno runtime",
+            "instructions": "Update the Deno version pin in deno.json, deno.jsonc, or environment setup to Deno 2.0 or later.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "deno --version",
+            "purpose": "Confirm active Deno runtime version."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Deno 2.0.0 Release",
+          "url": "https://github.com/denoland/deno/releases/tag/v2.0.0",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261010082941/https://github.com/denoland/deno/releases/tag/v2.0.0",
+          "archivedAt": "2026-10-10"
+        },
+        {
+          "title": "Deno release channels and LTS maintenance",
+          "url": "https://docs.deno.com/runtime/fundamentals/stability_and_releases/",
+          "accessedAt": "2026-11-28"
+        }
+      ],
+      "detector": "deno",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "deno.runtime.eol-1.x:tool-versions/.tool-versions:3",
+      "ruleId": "deno.runtime.eol-1.x",
+      "title": "Deno 1.x is end-of-life",
+      "summary": "tool-versions/.tool-versions pins Deno 1.46.2. Deno 1.x was superseded by Deno 2.0 (released October 2024). Deno 1.x is end-of-life and no longer receives feature updates or bug fixes.",
+      "severity": "high",
+      "location": {
+        "path": "tool-versions/.tool-versions",
+        "line": 3
+      },
+      "replacement": "Deno 2.0 or later",
+      "deadline": "2024-10-09",
+      "migration": {
+        "constraints": [
+          "Upgrade to Deno 2.0 or later while verifying compatibility with Deno 2 breaking changes."
+        ],
+        "steps": [
+          {
+            "id": "upgrade-deno-runtime",
+            "title": "Upgrade Deno runtime",
+            "instructions": "Update the Deno version pin in deno.json, deno.jsonc, or environment setup to Deno 2.0 or later.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "deno --version",
+            "purpose": "Confirm active Deno runtime version."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Deno 2.0.0 Release",
+          "url": "https://github.com/denoland/deno/releases/tag/v2.0.0",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261010082941/https://github.com/denoland/deno/releases/tag/v2.0.0",
+          "archivedAt": "2026-10-10"
+        },
+        {
+          "title": "Deno release channels and LTS maintenance",
+          "url": "https://docs.deno.com/runtime/fundamentals/stability_and_releases/",
+          "accessedAt": "2026-11-28"
+        }
+      ],
+      "detector": "deno",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    }
+  ],
+  "unclassified": {
+    "count": 0,
+    "references": []
+  },
+  "diagnostics": [],
+  "data": {
+    "source": "bundled",
+    "version": "0.3.4",
+    "createdAt": null,
+    "reviewedThrough": "2026-12-30",
+    [..],
+    "stale": false
+  },
+  "coverage": {
+    "ecosystems": [
+      "deno"
+    ],
+    "filesRead": [
+      "bun-1/.bun-version",
+      "bun-1/bunfig.toml",
+      "deno-1/deno.json",
+      "malformed/bunfig.toml",
+      "malformed/deno.json",
+      "malformed/README.md",
+      "negative/.bun-version",
+      "negative/.tool-versions",
+      "negative/bunfig.toml",
+      "negative/deno.json",
+      "README.md",
+      "tool-versions/.tool-versions",
+      "zero/.bun-version",
+      "zero/.tool-versions",
+      "zero/deno.json",
+      "zero/README.md"
+    ],
+    "unsupportedFiles": []
+  },
+  "asOf": "2026-12-30",
+  "identity": {
+    "commit": null,
+    "offingVersion": "0.1.9"
+  }
+}

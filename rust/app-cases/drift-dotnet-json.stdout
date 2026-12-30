@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "offing.drift.v1",
+  "runtimes": [
+    {
+      "runtime": "dotnet",
+      "pins": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "line": 10,
+          "source": "actions/setup-dotnet dotnet-version",
+          "raw": "8.0.x",
+          "kind": "pin",
+          "group": ".github/workflows/ci.yml:job:build",
+          "release": "8.0"
+        },
+        {
+          "path": "App/App.csproj",
+          "line": 3,
+          "source": "TargetFrameworks",
+          "raw": "net10.0",
+          "kind": "pin",
+          "group": "TargetFrameworks:App/App.csproj:3",
+          "release": "10.0"
+        },
+        {
+          "path": "App/App.csproj",
+          "line": 3,
+          "source": "TargetFrameworks",
+          "raw": "net9.0",
+          "kind": "pin",
+          "group": "TargetFrameworks:App/App.csproj:3",
+          "release": "9.0"
+        },
+        {
+          "path": "Dockerfile",
+          "line": 1,
+          "source": "Dockerfile FROM",
+          "raw": "mcr.microsoft.com/dotnet/sdk:10.0",
+          "kind": "pin",
+          "release": "10.0"
+        },
+        {
+          "path": "Dockerfile",
+          "line": 2,
+          "source": "Dockerfile FROM",
+          "raw": "mcr.microsoft.com/dotnet/aspnet:8.0",
+          "kind": "pin",
+          "release": "8.0"
+        },
+        {
+          "path": "global.json",
+          "line": 3,
+          "source": "global.json sdk.version",
+          "raw": "10.0.100",
+          "kind": "pin",
+          "release": "10.0"
+        }
+      ],
+      "releases": [
+        "8.0",
+        "9.0",
+        "10.0"
+      ],
+      "floorConflicts": [],
+      "drifted": true
+    }
+  ]
+}

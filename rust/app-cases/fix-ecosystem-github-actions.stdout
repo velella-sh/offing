@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "offing.fix.v1",
+  "patches": [
+    {
+      "path": ".github/workflows/matrix-node.yml",
+      "diff": "--- a/.github/workflows/matrix-node.yml\n+++ b/.github/workflows/matrix-node.yml\n@@ -18,5 +18,5 @@\n     strategy:\n       matrix:\n-        node: [14, 24]\n+        node: [24]\n     steps:\n       - uses: actions/setup-node@v6",
+      "fixer": "github-actions-uses"
+    }
+  ],
+  "refusals": [
+    {
+      "fixer": "github-actions-uses",
+      "findingId": "nodejs.runtime.legacy:.github/workflows/matrix-node.yml:9",
+      "ruleId": "nodejs.runtime.legacy",
+      "path": ".github/workflows/matrix-node.yml",
+      "line": 9,
+      "reason": "The runtime matrix is not a single-line literal list."
+    },
+    {
+      "fixer": "github-actions-uses",
+      "findingId": "nodejs.runtime.eol-24:.github/workflows/matrix-node.yml:10",
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/matrix-node.yml",
+      "line": 10,
+      "reason": "The runtime is not a literal end-of-life version at the finding."
+    },
+    {
+      "fixer": "github-actions-uses",
+      "findingId": "nodejs.runtime.eol-20:.github/workflows/matrix-node.yml:11",
+      "ruleId": "nodejs.runtime.eol-20",
+      "path": ".github/workflows/matrix-node.yml",
+      "line": 11,
+      "reason": "The runtime matrix is not a single-line literal list."
+    }
+  ]
+}

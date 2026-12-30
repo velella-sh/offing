@@ -1,0 +1,16 @@
+Created the My lang detector skeleton:
+  src/detectors/my-lang.ts
+  src/detectors/my-lang/parse.ts
+  tests/my-lang-detector.test.ts
+  tests/my-lang-parse.test.ts
+  tests/fixtures/my-lang/README.md
+  tests/fixtures/my-lang/zero/README.md
+  tests/fixtures/my-lang/malformed/README.md
+  docs/detectors/my-lang.md
+
+Next:
+  1. Register the detector: in src/detectors/index.ts import { myLangDetector } from "./my-lang.js" and add it to builtInDetectors.
+  2. Teach src/detectors/my-lang/parse.ts to read the declarations and match them in src/detectors/my-lang.ts.
+  3. Add the rules to registry/my-lang.json in Ebb (https://github.com/velella-sh/ebb, docs/RULES.md there), then update @velella/ebb here.
+  4. Add fixtures for each rule with offing new-fixtures <my-lang>.<component>.<event>, then follow its next steps.
+  5. Add fixtures and expected findings to tests/my-lang-detector.test.ts, then run npm run check.

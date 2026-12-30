@@ -1,0 +1,12 @@
+# Offing answer check
+
+1 checked, 1 with findings, 1 skipped, 0 with errors · Ebb 0.3.4
+
+## Block 1 · Line 3 · package.json
+
+- Line 4 · finding
+  - Line 4 · request is deprecated (high, npm.package.request.deprecated) · <https://www.npmjs.com/package/request> · Replacement Native fetch or a maintained HTTP client
+
+## Block 2 · Line 9
+
+- Line 10 · unsupported · unsupported-command

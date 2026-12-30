@@ -1,0 +1,6 @@
+scan: turn 0; budget used 0 turns, 0 tokens, 0 cents, 0 ms; tests pending.
+stopped: turn 0; budget used 0 turns, 0 tokens, 0 cents, 0 ms; tests pending.
+Replay stopped (container-tests-unavailable) in [..]/checkout.
+Branch: offing/autopilot/[..]
+Run record: [..]/autopilot-run.v1.json
+After review, remove the worktree, then use git branch -D offing/autopilot/[..] to discard the branch.

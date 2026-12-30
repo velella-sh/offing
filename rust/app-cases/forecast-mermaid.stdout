@@ -1,0 +1,27 @@
+```mermaid
+gantt
+    title Offing support windows
+    dateFormat YYYY-MM-DD
+    axisFormat %Y-%m
+    todayMarker off
+
+    section github-actions
+    GitHub Actions runner ubuntu-22.04 is scheduled for removal :bar0, 2026-12-30, 2027-04-17
+    GitHub Actions runner ubuntu-22.04-arm is scheduled for removal :bar1, 2026-12-30, 2027-04-17
+    GitHub Actions runner macos-15 is scheduled for removal :bar2, 2026-12-30, 2027-11-29
+    GitHub Actions runner macos-15-intel is scheduled for removal :bar3, 2026-12-30, 2027-11-29
+    GitHub Actions runner macos-15-large is scheduled for removal :bar4, 2026-12-30, 2027-11-29
+    GitHub Actions runner macos-15-xlarge is scheduled for removal :bar5, 2026-12-30, 2027-11-29
+
+    section nodejs
+    Node.js 22 reaches end-of-life on 2027-04-30 :bar6, 2026-12-30, 2027-04-30
+
+    section npm
+    @angular/core v21 reaches end of life on 2027-06-30 :bar7, 2026-12-30, 2027-06-30
+
+    section python
+    Python 3.11 reaches end-of-life in October 2027 :bar8, 2026-12-30, 2027-10-31
+
+    section today
+    today 2026-12-30 : milestone, marker, 2026-12-30, 0d
+```

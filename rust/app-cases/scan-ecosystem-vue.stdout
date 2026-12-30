@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "offing.scan.v1",
+  "root": "[CWD]/tests/fixtures/vue",
+  "scannedAt": "[..]",
+  "findings": [],
+  "unclassified": {
+    "count": 0,
+    "references": []
+  },
+  "diagnostics": [],
+  "data": {
+    "source": "bundled",
+    "version": "0.3.4",
+    "createdAt": null,
+    "reviewedThrough": "2026-12-30",
+    [..],
+    "stale": false
+  },
+  "coverage": {
+    "ecosystems": [
+      "npm",
+      "serverless"
+    ],
+    "filesRead": [
+      "negative/package.json",
+      "negative/src/main.js",
+      "positive/package-lock.json",
+      "positive/package.json",
+      "positive/src/main.js",
+      "zero/package-lock.json",
+      "zero/package.json",
+      "zero/src/main.js"
+    ],
+    "unsupportedFiles": []
+  },
+  "asOf": "2026-12-30",
+  "identity": {
+    "commit": null,
+    "offingVersion": "0.1.9"
+  }
+}

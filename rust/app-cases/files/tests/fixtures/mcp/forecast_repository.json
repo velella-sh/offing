@@ -1,0 +1,120 @@
+{
+  "request": {
+    "name": "forecast_repository",
+    "arguments": {
+      "repository_path": "<repository>",
+      "as_of": "2025-09-01"
+    }
+  },
+  "response": {
+    "schemaVersion": "ebb.forecast.v1",
+    "root": "<repository>",
+    "today": "2025-09-01",
+    "until": "2026-09-01",
+    "months": 12,
+    "buckets": [
+      {
+        "from": 0,
+        "to": 3,
+        "until": "2025-12-01",
+        "label": "0-3 months",
+        "total": 27,
+        "affecting": 0,
+        "events": []
+      },
+      {
+        "from": 3,
+        "to": 6,
+        "until": "2026-03-01",
+        "label": "3-6 months",
+        "total": 7,
+        "affecting": 0,
+        "events": []
+      },
+      {
+        "from": 6,
+        "to": 12,
+        "until": "2026-09-01",
+        "label": "6-12 months",
+        "total": 23,
+        "affecting": 1,
+        "events": [
+          {
+            "date": "2026-04-30",
+            "ruleId": "nodejs.runtime.eol-20",
+            "ecosystem": "nodejs",
+            "title": "Node.js 20 is end-of-life",
+            "severity": "high",
+            "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+            "findings": [
+              {
+                "id": "nodejs.runtime.eol-20:.github/workflows/ci.yml:7",
+                "path": ".github/workflows/ci.yml",
+                "line": 7
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "month": "2025-09",
+        "events": [
+          {
+            "date": "2025-09-02",
+            "ruleId": "npm.framework.electron.electron.35.support",
+            "ecosystem": "npm",
+            "title": "electron 35 upstream support ended",
+            "severity": "high",
+            "source": "https://releases.electronjs.org/schedule",
+            "findings": []
+          },
+          {
+            "date": "2025-09-08",
+            "ruleId": "npm.package.aws-sdk.end-of-support-2",
+            "ecosystem": "npm",
+            "title": "AWS SDK for JavaScript v2 end of support",
+            "severity": "high",
+            "source": "https://raw.githubusercontent.com/aws/aws-sdk-js/master/README.md",
+            "findings": []
+          },
+          {
+            "date": "2025-09-15",
+            "ruleId": "python.package.pyinj.archived",
+            "ecosystem": "python",
+            "title": "pyinj is archived on PyPI",
+            "severity": "medium",
+            "source": "https://pypi.org/project/pyinj/",
+            "findings": []
+          }
+        ]
+      }
+    ],
+    "affecting": 1,
+    "total": 57,
+    "noData": [],
+    "more": {
+      "truncated": true,
+      "hint": "The complete forecast: offing forecast <path> --months <n> --as-of <date> --json.",
+      "omitted": [
+        {
+          "path": "groups",
+          "shown": 1,
+          "total": 12
+        },
+        {
+          "path": "groups[].events",
+          "shown": 3,
+          "total": 57
+        },
+        {
+          "path": "groups[].events[].findings",
+          "shown": 0,
+          "total": 1
+        }
+      ],
+      "estimatedTokens": 947
+    }
+  }
+}

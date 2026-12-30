@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "offing.actions-lockfile-scan.v1",
+  "network": "none",
+  "lockfile": "parsed",
+  "pins": [
+    {
+      "identity": "actions/checkout",
+      "ref": "v4.2.2",
+      "commit": "11bd71901bbe5b1630ceea73d27597364c9af683",
+      "coverage": "locked",
+      "path": ".github/workflows/ci.yml",
+      "line": 7,
+      "edge": "direct"
+    }
+  ]
+}

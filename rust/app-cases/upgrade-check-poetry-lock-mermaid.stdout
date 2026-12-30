@@ -1,0 +1,4 @@
+flowchart TD
+  target["1 blocker for python@3.14"]
+  target --> root0["numpy@1.24.0 (1 blocker)"]
+  root0 --> root0blocker0["numpy@1.24.0 · first supporting release#58; 1.13.0"]

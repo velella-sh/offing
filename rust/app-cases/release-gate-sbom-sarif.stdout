@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Offing",
+          "version": "0.1.9",
+          "informationUri": "https://github.com/velella-sh/offing",
+          "rules": [
+            {
+              "id": "container.alpine.eol-3.20-and-older",
+              "name": "container.alpine.eol-3.20-and-older",
+              "shortDescription": {
+                "text": "Lifecycle deadline"
+              },
+              "help": {
+                "text": "Lifecycle deadline\n\nDeadline: 2025-05-09\n\nSources:\n- Lifecycle evidence: https://alpinelinux.org/releases/\n- Lifecycle evidence: https://github.com/docker-library/official-images/blob/master/library/alpine",
+                "markdown": "**Lifecycle deadline**\n\n**Deadline:** 2025-05-09\n\n**Sources**\n\n- [Lifecycle evidence](https://alpinelinux.org/releases/)\n- [Lifecycle evidence](https://github.com/docker-library/official-images/blob/master/library/alpine)"
+              },
+              "helpUri": "https://alpinelinux.org/releases/",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "lifecycle",
+                  "release-gate"
+                ],
+                "security-severity": "7.0",
+                "offingLifecycle": {
+                  "severity": "high",
+                  "endOfLifeDate": "2025-05-09",
+                  "source": "https://alpinelinux.org/releases/"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "offing-release-gate/"
+      },
+      "properties": {
+        "offingSarifProfile": "offing.sarif.v1",
+        "offingReleaseGate": {
+          "schemaVersion": "offing.release-gate.v1",
+          "asOf": "2026-12-30",
+          "supportUntil": "2027-01-29",
+          "noData": "warn",
+          "decisions": [
+            {
+              "input": {
+                "kind": "sbom",
+                "target": "tests/fixtures/release-gate/blocked.cdx.json"
+              },
+              "verdict": "block",
+              "reasons": [
+                {
+                  "component": "pkg:docker/library/alpine@3.18",
+                  "location": {
+                    "path": "tests/fixtures/release-gate/blocked.cdx.json",
+                    "jsonPointer": "/components/0"
+                  },
+                  "code": "lifecycle",
+                  "outcome": "block",
+                  "ruleId": "container.alpine.eol-3.20-and-older",
+                  "deadline": "2025-05-09",
+                  "daysLeft": -600,
+                  "sources": [
+                    "https://alpinelinux.org/releases/",
+                    "https://github.com/docker-library/official-images/blob/master/library/alpine"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "container.alpine.eol-3.20-and-older",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "pkg:docker/library/alpine@3.18 at tests/fixtures/release-gate/blocked.cdx.json: container.alpine.eol-3.20-and-older ends 2025-05-09 (-600 days left)"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/components/0"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/release-gate/blocked.cdx.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "offingFindingId/v1": "container.alpine.eol-3.20-and-older:tests/fixtures/release-gate/blocked.cdx.json:0"
+          },
+          "properties": {
+            "confidence": "exact",
+            "security-severity": "7.0",
+            "offingLifecycle": {
+              "severity": "high",
+              "endOfLifeDate": "2025-05-09",
+              "source": "https://alpinelinux.org/releases/"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

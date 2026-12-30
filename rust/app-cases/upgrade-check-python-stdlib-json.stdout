@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "offing.upgrade.v1",
+  "target": {
+    "runtime": "python",
+    "version": "3.14"
+  },
+  "verdict": "blocked",
+  "analyzers": [
+    "python-stdlib"
+  ],
+  "issues": [
+    {
+      "analyzer": "python-stdlib",
+      "level": "blocker",
+      "subject": "cgi",
+      "path": "app.py",
+      "line": 3,
+      "reason": "Python 3.13 removed the cgi module (PEP 594), so importing it raises ModuleNotFoundError.",
+      "evidence": {
+        "kind": "rule",
+        "value": "python.module.cgi.removed"
+      }
+    },
+    {
+      "analyzer": "python-stdlib",
+      "level": "blocker",
+      "subject": "telnetlib",
+      "path": "app.py",
+      "line": 5,
+      "reason": "Python 3.13 removed the telnetlib module (PEP 594), so importing it raises ModuleNotFoundError.",
+      "evidence": {
+        "kind": "rule",
+        "value": "python.module.telnetlib.removed"
+      }
+    }
+  ]
+}

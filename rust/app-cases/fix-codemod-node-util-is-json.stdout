@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "offing.fix.v1",
+  "patches": [
+    {
+      "path": "input.js",
+      "diff": "--- a/input.js\n+++ b/input.js\n@@ -3,7 +3,7 @@\n const value = load();\n \n-const array = util.isArray(value);\n-const date = util.isDate(value);\n-const object = util.isObject(value);\n-const missing = util.isNullOrUndefined(value);\n-const primitive = util.isPrimitive(value);\n+const array = Array.isArray(value);\n+const date = util.types.isDate(value);\n+const object = value !== null && typeof value === \"object\";\n+const missing = value == null;\n+const primitive = value === null || (typeof value !== \"object\" && typeof value !== \"function\");",
+      "fixer": "node-util-is"
+    }
+  ],
+  "refusals": []
+}

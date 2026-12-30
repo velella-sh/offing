@@ -1,0 +1,9 @@
+Offing — inteligência de obsolescência que prioriza o local
+
+Uso:
+  offing scan [path]   # encontra o que chega ao fim da vida útil
+  offing fix [path] --dry-run   # pré-visualiza as correções
+  offing guard npm install <package>   # bloqueia um pacote descontinuado antes da instalação
+
+  offing --help --all   # lista todos os comandos e opções
+  offing --version

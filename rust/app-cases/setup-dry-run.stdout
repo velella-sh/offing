@@ -1,0 +1,2 @@
+No agent host configuration found (looked for Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, Kilo Code, Windsurf, Cline, and Aider).
+Run `offing init --agents` to add the section to AGENTS.md or CLAUDE.md.

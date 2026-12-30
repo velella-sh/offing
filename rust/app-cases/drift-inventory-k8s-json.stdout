@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "offing.production-drift.v1",
+  "services": [
+    {
+      "service": "shop/Deployment/private",
+      "subject": "pkg:generic/kubernetes/apps/Deployment",
+      "status": "unknown",
+      "code": null,
+      "running": null,
+      "gap": null,
+      "evidence": [],
+      "inventory": {
+        "file": "tests/fixtures/prod-drift/k8s/inventory.json",
+        "pointer": "/items/1/apiVersion",
+        "importer": "k8s-workloads"
+      },
+      "lifecycle": {
+        "status": "not-affected",
+        "rules": []
+      },
+      "reason": "The export names no image version Offing reads for this workload."
+    },
+    {
+      "service": "shop/Deployment/web",
+      "subject": "library/node",
+      "status": "behind",
+      "code": "22",
+      "running": "16.20.2",
+      "gap": {
+        "unit": "major",
+        "distance": 6
+      },
+      "evidence": [
+        {
+          "path": "deploy.yaml",
+          "line": 1,
+          "source": "Kubernetes manifest image"
+        }
+      ],
+      "inventory": {
+        "file": "tests/fixtures/prod-drift/k8s/inventory.json",
+        "pointer": "/items/0/spec/template/spec/containers/0/image",
+        "importer": "k8s-workloads"
+      },
+      "lifecycle": {
+        "status": "version-dependent",
+        "rules": [
+          "container.node.eol-21-and-older",
+          "container.node.eol-22-and-older"
+        ]
+      }
+    }
+  ],
+  "unrecognized": []
+}

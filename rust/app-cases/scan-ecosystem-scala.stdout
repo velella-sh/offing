@@ -1,0 +1,316 @@
+{
+  "schemaVersion": "offing.scan.v1",
+  "root": "[CWD]/tests/fixtures/scala",
+  "scannedAt": "[..]",
+  "findings": [
+    {
+      "id": "scala.runtime.eol-2.11:positive/.scala-version:1",
+      "ruleId": "scala.runtime.eol-2.11",
+      "title": "Scala 2.11 reached end of life",
+      "summary": "positive/.scala-version pins Scala 2.11.12. The Scala project's development guarantees page states that Scala 2.11 reached end-of-life in 2016. It remains available in some contexts, but it is no longer maintained.",
+      "severity": "high",
+      "location": {
+        "path": "positive/.scala-version",
+        "line": 1
+      },
+      "replacement": "Scala 2.13 or Scala 3",
+      "migration": {
+        "constraints": [
+          "Keep .scala-version, build.sbt scalaVersion, CI setup-java / setup-scala versions, and container images on one supported Scala release line.",
+          "Confirm libraryDependencies cross-build or resolve on the target Scala and re-resolve with sbt after changing the runtime."
+        ],
+        "steps": [
+          {
+            "id": "update-scala-declaration",
+            "title": "Raise the Scala version",
+            "instructions": "Change the reported declaration from Scala 2.11 to a supported release (see the replacement), using the project's existing version manager or sbt setting.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-scala-surfaces",
+            "title": "Align other Scala version surfaces",
+            "instructions": "Update .scala-version, build.sbt scalaVersion, CI matrices, and Dockerfile Scala images so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "scala -version",
+            "purpose": "Confirm the active Scala runtime is the intended release."
+          },
+          {
+            "command": "sbt -Dsbt.supershell=false compile",
+            "purpose": "Compile the project on the new Scala."
+          },
+          {
+            "command": "sbt -Dsbt.supershell=false test",
+            "purpose": "Run the sbt test suite on the new Scala."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Scala development guarantees",
+          "url": "https://www.scala-lang.org/development/",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260810141406/https://www.scala-lang.org/development/",
+          "archivedAt": "2026-08-10"
+        },
+        {
+          "title": "Scala 2 maintenance plans",
+          "url": "https://www.scala-lang.org/blog/2024/12/16/scala-2-maintenance.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260411175050/https://www.scala-lang.org/blog/2024/12/16/scala-2-maintenance.html",
+          "archivedAt": "2026-04-11"
+        }
+      ],
+      "detector": "scala",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "scala.runtime.eol-2.11:positive/build.sbt:7",
+      "ruleId": "scala.runtime.eol-2.11",
+      "title": "Scala 2.11 reached end of life",
+      "summary": "positive/build.sbt declares Scala 2.11.12. The Scala project's development guarantees page states that Scala 2.11 reached end-of-life in 2016. It remains available in some contexts, but it is no longer maintained.",
+      "severity": "high",
+      "location": {
+        "path": "positive/build.sbt",
+        "line": 7
+      },
+      "replacement": "Scala 2.13 or Scala 3",
+      "migration": {
+        "constraints": [
+          "Keep .scala-version, build.sbt scalaVersion, CI setup-java / setup-scala versions, and container images on one supported Scala release line.",
+          "Confirm libraryDependencies cross-build or resolve on the target Scala and re-resolve with sbt after changing the runtime."
+        ],
+        "steps": [
+          {
+            "id": "update-scala-declaration",
+            "title": "Raise the Scala version",
+            "instructions": "Change the reported declaration from Scala 2.11 to a supported release (see the replacement), using the project's existing version manager or sbt setting.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-scala-surfaces",
+            "title": "Align other Scala version surfaces",
+            "instructions": "Update .scala-version, build.sbt scalaVersion, CI matrices, and Dockerfile Scala images so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "scala -version",
+            "purpose": "Confirm the active Scala runtime is the intended release."
+          },
+          {
+            "command": "sbt -Dsbt.supershell=false compile",
+            "purpose": "Compile the project on the new Scala."
+          },
+          {
+            "command": "sbt -Dsbt.supershell=false test",
+            "purpose": "Run the sbt test suite on the new Scala."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Scala development guarantees",
+          "url": "https://www.scala-lang.org/development/",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260810141406/https://www.scala-lang.org/development/",
+          "archivedAt": "2026-08-10"
+        },
+        {
+          "title": "Scala 2 maintenance plans",
+          "url": "https://www.scala-lang.org/blog/2024/12/16/scala-2-maintenance.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260411175050/https://www.scala-lang.org/blog/2024/12/16/scala-2-maintenance.html",
+          "archivedAt": "2026-04-11"
+        }
+      ],
+      "detector": "scala",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "scala.sbt.eol-0.13:positive/project/build.properties:1",
+      "ruleId": "scala.sbt.eol-0.13",
+      "title": "sbt 0.13 reached end of life",
+      "summary": "positive/project/build.properties pins sbt 0.13.18. The sbt download page lists the 0.13.x series as end of life on 2018-11-30 after five years. The final release in that line is 0.13.18.",
+      "severity": "high",
+      "location": {
+        "path": "positive/project/build.properties",
+        "line": 1
+      },
+      "replacement": "sbt 1.x or sbt 2.x",
+      "deadline": "2018-11-30",
+      "migration": {
+        "constraints": [
+          "Keep project/build.properties sbt.version, the installed sbt launcher, and CI sbt setup on one supported sbt major.",
+          "Migrate build definitions away from 0.13-only syntax before raising sbt.version; see the migration guide."
+        ],
+        "steps": [
+          {
+            "id": "update-sbt-declaration",
+            "title": "Raise the sbt version",
+            "instructions": "Change project/build.properties sbt.version from 0.13.x to a supported release (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "migrate-sbt-build",
+            "title": "Migrate the build definition",
+            "instructions": "Apply the sbt 0.13 → 1.x migration guide for operators, Build.scala layouts, and plugins, then re-resolve plugins.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "sbt -Dsbt.supershell=false sbtVersion",
+            "purpose": "Confirm the active sbt version is the intended release."
+          },
+          {
+            "command": "sbt -Dsbt.supershell=false compile",
+            "purpose": "Compile the project on the new sbt."
+          },
+          {
+            "command": "sbt -Dsbt.supershell=false test",
+            "purpose": "Run the sbt test suite on the new sbt."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "sbt download — release timeline",
+          "url": "https://www.scala-sbt.org/download/",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261104002001/https://www.scala-sbt.org/download/",
+          "archivedAt": "2026-11-04"
+        },
+        {
+          "title": "Migrating from sbt 0.13.x",
+          "url": "https://www.scala-sbt.org/1.x/docs/Migrating-from-sbt-013x.html",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20260715224856/https://www.scala-sbt.org/1.x/docs/Migrating-from-sbt-013x.html",
+          "archivedAt": "2026-07-15"
+        }
+      ],
+      "detector": "scala",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    }
+  ],
+  "unclassified": {
+    "count": 0,
+    "references": []
+  },
+  "diagnostics": [],
+  "data": {
+    "source": "bundled",
+    "version": "0.3.4",
+    "createdAt": null,
+    "reviewedThrough": "2026-12-30",
+    [..],
+    "stale": false
+  },
+  "coverage": {
+    "ecosystems": [
+      "scala"
+    ],
+    "filesRead": [
+      "malformed/.scala-version",
+      "malformed/build.sbt",
+      "malformed/project/build.properties",
+      "malformed/README.md",
+      "negative/.scala-version",
+      "negative/build.sbt",
+      "negative/project/build.properties",
+      "positive/.scala-version",
+      "positive/build.sbt",
+      "positive/project/build.properties",
+      "README.md",
+      "zero/.scala-version",
+      "zero/build.sbt",
+      "zero/project/build.properties",
+      "zero/README.md"
+    ],
+    "unsupportedFiles": []
+  },
+  "asOf": "2026-12-30",
+  "identity": {
+    "commit": null,
+    "offingVersion": "0.1.9"
+  }
+}

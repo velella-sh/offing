@@ -1,0 +1,9 @@
+Offing — local-first deprecation intelligence
+
+Usage:
+  offing scan [path]   # find what reaches end of life
+  offing fix [path] --dry-run   # preview the fixes
+  offing guard npm install <package>   # stop a deprecated package before it is installed
+
+  offing --help --all   # list every command and flag
+  offing --version

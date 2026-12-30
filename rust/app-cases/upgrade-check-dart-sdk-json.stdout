@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "offing.upgrade.v1",
+  "target": {
+    "runtime": "dart",
+    "version": "3.9"
+  },
+  "verdict": "ready",
+  "analyzers": [
+    "dart-sdk"
+  ],
+  "issues": []
+}

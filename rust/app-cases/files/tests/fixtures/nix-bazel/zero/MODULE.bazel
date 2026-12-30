@@ -1,0 +1,2 @@
+# bazel_compatibility = ["<5.0.0"]
+module(name = "demo", bazel_compatibility = [">=7.0.0"])

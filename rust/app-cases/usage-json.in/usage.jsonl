@@ -1,0 +1,2 @@
+{"at":"2026-12-30T00:00:00.000Z","purl":"pkg:npm/request","version":"2.88.2","status":"affected","severity":"medium","ruleIds":["npm.package.request.deprecated"]}
+not json

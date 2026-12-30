@@ -1,0 +1,98 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  ],
+  "predicateType": "https://velella.sh/offing/attestation/v1/",
+  "predicate": {
+    [..],
+    "offingVersion": "0.1.9",
+    "ebb": {
+      "version": "0.3.4",
+      "digest": "sha256:106bba2c022fe3087545005489f978e77b7f7004c6ed5dd64ce4fef5aaaaa3e8"
+    },
+    "input": "scan",
+    "components": [
+      {
+        "purl": "pkg:github/actions/checkout",
+        "location": ".github/workflows/ci.yml",
+        "status": "affected",
+        "rules": [
+          {
+            "ruleId": "github-actions.checkout.node20",
+            "event": "end-of-support",
+            "sources": [
+              "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+              "https://github.com/actions/checkout#checkout-v5",
+              "https://raw.githubusercontent.com/actions/checkout/v4.0.0/action.yml",
+              "https://raw.githubusercontent.com/actions/checkout/v4/action.yml",
+              "https://raw.githubusercontent.com/actions/checkout/v5.0.0/action.yml"
+            ],
+            "date": "2026-09-23",
+            [..],
+            "replacement": "actions/checkout@v5 or later"
+          }
+        ]
+      },
+      {
+        "purl": "pkg:github/nodejs/node",
+        "location": "package.json",
+        "status": "affected",
+        "rules": [
+          {
+            "ruleId": "nodejs.runtime.eol-18",
+            "event": "end-of-life",
+            "sources": [
+              "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+            ],
+            "date": "2025-04-30",
+            [..],
+            "replacement": "Node.js 22 LTS or later"
+          },
+          {
+            "ruleId": "nodejs.runtime.eol-19",
+            "event": "end-of-life",
+            "sources": [
+              "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+            ],
+            "date": "2023-06-01",
+            [..],
+            "replacement": "Node.js 22 LTS or later"
+          },
+          {
+            "ruleId": "nodejs.runtime.eol-20",
+            "event": "end-of-life",
+            "sources": [
+              "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+            ],
+            "date": "2026-04-30",
+            [..],
+            "replacement": "Node.js 22 LTS or later"
+          }
+        ]
+      },
+      {
+        "purl": "pkg:npm/request",
+        "location": "package.json",
+        "status": "affected",
+        "rules": [
+          {
+            "ruleId": "npm.package.request.deprecated",
+            "event": "deprecated",
+            "sources": [
+              "https://www.npmjs.com/package/request"
+            ],
+            "date": "2020-02-11",
+            [..],
+            "replacement": "Native fetch or a maintained HTTP client"
+          }
+        ]
+      }
+    ],
+    "noData": []
+  }
+}

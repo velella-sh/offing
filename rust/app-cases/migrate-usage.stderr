@@ -1,0 +1,4 @@
+Use --agent to name the command to run or select --driver.
+  offing migrate <finding-id> [path] --driver <name> [--replay <recording>] [--timeout-ms <n>]
+  offing migrate <finding-id> [path] --agent <command> [--timeout-ms <n>]
+  offing migrate --from-refusals [path] --agent <command> [--timeout-ms <n>]

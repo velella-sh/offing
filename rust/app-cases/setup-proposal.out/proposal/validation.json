@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "offing.adoption-proposal.v1",
+  "provenance": {
+    "base": "a9d24072bbc3190130caf84867afe3ea4bafb07e",
+    "engineVersion": "0.1.9",
+    "ebbDataVersion": "0.3.4"
+  },
+  "status": "ready",
+  "verification": "static",
+  "checks": [
+    "yaml",
+    "pinned-refs",
+    "permissions",
+    "apply",
+    "rollback"
+  ],
+  "policy": {
+    "mode": "observe",
+    "outcome": "report-only"
+  },
+  "commandsExecuted": 0,
+  "nativeExecution": "unverified",
+  "remotePullRequests": "unknown"
+}

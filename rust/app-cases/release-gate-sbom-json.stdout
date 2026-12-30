@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "offing.release-gate.v1",
+  "asOf": "2026-12-30",
+  "supportUntil": "2027-01-29",
+  "noData": "warn",
+  "decisions": [
+    {
+      "input": {
+        "kind": "sbom",
+        "target": "tests/fixtures/release-gate/blocked.cdx.json"
+      },
+      "verdict": "block",
+      "reasons": [
+        {
+          "component": "pkg:docker/library/alpine@3.18",
+          "location": {
+            "path": "tests/fixtures/release-gate/blocked.cdx.json",
+            "jsonPointer": "/components/0"
+          },
+          "code": "lifecycle",
+          "outcome": "block",
+          "ruleId": "container.alpine.eol-3.20-and-older",
+          "deadline": "2025-05-09",
+          "daysLeft": -600,
+          "sources": [
+            "https://alpinelinux.org/releases/",
+            "https://github.com/docker-library/official-images/blob/master/library/alpine"
+          ]
+        }
+      ]
+    }
+  ]
+}

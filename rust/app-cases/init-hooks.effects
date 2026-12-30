@@ -1,0 +1,19 @@
+db
+HEAD main
+refs/heads/main a9d24072bbc3190130caf84867afe3ea4bafb07e
+refs/tags/clean 2ba7f483aca230c9fb338e94eedcf4653ecdd13a
+hook pre-push
+#!/bin/sh
+
+# >>> offing pre-push >>>
+# Managed by `offing init --hooks`. Bypass once with `git push --no-verify` or `OFFING_SKIP=1 git push`.
+if [ -z "$OFFING_SKIP" ]; then
+  npx --no-install offing scan . --fail-on high --format compact
+  offing_status=$?
+  if [ "$offing_status" -eq 1 ]; then
+    echo "Offing found a lifecycle risk at or above \"high\". Push blocked; bypass with --no-verify or OFFING_SKIP=1." >&2
+    exit 1
+  fi
+fi
+# <<< offing pre-push <<<
+

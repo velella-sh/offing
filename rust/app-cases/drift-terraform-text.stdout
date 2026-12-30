@@ -1,0 +1,9 @@
+terraform
+  .github/workflows/ci.yml:10  hashicorp/setup-terraform terraform_version  1.16.0  (pin, 1.16)
+  .terraform-version:1  .terraform-version  1.16.0  (pin, 1.16)
+  Dockerfile:1  Dockerfile FROM  1.17.0  (pin, 1.17)
+  main.tf:2  terraform required_version  >= 1.16.0  (floor, 1.16)
+  modules/network/.terraform-version:1  .terraform-version  1.17.0  (pin, 1.17)
+  modules/network/main.tf:2  terraform required_version  >= 1.17.0  (floor, 1.17)
+  releases: 1.16, 1.17
+  DRIFT

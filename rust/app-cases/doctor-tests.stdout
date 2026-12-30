@@ -1,0 +1,28 @@
+Offing doctor
+Repository: [CWD]/repo
+Environment: local on linux
+Status: ready-with-warnings
+
+[PASS] runtime: Node.js 24.24.0 satisfies >=22.
+The current runtime can execute this Offing installation.
+
+[PASS] package: The Offing package and CLI entry point are present.
+CLI entry: dist/src/cli.js
+
+[PASS] mcp: The local MCP stdio server is available.
+MCP entry: dist/src/cli.js; no network listener or credentials are required.
+
+[PASS] skill: The portable Offing Agent Skill is available.
+The skill has valid frontmatter and can be copied or linked into a compatible host.
+
+[WARN] plugin: Shared plugin prerequisites are ready; host-specific plugins remain experimental.
+The MCP server and portable skill are available, but no stable host plugin is bundled yet.
+Next: Use the CLI, MCP server, or portable skill until a host-specific plugin is published.
+
+[PASS] ci: Local execution detected; no CI workspace variables are required.
+Use offing doctor inside CI to validate runner-specific variables.
+
+Test and build plan (no project commands were run)
+  Point doctor --tests at a directory with a supported project manifest.
+
+Privacy: no repository data was uploaded and no configuration was changed.

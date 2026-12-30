@@ -1,0 +1,30 @@
+ghcr.io/acme/base:3 (.devcontainer/devcontainer.json:4)
+  └─ IMAGE ghcr.io/acme/base:3 (.devcontainer/devcontainer.json:4) [no-data, No reviewed lifecycle rule covers this release line.; build: .github/workflows/base.yml:8]
+     └─ FROM debian:buster (images/base.Dockerfile:1) [end-of-life, 2026-08-31]
+
+app.Dockerfile:0 (app.Dockerfile:1)
+  └─ FROM ghcr.io/acme/base:3 (app.Dockerfile:1) [no-data, No reviewed lifecycle rule covers this release line.; build: .github/workflows/base.yml:8]
+     └─ FROM debian:buster (images/base.Dockerfile:1) [end-of-life, 2026-08-31]
+
+${IMAGE} (compose.yaml:3)
+  └─ IMAGE ${IMAGE} (compose.yaml:3) [unknown, A build argument or variable has no usable literal default.]
+
+node@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (compose.yaml:5)
+  └─ IMAGE node@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (compose.yaml:5) [unknown, Add the release tag next to the digest to identify the release line.]
+
+node:18@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb (compose.yaml:7)
+  └─ IMAGE node:18@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb (compose.yaml:7) [end-of-life, 2026-04-30; base OS: no-data]
+
+Dockerfile:final (Dockerfile:6)
+  └─ FROM empty (Dockerfile:6) [not-applicable]
+     └─ FROM scratch (Dockerfile:5) [not-applicable]
+     └─ COPY 0 (Dockerfile:7) [not-applicable]
+        └─ FROM ${BASE} → node:18 (Dockerfile:3) [end-of-life, 2026-04-30; base OS: no-data]
+     └─ COPY build (Dockerfile:8) [not-applicable]
+        ↳ FROM ${BASE} → node:18 (Dockerfile:3) (shared stage)
+
+ghcr.io/acme/base:3 (images/base.Dockerfile:1)
+  └─ FROM debian:buster (images/base.Dockerfile:1) [end-of-life, 2026-08-31]
+
+images/base.Dockerfile:other (images/base.Dockerfile:3)
+  └─ FROM scratch (images/base.Dockerfile:3) [not-applicable]

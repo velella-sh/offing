@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "offing.drift.v1",
+  "runtimes": [
+    {
+      "runtime": "rust",
+      "pins": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "line": 8,
+          "source": "dtolnay/rust-toolchain ref",
+          "raw": "1.79.0",
+          "kind": "pin",
+          "release": "1.79"
+        },
+        {
+          "path": ".tool-versions",
+          "line": 1,
+          "source": ".tool-versions",
+          "raw": "1.79.0",
+          "kind": "pin",
+          "release": "1.79"
+        },
+        {
+          "path": "Cargo.toml",
+          "line": 4,
+          "source": "Cargo.toml rust-version",
+          "raw": "1.75",
+          "kind": "floor",
+          "release": "1.75"
+        },
+        {
+          "path": "Dockerfile",
+          "line": 1,
+          "source": "Dockerfile FROM",
+          "raw": "1.75.0-slim-bookworm",
+          "kind": "pin",
+          "release": "1.75"
+        },
+        {
+          "path": "rust-toolchain.toml",
+          "line": 2,
+          "source": "rust-toolchain.toml channel",
+          "raw": "1.79.0",
+          "kind": "pin",
+          "release": "1.79"
+        }
+      ],
+      "releases": [
+        "1.75",
+        "1.79"
+      ],
+      "floorConflicts": [],
+      "drifted": true
+    }
+  ]
+}

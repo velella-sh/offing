@@ -1,0 +1,9 @@
+dotnet
+  .github/workflows/ci.yml:10  actions/setup-dotnet dotnet-version  8.0.x  (pin, 8.0)
+  App/App.csproj:3  TargetFrameworks  net10.0  (pin, 10.0)
+  App/App.csproj:3  TargetFrameworks  net9.0  (pin, 9.0)
+  Dockerfile:1  Dockerfile FROM  mcr.microsoft.com/dotnet/sdk:10.0  (pin, 10.0)
+  Dockerfile:2  Dockerfile FROM  mcr.microsoft.com/dotnet/aspnet:8.0  (pin, 8.0)
+  global.json:3  global.json sdk.version  10.0.100  (pin, 10.0)
+  releases: 8.0, 9.0, 10.0
+  DRIFT

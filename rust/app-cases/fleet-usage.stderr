@@ -1,0 +1,1 @@
+Usage: offing fleet <organization|group> [--gitlab] [--json | --html]

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "offing.watch-board.v1",
+  "projects": 1,
+  "rows": [
+    {
+      "rank": 1,
+      "project": "examples/demo",
+      "name": "demo",
+      "score": 14,
+      "bySeverity": {
+        "info": 0,
+        "low": 0,
+        "medium": 3,
+        "high": 2,
+        "critical": 0
+      },
+      "nextDeadline": "2020-02-11",
+      "trend": "same",
+      "trendArrow": "●"
+    }
+  ],
+  "failed": []
+}

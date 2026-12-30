@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "offing.ci-decision.v1",
+  "policy": {
+    "id": "enforce",
+    "mode": "enforce"
+  },
+  "status": "policy-fail",
+  "exitCode": 1,
+  "reason": "enforce-violation",
+  "context": {
+    "scope": {
+      "base": "2ba7f483aca230c9fb338e94eedcf4653ecdd13a",
+      "head": "a9d24072bbc3190130caf84867afe3ea4bafb07e"
+    },
+    "provenance": {
+      "evaluatedAt": "[..]",
+      "engineVersion": "0.1.9",
+      "ebbDataVersion": "0.3.4"
+    }
+  },
+  "findings": {
+    "introduced": [
+      "a992a99e6b787638a6d1b5eba8d1f4f726cc2ae00d77ceae1d056ecb33eb6295",
+      "d2908e508820c4bf10321d6f585643336ef4d024ddecf2615b7fb0af2dc61075",
+      "375658f1a782b481ec36ae095f8c0fbb148f3c28aa3d033af04c2fe986272f7e",
+      "2baf39c6a574b713db9e58a868c86069fb69f7bd1817381e4bdae5aa057ab3ff"
+    ],
+    "existing": [
+      "ba06316ea55623b0eb5a5ea312ced581a8e04ea159ededdfc8ba4479835efe90"
+    ],
+    "resolved": [
+      "4e899307c6bd17611da5a4f500be955c2cdd24b29e8ace7a73f786f3b4be87b0"
+    ]
+  },
+  "event": {
+    "provider": "generic",
+    "event": "explicit",
+    "comparison": "commit-pair",
+    "baseSource": "explicit",
+    "headSource": "explicit",
+    "forcePush": null,
+    "head": "a9d24072bbc3190130caf84867afe3ea4bafb07e"
+  },
+  "coverage": {
+    "ecosystems": [
+      "github-actions",
+      "npm"
+    ],
+    "filesRead": [
+      ".github/workflows/build.yml",
+      ".github/workflows/test.yml",
+      ".nvmrc",
+      "README.md",
+      "forecast-after.txt",
+      "forecast-before.txt",
+      "package.json",
+      "status.cjs"
+    ],
+    "unsupportedFiles": [],
+    "truncated": false
+  },
+  "provenance": {
+    "evaluatedAt": "[..]",
+    "engineVersion": "0.1.9",
+    "ebbDataVersion": "0.3.4"
+  },
+  "policyDigest": "55fced07702659db54af472504cb694139091da13cbd74aeef0c7c722eb00785",
+  "severityThreshold": "high"
+}

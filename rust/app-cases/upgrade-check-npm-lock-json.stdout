@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "offing.upgrade.v1",
+  "target": {
+    "runtime": "nodejs",
+    "version": "24"
+  },
+  "verdict": "blocked",
+  "analyzers": [
+    "npm-lock"
+  ],
+  "issues": [
+    {
+      "analyzer": "npm-lock",
+      "level": "blocker",
+      "subject": "sharp@0.30.7",
+      "chain": [
+        "sharp@0.30.7"
+      ],
+      "path": "package-lock.json",
+      "line": 16,
+      "reason": "sharp@0.30.7 declares engines.node \">=14.0.0 <17\", which excludes Node.js 24.",
+      "evidence": {
+        "kind": "lockfile",
+        "value": "engines.node: >=14.0.0 <17"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "offing.fix.v1",
+  "patches": [
+    {
+      "path": "input.js",
+      "diff": "--- a/input.js\n+++ b/input.js\n@@ -4,8 +4,8 @@\n const crypto = require(\"node:crypto\");\n \n-const directory = os.tmpDir();\n-const long = path._makeLong(\"/tmp/file.txt\");\n-const current = asyncHooks.currentId();\n-const trigger = asyncHooks.triggerId();\n-const hash = crypto.Hash(\"sha256\");\n-const hmac = crypto.Hmac(\"sha256\", \"secret\");\n+const directory = os.tmpdir();\n+const long = path.toNamespacedPath(\"/tmp/file.txt\");\n+const current = asyncHooks.executionAsyncId();\n+const trigger = asyncHooks.triggerAsyncId();\n+const hash = crypto.createHash(\"sha256\");\n+const hmac = crypto.createHmac(\"sha256\", \"secret\");",
+      "fixer": "node-renames"
+    }
+  ],
+  "refusals": []
+}

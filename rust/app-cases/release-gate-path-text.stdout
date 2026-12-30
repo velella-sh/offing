@@ -1,0 +1,3 @@
+Release gate as of [..]
+BLOCK examples/forecast/node-before (path)
+  [block] pkg:github/nodejs/node at .nvmrc:1: nodejs.runtime.eol-20 ends 2026-04-30 (-244 days left)

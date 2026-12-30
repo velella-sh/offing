@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "offing.fix.v1",
+  "patches": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "diff": "--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -5,23 +5,23 @@\n     runs-on: windows-2022\n     steps:\n-      - uses: actions/checkout@v4\n-      - name: Build\n-        shell: pwsh\n-        run: ./scripts/build.ps1\n-  test-pwsh-container:\n-    runs-on: ubuntu-24.04\n-    container:\n-      image: mcr.microsoft.com/powershell:7.4-ubuntu-22.04\n-    steps:\n-      - uses: actions/checkout@v4\n-      - name: Test\n-        shell: pwsh\n-        run: ./scripts/build.ps1\n-  lint-bash:\n-    runs-on: ubuntu-24.04\n-    container:\n-      image: bash:5.2\n-    steps:\n-      - uses: actions/checkout@v4\n+      - uses: actions/checkout@v5\n+      - name: Build\n+        shell: pwsh\n+        run: ./scripts/build.ps1\n+  test-pwsh-container:\n+    runs-on: ubuntu-24.04\n+    container:\n+      image: mcr.microsoft.com/powershell:7.4-ubuntu-22.04\n+    steps:\n+      - uses: actions/checkout@v5\n+      - name: Test\n+        shell: pwsh\n+        run: ./scripts/build.ps1\n+  lint-bash:\n+    runs-on: ubuntu-24.04\n+    container:\n+      image: bash:5.2\n+    steps:\n+      - uses: actions/checkout@v5\n       - name: Lint\n         shell: bash",
+      "fixer": "github-actions-uses"
+    }
+  ],
+  "refusals": []
+}

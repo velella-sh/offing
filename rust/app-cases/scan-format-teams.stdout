@@ -1,0 +1,98 @@
+{
+  "type": "message",
+  "attachments": [
+    {
+      "contentType": "application/vnd.microsoft.card.adaptive",
+      "contentUrl": null,
+      "content": {
+        "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+        "type": "AdaptiveCard",
+        "version": "1.4",
+        "body": [
+          {
+            "type": "TextBlock",
+            "text": "Offing lifecycle scan",
+            "weight": "Bolder",
+            "size": "Medium",
+            "wrap": true
+          },
+          {
+            "type": "TextBlock",
+            "text": "Offing: 5 findings \\(high 2, medium 3\\)",
+            "wrap": true
+          },
+          {
+            "type": "TextBlock",
+            "text": "high: Unsupported actions/checkout Node\\.js 20 runtime \\(\\.github/workflows/ci\\.yml:9\\)",
+            "weight": "Bolder",
+            "wrap": true,
+            "separator": true
+          },
+          {
+            "type": "TextBlock",
+            "text": "actions/checkout@v4: Releases 4\\.0\\.0 to 4\\.4\\.0 of actions/checkout run on Node\\.js 20\\. GitHub removed Node\\.js 20 from Actions runners on 2026\\-09\\-23\\.",
+            "wrap": true,
+            "isSubtle": true,
+            "spacing": "None"
+          },
+          {
+            "type": "TextBlock",
+            "text": "high: request is deprecated \\(package\\.json:8\\)",
+            "weight": "Bolder",
+            "wrap": true,
+            "separator": true
+          },
+          {
+            "type": "TextBlock",
+            "text": "request is declared in dependencies as 2\\.88\\.2; resolved: not found in a supported lockfile\\. The package is fully deprecated and no new changes are expected\\.",
+            "wrap": true,
+            "isSubtle": true,
+            "spacing": "None"
+          },
+          {
+            "type": "TextBlock",
+            "text": "medium: Node\\.js 18 is end\\-of\\-life \\(package\\.json:5\\)",
+            "weight": "Bolder",
+            "wrap": true,
+            "separator": true
+          },
+          {
+            "type": "TextBlock",
+            "text": "compatibility range &gt;=18 includes Node\\.js 18\\. Node\\.js 18 no longer receives security or bug fixes\\.",
+            "wrap": true,
+            "isSubtle": true,
+            "spacing": "None"
+          },
+          {
+            "type": "TextBlock",
+            "text": "medium: Node\\.js 19 is end\\-of\\-life \\(package\\.json:5\\)",
+            "weight": "Bolder",
+            "wrap": true,
+            "separator": true
+          },
+          {
+            "type": "TextBlock",
+            "text": "compatibility range &gt;=18 includes Node\\.js 19\\. Node\\.js 19 no longer receives security or bug fixes\\.",
+            "wrap": true,
+            "isSubtle": true,
+            "spacing": "None"
+          },
+          {
+            "type": "TextBlock",
+            "text": "medium: Node\\.js 20 is end\\-of\\-life \\(package\\.json:5\\)",
+            "weight": "Bolder",
+            "wrap": true,
+            "separator": true
+          },
+          {
+            "type": "TextBlock",
+            "text": "compatibility range &gt;=18 includes Node\\.js 20\\. Node\\.js 20 no longer receives security or bug fixes\\.",
+            "wrap": true,
+            "isSubtle": true,
+            "spacing": "None"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+# Copy this file and offing.properties.json into workflow-templates/ in the
+# organization's .github repository to offer Offing in the New workflow gallery.
+# For one repository, copy it to .github/workflows/offing.yml.
+
+name: Offing
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      image:
+        description: Image archive under the repository or image:<ref> from Docker to scan instead of the checkout
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  lifecycle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: velella-sh/offing@v0.1.9
+        with:
+          baseline: .offing-baseline.json
+          fail-on-severity: high
+          fail-on-eol: "true"
+          # To also fail on deadlines within 30 days, add {"action": {"fail-within": 30}} to .offing.json.
+          image: ${{ github.event.inputs.image }}

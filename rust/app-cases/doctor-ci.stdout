@@ -1,0 +1,6 @@
+Required check readiness
+Ruleset facts unknown (absent); triggers derived from workflow files.
+- build (.github/workflows/build.yml:5): PR no, queue no
+- test (.github/workflows/test.yml:5): PR no, queue no
+- missing-pull-request: build (.github/workflows/build.yml:5). Include a pull_request trigger for pull request checks.
+- missing-pull-request: test (.github/workflows/test.yml:5). Include a pull_request trigger for pull request checks.

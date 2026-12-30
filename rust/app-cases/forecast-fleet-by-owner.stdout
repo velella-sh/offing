@@ -1,0 +1,21 @@
+Offing fleet forecast as of [..]
+2 repositories in scope, 0 without scan evidence
+2 of 4 references have no data (50.0%)
+
+@example/platform
+  0 of 1 references have no data (0.0%)
+  0–3 months: 0
+  3–6 months: 0
+  6–12 months: 0
+
+@example/runtime
+  0 of 1 references have no data (0.0%)
+  0–3 months: 0
+  3–6 months: 0
+  6–12 months: 0
+
+unowned
+  2 of 3 references have no data (66.7%)
+  0–3 months: 0
+  3–6 months: 0
+  6–12 months: 0

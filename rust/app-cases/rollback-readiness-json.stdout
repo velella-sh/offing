@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "offing.release-gate.v1",
+  "asOf": "2026-12-30",
+  "supportUntil": "2027-01-29",
+  "noData": "warn",
+  "releaseRef": "HEAD",
+  "decisions": [
+    {
+      "input": {
+        "kind": "git-ref",
+        "target": "clean"
+      },
+      "verdict": "pass",
+      "reasons": []
+    }
+  ]
+}

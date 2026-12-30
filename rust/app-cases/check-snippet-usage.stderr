@@ -1,0 +1,3 @@
+Missing --path, the intended repository-relative path of the snippet.
+
+Usage: offing check-snippet --path <path> [--project-file <path>] [--json]   # the snippet content arrives on stdin

@@ -1,0 +1,11 @@
+Runtime upgrade simulation (2026-12-30)
+
+nodejs@24
+  Verdict: unknown
+  Target ends 2028-04-30 (nodejs.runtime.eol-24)
+  A later supported line (vers:semver/>=26.0.0|<27.0.0) ends on 2029-04-30.
+  Confirmed blockers: 0
+  Pin: .nvmrc:1 20 → 24
+  Forecast through 2027-12-30: 1 removed, 1 retained, 0 added
+  Removed: 2026-04-30 nodejs.runtime.eol-20 — .nvmrc:1 — Node.js 20 is end-of-life
+  Retained: 2020-02-11 npm.package.request.deprecated — package.json:5 — request is deprecated

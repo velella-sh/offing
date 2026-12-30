@@ -1,0 +1,7 @@
+Content-Length: 368
+
+{"jsonrpc":"2.0","id":0,"result":{"capabilities":{"positionEncoding":"utf-16","textDocumentSync":{"openClose":true,"change":1,"save":{"includeText":false}},"hoverProvider":true,"codeActionProvider":{"codeActionKinds":["quickfix"]},"executeCommandProvider":{"commands":["offing.explainFinding","offing.openEvidence"]}},"serverInfo":{"name":"offing","version":"0.1.9"}}}Content-Length: 685
+
+{"jsonrpc":"2.0","method":"textDocument/publishDiagnostics","params":{"uri":"file:///project/Dockerfile","diagnostics":[{"range":{"start":{"line":0,"character":0},"end":{"line":0,"character":12}},"severity":1,"code":"container.node.eol-21-and-older","codeDescription":{"href":"https://nodejs.org/en/about/eol"},"source":"Offing","message":"Node.js image release lines 21 and older are end-of-life\n\nDockerfile uses node:16. These Node.js release lines no longer receive security or bug fixes, so images tagged with them are built on an unsupported runtime.","data":{"findingId":"container.node.eol-21-and-older:Dockerfile:1","ruleId":"container.node.eol-21-and-older"}}],"version":1}}Content-Length: 39
+
+{"jsonrpc":"2.0","id":99,"result":null}

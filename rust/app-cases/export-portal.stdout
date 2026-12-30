@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "offing.portal.v1",
+  "services": [
+    {
+      "path": "[CWD]/examples/demo",
+      "severities": {
+        "info": 0,
+        "low": 0,
+        "medium": 3,
+        "high": 2,
+        "critical": 0
+      },
+      "nextEndOfLife": "2020-02-11",
+      "reportLink": "offing-report-demo.json"
+    },
+    {
+      "path": "[CWD]/examples/forecast/node-before",
+      "severities": {
+        "info": 0,
+        "low": 0,
+        "medium": 0,
+        "high": 2,
+        "critical": 0
+      },
+      "nextEndOfLife": "2020-02-11",
+      "reportLink": "offing-report-node-before.json"
+    }
+  ]
+}

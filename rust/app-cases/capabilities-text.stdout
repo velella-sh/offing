@@ -1,0 +1,25 @@
+Offing capabilities 1.9.0
+Product version: 0.1.9
+
+Surfaces:
+- cli: supported (9 capabilities)
+- mcp: supported (7 capabilities)
+- skill: supported (5 capabilities)
+- plugin: experimental (5 capabilities)
+- ci.github-actions: supported (2 capabilities)
+- ci.gitlab: experimental (2 capabilities)
+
+Capabilities:
+- repository.scan: supported
+- deprecation.list: supported
+- deprecation.explain: supported
+- migration.context.create: supported
+- migration.verify: supported
+- environment.doctor: supported
+- snippet.check: supported
+- repository.remote-scan: unsupported
+- migration.execute: supported
+- version.recommend: supported
+- ci.adoption-plan: supported
+
+Unlisted capability and ecosystem identifiers are unsupported.

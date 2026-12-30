@@ -1,0 +1,2 @@
+Wrote home/.config/offing/config.json and the pre-push hook in home/.config/offing/git-hooks; every repository now blocks a push at high or above.
+Bypass it once with `git push --no-verify` or `OFFING_SKIP=1 git push`.

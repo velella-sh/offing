@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "offing.scan.v1",
+  "root": "[CWD]/tests/fixtures/npm",
+  "scannedAt": "[..]",
+  "findings": [],
+  "unclassified": {
+    "count": 0,
+    "references": []
+  },
+  "diagnostics": [],
+  "data": {
+    "source": "bundled",
+    "version": "0.3.4",
+    "createdAt": null,
+    "reviewedThrough": "2026-12-30",
+    [..],
+    "stale": false
+  },
+  "coverage": {
+    "ecosystems": [
+      "npm",
+      "serverless"
+    ],
+    "filesRead": [
+      "bun-package-manager/clean/package.json",
+      "bun-package-manager/match/package.json",
+      "node-sass-deprecated/negative/package-lock.json",
+      "node-sass-deprecated/negative/package.json",
+      "node-sass-deprecated/negative/src/mention.ts",
+      "node-sass-deprecated/positive/package-lock.json",
+      "node-sass-deprecated/positive/package.json",
+      "types-stubs/negative/package-lock.json",
+      "types-stubs/negative/package.json",
+      "types-stubs/negative/src/mention.ts",
+      "types-stubs/positive/package-lock.json",
+      "types-stubs/positive/package.json"
+    ],
+    "unsupportedFiles": []
+  },
+  "asOf": "2026-12-30",
+  "identity": {
+    "commit": null,
+    "offingVersion": "0.1.9"
+  }
+}

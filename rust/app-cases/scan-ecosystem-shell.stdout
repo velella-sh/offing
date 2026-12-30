@@ -1,0 +1,610 @@
+{
+  "schemaVersion": "offing.scan.v1",
+  "root": "[CWD]/tests/fixtures/shell",
+  "scannedAt": "[..]",
+  "findings": [
+    {
+      "id": "shell.powershell.end-of-life-7.0:positive/modules/Deploy.psd1:7",
+      "ruleId": "shell.powershell.end-of-life-7.0",
+      "title": "PowerShell 7.0 (LTS) is no longer supported",
+      "summary": "positive/modules/Deploy.psd1 requires PowerShell 7.0. Microsoft's PowerShell support lifecycle lists 7.0 LTS (built on .NET Core 3.1) as retired: support ended on 2022-12-03, so it receives no further updates, including security updates. A script or manifest that requires 7.0 targets an unsupported release.",
+      "severity": "high",
+      "location": {
+        "path": "positive/modules/Deploy.psd1",
+        "line": 7
+      },
+      "replacement": "PowerShell 7.6 (LTS) or later",
+      "deadline": "2022-12-03",
+      "migration": {
+        "constraints": [
+          "Raising a minimum version in `#Requires -Version` or `PowerShellVersion` stops the script or module from loading on any host that still runs PowerShell 7.0. Confirm every runner, container, and developer machine that executes it can run the target first.",
+          "Scripts written for Windows PowerShell 5.1 often rely on Windows-only modules and cmdlets. Test them on PowerShell 7 before dropping 5.1 support, and keep a separate minimum for modules that must still load on Windows PowerShell.",
+          "Update the declaration to a supported release from the replacement. These are suggested changes; nothing applies them automatically."
+        ],
+        "steps": [
+          {
+            "id": "inventory-hosts",
+            "title": "Find where the script runs",
+            "instructions": "List the CI jobs, container images, scheduled tasks, and developer setups that execute the reported file, and note which of them still provide PowerShell 7.0.",
+            "targets": "all"
+          },
+          {
+            "id": "install-target",
+            "title": "Install the target PowerShell",
+            "instructions": "Install a supported PowerShell 7 release (the replacement) on those hosts, or change the pinned mcr.microsoft.com/powershell image tag in the workflow to a supported tag.",
+            "targets": "all"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change `#Requires -Version` or `PowerShellVersion` on the reported line to the minimum release the code truly needs, and no lower than a supported release. Do this in every script, module manifest, and workflow image that states the old version.",
+            "targets": "declaration"
+          },
+          {
+            "id": "run-tests",
+            "title": "Run the scripts and tests on the new release",
+            "instructions": "Run the script, its Pester tests, and any module import on the target release, and fix breaking changes in cmdlet behavior or removed APIs.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "pwsh -NoProfile -Command \"$PSVersionTable\"",
+            "purpose": "Show the PowerShell version and edition that will run the script, and confirm it is a supported release."
+          },
+          {
+            "command": "pwsh -NoProfile -Command \"Get-Module -ListAvailable | Select-Object Name, Version, PowerShellVersion\"",
+            "purpose": "List installed modules and the PowerShell versions they require, to confirm none still demands the old release."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PowerShell support lifecycle",
+          "url": "https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261022000000/https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle",
+          "archivedAt": "2026-10-22"
+        }
+      ],
+      "detector": "shell",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "shell.powershell.end-of-life-7.0:positive/modules/Deploy.psm1:1",
+      "ruleId": "shell.powershell.end-of-life-7.0",
+      "title": "PowerShell 7.0 (LTS) is no longer supported",
+      "summary": "positive/modules/Deploy.psm1 requires PowerShell 7.0. Microsoft's PowerShell support lifecycle lists 7.0 LTS (built on .NET Core 3.1) as retired: support ended on 2022-12-03, so it receives no further updates, including security updates. A script or manifest that requires 7.0 targets an unsupported release.",
+      "severity": "high",
+      "location": {
+        "path": "positive/modules/Deploy.psm1",
+        "line": 1
+      },
+      "replacement": "PowerShell 7.6 (LTS) or later",
+      "deadline": "2022-12-03",
+      "migration": {
+        "constraints": [
+          "Raising a minimum version in `#Requires -Version` or `PowerShellVersion` stops the script or module from loading on any host that still runs PowerShell 7.0. Confirm every runner, container, and developer machine that executes it can run the target first.",
+          "Scripts written for Windows PowerShell 5.1 often rely on Windows-only modules and cmdlets. Test them on PowerShell 7 before dropping 5.1 support, and keep a separate minimum for modules that must still load on Windows PowerShell.",
+          "Update the declaration to a supported release from the replacement. These are suggested changes; nothing applies them automatically."
+        ],
+        "steps": [
+          {
+            "id": "inventory-hosts",
+            "title": "Find where the script runs",
+            "instructions": "List the CI jobs, container images, scheduled tasks, and developer setups that execute the reported file, and note which of them still provide PowerShell 7.0.",
+            "targets": "all"
+          },
+          {
+            "id": "install-target",
+            "title": "Install the target PowerShell",
+            "instructions": "Install a supported PowerShell 7 release (the replacement) on those hosts, or change the pinned mcr.microsoft.com/powershell image tag in the workflow to a supported tag.",
+            "targets": "all"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change `#Requires -Version` or `PowerShellVersion` on the reported line to the minimum release the code truly needs, and no lower than a supported release. Do this in every script, module manifest, and workflow image that states the old version.",
+            "targets": "declaration"
+          },
+          {
+            "id": "run-tests",
+            "title": "Run the scripts and tests on the new release",
+            "instructions": "Run the script, its Pester tests, and any module import on the target release, and fix breaking changes in cmdlet behavior or removed APIs.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "pwsh -NoProfile -Command \"$PSVersionTable\"",
+            "purpose": "Show the PowerShell version and edition that will run the script, and confirm it is a supported release."
+          },
+          {
+            "command": "pwsh -NoProfile -Command \"Get-Module -ListAvailable | Select-Object Name, Version, PowerShellVersion\"",
+            "purpose": "List installed modules and the PowerShell versions they require, to confirm none still demands the old release."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PowerShell support lifecycle",
+          "url": "https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261022000000/https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle",
+          "archivedAt": "2026-10-22"
+        }
+      ],
+      "detector": "shell",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "shell.powershell.end-of-life-7.4:positive/.github/workflows/ci.yml:14",
+      "ruleId": "shell.powershell.end-of-life-7.4",
+      "title": "PowerShell 7.4 (LTS) is no longer supported",
+      "summary": "positive/.github/workflows/ci.yml runs mcr.microsoft.com/powershell:7.4-ubuntu-22.04. Microsoft's PowerShell support lifecycle lists 7.4 as retired: support ended on 2026-11-10, so it receives no further updates, including security updates.",
+      "severity": "high",
+      "location": {
+        "path": "positive/.github/workflows/ci.yml",
+        "line": 14
+      },
+      "replacement": "PowerShell 7.6 (LTS) or later",
+      "deadline": "2026-11-10",
+      "migration": {
+        "constraints": [
+          "Raising a minimum version in `#Requires -Version` or `PowerShellVersion` stops the script or module from loading on any host that still runs PowerShell 7.4. Confirm every runner, container, and developer machine that executes it can run the target first.",
+          "PowerShell 7.6 (LTS) is built on .NET 10. Modules that ship compiled binaries for an older .NET runtime should be imported and tested on the target release before it replaces the old one.",
+          "Scripts written for Windows PowerShell 5.1 often rely on Windows-only modules and cmdlets. Test them on PowerShell 7 before dropping 5.1 support, and keep a separate minimum for modules that must still load on Windows PowerShell.",
+          "Update the declaration to a supported release from the replacement. These are suggested changes; nothing applies them automatically."
+        ],
+        "steps": [
+          {
+            "id": "inventory-hosts",
+            "title": "Find where the script runs",
+            "instructions": "List the CI jobs, container images, scheduled tasks, and developer setups that execute the reported file, and note which of them still provide PowerShell 7.4.",
+            "targets": "all"
+          },
+          {
+            "id": "install-target",
+            "title": "Install the target PowerShell",
+            "instructions": "Install a supported PowerShell 7 release (the replacement) on those hosts, or change the pinned mcr.microsoft.com/powershell image tag in the workflow to a supported tag.",
+            "targets": "all"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change `#Requires -Version` or `PowerShellVersion` on the reported line to the minimum release the code truly needs, and no lower than a supported release. Do this in every script, module manifest, and workflow image that states the old version.",
+            "targets": "declaration"
+          },
+          {
+            "id": "run-tests",
+            "title": "Run the scripts and tests on the new release",
+            "instructions": "Run the script, its Pester tests, and any module import on the target release, and fix breaking changes in cmdlet behavior or removed APIs.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "pwsh -NoProfile -Command \"$PSVersionTable\"",
+            "purpose": "Show the PowerShell version and edition that will run the script, and confirm it is a supported release."
+          },
+          {
+            "command": "pwsh -NoProfile -Command \"Get-Module -ListAvailable | Select-Object Name, Version, PowerShellVersion\"",
+            "purpose": "List installed modules and the PowerShell versions they require, to confirm none still demands the old release."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PowerShell support lifecycle",
+          "url": "https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261110000000/https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle",
+          "archivedAt": "2026-11-10"
+        }
+      ],
+      "detector": "shell",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "shell.powershell.scheduled-eol-7.6:zero/.github/workflows/ci.yml:7",
+      "ruleId": "shell.powershell.scheduled-eol-7.6",
+      "title": "PowerShell 7.6 LTS reaches end of support on 2028-11-14",
+      "summary": "zero/.github/workflows/ci.yml runs mcr.microsoft.com/powershell:7.6-ubuntu-24.04. Microsoft's PowerShell support lifecycle states that PowerShell 7.6 LTS is supported until November 14, 2028.",
+      "severity": "low",
+      "location": {
+        "path": "zero/.github/workflows/ci.yml",
+        "line": 7
+      },
+      "replacement": "A newer supported PowerShell release when available",
+      "deadline": "2028-11-14",
+      "migration": {
+        "constraints": [
+          "Plan to upgrade PowerShell 7.6 LTS to the succeeding LTS release before November 14, 2028."
+        ],
+        "steps": [
+          {
+            "id": "plan-upgrade",
+            "title": "Plan the PowerShell 7.6 upgrade",
+            "instructions": "Track the succeeding PowerShell LTS release and update scripts, module manifests, and container tags before 2028-11-14.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "pwsh -NoProfile -Command \"$PSVersionTable\"",
+            "purpose": "Confirm the active PowerShell version and edition."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PowerShell support lifecycle",
+          "url": "https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle",
+          "accessedAt": "2026-12-06"
+        },
+        {
+          "title": "PowerShell support lifecycle (MicrosoftDocs/PowerShell-Docs)",
+          "url": "https://raw.githubusercontent.com/MicrosoftDocs/PowerShell-Docs/0c1f3090b1f33a1bfb99510ffbfa2b724f4911d8/reference/docs-conceptual/install/PowerShell-Support-Lifecycle.md",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "detector": "shell",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "shell.powershell.scheduled-eol-7.6:zero/modules/Deploy.psd1:7",
+      "ruleId": "shell.powershell.scheduled-eol-7.6",
+      "title": "PowerShell 7.6 LTS reaches end of support on 2028-11-14",
+      "summary": "zero/modules/Deploy.psd1 requires PowerShell 7.6. Microsoft's PowerShell support lifecycle states that PowerShell 7.6 LTS is supported until November 14, 2028.",
+      "severity": "low",
+      "location": {
+        "path": "zero/modules/Deploy.psd1",
+        "line": 7
+      },
+      "replacement": "A newer supported PowerShell release when available",
+      "deadline": "2028-11-14",
+      "migration": {
+        "constraints": [
+          "Plan to upgrade PowerShell 7.6 LTS to the succeeding LTS release before November 14, 2028."
+        ],
+        "steps": [
+          {
+            "id": "plan-upgrade",
+            "title": "Plan the PowerShell 7.6 upgrade",
+            "instructions": "Track the succeeding PowerShell LTS release and update scripts, module manifests, and container tags before 2028-11-14.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "pwsh -NoProfile -Command \"$PSVersionTable\"",
+            "purpose": "Confirm the active PowerShell version and edition."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PowerShell support lifecycle",
+          "url": "https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle",
+          "accessedAt": "2026-12-06"
+        },
+        {
+          "title": "PowerShell support lifecycle (MicrosoftDocs/PowerShell-Docs)",
+          "url": "https://raw.githubusercontent.com/MicrosoftDocs/PowerShell-Docs/0c1f3090b1f33a1bfb99510ffbfa2b724f4911d8/reference/docs-conceptual/install/PowerShell-Support-Lifecycle.md",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "detector": "shell",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "shell.powershell.scheduled-eol-7.6:zero/modules/Deploy.psm1:1",
+      "ruleId": "shell.powershell.scheduled-eol-7.6",
+      "title": "PowerShell 7.6 LTS reaches end of support on 2028-11-14",
+      "summary": "zero/modules/Deploy.psm1 requires PowerShell 7.6. Microsoft's PowerShell support lifecycle states that PowerShell 7.6 LTS is supported until November 14, 2028.",
+      "severity": "low",
+      "location": {
+        "path": "zero/modules/Deploy.psm1",
+        "line": 1
+      },
+      "replacement": "A newer supported PowerShell release when available",
+      "deadline": "2028-11-14",
+      "migration": {
+        "constraints": [
+          "Plan to upgrade PowerShell 7.6 LTS to the succeeding LTS release before November 14, 2028."
+        ],
+        "steps": [
+          {
+            "id": "plan-upgrade",
+            "title": "Plan the PowerShell 7.6 upgrade",
+            "instructions": "Track the succeeding PowerShell LTS release and update scripts, module manifests, and container tags before 2028-11-14.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "pwsh -NoProfile -Command \"$PSVersionTable\"",
+            "purpose": "Confirm the active PowerShell version and edition."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PowerShell support lifecycle",
+          "url": "https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle",
+          "accessedAt": "2026-12-06"
+        },
+        {
+          "title": "PowerShell support lifecycle (MicrosoftDocs/PowerShell-Docs)",
+          "url": "https://raw.githubusercontent.com/MicrosoftDocs/PowerShell-Docs/0c1f3090b1f33a1bfb99510ffbfa2b724f4911d8/reference/docs-conceptual/install/PowerShell-Support-Lifecycle.md",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "detector": "shell",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "shell.powershell.scheduled-eol-7.6:zero/scripts/build.ps1:1",
+      "ruleId": "shell.powershell.scheduled-eol-7.6",
+      "title": "PowerShell 7.6 LTS reaches end of support on 2028-11-14",
+      "summary": "zero/scripts/build.ps1 requires PowerShell 7.6. Microsoft's PowerShell support lifecycle states that PowerShell 7.6 LTS is supported until November 14, 2028.",
+      "severity": "low",
+      "location": {
+        "path": "zero/scripts/build.ps1",
+        "line": 1
+      },
+      "replacement": "A newer supported PowerShell release when available",
+      "deadline": "2028-11-14",
+      "migration": {
+        "constraints": [
+          "Plan to upgrade PowerShell 7.6 LTS to the succeeding LTS release before November 14, 2028."
+        ],
+        "steps": [
+          {
+            "id": "plan-upgrade",
+            "title": "Plan the PowerShell 7.6 upgrade",
+            "instructions": "Track the succeeding PowerShell LTS release and update scripts, module manifests, and container tags before 2028-11-14.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "pwsh -NoProfile -Command \"$PSVersionTable\"",
+            "purpose": "Confirm the active PowerShell version and edition."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PowerShell support lifecycle",
+          "url": "https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle",
+          "accessedAt": "2026-12-06"
+        },
+        {
+          "title": "PowerShell support lifecycle (MicrosoftDocs/PowerShell-Docs)",
+          "url": "https://raw.githubusercontent.com/MicrosoftDocs/PowerShell-Docs/0c1f3090b1f33a1bfb99510ffbfa2b724f4911d8/reference/docs-conceptual/install/PowerShell-Support-Lifecycle.md",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "detector": "shell",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    }
+  ],
+  "unclassified": {
+    "count": 0,
+    "references": []
+  },
+  "diagnostics": [],
+  "data": {
+    "source": "bundled",
+    "version": "0.3.4",
+    "createdAt": null,
+    "reviewedThrough": "2026-12-30",
+    [..],
+    "stale": false
+  },
+  "coverage": {
+    "ecosystems": [
+      "shell"
+    ],
+    "filesRead": [
+      "malformed/.github/workflows/ci.yml",
+      "malformed/modules/Broken.psd1",
+      "malformed/scripts/broken.ps1",
+      "negative/.github/workflows/ci.yml",
+      "negative/modules/Deploy.psd1",
+      "negative/modules/lookalikes.psm1",
+      "negative/scripts/lookalikes.ps1",
+      "positive/.github/workflows/ci.yml",
+      "positive/modules/Deploy.psd1",
+      "positive/modules/Deploy.psm1",
+      "positive/scripts/build.ps1",
+      "README.md",
+      "zero/.github/workflows/ci.yml",
+      "zero/modules/Deploy.psd1",
+      "zero/modules/Deploy.psm1",
+      "zero/scripts/build.ps1"
+    ],
+    "unsupportedFiles": []
+  },
+  "asOf": "2026-12-30",
+  "identity": {
+    "commit": null,
+    "offingVersion": "0.1.9"
+  }
+}

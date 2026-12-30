@@ -1,0 +1,273 @@
+{
+  "schemaVersion": "offing.scan.v1",
+  "root": "[CWD]/tests/fixtures/wordpress",
+  "scannedAt": "[..]",
+  "findings": [
+    {
+      "id": "php.magento.end-of-life-2.3:positive/composer.json:3",
+      "ruleId": "php.magento.end-of-life-2.3",
+      "title": "Magento Open Source 2.3 end of support",
+      "summary": "positive/composer.json declares magento/product-community-edition 2.3.7. The maintainer's documentation notice confirms that the 2.3 release line reached end of support and supplies no date.",
+      "severity": "high",
+      "location": {
+        "path": "positive/composer.json",
+        "line": 3
+      },
+      "sources": [
+        {
+          "title": "Adobe Commerce and Magento Open Source 2.3 documentation notice",
+          "url": "https://raw.githubusercontent.com/magento/devdocs/master/README.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/22b251310ff7bd138405ac02b5c248454c529801428a9e7fdd17ab95c343cf69-2ecbbc590deb0f7abe42cd8f71fb51da7a200b73ed1daa1127a0e415f19d0aae",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "detector": "php",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "php.runtime.eol-7.4:positive/plugin/plugin.php:4",
+      "ruleId": "php.runtime.eol-7.4",
+      "title": "PHP 7.4 is end-of-life",
+      "summary": "positive/plugin/plugin.php declares PHP 7.4 as its minimum. The PHP unsupported branches page lists the PHP 7.4 branch as end of life on 2022-11-28; the branch no longer receives security or bug fixes from the PHP project.",
+      "severity": "low",
+      "location": {
+        "path": "positive/plugin/plugin.php",
+        "line": 4
+      },
+      "replacement": "PHP 8.3 or later",
+      "deadline": "2022-11-28",
+      "migration": {
+        "constraints": [
+          "Keep .php-version, .tool-versions, composer.json require.php and config.platform.php, composer.lock platform.php, CI matrices, and container images on one supported PHP release line.",
+          "Confirm Composer packages and extensions build on the target PHP and reinstall dependencies after changing the runtime."
+        ],
+        "steps": [
+          {
+            "id": "update-php-declaration",
+            "title": "Raise the PHP version",
+            "instructions": "Change the reported declaration from PHP 7.4 to a supported release (see the replacement), using the project's existing version manager.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-php-surfaces",
+            "title": "Align other PHP version surfaces",
+            "instructions": "Update CI setup-php versions, Dockerfile `php:` images, composer.json require.php and config.platform.php, and composer.lock platform.php so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "php --version",
+            "purpose": "Confirm the active runtime is the intended release."
+          },
+          {
+            "command": "composer validate && composer install",
+            "purpose": "Validate and reinstall dependencies on the new PHP."
+          },
+          {
+            "command": "composer validate && vendor/bin/phpunit",
+            "purpose": "Validate the Composer project and run the PHPUnit suite on the new PHP."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PHP unsupported branches",
+          "url": "https://www.php.net/eol.php",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261129093837/https://www.php.net/eol.php",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "PHP supported versions",
+          "url": "https://www.php.net/supported-versions.php",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261129003651/https://www.php.net/supported-versions.php",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "detector": "php",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "php.wordpress.end-of-life-4.1-4.6:positive/wordpress/wp-includes/version.php:2",
+      "ruleId": "php.wordpress.end-of-life-4.1-4.6",
+      "title": "WordPress core 4.1–4.6 end of life",
+      "summary": "positive/wordpress/wp-includes/version.php ships WordPress 4.6.1. The WordPress Security Team ended courtesy security updates for the 4.1 through 4.6 release lines in July 2025.",
+      "severity": "high",
+      "location": {
+        "path": "positive/wordpress/wp-includes/version.php",
+        "line": 2
+      },
+      "deadline": "2025-07-31",
+      "sources": [
+        {
+          "title": "WordPress 4.1 through 4.6 security update notice",
+          "url": "https://make.wordpress.org/security/2025/06/18/security-updates-will-cease-for-wordpress-versions-4-1-through-4-6/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/f707f8f5e3678587948a440ef4b147750d287921c1621c6e5eeff80899a791e7-b1f30b12a29be3eed21ef7a635e5f465530e9cc97836a44b0fa84ccd1f1535f9",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "detector": "php",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "php.wordpress.end-of-support-4.7-7.1:positive/plugin/readme.txt:3",
+      "ruleId": "php.wordpress.end-of-support-4.7-7.1",
+      "title": "WordPress core 4.7–7.1 are not officially supported",
+      "summary": "positive/plugin/readme.txt was tested up to WordPress 6.4. WordPress.org officially supports only the last major release. Earlier releases may or may not get security updates, with no timeframe.",
+      "severity": "high",
+      "location": {
+        "path": "positive/plugin/readme.txt",
+        "line": 3
+      },
+      "sources": [
+        {
+          "title": "Supported Versions",
+          "url": "https://wordpress.org/documentation/article/supported-versions/",
+          "accessedAt": "2026-12-29",
+          "archiveUrl": "https://web.archive.org/web/20261030224306id_/https://wordpress.org/documentation/article/supported-versions/",
+          "archivedAt": "2026-10-30"
+        }
+      ],
+      "detector": "php",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    }
+  ],
+  "unclassified": {
+    "count": 0,
+    "references": []
+  },
+  "diagnostics": [],
+  "data": {
+    "source": "bundled",
+    "version": "0.3.4",
+    "createdAt": null,
+    "reviewedThrough": "2026-12-30",
+    [..],
+    "stale": false
+  },
+  "coverage": {
+    "ecosystems": [
+      "php"
+    ],
+    "filesRead": [
+      "positive/composer.json",
+      "positive/plugin/plugin.php",
+      "positive/plugin/readme.txt",
+      "positive/wordpress/wp-includes/version.php",
+      "README.md",
+      "zero/composer.json",
+      "zero/plugin/plugin.php",
+      "zero/plugin/readme.txt"
+    ],
+    "unsupportedFiles": []
+  },
+  "asOf": "2026-12-30",
+  "identity": {
+    "commit": null,
+    "offingVersion": "0.1.9"
+  }
+}

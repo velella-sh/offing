@@ -1,0 +1,4 @@
+billing  nodejs  code 22  running 16  behind by 6 major  [serverless.aws-lambda.nodejs16.x]  (services/billing/.nvmrc:1)
+mystery  nodejs  code ?  running 18  unknown: No repository source names this service.  [serverless.aws-lambda.nodejs18.x]
+orders  nodejs  code 22  running 22  match  [serverless.aws-lambda.nodejs22.x]  (infra/main.tf:3)
+reports  python  code 3.12  running 3.9  behind by 3 minor  [serverless.aws-lambda.python3.9]  (services/reports/.python-version:1)

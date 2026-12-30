@@ -1,0 +1,2 @@
+Created .git/hooks/pre-push; it blocks a push at high or above.
+Bypass it once with `git push --no-verify` or `OFFING_SKIP=1 git push`.

@@ -1,0 +1,2 @@
+Usage: offing badge [path] --snippet <markdown|html|rst> [--repo <owner/name>] [--branch <name>]
+       offing badge [path] --shields

@@ -1,0 +1,11 @@
+Offing usage from usage.jsonl
+Checks: 1 ([..] to [..])
+  blocked (affected): 1
+  version-dependent:  0
+  not-affected:       0
+  no-data:            0
+
+Blocked packages:
+  pkg:npm/request x1 (medium): npm.package.request.deprecated
+
+Skipped 1 unreadable line.

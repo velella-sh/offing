@@ -1,0 +1,152 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "offing",
+          "version": "0.1.9",
+          "bom-ref": "offing"
+        }
+      ]
+    }
+  },
+  "vulnerabilities": [
+    {
+      "bom-ref": "npm.package.request.deprecated:package.json:8:GHSA-p8p7-x288-28g6",
+      "id": "GHSA-p8p7-x288-28g6",
+      "source": {
+        "name": "request package deprecation notice",
+        "url": "https://www.npmjs.com/package/request"
+      },
+      "description": "request is declared in dependencies as 2.88.2; resolved: not found in a supported lockfile. The package is fully deprecated and no new changes are expected.",
+      "recommendation": "Replace with Native fetch or a maintained HTTP client.",
+      "analysis": {
+        "state": "exploitable",
+        "detail": "request is deprecated: source usages show the component is reachable. Evidence: declaration package.json:8; usage src/client.js:1; usage src/client.js:4."
+      },
+      "affects": [
+        {
+          "ref": "npm.package.request.deprecated:package.json:8"
+        }
+      ],
+      "properties": [
+        {
+          "name": "offing:evidence:location",
+          "value": "declaration:package.json:8"
+        },
+        {
+          "name": "offing:evidence:location",
+          "value": "usage:src/client.js:1"
+        },
+        {
+          "name": "offing:evidence:location",
+          "value": "usage:src/client.js:4"
+        }
+      ]
+    },
+    {
+      "bom-ref": "nodejs.runtime.eol-19:package.json:5:offing:nodejs.runtime.eol-19",
+      "id": "offing:nodejs.runtime.eol-19",
+      "source": {
+        "name": "Node.js Release Working Group schedule",
+        "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+      },
+      "description": "compatibility range >=18 includes Node.js 19. Node.js 19 no longer receives security or bug fixes.",
+      "recommendation": "Replace with Node.js 22 LTS or later.",
+      "analysis": {
+        "state": "in_triage",
+        "detail": "Node.js 19 is end-of-life: usage analysis did not run. Evidence: declaration package.json:5."
+      },
+      "affects": [
+        {
+          "ref": "nodejs.runtime.eol-19:package.json:5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "offing:evidence:location",
+          "value": "declaration:package.json:5"
+        }
+      ]
+    },
+    {
+      "bom-ref": "nodejs.runtime.eol-18:package.json:5:offing:nodejs.runtime.eol-18",
+      "id": "offing:nodejs.runtime.eol-18",
+      "source": {
+        "name": "Node.js Release Working Group schedule",
+        "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+      },
+      "description": "compatibility range >=18 includes Node.js 18. Node.js 18 no longer receives security or bug fixes.",
+      "recommendation": "Replace with Node.js 22 LTS or later.",
+      "analysis": {
+        "state": "in_triage",
+        "detail": "Node.js 18 is end-of-life: usage analysis did not run. Evidence: declaration package.json:5."
+      },
+      "affects": [
+        {
+          "ref": "nodejs.runtime.eol-18:package.json:5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "offing:evidence:location",
+          "value": "declaration:package.json:5"
+        }
+      ]
+    },
+    {
+      "bom-ref": "nodejs.runtime.eol-20:package.json:5:offing:nodejs.runtime.eol-20",
+      "id": "offing:nodejs.runtime.eol-20",
+      "source": {
+        "name": "Node.js Release Working Group schedule",
+        "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+      },
+      "description": "compatibility range >=18 includes Node.js 20. Node.js 20 no longer receives security or bug fixes.",
+      "recommendation": "Replace with Node.js 22 LTS or later.",
+      "analysis": {
+        "state": "in_triage",
+        "detail": "Node.js 20 is end-of-life: usage analysis did not run. Evidence: declaration package.json:5."
+      },
+      "affects": [
+        {
+          "ref": "nodejs.runtime.eol-20:package.json:5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "offing:evidence:location",
+          "value": "declaration:package.json:5"
+        }
+      ]
+    },
+    {
+      "bom-ref": "github-actions.checkout.node20:.github/workflows/ci.yml:9:offing:github-actions.checkout.node20",
+      "id": "offing:github-actions.checkout.node20",
+      "source": {
+        "name": "Node 20 is no longer available in GitHub Actions",
+        "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/"
+      },
+      "description": "actions/checkout@v4: Releases 4.0.0 to 4.4.0 of actions/checkout run on Node.js 20. GitHub removed Node.js 20 from Actions runners on 2026-09-23.",
+      "recommendation": "Replace with actions/checkout@v5 or later.",
+      "analysis": {
+        "state": "in_triage",
+        "detail": "Unsupported actions/checkout Node.js 20 runtime: usage analysis did not run. Evidence: declaration .github/workflows/ci.yml:9."
+      },
+      "affects": [
+        {
+          "ref": "github-actions.checkout.node20:.github/workflows/ci.yml:9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "offing:evidence:location",
+          "value": "declaration:.github/workflows/ci.yml:9"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,469 @@
+{
+  "schemaVersion": "offing.inventory.v1",
+  "results": [
+    {
+      "item": {
+        "importer": "aws-eks",
+        "file": "examples/inventory/aws-eks.json",
+        "pointer": "/0/cluster/version",
+        "resource": "example-shop",
+        "purl": "pkg:generic/amazon-eks",
+        "version": "1.29.9"
+      },
+      "check": {
+        "schemaVersion": "offing.check.v1",
+        "purl": "pkg:generic/amazon-eks",
+        "version": "1.29.9",
+        "status": "affected",
+        "findings": [
+          {
+            "ruleId": "kubernetes.amazon-eks.1-30-and-older",
+            "ecosystem": "kubernetes",
+            "event": "end-of-life",
+            "severity": "high",
+            "title": "EKS 1.30 and earlier clusters are past end of extended support",
+            "summary": "Amazon EKS 1.30 and older have left extended support. AWS removes retired releases from its current calendar. An archived calendar and the AWS extended support FAQ give the recorded dates. After extended support ends, Amazon EKS upgrades clusters to a version still in support.",
+            "replacement": "Amazon EKS 1.35 or later",
+            "deadline": "2026-03-23",
+            "affectedVersions": "vers:semver/<1.31.0",
+            "sources": [
+              {
+                "title": "Amazon EKS: Understand the Kubernetes version lifecycle",
+                "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://web.archive.org/web/20250304065854/https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+                "archivedAt": "2025-03-04"
+              }
+            ],
+            "migration": {
+              "constraints": [
+                "Amazon EKS upgrades one minor version at a time, so cross each intervening minor version and read its upgrade notes before applying the next one.",
+                "A control plane and its node groups upgrade separately: raise the control plane first, then every node group and every add-on that pins a Kubernetes version.",
+                "Managed node groups and self-managed nodes do not follow a control-plane upgrade, so a node group left behind keeps running the older release line."
+              ],
+              "steps": [
+                {
+                  "id": "raise-cluster-version",
+                  "title": "Raise the control-plane version",
+                  "instructions": "Run aws eks update-cluster-version with the version in the replacement, or set version and spec.version in the CloudFormation, Terraform, or eksctl declaration of the cluster, and confirm the result with aws eks describe-cluster.",
+                  "targets": "declaration"
+                },
+                {
+                  "id": "raise-node-groups",
+                  "title": "Raise the node groups",
+                  "instructions": "Run aws eks update-nodegroup-version for each managed node group, and replace the Amazon EKS optimized AMI in the launch template of each self-managed group so its nodes roll onto the new version.",
+                  "targets": "all"
+                },
+                {
+                  "id": "update-versioned-addons",
+                  "title": "Update the add-ons that pin a version",
+                  "instructions": "Set kube-proxy, Amazon VPC CNI, and CoreDNS to the version Amazon EKS recommends for the new cluster version, and check any other add-on that declares a Kubernetes version.",
+                  "targets": "all"
+                },
+                {
+                  "id": "review-removed-apis",
+                  "title": "Remove APIs the new version deleted",
+                  "instructions": "Read the Kubernetes deprecation guide for every minor version crossed and replace removed API versions in manifests and Helm charts before applying.",
+                  "targets": "all"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "kubectl version",
+                  "purpose": "Confirm the API server reports the new version."
+                },
+                {
+                  "command": "kubectl get nodes -o wide",
+                  "purpose": "Confirm every node runs a kubelet of the new version."
+                },
+                {
+                  "command": "kubeconform -strict -summary .",
+                  "purpose": "Confirm the manifests still validate against the new API versions."
+                }
+              ]
+            }
+          }
+        ],
+        "severity": "high",
+        "message": "pkg:generic/amazon-eks@1.29.9: EKS 1.30 and earlier clusters are past end of extended support. Amazon EKS 1.30 and older have left extended support. AWS removes retired releases from its current calendar. An archived calendar and the AWS extended support FAQ give the recorded dates. After extended support ends, Amazon EKS upgrades clusters to a version still in support. Replacement: Amazon EKS 1.35 or later."
+      }
+    },
+    {
+      "item": {
+        "importer": "aws-eks",
+        "file": "examples/inventory/aws-eks.json",
+        "pointer": "/1/nodegroup/amiType",
+        "resource": "example-shop/workers",
+        "purl": "pkg:generic/amzn",
+        "version": "2"
+      },
+      "check": {
+        "schemaVersion": "offing.check.v1",
+        "purl": "pkg:generic/amzn",
+        "version": "2",
+        "status": "affected",
+        "findings": [
+          {
+            "ruleId": "container.host-amazon-linux.eol-2-and-older",
+            "ecosystem": "container",
+            "event": "end-of-life",
+            "severity": "high",
+            "title": "Amazon Linux 2 and the 2018.03 AMI are past end of support",
+            "summary": "Amazon Linux 2 reached the end of standard support on 2026-06-30. Its predecessor, Amazon Linux AMI 2018.03, reached the end of maintenance support on 2023-12-31.",
+            "replacement": "Amazon Linux 2023",
+            "deadline": "2026-06-30",
+            "affectedVersions": "vers:semver/<2023.0.0",
+            "sources": [
+              {
+                "title": "Amazon Linux 2 FAQs",
+                "url": "https://aws.amazon.com/amazon-linux-2/faqs/",
+                "accessedAt": "2026-12-05",
+                "archiveUrl": "https://web.archive.org/web/20261128141350/https://aws.amazon.com/amazon-linux-2/faqs/",
+                "archivedAt": "2026-11-28"
+              },
+              {
+                "title": "Amazon Linux AMI end of life",
+                "url": "https://docs.aws.amazon.com/batch/latest/userguide/al1-ami-deprecation.html",
+                "accessedAt": "2026-12-05",
+                "archiveUrl": "https://web.archive.org/web/20261124234545/https://docs.aws.amazon.com/batch/latest/userguide/al1-ami-deprecation.html",
+                "archivedAt": "2026-11-24"
+              }
+            ],
+            "migration": {
+              "constraints": [
+                "Amazon Linux 2023 is a separate major release: rebuild the host rather than upgrading in place.",
+                "Confirm installed packages and agents are available for Amazon Linux 2023 before switching."
+              ],
+              "steps": [
+                {
+                  "id": "upgrade-host",
+                  "title": "Replace the Amazon Linux host",
+                  "instructions": "Launch a replacement host on Amazon Linux 2023 from the same configuration, then move traffic to it.",
+                  "targets": "all"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "cat /etc/system-release",
+                  "purpose": "Confirm the host reports Amazon Linux 2023."
+                },
+                {
+                  "command": "dnf check-update",
+                  "purpose": "Check that package updates resolve on the new host."
+                }
+              ]
+            }
+          }
+        ],
+        "severity": "high",
+        "message": "pkg:generic/amzn@2: Amazon Linux 2 and the 2018.03 AMI are past end of support. Amazon Linux 2 reached the end of standard support on 2026-06-30. Its predecessor, Amazon Linux AMI 2018.03, reached the end of maintenance support on 2023-12-31. Replacement: Amazon Linux 2023."
+      }
+    },
+    {
+      "item": {
+        "importer": "aws-eks",
+        "file": "examples/inventory/aws-eks.json",
+        "pointer": "/1/nodegroup/version",
+        "resource": "example-shop/workers",
+        "purl": "pkg:generic/amazon-eks",
+        "version": "1.29.9"
+      },
+      "check": {
+        "schemaVersion": "offing.check.v1",
+        "purl": "pkg:generic/amazon-eks",
+        "version": "1.29.9",
+        "status": "affected",
+        "findings": [
+          {
+            "ruleId": "kubernetes.amazon-eks.1-30-and-older",
+            "ecosystem": "kubernetes",
+            "event": "end-of-life",
+            "severity": "high",
+            "title": "EKS 1.30 and earlier clusters are past end of extended support",
+            "summary": "Amazon EKS 1.30 and older have left extended support. AWS removes retired releases from its current calendar. An archived calendar and the AWS extended support FAQ give the recorded dates. After extended support ends, Amazon EKS upgrades clusters to a version still in support.",
+            "replacement": "Amazon EKS 1.35 or later",
+            "deadline": "2026-03-23",
+            "affectedVersions": "vers:semver/<1.31.0",
+            "sources": [
+              {
+                "title": "Amazon EKS: Understand the Kubernetes version lifecycle",
+                "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://web.archive.org/web/20250304065854/https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+                "archivedAt": "2025-03-04"
+              }
+            ],
+            "migration": {
+              "constraints": [
+                "Amazon EKS upgrades one minor version at a time, so cross each intervening minor version and read its upgrade notes before applying the next one.",
+                "A control plane and its node groups upgrade separately: raise the control plane first, then every node group and every add-on that pins a Kubernetes version.",
+                "Managed node groups and self-managed nodes do not follow a control-plane upgrade, so a node group left behind keeps running the older release line."
+              ],
+              "steps": [
+                {
+                  "id": "raise-cluster-version",
+                  "title": "Raise the control-plane version",
+                  "instructions": "Run aws eks update-cluster-version with the version in the replacement, or set version and spec.version in the CloudFormation, Terraform, or eksctl declaration of the cluster, and confirm the result with aws eks describe-cluster.",
+                  "targets": "declaration"
+                },
+                {
+                  "id": "raise-node-groups",
+                  "title": "Raise the node groups",
+                  "instructions": "Run aws eks update-nodegroup-version for each managed node group, and replace the Amazon EKS optimized AMI in the launch template of each self-managed group so its nodes roll onto the new version.",
+                  "targets": "all"
+                },
+                {
+                  "id": "update-versioned-addons",
+                  "title": "Update the add-ons that pin a version",
+                  "instructions": "Set kube-proxy, Amazon VPC CNI, and CoreDNS to the version Amazon EKS recommends for the new cluster version, and check any other add-on that declares a Kubernetes version.",
+                  "targets": "all"
+                },
+                {
+                  "id": "review-removed-apis",
+                  "title": "Remove APIs the new version deleted",
+                  "instructions": "Read the Kubernetes deprecation guide for every minor version crossed and replace removed API versions in manifests and Helm charts before applying.",
+                  "targets": "all"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "kubectl version",
+                  "purpose": "Confirm the API server reports the new version."
+                },
+                {
+                  "command": "kubectl get nodes -o wide",
+                  "purpose": "Confirm every node runs a kubelet of the new version."
+                },
+                {
+                  "command": "kubeconform -strict -summary .",
+                  "purpose": "Confirm the manifests still validate against the new API versions."
+                }
+              ]
+            }
+          }
+        ],
+        "severity": "high",
+        "message": "pkg:generic/amazon-eks@1.29.9: EKS 1.30 and earlier clusters are past end of extended support. Amazon EKS 1.30 and older have left extended support. AWS removes retired releases from its current calendar. An archived calendar and the AWS extended support FAQ give the recorded dates. After extended support ends, Amazon EKS upgrades clusters to a version still in support. Replacement: Amazon EKS 1.35 or later."
+      }
+    },
+    {
+      "item": {
+        "importer": "aws-eks",
+        "file": "examples/inventory/aws-eks.json",
+        "pointer": "/2/cluster/version",
+        "resource": "example-shop-staging",
+        "purl": "pkg:generic/amazon-eks",
+        "version": "1.34.2"
+      },
+      "check": {
+        "schemaVersion": "offing.check.v1",
+        "purl": "pkg:generic/amazon-eks",
+        "version": "1.34.2",
+        "status": "affected",
+        "findings": [
+          {
+            "ruleId": "kubernetes.amazon-eks.1-34",
+            "ecosystem": "kubernetes",
+            "event": "end-of-support",
+            "severity": "low",
+            "title": "EKS 1.34 cluster is scheduled to leave standard support",
+            "summary": "The Amazon EKS release calendar gives 1.34 end of standard support on 2026-12-02 and end of extended support on 2027-12-02. A cluster past end of standard support is billed at the extended-support rate for every hour it stays on 1.34.",
+            "replacement": "Amazon EKS 1.35 or later",
+            "deadline": "2026-12-02",
+            "affectedVersions": "vers:semver/>=1.34.0|<1.35.0",
+            "sources": [
+              {
+                "title": "Amazon EKS: Understand the Kubernetes version lifecycle",
+                "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+                "accessedAt": "2026-12-09",
+                "archiveUrl": "https://web.archive.org/web/20261120100244/https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+                "archivedAt": "2026-11-20"
+              }
+            ],
+            "migration": {
+              "constraints": [
+                "Amazon EKS upgrades one minor version at a time, so cross each intervening minor version and read its upgrade notes before applying the next one.",
+                "A control plane and its node groups upgrade separately: raise the control plane first, then every node group and every add-on that pins a Kubernetes version.",
+                "Managed node groups and self-managed nodes do not follow a control-plane upgrade, so a node group left behind keeps running the older release line."
+              ],
+              "steps": [
+                {
+                  "id": "raise-cluster-version",
+                  "title": "Raise the control-plane version",
+                  "instructions": "Run aws eks update-cluster-version with the version in the replacement, or set version and spec.version in the CloudFormation, Terraform, or eksctl declaration of the cluster, and confirm the result with aws eks describe-cluster.",
+                  "targets": "declaration"
+                },
+                {
+                  "id": "raise-node-groups",
+                  "title": "Raise the node groups",
+                  "instructions": "Run aws eks update-nodegroup-version for each managed node group, and replace the Amazon EKS optimized AMI in the launch template of each self-managed group so its nodes roll onto the new version.",
+                  "targets": "all"
+                },
+                {
+                  "id": "update-versioned-addons",
+                  "title": "Update the add-ons that pin a version",
+                  "instructions": "Set kube-proxy, Amazon VPC CNI, and CoreDNS to the version Amazon EKS recommends for the new cluster version, and check any other add-on that declares a Kubernetes version.",
+                  "targets": "all"
+                },
+                {
+                  "id": "review-removed-apis",
+                  "title": "Remove APIs the new version deleted",
+                  "instructions": "Read the Kubernetes deprecation guide for every minor version crossed and replace removed API versions in manifests and Helm charts before applying.",
+                  "targets": "all"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "kubectl version",
+                  "purpose": "Confirm the API server reports the new version."
+                },
+                {
+                  "command": "kubectl get nodes -o wide",
+                  "purpose": "Confirm every node runs a kubelet of the new version."
+                },
+                {
+                  "command": "kubeconform -strict -summary .",
+                  "purpose": "Confirm the manifests still validate against the new API versions."
+                }
+              ]
+            }
+          }
+        ],
+        "severity": "low",
+        "message": "pkg:generic/amazon-eks@1.34.2: EKS 1.34 cluster is scheduled to leave standard support. The Amazon EKS release calendar gives 1.34 end of standard support on 2026-12-02 and end of extended support on 2027-12-02. A cluster past end of standard support is billed at the extended-support rate for every hour it stays on 1.34. Replacement: Amazon EKS 1.35 or later."
+      }
+    },
+    {
+      "item": {
+        "importer": "aws-eks",
+        "file": "examples/inventory/aws-eks.json",
+        "pointer": "/3/nodegroup/amiType",
+        "resource": "example-shop-staging/workers",
+        "purl": "pkg:generic/amzn",
+        "version": "2023"
+      },
+      "check": {
+        "schemaVersion": "offing.check.v1",
+        "purl": "pkg:generic/amzn",
+        "version": "2023",
+        "status": "affected",
+        "findings": [
+          {
+            "ruleId": "container.host-amazon-linux.eol-2023",
+            "ecosystem": "container",
+            "event": "scheduled-end-of-life",
+            "severity": "low",
+            "title": "Amazon Linux 2023 maintenance ends",
+            "summary": "AWS ends maintenance for the Amazon Linux 2023 major release on 2029-06-30.",
+            "deadline": "2029-06-30",
+            "affectedVersions": "vers:semver/>=2023.0.0|<2024.0.0",
+            "sources": [
+              {
+                "title": "Amazon Linux 2023 release cadence",
+                "url": "https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://web.archive.org/web/20261125140820/https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html",
+                "archivedAt": "2026-11-25"
+              },
+              {
+                "title": "Amazon Linux 2023 FAQs",
+                "url": "https://aws.amazon.com/linux/amazon-linux-2023/faqs/",
+                "accessedAt": "2026-12-06"
+              }
+            ]
+          }
+        ],
+        "severity": "low",
+        "message": "pkg:generic/amzn@2023: Amazon Linux 2023 maintenance ends. AWS ends maintenance for the Amazon Linux 2023 major release on 2029-06-30."
+      }
+    },
+    {
+      "item": {
+        "importer": "aws-eks",
+        "file": "examples/inventory/aws-eks.json",
+        "pointer": "/3/nodegroup/version",
+        "resource": "example-shop-staging/workers",
+        "purl": "pkg:generic/amazon-eks",
+        "version": "1.34.2"
+      },
+      "check": {
+        "schemaVersion": "offing.check.v1",
+        "purl": "pkg:generic/amazon-eks",
+        "version": "1.34.2",
+        "status": "affected",
+        "findings": [
+          {
+            "ruleId": "kubernetes.amazon-eks.1-34",
+            "ecosystem": "kubernetes",
+            "event": "end-of-support",
+            "severity": "low",
+            "title": "EKS 1.34 cluster is scheduled to leave standard support",
+            "summary": "The Amazon EKS release calendar gives 1.34 end of standard support on 2026-12-02 and end of extended support on 2027-12-02. A cluster past end of standard support is billed at the extended-support rate for every hour it stays on 1.34.",
+            "replacement": "Amazon EKS 1.35 or later",
+            "deadline": "2026-12-02",
+            "affectedVersions": "vers:semver/>=1.34.0|<1.35.0",
+            "sources": [
+              {
+                "title": "Amazon EKS: Understand the Kubernetes version lifecycle",
+                "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+                "accessedAt": "2026-12-09",
+                "archiveUrl": "https://web.archive.org/web/20261120100244/https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+                "archivedAt": "2026-11-20"
+              }
+            ],
+            "migration": {
+              "constraints": [
+                "Amazon EKS upgrades one minor version at a time, so cross each intervening minor version and read its upgrade notes before applying the next one.",
+                "A control plane and its node groups upgrade separately: raise the control plane first, then every node group and every add-on that pins a Kubernetes version.",
+                "Managed node groups and self-managed nodes do not follow a control-plane upgrade, so a node group left behind keeps running the older release line."
+              ],
+              "steps": [
+                {
+                  "id": "raise-cluster-version",
+                  "title": "Raise the control-plane version",
+                  "instructions": "Run aws eks update-cluster-version with the version in the replacement, or set version and spec.version in the CloudFormation, Terraform, or eksctl declaration of the cluster, and confirm the result with aws eks describe-cluster.",
+                  "targets": "declaration"
+                },
+                {
+                  "id": "raise-node-groups",
+                  "title": "Raise the node groups",
+                  "instructions": "Run aws eks update-nodegroup-version for each managed node group, and replace the Amazon EKS optimized AMI in the launch template of each self-managed group so its nodes roll onto the new version.",
+                  "targets": "all"
+                },
+                {
+                  "id": "update-versioned-addons",
+                  "title": "Update the add-ons that pin a version",
+                  "instructions": "Set kube-proxy, Amazon VPC CNI, and CoreDNS to the version Amazon EKS recommends for the new cluster version, and check any other add-on that declares a Kubernetes version.",
+                  "targets": "all"
+                },
+                {
+                  "id": "review-removed-apis",
+                  "title": "Remove APIs the new version deleted",
+                  "instructions": "Read the Kubernetes deprecation guide for every minor version crossed and replace removed API versions in manifests and Helm charts before applying.",
+                  "targets": "all"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "kubectl version",
+                  "purpose": "Confirm the API server reports the new version."
+                },
+                {
+                  "command": "kubectl get nodes -o wide",
+                  "purpose": "Confirm every node runs a kubelet of the new version."
+                },
+                {
+                  "command": "kubeconform -strict -summary .",
+                  "purpose": "Confirm the manifests still validate against the new API versions."
+                }
+              ]
+            }
+          }
+        ],
+        "severity": "low",
+        "message": "pkg:generic/amazon-eks@1.34.2: EKS 1.34 cluster is scheduled to leave standard support. The Amazon EKS release calendar gives 1.34 end of standard support on 2026-12-02 and end of extended support on 2027-12-02. A cluster past end of standard support is billed at the extended-support rate for every hour it stays on 1.34. Replacement: Amazon EKS 1.35 or later."
+      }
+    }
+  ],
+  "unrecognized": []
+}

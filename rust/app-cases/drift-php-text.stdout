@@ -1,0 +1,9 @@
+php
+  .github/workflows/ci.yml:10  GitHub Actions shivammathur/setup-php php-version  8.3  (pin, 8.3)
+  .php-version:1  .php-version  8.2.29  (pin, 8.2)
+  .tool-versions:1  .tool-versions  8.2.29  (pin, 8.2)
+  composer.json:3  composer.json require.php  ^8.2  (floor, 8.2)
+  composer.json:7  composer.json config.platform.php  8.2.29  (pin, 8.2)
+  Dockerfile:1  Dockerfile FROM  8.3-fpm  (pin, 8.3)
+  releases: 8.2, 8.3
+  DRIFT

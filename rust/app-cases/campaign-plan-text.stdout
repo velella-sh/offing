@@ -1,0 +1,62 @@
+Campaign node-18-to-22-demo (2026-11-27)
+Target: nodejs@22
+Batch 1 · https://github.com/example/service-01 @ 9a6b23435e8784e9bc913c32d29d51dd1820aa72 · queued
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 1 · https://github.com/example/service-03 @ 7d3c64af2e48e7f70281be83336b3b19845203c9 · queued
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 1 · https://github.com/example/service-05 @ 8dd9afe49c25d1b897fad256146611e16209936e · queued
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 1 · https://github.com/example/service-07 @ bb28476aeac1ea7764322f8b7e6855e3b385b35f · queued
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 1 · https://github.com/example/service-09 @ 58e8a2ffd0befed5fcd9c18b71590eed889660f0 · queued
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 2 · https://github.com/example/service-11 @ 87c319784e65aca396fd45d8ba7fe30f2e82b743 · queued
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 2 · https://github.com/example/service-13 @ 47b71ad2127cac29aead39cc712723954efaf870 · queued
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 2 · https://github.com/example/service-15 @ 71bf8cbb9a6f52a6a554dade5dd294f685ff57c8 · queued
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 2 · https://github.com/example/service-17 @ f922377d553b5d3755c8b884b60bdbf19d7df3e0 · queued
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 2 · https://github.com/example/service-19 @ 266d7bfa1d404f6a14371945f2bf8aca99b42ebd · queued
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 3 · https://gitlab.example.invalid/forge/fixture/service-02 @ 33ff46c2bdae43fee553d5fff23e10e2f0822c9b · queued
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 3 · https://gitlab.example.invalid/forge/fixture/service-04 @ 000434213ec7705d41d9a73c657a5552a2cb7fa8 · queued
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 3 · https://gitlab.example.invalid/forge/fixture/service-06 @ 99acf1563d3f3564a0e2230ccab5ad05c7bc751e · queued
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 3 · https://gitlab.example.invalid/forge/fixture/service-08 @ 96e6b3cb9d9ee46ddc579f0bcb70059faa7ffec7 · queued
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 3 · https://gitlab.example.invalid/forge/fixture/service-10 @ 4a8352807c33bf39a0546ca7953a1bba0b15f37d · queued
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 4 · https://gitlab.example.invalid/forge/fixture/service-12 @ c32c59628965e3e99444144562236a612858cf97 · queued
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 4 · https://gitlab.example.invalid/forge/fixture/service-14 @ ed9fc20a78d5e646ab09a378d85a20b63449ec29 · queued
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 4 · https://gitlab.example.invalid/forge/fixture/service-16 @ 912c5d2f8fdb80a54ee8d664253f4e21dd5b220e · queued
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 4 · https://gitlab.example.invalid/forge/fixture/service-18 @ 8b2339ff6ec9900d8b9f1b5281ed50d8cf35eca8 · queued
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 4 · https://gitlab.example.invalid/forge/fixture/service-20 @ de3eba904ea26e44496ed8597d140533cc927302 · queued
+  Codemods: runtime-pins
+  test: ["npm","run","test"]

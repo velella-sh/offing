@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "offing.scan.v1",
+  "root": "[CWD]/tests/fixtures/github-actions",
+  "scannedAt": "[..]",
+  "findings": [],
+  "unclassified": {
+    "count": 0,
+    "references": []
+  },
+  "diagnostics": [],
+  "data": {
+    "source": "bundled",
+    "version": "0.3.4",
+    "createdAt": null,
+    "reviewedThrough": "2026-12-30",
+    [..],
+    "stale": false
+  },
+  "coverage": {
+    "ecosystems": [
+      "container",
+      "github-actions",
+      "kubernetes",
+      "shell"
+    ],
+    "filesRead": [
+      "matrix-node/negative/.github/workflows/matrix-node.yml",
+      "matrix-node/positive/.github/workflows/matrix-node.yml",
+      "runner-labels/negative/.github/workflows/runner-labels.yml",
+      "runner-labels/positive/.github/workflows/runner-labels.yml"
+    ],
+    "unsupportedFiles": []
+  },
+  "asOf": "2026-12-30",
+  "identity": {
+    "commit": null,
+    "offingVersion": "0.1.9"
+  }
+}

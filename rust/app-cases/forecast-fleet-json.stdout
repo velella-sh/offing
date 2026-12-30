@@ -1,0 +1,142 @@
+{
+  "schemaVersion": "offing.fleet-forecast.v1",
+  "today": "2026-12-30",
+  "repositoryCount": 2,
+  "unavailable": [],
+  "coverage": {
+    "classified": 2,
+    "noData": 2,
+    "share": 0.5
+  },
+  "byOwner": [
+    {
+      "name": "@example/platform",
+      "coverage": {
+        "classified": 1,
+        "noData": 0,
+        "share": 0
+      },
+      "buckets": [
+        {
+          "months": 3,
+          "until": "2027-03-30",
+          "items": []
+        },
+        {
+          "months": 6,
+          "until": "2027-06-30",
+          "items": []
+        },
+        {
+          "months": 12,
+          "until": "2027-12-30",
+          "items": []
+        }
+      ]
+    },
+    {
+      "name": "@example/runtime",
+      "coverage": {
+        "classified": 1,
+        "noData": 0,
+        "share": 0
+      },
+      "buckets": [
+        {
+          "months": 3,
+          "until": "2027-03-30",
+          "items": []
+        },
+        {
+          "months": 6,
+          "until": "2027-06-30",
+          "items": []
+        },
+        {
+          "months": 12,
+          "until": "2027-12-30",
+          "items": []
+        }
+      ]
+    },
+    {
+      "name": "unowned",
+      "coverage": {
+        "classified": 1,
+        "noData": 2,
+        "share": 0.6666666666666666
+      },
+      "buckets": [
+        {
+          "months": 3,
+          "until": "2027-03-30",
+          "items": []
+        },
+        {
+          "months": 6,
+          "until": "2027-06-30",
+          "items": []
+        },
+        {
+          "months": 12,
+          "until": "2027-12-30",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "byRepository": [
+    {
+      "name": "example/app",
+      "coverage": {
+        "classified": 1,
+        "noData": 1,
+        "share": 0.5
+      },
+      "buckets": [
+        {
+          "months": 3,
+          "until": "2027-03-30",
+          "items": []
+        },
+        {
+          "months": 6,
+          "until": "2027-06-30",
+          "items": []
+        },
+        {
+          "months": 12,
+          "until": "2027-12-30",
+          "items": []
+        }
+      ],
+      "host": "https://gitlab.example"
+    },
+    {
+      "name": "example/edge",
+      "coverage": {
+        "classified": 1,
+        "noData": 1,
+        "share": 0.5
+      },
+      "buckets": [
+        {
+          "months": 3,
+          "until": "2027-03-30",
+          "items": []
+        },
+        {
+          "months": 6,
+          "until": "2027-06-30",
+          "items": []
+        },
+        {
+          "months": 12,
+          "until": "2027-12-30",
+          "items": []
+        }
+      ],
+      "host": "https://gitlab.example"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "offing.scan.v1",
+  "root": "[CWD]/tests/fixtures/monorepo/cargo",
+  "scannedAt": "[..]",
+  "findings": [
+    {
+      "id": "rust.crate.failure.unmaintained:crates/core/Cargo.toml:8",
+      "ruleId": "rust.crate.failure.unmaintained",
+      "title": "failure is no longer maintained",
+      "summary": "crates/core/Cargo.toml declares failure 0.1 in dependencies. The failure crate is officially end-of-life: its former maintainer marked it deprecated and announced there will be no further updates or maintenance.",
+      "severity": "medium",
+      "location": {
+        "path": "crates/core/Cargo.toml",
+        "line": 8
+      },
+      "replacement": "anyhow, eyre, fehler, or snafu",
+      "migration": {
+        "constraints": [
+          "Keep error types, `Display` output, and public error conversions stable for callers of this crate."
+        ],
+        "steps": [
+          {
+            "id": "replace-failure",
+            "title": "Replace failure",
+            "instructions": "Replace failure with anyhow for application errors or thiserror/snafu for library error types, and update `Fail` derives, `failure::Error`, and `format_err!` uses.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "cargo build --all-targets && cargo test",
+            "purpose": "Build and test after the error-handling change."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "RustSec advisory RUSTSEC-2020-0036",
+          "url": "https://rustsec.org/advisories/RUSTSEC-2020-0036.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://raw.githubusercontent.com/RustSec/advisory-db/e1a39a608578ce903f445978702bac79d09263d3/crates/failure/RUSTSEC-2020-0036.md",
+          "archivedAt": "2024-02-10"
+        },
+        {
+          "title": "failure maintainer deprecation notice",
+          "url": "https://github.com/rust-lang-nursery/failure/blob/135e2a3b9af422d9a9dc37ce7c69354c9b36e94b/README.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/rust-lang-nursery/failure/135e2a3b9af422d9a9dc37ce7c69354c9b36e94b/README.md",
+          "archivedAt": "2020-05-02"
+        }
+      ],
+      "usages": [],
+      "impact": {
+        "usageCount": 0,
+        "affectedFiles": 0,
+        "level": "none"
+      },
+      "detector": "rust",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      },
+      "packages": [
+        "core-lib"
+      ],
+      "affectedPackages": 3
+    }
+  ],
+  "unclassified": {
+    "count": 0,
+    "references": []
+  },
+  "diagnostics": [],
+  "data": {
+    "source": "bundled",
+    "version": "0.3.4",
+    "createdAt": null,
+    "reviewedThrough": "2026-12-30",
+    [..],
+    "stale": false
+  },
+  "coverage": {
+    "ecosystems": [
+      "rust"
+    ],
+    "filesRead": [
+      "Cargo.toml",
+      "crates/app/Cargo.toml",
+      "crates/core/Cargo.toml",
+      "crates/ui/Cargo.toml"
+    ],
+    "unsupportedFiles": []
+  },
+  "asOf": "2026-12-30",
+  "identity": {
+    "commit": null,
+    "offingVersion": "0.1.9"
+  }
+}

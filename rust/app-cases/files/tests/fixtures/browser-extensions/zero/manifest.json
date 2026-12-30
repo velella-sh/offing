@@ -1,0 +1,6 @@
+{
+  "manifest_version": 3,
+  "name": "Current",
+  "version": "1.0",
+  "action": { "browser_style": false }
+}

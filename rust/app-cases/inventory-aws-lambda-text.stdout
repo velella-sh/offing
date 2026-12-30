@@ -1,0 +1,5 @@
+examples/inventory/aws-lambda.json
+  checkout-receipts  nodejs14.x  affected  serverless.aws-lambda.nodejs14.x  /Functions/0/Runtime
+
+No lifecycle data (not a statement that it is safe)
+  health-probe  nodejs26.x  /Functions/2/Runtime

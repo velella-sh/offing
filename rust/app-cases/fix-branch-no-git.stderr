@@ -1,0 +1,2 @@
+Offing failed unexpectedly: --branch needs a git repository.
+Next: Re-run with --debug to see the stack trace, then open an issue if it persists.

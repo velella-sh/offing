@@ -1,0 +1,13 @@
+Offing release verification
+Install: @velella/offing@0.1.9
+[..]
+Files: not checked: this installation has no dist/src/release-manifest.json (the version predates release manifests)
+Signature: not checked: this installation has no dist/src/release-manifest.json.sigstore.json
+Lifecycle data: bundled 0.3.4 — ships inside this package; covered by the files above and not separately signed
+
+Could not check offline (these need the network):
+  - the npm registry signature over the published tarball: run `npm audit signatures` (needs network)
+  - the npm provenance attestation: run `npm audit signatures --json`, or read `dist.attestations` from the registry (needs network)
+  - GitHub build attestations for a standalone binary: run `gh attestation verify <file> --repo velella-sh/offing` (needs network)
+
+Result: nothing could be verified offline in this installation; see the commands above.

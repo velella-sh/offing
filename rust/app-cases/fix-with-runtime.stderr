@@ -1,0 +1,1 @@
+Usage: offing fix [path] [--actions [--pr] | --runtime <name> [--pr]] [--dry-run | --branch] [--json | --show [--no-animation]] [--lockfile] [--check-inputs] [--verify]

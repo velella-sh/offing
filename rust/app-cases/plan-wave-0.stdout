@@ -1,0 +1,23 @@
+Plan: 10 tasks in 6 waves
+
+Wave 0 (5 tasks)
+  CRITICAL  Retired actions/upload-artifact release
+    .github/workflows/release.yml
+    Effort: 0.5 to 2.5 hours, likely 1
+      because: 1 affected file; 0 breaking APIs at 0 call sites; a codemod covers this rule and may still refuse a site; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+  HIGH  Unsupported actions/checkout Node.js 20 runtime
+    .github/workflows/ci.yml
+    Effort: 0.5 to 2.5 hours, likely 1
+      because: 1 affected file; 0 breaking APIs at 0 call sites; a codemod covers this rule and may still refuse a site; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+  HIGH  Unsupported actions/setup-node Node.js 20 runtime
+    .github/workflows/deploy.yml
+    Effort: 0.5 to 2.5 hours, likely 1
+      because: 1 affected file; 0 breaking APIs at 0 call sites; a codemod covers this rule and may still refuse a site; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+  HIGH  q is deprecated
+    package-lock.json, packages/web/package.json
+    Effort: 1 to 3 hours, likely 1.5
+      because: 2 affected files; 0 breaking APIs at 0 call sites; no codemod; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+  MEDIUM  uglify-es is deprecated
+    services/billing/package-lock.json, services/billing/package.json
+    Effort: 1 to 3 hours, likely 1.5
+      because: 2 affected files; 0 breaking APIs at 0 call sites; no codemod; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)

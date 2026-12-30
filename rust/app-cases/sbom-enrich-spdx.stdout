@@ -1,0 +1,68 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "Offing SBOM example repository",
+  "documentNamespace": "https://velella.sh/offing/sbom/example-repository",
+  "creationInfo": {
+    "created": "[..]",
+    "creators": [
+      "Organization: Velella"
+    ]
+  },
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-request",
+      "name": "request",
+      "versionInfo": "2.88.2",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/request@2.88.2"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceType": "LocationRef-ebb-lifecycle",
+          "referenceLocator": "https://velella.sh/ebb/api/v1/rules/npm.package.request.deprecated.json",
+          "comment": "Ebb lifecycle: deprecated"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceType": "LocationRef-ebb-lifecycle",
+          "referenceLocator": "https://velella.sh/ebb/api/v1/rules/osv.npm.request.json",
+          "comment": "Ebb lifecycle: deprecated"
+        }
+      ],
+      "annotations": [
+        {
+          "annotationType": "OTHER",
+          "annotator": "Organization: Ebb",
+          "annotationDate": "[..]",
+          "comment": "{\"profile\":\"ebb:lifecycle:\",\"ruleId\":\"npm.package.request.deprecated\",\"event\":\"deprecated\",\"ruleUrl\":\"https://velella.sh/ebb/api/v1/rules/npm.package.request.deprecated.json\",\"evidenceUrls\":[\"https://www.npmjs.com/package/request\"],\"replacement\":{\"text\":\"Native fetch or a maintained HTTP client\",\"targets\":[{\"purl\":\"pkg:npm/undici\",\"name\":\"undici\",\"kind\":\"alternative\",\"note\":\"Modern HTTP/1.1 client for Node.js\"},{\"purl\":\"pkg:npm/axios\",\"name\":\"axios\",\"kind\":\"alternative\",\"note\":\"Promise-based HTTP client\"},{\"purl\":\"pkg:npm/got\",\"name\":\"got\",\"kind\":\"alternative\",\"note\":\"Human-friendly HTTP request library for Node.js\"}]}}"
+        },
+        {
+          "annotationType": "OTHER",
+          "annotator": "Organization: Ebb",
+          "annotationDate": "[..]",
+          "comment": "{\"profile\":\"ebb:lifecycle:\",\"ruleId\":\"osv.npm.request\",\"event\":\"deprecated\",\"ruleUrl\":\"https://velella.sh/ebb/api/v1/rules/osv.npm.request.json\",\"evidenceUrls\":[\"https://osv.dev/vulnerability/GHSA-p8p7-x288-28g6\"]}"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-local",
+      "name": "example-repository",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-local"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Nothing was written: no rule has the id "npm.package.nothing.deprecated" in @velella/ebb/registry/*.json. Add the rule to Ebb first (https://github.com/velella-sh/ebb, docs/RULES.md there), then update @velella/ebb here.

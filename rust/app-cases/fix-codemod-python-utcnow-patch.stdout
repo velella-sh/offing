@@ -1,0 +1,11 @@
+--- a/input.py
++++ b/input.py
+@@ -1,4 +1,4 @@
+-from datetime import datetime
+-
+-started = datetime.utcnow()
+-elapsed = datetime.utcfromtimestamp(1735689600)
++from datetime import datetime, timezone
++
++started = datetime.now(timezone.utc).replace(tzinfo=None)
++elapsed = datetime.fromtimestamp(1735689600, timezone.utc).replace(tzinfo=None)

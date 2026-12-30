@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "offing.drift.v1",
+  "runtimes": [
+    {
+      "runtime": "go",
+      "pins": [
+        {
+          "path": ".go-version",
+          "line": 1,
+          "source": ".go-version",
+          "raw": "1.27.0",
+          "kind": "pin",
+          "release": "1.27"
+        },
+        {
+          "path": "Dockerfile",
+          "line": 1,
+          "source": "Dockerfile FROM",
+          "raw": "1.26-alpine",
+          "kind": "pin",
+          "release": "1.26"
+        },
+        {
+          "path": "go.mod",
+          "line": 3,
+          "source": "go.mod go",
+          "raw": "1.26",
+          "kind": "floor",
+          "release": "1.26"
+        },
+        {
+          "path": "go.mod",
+          "line": 5,
+          "source": "go.mod toolchain",
+          "raw": "go1.26.1",
+          "kind": "pin",
+          "release": "1.26"
+        }
+      ],
+      "releases": [
+        "1.26",
+        "1.27"
+      ],
+      "floorConflicts": [],
+      "drifted": true
+    }
+  ]
+}

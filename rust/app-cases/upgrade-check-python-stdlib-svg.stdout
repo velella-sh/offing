@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 1000 158">
+  <title id="title">2 blockers for python@3.14</title>
+  <rect width="100%" height="100%" rx="14" fill="#f7faff"/>
+  <g font-family="monospace" font-size="15">
+    <text x="28" y="44" fill="#284f91"><title>2 blockers for python@3.14</title>2 blockers for python@3.14</text>
+    <text x="56" y="72" fill="#17243a"><title>No recorded dependency path</title>No recorded dependency path</text>
+    <text x="84" y="100" fill="#17243a"><title>cgi · first supporting release: unknown</title>cgi · first supporting release: unknown</text>
+    <text x="84" y="128" fill="#17243a"><title>telnetlib · first supporting release: unknown</title>telnetlib · first supporting release: unknown</text>
+  </g>
+</svg>

@@ -1,0 +1,1 @@
+Usage: offing attest [path] --subject <file|sha256:...> [--sbom <file>] [--data-version <version>]

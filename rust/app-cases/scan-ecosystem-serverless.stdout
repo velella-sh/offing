@@ -1,0 +1,2246 @@
+{
+  "schemaVersion": "offing.scan.v1",
+  "root": "[CWD]/tests/fixtures/serverless",
+  "scannedAt": "[..]",
+  "findings": [
+    {
+      "id": "serverless.aws-lambda.dotnetcore3.1:positive/template.yaml:21",
+      "ruleId": "serverless.aws-lambda.dotnetcore3.1",
+      "title": "AWS Lambda .NET Core 3.1 runtime is end-of-life",
+      "summary": "positive/template.yaml declares runtime dotnetcore3.1. The AWS Lambda runtimes table lists dotnetcore3.1 under Deprecated runtimes with deprecation date 2023-04-03. AWS no longer applies security or other updates to that managed runtime.",
+      "severity": "high",
+      "location": {
+        "path": "positive/template.yaml",
+        "line": 21
+      },
+      "replacement": "dotnet10",
+      "deadline": "2023-04-03",
+      "migration": {
+        "constraints": [
+          "Keep provider.runtime, Globals.Function.Runtime, per-function Runtime, and Terraform aws_lambda_function.runtime on one AWS Lambda runtime identifier that AWS still supports.",
+          "Raising the managed runtime can require .NET TFMs and package updates; confirm the project targets the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-lambda-runtime",
+            "title": "Raise the AWS Lambda runtime",
+            "instructions": "Change the reported Runtime (or provider.runtime / terraform runtime) from dotnetcore3.1 to a supported AWS Lambda .NET identifier (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-lambda-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other SAM/CloudFormation Globals or function Runtime, serverless.yml provider or function runtime, Terraform aws_lambda_function.runtime, and CI deploy config that still pins dotnetcore3.1.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "sam validate || serverless print || terraform validate",
+            "purpose": "Validate the updated SAM, Serverless Framework, or Terraform declaration before deploy."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "AWS Lambda runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "AWS Lambda runtime deprecation policy and deprecated runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261127053250/https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "archivedAt": "2026-11-27"
+        }
+      ],
+      "detector": "serverless",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "serverless.aws-lambda.nodejs12.x:formats/pulumi.ts:5",
+      "ruleId": "serverless.aws-lambda.nodejs12.x",
+      "title": "AWS Lambda Node.js 12 runtime is end-of-life",
+      "summary": "formats/pulumi.ts declares runtime nodejs12.x. The AWS Lambda runtimes table lists nodejs12.x under Deprecated runtimes with deprecation date 2023-03-31. AWS no longer applies security or other updates to that managed runtime.",
+      "severity": "high",
+      "location": {
+        "path": "formats/pulumi.ts",
+        "line": 5
+      },
+      "replacement": "nodejs24.x or nodejs22.x",
+      "deadline": "2023-03-31",
+      "migration": {
+        "constraints": [
+          "Keep provider.runtime, Globals.Function.Runtime, per-function Runtime, and Terraform aws_lambda_function.runtime on one AWS Lambda runtime identifier that AWS still supports.",
+          "Raising the managed runtime can require Node.js language and dependency changes; confirm handlers and native modules run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-lambda-runtime",
+            "title": "Raise the AWS Lambda runtime",
+            "instructions": "Change the reported Runtime (or provider.runtime / terraform runtime) from nodejs12.x to a supported AWS Lambda Node.js identifier (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-lambda-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other SAM/CloudFormation Globals or function Runtime, serverless.yml provider or function runtime, Terraform aws_lambda_function.runtime, and CI deploy config that still pins nodejs12.x.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "sam validate || serverless print || terraform validate",
+            "purpose": "Validate the updated SAM, Serverless Framework, or Terraform declaration before deploy."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "AWS Lambda runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "AWS Lambda runtime deprecation policy and deprecated runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261127053250/https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "archivedAt": "2026-11-27"
+        }
+      ],
+      "detector": "serverless",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "serverless.aws-lambda.nodejs12.x:positive/template.yaml:27",
+      "ruleId": "serverless.aws-lambda.nodejs12.x",
+      "title": "AWS Lambda Node.js 12 runtime is end-of-life",
+      "summary": "positive/template.yaml declares runtime nodejs12.x. The AWS Lambda runtimes table lists nodejs12.x under Deprecated runtimes with deprecation date 2023-03-31. AWS no longer applies security or other updates to that managed runtime.",
+      "severity": "high",
+      "location": {
+        "path": "positive/template.yaml",
+        "line": 27
+      },
+      "replacement": "nodejs24.x or nodejs22.x",
+      "deadline": "2023-03-31",
+      "migration": {
+        "constraints": [
+          "Keep provider.runtime, Globals.Function.Runtime, per-function Runtime, and Terraform aws_lambda_function.runtime on one AWS Lambda runtime identifier that AWS still supports.",
+          "Raising the managed runtime can require Node.js language and dependency changes; confirm handlers and native modules run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-lambda-runtime",
+            "title": "Raise the AWS Lambda runtime",
+            "instructions": "Change the reported Runtime (or provider.runtime / terraform runtime) from nodejs12.x to a supported AWS Lambda Node.js identifier (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-lambda-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other SAM/CloudFormation Globals or function Runtime, serverless.yml provider or function runtime, Terraform aws_lambda_function.runtime, and CI deploy config that still pins nodejs12.x.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "sam validate || serverless print || terraform validate",
+            "purpose": "Validate the updated SAM, Serverless Framework, or Terraform declaration before deploy."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "AWS Lambda runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "AWS Lambda runtime deprecation policy and deprecated runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261127053250/https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "archivedAt": "2026-11-27"
+        }
+      ],
+      "detector": "serverless",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "serverless.aws-lambda.nodejs14.x:formats/cdk-stack.ts:6",
+      "ruleId": "serverless.aws-lambda.nodejs14.x",
+      "title": "AWS Lambda Node.js 14 runtime is end-of-life",
+      "summary": "formats/cdk-stack.ts declares runtime nodejs14.x. The AWS Lambda runtimes table lists nodejs14.x under Deprecated runtimes with deprecation date 2023-12-04. AWS no longer applies security or other updates to that managed runtime.",
+      "severity": "high",
+      "location": {
+        "path": "formats/cdk-stack.ts",
+        "line": 6
+      },
+      "replacement": "nodejs22.x or nodejs24.x",
+      "deadline": "2023-12-04",
+      "migration": {
+        "constraints": [
+          "Keep provider.runtime, Globals.Function.Runtime, per-function Runtime, and Terraform aws_lambda_function.runtime on one AWS Lambda runtime identifier that AWS still supports.",
+          "Raising the managed runtime can require Node.js language and dependency changes; confirm handlers and native modules run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-lambda-runtime",
+            "title": "Raise the AWS Lambda runtime",
+            "instructions": "Change the reported Runtime (or provider.runtime / terraform runtime) from nodejs14.x to a supported AWS Lambda Node.js identifier (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-lambda-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other SAM/CloudFormation Globals or function Runtime, serverless.yml provider or function runtime, Terraform aws_lambda_function.runtime, and CI deploy config that still pins nodejs14.x.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "sam validate || serverless print || terraform validate",
+            "purpose": "Validate the updated SAM, Serverless Framework, or Terraform declaration before deploy."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "AWS Lambda runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "AWS Lambda runtime deprecation policy and deprecated runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261127053250/https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "archivedAt": "2026-11-27"
+        }
+      ],
+      "detector": "serverless",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "serverless.aws-lambda.nodejs14.x:formats/pulumi.ts:4",
+      "ruleId": "serverless.aws-lambda.nodejs14.x",
+      "title": "AWS Lambda Node.js 14 runtime is end-of-life",
+      "summary": "formats/pulumi.ts declares runtime nodejs14.x. The AWS Lambda runtimes table lists nodejs14.x under Deprecated runtimes with deprecation date 2023-12-04. AWS no longer applies security or other updates to that managed runtime.",
+      "severity": "high",
+      "location": {
+        "path": "formats/pulumi.ts",
+        "line": 4
+      },
+      "replacement": "nodejs22.x or nodejs24.x",
+      "deadline": "2023-12-04",
+      "migration": {
+        "constraints": [
+          "Keep provider.runtime, Globals.Function.Runtime, per-function Runtime, and Terraform aws_lambda_function.runtime on one AWS Lambda runtime identifier that AWS still supports.",
+          "Raising the managed runtime can require Node.js language and dependency changes; confirm handlers and native modules run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-lambda-runtime",
+            "title": "Raise the AWS Lambda runtime",
+            "instructions": "Change the reported Runtime (or provider.runtime / terraform runtime) from nodejs14.x to a supported AWS Lambda Node.js identifier (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-lambda-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other SAM/CloudFormation Globals or function Runtime, serverless.yml provider or function runtime, Terraform aws_lambda_function.runtime, and CI deploy config that still pins nodejs14.x.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "sam validate || serverless print || terraform validate",
+            "purpose": "Validate the updated SAM, Serverless Framework, or Terraform declaration before deploy."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "AWS Lambda runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "AWS Lambda runtime deprecation policy and deprecated runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261127053250/https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "archivedAt": "2026-11-27"
+        }
+      ],
+      "detector": "serverless",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "serverless.aws-lambda.nodejs14.x:formats/serverless.ts:6",
+      "ruleId": "serverless.aws-lambda.nodejs14.x",
+      "title": "AWS Lambda Node.js 14 runtime is end-of-life",
+      "summary": "formats/serverless.ts declares runtime nodejs14.x. The AWS Lambda runtimes table lists nodejs14.x under Deprecated runtimes with deprecation date 2023-12-04. AWS no longer applies security or other updates to that managed runtime.",
+      "severity": "high",
+      "location": {
+        "path": "formats/serverless.ts",
+        "line": 6
+      },
+      "replacement": "nodejs22.x or nodejs24.x",
+      "deadline": "2023-12-04",
+      "migration": {
+        "constraints": [
+          "Keep provider.runtime, Globals.Function.Runtime, per-function Runtime, and Terraform aws_lambda_function.runtime on one AWS Lambda runtime identifier that AWS still supports.",
+          "Raising the managed runtime can require Node.js language and dependency changes; confirm handlers and native modules run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-lambda-runtime",
+            "title": "Raise the AWS Lambda runtime",
+            "instructions": "Change the reported Runtime (or provider.runtime / terraform runtime) from nodejs14.x to a supported AWS Lambda Node.js identifier (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-lambda-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other SAM/CloudFormation Globals or function Runtime, serverless.yml provider or function runtime, Terraform aws_lambda_function.runtime, and CI deploy config that still pins nodejs14.x.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "sam validate || serverless print || terraform validate",
+            "purpose": "Validate the updated SAM, Serverless Framework, or Terraform declaration before deploy."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "AWS Lambda runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "AWS Lambda runtime deprecation policy and deprecated runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261127053250/https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "archivedAt": "2026-11-27"
+        }
+      ],
+      "detector": "serverless",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "serverless.aws-lambda.nodejs14.x:positive/main.tf:3",
+      "ruleId": "serverless.aws-lambda.nodejs14.x",
+      "title": "AWS Lambda Node.js 14 runtime is end-of-life",
+      "summary": "positive/main.tf declares runtime nodejs14.x. The AWS Lambda runtimes table lists nodejs14.x under Deprecated runtimes with deprecation date 2023-12-04. AWS no longer applies security or other updates to that managed runtime.",
+      "severity": "high",
+      "location": {
+        "path": "positive/main.tf",
+        "line": 3
+      },
+      "replacement": "nodejs22.x or nodejs24.x",
+      "deadline": "2023-12-04",
+      "migration": {
+        "constraints": [
+          "Keep provider.runtime, Globals.Function.Runtime, per-function Runtime, and Terraform aws_lambda_function.runtime on one AWS Lambda runtime identifier that AWS still supports.",
+          "Raising the managed runtime can require Node.js language and dependency changes; confirm handlers and native modules run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-lambda-runtime",
+            "title": "Raise the AWS Lambda runtime",
+            "instructions": "Change the reported Runtime (or provider.runtime / terraform runtime) from nodejs14.x to a supported AWS Lambda Node.js identifier (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-lambda-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other SAM/CloudFormation Globals or function Runtime, serverless.yml provider or function runtime, Terraform aws_lambda_function.runtime, and CI deploy config that still pins nodejs14.x.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "sam validate || serverless print || terraform validate",
+            "purpose": "Validate the updated SAM, Serverless Framework, or Terraform declaration before deploy."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "AWS Lambda runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "AWS Lambda runtime deprecation policy and deprecated runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261127053250/https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "archivedAt": "2026-11-27"
+        }
+      ],
+      "detector": "serverless",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "serverless.aws-lambda.nodejs14.x:positive/serverless.yml:4",
+      "ruleId": "serverless.aws-lambda.nodejs14.x",
+      "title": "AWS Lambda Node.js 14 runtime is end-of-life",
+      "summary": "positive/serverless.yml declares runtime nodejs14.x. The AWS Lambda runtimes table lists nodejs14.x under Deprecated runtimes with deprecation date 2023-12-04. AWS no longer applies security or other updates to that managed runtime.",
+      "severity": "high",
+      "location": {
+        "path": "positive/serverless.yml",
+        "line": 4
+      },
+      "replacement": "nodejs22.x or nodejs24.x",
+      "deadline": "2023-12-04",
+      "migration": {
+        "constraints": [
+          "Keep provider.runtime, Globals.Function.Runtime, per-function Runtime, and Terraform aws_lambda_function.runtime on one AWS Lambda runtime identifier that AWS still supports.",
+          "Raising the managed runtime can require Node.js language and dependency changes; confirm handlers and native modules run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-lambda-runtime",
+            "title": "Raise the AWS Lambda runtime",
+            "instructions": "Change the reported Runtime (or provider.runtime / terraform runtime) from nodejs14.x to a supported AWS Lambda Node.js identifier (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-lambda-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other SAM/CloudFormation Globals or function Runtime, serverless.yml provider or function runtime, Terraform aws_lambda_function.runtime, and CI deploy config that still pins nodejs14.x.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "sam validate || serverless print || terraform validate",
+            "purpose": "Validate the updated SAM, Serverless Framework, or Terraform declaration before deploy."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "AWS Lambda runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "AWS Lambda runtime deprecation policy and deprecated runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261127053250/https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "archivedAt": "2026-11-27"
+        }
+      ],
+      "detector": "serverless",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "serverless.aws-lambda.nodejs14.x:positive/template.yaml:7",
+      "ruleId": "serverless.aws-lambda.nodejs14.x",
+      "title": "AWS Lambda Node.js 14 runtime is end-of-life",
+      "summary": "positive/template.yaml declares runtime nodejs14.x. The AWS Lambda runtimes table lists nodejs14.x under Deprecated runtimes with deprecation date 2023-12-04. AWS no longer applies security or other updates to that managed runtime.",
+      "severity": "high",
+      "location": {
+        "path": "positive/template.yaml",
+        "line": 7
+      },
+      "replacement": "nodejs22.x or nodejs24.x",
+      "deadline": "2023-12-04",
+      "migration": {
+        "constraints": [
+          "Keep provider.runtime, Globals.Function.Runtime, per-function Runtime, and Terraform aws_lambda_function.runtime on one AWS Lambda runtime identifier that AWS still supports.",
+          "Raising the managed runtime can require Node.js language and dependency changes; confirm handlers and native modules run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-lambda-runtime",
+            "title": "Raise the AWS Lambda runtime",
+            "instructions": "Change the reported Runtime (or provider.runtime / terraform runtime) from nodejs14.x to a supported AWS Lambda Node.js identifier (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-lambda-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other SAM/CloudFormation Globals or function Runtime, serverless.yml provider or function runtime, Terraform aws_lambda_function.runtime, and CI deploy config that still pins nodejs14.x.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "sam validate || serverless print || terraform validate",
+            "purpose": "Validate the updated SAM, Serverless Framework, or Terraform declaration before deploy."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "AWS Lambda runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "AWS Lambda runtime deprecation policy and deprecated runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261127053250/https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "archivedAt": "2026-11-27"
+        }
+      ],
+      "detector": "serverless",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "serverless.aws-lambda.nodejs16.x:positive/template.yml:6",
+      "ruleId": "serverless.aws-lambda.nodejs16.x",
+      "title": "AWS Lambda Node.js 16 runtime is end-of-life",
+      "summary": "positive/template.yml declares runtime nodejs16.x. The AWS Lambda runtimes table lists nodejs16.x under Deprecated runtimes with deprecation date 2024-06-12. AWS no longer applies security or other updates to that managed runtime.",
+      "severity": "high",
+      "location": {
+        "path": "positive/template.yml",
+        "line": 6
+      },
+      "replacement": "nodejs24.x or nodejs22.x",
+      "deadline": "2024-06-12",
+      "migration": {
+        "constraints": [
+          "Keep provider.runtime, Globals.Function.Runtime, per-function Runtime, and Terraform aws_lambda_function.runtime on one AWS Lambda runtime identifier that AWS still supports.",
+          "Raising the managed runtime can require Node.js language and dependency changes; confirm handlers and native modules run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-lambda-runtime",
+            "title": "Raise the AWS Lambda runtime",
+            "instructions": "Change the reported Runtime (or provider.runtime / terraform runtime) from nodejs16.x to a supported AWS Lambda Node.js identifier (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-lambda-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other SAM/CloudFormation Globals or function Runtime, serverless.yml provider or function runtime, Terraform aws_lambda_function.runtime, and CI deploy config that still pins nodejs16.x.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "sam validate || serverless print || terraform validate",
+            "purpose": "Validate the updated SAM, Serverless Framework, or Terraform declaration before deploy."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "AWS Lambda runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "AWS Lambda runtime deprecation policy and deprecated runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261127053250/https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "archivedAt": "2026-11-27"
+        }
+      ],
+      "detector": "serverless",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "serverless.aws-lambda.python3.7:formats/pulumi_main.py:4",
+      "ruleId": "serverless.aws-lambda.python3.7",
+      "title": "AWS Lambda Python 3.7 runtime is end-of-life",
+      "summary": "formats/pulumi_main.py declares runtime python3.7. The AWS Lambda runtimes table lists python3.7 under Deprecated runtimes with deprecation date 2023-12-04. AWS no longer applies security or other updates to that managed runtime.",
+      "severity": "high",
+      "location": {
+        "path": "formats/pulumi_main.py",
+        "line": 4
+      },
+      "replacement": "python3.14 or python3.13",
+      "deadline": "2023-12-04",
+      "migration": {
+        "constraints": [
+          "Keep provider.runtime, Globals.Function.Runtime, per-function Runtime, and Terraform aws_lambda_function.runtime on one AWS Lambda runtime identifier that AWS still supports.",
+          "Raising the managed runtime can require Python language and dependency changes; confirm handlers and native modules run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-lambda-runtime",
+            "title": "Raise the AWS Lambda runtime",
+            "instructions": "Change the reported Runtime (or provider.runtime / terraform runtime) from python3.7 to a supported AWS Lambda Python identifier (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-lambda-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other SAM/CloudFormation Globals or function Runtime, serverless.yml provider or function runtime, Terraform aws_lambda_function.runtime, and CI deploy config that still pins python3.7.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "sam validate || serverless print || terraform validate",
+            "purpose": "Validate the updated SAM, Serverless Framework, or Terraform declaration before deploy."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "AWS Lambda runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "AWS Lambda runtime deprecation policy and deprecated runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261127053250/https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "archivedAt": "2026-11-27"
+        }
+      ],
+      "detector": "serverless",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "serverless.aws-lambda.python3.8:formats/cdk_stack.py:3",
+      "ruleId": "serverless.aws-lambda.python3.8",
+      "title": "AWS Lambda Python 3.8 runtime is end-of-life",
+      "summary": "formats/cdk_stack.py declares runtime python3.8. The AWS Lambda runtimes table lists python3.8 under Deprecated runtimes with deprecation date 2024-10-14. AWS no longer applies security or other updates to that managed runtime.",
+      "severity": "high",
+      "location": {
+        "path": "formats/cdk_stack.py",
+        "line": 3
+      },
+      "replacement": "python3.13 or python3.12",
+      "deadline": "2024-10-14",
+      "migration": {
+        "constraints": [
+          "Keep provider.runtime, Globals.Function.Runtime, per-function Runtime, and Terraform aws_lambda_function.runtime on one AWS Lambda runtime identifier that AWS still supports.",
+          "Raising the managed runtime can require Python language and dependency changes; confirm handlers and native modules run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-lambda-runtime",
+            "title": "Raise the AWS Lambda runtime",
+            "instructions": "Change the reported Runtime (or provider.runtime / terraform runtime) from python3.8 to a supported AWS Lambda Python identifier (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-lambda-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other SAM/CloudFormation Globals or function Runtime, serverless.yml provider or function runtime, Terraform aws_lambda_function.runtime, and CI deploy config that still pins python3.8.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "sam validate || serverless print || terraform validate",
+            "purpose": "Validate the updated SAM, Serverless Framework, or Terraform declaration before deploy."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "AWS Lambda runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "AWS Lambda runtime deprecation policy and deprecated runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261127053250/https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "archivedAt": "2026-11-27"
+        }
+      ],
+      "detector": "serverless",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "serverless.aws-lambda.python3.8:formats/cdk-stack.ts:4",
+      "ruleId": "serverless.aws-lambda.python3.8",
+      "title": "AWS Lambda Python 3.8 runtime is end-of-life",
+      "summary": "formats/cdk-stack.ts declares runtime python3.8. The AWS Lambda runtimes table lists python3.8 under Deprecated runtimes with deprecation date 2024-10-14. AWS no longer applies security or other updates to that managed runtime.",
+      "severity": "high",
+      "location": {
+        "path": "formats/cdk-stack.ts",
+        "line": 4
+      },
+      "replacement": "python3.13 or python3.12",
+      "deadline": "2024-10-14",
+      "migration": {
+        "constraints": [
+          "Keep provider.runtime, Globals.Function.Runtime, per-function Runtime, and Terraform aws_lambda_function.runtime on one AWS Lambda runtime identifier that AWS still supports.",
+          "Raising the managed runtime can require Python language and dependency changes; confirm handlers and native modules run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-lambda-runtime",
+            "title": "Raise the AWS Lambda runtime",
+            "instructions": "Change the reported Runtime (or provider.runtime / terraform runtime) from python3.8 to a supported AWS Lambda Python identifier (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-lambda-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other SAM/CloudFormation Globals or function Runtime, serverless.yml provider or function runtime, Terraform aws_lambda_function.runtime, and CI deploy config that still pins python3.8.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "sam validate || serverless print || terraform validate",
+            "purpose": "Validate the updated SAM, Serverless Framework, or Terraform declaration before deploy."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "AWS Lambda runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "AWS Lambda runtime deprecation policy and deprecated runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261127053250/https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "archivedAt": "2026-11-27"
+        }
+      ],
+      "detector": "serverless",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "serverless.aws-lambda.python3.8:formats/pulumi_main.py:3",
+      "ruleId": "serverless.aws-lambda.python3.8",
+      "title": "AWS Lambda Python 3.8 runtime is end-of-life",
+      "summary": "formats/pulumi_main.py declares runtime python3.8. The AWS Lambda runtimes table lists python3.8 under Deprecated runtimes with deprecation date 2024-10-14. AWS no longer applies security or other updates to that managed runtime.",
+      "severity": "high",
+      "location": {
+        "path": "formats/pulumi_main.py",
+        "line": 3
+      },
+      "replacement": "python3.13 or python3.12",
+      "deadline": "2024-10-14",
+      "migration": {
+        "constraints": [
+          "Keep provider.runtime, Globals.Function.Runtime, per-function Runtime, and Terraform aws_lambda_function.runtime on one AWS Lambda runtime identifier that AWS still supports.",
+          "Raising the managed runtime can require Python language and dependency changes; confirm handlers and native modules run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-lambda-runtime",
+            "title": "Raise the AWS Lambda runtime",
+            "instructions": "Change the reported Runtime (or provider.runtime / terraform runtime) from python3.8 to a supported AWS Lambda Python identifier (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-lambda-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other SAM/CloudFormation Globals or function Runtime, serverless.yml provider or function runtime, Terraform aws_lambda_function.runtime, and CI deploy config that still pins python3.8.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "sam validate || serverless print || terraform validate",
+            "purpose": "Validate the updated SAM, Serverless Framework, or Terraform declaration before deploy."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "AWS Lambda runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "AWS Lambda runtime deprecation policy and deprecated runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261127053250/https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "archivedAt": "2026-11-27"
+        }
+      ],
+      "detector": "serverless",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "serverless.aws-lambda.python3.8:formats/serverless.ts:8",
+      "ruleId": "serverless.aws-lambda.python3.8",
+      "title": "AWS Lambda Python 3.8 runtime is end-of-life",
+      "summary": "formats/serverless.ts declares runtime python3.8. The AWS Lambda runtimes table lists python3.8 under Deprecated runtimes with deprecation date 2024-10-14. AWS no longer applies security or other updates to that managed runtime.",
+      "severity": "high",
+      "location": {
+        "path": "formats/serverless.ts",
+        "line": 8
+      },
+      "replacement": "python3.13 or python3.12",
+      "deadline": "2024-10-14",
+      "migration": {
+        "constraints": [
+          "Keep provider.runtime, Globals.Function.Runtime, per-function Runtime, and Terraform aws_lambda_function.runtime on one AWS Lambda runtime identifier that AWS still supports.",
+          "Raising the managed runtime can require Python language and dependency changes; confirm handlers and native modules run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-lambda-runtime",
+            "title": "Raise the AWS Lambda runtime",
+            "instructions": "Change the reported Runtime (or provider.runtime / terraform runtime) from python3.8 to a supported AWS Lambda Python identifier (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-lambda-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other SAM/CloudFormation Globals or function Runtime, serverless.yml provider or function runtime, Terraform aws_lambda_function.runtime, and CI deploy config that still pins python3.8.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "sam validate || serverless print || terraform validate",
+            "purpose": "Validate the updated SAM, Serverless Framework, or Terraform declaration before deploy."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "AWS Lambda runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "AWS Lambda runtime deprecation policy and deprecated runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261127053250/https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "archivedAt": "2026-11-27"
+        }
+      ],
+      "detector": "serverless",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "serverless.aws-lambda.python3.8:positive/serverless.yml:9",
+      "ruleId": "serverless.aws-lambda.python3.8",
+      "title": "AWS Lambda Python 3.8 runtime is end-of-life",
+      "summary": "positive/serverless.yml declares runtime python3.8. The AWS Lambda runtimes table lists python3.8 under Deprecated runtimes with deprecation date 2024-10-14. AWS no longer applies security or other updates to that managed runtime.",
+      "severity": "high",
+      "location": {
+        "path": "positive/serverless.yml",
+        "line": 9
+      },
+      "replacement": "python3.13 or python3.12",
+      "deadline": "2024-10-14",
+      "migration": {
+        "constraints": [
+          "Keep provider.runtime, Globals.Function.Runtime, per-function Runtime, and Terraform aws_lambda_function.runtime on one AWS Lambda runtime identifier that AWS still supports.",
+          "Raising the managed runtime can require Python language and dependency changes; confirm handlers and native modules run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-lambda-runtime",
+            "title": "Raise the AWS Lambda runtime",
+            "instructions": "Change the reported Runtime (or provider.runtime / terraform runtime) from python3.8 to a supported AWS Lambda Python identifier (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-lambda-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other SAM/CloudFormation Globals or function Runtime, serverless.yml provider or function runtime, Terraform aws_lambda_function.runtime, and CI deploy config that still pins python3.8.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "sam validate || serverless print || terraform validate",
+            "purpose": "Validate the updated SAM, Serverless Framework, or Terraform declaration before deploy."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "AWS Lambda runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "AWS Lambda runtime deprecation policy and deprecated runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261127053250/https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "archivedAt": "2026-11-27"
+        }
+      ],
+      "detector": "serverless",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "serverless.aws-lambda.python3.8:positive/template.yaml:15",
+      "ruleId": "serverless.aws-lambda.python3.8",
+      "title": "AWS Lambda Python 3.8 runtime is end-of-life",
+      "summary": "positive/template.yaml declares runtime python3.8. The AWS Lambda runtimes table lists python3.8 under Deprecated runtimes with deprecation date 2024-10-14. AWS no longer applies security or other updates to that managed runtime.",
+      "severity": "high",
+      "location": {
+        "path": "positive/template.yaml",
+        "line": 15
+      },
+      "replacement": "python3.13 or python3.12",
+      "deadline": "2024-10-14",
+      "migration": {
+        "constraints": [
+          "Keep provider.runtime, Globals.Function.Runtime, per-function Runtime, and Terraform aws_lambda_function.runtime on one AWS Lambda runtime identifier that AWS still supports.",
+          "Raising the managed runtime can require Python language and dependency changes; confirm handlers and native modules run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-lambda-runtime",
+            "title": "Raise the AWS Lambda runtime",
+            "instructions": "Change the reported Runtime (or provider.runtime / terraform runtime) from python3.8 to a supported AWS Lambda Python identifier (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-lambda-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other SAM/CloudFormation Globals or function Runtime, serverless.yml provider or function runtime, Terraform aws_lambda_function.runtime, and CI deploy config that still pins python3.8.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "sam validate || serverless print || terraform validate",
+            "purpose": "Validate the updated SAM, Serverless Framework, or Terraform declaration before deploy."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "AWS Lambda runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "AWS Lambda runtime deprecation policy and deprecated runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261127053250/https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "archivedAt": "2026-11-27"
+        }
+      ],
+      "detector": "serverless",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "serverless.aws-lambda.ruby2.7:formats/cdk-stack.ts:7",
+      "ruleId": "serverless.aws-lambda.ruby2.7",
+      "title": "AWS Lambda Ruby 2.7 runtime is end-of-life",
+      "summary": "formats/cdk-stack.ts declares runtime ruby2.7. The AWS Lambda runtimes table lists ruby2.7 under Deprecated runtimes with deprecation date 2023-12-07. AWS no longer applies security or other updates to that managed runtime.",
+      "severity": "high",
+      "location": {
+        "path": "formats/cdk-stack.ts",
+        "line": 7
+      },
+      "replacement": "ruby3.4 or ruby3.3",
+      "deadline": "2023-12-07",
+      "migration": {
+        "constraints": [
+          "Keep provider.runtime, Globals.Function.Runtime, per-function Runtime, and Terraform aws_lambda_function.runtime on one AWS Lambda runtime identifier that AWS still supports.",
+          "Raising the managed runtime can require Ruby language and gem changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-lambda-runtime",
+            "title": "Raise the AWS Lambda runtime",
+            "instructions": "Change the reported Runtime (or provider.runtime / terraform runtime) from ruby2.7 to a supported AWS Lambda Ruby identifier (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-lambda-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other SAM/CloudFormation Globals or function Runtime, serverless.yml provider or function runtime, Terraform aws_lambda_function.runtime, and CI deploy config that still pins ruby2.7.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "sam validate || serverless print || terraform validate",
+            "purpose": "Validate the updated SAM, Serverless Framework, or Terraform declaration before deploy."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "AWS Lambda runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "AWS Lambda runtime deprecation policy and deprecated runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261127053250/https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "archivedAt": "2026-11-27"
+        }
+      ],
+      "detector": "serverless",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "serverless.aws-lambda.ruby2.7:positive/template.yml:12",
+      "ruleId": "serverless.aws-lambda.ruby2.7",
+      "title": "AWS Lambda Ruby 2.7 runtime is end-of-life",
+      "summary": "positive/template.yml declares runtime ruby2.7. The AWS Lambda runtimes table lists ruby2.7 under Deprecated runtimes with deprecation date 2023-12-07. AWS no longer applies security or other updates to that managed runtime.",
+      "severity": "high",
+      "location": {
+        "path": "positive/template.yml",
+        "line": 12
+      },
+      "replacement": "ruby3.4 or ruby3.3",
+      "deadline": "2023-12-07",
+      "migration": {
+        "constraints": [
+          "Keep provider.runtime, Globals.Function.Runtime, per-function Runtime, and Terraform aws_lambda_function.runtime on one AWS Lambda runtime identifier that AWS still supports.",
+          "Raising the managed runtime can require Ruby language and gem changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-lambda-runtime",
+            "title": "Raise the AWS Lambda runtime",
+            "instructions": "Change the reported Runtime (or provider.runtime / terraform runtime) from ruby2.7 to a supported AWS Lambda Ruby identifier (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-lambda-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other SAM/CloudFormation Globals or function Runtime, serverless.yml provider or function runtime, Terraform aws_lambda_function.runtime, and CI deploy config that still pins ruby2.7.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "sam validate || serverless print || terraform validate",
+            "purpose": "Validate the updated SAM, Serverless Framework, or Terraform declaration before deploy."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "AWS Lambda runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "AWS Lambda runtime deprecation policy and deprecated runtimes",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261127053250/https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+          "archivedAt": "2026-11-27"
+        }
+      ],
+      "detector": "serverless",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "serverless.azure-app-service.dotnet-below-6-0:positive/main.tf:23",
+      "ruleId": "serverless.azure-app-service.dotnet-below-6-0",
+      "title": "App Service .NET stacks older than 6.0 are past end of support",
+      "summary": "positive/main.tf declares runtime 3.1. Azure App Service follows the community support timeline for each language stack: past the end-of-support date the app keeps running, but the platform stops providing security patches or related support for that runtime version. .NET Core 3.1 was the last release in this group to leave support, on 2022-12-13, so a DOTNETCORE|3.1 or older app runs an unpatched runtime.",
+      "severity": "high",
+      "location": {
+        "path": "positive/main.tf",
+        "line": 23
+      },
+      "replacement": "App Service .NET 8 or later",
+      "deadline": "2022-12-13",
+      "migration": {
+        "constraints": [
+          "App Service follows the community end-of-support date for each language stack and stops providing security patches and related support for that runtime version past the date.",
+          "The platform controls the minor and patch version of a managed stack, so raising the stack version is the only way to get a patched runtime.",
+          "The stack is declared in siteConfig.linuxFxVersion on Linux and siteConfig.windowsFxVersion on Windows; both are set with az webapp config set."
+        ],
+        "steps": [
+          {
+            "id": "raise-app-service-stack",
+            "title": "Raise the App Service language stack",
+            "instructions": "Set dotnet to a supported stack version (see the replacement) with az webapp config set --linux-fx-version or --windows-fx-version, then redeploy the app.",
+            "targets": "all"
+          },
+          {
+            "id": "align-stack-declaration",
+            "title": "Align the stack declaration",
+            "instructions": "Change the same stack in the deployment source too - the siteConfig resource in an Azure Resource Manager template, the azurerm_linux_web_app linux_fx_version or azurerm_windows_web_app windows_fx_version in Terraform, and the Bicep equivalent - so the next deployment does not reset dotnet.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "az webapp config show --resource-group <group> --name <app> --query linuxFxVersion",
+            "purpose": "Confirm the app reports the new stack version."
+          },
+          {
+            "command": "az webapp restart --resource-group <group> --name <app> && az webapp log tail --resource-group <group> --name <app>",
+            "purpose": "Restart the app and watch the startup log for runtime errors on the new stack."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Language Runtime Support Policy - Azure App Service",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261123174406/https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "archivedAt": "2026-11-23"
+        },
+        {
+          "title": ".NET and ASP.NET Core Support Policy",
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261202195343/https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+          "archivedAt": "2026-12-02"
+        },
+        {
+          "title": "Deploy .NET 10 to App Service",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/quickstart-dotnetcore",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261029153031/https://learn.microsoft.com/en-us/azure/app-service/quickstart-dotnetcore",
+          "archivedAt": "2026-10-29"
+        },
+        {
+          "title": "App Service general availability of .NET Core 3.1",
+          "url": "https://azure.github.io/AppService/2020/04/16/Announcing-.NET-Core-3.1-LTS-Generally-Available-on-App-Service.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260719031815/https://azure.github.io/AppService/2020/04/16/Announcing-.NET-Core-3.1-LTS-Generally-Available-on-App-Service.html",
+          "archivedAt": "2026-07-19"
+        },
+        {
+          "title": "App Service migration from .NET Core 3.1 to .NET 5",
+          "url": "https://azure.github.io/AppService/2021/04/14/Migrating-your-dotnet-31-applications-to-dotnet-5.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260616160001/https://azure.github.io/AppService/2021/04/14/Migrating-your-dotnet-31-applications-to-dotnet-5.html",
+          "archivedAt": "2026-06-16"
+        }
+      ],
+      "detector": "serverless",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "serverless.azure-app-service.node-below-18:positive/main.tf:13",
+      "ruleId": "serverless.azure-app-service.node-below-18",
+      "title": "App Service Node.js stacks older than 18 are no longer supported",
+      "summary": "positive/main.tf declares runtime 14. Azure App Service follows the community support timeline for each language stack: past the end-of-support date the app keeps running, but the platform stops providing security patches or related support for that runtime version. Node.js 16 and every earlier release reached end of life upstream before 2023-09-11, so a NODE|16 or older app runs an unpatched runtime.",
+      "severity": "critical",
+      "location": {
+        "path": "positive/main.tf",
+        "line": 13
+      },
+      "replacement": "App Service Node.js 20 or later",
+      "migration": {
+        "constraints": [
+          "App Service follows the community end-of-support date for each language stack and stops providing security patches and related support for that runtime version past the date.",
+          "The platform controls the minor and patch version of a managed stack, so raising the stack version is the only way to get a patched runtime.",
+          "The stack is declared in siteConfig.linuxFxVersion on Linux and siteConfig.windowsFxVersion on Windows; both are set with az webapp config set."
+        ],
+        "steps": [
+          {
+            "id": "raise-app-service-stack",
+            "title": "Raise the App Service language stack",
+            "instructions": "Set node to a supported stack version (see the replacement) with az webapp config set --linux-fx-version or --windows-fx-version, then redeploy the app.",
+            "targets": "all"
+          },
+          {
+            "id": "align-stack-declaration",
+            "title": "Align the stack declaration",
+            "instructions": "Change the same stack in the deployment source too - the siteConfig resource in an Azure Resource Manager template, the azurerm_linux_web_app linux_fx_version or azurerm_windows_web_app windows_fx_version in Terraform, and the Bicep equivalent - so the next deployment does not reset node.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "az webapp config show --resource-group <group> --name <app> --query linuxFxVersion",
+            "purpose": "Confirm the app reports the new stack version."
+          },
+          {
+            "command": "az webapp restart --resource-group <group> --name <app> && az webapp log tail --resource-group <group> --name <app>",
+            "purpose": "Restart the app and watch the startup log for runtime errors on the new stack."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Language Runtime Support Policy - Azure App Service",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123174406/https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "archivedAt": "2026-11-23"
+        },
+        {
+          "title": "Node.js End-of-life",
+          "url": "https://nodejs.org/en/about/eol",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261129163841/https://nodejs.org/en/about/eol",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Node.js runtime configuration",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261110182602/https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs",
+          "archivedAt": "2026-11-10"
+        }
+      ],
+      "detector": "serverless",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "serverless.google-appengine-runtime.python38:formats/app.yaml:2",
+      "ruleId": "serverless.google-appengine-runtime.python38",
+      "title": "App Engine Python 3.8 runtime is past end of support",
+      "summary": "formats/app.yaml declares runtime python38. The App Engine standard environment runtime support schedule lists Python 3.8 (runtime ID python38) with end of support on 2024-10-14 and deprecation on 2025-10-01. Google no longer provides patches or support for that runtime.",
+      "severity": "high",
+      "location": {
+        "path": "formats/app.yaml",
+        "line": 2
+      },
+      "replacement": "python311 or later",
+      "deadline": "2024-10-14",
+      "migration": {
+        "constraints": [
+          "Keep the App Engine service runtime on an ID Google still supports; the service must be redeployed as a new version to change it.",
+          "Raising the runtime can require language and dependency changes; confirm the app runs on the replacement before shifting traffic."
+        ],
+        "steps": [
+          {
+            "id": "raise-appengine-runtime",
+            "title": "Raise the App Engine runtime",
+            "instructions": "Set the runtime to a supported runtime ID (see the replacement) in app.yaml and in the Terraform google_app_engine_standard_app_version.",
+            "targets": "declaration"
+          },
+          {
+            "id": "deploy-new-appengine-version",
+            "title": "Deploy a new version",
+            "instructions": "Deploy the change as a new version and move traffic to it after it serves correctly.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "App Engine standard environment runtime support schedule",
+          "url": "https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251013023844/https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule",
+          "archivedAt": "2025-10-13"
+        }
+      ],
+      "detector": "serverless",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.nodejs14:formats/pulumi.ts:6",
+      "ruleId": "serverless.google-cloud-functions.nodejs14",
+      "title": "Google Cloud Functions Node.js 14 runtime is end-of-life",
+      "summary": "formats/pulumi.ts declares runtime nodejs14. The Google Cloud Functions runtime support schedule lists Node.js 14 (runtime ID nodejs14) as deprecated on 2024-01-30 and decommissioned on 2025-01-30. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "location": {
+        "path": "formats/pulumi.ts",
+        "line": 6
+      },
+      "replacement": "nodejs22 or nodejs24",
+      "deadline": "2025-01-30",
+      "migration": {
+        "constraints": [
+          "Keep Terraform google_cloudfunctions*_function runtime (and any matching deploy config) on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require Node.js language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime from nodejs14 to a supported Google Cloud Functions Node.js runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and CI deploy config that still pins nodejs14.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform validate",
+            "purpose": "Validate the updated Terraform google_cloudfunctions*_function declaration before deploy."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "detector": "serverless",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.nodejs14:positive/main.tf:30",
+      "ruleId": "serverless.google-cloud-functions.nodejs14",
+      "title": "Google Cloud Functions Node.js 14 runtime is end-of-life",
+      "summary": "positive/main.tf declares runtime nodejs14. The Google Cloud Functions runtime support schedule lists Node.js 14 (runtime ID nodejs14) as deprecated on 2024-01-30 and decommissioned on 2025-01-30. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "location": {
+        "path": "positive/main.tf",
+        "line": 30
+      },
+      "replacement": "nodejs22 or nodejs24",
+      "deadline": "2025-01-30",
+      "migration": {
+        "constraints": [
+          "Keep Terraform google_cloudfunctions*_function runtime (and any matching deploy config) on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require Node.js language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime from nodejs14 to a supported Google Cloud Functions Node.js runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and CI deploy config that still pins nodejs14.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform validate",
+            "purpose": "Validate the updated Terraform google_cloudfunctions*_function declaration before deploy."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "detector": "serverless",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.python38:formats/pulumi.ts:7",
+      "ruleId": "serverless.google-cloud-functions.python38",
+      "title": "Google Cloud Functions Python 3.8 runtime is end-of-life",
+      "summary": "formats/pulumi.ts declares runtime python38. The Cloud Run functions runtime support schedule lists Python 3.8 (runtime ID python38) as deprecated on 2024-10-14 and decommissioned on 2025-10-14. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "location": {
+        "path": "formats/pulumi.ts",
+        "line": 7
+      },
+      "replacement": "python313 or python314",
+      "deadline": "2025-10-14",
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "detector": "serverless",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.python38:positive/main.tf:38",
+      "ruleId": "serverless.google-cloud-functions.python38",
+      "title": "Google Cloud Functions Python 3.8 runtime is end-of-life",
+      "summary": "positive/main.tf declares runtime python38. The Cloud Run functions runtime support schedule lists Python 3.8 (runtime ID python38) as deprecated on 2024-10-14 and decommissioned on 2025-10-14. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "location": {
+        "path": "positive/main.tf",
+        "line": 38
+      },
+      "replacement": "python313 or python314",
+      "deadline": "2025-10-14",
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "detector": "serverless",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    }
+  ],
+  "unclassified": {
+    "count": 4,
+    "references": [
+      {
+        "component": "serverless-runtime",
+        "reference": "chosen",
+        "reason": "the runtime is computed and Offing does not execute code, so it is unknown",
+        "location": {
+          "path": "formats/cdk_stack.py",
+          "line": 4
+        },
+        "detector": "serverless"
+      },
+      {
+        "component": "serverless-runtime",
+        "reference": "props.runtime",
+        "reason": "the runtime is computed and Offing does not execute code, so it is unknown",
+        "location": {
+          "path": "formats/cdk-stack.ts",
+          "line": 8
+        },
+        "detector": "serverless"
+      },
+      {
+        "component": "serverless-runtime",
+        "reference": "`nodejs${major}.x`",
+        "reason": "the runtime is computed and Offing does not execute code, so it is unknown",
+        "location": {
+          "path": "formats/pulumi.ts",
+          "line": 8
+        },
+        "detector": "serverless"
+      },
+      {
+        "component": "serverless-runtime",
+        "reference": "process.env.RUNTIME",
+        "reason": "the runtime is computed and Offing does not execute code, so it is unknown",
+        "location": {
+          "path": "formats/serverless.ts",
+          "line": 9
+        },
+        "detector": "serverless"
+      }
+    ]
+  },
+  "diagnostics": [],
+  "data": {
+    "source": "bundled",
+    "version": "0.3.4",
+    "createdAt": null,
+    "reviewedThrough": "2026-12-30",
+    [..],
+    "stale": false
+  },
+  "coverage": {
+    "ecosystems": [
+      "serverless"
+    ],
+    "filesRead": [
+      "formats/app.yaml",
+      "formats/cdk_stack.py",
+      "formats/cdk-stack.ts",
+      "formats/function.json",
+      "formats/pulumi_main.py",
+      "formats/pulumi.ts",
+      "formats/serverless.ts",
+      "malformed/main.tf",
+      "malformed/serverless.yml",
+      "malformed/template.yaml",
+      "negative/main.tf",
+      "negative/serverless.yml",
+      "negative/template.yaml",
+      "positive/main.tf",
+      "positive/serverless.yml",
+      "positive/template.yaml",
+      "positive/template.yml",
+      "README.md",
+      "zero/main.tf",
+      "zero/serverless.yml",
+      "zero/template.yaml"
+    ],
+    "unsupportedFiles": [
+      "formats/cdk_stack.py",
+      "formats/cdk-stack.ts",
+      "formats/pulumi.ts",
+      "formats/serverless.ts"
+    ]
+  },
+  "asOf": "2026-12-30",
+  "identity": {
+    "commit": null,
+    "offingVersion": "0.1.9"
+  }
+}

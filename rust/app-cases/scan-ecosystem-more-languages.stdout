@@ -1,0 +1,332 @@
+{
+  "schemaVersion": "offing.scan.v1",
+  "root": "[CWD]/tests/fixtures/more-languages",
+  "scannedAt": "[..]",
+  "findings": [
+    {
+      "id": "haskell.ghc.deprecated-9.2:positive/stack.yaml:2",
+      "ruleId": "haskell.ghc.deprecated-9.2",
+      "title": "GHC 9.2 is not recommended for use",
+      "summary": "positive/stack.yaml pins GHC 9.2.8. The GHC project marks 9.2 as not recommended for use and lists no next release.",
+      "severity": "medium",
+      "location": {
+        "path": "positive/stack.yaml",
+        "line": 2
+      },
+      "sources": [
+        {
+          "title": "GHC versions: downloading and status",
+          "url": "https://gitlab.haskell.org/ghc/ghc/-/wikis/GHC-Status",
+          "accessedAt": "2026-12-29",
+          "archiveUrl": "https://web.archive.org/web/20260714185642id_/https://gitlab.haskell.org/ghc/ghc/-/wikis/GHC-Status",
+          "archivedAt": "2026-07-14"
+        }
+      ],
+      "detector": "more-languages",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "haskell.ghc.deprecated-9.4:positive/old.cabal:2",
+      "ruleId": "haskell.ghc.deprecated-9.4",
+      "title": "GHC 9.4 is not recommended for use",
+      "summary": "positive/old.cabal is tested with GHC == 9.2.8 || == 9.4.7. The GHC project marks 9.4 as not recommended for use and lists no next release.",
+      "severity": "medium",
+      "location": {
+        "path": "positive/old.cabal",
+        "line": 2
+      },
+      "sources": [
+        {
+          "title": "GHC versions: downloading and status",
+          "url": "https://gitlab.haskell.org/ghc/ghc/-/wikis/GHC-Status",
+          "accessedAt": "2026-12-29",
+          "archiveUrl": "https://web.archive.org/web/20260714185642id_/https://gitlab.haskell.org/ghc/ghc/-/wikis/GHC-Status",
+          "archivedAt": "2026-07-14"
+        }
+      ],
+      "detector": "more-languages",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "infrastructure.julia.end-of-life-1.6:positive/Manifest.toml:1",
+      "ruleId": "infrastructure.julia.end-of-life-1.6",
+      "title": "Julia 1.6 end of life",
+      "summary": "positive/Manifest.toml was resolved with Julia 1.6.7. Julia's release team declared the 1.6 line unmaintained when it announced Julia 1.10 as the new LTS.",
+      "severity": "high",
+      "location": {
+        "path": "positive/Manifest.toml",
+        "line": 1
+      },
+      "deadline": "2024-10-08",
+      "sources": [
+        {
+          "title": "Julia 1.11 and Julia 1.10 LTS announcement",
+          "url": "https://discourse.julialang.org/t/julia-v1-11-0-has-been-released-and-v1-10-is-now-lts/121064.json",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/98818fc80c842c31fb906c4e1eb55f875a858a1e9547c9d78453cb8d7efc9260-6ebd42c6ce12705cc0d61b98fe94b4b1f6d04a0f1f09fd5dcfaa3a9f92746f67",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "detector": "more-languages",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "infrastructure.julia.end-of-life-1.6:positive/Project.toml:2",
+      "ruleId": "infrastructure.julia.end-of-life-1.6",
+      "title": "Julia 1.6 end of life",
+      "summary": "positive/Project.toml allows Julia ~> 1.6. Julia's release team declared the 1.6 line unmaintained when it announced Julia 1.10 as the new LTS.",
+      "severity": "high",
+      "location": {
+        "path": "positive/Project.toml",
+        "line": 2
+      },
+      "deadline": "2024-10-08",
+      "sources": [
+        {
+          "title": "Julia 1.11 and Julia 1.10 LTS announcement",
+          "url": "https://discourse.julialang.org/t/julia-v1-11-0-has-been-released-and-v1-10-is-now-lts/121064.json",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/98818fc80c842c31fb906c4e1eb55f875a858a1e9547c9d78453cb8d7efc9260-6ebd42c6ce12705cc0d61b98fe94b4b1f6d04a0f1f09fd5dcfaa3a9f92746f67",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "detector": "more-languages",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "infrastructure.lua.end-of-life-5.3:positive/old-1.0-1.rockspec:3",
+      "ruleId": "infrastructure.lua.end-of-life-5.3",
+      "title": "Lua 5.3 end of life",
+      "summary": "positive/old-1.0-1.rockspec requires Lua >= 5.1, < 5.4. Lua's version archive explicitly closes the 5.3 line to further releases. It gives no separate retirement date.",
+      "severity": "high",
+      "location": {
+        "path": "positive/old-1.0-1.rockspec",
+        "line": 3
+      },
+      "sources": [
+        {
+          "title": "Lua version history",
+          "url": "https://www.lua.org/versions.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/47ae05692d24729ecd2a414ab48d8fa5883708ce0b462a42d0393aae4a6bfa84-b568f909f92869dc76675ef99ace54960b96c5bf1b244700180b5aff21937dfc",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "detector": "more-languages",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "infrastructure.perl.end-of-life-5.28:positive/cpanfile:1",
+      "ruleId": "infrastructure.perl.end-of-life-5.28",
+      "title": "Perl 5.28 end of life",
+      "summary": "positive/cpanfile requires Perl < 5.30.0. The Perl core policy marks stable series older than 5.40 end-of-life without dating their retirement.",
+      "severity": "high",
+      "location": {
+        "path": "positive/cpanfile",
+        "line": 1
+      },
+      "sources": [
+        {
+          "title": "Perl 5.44 maintenance and support policy",
+          "url": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/4264cece8844596521545f09447079e49f49996042ec1957d07ebb17d3624eb3-fa8d28e58b7bcf99f6923313277443cec3d5f43e31b4226d76b8876478576aab",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "detector": "more-languages",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    }
+  ],
+  "unclassified": {
+    "count": 0,
+    "references": []
+  },
+  "diagnostics": [],
+  "data": {
+    "source": "bundled",
+    "version": "0.3.4",
+    "createdAt": null,
+    "reviewedThrough": "2026-12-30",
+    [..],
+    "stale": false
+  },
+  "coverage": {
+    "ecosystems": [
+      "more-languages"
+    ],
+    "filesRead": [
+      "malformed/bad-1.0-1.rockspec",
+      "malformed/cpanfile",
+      "positive/cpanfile",
+      "positive/Manifest.toml",
+      "positive/old-1.0-1.rockspec",
+      "positive/old.cabal",
+      "positive/Project.toml",
+      "positive/stack.yaml",
+      "README.md",
+      "zero/cpanfile",
+      "zero/Manifest.toml",
+      "zero/new-1.0-1.rockspec",
+      "zero/new.cabal",
+      "zero/Project.toml",
+      "zero/stack.yaml"
+    ],
+    "unsupportedFiles": []
+  },
+  "asOf": "2026-12-30",
+  "identity": {
+    "commit": null,
+    "offingVersion": "0.1.9"
+  }
+}

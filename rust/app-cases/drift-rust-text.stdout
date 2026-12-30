@@ -1,0 +1,8 @@
+rust
+  .github/workflows/ci.yml:8  dtolnay/rust-toolchain ref  1.79.0  (pin, 1.79)
+  .tool-versions:1  .tool-versions  1.79.0  (pin, 1.79)
+  Cargo.toml:4  Cargo.toml rust-version  1.75  (floor, 1.75)
+  Dockerfile:1  Dockerfile FROM  1.75.0-slim-bookworm  (pin, 1.75)
+  rust-toolchain.toml:2  rust-toolchain.toml channel  1.79.0  (pin, 1.79)
+  releases: 1.75, 1.79
+  DRIFT

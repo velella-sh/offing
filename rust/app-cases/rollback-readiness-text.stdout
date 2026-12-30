@@ -1,0 +1,3 @@
+Rollback readiness for HEAD as of [..]
+PASS clean (git-ref)
+  No blocking lifecycle deadline or reported evidence gap.

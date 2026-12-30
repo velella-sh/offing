@@ -1,0 +1,25 @@
+Diagnóstico do Offing
+Repositório: [CWD]/examples/forecast/node-before
+Ambiente: local em linux
+Status: ready-with-warnings
+
+[PASS] runtime: O Node.js 24.24.0 atende a >=22.
+O runtime atual consegue executar esta instalação do Offing.
+
+[PASS] package: O pacote Offing e o ponto de entrada da CLI estão presentes.
+Entrada da CLI: dist/src/cli.js
+
+[PASS] mcp: O servidor MCP local por stdio está disponível.
+Entrada MCP: dist/src/cli.js; não é preciso escutar na rede nem credenciais.
+
+[PASS] skill: A Agent Skill portátil do Offing está disponível.
+A skill tem frontmatter válido e pode ser copiada ou vinculada a um host compatível.
+
+[WARN] plugin: Os pré-requisitos comuns do plugin estão prontos; plugins específicos de host continuam experimentais.
+O servidor MCP e a skill portátil estão disponíveis, mas ainda não há um plugin de host estável.
+Próximo: Use a CLI, o servidor MCP ou a skill portátil até que um plugin específico seja publicado.
+
+[PASS] ci: Execução local detectada; não são necessárias variáveis de CI.
+Use offing doctor dentro do CI para validar as variáveis do runner.
+
+Privacidade: nenhum dado do repositório foi enviado e nenhuma configuração foi alterada.

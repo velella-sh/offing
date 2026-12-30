@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "offing.fix.v1",
+  "patches": [
+    {
+      "path": "docker-compose.yml",
+      "diff": "--- a/docker-compose.yml\n+++ b/docker-compose.yml\n@@ -1,3 +1,3 @@\n services:\n   app:\n-    image: docker.io/library/node:16-alpine\n+    image: docker.io/library/node:24-alpine",
+      "fixer": "dockerfile"
+    },
+    {
+      "path": "Dockerfile",
+      "diff": "--- a/Dockerfile\n+++ b/Dockerfile\n@@ -1,7 +1,7 @@\n # syntax=docker/dockerfile:1\n-FROM node:16 AS deps\n-RUN npm ci\n-\n-FROM --platform=linux/amd64 node:16-alpine AS build\n+FROM node:24 AS deps\n+RUN npm ci\n+\n+FROM --platform=linux/amd64 node:24-alpine AS build\n COPY --from=deps /app /app\n ",
+      "fixer": "dockerfile"
+    },
+    {
+      "path": "os-images.Dockerfile",
+      "diff": "--- a/os-images.Dockerfile\n+++ b/os-images.Dockerfile\n@@ -5,4 +5,4 @@\n FROM ubuntu:focal\n FROM ubuntu:22.04\n-FROM debian:11\n+FROM debian:12\n FROM alpine:3.21",
+      "warnings": [
+        "os-images.Dockerfile:7 moves the base image from debian bullseye to bookworm. System packages can change: build the image before merging."
+      ],
+      "fixer": "dockerfile"
+    }
+  ],
+  "refusals": [
+    {
+      "fixer": "dockerfile",
+      "findingId": "container.postgres.eol-13-and-older:api.Dockerfile:1",
+      "ruleId": "container.postgres.eol-13-and-older",
+      "path": "api.Dockerfile",
+      "line": 1,
+      "reason": "The rule's replacement does not name a tag for this image."
+    },
+    {
+      "fixer": "dockerfile",
+      "findingId": "container.postgres.eol-13-and-older:compose.yaml:3",
+      "ruleId": "container.postgres.eol-13-and-older",
+      "path": "compose.yaml",
+      "line": 3,
+      "reason": "The rule's replacement does not name a tag for this image."
+    },
+    {
+      "fixer": "dockerfile",
+      "findingId": "container.redis.eol-6.0-and-older:compose.yaml:5",
+      "ruleId": "container.redis.eol-6.0-and-older",
+      "path": "compose.yaml",
+      "line": 5,
+      "reason": "The rule's replacement does not name a tag for this image."
+    },
+    {
+      "fixer": "dockerfile",
+      "findingId": "container.redis.eol-6.0-and-older:Containerfile:1",
+      "ruleId": "container.redis.eol-6.0-and-older",
+      "path": "Containerfile",
+      "line": 1,
+      "reason": "The image is pinned by digest; rewriting the tag would leave the digest pointing at the old image."
+    },
+    {
+      "fixer": "dockerfile",
+      "findingId": "container.python.eol-3.10-and-older:Dockerfile:8",
+      "ruleId": "container.python.eol-3.10-and-older",
+      "path": "Dockerfile",
+      "line": 8,
+      "reason": "The rule's replacement does not name a tag for this image."
+    },
+    {
+      "fixer": "dockerfile",
+      "findingId": "container.ubuntu.eol-20.04-and-older:os-images.Dockerfile:1",
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": "os-images.Dockerfile",
+      "line": 1,
+      "reason": "Ebb records no successor of the ubuntu release \"20.04\"."
+    },
+    {
+      "fixer": "dockerfile",
+      "findingId": "container.debian.eol-11-and-older:os-images.Dockerfile:2",
+      "ruleId": "container.debian.eol-11-and-older",
+      "path": "os-images.Dockerfile",
+      "line": 2,
+      "reason": "Ebb records no successor of the debian release \"10\"."
+    },
+    {
+      "fixer": "dockerfile",
+      "findingId": "container.alpine.eol-3.20-and-older:os-images.Dockerfile:3",
+      "ruleId": "container.alpine.eol-3.20-and-older",
+      "path": "os-images.Dockerfile",
+      "line": 3,
+      "reason": "The rule's replacement does not name a tag for this image."
+    },
+    {
+      "fixer": "dockerfile",
+      "findingId": "container.debian.eol-11-and-older:os-images.Dockerfile:4",
+      "ruleId": "container.debian.eol-11-and-older",
+      "path": "os-images.Dockerfile",
+      "line": 4,
+      "reason": "Ebb records no successor of the debian release \"buster\"."
+    },
+    {
+      "fixer": "dockerfile",
+      "findingId": "container.ubuntu.eol-20.04-and-older:os-images.Dockerfile:5",
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "path": "os-images.Dockerfile",
+      "line": 5,
+      "reason": "Ebb records no successor of the ubuntu release \"focal\"."
+    },
+    {
+      "fixer": "dockerfile",
+      "findingId": "container.alpine.eol-3.21:os-images.Dockerfile:8",
+      "ruleId": "container.alpine.eol-3.21",
+      "path": "os-images.Dockerfile",
+      "line": 8,
+      "reason": "The rule's replacement does not name a tag for this image."
+    }
+  ]
+}

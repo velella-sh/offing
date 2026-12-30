@@ -1,0 +1,10 @@
+Offing scan by owner
+Repository: [CWD]/examples/forecast/node-before
+Findings: 2
+CODEOWNERS: none found; every finding is unowned
+
+Unowned (2)
+  HIGH Node.js 20 is end-of-life
+    .nvmrc:1
+  HIGH request is deprecated
+    package.json:5

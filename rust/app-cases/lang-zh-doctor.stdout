@@ -1,0 +1,25 @@
+Offing 诊断
+仓库：[CWD]/examples/forecast/node-before
+环境：linux 上的 local
+状态：ready-with-warnings
+
+[PASS] runtime: Node.js 24.24.0 满足 >=22。
+当前运行时可以执行此 Offing 安装。
+
+[PASS] package: Offing 软件包和 CLI 入口均存在。
+CLI 入口：dist/src/cli.js
+
+[PASS] mcp: 本地 MCP stdio 服务器可用。
+MCP 入口：dist/src/cli.js；不需要网络监听或凭据。
+
+[PASS] skill: 可移植的 Offing Agent Skill 可用。
+该 skill 的 frontmatter 有效，可复制或链接到兼容的宿主。
+
+[WARN] plugin: 共享的插件前置条件已就绪；特定宿主的插件仍为实验性。
+MCP 服务器和可移植 skill 可用，但尚未附带稳定的宿主插件。
+下一步：在特定宿主插件发布之前，请使用 CLI、MCP 服务器或可移植 skill。
+
+[PASS] ci: 检测到本地运行；不需要 CI 工作区变量。
+在 CI 中运行 offing doctor 以验证运行器专属变量。
+
+隐私：未上传任何仓库数据，未更改任何配置。

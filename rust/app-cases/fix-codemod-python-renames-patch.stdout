@@ -1,0 +1,17 @@
+--- a/input.py
++++ b/input.py
+@@ -6,8 +6,8 @@
+ class Example(unittest.TestCase):
+     def test_value(self):
+-        self.assertEquals(actual, expected)
+-        self.failUnless(flag)
+-
+-
+-parser = configparser.SafeConfigParser()
+-stream = io.OpenWrapper(path)
++        self.assertEqual(actual, expected)
++        self.assertTrue(flag)
++
++
++parser = configparser.ConfigParser()
++stream = io.open(path)

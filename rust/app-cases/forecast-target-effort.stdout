@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "offing.whatif.v1",
+  "kind": "repository",
+  "today": "2026-12-30",
+  "reports": [
+    {
+      "target": {
+        "runtime": "nodejs",
+        "version": "24"
+      },
+      "verdict": "unknown",
+      "analyzers": [
+        "target-lifecycle"
+      ],
+      "issues": [],
+      "blockers": {
+        "total": 0,
+        "roots": [],
+        "ungrouped": []
+      },
+      "support": {
+        "status": "dated",
+        "rule": "nodejs.runtime.eol-24",
+        "date": "2028-04-30",
+        "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+        "next": {
+          "range": "vers:semver/>=26.0.0|<27.0.0",
+          "date": "2029-04-30"
+        }
+      },
+      "pins": [
+        {
+          "runtime": "nodejs",
+          "path": ".nvmrc",
+          "line": 1,
+          "value": "20",
+          "normalized": "20.0.0",
+          "field": "nvmrc",
+          "replacement": "24",
+          "change": "substituted",
+          "effort": {
+            "kind": "automatic",
+            "reason": "The runtime-pins codemod proposes this exact release line.",
+            "evidence": "nodejs.runtime.eol-20:.nvmrc:1"
+          }
+        }
+      ],
+      "forecast": {
+        "until": "2027-12-30",
+        "removed": [
+          {
+            "date": "2026-04-30",
+            "rule": "nodejs.runtime.eol-20",
+            "title": "Node.js 20 is end-of-life",
+            "path": ".nvmrc",
+            "line": 1,
+            "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+          }
+        ],
+        "retained": [
+          {
+            "date": "2020-02-11",
+            "rule": "npm.package.request.deprecated",
+            "title": "request is deprecated",
+            "path": "package.json",
+            "line": 5,
+            "source": "https://www.npmjs.com/package/request"
+          }
+        ],
+        "added": []
+      }
+    }
+  ]
+}

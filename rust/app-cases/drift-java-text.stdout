@@ -1,0 +1,7 @@
+java
+  .java-version:1  .java-version  21  (pin, 21)
+  Dockerfile:1  Dockerfile FROM  17  (pin, 17)
+  Dockerfile:6  Dockerfile FROM  17  (pin, 17)
+  pom.xml:8  pom.xml compiler setting  17  (floor, 17)
+  releases: 17, 21
+  DRIFT
