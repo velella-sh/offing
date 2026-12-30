@@ -13,7 +13,13 @@ import { runDetectorConformance } from "../src/conformance/index.js";
 import { gameEnginesDetector } from "../src/detectors/game-engines.js";
 import { builtInDetectors } from "../src/detectors/index.js";
 import { moreLanguagesDetector } from "../src/detectors/more-languages.js";
-import { parseCpanfile } from "../src/detectors/more-languages/parse.js";
+import {
+  parseCabal,
+  parseCpanfile,
+  parseJuliaManifest,
+  parseJuliaProject,
+  parseStackYaml,
+} from "../src/detectors/more-languages/parse.js";
 import { phpDetector } from "../src/detectors/php/index.js";
 import { restoreFixtureNames } from "../src/fixture-names.js";
 import type { Detector } from "../src/sdk.js";
@@ -112,4 +118,16 @@ test("a cpanfile version keeps Perl's decimal and dotted forms apart", () => {
   assert.deepEqual(values("requires 'perl', '5.008001';"), [">= 5.8.1"]);
   assert.deepEqual(values('requires perl => ">= v5.26.0, < 5.034";'), []);
   assert.deepEqual(values('requires "perl" => ">= v5.26.0, < 5.034";'), [">= v5.26.0, < 5.34.0"]);
+});
+
+test("GHC and Julia declarations keep each written form's bounds", () => {
+  const julia = (compat: string): string | undefined => parseJuliaProject(`[compat]\njulia = "${compat}"`)[0]?.value;
+  assert.equal(julia("~1.6.2, ~1, =1.6.7, ^1.6"), "~> 1.6 || ^1 || 1.6.7 || ^1.6");
+  assert.equal(julia("1.6 - 1.7"), "unreadable");
+  assert.deepEqual(parseJuliaProject("[deps]\njulia = \"1\""), []);
+  assert.deepEqual(parseJuliaManifest("manifest_format = \"2.0\""), []);
+  const cabal = "tested-with: GHC == { 9.2.8, 9.4.7 }\n  -- a comment\n  , GHC >= 9.4 && < 9.6\nname: x";
+  assert.equal(parseCabal(cabal)[0]?.value, "==9.2.8 || ==9.4.7 || >= 9.4   < 9.6");
+  assert.deepEqual(parseCabal("name: x"), []);
+  assert.deepEqual(parseStackYaml("snapshot: ghc-9.4.7")[0]?.value, "9.4.7");
 });
