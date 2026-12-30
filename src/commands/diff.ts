@@ -1,8 +1,10 @@
+import { readFile } from "node:fs/promises";
 import process from "node:process";
 import { resolve } from "node:path";
 
 import { builtInDetectors } from "../detectors/index.js";
-import { DiffError, diffRefs, renderDiffText } from "../diff.js";
+import { DiffError, diffRefs, parseRange, renderDiffText } from "../diff.js";
+import type { MergeRefs } from "../merge-result-review/refs.js";
 import { afterGates } from "./runtime.js";
 import type { CliCommand, CommandContext, Gated } from "./types.js";
 
@@ -104,12 +106,53 @@ async function reviewInput(state: Gated, ctx: CommandContext): Promise<number> {
   }
 }
 
+async function mergeInput(base: string, head: string): Promise<MergeRefs> {
+  const { mergeEventRefs } = await import("../merge-result-review/refs.js");
+  const { GITHUB_EVENT_NAME: event, GITHUB_EVENT_PATH: path, GITHUB_SHA: result } = process.env;
+  if (!path || (event !== "pull_request" && event !== "merge_group")) {
+    return { kind: "unknown", reason: "unsupported-event" };
+  }
+  let payload: unknown;
+  try {
+    payload = JSON.parse(await readFile(path, "utf8"));
+  } catch {
+    return { kind: "unknown", reason: "invalid-ref" };
+  }
+  const refs = mergeEventRefs(event, payload, { comparisonBase: base, ...(result ? { result } : {}) });
+  if (refs.kind === "pull-request" && refs.source.head !== head) return { kind: "unknown", reason: "invalid-ref" };
+  if (refs.kind === "merge-group" && (refs.destination !== base || refs.result !== head || refs.result !== result)) {
+    return { kind: "unknown", reason: "invalid-ref" };
+  }
+  return refs;
+}
+
+async function reviewRefRange(state: Gated, ctx: CommandContext, range: string): Promise<number> {
+  const { inspectUpgradeRefs, renderUpgradeReview } = await import("../upgrade-completeness/render.js");
+  const { resolveComparisonCommit } = await import("../merge-result-review/trees.js");
+  const root = resolve(state.positional[1] ?? ".");
+  const names = parseRange(range);
+  const base = resolveComparisonCommit(root, names.base);
+  const head = resolveComparisonCommit(root, names.head);
+  const merge = state.args.includes("--merge-result") ? await mergeInput(base, head) : undefined;
+  const [findings, upgradeReview] = await Promise.all([
+    diffRefs(root, `${base}..${head}`, builtInDetectors),
+    inspectUpgradeRefs({ root, base, head, ...(merge ? { merge } : {}) }),
+  ]);
+  const result = { ...findings, ...names };
+  const rendered = state.json
+    ? JSON.stringify({ ...result, upgradeReview }, null, 2)
+    : `${renderDiffText(result)}\n\n${renderUpgradeReview(upgradeReview)}`;
+  process.stdout.write(`${rendered}\n`);
+  return result.introduced.length ? ctx.exitCodes.policy : 0;
+}
+
 export const command: CliCommand = {
   name: "diff",
-  flags: ["--json", "--data-version", "--replay", ...replayFlags, ...patchFlags],
+  flags: ["--json", "--data-version", "--replay", "--upgrades", "--merge-result", ...replayFlags, ...patchFlags],
   example: "offing diff main..HEAD",
   usage: [
     "  offing diff <base>..<head> [path] [--json]   # findings a change introduced or fixed; exit 1 only when it introduced some",
+    "  offing diff <base>..<head> [path] --upgrades [--merge-result] [--json]",
     "  offing diff --replay [path] [--last <n>] [--protect <severity,...>] [--json]",
     "  offing diff --replay [--remote <provider:repo>] [--budget-ms <n>] [--concurrency <n>] [--compare <report.json>]",
     "  offing diff (--patch <file> | --stdin) --base <commit> [path] [--json]",
@@ -119,10 +162,15 @@ export const command: CliCommand = {
     return afterGates("diff", args, ctx, async (state) => {
       try {
         const mode = validateModes(state);
+        const upgrades = state.args.includes("--upgrades");
+        if (state.args.includes("--merge-result") && !upgrades)
+          throw new DiffError("--merge-result requires --upgrades.");
+        if (upgrades && mode !== "refs") throw new DiffError("--upgrades requires a ref range.");
         if (mode === "replay") return await replayHistory(state, ctx);
         if (mode === "patch") return await reviewInput(state, ctx);
         const range = state.positional[0];
         if (!range) return ctx.fail("usage", "Missing range. Use offing diff <base>..<head>.", `\n${ctx.help}`);
+        if (upgrades) return await reviewRefRange(state, ctx, range);
         const result = await diffRefs(resolve(state.positional[1] ?? "."), range, builtInDetectors);
         process.stdout.write(`${state.json ? JSON.stringify(result, null, 2) : renderDiffText(result)}\n`);
         return result.introduced.length > 0 ? ctx.exitCodes.policy : 0;

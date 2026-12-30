@@ -1,0 +1,1 @@
+- Add opt-in upgrade review to `offing diff --upgrades` for GitHub Actions and scoped Node and Python runtime references, with lockfile and merge-result evidence.
