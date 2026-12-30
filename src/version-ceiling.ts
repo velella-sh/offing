@@ -1,4 +1,4 @@
-import { versContains } from "@velella/ebb/purl";
+import { ruleCovers } from "@velella/ebb/purl";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 
 /**
@@ -103,7 +103,7 @@ export function ceilingRule(
 export function containingRule(rules: readonly RegistryV2Rule[], exact: string): RegistryV2Rule | undefined {
   return rules.find((rule) => {
     try {
-      return versContains(rule.vers, exact);
+      return ruleCovers(rule, exact);
     } catch {
       return false;
     }

@@ -1,4 +1,5 @@
 import { ciMapText } from "../ci-map.js";
+import { incompatibilityTextLines } from "../compat-check/render.js";
 import { t } from "../i18n.js";
 import { effortLines } from "../effort.js";
 import { COVERAGE_WALK_LIMIT, type ScanCoverage, type ScanResult } from "../domain.js";
@@ -218,6 +219,7 @@ export function renderText(result: ScanResult, options: TextOptions = {}): strin
 
   for (const finding of shown) lines.push(...findingTextLines(finding));
   lines.push(...packageReportLines(shown));
+  lines.push(...incompatibilityTextLines(result.incompatibilities));
   if (result.jobs) lines.push("", ...ciMapText(result.jobs, result.asOf ?? result.scannedAt.slice(0, 10)));
 
   if (result.suppressions) lines.push("", baselineLine(result.suppressions));

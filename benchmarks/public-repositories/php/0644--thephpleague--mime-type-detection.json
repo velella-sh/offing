@@ -5,12 +5,12 @@
   "selection": "targeted",
   "expected": [
     {
-      "ruleId": "github-actions.checkout.node20",
+      "ruleId": "github-actions.checkout.node12",
       "path": ".github/workflows/quality-assurance.yml",
       "line": 32,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/quality-assurance.yml:32 at this commit: `- uses: actions/checkout@v2`; the declaration matches the rule's affected range."
+        "note": "Reviewed at this commit: line 32 of .github/workflows/quality-assurance.yml reads `- uses: actions/checkout@v2`; that action version declares the Node.js 12 runtime."
       }
     },
     {

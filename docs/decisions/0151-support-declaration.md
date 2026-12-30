@@ -1,4 +1,4 @@
-# 0150: Declare purchased support in .offing.json
+# 0151: Declare purchased support in .offing.json
 
 Date: 2026-12-30
 

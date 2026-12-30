@@ -167,5 +167,6 @@ otherwise. Records are numbered in the order they were written; this page groups
 | [0146](0146-actions-lockfile-scan.md) | Actions lockfile facts in scan | Add offline pin coverage and two-ref lockfile changes under `scan --actions-lock`. |
 | [0147](0147-incremental-ci-evaluation.md) | Opt-in incremental CI evaluation | Scan only what a change reaches in the Actions graph and fall back to full evaluation otherwise. |
 | [0148](0148-upgrade-verification-evidence.md) | Verify migration checks and runtime support coverage | Compare relevant validation and runtime support with separate configuration and observed evidence. |
-| [0149](0149-os-package-claims.md) | Judge OS packages with Ebb's distribution claims | Packages with their own lifecycle are reported with their own date. |
-| [0150](0150-support-declaration.md) | Declare purchased support in .offing.json | `support` entries with an active entitlement move deadlines, and the finding names them. |
+| [0149](0149-incompatible-version-combinations.md) | Report incompatible version combinations in scan | Add informational `incompatibilities` to `offing.scan.v1`, decided by the Ebb compatibility tables. |
+| [0150](0150-os-package-claims.md) | Judge OS packages with Ebb's distribution claims | Packages with their own lifecycle are reported with their own date. |
+| [0151](0151-support-declaration.md) | Declare purchased support in .offing.json | `support` entries with an active entitlement move deadlines, and the finding names them. |

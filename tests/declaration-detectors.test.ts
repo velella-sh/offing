@@ -13,7 +13,13 @@ import { runDetectorConformance } from "../src/conformance/index.js";
 import { gameEnginesDetector } from "../src/detectors/game-engines.js";
 import { builtInDetectors } from "../src/detectors/index.js";
 import { moreLanguagesDetector } from "../src/detectors/more-languages.js";
-import { parseCpanfile } from "../src/detectors/more-languages/parse.js";
+import {
+  parseCabal,
+  parseCpanfile,
+  parseJuliaManifest,
+  parseJuliaProject,
+  parseStackYaml,
+} from "../src/detectors/more-languages/parse.js";
 import { phpDetector } from "../src/detectors/php/index.js";
 import { restoreFixtureNames } from "../src/fixture-names.js";
 import type { Detector } from "../src/sdk.js";
@@ -53,13 +59,20 @@ async function check(detector: Detector, directory: string, expected: [string, s
 }
 
 test("game-engines reports an ended Godot line", async () => {
-  await check(gameEnginesDetector, "game-engines", [["infrastructure.godot.end-of-life-4.2", "project.godot", 6]]);
+  await check(gameEnginesDetector, "game-engines", [
+    ["infrastructure.godot.end-of-life-4.2", "project.godot", 6],
+    ["infrastructure.unity.end-of-life-2021.3", "unity/ProjectSettings/ProjectVersion.txt", 1],
+  ]);
 });
 
 test("more-languages reports constraints that allow only ended lines", async () => {
   await check(moreLanguagesDetector, "more-languages", [
+    ["infrastructure.julia.end-of-life-1.6", "Manifest.toml", 1],
+    ["infrastructure.julia.end-of-life-1.6", "Project.toml", 2],
     ["infrastructure.perl.end-of-life-5.28", "cpanfile", 1],
     ["infrastructure.lua.end-of-life-5.3", "old-1.0-1.rockspec", 3],
+    ["haskell.ghc.deprecated-9.4", "old.cabal", 2],
+    ["haskell.ghc.deprecated-9.2", "stack.yaml", 2],
   ]);
 });
 
@@ -68,6 +81,15 @@ test("php reports ended Drupal core requirements and skips contrib", async () =>
     ["php.drupal.end-of-life-9", "composer.json", 3],
     ["php.drupal.end-of-life-7", "legacy.info", 2],
     ["php.drupal.end-of-life-9", "modules/custom/site/site.info.yml", 3],
+  ]);
+});
+
+test("php reports WordPress headers, core, and Magento", async () => {
+  await check(phpDetector, "wordpress", [
+    ["php.magento.end-of-life-2.3", "composer.json", 3],
+    ["php.runtime.eol-7.4", "plugin/plugin.php", 4],
+    ["php.wordpress.end-of-support-4.7-7.1", "plugin/readme.txt", 3],
+    ["php.wordpress.end-of-life-4.1-4.6", "wordpress/wp-includes/version.php", 2],
   ]);
 });
 
@@ -96,4 +118,16 @@ test("a cpanfile version keeps Perl's decimal and dotted forms apart", () => {
   assert.deepEqual(values("requires 'perl', '5.008001';"), [">= 5.8.1"]);
   assert.deepEqual(values('requires perl => ">= v5.26.0, < 5.034";'), []);
   assert.deepEqual(values('requires "perl" => ">= v5.26.0, < 5.034";'), [">= v5.26.0, < 5.34.0"]);
+});
+
+test("GHC and Julia declarations keep each written form's bounds", () => {
+  const julia = (compat: string): string | undefined => parseJuliaProject(`[compat]\njulia = "${compat}"`)[0]?.value;
+  assert.equal(julia("~1.6.2, ~1, =1.6.7, ^1.6"), "~> 1.6 || ^1 || 1.6.7 || ^1.6");
+  assert.equal(julia("1.6 - 1.7"), "unreadable");
+  assert.deepEqual(parseJuliaProject('[deps]\njulia = "1"'), []);
+  assert.deepEqual(parseJuliaManifest('manifest_format = "2.0"'), []);
+  const cabal = "tested-with: GHC == { 9.2.8, 9.4.7 }\n  -- a comment\n  , GHC >= 9.4 && < 9.6\nname: x";
+  assert.equal(parseCabal(cabal)[0]?.value, "==9.2.8 || ==9.4.7 || >= 9.4   < 9.6");
+  assert.deepEqual(parseCabal("name: x"), []);
+  assert.deepEqual(parseStackYaml("snapshot: ghc-9.4.7")[0]?.value, "9.4.7");
 });

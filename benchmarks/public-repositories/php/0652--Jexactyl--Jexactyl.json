@@ -86,30 +86,30 @@
       }
     },
     {
-      "ruleId": "github-actions.checkout.node20",
+      "ruleId": "github-actions.checkout.node16",
       "path": ".github/workflows/tsc.yaml",
       "line": 19,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/tsc.yaml:19 at this commit: `uses: actions/checkout@v3`; the declaration matches the rule's affected range."
+        "note": "Reviewed at this commit: line 19 of .github/workflows/tsc.yaml reads `uses: actions/checkout@v3`; that action version declares the Node.js 16 runtime."
       }
     },
     {
-      "ruleId": "github-actions.checkout.node20",
+      "ruleId": "github-actions.checkout.node16",
       "path": ".github/workflows/ui.yaml",
       "line": 19,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/ui.yaml:19 at this commit: `uses: actions/checkout@v3`; the declaration matches the rule's affected range."
+        "note": "Reviewed at this commit: line 19 of .github/workflows/ui.yaml reads `uses: actions/checkout@v3`; that action version declares the Node.js 16 runtime."
       }
     },
     {
-      "ruleId": "github-actions.checkout.node20",
+      "ruleId": "github-actions.checkout.node16",
       "path": ".github/workflows/ui.yaml",
       "line": 45,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/ui.yaml:45 at this commit: `uses: actions/checkout@v3`; the declaration matches the rule's affected range."
+        "note": "Reviewed at this commit: line 45 of .github/workflows/ui.yaml reads `uses: actions/checkout@v3`; that action version declares the Node.js 16 runtime."
       }
     },
     {
@@ -140,39 +140,39 @@
       }
     },
     {
-      "ruleId": "github-actions.setup-node.node20",
+      "ruleId": "github-actions.setup-node.node16",
       "path": ".github/workflows/release.yaml",
       "line": 19,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/release.yaml:19 at this commit: `uses: actions/setup-node@v3`; the declaration matches the rule's affected range."
+        "note": "Reviewed at this commit: line 19 of .github/workflows/release.yaml reads `uses: actions/setup-node@v3`; that action version declares the Node.js 16 runtime."
       }
     },
     {
-      "ruleId": "github-actions.setup-node.node20",
+      "ruleId": "github-actions.setup-node.node16",
       "path": ".github/workflows/tsc.yaml",
       "line": 25,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/tsc.yaml:25 at this commit: `uses: actions/setup-node@v3`; the declaration matches the rule's affected range."
+        "note": "Reviewed at this commit: line 25 of .github/workflows/tsc.yaml reads `uses: actions/setup-node@v3`; that action version declares the Node.js 16 runtime."
       }
     },
     {
-      "ruleId": "github-actions.setup-node.node20",
+      "ruleId": "github-actions.setup-node.node16",
       "path": ".github/workflows/ui.yaml",
       "line": 25,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/ui.yaml:25 at this commit: `uses: actions/setup-node@v3`; the declaration matches the rule's affected range."
+        "note": "Reviewed at this commit: line 25 of .github/workflows/ui.yaml reads `uses: actions/setup-node@v3`; that action version declares the Node.js 16 runtime."
       }
     },
     {
-      "ruleId": "github-actions.setup-node.node20",
+      "ruleId": "github-actions.setup-node.node16",
       "path": ".github/workflows/ui.yaml",
       "line": 51,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/ui.yaml:51 at this commit: `uses: actions/setup-node@v3`; the declaration matches the rule's affected range."
+        "note": "Reviewed at this commit: line 51 of .github/workflows/ui.yaml reads `uses: actions/setup-node@v3`; that action version declares the Node.js 16 runtime."
       }
     },
     {

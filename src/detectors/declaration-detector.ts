@@ -12,7 +12,7 @@ import { defineDetector, DETECTOR_API_VERSION } from "../sdk.js";
 import type { DetectorContext, DetectorFinding } from "../sdk.js";
 import { readOptional } from "./read-optional.js";
 
-/** A detector whose every input is one kind of file that declares a version, judged by infrastructure rules. */
+/** A detector whose every input is one kind of file that declares a version, judged by one registry's rules. */
 
 export interface Declaration {
   value: string;
@@ -26,7 +26,11 @@ export interface DeclarationFile {
   parse(contents: string): Declaration[];
   judge(rules: readonly RegistryV2Rule[], value: string): RegistryV2Rule | undefined;
   declares(value: string): string;
+  /** The registry file that holds this kind's rules; infrastructure rules by default. */
+  registry?: string;
 }
+
+const INFRASTRUCTURE = "registry/infrastructure.json";
 
 const MAXIMUM_DEPTH = 8;
 const MAXIMUM_FILES = 2000;
@@ -66,9 +70,10 @@ export function declarationDetector(id: string, kinds: readonly DeclarationFile[
     async scan(context: DetectorContext): Promise<DetectorFinding[]> {
       const files = await declarationFiles(context.root, kinds);
       if (files.length === 0) return [];
-      const rules = validateRegistryV2(await loadDataFile("registry/infrastructure.json")).rules.filter(
-        isComponentImpactRule,
-      );
+      const registries = [...new Set(files.map(({ kind }) => kind.registry ?? INFRASTRUCTURE))];
+      const rules = (await Promise.all(registries.map(loadDataFile)))
+        .flatMap((data) => validateRegistryV2(data).rules)
+        .filter(isComponentImpactRule);
       const findings: DetectorFinding[] = [];
       for (const { file, kind } of files) {
         const contents = await readOptional(file);
