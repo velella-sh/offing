@@ -83,12 +83,12 @@ function readStep(step: unknown, lines: LineCounter, directory: unknown): Verifi
 
 function condition(map: YAMLMap): boolean {
   const value = map.get("if");
-  return map.has("if") && value !== true && value !== "\${{ true }}";
+  return map.has("if") && value !== true && value !== "${{ true }}";
 }
 
 function advisory(map: YAMLMap): boolean {
   const value = map.get("continue-on-error");
-  return map.has("continue-on-error") && value !== false && value !== "\${{ false }}";
+  return map.has("continue-on-error") && value !== false && value !== "${{ false }}";
 }
 
 export function validationRuntime(command: string): "node" | "python" {
@@ -127,7 +127,7 @@ export function verificationJobs({ path, contents }: WorkflowSnapshot): Verifica
         reusable: value.has("uses"),
         opaqueSteps: value.has("steps") && (!isSeq(steps) || steps.items.some((step) => !isMap(step))),
         matrix:
-          matrix?.dynamic || combinations?.some((row) => row.includes("null") || row.includes("\${{"))
+          matrix?.dynamic || combinations?.some((row) => row.includes("null") || row.includes("${{"))
             ? null
             : combinations,
         checks: isSeq(steps) ? steps.items.flatMap((step) => readStep(step, lines, directory)) : [],

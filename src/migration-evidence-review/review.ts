@@ -66,7 +66,8 @@ export function reviewMigrationEvidence(
   proofs: readonly VerifiedMigrationProof[] = [],
 ): MigrationReview[] {
   const heads = new Map(after.map((job) => [jobKey(job), job]));
-  return groups.flatMap(({ evidence: occurrences, updated, remaining, unresolved, total, ...upgrade }) => {
+  return groups.flatMap(({ evidence: occurrences, ecosystem, identity, workspace, basis, from, to }) => {
+    const upgrade = { ecosystem, identity, workspace, basis, from, to };
     const changed = occurrences.filter(({ decision }) => decision.status === "updated");
     const relevant = before.filter(
       (job) =>
