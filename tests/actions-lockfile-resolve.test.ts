@@ -18,7 +18,7 @@ test("pins each covered workflow independently and conservatively follows ref-bo
     source: "workflow",
     location: { path: ".github/workflows/ci.yml", line: 7 },
   };
-  assert.equal(resolveActionLock(a, lock).lock?.line, 11);
+  assert.equal(resolveActionLock(a, lock).lock?.line, 8);
   const local = { ...a, location: { path: "embedded/action.yml", line: 4 }, via: [a.location.path, "$/embedded"] };
   assert.equal(resolveActionLock(local, lock).lock?.edge, "indirect");
   assert.equal(resolveActionLock({ ...local, via: [a.location.path, "./embedded"] }, lock).effective, undefined);

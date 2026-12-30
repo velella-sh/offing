@@ -19,7 +19,7 @@ test("parses the v0.5.1 generator fixture with exact commit and enrollment locat
     ownerId: 44036562,
     repoId: 197814629,
     uses: [],
-    line: 11,
+    line: 8,
   });
   assert.equal(parseActionsLockfile(text.replace(officialCommit, "invalid")).status, "invalid");
   assert.equal(parseActionsLockfile(text.replace("v0.0.3", "v9")).status, "unsupported");
