@@ -234,7 +234,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.6.0",
-    "@velella/ebb": "^0.3.3",
+    "@velella/ebb": "^0.3.4",
     "ajv": "^8.20.0",
     "cross-spawn": "7.1.2",
     "jsonc-parser": "^3.3.1",

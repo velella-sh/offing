@@ -1,36 +1,30 @@
-import { checkRange, createEbb, type EbbInstance } from "@velella/ebb";
+// The `purl` subpath, not the package root: a browser build of the root bundles all of Ebb's data.
+import { parseVersLenient, ruleCoversRange } from "@velella/ebb/purl";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
+import semver from "semver";
 
-const instances = new WeakMap<RegistryV2Rule, EbbInstance>();
+/** Ebb's verdict on whether one rule covers a version. Which rules are candidates stays the detector's choice. */
+export { ruleCovers } from "@velella/ebb/purl";
 
-function instanceFor(rule: RegistryV2Rule): EbbInstance {
-  let instance = instances.get(rule);
-  if (!instance) {
-    // Ebb's `check` skips usage-only rules; the detector has already chosen this rule, so only its range is asked.
-    const component = { ...rule };
-    delete component.usage;
-    delete component.usageScope;
-    delete component["x-usage"];
-    instance = createEbb({ ecosystems: [[component]] });
-    instances.set(rule, instance);
-  }
-  return instance;
+/** A semver range as VERS ranges, one for each `||` alternative that admits a version. */
+function versRanges(range: string, scheme: string): string[] {
+  // Loose, for image tags such as `24.04`.
+  return new semver.Range(range, { loose: true }).set.flatMap((comparators) => {
+    if (semver.minVersion(comparators.map(({ value }) => value).join(" ")) === null) return [];
+    const bounds = comparators.filter(({ value }) => value !== "");
+    const sorted = [...bounds].sort((left, right) => semver.compare(left.semver, right.semver));
+    const exact = bounds.find(({ operator }) => operator === "");
+    const lower = sorted.filter(({ operator }) => operator.startsWith(">")).at(-1);
+    const upper = sorted.find(({ operator }) => operator.startsWith("<"));
+    if (exact) return [`vers:${scheme}/${exact.semver.version}`];
+    if (lower && upper && semver.eq(lower.semver, upper.semver)) return [`vers:${scheme}/${lower.semver.version}`];
+    const constraints = [lower, upper].flatMap((item) => (item ? [`${item.operator}${item.semver.version}`] : []));
+    return [`vers:${scheme}/${constraints.join("|") || "*"}`];
+  });
 }
 
-/**
- * Ebb's verdict on whether `version` falls under `rule`. Asks about this rule alone, so a detector's own
- * narrowing (ID prefix, event, deadline) still decides which rules are candidates.
- * @throws for an unreadable version or rule range.
- */
-export function ruleCovers(rule: RegistryV2Rule, version: string): boolean {
-  return instanceFor(rule).check(rule.purl, version).matches.length > 0;
-}
-
-/**
- * Ebb's verdict on whether `rule` applies to any version in a VERS range.
- * shortcut: `checkRange` reads only the active data, so a rule that is not in it never overlaps; ask a
- * single-rule instance once Ebb's `createEbb` offers `checkRange`.
- */
+/** Whether Ebb judges `rule` to cover any version the semver range admits. */
 export function ruleOverlaps(rule: RegistryV2Rule, range: string): boolean {
-  return checkRange(rule.purl, range).matches.some((match) => match.ruleId === rule.id);
+  const { scheme } = parseVersLenient(rule.vers);
+  return versRanges(range, scheme).some((vers) => /^(partly-)?affected$/.test(ruleCoversRange(rule, vers)));
 }

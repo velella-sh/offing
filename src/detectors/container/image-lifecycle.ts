@@ -185,12 +185,6 @@ export async function loadImageRules(): Promise<ImageRules> {
   };
 }
 
-function ruleOverlapsTag(rule: RegistryV2Rule, lowest: string, highest: string): boolean {
-  if (ruleCovers(rule, lowest) || ruleCovers(rule, highest)) return true;
-  // A rule can also sit wholly inside the tag's versions.
-  return lowest !== highest && ruleOverlaps(rule, `vers:semver/>=${lowest}|<=${highest}`);
-}
-
 export interface ImageLifecycleResult {
   rule?: RegistryV2Rule;
   version?: string;
@@ -233,7 +227,7 @@ export function imageLifecycle(image: ImageReference, rules: ImageRules): ImageL
   const extraField = extra.length > 0 ? { extra } : {};
   const rule = candidates.find((item) => ruleCovers(item, tag.lowest) && ruleCovers(item, tag.highest));
   if (rule) return { rule, version: tag.version, ...extraField };
-  if (candidates.some((item) => ruleOverlapsTag(item, tag.lowest, tag.highest))) {
+  if (candidates.some((item) => ruleOverlaps(item, `>=${tag.lowest} <=${tag.highest}`))) {
     return {
       reason: `the tag "${image.tag}" is a floating release line that spans supported and unsupported versions`,
       ...extraField,

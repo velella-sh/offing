@@ -28,33 +28,6 @@ export interface MatchedPackageRule {
   via?: string[];
 }
 
-/** The declared npm range as VERS ranges, one for each `||` alternative that admits a version. */
-function declaredRanges(declared: string): string[] {
-  return new semver.Range(declared).set.flatMap((comparators) => {
-    if (semver.minVersion(comparators.map(({ value }) => value).join(" ")) === null) return [];
-    const bounds = comparators.filter(({ value }) => value !== "");
-    const sorted = [...bounds].sort((left, right) => semver.compare(left.semver, right.semver));
-    const exact = bounds.find(({ operator }) => operator === "");
-    const lower = sorted.filter(({ operator }) => operator.startsWith(">")).at(-1);
-    const upper = sorted.find(({ operator }) => operator.startsWith("<"));
-    if (exact) return [`vers:npm/${exact.semver.version}`];
-    if (lower && upper && semver.eq(lower.semver, upper.semver)) return [`vers:npm/${lower.semver.version}`];
-    const constraints = [lower, upper].flatMap((item) => (item ? [`${item.operator}${item.semver.version}`] : []));
-    return [`vers:npm/${constraints.join("|") || "*"}`];
-  });
-}
-
-/**
- * Whether the declared range can resolve to a version Ebb judges as covered. A listed version is asked about only
- * when npm can pick it: a VERS range would also count prereleases such as `7.21.4-esm` under `>=7.18.7`.
- */
-function declaredVersionsAffected(rule: PackageRule, declared: string): boolean {
-  const { constraints } = parseVers(rule.vers);
-  const listed = constraints.filter(({ comparator }) => comparator === "=");
-  if (listed.some(({ version }) => semver.satisfies(version, declared) && ruleCovers(rule, version))) return true;
-  return listed.length < constraints.length && declaredRanges(declared).some((vers) => ruleOverlaps(rule, vers));
-}
-
 export async function loadPackageRules(): Promise<readonly PackageRule[]> {
   const registry = validateRegistryV2(await loadDataFile("registry/npm.json"));
   return registry.rules
@@ -85,7 +58,7 @@ function declaredDependencyAffected(project: NpmProject, rule: PackageRule, rang
   );
   return resolved.length > 0
     ? resolved.some((version) => ruleCovers(rule, version))
-    : declaredVersionsAffected(rule, declaredRange);
+    : ruleOverlaps(rule, declaredRange);
 }
 
 /** Not declared here: report it when a lockfile shows a declared dependency pulling it in, with that path. */
