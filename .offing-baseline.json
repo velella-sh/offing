@@ -787,6 +787,102 @@
       "fingerprint": "be3dcecbf90c05cd2cbb802463f11f94f9c2f0a759eacefe7723d7b5701fa622",
       "ruleId": "shell.powershell.end-of-life-7.4",
       "path": "examples/gallery/shell/.github/workflows/ci.yml"
+    },
+    {
+      "fingerprint": "51097bf7ea9171496c3a954e13c22d063edcb5bafdfef4531013210cfdccdef0",
+      "ruleId": "container.node.eol-21-and-older",
+      "path": "rust/app-cases/hook-claude-code.in/Dockerfile",
+      "owner": "ci",
+      "reason": "Input of a recorded CLI case, kept as it was recorded for the Rust port.",
+      "expires": "2027-12-30"
+    },
+    {
+      "fingerprint": "10d7031423f434a947f490817dc8ec28e41ce400fbbffadd5d4da93ad402451e",
+      "ruleId": "container.node.eol-21-and-older",
+      "path": "rust/app-cases/hook-codex.in/Dockerfile",
+      "owner": "ci",
+      "reason": "Input of a recorded CLI case, kept as it was recorded for the Rust port.",
+      "expires": "2027-12-30"
+    },
+    {
+      "fingerprint": "203acfbedf3862d233202b4d063dd12b28bf1d4f2de25afabb8891a8876f9a0e",
+      "ruleId": "container.node.eol-21-and-older",
+      "path": "rust/app-cases/hook-cursor.in/Dockerfile",
+      "owner": "ci",
+      "reason": "Input of a recorded CLI case, kept as it was recorded for the Rust port.",
+      "expires": "2027-12-30"
+    },
+    {
+      "fingerprint": "be2f6a255241b6745e06fe8597b643e4197b434f56159929624f4e68530d556e",
+      "ruleId": "dotnet.runtime.end-of-support-10.0",
+      "path": "rust/app-cases/files/examples/drift/dotnet/global.json",
+      "owner": "ci",
+      "reason": "Input of a recorded CLI case, kept as it was recorded for the Rust port.",
+      "expires": "2027-12-30"
+    },
+    {
+      "fingerprint": "98e5b0b414e893d66f9edb1b14c9a2f85d641d656a6e3cf04b03557774feffa9",
+      "ruleId": "kubernetes.extensions.ingress.v1beta1.removed",
+      "path": "rust/app-cases/files/examples/codemods/k8s-ingress-v1/before.yaml",
+      "owner": "ci",
+      "reason": "Input of a recorded CLI case, kept as it was recorded for the Rust port.",
+      "expires": "2027-12-30"
+    },
+    {
+      "fingerprint": "aeb0a074a66ec8082fb74579787c9a67236650671ccb24dbc4b378df1d0c3da0",
+      "ruleId": "php.runtime.eol-8.2",
+      "path": "rust/app-cases/files/examples/drift/php/.php-version",
+      "owner": "ci",
+      "reason": "Input of a recorded CLI case, kept as it was recorded for the Rust port.",
+      "expires": "2027-12-30"
+    },
+    {
+      "fingerprint": "526d2195deb40b21e7b8eacdab4de1de210882c0ae9088ade099a17a27ec7c3d",
+      "ruleId": "php.runtime.eol-8.2",
+      "path": "rust/app-cases/files/examples/drift/php/.tool-versions",
+      "owner": "ci",
+      "reason": "Input of a recorded CLI case, kept as it was recorded for the Rust port.",
+      "expires": "2027-12-30"
+    },
+    {
+      "fingerprint": "5d217664c39e5c3ec3890a3de9e312825342dbfbb3035e122e409155b1dde761",
+      "ruleId": "ruby.runtime.eol-3.3",
+      "path": "rust/app-cases/files/examples/drift/ruby/.ruby-version",
+      "owner": "ci",
+      "reason": "Input of a recorded CLI case, kept as it was recorded for the Rust port.",
+      "expires": "2027-12-30"
+    },
+    {
+      "fingerprint": "dd3e39d9844bab9ea1f5509a9552f1c11301df350c34760c05bf8be82bc43f7e",
+      "ruleId": "rust.toolchain.end-of-support-1.98-and-older",
+      "path": "rust/app-cases/files/examples/drift/rust/rust-toolchain.toml",
+      "owner": "ci",
+      "reason": "Input of a recorded CLI case, kept as it was recorded for the Rust port.",
+      "expires": "2027-12-30"
+    },
+    {
+      "fingerprint": "d1763130cdfb0961250123862b9d212aa4ff57648f4ba06d4917f078f44588b8",
+      "ruleId": "terraform.function.list-map",
+      "path": "rust/app-cases/files/examples/codemods/terraform-legacy/before.tf",
+      "owner": "ci",
+      "reason": "Input of a recorded CLI case, kept as it was recorded for the Rust port.",
+      "expires": "2027-12-30"
+    },
+    {
+      "fingerprint": "14153e815100b57cc89159d0b84d92599e5f407884c69a1a44bc1c51e49267d3",
+      "ruleId": "terraform.function.list-map",
+      "path": "rust/app-cases/files/examples/codemods/terraform-legacy/before.tf",
+      "owner": "ci",
+      "reason": "Input of a recorded CLI case, kept as it was recorded for the Rust port.",
+      "expires": "2027-12-30"
+    },
+    {
+      "fingerprint": "1d4ee86c5f6c2bc978700e3a551c3c432ec66b17b3c541f1ce42da73902f7d43",
+      "ruleId": "terraform.syntax.interpolation-only",
+      "path": "rust/app-cases/files/examples/codemods/terraform-legacy/before.tf",
+      "owner": "ci",
+      "reason": "Input of a recorded CLI case, kept as it was recorded for the Rust port.",
+      "expires": "2027-12-30"
     }
   ],
   "history": [
