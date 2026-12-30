@@ -74,8 +74,8 @@ test("scoring the committed seed outputs yields exact, deterministic counts", as
 
   expectFinding("plain/dockerfile-node-app", 1, ["container.node.eol-21-and-older"]);
   expectFinding("plain/gha-test-node", 3, [
-    "github-actions.checkout.node20",
-    "github-actions.setup-node.node20",
+    "github-actions.checkout.node12",
+    "github-actions.setup-node.node12",
     "nodejs.runtime.legacy",
   ]);
   expectFinding("plain/k8s-ingress-edge", 1, ["kubernetes.extensions.ingress.v1beta1.removed"]);

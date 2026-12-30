@@ -176,7 +176,7 @@ test("the GitHub Action reports only regressions and enforces severity gates", a
   );
   assert.deepEqual(outcome.annotations[0], {
     level: "error",
-    title: "Offing: Unsupported actions/checkout runtime",
+    title: "Offing: Unsupported actions/checkout Node.js 20 runtime",
     message: `${outcome.result.findings[0]?.summary}\nReplacement: actions/checkout@v5 or later\nFinding: ${outcome.result.findings[0]?.id}`,
     location: { path: ".github/workflows/ci.yml", line: 4 },
   });

@@ -271,7 +271,7 @@ test("scan --format html writes the report, and other commands reject it", async
     const { stdout: html } = await runCli(["scan", root, "--format", "html"]);
     const { stdout: json } = await runCli(["scan", root, "--format", "json"]);
     const report = embedded(html) as ScanResult;
-    assert.equal(report.findings[0]?.ruleId, "github-actions.checkout.node20");
+    assert.equal(report.findings[0]?.ruleId, "github-actions.checkout.node16");
     assert.deepEqual(report.findings, (JSON.parse(json) as ScanResult).findings);
     assert.ok(html.includes("<h2>Next 12 months</h2>"), "scan --format html carries the forecast section");
     assert.match(html, /<svg [^>]*class="offing-forecast"/);

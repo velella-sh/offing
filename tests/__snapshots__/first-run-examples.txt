@@ -2,7 +2,7 @@
 Weather: clear
 Forecast: 2026-10-25 to 2027-10-25
 Lifecycle findings: 5; upcoming deadlines: 0; no data: 0.
-  HIGH Unsupported actions/checkout runtime (.github/workflows/ci.yml:9)
+  HIGH Unsupported actions/checkout Node.js 20 runtime (.github/workflows/ci.yml:9)
   MEDIUM Node.js 18 is end-of-life (package.json:5)
   MEDIUM Node.js 19 is end-of-life (package.json:5)
 Git history is not available; Offing scanned the files on disk.

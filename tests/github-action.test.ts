@@ -129,12 +129,12 @@ test("a run whose findings meet the severity gate fails with the finding and gat
 
   assert.equal(run.code, 1);
   assert.deepEqual(run.annotations, [
-    `::error file=.github/workflows/ci.yml,line=4,title=Offing%3A Unsupported actions/checkout runtime::actions/checkout@v4: This release predates the action's Node.js 24 runtime. GitHub no longer provides Node.js 20 on Actions runners.%0AReplacement: actions/checkout@v5 or later%0AFinding: github-actions.checkout.node20:.github/workflows/ci.yml:4`,
+    `::error file=.github/workflows/ci.yml,line=4,title=Offing%3A Unsupported actions/checkout Node.js 20 runtime::actions/checkout@v4: Releases 4.0.0 to 4.4.0 of actions/checkout run on Node.js 20. GitHub removed Node.js 20 from Actions runners on 2026-09-23.%0AReplacement: actions/checkout@v5 or later%0AFinding: github-actions.checkout.node20:.github/workflows/ci.yml:4`,
     `::error title=Offing policy gate failed::Offing failed: 1 finding met or exceeded the high severity gate. JSON report: ${reportPath}. Next steps: review the annotations and JSON report, then fix the findings or update the baseline and rerun Offing.`,
   ]);
   assert.equal(
     run.outputs.replace(/^next-eol-days=-?\d+\n/m, ""),
-    `report-path=${reportPath}\nfinding-count=1\nhas-new-findings=true\nhighest-severity=high\nnext-eol-date=2026-09-23\nfindings-json=[{"id":"github-actions.checkout.node20:.github/workflows/ci.yml:4","ruleId":"github-actions.checkout.node20","severity":"high","title":"Unsupported actions/checkout runtime","path":".github/workflows/ci.yml","line":4,"deadline":"2026-09-23"}]\n`,
+    `report-path=${reportPath}\nfinding-count=1\nhas-new-findings=true\nhighest-severity=high\nnext-eol-date=2026-09-23\nfindings-json=[{"id":"github-actions.checkout.node20:.github/workflows/ci.yml:4","ruleId":"github-actions.checkout.node20","severity":"high","title":"Unsupported actions/checkout Node.js 20 runtime","path":".github/workflows/ci.yml","line":4,"deadline":"2026-09-23"}]\n`,
   );
   assert.equal(
     normalizeDataLine(run.summary),
@@ -149,7 +149,7 @@ test("a run whose findings meet the severity gate fails with the finding and gat
       "",
       "| Severity | Finding | Location | Evidence |",
       "|---|---|---|---|",
-      "| high | Unsupported actions/checkout runtime | `.github/workflows/ci.yml:4` | [Node 20 is no longer available in GitHub Actions](https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/) |",
+      "| high | Unsupported actions/checkout Node.js 20 runtime | `.github/workflows/ci.yml:4` | [Node 20 is no longer available in GitHub Actions](https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/) |",
       "",
       "Data: <data>",
       "",
@@ -209,7 +209,7 @@ test("diff mode outputs cover only the findings the pull request introduces", as
       id: "github-actions.checkout.node20:.github/workflows/ci.yml:4",
       ruleId: "github-actions.checkout.node20",
       severity: "high",
-      title: "Unsupported actions/checkout runtime",
+      title: "Unsupported actions/checkout Node.js 20 runtime",
       path: ".github/workflows/ci.yml",
       line: 4,
       deadline: "2026-09-23",

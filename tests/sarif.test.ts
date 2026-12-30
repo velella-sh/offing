@@ -264,7 +264,7 @@ test("scan --format sarif prints SARIF, and unknown formats are rejected", async
     );
     const { stdout } = await runCli(["scan", root, "--format", "sarif"]);
     const sarif = JSON.parse(stdout);
-    assert.equal(sarif.runs[0].results[0].ruleId, "github-actions.checkout.node20");
+    assert.equal(sarif.runs[0].results[0].ruleId, "github-actions.checkout.node16");
     assert.equal(
       sarif.runs[0].results[0].locations[0].physicalLocation.artifactLocation.uri,
       ".github/workflows/ci.yml",

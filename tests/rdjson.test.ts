@@ -107,7 +107,7 @@ test("scan --format rdjson prints rdjson, and it is refused for other commands",
     );
     const { stdout } = await runCli(["scan", root, "--format", "rdjson"]);
     const rdjson = JSON.parse(stdout);
-    assert.equal(rdjson.diagnostics[0].code.value, "github-actions.checkout.node20");
+    assert.equal(rdjson.diagnostics[0].code.value, "github-actions.checkout.node16");
     assert.equal(rdjson.diagnostics[0].location.path, ".github/workflows/ci.yml");
     assert.equal(rdjson.diagnostics[0].location.range.start.line, 4);
 

@@ -13,7 +13,7 @@ test("mixed answers preserve findings, line maps and independent coverage", asyn
   assert.deepEqual(report.counts, { checked: 3, withFindings: 3, skipped: 1, errors: 0 });
   for (const [index, documentLine, localLine, rule] of [
     [0, 4, 1, "container.node.eol-21-and-older"],
-    [1, 11, 4, "github-actions.checkout.node20"],
+    [1, 11, 4, "github-actions.checkout.node12"],
     [2, 15, 1, "request"],
   ] as const) {
     const findings = report.blocks[index]?.checks.flatMap((check) => check.findings);
@@ -30,7 +30,7 @@ test("mixed answers preserve findings, line maps and independent coverage", asyn
   );
   assert.equal(report.blocks[3]?.checks[0]?.reason, "unsupported-language");
   const markdown = renderAnswerMarkdown(report);
-  assert.match(markdown, /Line 11 .*github-actions\.checkout\.node20/);
+  assert.match(markdown, /Line 11 .*github-actions\.checkout\.node12/);
   assert.match(markdown, /Line 20 .*unsupported-language/);
   assert.doesNotMatch(JSON.stringify(report) + markdown, /Private acceptance|PRIVATE_PAYLOAD|SENTINEL|npm install/);
 });

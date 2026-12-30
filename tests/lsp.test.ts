@@ -157,7 +157,7 @@ test("a workflow fixture shows its diagnostic with evidence on hover", async () 
     const contents = (hover.result as Record<string, unknown>).contents as Record<string, unknown>;
     assert.equal(contents.kind, "markdown");
     const markdown = String(contents.value);
-    assert.match(markdown, /Unsupported actions\/checkout runtime/);
+    assert.match(markdown, /Unsupported actions\/checkout Node.js 20 runtime/);
     assert.match(markdown, /actions\/checkout@v5 or later/);
     assert.match(
       markdown,
@@ -173,7 +173,7 @@ test("a workflow fixture shows its diagnostic with evidence on hover", async () 
     const fallback = await client.messages.waitFor((message) => message.id === 9);
     assert.match(
       String(((fallback.result as Record<string, unknown>).contents as Record<string, unknown>).value),
-      /Unsupported actions\/checkout runtime/,
+      /Unsupported actions\/checkout Node.js 20 runtime/,
     );
 
     send(client.input, {
@@ -207,7 +207,7 @@ test("a workflow fixture shows its diagnostic with evidence on hover", async () 
     ]);
     assert.equal(executed.result, null);
     const explanation = String(params(explained).message);
-    assert.match(explanation, /Unsupported actions\/checkout runtime/);
+    assert.match(explanation, /Unsupported actions\/checkout Node.js 20 runtime/);
     assert.match(explanation, /https:\/\/github\.com\/actions\/checkout#checkout-v5/);
 
     send(client.input, {
@@ -224,7 +224,7 @@ test("a workflow fixture shows its diagnostic with evidence on hover", async () 
         message.method === "window/showMessage" &&
         String(params(message).message).includes("actions/checkout@v5 or later"),
     );
-    assert.match(String(params(fallbackExplanation).message), /Unsupported actions\/checkout runtime/);
+    assert.match(String(params(fallbackExplanation).message), /Unsupported actions\/checkout Node.js 20 runtime/);
 
     const evidenceUrl = String(((actions[1]!.command as Record<string, unknown>).arguments as string[])[0]);
     send(client.input, {

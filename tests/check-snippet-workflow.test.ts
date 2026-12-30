@@ -5,7 +5,7 @@ import { checkSnippet } from "../src/check-snippet.js";
 
 test("checks old Action versions and workflow commands with replacement guidance", async () => {
   const cases = [
-    ["- uses: actions/checkout@v2", "checkout.node20", "actions/checkout@v5"],
+    ["- uses: actions/checkout@v2", "checkout.node12", "actions/checkout@v5"],
     ['echo "::set-output name=x::value"', "workflow-command.set-output", "$GITHUB_OUTPUT"],
     ['echo "::save-state name=x::value"', "workflow-command.save-state", "$GITHUB_STATE"],
     ['echo "::set-env name=x::value"', "workflow-command.set-env", "$GITHUB_ENV"],

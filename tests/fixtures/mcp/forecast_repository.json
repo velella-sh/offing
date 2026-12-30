@@ -36,7 +36,7 @@
         "to": 12,
         "until": "2026-09-01",
         "label": "6-12 months",
-        "total": 22,
+        "total": 23,
         "affecting": 1,
         "events": [
           {
@@ -92,7 +92,7 @@
       }
     ],
     "affecting": 1,
-    "total": 56,
+    "total": 57,
     "noData": [],
     "more": {
       "truncated": true,
@@ -106,7 +106,7 @@
         {
           "path": "groups[].events",
           "shown": 3,
-          "total": 56
+          "total": 57
         },
         {
           "path": "groups[].events[].findings",
