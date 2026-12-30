@@ -124,8 +124,8 @@ test("GHC and Julia declarations keep each written form's bounds", () => {
   const julia = (compat: string): string | undefined => parseJuliaProject(`[compat]\njulia = "${compat}"`)[0]?.value;
   assert.equal(julia("~1.6.2, ~1, =1.6.7, ^1.6"), "~> 1.6 || ^1 || 1.6.7 || ^1.6");
   assert.equal(julia("1.6 - 1.7"), "unreadable");
-  assert.deepEqual(parseJuliaProject("[deps]\njulia = \"1\""), []);
-  assert.deepEqual(parseJuliaManifest("manifest_format = \"2.0\""), []);
+  assert.deepEqual(parseJuliaProject('[deps]\njulia = "1"'), []);
+  assert.deepEqual(parseJuliaManifest('manifest_format = "2.0"'), []);
   const cabal = "tested-with: GHC == { 9.2.8, 9.4.7 }\n  -- a comment\n  , GHC >= 9.4 && < 9.6\nname: x";
   assert.equal(parseCabal(cabal)[0]?.value, "==9.2.8 || ==9.4.7 || >= 9.4   < 9.6");
   assert.deepEqual(parseCabal("name: x"), []);
