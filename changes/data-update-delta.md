@@ -1,1 +1,0 @@
-- Download only the signed daily delta in `offing data update` when the cached data is its base.

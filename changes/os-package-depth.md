@@ -1,1 +1,0 @@
-- Report operating system packages whose support differs from their distribution, with their own date: RHEL Application Streams, Alpine `main` and `community`, and Debian and Ubuntu exceptions, from Ebb's distribution claims.

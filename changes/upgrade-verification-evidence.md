@@ -1,1 +1,0 @@
-- Report weakened upgrade validation and lost runtime support coverage in opt-in diffs and GitHub Actions summaries.

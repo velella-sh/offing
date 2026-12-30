@@ -1,1 +1,0 @@
-- Report end-of-life Godot and Unity versions in `project.godot` and `ProjectVersion.txt`.

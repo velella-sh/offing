@@ -1,1 +1,0 @@
-- Report incompatible versions a repository states in `scan`: JavaScript, Python, database driver, build tool and Bioconductor pairs, Kubernetes version skew, and CUDA, driver and framework pairs. They are informational and do not change the exit code.
