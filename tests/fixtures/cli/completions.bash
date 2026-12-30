@@ -25,7 +25,7 @@ _offing() {
     drivers) opts="list test" ;;
     policy) opts="validate explain pull" ;;
     proof) opts="verify" ;;
-    scan) opts="--ci --instructions --base --head --ci-mode --ci-provider --ci-full --ci-fetch-depth --code-quality-report --demo --sbom --image --image-pull --json --format --baseline --baseline-warn-days --on-expired --today --write-status --interactive --fail-on --lookahead --fail-on-eol --fail-within --policy --policy-online --all --show-all --by-owner --data-version --only --exclude --kube-version --package --action-tree --why-red" ;;
+    scan) opts="--ci --instructions --actions-lock --base --head --ci-mode --ci-provider --ci-full --ci-incremental --ci-fetch-depth --code-quality-report --demo --sbom --image --image-pull --json --format --baseline --baseline-warn-days --on-expired --today --write-status --interactive --fail-on --lookahead --fail-on-eol --fail-within --policy --policy-online --all --show-all --by-owner --data-version --only --exclude --kube-version --package --action-tree --why-red" ;;
     baseline) opts="--output --data-version" ;;
     forecast) opts="--months --as-of --today --svg --animate --timeline --json --format --data-version --ics --force --target --effort --no-predicted --min-confidence --fleet --by --card --theme --digest --previous --owners --gitlab --gitlab-url" ;;
     forecast) opts="--months --as-of --today --timeline --json --format --data-version" ;;

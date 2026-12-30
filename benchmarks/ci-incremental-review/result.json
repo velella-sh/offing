@@ -1,0 +1,158 @@
+{
+  "runner": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v22.23.1",
+    "cpus": 10
+  },
+  "sources": 2000,
+  "workflows": 50,
+  "repetitions": 10,
+  "percentile": 95,
+  "targets": {
+    "warmMs": 2000,
+    "coldMs": 10000
+  },
+  "fixtures": [
+    {
+      "fixture": "local",
+      "mode": "incremental",
+      "reasons": [],
+      "status": "policy-fail",
+      "parity": true,
+      "checkout": {
+        "transferredBytes": 189214
+      },
+      "full": {
+        "cold": {
+          "checkoutMs": 164,
+          "scanMs": 931,
+          "jobMs": 1091
+        },
+        "warm": {
+          "checkoutMs": 164,
+          "scanMs": 751,
+          "jobMs": 912
+        }
+      },
+      "incremental": {
+        "cold": {
+          "checkoutMs": 139,
+          "scanMs": 242,
+          "jobMs": 380
+        },
+        "warm": {
+          "checkoutMs": 139,
+          "scanMs": 178,
+          "jobMs": 316
+        }
+      },
+      "misses": []
+    },
+    {
+      "fixture": "shared-workflow",
+      "mode": "incremental",
+      "reasons": [],
+      "status": "policy-fail",
+      "parity": true,
+      "checkout": {
+        "transferredBytes": 189223
+      },
+      "full": {
+        "cold": {
+          "checkoutMs": 164,
+          "scanMs": 928,
+          "jobMs": 1088
+        },
+        "warm": {
+          "checkoutMs": 164,
+          "scanMs": 809,
+          "jobMs": 946
+        }
+      },
+      "incremental": {
+        "cold": {
+          "checkoutMs": 197,
+          "scanMs": 259,
+          "jobMs": 440
+        },
+        "warm": {
+          "checkoutMs": 197,
+          "scanMs": 134,
+          "jobMs": 328
+        }
+      },
+      "misses": []
+    },
+    {
+      "fixture": "composite",
+      "mode": "incremental",
+      "reasons": [],
+      "status": "policy-fail",
+      "parity": true,
+      "checkout": {
+        "transferredBytes": 188999
+      },
+      "full": {
+        "cold": {
+          "checkoutMs": 138,
+          "scanMs": 982,
+          "jobMs": 1120
+        },
+        "warm": {
+          "checkoutMs": 138,
+          "scanMs": 755,
+          "jobMs": 892
+        }
+      },
+      "incremental": {
+        "cold": {
+          "checkoutMs": 138,
+          "scanMs": 246,
+          "jobMs": 384
+        },
+        "warm": {
+          "checkoutMs": 138,
+          "scanMs": 133,
+          "jobMs": 270
+        }
+      },
+      "misses": []
+    },
+    {
+      "fixture": "unrelated",
+      "mode": "full",
+      "reasons": ["outside-actions-graph"],
+      "status": "pass",
+      "parity": true,
+      "checkout": {
+        "transferredBytes": 237988
+      },
+      "full": {
+        "cold": {
+          "checkoutMs": 139,
+          "scanMs": 979,
+          "jobMs": 1117
+        },
+        "warm": {
+          "checkoutMs": 139,
+          "scanMs": 752,
+          "jobMs": 890
+        }
+      },
+      "incremental": {
+        "cold": {
+          "checkoutMs": 141,
+          "scanMs": 1030,
+          "jobMs": 1168
+        },
+        "warm": {
+          "checkoutMs": 141,
+          "scanMs": 842,
+          "jobMs": 983
+        }
+      },
+      "misses": []
+    }
+  ]
+}

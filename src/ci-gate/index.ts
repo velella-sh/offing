@@ -1,4 +1,6 @@
 import { isIsoDate } from "@velella/ebb/registry";
+import { decisionScopeKey } from "../ci-incremental-review/affected.js";
+import { fetchCiRefs } from "../ci-incremental-review/refs.js";
 import { DiffError, git } from "../diff.js";
 import type { ScanResult, Severity } from "../domain.js";
 import type { CiGateDecision, CiGatePolicy } from "./contracts.js";
@@ -89,7 +91,62 @@ function resolveScope(root: string, options: GateOptions) {
   if (options.event.event === "unsupported" && !options.fullScan && !(options.base && options.head)) {
     return { kind: "inconclusive", reason: "unsupported-event" } as const;
   }
-  return resolveCiRange(root, options.event, options);
+  return options.incremental
+    ? fetchCiRefs(root, options.event, options).range
+    : resolveCiRange(root, options.event, options);
+}
+
+type RangeScan = Awaited<ReturnType<typeof scanCiRange>>;
+type Incremental = NonNullable<CiGateDecision["incremental"]>;
+
+function missingEvidence(options: GateOptions, range: Range, scan: RangeScan): Unavailable | undefined {
+  if (range.kind === "full" && options.mode === "protect") {
+    return { unavailable: "inconclusive", reason: "protect-requires-base" };
+  }
+  return missingCoverage(scan.before, scan.after, mergeCoverage(scan.before, scan.after));
+}
+
+function incrementalEvidence(
+  range: Range,
+  scan: RangeScan,
+  fallback: string | undefined,
+): Omit<Incremental, "durationMs"> {
+  const { plan, provenance, policyDigest } = scan;
+  if (plan?.mode !== "incremental" || range.kind !== "range") {
+    const reasons = fallback ? [fallback] : plan?.mode === "full" ? plan.reasons : ["no-base"];
+    return { mode: "full", reasons };
+  }
+  return {
+    mode: "incremental",
+    reasons: [],
+    files: plan.files,
+    jobs: plan.jobs,
+    scopeKey: decisionScopeKey({
+      content: [range.base, range.head],
+      contract: "offing.ci-decision.v1",
+      offingVersion: provenance.engineVersion,
+      ebbDataVersion: provenance.ebbDataVersion,
+      policyDigest,
+    }),
+  };
+}
+
+/** Only Protect can use a partial scan: it decides from what the change introduced, not from existing findings. */
+async function scanRange(options: GateOptions, range: Extract<Range, { kind: "range" | "full" }>, today: string) {
+  const started = performance.now();
+  const partialAllowed = options.mode === "protect";
+  let fallback = options.incremental && !partialAllowed ? "mode-needs-full-evidence" : undefined;
+  const run = (incremental: boolean | undefined) =>
+    scanCiRange(options.root, range, { ...options, today, incremental });
+  let scan = await run(options.incremental && partialAllowed);
+  if (scan.plan?.mode === "incremental" && missingEvidence(options, range, scan)) {
+    fallback = "partial-scan-inconclusive";
+    scan = await run(false);
+  }
+  const incremental = options.incremental
+    ? { ...incrementalEvidence(range, scan, fallback), durationMs: Math.round(performance.now() - started) }
+    : undefined;
+  return { scan, incremental };
 }
 
 async function evaluateRange(
@@ -99,29 +156,30 @@ async function evaluateRange(
   today: string,
   event: NonNullable<CiGateDecision["event"]>,
 ): Promise<GateResult> {
-  const { root, mode } = options;
-  const { before, after, evidence, report, provenance, policyDigest, configuredThreshold } = await scanCiRange(
-    root,
-    range,
-    { ...options, today },
-  );
+  const { mode } = options;
+  const { scan, incremental } = await scanRange(options, range, today);
+  const { before, after, evidence, report, provenance, policyDigest, configuredThreshold } = scan;
   const effectiveThreshold = options.threshold ?? configuredThreshold ?? threshold;
   const coverage = mergeCoverage(before, after);
-  const unavailable = missingCoverage(before, after, coverage);
-  const needsBase: Unavailable | undefined =
-    range.kind === "full" && mode === "protect"
-      ? { unavailable: "inconclusive", reason: "protect-requires-base" }
-      : undefined;
+  const unavailable = missingEvidence(options, range, scan);
   const context = range.kind === "range" ? { scope: { base: range.base, head: range.head }, provenance } : undefined;
   const decision = evaluateCiDecision(
-    needsBase ?? unavailable ?? evidence,
+    unavailable ?? evidence,
     ciPolicy(mode, effectiveThreshold),
     effectiveThreshold,
     context,
   );
   return {
-    decision: { ...decision, event, coverage, provenance, policyDigest, severityThreshold: effectiveThreshold },
-    ...(needsBase || unavailable ? {} : { report }),
+    decision: {
+      ...decision,
+      event,
+      coverage,
+      provenance,
+      policyDigest,
+      severityThreshold: effectiveThreshold,
+      ...(incremental ? { incremental } : {}),
+    },
+    ...(unavailable ? {} : { report }),
   };
 }
 

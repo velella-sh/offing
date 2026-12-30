@@ -598,6 +598,13 @@ export const HELP: Entries = {
     "diz se o log ou as anotações de uma execução com falha mostram um fim de vida; pode ser repetida",
     "می‌گوید گزارش یا annotation اجرای ناموفق پایان پشتیبانی را نشان می‌دهد یا نه؛ تکرارپذیر",
   ],
+  "offline GitHub Actions lockfile facts": [
+    "离线的 GitHub Actions 锁文件信息",
+    "オフラインの GitHub Actions ロックファイル情報",
+    "datos sin conexión del lockfile de GitHub Actions",
+    "dados offline do lockfile do GitHub Actions",
+    "اطلاعات آفلاین lockfile در GitHub Actions",
+  ],
   "scan a Linux container image": [
     "扫描 Linux 容器镜像",
     "Linux コンテナイメージをスキャンする",

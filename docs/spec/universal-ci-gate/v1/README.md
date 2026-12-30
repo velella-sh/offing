@@ -24,6 +24,11 @@ Flags include `--ci-mode observe|protect|enforce`, `--fail-on <severity>`,
 subjects. For a full committed snapshot, use `--ci-full` without `--base`.
 Protect still requires a base.
 
+`--ci-incremental` is an opt-in CLI flag that scans only what a change reaches
+in the GitHub Actions graph, and otherwise evaluates in full and says why in the
+decision's `incremental` property. See
+[decision 0147](../../../decisions/0147-incremental-ci-evaluation.md).
+
 ## GitHub Actions and GitLab CI
 
 Set `mode: ci` and optionally `ci-mode: observe|protect|enforce` on a GitHub

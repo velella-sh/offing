@@ -47,4 +47,13 @@ export interface CiGateDecision {
   };
   coverage?: { ecosystems: string[]; filesRead: string[]; unsupportedFiles: string[]; truncated: boolean };
   findings: { introduced: string[]; existing: string[]; resolved: string[] };
+  /** Present only when incremental evaluation was asked for. `existing` covers the listed files alone. */
+  incremental?: {
+    mode: "incremental" | "full";
+    reasons: string[];
+    files?: string[];
+    jobs?: { workflow: string; job: string }[];
+    scopeKey?: string;
+    durationMs: number;
+  };
 }

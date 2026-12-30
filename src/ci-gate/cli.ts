@@ -18,6 +18,7 @@ const options = {
   "ci-mode": string,
   "ci-provider": string,
   "ci-full": boolean,
+  "ci-incremental": boolean,
   "ci-fetch-depth": string,
   "code-quality-report": string,
   "fail-on": string,
@@ -37,6 +38,7 @@ export const ciOnlyFlags = [
   "--ci-mode",
   "--ci-provider",
   "--ci-full",
+  "--ci-incremental",
   "--ci-fetch-depth",
   "--code-quality-report",
 ];
@@ -73,6 +75,7 @@ export async function runCiCli(args: string[], ctx: CommandContext): Promise<num
       base: values.base,
       head: values.head,
       fullScan: values["ci-full"],
+      incremental: values["ci-incremental"],
       historyDepth: ciHistoryDepth(values["ci-fetch-depth"]),
       today: values.today ?? values["as-of"],
       dataVersion: values["data-version"] ?? process.env.OFFING_DATA_VERSION,
