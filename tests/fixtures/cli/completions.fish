@@ -71,11 +71,13 @@ complete -c offing -n '__fish_seen_subcommand_from forecast' -l min-confidence -
 complete -c offing -n '__fish_seen_subcommand_from scan' -l on-expired -x -a 'resurface fail'
 complete -c offing -n '__fish_seen_subcommand_from scan' -l ci
 complete -c offing -n '__fish_seen_subcommand_from scan' -l instructions
+complete -c offing -n '__fish_seen_subcommand_from scan' -l actions-lock
 complete -c offing -n '__fish_seen_subcommand_from scan' -l base
 complete -c offing -n '__fish_seen_subcommand_from scan' -l head
 complete -c offing -n '__fish_seen_subcommand_from scan' -l ci-mode
 complete -c offing -n '__fish_seen_subcommand_from scan' -l ci-provider
 complete -c offing -n '__fish_seen_subcommand_from scan' -l ci-full
+complete -c offing -n '__fish_seen_subcommand_from scan' -l ci-incremental
 complete -c offing -n '__fish_seen_subcommand_from scan' -l ci-fetch-depth
 complete -c offing -n '__fish_seen_subcommand_from scan' -l code-quality-report
 complete -c offing -n '__fish_seen_subcommand_from scan' -l demo

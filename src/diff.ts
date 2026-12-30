@@ -64,9 +64,12 @@ export function git(root: string, args: string[], input?: Buffer, maxBuffer = MA
 }
 
 /** Writes a ref's tree into `directory` from git objects alone: no checkout, no network, the working tree untouched. */
-export function exportRef(root: string, ref: string, directory: string): void {
+export function exportRef(root: string, ref: string, directory: string, paths?: readonly string[]): void {
   if (ref.startsWith("-")) throw new DiffError(`"${ref}" is not a valid ref.`);
-  const archive = git(root, ["archive", "--format=tar", ref, "--"]);
+  // No pathspec means the whole tree, so an empty selection has to stop here.
+  if (paths?.length === 0) return;
+  const only = (paths ?? []).map((path) => `:(literal)${path}`);
+  const archive = git(root, ["archive", "--format=tar", ref, "--", ...only]);
   // `cwd`, not `-C`: GNU tar on Windows reads the `C:` path as an escaped remote name.
   const extracted = spawnSync("tar", ["-x", "-f", "-"], {
     cwd: directory,

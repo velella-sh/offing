@@ -38,7 +38,8 @@ Usage:
   offing scan [path] [--fail-on-eol] [--fail-within <days>]   # block ended or upcoming deadlines
   offing scan [path] --policy <ref> [--policy-online]   # apply an inherited fleet policy
   offing scan --image <image:ref|archive.tar> [--image-pull] [--json]   # scan a Linux container image
-  offing scan [path] --ci [--json] [--base <sha> --head <sha>] [--ci-mode <observe|protect|enforce>] [--ci-full] [--ci-fetch-depth <n>]
+  offing scan [path] --ci [--json] [--base <sha> --head <sha>] [--ci-mode <observe|protect|enforce>] [--ci-full] [--ci-fetch-depth <n>] [--ci-incremental]
+  offing scan [path] --ci --ci-provider gitlab [--code-quality-report <file>]
   offing rollup <report.json>... [--owners <file>] [--json | --html]   # merge saved scan reports by product and owner; reads files only
   offing renovate-preset [path]   # print Renovate packageRules for replacements and runtime pins; does not edit config
   offing dependabot-config [path]   # print a dependabot.yml that groups updates for deprecated packages; does not write files
@@ -148,8 +149,8 @@ Usage:
     --attestation also requires --subject <artifact> --repo <owner/repo> --signer-workflow <workflow> --trusted-root <file>
   offing rollback-readiness <release-ref> --candidate <tag> [--within-days <days> | --support-until <date>] [--today <date>] [--no-data fail|warn|ignore] [--json | --format text|json|sarif]
     Repeat --candidate 1 to 3 times. --within-days defaults to 30.
-  offing scan [path] --ci --ci-provider gitlab [--code-quality-report <file>]
   offing scan [path] --instructions [--json | --format markdown]
+  offing scan [path] --actions-lock [--base <ref> --head <ref>] [--json]   # offline GitHub Actions lockfile facts
   offing scan [path] --why-red <log>   # say whether a failed run's log or annotations show an end of life; repeatable
   offing setup <path|owner/repo> --proposal --output <directory> [--public-snapshot] [--replay-evidence <file>]
   offing upgrade <name> <version> [path] [--dry-run | --pr]   # move a runtime, image or direct npm package to a version; --pr opens a pull request

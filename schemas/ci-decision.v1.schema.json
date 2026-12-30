@@ -227,6 +227,63 @@
       },
       "additionalProperties": false
     },
+    "incremental": {
+      "description": "Present only with --ci-incremental. In incremental mode, existing findings cover the listed files alone.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "reasons",
+        "durationMs"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "incremental",
+            "full"
+          ]
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "jobs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "workflow",
+              "job"
+            ],
+            "properties": {
+              "workflow": {
+                "type": "string"
+              },
+              "job": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "scopeKey": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
     "severityThreshold": {
       "enum": [
         "none",

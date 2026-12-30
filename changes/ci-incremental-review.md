@@ -1,0 +1,1 @@
+- Add opt-in `offing scan --ci --ci-incremental`, which scans only what a change reaches in the Actions graph and falls back to a full evaluation otherwise. (#2060)

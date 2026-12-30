@@ -218,6 +218,12 @@ Vendor schemas keep the compatibility policies of their respective standards.
 
 ::schema-table{data="publicSchemas/upgrade-paths" label="Upgrade paths fields"}
 
+### Actions lockfile scan
+
+[Schema source](https://github.com/velella-sh/offing/blob/main/schemas/actions-lockfile-scan.v1.schema.json)
+
+:::schema-table{data="publicSchemas/actions-lockfile-scan" label="Actions lockfile scan fields"}
+
 ### Upgrade review
 
 [Schema source](https://github.com/velella-sh/offing/blob/main/schemas/upgrade-review.v1.schema.json)

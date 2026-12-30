@@ -25,7 +25,7 @@ interface Snapshot {
   lock: ActionsLockfile["status"];
 }
 
-async function actionsLock(root: string) {
+export async function actionsLock(root: string) {
   for (const relative of [".github", ".github/workflows", lockfilePath]) {
     const stat = await lstat(join(root, relative)).catch((error: NodeJS.ErrnoException) => {
       if (error.code !== "ENOENT" && error.code !== "ENOTDIR") throw error;

@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velella.sh/offing/schemas/actions-lockfile-scan.v1.schema.json",
+  "title": "Offing Actions lockfile scan v1",
+  "description": "Offline GitHub Actions lockfile facts from scan --actions-lock --json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "network",
+    "lockfile",
+    "pins"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "offing.actions-lockfile-scan.v1"
+    },
+    "network": {
+      "const": "none"
+    },
+    "lockfile": {
+      "enum": [
+        "parsed",
+        "missing",
+        "invalid",
+        "unsupported"
+      ]
+    },
+    "pins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "identity",
+          "ref",
+          "coverage",
+          "path",
+          "line"
+        ],
+        "properties": {
+          "identity": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "commit": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+          },
+          "coverage": {
+            "enum": [
+              "locked",
+              "uncovered",
+              "unknown"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "edge": {
+            "enum": [
+              "direct",
+              "indirect"
+            ]
+          },
+          "via": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base",
+        "head",
+        "baseLockfile",
+        "headLockfile",
+        "lockChanges"
+      ],
+      "properties": {
+        "base": {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "head": {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "baseLockfile": {
+          "enum": [
+            "parsed",
+            "missing",
+            "invalid",
+            "unsupported"
+          ]
+        },
+        "headLockfile": {
+          "enum": [
+            "parsed",
+            "missing",
+            "invalid",
+            "unsupported"
+          ]
+        },
+        "lockChanges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "workflow",
+              "pin"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "commit-changed",
+                  "coverage-added",
+                  "coverage-removed"
+                ]
+              },
+              "workflow": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pin": {
+                "type": "string",
+                "minLength": 1
+              },
+              "baseCommit": {
+                "type": "string",
+                "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+              },
+              "headCommit": {
+                "type": "string",
+                "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

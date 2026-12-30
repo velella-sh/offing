@@ -1,0 +1,1 @@
+- Add `offing scan --actions-lock` to list offline GitHub Actions lockfile coverage and lockfile-only changes. (#2060)
