@@ -8,6 +8,9 @@ export interface RpmPackage {
   name: string;
   /** `version-release`, the form Ebb's rules use. */
   version: string;
+  arch?: string;
+  /** The Application Stream, from the modularity label `name:stream:version:context`. */
+  stream?: string;
 }
 
 const MAXIMUM_PAGES = 65_536;
@@ -15,6 +18,9 @@ const MAXIMUM_PAYLOAD = 16 * 1024 * 1024;
 const TAG_NAME = 1000;
 const TAG_VERSION = 1001;
 const TAG_RELEASE = 1002;
+const TAG_ARCH = 1022;
+const TAG_MODULARITY_LABEL = 5096;
+const WANTED = new Set([TAG_NAME, TAG_VERSION, TAG_RELEASE, TAG_ARCH, TAG_MODULARITY_LABEL]);
 
 function varint(page: Buffer, at: number): [value: number, next: number] {
   let value = 0;
@@ -109,7 +115,7 @@ function headerPackage(blob: Buffer): RpmPackage | undefined {
   const values = new Map<number, string>();
   for (let entry = 8; entry < store; entry += 16) {
     const tag = blob.readUInt32BE(entry);
-    if (tag < TAG_NAME || tag > TAG_RELEASE) continue;
+    if (!WANTED.has(tag)) continue;
     const start = store + blob.readUInt32BE(entry + 8);
     const end = blob.indexOf(0, start);
     if (start < blob.length && end >= 0) values.set(tag, blob.toString("utf8", start, end));
@@ -117,7 +123,10 @@ function headerPackage(blob: Buffer): RpmPackage | undefined {
   const name = values.get(TAG_NAME);
   const version = values.get(TAG_VERSION);
   const release = values.get(TAG_RELEASE);
-  return name && version && release ? { name, version: `${version}-${release}` } : undefined;
+  if (!name || !version || !release) return undefined;
+  const arch = values.get(TAG_ARCH);
+  const stream = values.get(TAG_MODULARITY_LABEL)?.split(":")[1];
+  return { name, version: `${version}-${release}`, ...(arch ? { arch } : {}), ...(stream ? { stream } : {}) };
 }
 
 export function parseRpmDatabase(data: Buffer): RpmPackage[] {

@@ -52,6 +52,16 @@ Packages are judged with Ebb's distribution rules (`registry/distro.json`). A ru
 
 Not read: `dnf` and `microdnf` lines, exec-form `RUN`, and heredoc bodies.
 
+**Packages with their own dates.** Ebb's distribution claims cover RHEL Application Streams, Alpine `main` and `community` packages, and Debian and Ubuntu exceptions. Offing matches them on the distribution, release, exact package version, architecture and RPM stream, and reports the claim's date rather than the distribution's. A claim wins over a rule.
+
+**Purchased support.** Declare it in `.offing.json`; a result relies on it only when `entitlement` is `active`:
+
+```json
+{ "support": [{ "provider": "ubuntu-pro", "plan": "esm-apps", "entitlement": "active" }] }
+```
+
+`plan`, `distribution` and `release` narrow an entry. Package coverage comes from Ebb's paid claims. For images, `ubuntu-pro` with `esm-legacy` (or no plan) and `debian-elts` use the release's extended support rule. Debian LTS needs no declaration: Ebb's Debian dates include it.
+
 ## What it matches
 
 Docker Hub images with reviewed rules are matched: official images such as `node`, `python`, `postgres`, `mysql`, and `ruby` (`node`, `library/node`, and `docker.io/library/node` are the same image), the official `elixir` image, and the `denoland/deno` and `oven/bun` images. Elixir, Deno, and Bun are judged with the [`elixir`](elixir.md) and [`deno`](deno.md) runtime rules, so a rule changes in one place. An Elixir tag that names its Erlang/OTP release (`-otp-26.2.5`, or the official alias `otp-26` / `otp-26-alpine`) is also judged with the `elixir.erlang.*` rules. Deno tags that put the variant before the version (`alpine-1.46.3`, `debian-1.46.3`, `ubuntu-1.46.3`, `distroless-1.46.3`, `bin-1.46.3`) and `-distroless` suffixes on Deno and Bun are recognized. Images from other registries or organizations (`ghcr.io/acme/node`, `myorg/node`) are never matched, with one exception.

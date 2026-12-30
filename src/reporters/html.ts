@@ -6,6 +6,7 @@ import { renderForecastSvg } from "../forecast-svg.js";
 import { renderTreemapSvg, treemapFileId } from "../treemap.js";
 import { renderJson } from "./json.js";
 import { REPORTER_API_VERSION, displayLocation, describeData, findingOrder, type Reporter } from "./shared.js";
+import { supportName } from "../paid-support.js";
 
 const HTML_ESCAPES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 
@@ -72,6 +73,7 @@ function htmlFinding(finding: Finding): string {
   if (finding.dependencyPath) rows.push(["Path", escapeHtml(finding.dependencyPath.join(" > "))]);
   if (finding.replacement) rows.push(["Replacement", escapeHtml(finding.replacement)]);
   if (finding.deadline) rows.push(["Deadline", escapeHtml(finding.deadline)]);
+  if (finding.support) rows.push(["Relies on support", escapeHtml(supportName(finding.support))]);
   if (finding.impact)
     rows.push([
       "Impact",

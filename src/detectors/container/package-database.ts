@@ -11,6 +11,9 @@ export interface InstalledPackage {
   path: string;
   /** One-based line of the version; absent for the binary RPM database. */
   line?: number;
+  arch?: string;
+  /** RHEL Application Stream of a modular RPM package. */
+  stream?: string;
 }
 
 export interface RootfsPackageDatabase {
@@ -34,26 +37,30 @@ const MAXIMUM_PACKAGES = 20_000;
 type Parsed = Omit<InstalledPackage, "path">;
 
 /** `dpkg` and `apk` both write one `Key: value` block per package, separated by blank lines. */
-function parseBlocks(text: string, nameKey: string, versionKey: string): Parsed[] {
+function parseBlocks(text: string, nameKey: string, versionKey: string, archKey: string): Parsed[] {
   const found: Parsed[] = [];
   let name: string | undefined;
   let version: { value: string; line: number } | undefined;
   let removed = false;
+  let arch: string | undefined;
   const lines = text.split(/\r?\n/);
   for (let index = 0; index <= lines.length && found.length < MAXIMUM_PACKAGES; index += 1) {
     const line = lines[index] ?? "";
     if (line === "") {
-      if (name && version && !removed) found.push({ name, version: version.value, line: version.line });
-      [name, version, removed] = [undefined, undefined, false];
+      if (name && version && !removed) {
+        found.push({ name, version: version.value, line: version.line, ...(arch ? { arch } : {}) });
+      }
+      [name, version, removed, arch] = [undefined, undefined, false, undefined];
     } else if (line.startsWith(nameKey)) name = line.slice(nameKey.length).trim();
     else if (line.startsWith(versionKey)) version = { value: line.slice(versionKey.length).trim(), line: index + 1 };
+    else if (line.startsWith(archKey)) arch = line.slice(archKey.length).trim();
     else if (line.startsWith("Status:")) removed = !/\sinstalled\s*$/.test(line);
   }
   return found;
 }
 
-const dpkg = (data: Buffer): Parsed[] => parseBlocks(data.toString("utf8"), "Package:", "Version:");
-const apk = (data: Buffer): Parsed[] => parseBlocks(data.toString("utf8"), "P:", "V:");
+const dpkg = (data: Buffer): Parsed[] => parseBlocks(data.toString("utf8"), "Package:", "Version:", "Architecture:");
+const apk = (data: Buffer): Parsed[] => parseBlocks(data.toString("utf8"), "P:", "V:", "A:");
 
 const DATABASES: ReadonlyArray<readonly [string, (data: Buffer) => Parsed[]]> = [
   ["var/lib/dpkg/status", dpkg],

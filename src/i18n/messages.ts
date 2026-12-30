@@ -517,6 +517,13 @@ export const MESSAGES: Entries = {
     "Prazo: {value}",
     "مهلت: {value}",
   ],
+  "Relies on support: {value}": [
+    "依赖的支持：{value}",
+    "前提となるサポート: {value}",
+    "Depende del soporte: {value}",
+    "Depende do suporte: {value}",
+    "متکی بر پشتیبانی: {value}",
+  ],
   "Advisories: {value}": [
     "安全公告：{value}",
     "アドバイザリ: {value}",
