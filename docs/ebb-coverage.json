@@ -1,0 +1,209 @@
+{
+  "entryPoints": {
+    ".": {
+      "consumer": "src/check-dependency.ts"
+    },
+    "./browser": {
+      "reason": "Offing runs on Node.js. It has no browser build."
+    },
+    "./edge": {
+      "reason": "Offing runs on Node.js. It does not run on an edge runtime."
+    },
+    "./create": {
+      "reason": "The package root already exports createEbb, and Offing imports it from there."
+    },
+    "./diff": {
+      "reason": "No Offing command reports the difference between two data versions."
+    },
+    "./mcp": {
+      "reason": "Offing serves its own MCP tools about a repository."
+    },
+    "./api": {
+      "reason": "Offing does not serve the Ebb HTTP API."
+    },
+    "./purl": {
+      "consumer": "src/check-dependency.ts"
+    },
+    "./data": {
+      "consumer": "src/ebb-data.ts"
+    },
+    "./data/load": {
+      "consumer": "src/stack-context-local.ts"
+    },
+    "./data/ecosystems": {
+      "reason": "Offing reads active data, or one ecosystem module at a time, never all the bundled ones at once."
+    },
+    "./data/ecosystems/*": {
+      "consumer": "src/fix/codemods/index.ts"
+    },
+    "./forecast": {
+      "consumer": "src/predicted/forecast.ts"
+    },
+    "./registry": {
+      "consumer": "src/ebb-data.ts"
+    },
+    "./registry/*": {
+      "reason": "Offing reads registry files through the active data, so that a downloaded update applies."
+    },
+    "./sbom": {
+      "consumer": "src/sbom/enrich.ts"
+    },
+    "./compat": {
+      "consumer": "src/upgrade/paths-domains.ts"
+    },
+    "./lookup": {
+      "consumer": "src/ebb-data.ts"
+    },
+    "./domain": {
+      "consumer": "src/domain.ts"
+    },
+    "./errors": {
+      "consumer": "src/offing-error.ts"
+    },
+    "./package.json": {
+      "consumer": "tools/copy-ebb-data.ts"
+    }
+  },
+  "ecosystems": {
+    "ai-models": {
+      "consumer": "src/sbom/lifecycle.ts"
+    },
+    "aliases": {
+      "reason": "Ebb resolves product aliases inside lookup. Offing does not read the file."
+    },
+    "android": {
+      "consumer": "src/detectors/android/index.ts"
+    },
+    "ci-images": {
+      "consumer": "src/detectors/ci-images/index.ts"
+    },
+    "container": {
+      "consumer": "src/detectors/container/index.ts"
+    },
+    "cpp": {
+      "consumer": "src/detectors/cpp/index.ts"
+    },
+    "dart": {
+      "consumer": "src/detectors/dart/index.ts"
+    },
+    "database": {
+      "consumer": "src/detectors/database/index.ts"
+    },
+    "deno": {
+      "consumer": "src/detectors/deno/index.ts"
+    },
+    "distro": {
+      "consumer": "src/detectors/container/os-packages.ts"
+    },
+    "dotnet": {
+      "consumer": "src/detectors/dotnet/index.ts"
+    },
+    "elixir": {
+      "consumer": "src/detectors/elixir/index.ts"
+    },
+    "github-actions-shas": {
+      "consumer": "src/detectors/github-actions.ts"
+    },
+    "github-actions": {
+      "consumer": "src/detectors/github-actions.ts"
+    },
+    "go": {
+      "consumer": "src/detectors/go/index.ts"
+    },
+    "haskell": {
+      "consumer": "src/sbom/lifecycle.ts"
+    },
+    "helm-charts": {
+      "consumer": "src/detectors/kubernetes/index.ts"
+    },
+    "infrastructure": {
+      "consumer": "src/detectors/declaration-detector.ts"
+    },
+    "java": {
+      "consumer": "src/detectors/java/index.ts"
+    },
+    "kubernetes": {
+      "consumer": "src/detectors/kubernetes/index.ts"
+    },
+    "nodejs": {
+      "consumer": "src/detectors/github-actions-run-steps.ts"
+    },
+    "npm": {
+      "consumer": "src/detectors/npm/rules.ts"
+    },
+    "osv": {
+      "consumer": "src/osv-advisories.ts"
+    },
+    "php": {
+      "consumer": "src/detectors/php/index.ts"
+    },
+    "python": {
+      "consumer": "src/detectors/python/rules.ts"
+    },
+    "ruby": {
+      "consumer": "src/detectors/ruby/index.ts"
+    },
+    "rust": {
+      "consumer": "src/detectors/rust/index.ts"
+    },
+    "scala": {
+      "consumer": "src/detectors/scala/index.ts"
+    },
+    "serverless": {
+      "consumer": "src/detectors/serverless/index.ts"
+    },
+    "shell": {
+      "consumer": "src/detectors/shell/index.ts"
+    },
+    "swift": {
+      "consumer": "src/detectors/swift/index.ts"
+    },
+    "terraform": {
+      "consumer": "src/detectors/terraform/index.ts"
+    }
+  },
+  "tables": {
+    "bioconductor-lifecycle.compat.json": {
+      "consumer": "src/upgrade/paths-domains.ts"
+    },
+    "build-tools.compat.json": {
+      "consumer": "src/upgrade/paths-domains.ts"
+    },
+    "codenames.json": {
+      "consumer": "src/fix/dockerfile.ts"
+    },
+    "cpe-aliases.json": {
+      "reason": "Offing matches components by Package URL, not by CPE."
+    },
+    "database-driver-compatibility.compat.json": {
+      "consumer": "src/upgrade/paths-domains.ts"
+    },
+    "gpu-compatibility.compat.json": {
+      "consumer": "src/upgrade/paths-domains.ts"
+    },
+    "image-variants.json": {
+      "consumer": "src/fix/dockerfile.ts"
+    },
+    "javascript-compatibility.compat.json": {
+      "consumer": "src/upgrade/paths-domains.ts"
+    },
+    "kubernetes-compatibility.compat.json": {
+      "consumer": "src/upgrade/paths-domains.ts"
+    },
+    "predictions.json": {
+      "consumer": "src/predicted/forecast.ts"
+    },
+    "release-history.json": {
+      "reason": "No Offing command shows the release history of a product."
+    },
+    "release-metadata.json": {
+      "consumer": "src/merge-confidence.ts"
+    },
+    "runtime-support-declared.compat.json": {
+      "consumer": "src/upgrade/paths-domains.ts"
+    },
+    "runtime-support.compat.json": {
+      "consumer": "src/upgrade/paths-domains.ts"
+    }
+  }
+}
