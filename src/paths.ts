@@ -22,3 +22,5 @@ export function childPosixPath(prefix: string, name: string): string {
 export function relativePosix(root: string, target: string): string {
   return toPosixPath(relative(root, target));
 }
+
+// CI gate demo.
