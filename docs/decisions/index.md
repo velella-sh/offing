@@ -166,3 +166,4 @@ otherwise. Records are numbered in the order they were written; this page groups
 | [0145](0145-upgrade-review.md) | Review incomplete upgrades in Git ref diffs | Add advisory occurrence, lockfile and merge-result evidence under `--upgrades`. |
 | [0146](0146-actions-lockfile-scan.md) | Actions lockfile facts in scan | Add offline pin coverage and two-ref lockfile changes under `scan --actions-lock`. |
 | [0147](0147-incremental-ci-evaluation.md) | Opt-in incremental CI evaluation | Scan only what a change reaches in the Actions graph and fall back to full evaluation otherwise. |
+| [0148](0148-upgrade-verification-evidence.md) | Verify migration checks and runtime support coverage | Compare relevant validation and runtime support with separate configuration and observed evidence. |

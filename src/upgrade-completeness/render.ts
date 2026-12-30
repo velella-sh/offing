@@ -7,6 +7,7 @@ import { lockfilePath, parseActionsLockfile } from "../actions-lockfile/reader.j
 import type { ActionsLockfile } from "../actions-lockfile/reader.js";
 import { ciSnapshotRepository } from "../ci-gate/snapshot.js";
 import { exportRef } from "../diff.js";
+import type { RunEvidence } from "../migration-evidence-review/runs.js";
 import type { MergeRefs } from "../merge-result-review/refs.js";
 import { reviewMergeResult } from "../merge-result-review/review.js";
 import { verifyResultTree } from "../merge-result-review/trees.js";
@@ -15,6 +16,7 @@ import { workflowConsistencyEvidence } from "../workflow-version-consistency/evi
 import { workflowSnapshot } from "./actions.js";
 import type { WorkflowSnapshot } from "./actions.js";
 import { runtimeOccurrences } from "./providers/runtimes.js";
+import { reviewVerification, verificationSnapshot } from "./providers/verification.js";
 import { reviewUpgrades, unmatchedEvidence } from "./review.js";
 import type { UpgradeOccurrence } from "./scope.js";
 
@@ -23,6 +25,7 @@ type SnapshotProvider = (root: string, workflows: readonly WorkflowSnapshot[]) =
 interface Snapshot {
   occurrences: readonly UpgradeOccurrence[];
   lock: ActionsLockfile["status"];
+  verification: Awaited<ReturnType<typeof verificationSnapshot>>;
 }
 
 export async function actionsLock(root: string) {
@@ -48,7 +51,8 @@ async function readSnapshot(
     exportRef(repository, sha, root);
     const [workflows, lock] = await Promise.all([workflowSnapshot(root), actionsLock(root)]);
     const extra = await Promise.all(providers.map((provider) => provider(root, workflows)));
-    return { occurrences: [...collectWorkflowRefs(workflows, lock), ...extra.flat()], lock: lock.status };
+    const occurrences = [...collectWorkflowRefs(workflows, lock), ...extra.flat()];
+    return { occurrences, lock: lock.status, verification: await verificationSnapshot(root, workflows, occurrences) };
   } finally {
     await rm(root, { force: true, recursive: true });
   }
@@ -60,17 +64,12 @@ interface ReviewInputs {
   head: string;
   merge?: MergeRefs;
   providers?: readonly SnapshotProvider[];
+  runEvidence?: RunEvidence;
   onExceptions?: (occurrences: readonly UpgradeOccurrence[]) => void;
 }
 
-export async function inspectUpgradeRefs({
-  root,
-  base,
-  head,
-  merge,
-  providers = [runtimeOccurrences],
-  onExceptions,
-}: ReviewInputs) {
+export async function inspectUpgradeRefs(options: ReviewInputs) {
+  const { root, providers = [runtimeOccurrences] } = options;
   const directory = await mkdtemp(join(tmpdir(), "offing-upgrade-review-"));
   try {
     const repository = await ciSnapshotRepository(root, directory);
@@ -82,34 +81,59 @@ export async function inspectUpgradeRefs({
       snapshots.set(sha, snapshot);
       return snapshot;
     };
-    const [before, after] = await Promise.all([read(base), read(head)]);
-    const groups = reviewUpgrades(before.occurrences, after.occurrences);
-    const verified = merge ? verifyResultTree(root, merge) : undefined;
-    if (onExceptions) {
-      const current = verified?.status === "verified" ? await read(verified.refs.result) : after;
-      onExceptions(current.occurrences.filter(({ exception }) => exception !== undefined));
-    }
-    return {
-      schemaVersion: "offing.upgrade-review.v1" as const,
-      base,
-      head,
-      groups,
-      unmatched: unmatchedEvidence(before.occurrences, after.occurrences, groups),
-      lockfile: {
-        base: before.lock,
-        head: after.lock,
-        changes: compareActionLocks(before.occurrences, after.occurrences, { base: before.lock, head: after.lock }),
-      },
-      consistency: workflowConsistencyEvidence(before.occurrences, after.occurrences, groups),
-      ...(verified
-        ? {
-            merge: await reviewMergeResult(verified, async (sha) => (await read(sha)).occurrences),
-          }
-        : {}),
-    };
+    return await inspectSnapshots(options, read);
   } finally {
     await rm(directory, { force: true, recursive: true });
   }
+}
+
+function verificationRunInput(merge: MergeRefs | undefined, runEvidence: RunEvidence | undefined) {
+  if (runEvidence) return { runEvidence };
+  if (merge?.kind === "pull-request" && merge.fork) {
+    return { runEvidence: { origin: "unavailable", reason: "fork-evidence-unavailable" } as const };
+  }
+  return {};
+}
+
+async function inspectSnapshots(
+  { root, base, head, merge, onExceptions, runEvidence }: ReviewInputs,
+  read: (sha: string) => Promise<Snapshot>,
+) {
+  const [before, after] = await Promise.all([read(base), read(head)]);
+  const groups = reviewUpgrades(before.occurrences, after.occurrences);
+  const result = merge
+    ? await reviewMergeResult(verifyResultTree(root, merge), async (sha) => (await read(sha)).occurrences)
+    : undefined;
+  const comparison =
+    result?.status === "reviewed"
+      ? {
+          base: result.refs.destination,
+          head: result.refs.result,
+          groups: result.groups,
+        }
+      : { base, head, groups };
+  const [prior, current] = await Promise.all([read(comparison.base), read(comparison.head)]);
+  onExceptions?.(current.occurrences.filter(({ exception }) => exception !== undefined));
+  return {
+    schemaVersion: "offing.upgrade-review.v1" as const,
+    base,
+    head,
+    groups,
+    unmatched: unmatchedEvidence(before.occurrences, after.occurrences, groups),
+    lockfile: {
+      base: before.lock,
+      head: after.lock,
+      changes: compareActionLocks(before.occurrences, after.occurrences, { base: before.lock, head: after.lock }),
+    },
+    consistency: workflowConsistencyEvidence(before.occurrences, after.occurrences, groups),
+    ...reviewVerification({
+      ...comparison,
+      before: prior.verification,
+      after: current.verification,
+      ...verificationRunInput(merge, runEvidence),
+    }),
+    ...(result ? { merge: result } : {}),
+  };
 }
 
 type UpgradeReport = Awaited<ReturnType<typeof inspectUpgradeRefs>>;
@@ -117,6 +141,55 @@ type UpgradeReport = Awaited<ReturnType<typeof inspectUpgradeRefs>>;
 function evidenceText(head: UpgradeOccurrence): string {
   const { location, declared } = head;
   return `${location.path}:${location.line} (${declared})`;
+}
+
+function verificationText(report: UpgradeReport): string[] {
+  const data = report.verification;
+  if (!data) return [];
+  const lines = ["", "## Verification evidence"];
+  for (const row of data.support) {
+    lines.push(
+      "- " +
+        row.runtime +
+        " " +
+        row.version +
+        " (" +
+        row.workspace +
+        ", " +
+        row.trigger +
+        "): " +
+        row.reason +
+        " [" +
+        row.support +
+        "]",
+    );
+    for (const item of row.retained)
+      lines.push("  - " + item.trigger + ": " + item.configuration + " · " + item.path + ":" + item.line);
+    if (row.reviewOptions.length) lines.push("  - Review options: restore tests or revise the declared support scope.");
+  }
+  for (const row of data.migration) {
+    for (const change of row.configuration)
+      lines.push(
+        "- " +
+          row.upgrade.identity +
+          ": " +
+          change.reason +
+          " · " +
+          change.path +
+          ":" +
+          change.line +
+          " (" +
+          change.job +
+          ")",
+      );
+    if (row.proof.status === "verified")
+      lines.push("- Verified migration proof " + row.proof.id + " · " + row.proof.verdict);
+    for (const { evidence, path, job } of row.runs)
+      lines.push(
+        "- " + path + " (" + job + "): " + (evidence.status === "unknown" ? evidence.reason : evidence.conclusion),
+      );
+  }
+  return lines;
 }
 
 export function renderUpgradeReview(report: UpgradeReport): string {
@@ -147,5 +220,5 @@ export function renderUpgradeReview(report: UpgradeReport): string {
       );
     }
   }
-  return lines.join("\n");
+  return [...lines, ...verificationText(report)].join("\n");
 }
