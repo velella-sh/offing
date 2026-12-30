@@ -75,6 +75,7 @@ interface Published {
   bytes?: string;
   signature?: string;
   withoutSignature?: boolean;
+  delta?: string;
   draft?: boolean;
   tag?: string;
 }
@@ -110,6 +111,14 @@ export async function fixtureServer(): Promise<Fixture> {
             name: `ebb-data-${release.version}.json`,
             browser_download_url: `${origin}/download/${release.version}/bundle`,
           },
+          ...(release.delta === undefined
+            ? []
+            : [
+                {
+                  name: `ebb-data-${release.version}.delta.json`,
+                  browser_download_url: `${origin}/download/${release.version}/delta`,
+                },
+              ]),
           ...(release.withoutSignature
             ? []
             : [
@@ -123,7 +132,7 @@ export async function fixtureServer(): Promise<Fixture> {
       response.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify(list));
       return;
     }
-    const match = /^\/download\/([^/]+)\/(bundle|signature)$/.exec(path);
+    const match = /^\/download\/([^/]+)\/(bundle|signature|delta)$/.exec(path);
     const release = releases.find((item) => item.version === match?.[1]);
     if (!match || !release) {
       response.writeHead(404).end();
@@ -132,7 +141,11 @@ export async function fixtureServer(): Promise<Fixture> {
     response
       .writeHead(200)
       .end(
-        match[2] === "bundle" ? (release.bytes ?? serializeDataBundle(release.bundle)) : (release.signature ?? "{}"),
+        match[2] === "bundle"
+          ? (release.bytes ?? serializeDataBundle(release.bundle))
+          : match[2] === "delta"
+            ? release.delta
+            : (release.signature ?? "{}"),
       );
   });
   await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
