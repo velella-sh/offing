@@ -5,7 +5,7 @@ import { parseRolloutWorkflow, workflowPath } from "../fleet/rollout/topology.js
 import { discoverInstallation } from "./discover.js";
 import { inspectPath, readAdoptionFile } from "./files.js";
 import { editStep, managedSteps, type JobTarget, type ManagedStep } from "./step.js";
-import { intactManagedWorkflow, renderInstallation } from "./workflow.js";
+import { intactManagedWorkflow, managedMergeQueue, renderInstallation } from "./workflow.js";
 
 export const installationPath = ".github/workflows/offing.yml";
 
@@ -87,13 +87,24 @@ async function planJob(root: string, mode: InstallationChoice, target?: JobTarge
   return planStep(root, mode, target.path, source, target.job);
 }
 
+interface InstallOptions {
+  template?: SharedWorkflow;
+  inventoryConfirmedAbsent?: boolean;
+  job?: JobTarget;
+  mergeQueue?: boolean;
+}
+
 export async function planInstallation(
   root: string,
   mode: InstallationChoice,
-  options: { template?: SharedWorkflow; inventoryConfirmedAbsent?: boolean; job?: JobTarget } = {},
+  options: InstallOptions = {},
 ): Promise<InstallationPlan> {
   const step = await planJob(root, mode, options.job);
-  if (step) return step;
+  if (step) {
+    return options.mergeQueue
+      ? { status: "review", reason: "Merge queue triggers require a standalone Offing workflow." }
+      : step;
+  }
   const before = await readAdoptionFile(root, installationPath);
   if (before !== null && !intactManagedWorkflow(before)) {
     return { status: "review", reason: "The workflow exists with unmanaged or modified content." };
@@ -115,7 +126,21 @@ export async function planInstallation(
   ) {
     return { status: "unsupported", reason: "This installation planner supports GitHub Actions workflows." };
   }
-  const after = renderInstallation(mode, await scopeFor(root, mode, before), options.template);
+  return planStandalone(root, mode, before, options);
+}
+
+async function planStandalone(
+  root: string,
+  mode: InstallationMode,
+  before: string | null,
+  options: InstallOptions,
+): Promise<InstallationPlan> {
+  const mergeQueue = options.mergeQueue ?? (before !== null && managedMergeQueue(before));
+  const scope = await scopeFor(root, mode, before);
+  if (mergeQueue && (options.template || scope.paths)) {
+    return { status: "review", reason: "Merge queue checks require a standalone workflow with one scan scope." };
+  }
+  const after = renderInstallation(mode, scope, options.template, mergeQueue);
   return before === after
     ? { status: "unchanged", reason: "The managed workflow already matches the requested mode." }
     : { status: "ready", edit: { path: installationPath, before, after } };

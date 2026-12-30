@@ -14,6 +14,8 @@ export const valueOptions: ReadonlySet<string> = new Set([
   "--format",
   "--fail-on",
   "--data-version",
+  "--ci-branch",
+  "--ci-rules",
   "--today",
   "--as-of",
   "--min-support-days",

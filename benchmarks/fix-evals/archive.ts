@@ -15,8 +15,8 @@ async function readReport(path: string) {
 }
 
 function counts(result: Awaited<ReturnType<typeof readReport>>) {
-  const { selected, repositories, excluded, fixers } = result;
-  return JSON.stringify({ selected, repositories, excluded, fixers });
+  const { selected, repositories, excluded, fixers, targetComparison } = result;
+  return JSON.stringify({ selected, repositories, excluded, fixers, targetComparison });
 }
 
 async function archive(source: string, date: string, publishOnlyChanges: boolean): Promise<void> {

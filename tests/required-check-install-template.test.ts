@@ -1,0 +1,31 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { test } from "node:test";
+import { parse } from "yaml";
+import { managedMergeQueue, renderInstallation } from "../src/ci-adoption/workflow.js";
+import { runCli } from "./cli-runner.js";
+import { fixtureRoot } from "./upgrade-completeness-fixture.js";
+
+test("fresh queue-enabled templates keep the Offing job present on docs-only, fork and merge-group events", async (t) => {
+  const root = await fixtureRoot(t);
+  const old = parse(renderInstallation("protect"));
+  assert.deepEqual(old.on, ["pull_request"]);
+  const result = await runCli(["init", root, "--ci", "protect", "--merge-queue", "--yes"]);
+  assert.equal(result.code, 0, result.stderr);
+  const file = join(root, ".github/workflows/offing.yml");
+  const source = await readFile(file, "utf8");
+  const queued = parse(source);
+  assert.deepEqual(queued.on, ["pull_request", "merge_group"]);
+  assert.deepEqual(queued.permissions, { contents: "read" });
+  assert.equal(queued.jobs.lifecycle.name, old.jobs.lifecycle.name);
+  assert.equal(queued.jobs.lifecycle.if, undefined);
+  assert.deepEqual(queued.jobs.lifecycle.steps[1].with, {
+    mode: "ci",
+    "ci-mode": "protect",
+    "fail-on-severity": "high",
+  });
+  assert.equal((await runCli(["init", root, "--ci", "observe", "--yes"])).code, 0);
+  assert.ok(managedMergeQueue(await readFile(file, "utf8")));
+  assert.equal(managedMergeQueue(renderInstallation("protect")), false);
+});

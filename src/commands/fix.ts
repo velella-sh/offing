@@ -5,6 +5,9 @@ import { promisify } from "node:util";
 import { githubActionsDetector } from "../detectors/github-actions.js";
 import { builtInDetectors } from "../detectors/index.js";
 import { scanRepository } from "../engine/index.js";
+import { evaluateFix } from "../fix-outcome-verification/verify.js";
+import { fixVerified, renderFixEvaluation } from "../fix-outcome-verification/render.js";
+import { recordFixTargets } from "../fix-outcome-verification/targets.js";
 import { countFindingsAfter, playFixShow } from "../fix-show.js";
 import { planCheckedFixes } from "../fix/action-inputs.js";
 import { applyOnBranch } from "../fix/git.js";
@@ -26,6 +29,7 @@ import { t } from "../i18n.js";
 const execute = promisify(execFile);
 const FIX_FLAGS = new Set([
   "--dry-run",
+  "--verify",
   "--branch",
   "--data-version",
   "--json",
@@ -56,8 +60,13 @@ function conflictingFlags(has: (flag: string) => boolean): boolean {
     (has("--pr") && (printed || !(has("--actions") || has("--runtime")))) ||
     (has("--runtime") && ["--actions", "--check-inputs", "--lockfile", "--show"].some(has)) ||
     (has("--no-animation") && !has("--show")) ||
-    (has("--lockfile") && has("--actions"))
+    (has("--lockfile") && has("--actions")) ||
+    invalidVerificationMode(has)
   );
+}
+
+function invalidVerificationMode(has: (flag: string) => boolean): boolean {
+  return has("--verify") && ["--json", "--pr", "--lockfile", "--show"].some(has);
 }
 
 interface FixRun {
@@ -94,7 +103,7 @@ function usageProblem(
   if (!validFixArguments(args, positional))
     return t("Usage: {command}", {
       command:
-        "offing fix [path] [--actions [--pr] | --runtime <name> [--pr]] [--dry-run | --branch] [--json | --show [--no-animation]] [--lockfile] [--check-inputs]",
+        "offing fix [path] [--actions [--pr] | --runtime <name> [--pr]] [--dry-run | --branch] [--json | --show [--no-animation]] [--lockfile] [--check-inputs] [--verify]",
     });
   if (args.includes("--runtime") && !runtime)
     return t("--runtime needs one of: {list}.", { list: UPGRADE_RUNTIMES.join(", ") });
@@ -203,10 +212,32 @@ async function fixDryRun(run: FixRun): Promise<number> {
   return 0;
 }
 
+async function verifyPlannedFix(run: FixRun): Promise<boolean> {
+  const targets = recordFixTargets(run.scanned.findings, run.plan);
+  const detectors = detectorsFor(run.args);
+  const evaluation = await evaluateFix(run.scanned, targets, run.patches, (root) =>
+    scanRepository(root, detectors, { noCache: true, scannedAt: run.scanned.scannedAt }),
+  );
+  process.stderr.write(`${renderFixEvaluation(evaluation)}\n`);
+  return fixVerified(evaluation);
+}
+
+async function finishFix(run: FixRun, branch: boolean, ctx: CommandContext): Promise<number> {
+  const verify = run.args.includes("--verify");
+  if (verify && !(await verifyPlannedFix(run))) return ctx.exitCodes.policy;
+  if (run.patches.length === 0) {
+    if (branch && run.args.includes("--json")) printVerificationResult(run.scanned, run.scanned);
+    process.stderr.write(`${t("No deterministic fixes found.")}\n`);
+    return 0;
+  }
+  return branch ? fixOnBranch(run) : fixDryRun(run);
+}
+
 export const command: CliCommand = {
   name: "fix",
   flags: [
     "--dry-run",
+    "--verify",
     "--show",
     "--no-animation",
     "--data-version",
@@ -221,6 +252,7 @@ export const command: CliCommand = {
   usage: [
     "  offing fix [path] [--dry-run] [--json]   # print patches for deterministic fixes; nothing is written",
     "  offing fix [path] --branch [--json]      # apply the fixes on a local offing/fix branch and commit; never pushes",
+    "  offing fix [path] --verify [--branch]    # verify the selected findings against an isolated patch result",
     "  offing fix [path] --show [--branch] [--no-animation]   # play the fixes as a before-and-after view; nothing is written without --branch",
     "  offing fix [path] --lockfile             # also override transitive end-of-life npm packages; runs npm, pnpm or yarn and uses the network",
     "  offing fix [path] --check-inputs         # compare action.yml of both action versions; holds a bump that drops a used input; uses the network",
@@ -229,7 +261,7 @@ export const command: CliCommand = {
     "  offing fix --actions --pr                # push the workflow fixes and open or update one pull request",
     "  offing fix [path] --runtime <node|python|go> [--branch | --pr]   # move every version pin to one LTS or supported line",
   ],
-  usageSlots: [34, 35, 35.5, 35.55, 35.58, 35.6, 35.7, 35.8],
+  usageSlots: [34, 35, 35.25, 35.5, 35.55, 35.58, 35.6, 35.7, 35.8],
   run(args, ctx) {
     return afterGates("fix", args, ctx, async (state) => {
       const early = await repositoryPhase(state, ctx);
@@ -243,7 +275,9 @@ export const command: CliCommand = {
       if (state.args.includes("--pr")) return fixWithPullRequest(state.pathArgument, ctx, upgrade);
       const branch = state.args.includes("--branch");
       const json = state.args.includes("--json");
-      const scan = await scanRepository(state.pathArgument, detectorsFor(state.args), { noCache: state.noCache });
+      const scan = await scanRepository(state.pathArgument, detectorsFor(state.args), {
+        noCache: state.noCache || state.args.includes("--verify"),
+      });
       const scanned = branch && json ? await identifyScan(scan) : scan;
       const plan = await planFor(scanned, upgrade, state.args.includes("--check-inputs"));
       if (state.args.includes("--lockfile")) await addTransitiveOverrides(scanned, plan);
@@ -254,11 +288,6 @@ export const command: CliCommand = {
       reportRefusals(state.args, plan.refusals);
       reportWarnings(plan.patches);
       const patches = plan.patches.map(({ path, diff }) => ({ path, diff }));
-      if (patches.length === 0) {
-        if (branch && json) printVerificationResult(scanned, scanned);
-        process.stderr.write(`${t("No deterministic fixes found.")}\n`);
-        return 0;
-      }
       const run: FixRun = {
         root: state.pathArgument,
         noCache: state.noCache,
@@ -267,7 +296,7 @@ export const command: CliCommand = {
         plan,
         patches,
       };
-      return branch ? await fixOnBranch(run) : await fixDryRun(run);
+      return finishFix(run, branch, ctx);
     });
   },
 };

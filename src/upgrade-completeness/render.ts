@@ -60,9 +60,17 @@ interface ReviewInputs {
   head: string;
   merge?: MergeRefs;
   providers?: readonly SnapshotProvider[];
+  onExceptions?: (occurrences: readonly UpgradeOccurrence[]) => void;
 }
 
-export async function inspectUpgradeRefs({ root, base, head, merge, providers = [runtimeOccurrences] }: ReviewInputs) {
+export async function inspectUpgradeRefs({
+  root,
+  base,
+  head,
+  merge,
+  providers = [runtimeOccurrences],
+  onExceptions,
+}: ReviewInputs) {
   const directory = await mkdtemp(join(tmpdir(), "offing-upgrade-review-"));
   try {
     const repository = await ciSnapshotRepository(root, directory);
@@ -76,6 +84,11 @@ export async function inspectUpgradeRefs({ root, base, head, merge, providers = 
     };
     const [before, after] = await Promise.all([read(base), read(head)]);
     const groups = reviewUpgrades(before.occurrences, after.occurrences);
+    const verified = merge ? verifyResultTree(root, merge) : undefined;
+    if (onExceptions) {
+      const current = verified?.status === "verified" ? await read(verified.refs.result) : after;
+      onExceptions(current.occurrences.filter(({ exception }) => exception !== undefined));
+    }
     return {
       schemaVersion: "offing.upgrade-review.v1" as const,
       base,
@@ -88,9 +101,9 @@ export async function inspectUpgradeRefs({ root, base, head, merge, providers = 
         changes: compareActionLocks(before.occurrences, after.occurrences, { base: before.lock, head: after.lock }),
       },
       consistency: workflowConsistencyEvidence(before.occurrences, after.occurrences, groups),
-      ...(merge
+      ...(verified
         ? {
-            merge: await reviewMergeResult(verifyResultTree(root, merge), async (sha) => (await read(sha)).occurrences),
+            merge: await reviewMergeResult(verified, async (sha) => (await read(sha)).occurrences),
           }
         : {}),
     };

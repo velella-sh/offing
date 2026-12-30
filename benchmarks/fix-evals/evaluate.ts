@@ -5,10 +5,11 @@ import { dirname, join } from "node:path";
 import { builtInDetectors } from "../../src/detectors/index.js";
 import { compareFindings } from "../../src/diff.js";
 import { scanRepository } from "../../src/engine/index.js";
-import { type Fixer, planFixReport, renderPatches } from "../../src/fix/index.js";
+import { type Fixer, type FixPlan, planFixReport, renderPatches } from "../../src/fix/index.js";
 import type { ContainerExecutor } from "../../src/test-runners/docker.js";
 import { type Profile, profiles } from "../../src/test-runners/profiles.js";
 import { runApprovedTest } from "../../src/test-runners/run.js";
+import { targetMetric } from "./target-outcomes.js";
 import { applyDiff, tempSource } from "./source.js";
 
 type Command = Parameters<typeof runApprovedTest>[0];
@@ -41,6 +42,7 @@ export interface Case {
   metrics: Record<(typeof metrics)[number], boolean | null>;
   checks?: Checks;
   applyError?: string;
+  targetOutcomes?: ReturnType<typeof targetMetric>;
 }
 
 export interface Evidence extends Input {
@@ -135,14 +137,9 @@ export const scannedAt = "2026-11-27T00:00:00.000Z";
 const scan = (root: string) => scanRepository(root, builtInDetectors, { noCache: true, scannedAt });
 type Scan = Awaited<ReturnType<typeof scan>>;
 
-async function runCase(
-  input: Input,
-  options: Options,
-  pristine: Scan,
-  fixer: Fixer,
-  diff: string,
-  touched: Set<string>,
-) {
+async function runCase(input: Input, options: Options, pristine: Scan, fixer: Fixer, plan: FixPlan) {
+  const diff = renderPatches(plan.patches);
+  const touched = new Set(plan.patches.map(({ path }) => path));
   const repeat = await planFixReport(await scan(pristine.root), [fixer]);
   const prefix = `${input.id}/${fixer.id}`;
   const patch = { path: `${prefix}/fix.patch`, sha256: sha256(diff) };
@@ -182,6 +179,7 @@ async function runCase(
       fixer: fixer.id,
       patch,
       checks,
+      targetOutcomes: targetMetric(pristine, after, plan, [fixer]),
       metrics: {
         deterministic,
         applied: true,
@@ -213,10 +211,10 @@ export async function evaluate(
     const evidence: Evidence = { ...input, cases: [] };
     await load(root);
     const before = await scan(root);
-    const { patches } = await planFixReport(before, options.fixers);
+    const plan = await planFixReport(before, options.fixers);
     const scope = validationScopes[profile];
     const selected = options.fixers.flatMap((fixer) => {
-      const own = patches.filter((patch) => patch.fixer === fixer.id && withinScope(patch.path, options));
+      const own = plan.patches.filter((patch) => patch.fixer === fixer.id && withinScope(patch.path, options));
       return own.length > 0 &&
         own.every(({ path }) => options.paths !== undefined || scope === undefined || scope.test(path))
         ? [{ fixer, own }]
@@ -229,9 +227,7 @@ export async function evaluate(
       return { ...evidence, baseline, excluded: "baseline-not-green" };
     }
     for (const { fixer, own } of selected) {
-      evidence.cases.push(
-        await runCase(input, options, before, fixer, renderPatches(own), new Set(own.map(({ path }) => path))),
-      );
+      evidence.cases.push(await runCase(input, options, before, fixer, { ...plan, patches: own }));
     }
     return { ...evidence, baseline };
   });

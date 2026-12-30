@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import process from "node:process";
 
 import { run } from "../src/cli-main.js";
@@ -29,6 +30,16 @@ export interface CliOptions {
  * captured, so the tests that assert on those spawn instead.
  */
 export async function runCli(argv: readonly string[], options: CliOptions = {}): Promise<CliResult> {
+  const candidateCli = process.env.OFFING_CANDIDATE_CLI;
+  if (candidateCli) {
+    const result = spawnSync(process.execPath, [candidateCli, ...argv], {
+      ...(options.cwd ? { cwd: options.cwd } : {}),
+      env: { ...process.env, ...options.env },
+      encoding: "utf8",
+    });
+    if (result.error) throw result.error;
+    return { code: result.status ?? -1, stdout: result.stdout, stderr: result.stderr };
+  }
   const originalCwd = process.cwd();
   const originalEnv = { ...process.env };
   const originalExitCode = process.exitCode;

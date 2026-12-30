@@ -3,6 +3,27 @@
 import type { Entries } from "./types.js";
 
 export const MESSAGES: Entries = {
+  "--ci-rules needs a readable JSON file.": [
+    "--ci-rules 需要可读取的 JSON 文件。",
+    "--ci-rules には読み取り可能な JSON ファイルが必要です。",
+    "--ci-rules requiere un archivo JSON legible.",
+    "--ci-rules precisa de um arquivo JSON legível.",
+    "گزینهٔ --ci-rules به یک فایل JSON خواندنی نیاز دارد.",
+  ],
+  "Could not inspect workflow checks.": [
+    "无法检查工作流的检查项。",
+    "ワークフローのチェックを調査できませんでした。",
+    "No se pudieron inspeccionar las comprobaciones del flujo de trabajo.",
+    "Não foi possível inspecionar as verificações do fluxo de trabalho.",
+    "بررسی چک‌های گردش‌کار ممکن نبود.",
+  ],
+  "verify the selected findings against an isolated patch result": [
+    "使用隔离环境中的补丁结果验证选定的发现",
+    "分離した環境でパッチの適用結果を使って選択した検出事項を検証する",
+    "verifica los hallazgos seleccionados con el resultado del parche en un entorno aislado",
+    "verifica os achados selecionados com o resultado do patch em um ambiente isolado",
+    "یافته‌های انتخاب‌شده را با نتیجهٔ وصله در محیطی جداگانه راستی‌آزمایی کن",
+  ],
   "Unknown language for --lang: {value} (expected {list}).": [
     "--lang 的语言无法识别：{value}（应为 {list}）。",
     "--lang の言語が不明です: {value}（指定できるのは {list}）。",

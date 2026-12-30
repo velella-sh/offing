@@ -190,6 +190,7 @@ complete -c offing -n '__fish_seen_subcommand_from rollup' -l format
 complete -c offing -n '__fish_seen_subcommand_from renovate-preset' -l data-version
 complete -c offing -n '__fish_seen_subcommand_from dependabot-config' -l data-version
 complete -c offing -n '__fish_seen_subcommand_from fix' -l dry-run
+complete -c offing -n '__fish_seen_subcommand_from fix' -l verify
 complete -c offing -n '__fish_seen_subcommand_from fix' -l show
 complete -c offing -n '__fish_seen_subcommand_from fix' -l no-animation
 complete -c offing -n '__fish_seen_subcommand_from fix' -l data-version
@@ -220,6 +221,7 @@ complete -c offing -n '__fish_seen_subcommand_from watch' -l board
 complete -c offing -n '__fish_seen_subcommand_from watch' -l json
 complete -c offing -n '__fish_seen_subcommand_from init' -l ci
 complete -c offing -n '__fish_seen_subcommand_from init' -l job
+complete -c offing -n '__fish_seen_subcommand_from init' -l merge-queue
 complete -c offing -n '__fish_seen_subcommand_from init' -l session
 complete -c offing -n '__fish_seen_subcommand_from init' -l agents
 complete -c offing -n '__fish_seen_subcommand_from init' -l hooks
@@ -249,6 +251,9 @@ complete -c offing -n '__fish_seen_subcommand_from doctor' -l system
 complete -c offing -n '__fish_seen_subcommand_from doctor' -l tests
 complete -c offing -n '__fish_seen_subcommand_from doctor' -l json
 complete -c offing -n '__fish_seen_subcommand_from doctor' -l data-version
+complete -c offing -n '__fish_seen_subcommand_from doctor' -l ci
+complete -c offing -n '__fish_seen_subcommand_from doctor' -l ci-branch
+complete -c offing -n '__fish_seen_subcommand_from doctor' -l ci-rules
 complete -c offing -n '__fish_seen_subcommand_from report-issue' -l output
 complete -c offing -n '__fish_seen_subcommand_from report-issue' -l data-version
 complete -c offing -n '__fish_seen_subcommand_from capabilities' -l json
