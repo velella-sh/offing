@@ -1,0 +1,526 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velella.sh/offing/schemas/upgrade-review.v1.schema.json",
+  "title": "Offing upgrade review v1",
+  "description": "Advisory upgrade evidence in the upgradeReview field of an opt-in diff.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "base",
+    "head",
+    "groups",
+    "unmatched",
+    "lockfile",
+    "consistency"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "offing.upgrade-review.v1"
+    },
+    "base": {
+      "type": "string",
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+    },
+    "head": {
+      "type": "string",
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/group"
+      }
+    },
+    "unmatched": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "lockfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base",
+        "head",
+        "changes"
+      ],
+      "properties": {
+        "base": {
+          "enum": [
+            "parsed",
+            "missing",
+            "invalid",
+            "unsupported"
+          ]
+        },
+        "head": {
+          "enum": [
+            "parsed",
+            "missing",
+            "invalid",
+            "unsupported"
+          ]
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lockChange"
+          }
+        }
+      }
+    },
+    "consistency": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/divergence"
+      }
+    },
+    "merge": {
+      "$ref": "#/$defs/merge"
+    }
+  },
+  "$defs": {
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "line"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "occurrence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ecosystem",
+        "identity",
+        "workspace",
+        "slot",
+        "location",
+        "declared",
+        "source"
+      ],
+      "properties": {
+        "ecosystem": {
+          "enum": [
+            "actions",
+            "node",
+            "python"
+          ]
+        },
+        "identity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workspace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slot": {
+          "type": "string",
+          "minLength": 1
+        },
+        "job": {
+          "type": "string",
+          "minLength": 1
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        },
+        "declared": {
+          "type": "string",
+          "minLength": 1
+        },
+        "effective": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "enum": [
+            "workflow",
+            "composite",
+            "manifest",
+            "lockfile"
+          ]
+        },
+        "via": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "lock": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "line",
+            "workflow",
+            "edge"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "workflow": {
+              "type": "string",
+              "minLength": 1
+            },
+            "edge": {
+              "enum": [
+                "direct",
+                "indirect"
+              ]
+            }
+          }
+        },
+        "exception": {
+          "enum": [
+            "mixed-versions",
+            "explicit-exception"
+          ]
+        },
+        "unresolved": {
+          "enum": [
+            "expression",
+            "range",
+            "missing-evidence"
+          ]
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "head"
+      ],
+      "properties": {
+        "base": {
+          "$ref": "#/$defs/occurrence"
+        },
+        "head": {
+          "$ref": "#/$defs/occurrence"
+        },
+        "decision": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "reason"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "updated",
+                "remaining",
+                "unresolved"
+              ]
+            },
+            "reason": {
+              "enum": [
+                "matched-upgrade",
+                "original-ref",
+                "ambiguous-match",
+                "different-target",
+                "expression",
+                "range",
+                "missing-evidence"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ecosystem",
+        "identity",
+        "workspace",
+        "basis",
+        "from",
+        "to",
+        "updated",
+        "remaining",
+        "unresolved",
+        "total",
+        "evidence"
+      ],
+      "properties": {
+        "ecosystem": {
+          "enum": [
+            "actions",
+            "node",
+            "python"
+          ]
+        },
+        "identity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workspace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "from": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "updated": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "remaining": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unresolved": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "basis": {
+          "enum": [
+            "declared",
+            "effective"
+          ]
+        }
+      }
+    },
+    "lockChange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "workflow",
+        "pin"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "commit-changed",
+            "coverage-added",
+            "coverage-removed"
+          ]
+        },
+        "workflow": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pin": {
+          "type": "string",
+          "minLength": 1
+        },
+        "base": {
+          "$ref": "#/$defs/occurrence"
+        },
+        "head": {
+          "$ref": "#/$defs/occurrence"
+        }
+      }
+    },
+    "divergence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "identity",
+        "expected",
+        "observed",
+        "occurrence"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "introduced",
+            "remaining"
+          ]
+        },
+        "identity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observed": {
+          "type": "string",
+          "minLength": 1
+        },
+        "occurrence": {
+          "$ref": "#/$defs/occurrence"
+        }
+      }
+    },
+    "merge": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "reason"
+          ],
+          "properties": {
+            "status": {
+              "const": "unknown"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "refs",
+            "attribution",
+            "groups",
+            "destinationOnly"
+          ],
+          "properties": {
+            "status": {
+              "const": "reviewed"
+            },
+            "refs": {
+              "$ref": "#/$defs/mergeRefs"
+            },
+            "attribution": {
+              "enum": [
+                "group",
+                "pull-request"
+              ]
+            },
+            "original": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/group"
+              }
+            },
+            "groups": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/group"
+              }
+            },
+            "destinationOnly": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/occurrence"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mergeRefs": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "destination",
+            "result"
+          ],
+          "properties": {
+            "kind": {
+              "const": "merge-group"
+            },
+            "destination": {
+              "type": "string",
+              "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+            },
+            "result": {
+              "type": "string",
+              "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "source",
+            "destination",
+            "result",
+            "fork"
+          ],
+          "properties": {
+            "kind": {
+              "const": "pull-request"
+            },
+            "source": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "base",
+                "head"
+              ],
+              "properties": {
+                "base": {
+                  "type": "string",
+                  "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+                },
+                "head": {
+                  "type": "string",
+                  "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+                }
+              }
+            },
+            "destination": {
+              "type": "string",
+              "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+            },
+            "result": {
+              "type": "string",
+              "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+            },
+            "fork": {
+              "type": "boolean"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

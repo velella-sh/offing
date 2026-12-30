@@ -160,6 +160,8 @@ complete -c offing -n '__fish_seen_subcommand_from badge' -l shields
 complete -c offing -n '__fish_seen_subcommand_from diff' -l json
 complete -c offing -n '__fish_seen_subcommand_from diff' -l data-version
 complete -c offing -n '__fish_seen_subcommand_from diff' -l replay
+complete -c offing -n '__fish_seen_subcommand_from diff' -l upgrades
+complete -c offing -n '__fish_seen_subcommand_from diff' -l merge-result
 complete -c offing -n '__fish_seen_subcommand_from diff' -l last
 complete -c offing -n '__fish_seen_subcommand_from diff' -l budget-ms
 complete -c offing -n '__fish_seen_subcommand_from diff' -l concurrency
