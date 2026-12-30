@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
+import { pathToFileURL } from "node:url";
 import { fixtureCommit, fixtureGit, fixtureRoot } from "./upgrade-completeness-fixture.js";
 
 const action = resolve(process.env.OFFING_CANDIDATE_ACTION ?? "dist/src/action.js");
@@ -36,7 +37,7 @@ async function candidate(
     hook,
     "import { appendFileSync } from 'node:fs'; globalThis.fetch = () => { appendFileSync(process.env.TEST_REQUESTS, 'fetch\\n'); throw Error('network'); };",
   );
-  const run = spawnSync(process.execPath, ["--import", hook, action], {
+  const run = spawnSync(process.execPath, ["--import", pathToFileURL(hook).href, action], {
     cwd: root,
     encoding: "utf8",
     env: {
