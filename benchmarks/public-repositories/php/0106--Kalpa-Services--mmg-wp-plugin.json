@@ -41,30 +41,30 @@
       }
     },
     {
-      "ruleId": "github-actions.github-script.node20",
+      "ruleId": "github-actions.github-script.node16",
       "path": ".github/workflows/phpcs.yml",
       "line": 37,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 37 of .github/workflows/phpcs.yml reads `uses: actions/github-script@v6`; actions/github-script v8 is the first release on the Node.js 24 runtime, and GitHub no longer provides Node.js 20 on Actions runners."
+        "note": "Reviewed at this commit: line 37 of .github/workflows/phpcs.yml reads `uses: actions/github-script@v6`; that action version declares the Node.js 16 runtime."
       }
     },
     {
-      "ruleId": "github-actions.github-script.node20",
+      "ruleId": "github-actions.github-script.node16",
       "path": ".github/workflows/phpunit.yml",
       "line": 34,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 34 of .github/workflows/phpunit.yml reads `uses: actions/github-script@v6`; actions/github-script v8 is the first release on the Node.js 24 runtime, and GitHub no longer provides Node.js 20 on Actions runners."
+        "note": "Reviewed at this commit: line 34 of .github/workflows/phpunit.yml reads `uses: actions/github-script@v6`; that action version declares the Node.js 16 runtime."
       }
     },
     {
-      "ruleId": "github-actions.setup-go.node20",
+      "ruleId": "github-actions.setup-go.node16",
       "path": ".github/workflows/release.yml",
       "line": 57,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Reviewed at this commit: line 57 of .github/workflows/release.yml reads `uses: actions/setup-go@v4`; actions/setup-go v6.2.0 is the first release that declares node24, and GitHub no longer provides Node.js 20 on Actions runners."
+        "note": "Reviewed at this commit: line 57 of .github/workflows/release.yml reads `uses: actions/setup-go@v4`; that action version declares the Node.js 16 runtime."
       }
     },
     {

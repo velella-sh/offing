@@ -5,21 +5,21 @@
   "selection": "blind",
   "expected": [
     {
-      "ruleId": "github-actions.cache.node20",
+      "ruleId": "github-actions.cache.node16",
       "path": ".github/workflows/php.yml",
       "line": 36,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/php.yml:36 at this commit: `uses: actions/cache@v3`; the declaration matches the rule's affected range."
+        "note": "Reviewed at this commit: line 36 of .github/workflows/php.yml reads `uses: actions/cache@v3`; that action version declares the Node.js 16 runtime."
       }
     },
     {
-      "ruleId": "github-actions.checkout.node20",
+      "ruleId": "github-actions.checkout.node16",
       "path": ".github/workflows/php.yml",
       "line": 24,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/php.yml:24 at this commit: `- uses: actions/checkout@v3`; the declaration matches the rule's affected range."
+        "note": "Reviewed at this commit: line 24 of .github/workflows/php.yml reads `- uses: actions/checkout@v3`; that action version declares the Node.js 16 runtime."
       }
     },
     {

@@ -5,30 +5,30 @@
   "selection": "targeted",
   "expected": [
     {
-      "ruleId": "github-actions.checkout.node20",
+      "ruleId": "github-actions.checkout.node12",
       "path": ".github/workflows/.github-actions.yml",
       "line": 24,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/.github-actions.yml:24 at this commit: `uses: actions/checkout@v2`; the declaration matches the rule's affected range."
+        "note": "Reviewed at this commit: line 24 of .github/workflows/.github-actions.yml reads `uses: actions/checkout@v2`; that action version declares the Node.js 12 runtime."
       }
     },
     {
-      "ruleId": "github-actions.checkout.node20",
+      "ruleId": "github-actions.checkout.node12",
       "path": ".github/workflows/.github-actions.yml",
       "line": 52,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/.github-actions.yml:52 at this commit: `uses: actions/checkout@v2`; the declaration matches the rule's affected range."
+        "note": "Reviewed at this commit: line 52 of .github/workflows/.github-actions.yml reads `uses: actions/checkout@v2`; that action version declares the Node.js 12 runtime."
       }
     },
     {
-      "ruleId": "github-actions.checkout.node20",
+      "ruleId": "github-actions.checkout.node12",
       "path": ".github/workflows/.github-actions.yml",
       "line": 86,
       "groundTruthSource": {
         "kind": "maintainer-review",
-        "note": "Read .github/workflows/.github-actions.yml:86 at this commit: `uses: actions/checkout@v2`; the declaration matches the rule's affected range."
+        "note": "Reviewed at this commit: line 86 of .github/workflows/.github-actions.yml reads `uses: actions/checkout@v2`; that action version declares the Node.js 12 runtime."
       }
     },
     {
