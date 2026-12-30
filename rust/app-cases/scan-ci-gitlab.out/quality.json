@@ -1,0 +1,62 @@
+[
+  {
+    "description": "actions/checkout@v4: Releases 4.0.0 to 4.4.0 of actions/checkout run on Node.js 20. GitHub removed Node.js 20 from Actions runners on 2026-09-23.",
+    "check_name": "github-actions.checkout.node20",
+    "fingerprint": "cbc8c7a3c37aa3d32d3155c22216dc1970e6817f7915dc21f7d9056b01432b51",
+    "severity": "critical",
+    "location": {
+      "path": ".github/workflows/build.yml",
+      "lines": {
+        "begin": 7
+      }
+    }
+  },
+  {
+    "description": "actions/setup-node@v4: Releases 4.0.0 to 4.4.0 of actions/setup-node run on Node.js 20. GitHub removed Node.js 20 from Actions runners on 2026-09-23.",
+    "check_name": "github-actions.setup-node.node20",
+    "fingerprint": "242ffec214d91df53ad8c7ad749b15842322105a35ba80c61eda644debf29572",
+    "severity": "critical",
+    "location": {
+      "path": ".github/workflows/test.yml",
+      "lines": {
+        "begin": 7
+      }
+    }
+  },
+  {
+    "description": ".github/workflows/test.yml installs Node.js 24 with actions/setup-node. Node.js 24 is scheduled to stop receiving security and bug fixes on 2028-04-30, according to the Node.js Release Working Group schedule.",
+    "check_name": "nodejs.runtime.eol-24",
+    "fingerprint": "dde39c0187ce1dab970662c86c9af25193123ac8de26457235e0041100cbe707",
+    "severity": "minor",
+    "location": {
+      "path": ".github/workflows/test.yml",
+      "lines": {
+        "begin": 9
+      }
+    }
+  },
+  {
+    "description": "pinned runtime 20 includes Node.js 20. Node.js 20 no longer receives security or bug fixes.",
+    "check_name": "nodejs.runtime.eol-20",
+    "fingerprint": "bd260227ed72d5e8b3e5bf88c06e5bea11323c1195d54456768aed027508f4f2",
+    "severity": "critical",
+    "location": {
+      "path": ".nvmrc",
+      "lines": {
+        "begin": 1
+      }
+    }
+  },
+  {
+    "description": "request is declared in dependencies as 2.88.2; resolved: not found in a supported lockfile. The package is fully deprecated and no new changes are expected.",
+    "check_name": "npm.package.request.deprecated",
+    "fingerprint": "2c3942d7e96b6eb53c8a9c9de142d41e0dddeaf710dc7ebc515b28bd6659760b",
+    "severity": "critical",
+    "location": {
+      "path": "package.json",
+      "lines": {
+        "begin": 5
+      }
+    }
+  }
+]

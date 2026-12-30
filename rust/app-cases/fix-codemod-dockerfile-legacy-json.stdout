@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "offing.fix.v1",
+  "patches": [
+    {
+      "path": "before.Dockerfile",
+      "diff": "--- a/before.Dockerfile\n+++ b/before.Dockerfile\n@@ -1,6 +1,6 @@\n # syntax=docker/dockerfile:1\n FROM node:24\n-MAINTAINER Offing Team <team@example.com>\n-ENV NODE_ENV production\n-ENV APP_HOME /opt/app\n+LABEL org.opencontainers.image.authors=\"Offing Team <team@example.com>\"\n+ENV NODE_ENV=\"production\"\n+ENV APP_HOME=\"/opt/app\"\n RUN echo ok",
+      "fixer": "dockerfile-legacy"
+    }
+  ],
+  "refusals": []
+}

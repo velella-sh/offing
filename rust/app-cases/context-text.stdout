@@ -1,0 +1,29 @@
+Migration context: request is deprecated
+Finding: npm.package.request.deprecated:package.json:8
+Severity: high
+
+Affected files:
+- package.json
+- src/client.js
+
+Constraints:
+- Target replacement: Native fetch or a maintained HTTP client.
+- Migration deadline: 2020-02-11.
+- Preserve request method, headers, authentication, redirects, timeouts, retries, proxy behavior, streaming, and response/error semantics used by each call site.
+- Preserve behavior across 2 identified source usages.
+- Keep the migration within the evidence and affected files in this packet unless verification reveals additional scope.
+
+Migration steps:
+1. Review lifecycle evidence: Confirm the reported lifecycle state for request is deprecated against the authoritative sources.
+2. Choose the target HTTP client: Select native fetch or one maintained client whose behavior covers the affected request usages.
+3. Rewrite request usages: Translate callbacks, options, response handling, errors, and streams at every reported import and call.
+4. Replace the dependency: Remove request from package metadata and add the selected maintained client only if native fetch is insufficient.
+5. Verify the migration: Run the suggested verification commands and re-scan the repository.
+
+Verification:
+- npm run test --if-present — Run HTTP behavior and repository tests when defined.
+- npm run build --if-present — Verify imports, types, and the build remain valid.
+- offing scan . --json — Confirm the lifecycle finding no longer appears.
+
+Sources:
+- request package deprecation notice: https://www.npmjs.com/package/request

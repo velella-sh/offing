@@ -1,0 +1,18 @@
+Found 1 lifecycle risk. The most urgent:
+  HIGH Node.js 20 is end-of-life (.nvmrc:1)
+Next: run `offing init --personal` to check every repository before you push.
+
+Offing scan
+Repository: [CWD]/examples/forecast/node-before
+Findings: 1
+Data: bundled 0.3.4, evidence reviewed through [..] — Ebb: https://github.com/velella-sh/ebb
+
+HIGH Node.js 20 is end-of-life
+.nvmrc:1
+Confidence: exact
+pinned runtime 20 includes Node.js 20. Node.js 20 no longer receives security or bug fixes.
+Replacement: Node.js 22 LTS or later
+Deadline: 2026-04-30
+Effort: 0.5 to 2.5 hours, likely 1
+  because: 1 affected file; 0 breaking APIs at 0 call sites; a codemod covers this rule and may still refuse a site; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+Source: https://raw.githubusercontent.com/nodejs/Release/main/schedule.json

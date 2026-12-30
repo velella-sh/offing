@@ -1,0 +1,3 @@
+Release gate as of [..]
+BLOCK tests/fixtures/release-gate/blocked.cdx.json (sbom)
+  [block] pkg:docker/library/alpine@3.18 at tests/fixtures/release-gate/blocked.cdx.json: container.alpine.eol-3.20-and-older ends 2025-05-09 (-600 days left)

@@ -39,3 +39,9 @@ docs/.mizzen/
 # Generated command registry
 /src/commands/index.generated.ts
 /src/fix/registry.generated.ts
+
+# Rust port: the pinned TypeScript CLI, the recording folder, and replay reports
+rust/.original/
+rust/.stage/
+!rust/app-cases/**
+rust/app-cases/replay-report.md

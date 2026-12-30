@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "offing.inventory.v1",
+  "results": [
+    {
+      "item": {
+        "importer": "gcp",
+        "file": "examples/inventory/gcp-functions.json",
+        "pointer": "/0/buildConfig/runtime",
+        "resource": "order-webhook",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs16"
+      },
+      "check": {
+        "schemaVersion": "offing.check.v1",
+        "purl": "pkg:generic/google-cloud-functions-runtime/nodejs16",
+        "status": "affected",
+        "findings": [
+          {
+            "ruleId": "serverless.google-cloud-functions.nodejs16",
+            "ecosystem": "serverless",
+            "event": "end-of-life",
+            "severity": "high",
+            "title": "Google Cloud Functions Node.js 16 runtime is end-of-life",
+            "summary": "The Cloud Run functions runtime support schedule lists Node.js 16 (runtime ID nodejs16) as deprecated on 2024-01-30 and decommissioned on 2025-01-30. Google no longer provides maintenance for that runtime.",
+            "replacement": "nodejs24 or nodejs26",
+            "deadline": "2025-01-30",
+            "affectedVersions": "vers:semver/*",
+            "sources": [
+              {
+                "title": "Cloud Run functions runtime support",
+                "url": "https://cloud.google.com/functions/docs/runtime-support",
+                "accessedAt": "2026-12-09",
+                "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+                "archivedAt": "2025-10-11"
+              }
+            ],
+            "migration": {
+              "constraints": [
+                "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+                "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+              ],
+              "steps": [
+                {
+                  "id": "raise-gcloud-functions-runtime",
+                  "title": "Raise the Google Cloud Functions runtime",
+                  "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+                  "targets": "declaration"
+                },
+                {
+                  "id": "align-gcloud-functions-runtime-surfaces",
+                  "title": "Align other runtime surfaces",
+                  "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+                  "targets": "all"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "terraform init -backend=false && terraform validate",
+                  "purpose": "Initialize without touching remote state and check that the configuration is valid."
+                },
+                {
+                  "command": "terraform plan",
+                  "purpose": "Review the plan and confirm the runtime change is the intended one."
+                }
+              ]
+            }
+          }
+        ],
+        "severity": "high",
+        "message": "pkg:generic/google-cloud-functions-runtime/nodejs16: Google Cloud Functions Node.js 16 runtime is end-of-life. The Cloud Run functions runtime support schedule lists Node.js 16 (runtime ID nodejs16) as deprecated on 2024-01-30 and decommissioned on 2025-01-30. Google no longer provides maintenance for that runtime. Replacement: nodejs24 or nodejs26."
+      }
+    },
+    {
+      "item": {
+        "importer": "gcp",
+        "file": "examples/inventory/gcp-functions.json",
+        "pointer": "/1/runtime",
+        "resource": "nightly-cleanup",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python312"
+      },
+      "check": {
+        "schemaVersion": "offing.check.v1",
+        "purl": "pkg:generic/google-cloud-functions-runtime/python312",
+        "status": "no-data",
+        "findings": [],
+        "message": "pkg:generic/google-cloud-functions-runtime/python312: Offing has no lifecycle rule for this package. That does not mean it is safe."
+      }
+    }
+  ],
+  "unrecognized": []
+}

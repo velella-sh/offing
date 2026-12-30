@@ -1,0 +1,11 @@
+Use this:
+
+```json package.json
+{"dependencies":{"request":"2.88.2"}}
+```
+
+Then:
+
+```sh
+npm ci
+```

@@ -1,0 +1,18 @@
+Offing scan
+Image: "image.tar"
+OS: pkg:generic/debian@11
+Components checked: 1 (0 without lifecycle data; use JSON for details)
+Findings: 1
+Data: bundled 0.3.4, evidence reviewed through [..] — Ebb: https://github.com/velella-sh/ebb
+
+HIGH Debian 11 and older are end-of-life
+etc/os-release:3
+Confidence: exact
+Debian 11 reached the end of long-term support on 2026-08-31, and older releases ended earlier. These releases no longer receive security updates from the Debian project.
+Replacement: Debian 12 or 13
+Deadline: 2026-08-31
+Effort: 0.5 to 2.5 hours, likely 1.5
+  because: 1 affected file; 0 breaking APIs at 0 call sites; no codemod; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+Source: https://www.debian.org/releases/
+Source: https://wiki.debian.org/LTS
+Source: https://www.debian.org/releases/trixie/

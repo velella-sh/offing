@@ -1,0 +1,5 @@
+[CWD]/project/.offing.json:2:13: error: /failOn must be equal to one of the allowed values. Use one of: "none", "info", "low", "medium", "high", "critical", null.
+[CWD]/project/.offing.json:3:3: warning: Key "ignorePaths" is deprecated. Use "ignore" and keep the effective value if both spellings are present.
+[CWD]/project/.offing.json:3:30: error: /ignorePaths/1 must be string. Use a value of type string.
+[CWD]/project/.offing.json:3:33: error: /ignorePaths/2 must match pattern "\S". Use a string containing at least one non-whitespace character.
+[CWD]/project/.offing.json:4:3: error: Unknown key "unknown". Remove the key or use a supported key such as failOn, ignore, dataVersion, or baseline.

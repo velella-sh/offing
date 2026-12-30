@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "offing.fix.v1",
+  "patches": [
+    {
+      "path": "before.yaml",
+      "diff": "--- a/before.yaml\n+++ b/before.yaml\n@@ -1,18 +1,23 @@\n-apiVersion: extensions/v1beta1\n-kind: Ingress\n-metadata:\n-  name: web\n-  annotations:\n-    kubernetes.io/ingress.class: nginx\n-spec:\n-  backend:\n-    serviceName: web\n-    servicePort: 80\n-  rules:\n-  - host: web.example.com\n-    http:\n-      paths:\n-      - path: /app\n-        backend:\n-          serviceName: app\n-          servicePort: http\n+apiVersion: networking.k8s.io/v1\n+kind: Ingress\n+metadata:\n+  name: web\n+  annotations:\n+    kubernetes.io/ingress.class: nginx\n+spec:\n+  defaultBackend:\n+    service:\n+      name: web\n+      port:\n+        number: 80\n+  rules:\n+  - host: web.example.com\n+    http:\n+      paths:\n+      - path: /app\n+        pathType: ImplementationSpecific\n+        backend:\n+          service:\n+            name: app\n+            port:\n+              name: http",
+      "fixer": "kubernetes-ingress-v1"
+    }
+  ],
+  "refusals": [
+    {
+      "fixer": "kubernetes",
+      "findingId": "kubernetes.extensions.ingress.v1beta1.removed:before.yaml:1",
+      "ruleId": "kubernetes.extensions.ingress.v1beta1.removed",
+      "path": "before.yaml",
+      "line": 1,
+      "reason": "The replacement needs a spec change, not only an `apiVersion` rewrite."
+    }
+  ]
+}

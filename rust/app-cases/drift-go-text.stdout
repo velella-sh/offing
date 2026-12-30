@@ -1,0 +1,7 @@
+go
+  .go-version:1  .go-version  1.27.0  (pin, 1.27)
+  Dockerfile:1  Dockerfile FROM  1.26-alpine  (pin, 1.26)
+  go.mod:3  go.mod go  1.26  (floor, 1.26)
+  go.mod:5  go.mod toolchain  go1.26.1  (pin, 1.26)
+  releases: 1.26, 1.27
+  DRIFT

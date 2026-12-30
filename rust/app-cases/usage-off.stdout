@@ -1,0 +1,1 @@
+Usage logging is off. Set OFFING_USAGE_LOG=1 (or a file path) to record dependency checks locally, then run `offing usage`. Nothing leaves this machine.

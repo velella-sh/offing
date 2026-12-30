@@ -1,0 +1,465 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Offing",
+          "version": "0.1.9",
+          "informationUri": "https://github.com/velella-sh/offing",
+          "rules": [
+            {
+              "id": "github-actions.checkout.node20",
+              "name": "github-actions.checkout.node20",
+              "shortDescription": {
+                "text": "Unsupported actions/checkout Node.js 20 runtime"
+              },
+              "help": {
+                "text": "Unsupported actions/checkout Node.js 20 runtime\n\nReplacement: actions/checkout@v5 or later\n\nDeadline: 2026-09-23\n\nMigration:\n1. Upgrade the checkout action: Change the uses reference to actions/checkout@v5 or a later supported major.\n2. Review checkout inputs: Compare configured inputs with the target release and update renamed or changed options.\n\nVerify:\n- git diff --check (Validate the edited workflow diff.)\n\nSources:\n- Node 20 is no longer available in GitHub Actions: https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/\n- actions/checkout runtime guidance: https://github.com/actions/checkout#checkout-v5\n- actions/checkout v5.0.0 action manifest: https://raw.githubusercontent.com/actions/checkout/v5.0.0/action.yml\n- actions/checkout v4.0.0 action manifest: https://raw.githubusercontent.com/actions/checkout/v4.0.0/action.yml\n- actions/checkout v4 action manifest: https://raw.githubusercontent.com/actions/checkout/v4/action.yml",
+                "markdown": "**Unsupported actions/checkout Node.js 20 runtime**\n\n**Replacement:** actions/checkout@v5 or later\n\n**Deadline:** 2026-09-23\n\n**Migration**\n\n1. Upgrade the checkout action: Change the uses reference to actions/checkout@v5 or a later supported major.\n2. Review checkout inputs: Compare configured inputs with the target release and update renamed or changed options.\n\n**Verify**\n\n- `git diff --check`: Validate the edited workflow diff.\n\n**Sources**\n\n- [Node 20 is no longer available in GitHub Actions](https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/)\n- [actions/checkout runtime guidance](https://github.com/actions/checkout#checkout-v5)\n- [actions/checkout v5.0.0 action manifest](https://raw.githubusercontent.com/actions/checkout/v5.0.0/action.yml)\n- [actions/checkout v4.0.0 action manifest](https://raw.githubusercontent.com/actions/checkout/v4.0.0/action.yml)\n- [actions/checkout v4 action manifest](https://raw.githubusercontent.com/actions/checkout/v4/action.yml)"
+              },
+              "helpUri": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "lifecycle",
+                  "github-actions"
+                ],
+                "security-severity": "7.0",
+                "offingLifecycle": {
+                  "severity": "high",
+                  "endOfLifeDate": "2026-09-23",
+                  "source": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+                  "replacement": "actions/checkout@v5 or later"
+                }
+              }
+            },
+            {
+              "id": "nodejs.runtime.eol-18",
+              "name": "nodejs.runtime.eol-18",
+              "shortDescription": {
+                "text": "Node.js 18 is end-of-life"
+              },
+              "help": {
+                "text": "Node.js 18 is end-of-life\n\nReplacement: Node.js 22 LTS or later\n\nDeadline: 2025-04-30\n\nMigration:\n1. Update the Node.js declaration: Raise the reported engines or pinned runtime declaration to Node.js 22 LTS or later.\n2. Align runtime surfaces: Update matching local version files, CI matrices, container images, and deployment configuration.\n\nVerify:\n- node --version (Confirm the active Node.js runtime is supported.)\n- npm run test --if-present (Run the repository test suite on the target runtime when defined.)\n- npm run build --if-present (Verify the project builds on the target runtime.)\n\nSources:\n- Node.js Release Working Group schedule: https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+                "markdown": "**Node.js 18 is end-of-life**\n\n**Replacement:** Node.js 22 LTS or later\n\n**Deadline:** 2025-04-30\n\n**Migration**\n\n1. Update the Node.js declaration: Raise the reported engines or pinned runtime declaration to Node.js 22 LTS or later.\n2. Align runtime surfaces: Update matching local version files, CI matrices, container images, and deployment configuration.\n\n**Verify**\n\n- `node --version`: Confirm the active Node.js runtime is supported.\n- `npm run test --if-present`: Run the repository test suite on the target runtime when defined.\n- `npm run build --if-present`: Verify the project builds on the target runtime.\n\n**Sources**\n\n- [Node.js Release Working Group schedule](https://raw.githubusercontent.com/nodejs/Release/main/schedule.json)"
+              },
+              "helpUri": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "lifecycle",
+                  "npm"
+                ],
+                "security-severity": "4.0",
+                "offingLifecycle": {
+                  "severity": "medium",
+                  "endOfLifeDate": "2025-04-30",
+                  "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+                  "replacement": "Node.js 22 LTS or later"
+                }
+              }
+            },
+            {
+              "id": "nodejs.runtime.eol-19",
+              "name": "nodejs.runtime.eol-19",
+              "shortDescription": {
+                "text": "Node.js 19 is end-of-life"
+              },
+              "help": {
+                "text": "Node.js 19 is end-of-life\n\nReplacement: Node.js 22 LTS or later\n\nDeadline: 2023-06-01\n\nMigration:\n1. Update the Node.js declaration: Raise the reported engines or pinned runtime declaration to Node.js 22 LTS or later.\n2. Align runtime surfaces: Update matching local version files, CI matrices, container images, and deployment configuration.\n\nVerify:\n- node --version (Confirm the active Node.js runtime is supported.)\n- npm run test --if-present (Run the repository test suite on the target runtime when defined.)\n- npm run build --if-present (Verify the project builds on the target runtime.)\n\nSources:\n- Node.js Release Working Group schedule: https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+                "markdown": "**Node.js 19 is end-of-life**\n\n**Replacement:** Node.js 22 LTS or later\n\n**Deadline:** 2023-06-01\n\n**Migration**\n\n1. Update the Node.js declaration: Raise the reported engines or pinned runtime declaration to Node.js 22 LTS or later.\n2. Align runtime surfaces: Update matching local version files, CI matrices, container images, and deployment configuration.\n\n**Verify**\n\n- `node --version`: Confirm the active Node.js runtime is supported.\n- `npm run test --if-present`: Run the repository test suite on the target runtime when defined.\n- `npm run build --if-present`: Verify the project builds on the target runtime.\n\n**Sources**\n\n- [Node.js Release Working Group schedule](https://raw.githubusercontent.com/nodejs/Release/main/schedule.json)"
+              },
+              "helpUri": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "lifecycle",
+                  "npm"
+                ],
+                "security-severity": "4.0",
+                "offingLifecycle": {
+                  "severity": "medium",
+                  "endOfLifeDate": "2023-06-01",
+                  "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+                  "replacement": "Node.js 22 LTS or later"
+                }
+              }
+            },
+            {
+              "id": "nodejs.runtime.eol-20",
+              "name": "nodejs.runtime.eol-20",
+              "shortDescription": {
+                "text": "Node.js 20 is end-of-life"
+              },
+              "help": {
+                "text": "Node.js 20 is end-of-life\n\nReplacement: Node.js 22 LTS or later\n\nDeadline: 2026-04-30\n\nMigration:\n1. Update the Node.js declaration: Raise the reported engines or pinned runtime declaration to Node.js 22 LTS or later.\n2. Align runtime surfaces: Update matching local version files, CI matrices, container images, and deployment configuration.\n\nVerify:\n- node --version (Confirm the active Node.js runtime is supported.)\n- npm run test --if-present (Run the repository test suite on the target runtime when defined.)\n- npm run build --if-present (Verify the project builds on the target runtime.)\n\nSources:\n- Node.js Release Working Group schedule: https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+                "markdown": "**Node.js 20 is end-of-life**\n\n**Replacement:** Node.js 22 LTS or later\n\n**Deadline:** 2026-04-30\n\n**Migration**\n\n1. Update the Node.js declaration: Raise the reported engines or pinned runtime declaration to Node.js 22 LTS or later.\n2. Align runtime surfaces: Update matching local version files, CI matrices, container images, and deployment configuration.\n\n**Verify**\n\n- `node --version`: Confirm the active Node.js runtime is supported.\n- `npm run test --if-present`: Run the repository test suite on the target runtime when defined.\n- `npm run build --if-present`: Verify the project builds on the target runtime.\n\n**Sources**\n\n- [Node.js Release Working Group schedule](https://raw.githubusercontent.com/nodejs/Release/main/schedule.json)"
+              },
+              "helpUri": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "lifecycle",
+                  "npm"
+                ],
+                "security-severity": "4.0",
+                "offingLifecycle": {
+                  "severity": "medium",
+                  "endOfLifeDate": "2026-04-30",
+                  "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+                  "replacement": "Node.js 22 LTS or later"
+                }
+              }
+            },
+            {
+              "id": "npm.package.request.deprecated",
+              "name": "npm.package.request.deprecated",
+              "shortDescription": {
+                "text": "request is deprecated"
+              },
+              "help": {
+                "text": "request is deprecated\n\nReplacement: Native fetch or a maintained HTTP client\n\nDeadline: 2020-02-11\n\nMigration:\n1. Choose the target HTTP client: Select native fetch or one maintained client whose behavior covers the affected request usages.\n2. Rewrite request usages: Translate callbacks, options, response handling, errors, and streams at every reported import and call.\n3. Replace the dependency: Remove request from package metadata and add the selected maintained client only if native fetch is insufficient.\n\nVerify:\n- npm run test --if-present (Run HTTP behavior and repository tests when defined.)\n- npm run build --if-present (Verify imports, types, and the build remain valid.)\n\nSources:\n- request package deprecation notice: https://www.npmjs.com/package/request",
+                "markdown": "**request is deprecated**\n\n**Replacement:** Native fetch or a maintained HTTP client\n\n**Deadline:** 2020-02-11\n\n**Migration**\n\n1. Choose the target HTTP client: Select native fetch or one maintained client whose behavior covers the affected request usages.\n2. Rewrite request usages: Translate callbacks, options, response handling, errors, and streams at every reported import and call.\n3. Replace the dependency: Remove request from package metadata and add the selected maintained client only if native fetch is insufficient.\n\n**Verify**\n\n- `npm run test --if-present`: Run HTTP behavior and repository tests when defined.\n- `npm run build --if-present`: Verify imports, types, and the build remain valid.\n\n**Sources**\n\n- [request package deprecation notice](https://www.npmjs.com/package/request)"
+              },
+              "helpUri": "https://www.npmjs.com/package/request",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "lifecycle",
+                  "npm"
+                ],
+                "security-severity": "7.0",
+                "offingLifecycle": {
+                  "severity": "high",
+                  "endOfLifeDate": "2020-02-11",
+                  "source": "https://www.npmjs.com/package/request",
+                  "replacement": "Native fetch or a maintained HTTP client"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "offing/"
+      },
+      "properties": {
+        "offingSarifProfile": "offing.sarif.v1",
+        "offingData": {
+          "source": "bundled",
+          "version": "0.3.4",
+          "reviewedThrough": "2026-12-30"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "github-actions.checkout.node20",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "actions/checkout@v4: Releases 4.0.0 to 4.4.0 of actions/checkout run on Node.js 20. GitHub removed Node.js 20 from Actions runners on 2026-09-23."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "offingFindingId/v1": "github-actions.checkout.node20:.github/workflows/ci.yml:9"
+          },
+          "properties": {
+            "confidence": "exact",
+            "security-severity": "7.0",
+            "offingLifecycle": {
+              "severity": "high",
+              "endOfLifeDate": "2026-09-23",
+              "source": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+              "replacement": "actions/checkout@v5 or later"
+            },
+            "offingEffort": {
+              "lowHours": 0.5,
+              "likelyHours": 1,
+              "highHours": 2.5,
+              "affectedFiles": 1,
+              "reasons": [
+                {
+                  "factor": "affected-files",
+                  "detail": "1 affected file"
+                },
+                {
+                  "factor": "breaking-apis",
+                  "detail": "0 breaking APIs at 0 call sites"
+                },
+                {
+                  "factor": "codemod",
+                  "detail": "a codemod covers this rule and may still refuse a site"
+                },
+                {
+                  "factor": "receipts",
+                  "detail": "0 published receipts for this rule; 5 are needed"
+                }
+              ],
+              "methodUrl": "https://velella.sh/offing/EFFORT/"
+            }
+          }
+        },
+        {
+          "ruleId": "nodejs.runtime.eol-18",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "compatibility range >=18 includes Node.js 18. Node.js 18 no longer receives security or bug fixes."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "offingFindingId/v1": "nodejs.runtime.eol-18:package.json:5"
+          },
+          "properties": {
+            "confidence": "range",
+            "security-severity": "4.0",
+            "offingLifecycle": {
+              "severity": "medium",
+              "endOfLifeDate": "2025-04-30",
+              "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+              "replacement": "Node.js 22 LTS or later"
+            },
+            "offingEffort": {
+              "lowHours": 0.5,
+              "likelyHours": 1,
+              "highHours": 2.5,
+              "affectedFiles": 1,
+              "reasons": [
+                {
+                  "factor": "affected-files",
+                  "detail": "1 affected file"
+                },
+                {
+                  "factor": "breaking-apis",
+                  "detail": "0 breaking APIs at 0 call sites"
+                },
+                {
+                  "factor": "codemod",
+                  "detail": "a codemod covers this rule and may still refuse a site"
+                },
+                {
+                  "factor": "receipts",
+                  "detail": "0 published receipts for this rule; 5 are needed"
+                }
+              ],
+              "methodUrl": "https://velella.sh/offing/EFFORT/"
+            }
+          }
+        },
+        {
+          "ruleId": "nodejs.runtime.eol-19",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "compatibility range >=18 includes Node.js 19. Node.js 19 no longer receives security or bug fixes."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "offingFindingId/v1": "nodejs.runtime.eol-19:package.json:5"
+          },
+          "properties": {
+            "confidence": "range",
+            "security-severity": "4.0",
+            "offingLifecycle": {
+              "severity": "medium",
+              "endOfLifeDate": "2023-06-01",
+              "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+              "replacement": "Node.js 22 LTS or later"
+            },
+            "offingEffort": {
+              "lowHours": 0.5,
+              "likelyHours": 1,
+              "highHours": 2.5,
+              "affectedFiles": 1,
+              "reasons": [
+                {
+                  "factor": "affected-files",
+                  "detail": "1 affected file"
+                },
+                {
+                  "factor": "breaking-apis",
+                  "detail": "0 breaking APIs at 0 call sites"
+                },
+                {
+                  "factor": "codemod",
+                  "detail": "a codemod covers this rule and may still refuse a site"
+                },
+                {
+                  "factor": "receipts",
+                  "detail": "0 published receipts for this rule; 5 are needed"
+                }
+              ],
+              "methodUrl": "https://velella.sh/offing/EFFORT/"
+            }
+          }
+        },
+        {
+          "ruleId": "nodejs.runtime.eol-20",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "compatibility range >=18 includes Node.js 20. Node.js 20 no longer receives security or bug fixes."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "offingFindingId/v1": "nodejs.runtime.eol-20:package.json:5"
+          },
+          "properties": {
+            "confidence": "range",
+            "security-severity": "4.0",
+            "offingLifecycle": {
+              "severity": "medium",
+              "endOfLifeDate": "2026-04-30",
+              "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+              "replacement": "Node.js 22 LTS or later"
+            },
+            "offingEffort": {
+              "lowHours": 0.5,
+              "likelyHours": 1,
+              "highHours": 2.5,
+              "affectedFiles": 1,
+              "reasons": [
+                {
+                  "factor": "affected-files",
+                  "detail": "1 affected file"
+                },
+                {
+                  "factor": "breaking-apis",
+                  "detail": "0 breaking APIs at 0 call sites"
+                },
+                {
+                  "factor": "codemod",
+                  "detail": "a codemod covers this rule and may still refuse a site"
+                },
+                {
+                  "factor": "receipts",
+                  "detail": "0 published receipts for this rule; 5 are needed"
+                }
+              ],
+              "methodUrl": "https://velella.sh/offing/EFFORT/"
+            }
+          }
+        },
+        {
+          "ruleId": "npm.package.request.deprecated",
+          "ruleIndex": 4,
+          "level": "error",
+          "message": {
+            "text": "request is declared in dependencies as 2.88.2; resolved: not found in a supported lockfile. The package is fully deprecated and no new changes are expected."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "offingFindingId/v1": "npm.package.request.deprecated:package.json:8"
+          },
+          "properties": {
+            "confidence": "range",
+            "security-severity": "7.0",
+            "offingLifecycle": {
+              "severity": "high",
+              "endOfLifeDate": "2020-02-11",
+              "source": "https://www.npmjs.com/package/request",
+              "replacement": "Native fetch or a maintained HTTP client"
+            },
+            "offingEffort": {
+              "lowHours": 2,
+              "likelyHours": 4,
+              "highHours": 8,
+              "affectedFiles": 2,
+              "reasons": [
+                {
+                  "factor": "affected-files",
+                  "detail": "2 affected files"
+                },
+                {
+                  "factor": "breaking-apis",
+                  "detail": "2 breaking APIs at 2 call sites"
+                },
+                {
+                  "factor": "codemod",
+                  "detail": "no codemod"
+                },
+                {
+                  "factor": "receipts",
+                  "detail": "0 published receipts for this rule; 5 are needed"
+                }
+              ],
+              "methodUrl": "https://velella.sh/offing/EFFORT/"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "unassigned",
+    "owner": "Unassigned",
+    "total": 1,
+    "complete": 0,
+    "merged": 0,
+    "awaitingReview": 0
+  },
+  {
+    "id": "eadc6ad19768f8abd81dbdb89083fa08377e80a6d98aa00d76851383cc2e50f9",
+    "owner": "@example/operations",
+    "total": 2,
+    "complete": 1,
+    "merged": 0,
+    "awaitingReview": 1
+  },
+  {
+    "id": "3072380809a49f4e84ac85bdf0f5b182766ed26e33a352dca71edfcc526fd70b",
+    "owner": "@example/platform",
+    "total": 2,
+    "complete": 2,
+    "merged": 1,
+    "awaitingReview": 0
+  },
+  {
+    "id": "d76c48d9b73dec5bca6add7d2094de7595ca753fbc198143d6aed22e992b3179",
+    "owner": "Operations <review>",
+    "total": 1,
+    "complete": 0,
+    "merged": 0,
+    "awaitingReview": 1
+  }
+]

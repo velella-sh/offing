@@ -1,0 +1,5 @@
+php@8.4: blocked (1 blockers, 0 warnings, 0 unknown)
+  1 blocker for php@8.4
+    acme/http-client@2.1.0 (1 blocker)
+      acme/http-client@2.1.0 · first supporting release: unknown
+composer.lock:9  acme/http-client@2.1.0  acme/http-client@2.1.0 requires php ^7.4, which excludes PHP 8.4.  [lockfile: require.php: ^7.4]

@@ -1,0 +1,1293 @@
+{
+  "schemaVersion": "offing.scan.v1",
+  "root": "[CWD]/tests/fixtures/kubernetes",
+  "scannedAt": "[..]",
+  "findings": [
+    {
+      "id": "kubernetes.batch.cronjob.v1beta1.removed:positive/helm/mychart/templates/cronjob.yml:1",
+      "ruleId": "kubernetes.batch.cronjob.v1beta1.removed",
+      "title": "CronJob batch/v1beta1 is no longer served",
+      "summary": "positive/helm/mychart/templates/cronjob.yml declares batch/v1beta1 CronJob. The Kubernetes Deprecated API Migration Guide states that the batch/v1beta1 API version of CronJob is no longer served as of v1.25, which was released on 2022-08-23.",
+      "severity": "high",
+      "location": {
+        "path": "positive/helm/mychart/templates/cronjob.yml",
+        "line": 1
+      },
+      "replacement": "batch/v1 CronJob, available since v1.21",
+      "deadline": "2022-08-23",
+      "migration": {
+        "constraints": [
+          "Keep the schedule, job template, and concurrency and history settings unchanged.",
+          "The migration guide lists no notable changes between batch/v1beta1 and batch/v1 for CronJob."
+        ],
+        "steps": [
+          {
+            "id": "update-api-version",
+            "title": "Change the CronJob apiVersion",
+            "instructions": "Change the reported `apiVersion` to `batch/v1` and adjust the fields below that differ between the two versions.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-other-manifests",
+            "title": "Align other CronJob declarations",
+            "instructions": "Update every other manifest, Helm template, and kustomize patch or target that names the old API version of CronJob, so the repository agrees.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubeconform -strict -summary <manifest-paths>",
+            "purpose": "Validate the migrated manifests against the schemas of the target Kubernetes version."
+          },
+          {
+            "command": "kubectl apply --dry-run=server -f <manifest-path>",
+            "purpose": "Ask a cluster on the target version to accept the migrated manifest without applying it."
+          },
+          {
+            "command": "helm template <chart-path> | kubeconform -strict -",
+            "purpose": "For a Helm chart, render it and validate the output."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Kubernetes Deprecated API Migration Guide",
+          "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/a797bfdb122ccd7a941183f28f0663c77d21754e8e03c82257877f387379d441.snapshot",
+          "archivedAt": "2026-12-09",
+          "accessedAt": "2026-12-09"
+        },
+        {
+          "title": "Kubernetes v1.25: Combiner (release announcement, 2022-08-23)",
+          "url": "https://kubernetes.io/blog/2022/08/23/kubernetes-v1-25-release/",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/972c883bcbe6094cec975969426861699c2e76f24dfbc133396be2ccfe09488a.snapshot",
+          "archivedAt": "2026-12-09",
+          "accessedAt": "2026-12-09"
+        }
+      ],
+      "detector": "kubernetes",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "kubernetes.batch.cronjob.v1beta1.removed:positive/kustomize/kustomization.yaml:10",
+      "ruleId": "kubernetes.batch.cronjob.v1beta1.removed",
+      "title": "CronJob batch/v1beta1 is no longer served",
+      "summary": "positive/kustomize/kustomization.yaml declares batch/v1beta1 CronJob. The Kubernetes Deprecated API Migration Guide states that the batch/v1beta1 API version of CronJob is no longer served as of v1.25, which was released on 2022-08-23.",
+      "severity": "high",
+      "location": {
+        "path": "positive/kustomize/kustomization.yaml",
+        "line": 10
+      },
+      "replacement": "batch/v1 CronJob, available since v1.21",
+      "deadline": "2022-08-23",
+      "migration": {
+        "constraints": [
+          "Keep the schedule, job template, and concurrency and history settings unchanged.",
+          "The migration guide lists no notable changes between batch/v1beta1 and batch/v1 for CronJob."
+        ],
+        "steps": [
+          {
+            "id": "update-api-version",
+            "title": "Change the CronJob apiVersion",
+            "instructions": "Change the reported `apiVersion` to `batch/v1` and adjust the fields below that differ between the two versions.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-other-manifests",
+            "title": "Align other CronJob declarations",
+            "instructions": "Update every other manifest, Helm template, and kustomize patch or target that names the old API version of CronJob, so the repository agrees.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubeconform -strict -summary <manifest-paths>",
+            "purpose": "Validate the migrated manifests against the schemas of the target Kubernetes version."
+          },
+          {
+            "command": "kubectl apply --dry-run=server -f <manifest-path>",
+            "purpose": "Ask a cluster on the target version to accept the migrated manifest without applying it."
+          },
+          {
+            "command": "helm template <chart-path> | kubeconform -strict -",
+            "purpose": "For a Helm chart, render it and validate the output."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Kubernetes Deprecated API Migration Guide",
+          "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/a797bfdb122ccd7a941183f28f0663c77d21754e8e03c82257877f387379d441.snapshot",
+          "archivedAt": "2026-12-09",
+          "accessedAt": "2026-12-09"
+        },
+        {
+          "title": "Kubernetes v1.25: Combiner (release announcement, 2022-08-23)",
+          "url": "https://kubernetes.io/blog/2022/08/23/kubernetes-v1-25-release/",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/972c883bcbe6094cec975969426861699c2e76f24dfbc133396be2ccfe09488a.snapshot",
+          "archivedAt": "2026-12-09",
+          "accessedAt": "2026-12-09"
+        }
+      ],
+      "detector": "kubernetes",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "kubernetes.batch.cronjob.v1beta1.removed:positive/manifests/dump.yaml:34",
+      "ruleId": "kubernetes.batch.cronjob.v1beta1.removed",
+      "title": "CronJob batch/v1beta1 is no longer served",
+      "summary": "positive/manifests/dump.yaml declares batch/v1beta1 CronJob. The Kubernetes Deprecated API Migration Guide states that the batch/v1beta1 API version of CronJob is no longer served as of v1.25, which was released on 2022-08-23.",
+      "severity": "high",
+      "location": {
+        "path": "positive/manifests/dump.yaml",
+        "line": 34
+      },
+      "replacement": "batch/v1 CronJob, available since v1.21",
+      "deadline": "2022-08-23",
+      "migration": {
+        "constraints": [
+          "Keep the schedule, job template, and concurrency and history settings unchanged.",
+          "The migration guide lists no notable changes between batch/v1beta1 and batch/v1 for CronJob."
+        ],
+        "steps": [
+          {
+            "id": "update-api-version",
+            "title": "Change the CronJob apiVersion",
+            "instructions": "Change the reported `apiVersion` to `batch/v1` and adjust the fields below that differ between the two versions.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-other-manifests",
+            "title": "Align other CronJob declarations",
+            "instructions": "Update every other manifest, Helm template, and kustomize patch or target that names the old API version of CronJob, so the repository agrees.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubeconform -strict -summary <manifest-paths>",
+            "purpose": "Validate the migrated manifests against the schemas of the target Kubernetes version."
+          },
+          {
+            "command": "kubectl apply --dry-run=server -f <manifest-path>",
+            "purpose": "Ask a cluster on the target version to accept the migrated manifest without applying it."
+          },
+          {
+            "command": "helm template <chart-path> | kubeconform -strict -",
+            "purpose": "For a Helm chart, render it and validate the output."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Kubernetes Deprecated API Migration Guide",
+          "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/a797bfdb122ccd7a941183f28f0663c77d21754e8e03c82257877f387379d441.snapshot",
+          "archivedAt": "2026-12-09",
+          "accessedAt": "2026-12-09"
+        },
+        {
+          "title": "Kubernetes v1.25: Combiner (release announcement, 2022-08-23)",
+          "url": "https://kubernetes.io/blog/2022/08/23/kubernetes-v1-25-release/",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/972c883bcbe6094cec975969426861699c2e76f24dfbc133396be2ccfe09488a.snapshot",
+          "archivedAt": "2026-12-09",
+          "accessedAt": "2026-12-09"
+        }
+      ],
+      "detector": "kubernetes",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "kubernetes.batch.cronjob.v1beta1.removed:positive/manifests/helm-rendered.yaml:20",
+      "ruleId": "kubernetes.batch.cronjob.v1beta1.removed",
+      "title": "CronJob batch/v1beta1 is no longer served",
+      "summary": "positive/manifests/helm-rendered.yaml declares batch/v1beta1 CronJob. The Kubernetes Deprecated API Migration Guide states that the batch/v1beta1 API version of CronJob is no longer served as of v1.25, which was released on 2022-08-23.",
+      "severity": "high",
+      "location": {
+        "path": "positive/manifests/helm-rendered.yaml",
+        "line": 20
+      },
+      "replacement": "batch/v1 CronJob, available since v1.21",
+      "deadline": "2022-08-23",
+      "migration": {
+        "constraints": [
+          "Keep the schedule, job template, and concurrency and history settings unchanged.",
+          "The migration guide lists no notable changes between batch/v1beta1 and batch/v1 for CronJob."
+        ],
+        "steps": [
+          {
+            "id": "update-api-version",
+            "title": "Change the CronJob apiVersion",
+            "instructions": "Change the reported `apiVersion` to `batch/v1` and adjust the fields below that differ between the two versions.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-other-manifests",
+            "title": "Align other CronJob declarations",
+            "instructions": "Update every other manifest, Helm template, and kustomize patch or target that names the old API version of CronJob, so the repository agrees.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubeconform -strict -summary <manifest-paths>",
+            "purpose": "Validate the migrated manifests against the schemas of the target Kubernetes version."
+          },
+          {
+            "command": "kubectl apply --dry-run=server -f <manifest-path>",
+            "purpose": "Ask a cluster on the target version to accept the migrated manifest without applying it."
+          },
+          {
+            "command": "helm template <chart-path> | kubeconform -strict -",
+            "purpose": "For a Helm chart, render it and validate the output."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Kubernetes Deprecated API Migration Guide",
+          "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/a797bfdb122ccd7a941183f28f0663c77d21754e8e03c82257877f387379d441.snapshot",
+          "archivedAt": "2026-12-09",
+          "accessedAt": "2026-12-09"
+        },
+        {
+          "title": "Kubernetes v1.25: Combiner (release announcement, 2022-08-23)",
+          "url": "https://kubernetes.io/blog/2022/08/23/kubernetes-v1-25-release/",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/972c883bcbe6094cec975969426861699c2e76f24dfbc133396be2ccfe09488a.snapshot",
+          "archivedAt": "2026-12-09",
+          "accessedAt": "2026-12-09"
+        }
+      ],
+      "detector": "kubernetes",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "kubernetes.batch.cronjob.v1beta1.removed:positive/manifests/web.yaml:34",
+      "ruleId": "kubernetes.batch.cronjob.v1beta1.removed",
+      "title": "CronJob batch/v1beta1 is no longer served",
+      "summary": "positive/manifests/web.yaml declares batch/v1beta1 CronJob. The Kubernetes Deprecated API Migration Guide states that the batch/v1beta1 API version of CronJob is no longer served as of v1.25, which was released on 2022-08-23.",
+      "severity": "high",
+      "location": {
+        "path": "positive/manifests/web.yaml",
+        "line": 34
+      },
+      "replacement": "batch/v1 CronJob, available since v1.21",
+      "deadline": "2022-08-23",
+      "migration": {
+        "constraints": [
+          "Keep the schedule, job template, and concurrency and history settings unchanged.",
+          "The migration guide lists no notable changes between batch/v1beta1 and batch/v1 for CronJob."
+        ],
+        "steps": [
+          {
+            "id": "update-api-version",
+            "title": "Change the CronJob apiVersion",
+            "instructions": "Change the reported `apiVersion` to `batch/v1` and adjust the fields below that differ between the two versions.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-other-manifests",
+            "title": "Align other CronJob declarations",
+            "instructions": "Update every other manifest, Helm template, and kustomize patch or target that names the old API version of CronJob, so the repository agrees.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubeconform -strict -summary <manifest-paths>",
+            "purpose": "Validate the migrated manifests against the schemas of the target Kubernetes version."
+          },
+          {
+            "command": "kubectl apply --dry-run=server -f <manifest-path>",
+            "purpose": "Ask a cluster on the target version to accept the migrated manifest without applying it."
+          },
+          {
+            "command": "helm template <chart-path> | kubeconform -strict -",
+            "purpose": "For a Helm chart, render it and validate the output."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Kubernetes Deprecated API Migration Guide",
+          "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/a797bfdb122ccd7a941183f28f0663c77d21754e8e03c82257877f387379d441.snapshot",
+          "archivedAt": "2026-12-09",
+          "accessedAt": "2026-12-09"
+        },
+        {
+          "title": "Kubernetes v1.25: Combiner (release announcement, 2022-08-23)",
+          "url": "https://kubernetes.io/blog/2022/08/23/kubernetes-v1-25-release/",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/972c883bcbe6094cec975969426861699c2e76f24dfbc133396be2ccfe09488a.snapshot",
+          "archivedAt": "2026-12-09",
+          "accessedAt": "2026-12-09"
+        }
+      ],
+      "detector": "kubernetes",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "kubernetes.extensions.ingress.v1beta1.removed:positive/manifests/dump.yaml:4",
+      "ruleId": "kubernetes.extensions.ingress.v1beta1.removed",
+      "title": "Ingress extensions/v1beta1 is no longer served",
+      "summary": "positive/manifests/dump.yaml declares extensions/v1beta1 Ingress. The Kubernetes Deprecated API Migration Guide states that the extensions/v1beta1 API version of Ingress is no longer served as of v1.22, which was released on 2021-08-04.",
+      "severity": "high",
+      "location": {
+        "path": "positive/manifests/dump.yaml",
+        "line": 4
+      },
+      "replacement": "networking.k8s.io/v1 Ingress, available since v1.19",
+      "deadline": "2021-08-04",
+      "migration": {
+        "constraints": [
+          "Keep routing behavior unchanged: the same hosts, paths, and backends.",
+          "In networking.k8s.io/v1, spec.backend is renamed spec.defaultBackend, and each backend's serviceName and servicePort become service.name and service.port.number (or service.port.name for a named port).",
+          "pathType is required on every path in networking.k8s.io/v1; use ImplementationSpecific to keep the old undefined behavior, or Prefix or Exact if that is what was intended.",
+          "If an Ingress is selected by an ingress class annotation, check the IngressClass resource still matches."
+        ],
+        "steps": [
+          {
+            "id": "update-api-version",
+            "title": "Change the Ingress apiVersion",
+            "instructions": "Change the reported `apiVersion` to `networking.k8s.io/v1`.",
+            "targets": "declaration"
+          },
+          {
+            "id": "rewrite-backends",
+            "title": "Rewrite backends and paths",
+            "instructions": "Rename spec.backend to spec.defaultBackend, convert serviceName and servicePort to the service.name and service.port forms, and add a pathType to every path.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-other-manifests",
+            "title": "Align other Ingress declarations",
+            "instructions": "Update every other manifest, Helm template, and kustomize patch or target that names the old Ingress API version, so the repository agrees.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubeconform -strict -summary <manifest-paths>",
+            "purpose": "Validate the migrated manifests against the schemas of the target Kubernetes version."
+          },
+          {
+            "command": "kubectl apply --dry-run=server -f <manifest-path>",
+            "purpose": "Ask a cluster on the target version to accept the migrated manifest without applying it."
+          },
+          {
+            "command": "helm template <chart-path> | kubeconform -strict -",
+            "purpose": "For a Helm chart, render it and validate the output."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Kubernetes Deprecated API Migration Guide",
+          "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/a797bfdb122ccd7a941183f28f0663c77d21754e8e03c82257877f387379d441.snapshot",
+          "archivedAt": "2026-12-09",
+          "accessedAt": "2026-12-09"
+        },
+        {
+          "title": "Kubernetes 1.22: Reaching New Peaks (release announcement, 2021-08-04)",
+          "url": "https://kubernetes.io/blog/2021/08/04/kubernetes-1-22-release-announcement/",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/443f62cccf9bacdfec67bf1c54cf170943e31cd4d39e34b7c295ac39892175b0.snapshot",
+          "archivedAt": "2026-12-09",
+          "accessedAt": "2026-12-09"
+        }
+      ],
+      "detector": "kubernetes",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "kubernetes.extensions.ingress.v1beta1.removed:positive/manifests/helm-rendered.yaml:5",
+      "ruleId": "kubernetes.extensions.ingress.v1beta1.removed",
+      "title": "Ingress extensions/v1beta1 is no longer served",
+      "summary": "positive/manifests/helm-rendered.yaml declares extensions/v1beta1 Ingress. The Kubernetes Deprecated API Migration Guide states that the extensions/v1beta1 API version of Ingress is no longer served as of v1.22, which was released on 2021-08-04.",
+      "severity": "high",
+      "location": {
+        "path": "positive/manifests/helm-rendered.yaml",
+        "line": 5
+      },
+      "replacement": "networking.k8s.io/v1 Ingress, available since v1.19",
+      "deadline": "2021-08-04",
+      "migration": {
+        "constraints": [
+          "Keep routing behavior unchanged: the same hosts, paths, and backends.",
+          "In networking.k8s.io/v1, spec.backend is renamed spec.defaultBackend, and each backend's serviceName and servicePort become service.name and service.port.number (or service.port.name for a named port).",
+          "pathType is required on every path in networking.k8s.io/v1; use ImplementationSpecific to keep the old undefined behavior, or Prefix or Exact if that is what was intended.",
+          "If an Ingress is selected by an ingress class annotation, check the IngressClass resource still matches."
+        ],
+        "steps": [
+          {
+            "id": "update-api-version",
+            "title": "Change the Ingress apiVersion",
+            "instructions": "Change the reported `apiVersion` to `networking.k8s.io/v1`.",
+            "targets": "declaration"
+          },
+          {
+            "id": "rewrite-backends",
+            "title": "Rewrite backends and paths",
+            "instructions": "Rename spec.backend to spec.defaultBackend, convert serviceName and servicePort to the service.name and service.port forms, and add a pathType to every path.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-other-manifests",
+            "title": "Align other Ingress declarations",
+            "instructions": "Update every other manifest, Helm template, and kustomize patch or target that names the old Ingress API version, so the repository agrees.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubeconform -strict -summary <manifest-paths>",
+            "purpose": "Validate the migrated manifests against the schemas of the target Kubernetes version."
+          },
+          {
+            "command": "kubectl apply --dry-run=server -f <manifest-path>",
+            "purpose": "Ask a cluster on the target version to accept the migrated manifest without applying it."
+          },
+          {
+            "command": "helm template <chart-path> | kubeconform -strict -",
+            "purpose": "For a Helm chart, render it and validate the output."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Kubernetes Deprecated API Migration Guide",
+          "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/a797bfdb122ccd7a941183f28f0663c77d21754e8e03c82257877f387379d441.snapshot",
+          "archivedAt": "2026-12-09",
+          "accessedAt": "2026-12-09"
+        },
+        {
+          "title": "Kubernetes 1.22: Reaching New Peaks (release announcement, 2021-08-04)",
+          "url": "https://kubernetes.io/blog/2021/08/04/kubernetes-1-22-release-announcement/",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/443f62cccf9bacdfec67bf1c54cf170943e31cd4d39e34b7c295ac39892175b0.snapshot",
+          "archivedAt": "2026-12-09",
+          "accessedAt": "2026-12-09"
+        }
+      ],
+      "detector": "kubernetes",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "kubernetes.extensions.ingress.v1beta1.removed:positive/manifests/web.yaml:2",
+      "ruleId": "kubernetes.extensions.ingress.v1beta1.removed",
+      "title": "Ingress extensions/v1beta1 is no longer served",
+      "summary": "positive/manifests/web.yaml declares extensions/v1beta1 Ingress. The Kubernetes Deprecated API Migration Guide states that the extensions/v1beta1 API version of Ingress is no longer served as of v1.22, which was released on 2021-08-04.",
+      "severity": "high",
+      "location": {
+        "path": "positive/manifests/web.yaml",
+        "line": 2
+      },
+      "replacement": "networking.k8s.io/v1 Ingress, available since v1.19",
+      "deadline": "2021-08-04",
+      "migration": {
+        "constraints": [
+          "Keep routing behavior unchanged: the same hosts, paths, and backends.",
+          "In networking.k8s.io/v1, spec.backend is renamed spec.defaultBackend, and each backend's serviceName and servicePort become service.name and service.port.number (or service.port.name for a named port).",
+          "pathType is required on every path in networking.k8s.io/v1; use ImplementationSpecific to keep the old undefined behavior, or Prefix or Exact if that is what was intended.",
+          "If an Ingress is selected by an ingress class annotation, check the IngressClass resource still matches."
+        ],
+        "steps": [
+          {
+            "id": "update-api-version",
+            "title": "Change the Ingress apiVersion",
+            "instructions": "Change the reported `apiVersion` to `networking.k8s.io/v1`.",
+            "targets": "declaration"
+          },
+          {
+            "id": "rewrite-backends",
+            "title": "Rewrite backends and paths",
+            "instructions": "Rename spec.backend to spec.defaultBackend, convert serviceName and servicePort to the service.name and service.port forms, and add a pathType to every path.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-other-manifests",
+            "title": "Align other Ingress declarations",
+            "instructions": "Update every other manifest, Helm template, and kustomize patch or target that names the old Ingress API version, so the repository agrees.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubeconform -strict -summary <manifest-paths>",
+            "purpose": "Validate the migrated manifests against the schemas of the target Kubernetes version."
+          },
+          {
+            "command": "kubectl apply --dry-run=server -f <manifest-path>",
+            "purpose": "Ask a cluster on the target version to accept the migrated manifest without applying it."
+          },
+          {
+            "command": "helm template <chart-path> | kubeconform -strict -",
+            "purpose": "For a Helm chart, render it and validate the output."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Kubernetes Deprecated API Migration Guide",
+          "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/a797bfdb122ccd7a941183f28f0663c77d21754e8e03c82257877f387379d441.snapshot",
+          "archivedAt": "2026-12-09",
+          "accessedAt": "2026-12-09"
+        },
+        {
+          "title": "Kubernetes 1.22: Reaching New Peaks (release announcement, 2021-08-04)",
+          "url": "https://kubernetes.io/blog/2021/08/04/kubernetes-1-22-release-announcement/",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/443f62cccf9bacdfec67bf1c54cf170943e31cd4d39e34b7c295ac39892175b0.snapshot",
+          "archivedAt": "2026-12-09",
+          "accessedAt": "2026-12-09"
+        }
+      ],
+      "detector": "kubernetes",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "kubernetes.helm.repository.stable.end-of-life:positive/helm/mychart/Chart.yaml:8",
+      "ruleId": "kubernetes.helm.repository.stable.end-of-life",
+      "title": "Helm stable chart repository is end of life",
+      "summary": "positive/helm/mychart/Chart.yaml depends on redis 10.5.7 from https://charts.helm.sh/stable. The Helm project retired the stable chart repository: on 2020-11-13 CI was disabled and no further pull requests were accepted, and downloads were redirected to a read-only archive that receives no bug fixes or security patches. The Helm Chart Repository Deprecation Update states those dates and recommended actions.",
+      "severity": "high",
+      "location": {
+        "path": "positive/helm/mychart/Chart.yaml",
+        "line": 8
+      },
+      "replacement": "The chart's new maintained repository (see Helm's stable-repo-charts-new-locations list), or adopt the chart yourself",
+      "deadline": "2020-11-13",
+      "migration": {
+        "constraints": [
+          "Replace only Chart.yaml dependencies whose repository is the retired stable URL (https://charts.helm.sh/stable or https://kubernetes-charts.storage.googleapis.com).",
+          "Look up the chart name in Helm's stable-repo-charts-new-locations list for the maintainer's new repository; if none exists, consider adopting the chart rather than pinning the archive."
+        ],
+        "steps": [
+          {
+            "id": "retarget-repository",
+            "title": "Point the dependency at a maintained repository",
+            "instructions": "Change the reported dependency's repository URL to the chart's new location from the relocation list (or another maintainer-published repository), and set version to a release published there.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-chart-dependencies",
+            "title": "Align other Chart.yaml dependencies",
+            "instructions": "Update every other Chart.yaml dependency that still names the retired stable repository URL.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "helm dependency update <chart-path>",
+            "purpose": "Fetch the dependency from the new repository and refresh Chart.lock."
+          },
+          {
+            "command": "helm template <chart-path> | kubeconform -strict -",
+            "purpose": "Render the chart and validate the output against Kubernetes schemas."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Helm Chart Repository Deprecation Update (2020-10-30)",
+          "url": "https://helm.sh/blog/charts-repo-deprecation/",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260718123017/https://helm.sh/blog/charts-repo-deprecation/",
+          "archivedAt": "2026-07-18"
+        },
+        {
+          "title": "Helm community: stable repository charts — new locations",
+          "url": "https://github.com/helm/community/blob/main/stable-repo-charts-new-locations.md",
+          "accessedAt": "2026-10-26",
+          "archiveUrl": "https://web.archive.org/web/20251203164421/https://github.com/helm/community/blob/main/stable-repo-charts-new-locations.md",
+          "archivedAt": "2025-12-03"
+        }
+      ],
+      "detector": "kubernetes",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "kubernetes.networking-k8s-io.ingress.v1beta1.removed:positive/helm/mychart/templates/ingress.yaml:2",
+      "ruleId": "kubernetes.networking-k8s-io.ingress.v1beta1.removed",
+      "title": "Ingress networking.k8s.io/v1beta1 is no longer served",
+      "summary": "positive/helm/mychart/templates/ingress.yaml declares networking.k8s.io/v1beta1 Ingress. The Kubernetes Deprecated API Migration Guide states that the networking.k8s.io/v1beta1 API version of Ingress is no longer served as of v1.22, which was released on 2021-08-04.",
+      "severity": "high",
+      "location": {
+        "path": "positive/helm/mychart/templates/ingress.yaml",
+        "line": 2
+      },
+      "replacement": "networking.k8s.io/v1 Ingress, available since v1.19",
+      "deadline": "2021-08-04",
+      "migration": {
+        "constraints": [
+          "Keep routing behavior unchanged: the same hosts, paths, and backends.",
+          "In networking.k8s.io/v1, spec.backend is renamed spec.defaultBackend, and each backend's serviceName and servicePort become service.name and service.port.number (or service.port.name for a named port).",
+          "pathType is required on every path in networking.k8s.io/v1; use ImplementationSpecific to keep the old undefined behavior, or Prefix or Exact if that is what was intended.",
+          "If an Ingress is selected by an ingress class annotation, check the IngressClass resource still matches."
+        ],
+        "steps": [
+          {
+            "id": "update-api-version",
+            "title": "Change the Ingress apiVersion",
+            "instructions": "Change the reported `apiVersion` to `networking.k8s.io/v1`.",
+            "targets": "declaration"
+          },
+          {
+            "id": "rewrite-backends",
+            "title": "Rewrite backends and paths",
+            "instructions": "Rename spec.backend to spec.defaultBackend, convert serviceName and servicePort to the service.name and service.port forms, and add a pathType to every path.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-other-manifests",
+            "title": "Align other Ingress declarations",
+            "instructions": "Update every other manifest, Helm template, and kustomize patch or target that names the old Ingress API version, so the repository agrees.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubeconform -strict -summary <manifest-paths>",
+            "purpose": "Validate the migrated manifests against the schemas of the target Kubernetes version."
+          },
+          {
+            "command": "kubectl apply --dry-run=server -f <manifest-path>",
+            "purpose": "Ask a cluster on the target version to accept the migrated manifest without applying it."
+          },
+          {
+            "command": "helm template <chart-path> | kubeconform -strict -",
+            "purpose": "For a Helm chart, render it and validate the output."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Kubernetes Deprecated API Migration Guide",
+          "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/a797bfdb122ccd7a941183f28f0663c77d21754e8e03c82257877f387379d441.snapshot",
+          "archivedAt": "2026-12-09",
+          "accessedAt": "2026-12-09"
+        },
+        {
+          "title": "Kubernetes 1.22: Reaching New Peaks (release announcement, 2021-08-04)",
+          "url": "https://kubernetes.io/blog/2021/08/04/kubernetes-1-22-release-announcement/",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/443f62cccf9bacdfec67bf1c54cf170943e31cd4d39e34b7c295ac39892175b0.snapshot",
+          "archivedAt": "2026-12-09",
+          "accessedAt": "2026-12-09"
+        }
+      ],
+      "detector": "kubernetes",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "kubernetes.networking-k8s-io.ingress.v1beta1.removed:positive/kustomize/ingress.yaml:1",
+      "ruleId": "kubernetes.networking-k8s-io.ingress.v1beta1.removed",
+      "title": "Ingress networking.k8s.io/v1beta1 is no longer served",
+      "summary": "positive/kustomize/ingress.yaml declares networking.k8s.io/v1beta1 Ingress. The Kubernetes Deprecated API Migration Guide states that the networking.k8s.io/v1beta1 API version of Ingress is no longer served as of v1.22, which was released on 2021-08-04.",
+      "severity": "high",
+      "location": {
+        "path": "positive/kustomize/ingress.yaml",
+        "line": 1
+      },
+      "replacement": "networking.k8s.io/v1 Ingress, available since v1.19",
+      "deadline": "2021-08-04",
+      "migration": {
+        "constraints": [
+          "Keep routing behavior unchanged: the same hosts, paths, and backends.",
+          "In networking.k8s.io/v1, spec.backend is renamed spec.defaultBackend, and each backend's serviceName and servicePort become service.name and service.port.number (or service.port.name for a named port).",
+          "pathType is required on every path in networking.k8s.io/v1; use ImplementationSpecific to keep the old undefined behavior, or Prefix or Exact if that is what was intended.",
+          "If an Ingress is selected by an ingress class annotation, check the IngressClass resource still matches."
+        ],
+        "steps": [
+          {
+            "id": "update-api-version",
+            "title": "Change the Ingress apiVersion",
+            "instructions": "Change the reported `apiVersion` to `networking.k8s.io/v1`.",
+            "targets": "declaration"
+          },
+          {
+            "id": "rewrite-backends",
+            "title": "Rewrite backends and paths",
+            "instructions": "Rename spec.backend to spec.defaultBackend, convert serviceName and servicePort to the service.name and service.port forms, and add a pathType to every path.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-other-manifests",
+            "title": "Align other Ingress declarations",
+            "instructions": "Update every other manifest, Helm template, and kustomize patch or target that names the old Ingress API version, so the repository agrees.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubeconform -strict -summary <manifest-paths>",
+            "purpose": "Validate the migrated manifests against the schemas of the target Kubernetes version."
+          },
+          {
+            "command": "kubectl apply --dry-run=server -f <manifest-path>",
+            "purpose": "Ask a cluster on the target version to accept the migrated manifest without applying it."
+          },
+          {
+            "command": "helm template <chart-path> | kubeconform -strict -",
+            "purpose": "For a Helm chart, render it and validate the output."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Kubernetes Deprecated API Migration Guide",
+          "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/a797bfdb122ccd7a941183f28f0663c77d21754e8e03c82257877f387379d441.snapshot",
+          "archivedAt": "2026-12-09",
+          "accessedAt": "2026-12-09"
+        },
+        {
+          "title": "Kubernetes 1.22: Reaching New Peaks (release announcement, 2021-08-04)",
+          "url": "https://kubernetes.io/blog/2021/08/04/kubernetes-1-22-release-announcement/",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/443f62cccf9bacdfec67bf1c54cf170943e31cd4d39e34b7c295ac39892175b0.snapshot",
+          "archivedAt": "2026-12-09",
+          "accessedAt": "2026-12-09"
+        }
+      ],
+      "detector": "kubernetes",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "kubernetes.policy.poddisruptionbudget.v1beta1.removed:positive/kustomize/kustomization.yaml:18",
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "title": "PodDisruptionBudget policy/v1beta1 is no longer served",
+      "summary": "positive/kustomize/kustomization.yaml declares policy/v1beta1 PodDisruptionBudget. The Kubernetes Deprecated API Migration Guide states that the policy/v1beta1 API version of PodDisruptionBudget is no longer served as of v1.25, which was released on 2022-08-23.",
+      "severity": "high",
+      "location": {
+        "path": "positive/kustomize/kustomization.yaml",
+        "line": 18
+      },
+      "replacement": "policy/v1 PodDisruptionBudget, available since v1.21",
+      "deadline": "2022-08-23",
+      "migration": {
+        "constraints": [
+          "Keep the resource's behavior unchanged: the same name, namespace, labels, and spec semantics.",
+          "The replacement (policy/v1 PodDisruptionBudget, available since v1.21) can differ in required fields or field names from the removed version; read the PodDisruptionBudget entry in the Kubernetes Deprecated API Migration Guide and convert the manifest accordingly."
+        ],
+        "steps": [
+          {
+            "id": "update-api-version",
+            "title": "Change the PodDisruptionBudget apiVersion",
+            "instructions": "Change the reported `apiVersion` to the replacement version (policy/v1 PodDisruptionBudget, available since v1.21).",
+            "targets": "declaration"
+          },
+          {
+            "id": "convert-fields",
+            "title": "Convert fields the new version changed",
+            "instructions": "Apply the field changes the migration guide lists for PodDisruptionBudget, then check the manifest still expresses the same intent.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-other-manifests",
+            "title": "Align other PodDisruptionBudget declarations",
+            "instructions": "Update every other manifest, Helm template, and kustomize patch or target that names the old PodDisruptionBudget API version, so the repository agrees.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubeconform -strict -summary <manifest-paths>",
+            "purpose": "Validate the migrated manifests against the schemas of the target Kubernetes version."
+          },
+          {
+            "command": "kubectl apply --dry-run=server -f <manifest-path>",
+            "purpose": "Ask a cluster on the target version to accept the migrated manifest without applying it."
+          },
+          {
+            "command": "helm template <chart-path> | kubeconform -strict -",
+            "purpose": "For a Helm chart, render it and validate the output."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Kubernetes Deprecated API Migration Guide",
+          "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/a797bfdb122ccd7a941183f28f0663c77d21754e8e03c82257877f387379d441.snapshot",
+          "archivedAt": "2026-12-09",
+          "accessedAt": "2026-12-09"
+        },
+        {
+          "title": "Kubernetes v1.25: Combiner (release announcement, 2022-08-23)",
+          "url": "https://kubernetes.io/blog/2022/08/23/kubernetes-v1-25-release/",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/972c883bcbe6094cec975969426861699c2e76f24dfbc133396be2ccfe09488a.snapshot",
+          "archivedAt": "2026-12-09",
+          "accessedAt": "2026-12-09"
+        }
+      ],
+      "detector": "kubernetes",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "kubernetes.policy.podsecuritypolicy.v1beta1.removed:positive/manifests/psp.yml:3",
+      "ruleId": "kubernetes.policy.podsecuritypolicy.v1beta1.removed",
+      "title": "PodSecurityPolicy policy/v1beta1 is no longer served",
+      "summary": "positive/manifests/psp.yml declares policy/v1beta1 PodSecurityPolicy. The Kubernetes Deprecated API Migration Guide states that the policy/v1beta1 API version of PodSecurityPolicy is no longer served as of v1.25, which was released on 2022-08-23.",
+      "severity": "high",
+      "location": {
+        "path": "positive/manifests/psp.yml",
+        "line": 3
+      },
+      "replacement": "Pod Security Admission or a 3rd party admission webhook",
+      "deadline": "2022-08-23",
+      "migration": {
+        "constraints": [
+          "PodSecurityPolicy has no drop-in replacement: the admission controller was removed together with the API, so the policy must be re-expressed.",
+          "Decide the intended Pod Security Standard (privileged, baseline, or restricted) for each namespace the policy covered before changing anything.",
+          "Remove Roles and ClusterRoles that grant `use` on the PodSecurityPolicy once it is gone."
+        ],
+        "steps": [
+          {
+            "id": "choose-replacement",
+            "title": "Choose a replacement policy",
+            "instructions": "Replace the PodSecurityPolicy with Pod Security Admission labels on the affected namespaces, or with a third-party admission webhook, as the Kubernetes migration guide describes.",
+            "targets": "declaration"
+          },
+          {
+            "id": "remove-policy-rbac",
+            "title": "Remove references to the policy",
+            "instructions": "Delete the PodSecurityPolicy manifest and any Role or ClusterRole rule that grants `use` on it.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubectl label --dry-run=server --overwrite ns --all pod-security.kubernetes.io/enforce=baseline",
+            "purpose": "Preview which existing pods would violate the chosen Pod Security Standard, without changing any namespace."
+          },
+          {
+            "command": "kubeconform -strict -summary <manifest-paths>",
+            "purpose": "Validate the remaining manifests against the target Kubernetes version."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Kubernetes Deprecated API Migration Guide",
+          "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261119191838/https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
+          "archivedAt": "2026-11-19"
+        },
+        {
+          "title": "Kubernetes v1.25: Combiner (release announcement, 2022-08-23)",
+          "url": "https://kubernetes.io/blog/2022/08/23/kubernetes-v1-25-release/",
+          "accessedAt": "2026-10-17",
+          "archiveUrl": "https://web.archive.org/web/20260706020744/https://kubernetes.io/blog/2022/08/23/kubernetes-v1-25-release/",
+          "archivedAt": "2026-07-06"
+        }
+      ],
+      "detector": "kubernetes",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    }
+  ],
+  "unclassified": {
+    "count": 2,
+    "references": [
+      {
+        "component": "helm-chart-dependency",
+        "reference": "@stable",
+        "reason": "Helm repository aliases are not resolved",
+        "location": {
+          "path": "negative/helm/mychart/Chart.yaml",
+          "line": 13
+        },
+        "detector": "kubernetes"
+      },
+      {
+        "component": "helm-chart-dependency",
+        "reference": "{{ .Values.dep }}",
+        "reason": "the dependency field is a Helm template action, which Offing does not evaluate",
+        "location": {
+          "path": "negative/helm/mychart/Chart.yaml",
+          "line": 8
+        },
+        "detector": "kubernetes"
+      }
+    ]
+  },
+  "diagnostics": [],
+  "data": {
+    "source": "bundled",
+    "version": "0.3.4",
+    "createdAt": null,
+    "reviewedThrough": "2026-12-30",
+    [..],
+    "stale": false
+  },
+  "coverage": {
+    "ecosystems": [
+      "kubernetes"
+    ],
+    "filesRead": [
+      "malformed/helm/mychart/Chart.yaml",
+      "malformed/helm/mychart/templates/cronjob.yaml",
+      "malformed/kustomize/kustomization.yaml",
+      "malformed/manifests/broken.yaml",
+      "malformed/manifests/nul-byte.yaml",
+      "malformed/manifests/tab.yaml",
+      "negative/helm/mychart/Chart.yaml",
+      "negative/helm/mychart/templates/_helpers.tpl",
+      "negative/helm/mychart/templates/dynamic.yaml",
+      "negative/helm/mychart/templates/ingress.yaml",
+      "negative/kustomize/kustomization.yaml",
+      "negative/manifests/lookalikes.yaml",
+      "positive/helm/mychart/Chart.yaml",
+      "positive/helm/mychart/templates/cronjob.yml",
+      "positive/helm/mychart/templates/ingress.yaml",
+      "positive/helm/mychart/values.yaml",
+      "positive/kustomize/ingress.yaml",
+      "positive/kustomize/kustomization.yaml",
+      "positive/manifests/dump.yaml",
+      "positive/manifests/helm-rendered.yaml",
+      "positive/manifests/psp.yml",
+      "positive/manifests/web.yaml",
+      "README.md",
+      "zero/helm/mychart/Chart.yaml",
+      "zero/helm/mychart/templates/deployment.yaml",
+      "zero/kustomize/deployment.yaml",
+      "zero/kustomize/kustomization.yaml",
+      "zero/manifests/app.yaml"
+    ],
+    "unsupportedFiles": [
+      "negative/helm/mychart/Chart.yaml"
+    ]
+  },
+  "asOf": "2026-12-30",
+  "identity": {
+    "commit": null,
+    "offingVersion": "0.1.9"
+  }
+}

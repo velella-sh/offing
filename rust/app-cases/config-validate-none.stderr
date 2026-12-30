@@ -1,0 +1,1 @@
+[CWD]/examples/demo/.offing.json:1:1: error: ENOENT: no such file or directory, stat '[CWD]/examples/demo/.offing.json' Pass the path to a readable Offing JSON config file.

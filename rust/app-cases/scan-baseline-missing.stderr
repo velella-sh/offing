@@ -1,0 +1,2 @@
+ENOENT: no such file or directory, open '[CWD]/absent.json'
+Next: Fix the file so it is valid JSON with schemaVersion "offing.baseline.v1", or omit --baseline.

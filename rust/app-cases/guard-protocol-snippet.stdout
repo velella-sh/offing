@@ -1,0 +1,1 @@
+{"schemaVersion":"offing.agent-guard.response.v1","decision":"block","reason":"request is deprecated (high; blocking threshold: medium).","replacement":"Native fetch or a maintained HTTP client","source":"https://www.npmjs.com/package/request"}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "offing.fix.v1",
+  "patches": [
+    {
+      "path": "input.py",
+      "diff": "--- a/input.py\n+++ b/input.py\n@@ -1,8 +1,11 @@\n-import imp\n-\n-module = imp.reload(existing)\n-created = imp.new_module(\"example\")\n-magic = imp.get_magic()\n-tag = imp.get_tag()\n-cache = imp.cache_from_source(\"module.py\")\n-source = imp.source_from_cache(\"module.pyc\")\n+import importlib\n+import types\n+import importlib.util\n+import sys\n+\n+module = importlib.reload(existing)\n+created = types.ModuleType(\"example\")\n+magic = importlib.util.MAGIC_NUMBER\n+tag = sys.implementation.cache_tag\n+cache = importlib.util.cache_from_source(\"module.py\")\n+source = importlib.util.source_from_cache(\"module.pyc\")",
+      "fixer": "python-imp"
+    }
+  ],
+  "refusals": []
+}

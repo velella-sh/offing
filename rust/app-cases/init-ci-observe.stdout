@@ -1,0 +1,23 @@
+--- a/.github/workflows/offing.yml
++++ b/.github/workflows/offing.yml
+@@ -1,1 +1,20 @@
++# Offing managed workflow v1 9f480431e17602c35ae96768c00a55d02dd2e4cac956aac928d0f0a5f26caa8b
++name: Offing
++on:
++  - pull_request
++permissions:
++  contents: read
++jobs:
++  lifecycle:
++    runs-on: ubuntu-latest
++    timeout-minutes: 15
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
++        with:
++          persist-credentials: false
++          fetch-depth: 0
++      - uses: velella-sh/offing@d2b8f705353ef7b9d64d9c03c4b43c4c8c9009cf # v0.1.7
++        with:
++          mode: diff
++          fail-on-severity: none
+ 

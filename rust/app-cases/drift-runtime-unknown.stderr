@@ -1,0 +1,3 @@
+Unknown runtime: cobol. Known runtimes: go, python, rust, dotnet, java, ruby, nodejs, terraform, php, elixir, erlang.
+Usage: offing drift [path] [--json] [--check] [--runtime <id>] [--align <release>]
+       offing drift [path] --inventory <file> [--inventory <file>]... [--json] [--check] [--redact]

@@ -1,0 +1,111 @@
+Campaign node-18-to-22-demo (2026-11-27)
+Target: nodejs@22
+Campaign paused.
+Batch 1 · https://github.com/example/service-01 @ 9a6b23435e8784e9bc913c32d29d51dd1820aa72 · merged
+  Autopilot run: Zgbpli
+  Review: https://github.com/example/service-01/pull/18
+  Host checks: passed · Review: approved · Observed: [..]
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 1 · https://github.com/example/service-03 @ 7d3c64af2e48e7f70281be83336b3b19845203c9 · merged
+  Autopilot run: 9C1yiz
+  Review: https://github.com/example/service-03/pull/18
+  Host checks: passed · Review: approved · Observed: [..]
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 1 · https://github.com/example/service-05 @ 8dd9afe49c25d1b897fad256146611e16209936e · merged
+  Autopilot run: 62zhWa
+  Review: https://github.com/example/service-05/pull/18
+  Host checks: passed · Review: approved · Observed: [..]
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 1 · https://github.com/example/service-07 @ bb28476aeac1ea7764322f8b7e6855e3b385b35f · failed
+  Outcome: missing-local-input
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 1 · https://github.com/example/service-09 @ 58e8a2ffd0befed5fcd9c18b71590eed889660f0 · merged
+  Autopilot run: CnAKDV
+  Review: https://github.com/example/service-09/pull/18
+  Host checks: passed · Review: approved · Observed: [..]
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 2 · https://github.com/example/service-11 @ 87c319784e65aca396fd45d8ba7fe30f2e82b743 · merged
+  Autopilot run: 7qqefh
+  Review: https://github.com/example/service-11/pull/18
+  Host checks: passed · Review: approved · Observed: [..]
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 2 · https://github.com/example/service-13 @ 47b71ad2127cac29aead39cc712723954efaf870 · merged
+  Autopilot run: egHSB4
+  Review: https://github.com/example/service-13/pull/18
+  Host checks: passed · Review: approved · Observed: [..]
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 2 · https://github.com/example/service-15 @ 71bf8cbb9a6f52a6a554dade5dd294f685ff57c8 · merged
+  Autopilot run: 1TYpHW
+  Review: https://github.com/example/service-15/pull/18
+  Host checks: passed · Review: approved · Observed: [..]
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 2 · https://github.com/example/service-17 @ f922377d553b5d3755c8b884b60bdbf19d7df3e0 · closed
+  Autopilot run: vbeNhD
+  Review: https://github.com/example/service-17/pull/18
+  Host checks: passed · Review: approved · Observed: [..]
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 2 · https://github.com/example/service-19 @ 266d7bfa1d404f6a14371945f2bf8aca99b42ebd · closed
+  Autopilot run: fHwEsN
+  Review: https://github.com/example/service-19/pull/18
+  Host checks: passed · Review: approved · Observed: [..]
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 3 · https://gitlab.example.invalid/forge/fixture/service-02 @ 33ff46c2bdae43fee553d5fff23e10e2f0822c9b · closed
+  Autopilot run: ENv9aO
+  Review: https://gitlab.example.invalid/forge/fixture/service-02/-/merge_requests/18
+  Host checks: passed · Review: approved · Observed: [..]
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 3 · https://gitlab.example.invalid/forge/fixture/service-04 @ 000434213ec7705d41d9a73c657a5552a2cb7fa8 · review
+  Autopilot run: 52Uuz0
+  Review: https://gitlab.example.invalid/forge/fixture/service-04/-/merge_requests/18
+  Host checks: passed · Review: approved · Observed: [..]
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 3 · https://gitlab.example.invalid/forge/fixture/service-06 @ 99acf1563d3f3564a0e2230ccab5ad05c7bc751e · review
+  Autopilot run: BL45eX
+  Review: https://gitlab.example.invalid/forge/fixture/service-06/-/merge_requests/18
+  Host checks: passed · Review: approved · Observed: [..]
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 3 · https://gitlab.example.invalid/forge/fixture/service-08 @ 96e6b3cb9d9ee46ddc579f0bcb70059faa7ffec7 · review
+  Autopilot run: sRfPTJ
+  Review: https://gitlab.example.invalid/forge/fixture/service-08/-/merge_requests/18
+  Host checks: passed · Review: approved · Observed: [..]
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 3 · https://gitlab.example.invalid/forge/fixture/service-10 @ 4a8352807c33bf39a0546ca7953a1bba0b15f37d · merged
+  Autopilot run: Fqym2X
+  Review: https://gitlab.example.invalid/forge/fixture/service-10/-/merge_requests/18
+  Host checks: passed · Review: approved · Observed: [..]
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 4 · https://gitlab.example.invalid/forge/fixture/service-12 @ c32c59628965e3e99444144562236a612858cf97 · verified
+  Autopilot run: H4lcw3
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 4 · https://gitlab.example.invalid/forge/fixture/service-14 @ ed9fc20a78d5e646ab09a378d85a20b63449ec29 · verified
+  Autopilot run: nUtzdZ
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 4 · https://gitlab.example.invalid/forge/fixture/service-16 @ 912c5d2f8fdb80a54ee8d664253f4e21dd5b220e · verified
+  Autopilot run: 9zJ7mK
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 4 · https://gitlab.example.invalid/forge/fixture/service-18 @ 8b2339ff6ec9900d8b9f1b5281ed50d8cf35eca8 · verified
+  Autopilot run: pBZ0ww
+  Codemods: runtime-pins
+  test: ["npm","run","test"]
+Batch 4 · https://gitlab.example.invalid/forge/fixture/service-20 @ de3eba904ea26e44496ed8597d140533cc927302 · failed
+  Outcome: missing-local-input
+  Codemods: runtime-pins
+  test: ["npm","run","test"]

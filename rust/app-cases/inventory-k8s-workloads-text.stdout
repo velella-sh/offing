@@ -1,0 +1,8 @@
+examples/inventory/k8s-workloads.json
+  shop/Deployment/web  18.19.0  affected  container.node.eol-21-and-older  /items/0/spec/template/spec/containers/0/image
+  shop/StatefulSet/db  13.4.0  affected  container.postgres.eol-13-and-older  /items/1/spec/template/spec/containers/0/image
+  shop/Ingress/web  1.0.0-beta.1  affected  kubernetes.networking-k8s-io.ingress.v1beta1.removed  /items/2/apiVersion
+
+Checked, not affected
+  shop/Deployment/web  1.0.0  not-affected    /items/0/apiVersion
+  shop/StatefulSet/db  1.0.0  not-affected    /items/1/apiVersion

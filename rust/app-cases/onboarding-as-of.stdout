@@ -1,0 +1,14 @@
+Weather: cloudy
+Forecast: 2026-12-30 to 2027-12-30
+Lifecycle findings: 20; upcoming deadlines: 3; no data: 1.
+  LOW The Dockerfile legacy "ENV key value" form is deprecated (examples/codemods/dockerfile-legacy/before.Dockerfile:4)
+  LOW The Dockerfile legacy "ENV key value" form is deprecated (examples/codemods/dockerfile-legacy/before.Dockerfile:5)
+  LOW The Dockerfile MAINTAINER instruction is deprecated (examples/codemods/dockerfile-legacy/before.Dockerfile:3)
+  2026-12-31 PHP 8.2 reaches end of security support on 2026-12-31
+  2027-03-31 Ruby 3.3 reaches end-of-life on 2027-03-31
+  2027-04-30 Node.js image release line 22 reaches end-of-life on 2027-04-30
+Git history is not available; Offing scanned the files on disk.
+
+Next: offing forecast
+Next: offing init --hooks
+Next: offing init --agents (add agent guard instructions)

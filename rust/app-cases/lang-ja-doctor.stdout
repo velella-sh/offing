@@ -1,0 +1,25 @@
+Offing 診断
+リポジトリ: [CWD]/examples/forecast/node-before
+環境: linux 上の local
+状態: ready-with-warnings
+
+[PASS] runtime: Node.js 24.24.0 は >=22 を満たしています。
+現在のランタイムでこの Offing を実行できます。
+
+[PASS] package: Offing パッケージと CLI エントリポイントがあります。
+CLI エントリ: dist/src/cli.js
+
+[PASS] mcp: ローカル MCP stdio サーバーを利用できます。
+MCP エントリ: dist/src/cli.js。ネットワーク待受や認証情報は不要です。
+
+[PASS] skill: ポータブルな Offing Agent Skill を利用できます。
+skill の frontmatter は有効で、対応ホストにコピーまたはリンクできます。
+
+[WARN] plugin: 共通のプラグイン前提条件は整っています。ホスト固有のプラグインはまだ実験段階です。
+MCP サーバーとポータブル skill は利用できますが、安定版のホストプラグインはまだ同梱されていません。
+次の手順: ホスト固有のプラグインが公開されるまでは、CLI、MCP サーバー、ポータブル skill を使ってください。
+
+[PASS] ci: ローカル実行を検出しました。CI のワークスペース変数は不要です。
+CI 内で offing doctor を実行して、ランナー固有の変数を確認してください。
+
+プライバシー: リポジトリのデータは送信せず、設定も変更していません。

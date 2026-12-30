@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "offing.config-validation.v1",
+  "file": "[CWD]/project/.offing.json",
+  "valid": true,
+  "diagnostics": []
+}

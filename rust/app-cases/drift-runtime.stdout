@@ -1,0 +1,9 @@
+nodejs
+  .github/workflows/ci.yml:10  actions/setup-node node-version  22  (pin, 22)
+  .nvmrc:1  .nvmrc  22.11.0  (pin, 22)
+  Dockerfile:1  Dockerfile FROM  22-alpine  (pin, 22)
+  Dockerfile:4  Dockerfile FROM  24-alpine  (pin, 24)
+  package.json:5  package.json engines.node  >=22  (floor, 22)
+  package.json:8  package.json volta.node  22.11.0  (pin, 22)
+  releases: 22, 24
+  DRIFT

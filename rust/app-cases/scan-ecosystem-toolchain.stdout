@@ -1,0 +1,289 @@
+{
+  "schemaVersion": "offing.scan.v1",
+  "root": "[CWD]/tests/fixtures/toolchain",
+  "scannedAt": "[..]",
+  "findings": [
+    {
+      "id": "ruby.gem.json.yanked-2.17.1.1:slipway-site/Gemfile.lock:4",
+      "ruleId": "ruby.gem.json.yanked-2.17.1.1",
+      "title": "json 2.17.1.1 is yanked",
+      "summary": "slipway-site/Gemfile.lock resolves json 2.17.1.1. RubyGems lists json 2.17.1.1 as yanked: the version is not available for download or for other gems that depended on it. The version page also flags two known security vulnerabilities.",
+      "severity": "high",
+      "location": {
+        "path": "slipway-site/Gemfile.lock",
+        "line": 4
+      },
+      "replacement": "A published json release that is not yanked",
+      "migration": {
+        "constraints": [
+          "Keep the Gemfile requirement, Gemfile.lock resolved version, and gemspec constraint on a published json release.",
+          "Regenerate the lockfile after changing the requirement; do not keep a yanked version in the resolution."
+        ],
+        "steps": [
+          {
+            "id": "replace-json-version",
+            "title": "Move off the yanked version",
+            "instructions": "Change the Gemfile or gemspec constraint to a published json release and run `bundle update json` so Gemfile.lock resolves a version that is not yanked.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-json-surfaces",
+            "title": "Align the lockfile and gemspec",
+            "instructions": "Check every Gemfile.lock in the repository and the gemspec constraint so none resolves the yanked version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "bundle exec ruby -e 'require \"json\"; puts JSON::VERSION'",
+            "purpose": "Confirm the resolved json version."
+          },
+          {
+            "command": "bundle exec rake test",
+            "purpose": "Run the test suite with the replacement version."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "RubyGems: json 2.17.1.1 is yanked",
+          "url": "https://rubygems.org/gems/json/versions/2.17.1.1",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260915101212/https://rubygems.org/gems/json/versions/2.17.1.1",
+          "archivedAt": "2026-09-15"
+        }
+      ],
+      "usages": [],
+      "impact": {
+        "usageCount": 0,
+        "affectedFiles": 0,
+        "level": "none"
+      },
+      "detector": "ruby",
+      "confidence": "inferred-from-lock",
+      "effort": {
+        "lowHours": 1,
+        "likelyHours": 1.5,
+        "highHours": 3,
+        "affectedFiles": 2,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "2 affected files"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "ruby.runtime.eol-3.2:slipway-site/.ruby-version:1",
+      "ruleId": "ruby.runtime.eol-3.2",
+      "title": "Ruby 3.2 is end-of-life",
+      "summary": "slipway-site/.ruby-version pins Ruby 3.2.2. The Ruby maintenance branches page marks Ruby 3.2 as eol: normal maintenance ended on 2025-04-01 and the branch reached end-of-life on 2026-04-01.",
+      "severity": "high",
+      "location": {
+        "path": "slipway-site/.ruby-version",
+        "line": 1
+      },
+      "replacement": "Ruby 3.4 or later",
+      "deadline": "2026-04-01",
+      "migration": {
+        "constraints": [
+          "Keep .ruby-version, .tool-versions, the Gemfile ruby directive, Gemfile.lock RUBY VERSION, gemspec required_ruby_version, CI matrices, and container images on one supported Ruby branch.",
+          "Confirm gems with native extensions build on the target Ruby and reinstall bundled gems."
+        ],
+        "steps": [
+          {
+            "id": "update-ruby-declaration",
+            "title": "Raise the Ruby version",
+            "instructions": "Change the reported declaration from Ruby 3.2 to a supported release (see the replacement), using the project's existing version manager.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-ruby-surfaces",
+            "title": "Align other Ruby version surfaces",
+            "instructions": "Update CI setup-ruby versions, Dockerfile `ruby:` images, the Gemfile ruby directive, Gemfile.lock, and gemspec required_ruby_version so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "ruby --version",
+            "purpose": "Confirm the active runtime is the intended release."
+          },
+          {
+            "command": "bundle install",
+            "purpose": "Re-resolve and install gems on the new Ruby."
+          },
+          {
+            "command": "bundle exec rake test",
+            "purpose": "Run the test suite on the new Ruby."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Ruby maintenance branches",
+          "url": "https://www.ruby-lang.org/en/downloads/branches/",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261118045641/https://www.ruby-lang.org/en/downloads/branches/",
+          "archivedAt": "2026-11-18"
+        }
+      ],
+      "detector": "ruby",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "ruby.runtime.eol-3.2:slipway-site/Gemfile.lock:14",
+      "ruleId": "ruby.runtime.eol-3.2",
+      "title": "Ruby 3.2 is end-of-life",
+      "summary": "slipway-site/Gemfile.lock resolves Ruby 3.2.2p53. The Ruby maintenance branches page marks Ruby 3.2 as eol: normal maintenance ended on 2025-04-01 and the branch reached end-of-life on 2026-04-01.",
+      "severity": "high",
+      "location": {
+        "path": "slipway-site/Gemfile.lock",
+        "line": 14
+      },
+      "replacement": "Ruby 3.4 or later",
+      "deadline": "2026-04-01",
+      "migration": {
+        "constraints": [
+          "Keep .ruby-version, .tool-versions, the Gemfile ruby directive, Gemfile.lock RUBY VERSION, gemspec required_ruby_version, CI matrices, and container images on one supported Ruby branch.",
+          "Confirm gems with native extensions build on the target Ruby and reinstall bundled gems."
+        ],
+        "steps": [
+          {
+            "id": "update-ruby-declaration",
+            "title": "Raise the Ruby version",
+            "instructions": "Change the reported declaration from Ruby 3.2 to a supported release (see the replacement), using the project's existing version manager.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-ruby-surfaces",
+            "title": "Align other Ruby version surfaces",
+            "instructions": "Update CI setup-ruby versions, Dockerfile `ruby:` images, the Gemfile ruby directive, Gemfile.lock, and gemspec required_ruby_version so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "ruby --version",
+            "purpose": "Confirm the active runtime is the intended release."
+          },
+          {
+            "command": "bundle install",
+            "purpose": "Re-resolve and install gems on the new Ruby."
+          },
+          {
+            "command": "bundle exec rake test",
+            "purpose": "Run the test suite on the new Ruby."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Ruby maintenance branches",
+          "url": "https://www.ruby-lang.org/en/downloads/branches/",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261118045641/https://www.ruby-lang.org/en/downloads/branches/",
+          "archivedAt": "2026-11-18"
+        }
+      ],
+      "detector": "ruby",
+      "confidence": "inferred-from-lock",
+      "effort": {
+        "lowHours": 1,
+        "likelyHours": 1.5,
+        "highHours": 3,
+        "affectedFiles": 2,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "2 affected files"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    }
+  ],
+  "unclassified": {
+    "count": 0,
+    "references": []
+  },
+  "diagnostics": [],
+  "data": {
+    "source": "bundled",
+    "version": "0.3.4",
+    "createdAt": null,
+    "reviewedThrough": "2026-12-30",
+    [..],
+    "stale": false
+  },
+  "coverage": {
+    "ecosystems": [
+      "ruby"
+    ],
+    "filesRead": [
+      "slipway-site/_config.yml",
+      "slipway-site/.github/workflows/pages.yml",
+      "slipway-site/.ruby-version",
+      "slipway-site/Gemfile",
+      "slipway-site/Gemfile.lock",
+      "slipway-site/index.md"
+    ],
+    "unsupportedFiles": []
+  },
+  "asOf": "2026-12-30",
+  "identity": {
+    "commit": null,
+    "offingVersion": "0.1.9"
+  }
+}

@@ -1,0 +1,21 @@
+```mermaid
+gantt
+    title Offing support windows
+    dateFormat YYYY-MM-DD
+    axisFormat %Y-%m
+    todayMarker off
+
+    section github-actions
+    Unsupported actions/checkout Node.js 20 runtime :crit, milestone, bar0, 2026-09-23, 0d
+
+    section nodejs
+    Node.js 19 is end-of-life :crit, milestone, bar1, 2023-06-01, 0d
+    Node.js 18 is end-of-life :crit, milestone, bar2, 2025-04-30, 0d
+    Node.js 20 is end-of-life :crit, milestone, bar3, 2026-04-30, 0d
+
+    section npm
+    request is deprecated :crit, milestone, bar4, 2020-02-11, 0d
+
+    section today
+    today 2026-12-30 : milestone, marker, 2026-12-30, 0d
+```

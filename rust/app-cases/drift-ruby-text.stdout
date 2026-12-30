@@ -1,0 +1,6 @@
+ruby
+  .ruby-version:1  .ruby-version  3.3.4  (pin, 3.3)
+  Dockerfile:1  Dockerfile FROM  3.4.1-slim  (pin, 3.4)
+  Gemfile:3  Gemfile ruby  3.3.4  (pin, 3.3)
+  releases: 3.3, 3.4
+  DRIFT

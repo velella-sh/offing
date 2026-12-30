@@ -1,0 +1,2 @@
+Unsupported Offing baseline: [CWD]/base.json
+Next: Fix the file so it is valid JSON with schemaVersion "offing.baseline.v1", or omit --baseline.

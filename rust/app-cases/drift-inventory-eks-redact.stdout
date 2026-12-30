@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "offing.production-drift.v1",
+  "services": [
+    {
+      "service": "d9298a10d1b0",
+      "subject": "kubernetes",
+      "status": "unknown",
+      "code": null,
+      "running": "1.31",
+      "gap": null,
+      "evidence": [],
+      "inventory": {
+        "file": "tests/fixtures/prod-drift/eks/inventory.json",
+        "pointer": "/1/cluster/version",
+        "importer": "aws-eks"
+      },
+      "lifecycle": {
+        "status": "affected",
+        "rules": [
+          "kubernetes.amazon-eks.1-31"
+        ]
+      },
+      "reason": "No Terraform source declares a cluster with this name."
+    },
+    {
+      "service": "8d9001d32c6a",
+      "subject": "kubernetes",
+      "status": "behind",
+      "code": "1.31",
+      "running": "1.29",
+      "gap": {
+        "unit": "minor",
+        "distance": 2
+      },
+      "evidence": [
+        {
+          "path": "main.tf",
+          "line": 3,
+          "source": "Terraform version"
+        }
+      ],
+      "inventory": {
+        "file": "tests/fixtures/prod-drift/eks/inventory.json",
+        "pointer": "/0/cluster/version",
+        "importer": "aws-eks"
+      },
+      "lifecycle": {
+        "status": "affected",
+        "rules": [
+          "kubernetes.amazon-eks.1-30-and-older"
+        ]
+      }
+    }
+  ],
+  "unrecognized": []
+}

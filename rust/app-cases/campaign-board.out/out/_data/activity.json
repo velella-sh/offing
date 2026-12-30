@@ -1,0 +1,23 @@
+[
+  {
+    "id": "batch-1",
+    "label": "Batch 1",
+    "start": "[..]",
+    "end": "[..]",
+    "status": "completed"
+  },
+  {
+    "id": "batch-2",
+    "label": "Batch 2",
+    "start": "[..]",
+    "end": "[..]",
+    "status": "completed"
+  },
+  {
+    "id": "batch-3",
+    "label": "Batch 3",
+    "start": "[..]",
+    "end": null,
+    "status": "incomplete"
+  }
+]

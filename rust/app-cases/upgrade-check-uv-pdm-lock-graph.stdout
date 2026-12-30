@@ -1,0 +1,6 @@
+python@3.14: blocked (1 blockers, 1 warnings, 0 unknown)
+  1 blocker for python@3.14
+    twisted@24.3.0 (1 blocker)
+      twisted@24.3.0 · first supporting release: unknown
+uv.lock:7  twisted@24.3.0  twisted@24.3.0 resolves only for Python versions matching "python_full_version < '3.13'", which excludes Python 3.14.  [lockfile: resolution-markers: python_full_version < '3.13']
+pdm.lock:4  black@24.3.0  black@24.3.0 is in the dev group and its requires_python ">=3.9,<3.13" excludes Python 3.14.  [lockfile: requires_python: >=3.9,<3.13]

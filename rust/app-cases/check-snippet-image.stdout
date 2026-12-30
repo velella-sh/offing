@@ -1,0 +1,16 @@
+1 lifecycle finding in this snippet.
+
+HIGH Node.js image release lines 21 and older are end-of-life
+ID: container.node.eol-21-and-older:Dockerfile:1
+Rule: container.node.eol-21-and-older
+[..]
+
+Dockerfile uses node:16. These Node.js release lines no longer receive security or bug fixes, so images tagged with them are built on an unsupported runtime.
+
+Replacement: A node image on a supported release line, such as node:22
+Deadline: 2026-04-30
+
+Sources:
+- Node.js end-of-life releases: https://nodejs.org/en/about/eol
+- Node.js Release Working Group schedule: https://github.com/nodejs/Release/blob/main/schedule.json
+- Docker Official Image tags for node: https://github.com/docker-library/official-images/blob/master/library/node

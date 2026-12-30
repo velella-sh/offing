@@ -1,0 +1,26 @@
+{
+  "projects": [
+    "examples/demo"
+  ],
+  "seen": [
+    "examples/demo\ngithub-actions.checkout.node20:.github/workflows/ci.yml:9\n2026-09-23",
+    "examples/demo\nnodejs.runtime.eol-18:package.json:5\n2025-04-30",
+    "examples/demo\nnodejs.runtime.eol-19:package.json:5\n2023-06-01",
+    "examples/demo\nnodejs.runtime.eol-20:package.json:5\n2026-04-30",
+    "examples/demo\nnpm.package.request.deprecated:package.json:8\n2020-02-11"
+  ],
+  "summaries": {
+    "examples/demo": {
+      "score": 14,
+      "bySeverity": {
+        "info": 0,
+        "low": 0,
+        "medium": 3,
+        "high": 2,
+        "critical": 0
+      },
+      "nextDeadline": "2020-02-11"
+    }
+  },
+  "lastDigest": "[..]"
+}

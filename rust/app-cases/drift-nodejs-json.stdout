@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "offing.drift.v1",
+  "runtimes": [
+    {
+      "runtime": "nodejs",
+      "pins": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "line": 10,
+          "source": "actions/setup-node node-version",
+          "raw": "22",
+          "kind": "pin",
+          "release": "22"
+        },
+        {
+          "path": ".nvmrc",
+          "line": 1,
+          "source": ".nvmrc",
+          "raw": "22.11.0",
+          "kind": "pin",
+          "release": "22"
+        },
+        {
+          "path": "Dockerfile",
+          "line": 1,
+          "source": "Dockerfile FROM",
+          "raw": "22-alpine",
+          "kind": "pin",
+          "release": "22"
+        },
+        {
+          "path": "Dockerfile",
+          "line": 4,
+          "source": "Dockerfile FROM",
+          "raw": "24-alpine",
+          "kind": "pin",
+          "release": "24"
+        },
+        {
+          "path": "package.json",
+          "line": 5,
+          "source": "package.json engines.node",
+          "raw": ">=22",
+          "kind": "floor",
+          "release": "22"
+        },
+        {
+          "path": "package.json",
+          "line": 8,
+          "source": "package.json volta.node",
+          "raw": "22.11.0",
+          "kind": "pin",
+          "release": "22"
+        }
+      ],
+      "releases": [
+        "22",
+        "24"
+      ],
+      "floorConflicts": [],
+      "drifted": true
+    }
+  ]
+}

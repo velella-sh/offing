@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "offing.drift.v1",
+  "runtimes": [
+    {
+      "runtime": "ruby",
+      "pins": [
+        {
+          "path": ".ruby-version",
+          "line": 1,
+          "source": ".ruby-version",
+          "raw": "3.3.4",
+          "kind": "pin",
+          "release": "3.3"
+        },
+        {
+          "path": "Dockerfile",
+          "line": 1,
+          "source": "Dockerfile FROM",
+          "raw": "3.4.1-slim",
+          "kind": "pin",
+          "release": "3.4"
+        },
+        {
+          "path": "Gemfile",
+          "line": 3,
+          "source": "Gemfile ruby",
+          "raw": "3.3.4",
+          "kind": "pin",
+          "release": "3.3"
+        }
+      ],
+      "releases": [
+        "3.3",
+        "3.4"
+      ],
+      "floorConflicts": [],
+      "drifted": true
+    }
+  ]
+}

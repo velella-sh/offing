@@ -1,0 +1,425 @@
+{
+  "schema": "offing.plan.v1",
+  "waves": [
+    {
+      "index": 0,
+      "itemIds": [
+        "github-actions.upload-artifact.retired:.github/workflows/release.yml:9",
+        "github-actions.checkout.node20:.github/workflows/ci.yml:9",
+        "github-actions.setup-node.node20:.github/workflows/deploy.yml:9",
+        "npm.package.q.deprecated:packages/web/package.json:6",
+        "npm.package.uglify-es.deprecated:services/billing/package.json:6"
+      ]
+    },
+    {
+      "index": 1,
+      "itemIds": [
+        "npm.package.request.deprecated:packages/api/package.json:6"
+      ]
+    },
+    {
+      "index": 2,
+      "itemIds": [
+        "npm.package.abab.deprecated:packages/worker/package.json:7"
+      ]
+    },
+    {
+      "index": 3,
+      "itemIds": [
+        "npm.package.left-pad.deprecated:packages/api/package.json:7"
+      ]
+    },
+    {
+      "index": 4,
+      "itemIds": [
+        "npm.package.querystring.deprecated:packages/web/package.json:7"
+      ]
+    },
+    {
+      "index": 5,
+      "itemIds": [
+        "npm.package.tslint.deprecated:packages/worker/package.json:6"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "github-actions.checkout.node20:.github/workflows/ci.yml:9",
+      "findingId": "github-actions.checkout.node20:.github/workflows/ci.yml:9",
+      "title": "Unsupported actions/checkout Node.js 20 runtime",
+      "severity": "high",
+      "touches": [
+        ".github/workflows/ci.yml"
+      ],
+      "branch": "offing/github-actions.checkout.node20-github-a",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      },
+      "wave": 0
+    },
+    {
+      "id": "github-actions.setup-node.node20:.github/workflows/deploy.yml:9",
+      "findingId": "github-actions.setup-node.node20:.github/workflows/deploy.yml:9",
+      "title": "Unsupported actions/setup-node Node.js 20 runtime",
+      "severity": "high",
+      "touches": [
+        ".github/workflows/deploy.yml"
+      ],
+      "branch": "offing/github-actions.setup-node.node20-github-a",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      },
+      "wave": 0
+    },
+    {
+      "id": "github-actions.upload-artifact.retired:.github/workflows/release.yml:9",
+      "findingId": "github-actions.upload-artifact.retired:.github/workflows/release.yml:9",
+      "title": "Retired actions/upload-artifact release",
+      "severity": "critical",
+      "touches": [
+        ".github/workflows/release.yml"
+      ],
+      "branch": "offing/github-actions.upload-artifact.retired-github-a",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      },
+      "wave": 0
+    },
+    {
+      "id": "npm.package.abab.deprecated:packages/worker/package.json:7",
+      "findingId": "npm.package.abab.deprecated:packages/worker/package.json:7",
+      "title": "abab is deprecated",
+      "severity": "medium",
+      "touches": [
+        "package-lock.json",
+        "packages/worker/package.json"
+      ],
+      "branch": "offing/npm.package.abab.deprecated-npm.pack",
+      "effort": {
+        "lowHours": 1,
+        "likelyHours": 1.5,
+        "highHours": 3,
+        "affectedFiles": 2,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "2 affected files"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      },
+      "wave": 2
+    },
+    {
+      "id": "npm.package.left-pad.deprecated:packages/api/package.json:7",
+      "findingId": "npm.package.left-pad.deprecated:packages/api/package.json:7",
+      "title": "left-pad is deprecated",
+      "severity": "medium",
+      "touches": [
+        "package-lock.json",
+        "packages/api/package.json"
+      ],
+      "branch": "offing/npm.package.left-pad.deprecated-npm.pack",
+      "effort": {
+        "lowHours": 1,
+        "likelyHours": 1.5,
+        "highHours": 3,
+        "affectedFiles": 2,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "2 affected files"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      },
+      "wave": 3
+    },
+    {
+      "id": "npm.package.q.deprecated:packages/web/package.json:6",
+      "findingId": "npm.package.q.deprecated:packages/web/package.json:6",
+      "title": "q is deprecated",
+      "severity": "high",
+      "touches": [
+        "package-lock.json",
+        "packages/web/package.json"
+      ],
+      "branch": "offing/npm.package.q.deprecated-npm.pack",
+      "effort": {
+        "lowHours": 1,
+        "likelyHours": 1.5,
+        "highHours": 3,
+        "affectedFiles": 2,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "2 affected files"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      },
+      "wave": 0
+    },
+    {
+      "id": "npm.package.querystring.deprecated:packages/web/package.json:7",
+      "findingId": "npm.package.querystring.deprecated:packages/web/package.json:7",
+      "title": "querystring is deprecated",
+      "severity": "medium",
+      "touches": [
+        "package-lock.json",
+        "packages/web/package.json"
+      ],
+      "branch": "offing/npm.package.querystring.deprecated-npm.pack",
+      "effort": {
+        "lowHours": 1,
+        "likelyHours": 1.5,
+        "highHours": 3,
+        "affectedFiles": 2,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "2 affected files"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      },
+      "wave": 4
+    },
+    {
+      "id": "npm.package.request.deprecated:packages/api/package.json:6",
+      "findingId": "npm.package.request.deprecated:packages/api/package.json:6",
+      "title": "request is deprecated",
+      "severity": "high",
+      "touches": [
+        "package-lock.json",
+        "packages/api/package.json"
+      ],
+      "branch": "offing/npm.package.request.deprecated-npm.pack",
+      "effort": {
+        "lowHours": 1,
+        "likelyHours": 1.5,
+        "highHours": 3,
+        "affectedFiles": 2,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "2 affected files"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      },
+      "wave": 1
+    },
+    {
+      "id": "npm.package.tslint.deprecated:packages/worker/package.json:6",
+      "findingId": "npm.package.tslint.deprecated:packages/worker/package.json:6",
+      "title": "tslint is deprecated",
+      "severity": "medium",
+      "touches": [
+        "package-lock.json",
+        "packages/worker/package.json"
+      ],
+      "branch": "offing/npm.package.tslint.deprecated-npm.pack",
+      "effort": {
+        "lowHours": 1,
+        "likelyHours": 1.5,
+        "highHours": 3,
+        "affectedFiles": 2,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "2 affected files"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      },
+      "wave": 5
+    },
+    {
+      "id": "npm.package.uglify-es.deprecated:services/billing/package.json:6",
+      "findingId": "npm.package.uglify-es.deprecated:services/billing/package.json:6",
+      "title": "uglify-es is deprecated",
+      "severity": "medium",
+      "touches": [
+        "services/billing/package-lock.json",
+        "services/billing/package.json"
+      ],
+      "branch": "offing/npm.package.uglify-es.deprecated-npm.pack",
+      "effort": {
+        "lowHours": 1,
+        "likelyHours": 1.5,
+        "highHours": 3,
+        "affectedFiles": 2,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "2 affected files"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      },
+      "wave": 0
+    }
+  ],
+  "summary": {
+    "items": 10,
+    "waves": 6,
+    "bySeverity": {
+      "info": 0,
+      "low": 0,
+      "medium": 5,
+      "high": 4,
+      "critical": 1
+    }
+  }
+}

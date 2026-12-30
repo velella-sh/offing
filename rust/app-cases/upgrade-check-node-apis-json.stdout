@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "offing.upgrade.v1",
+  "target": {
+    "runtime": "nodejs",
+    "version": "24"
+  },
+  "verdict": "blocked",
+  "analyzers": [
+    "node-apis"
+  ],
+  "issues": [
+    {
+      "analyzer": "node-apis",
+      "level": "blocker",
+      "subject": "util.isString",
+      "path": "app.js",
+      "line": 4,
+      "reason": "Node.js removed util.isString() (DEP0045 to DEP0058 group, end-of-life since v23.0.0), so calls throw a TypeError.",
+      "evidence": {
+        "kind": "rule",
+        "value": "nodejs.symbol.util.isstring"
+      }
+    },
+    {
+      "analyzer": "node-apis",
+      "level": "warning",
+      "subject": "util.isArray",
+      "path": "app.js",
+      "line": 5,
+      "reason": "Node.js deprecates util.isArray() (DEP0044): documentation-only since v4.0.0, runtime warning since v22.0.0.",
+      "evidence": {
+        "kind": "rule",
+        "value": "nodejs.symbol.util.isarray"
+      }
+    }
+  ]
+}

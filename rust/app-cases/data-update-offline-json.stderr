@@ -1,0 +1,2 @@
+Cannot update data: Ebb is running in offline mode (EBB_OFFLINE=1). Network requests are disabled. Suggested next step: Unset EBB_OFFLINE or remove the --offline flag, or update from a local file using --from <bundle>.
+Next: Connect to the network and retry `offing data update`, or keep using the bundled data without updating.

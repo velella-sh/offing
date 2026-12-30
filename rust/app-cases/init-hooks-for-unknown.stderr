@@ -1,0 +1,2 @@
+--hooks-for needs a host: claude-code, cline, codex, copilot, cursor, devin, or gemini.
+Usage: offing init [agent] [--agents] [--hooks] [--personal] [--hooks-for <host>] [--list | --remove] [path] [--file AGENTS.md|CLAUDE.md] [--fail-on <severity>] [--yes] [--dry-run] [--agent-memory] [--clear-agent-memory]

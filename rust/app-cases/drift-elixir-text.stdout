@@ -1,0 +1,16 @@
+elixir
+  .elixir-version:1  .elixir-version  1.18.4-otp-28  (pin, 1.18)
+  .github/workflows/ci.yml:10  GitHub Actions erlef/setup-beam elixir-version  1.17.3  (pin, 1.17)
+  .tool-versions:1  .tool-versions  1.17.3-otp-27  (pin, 1.17)
+  Dockerfile:1  Dockerfile FROM  1.18.4-otp-28  (pin, 1.18)
+  mix.exs:8  mix.exs elixir  ~> 1.16  (floor, 1.16)
+  releases: 1.17, 1.18
+  DRIFT
+
+erlang
+  .elixir-version:1  .elixir-version  1.18.4-otp-28  (pin, 28)
+  .github/workflows/ci.yml:11  GitHub Actions erlef/setup-beam otp-version  27  (pin, 27)
+  .tool-versions:1  .tool-versions  1.17.3-otp-27  (pin, 27)
+  Dockerfile:1  Dockerfile FROM  1.18.4-otp-28  (pin, 28)
+  releases: 27, 28
+  DRIFT

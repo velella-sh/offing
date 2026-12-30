@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "offing.fix.v1",
+  "patches": [
+    {
+      "path": "input.py",
+      "diff": "--- a/input.py\n+++ b/input.py\n@@ -6,8 +6,8 @@\n class Example(unittest.TestCase):\n     def test_value(self):\n-        self.assertEquals(actual, expected)\n-        self.failUnless(flag)\n-\n-\n-parser = configparser.SafeConfigParser()\n-stream = io.OpenWrapper(path)\n+        self.assertEqual(actual, expected)\n+        self.assertTrue(flag)\n+\n+\n+parser = configparser.ConfigParser()\n+stream = io.open(path)",
+      "fixer": "python-renames"
+    }
+  ],
+  "refusals": []
+}

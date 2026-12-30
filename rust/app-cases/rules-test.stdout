@@ -1,0 +1,4 @@
+Passed npm.package.request.deprecated (@velella/ebb/registry/npm.json)
+  match: 1 observation
+    package.json:1 request is deprecated
+  clean: none

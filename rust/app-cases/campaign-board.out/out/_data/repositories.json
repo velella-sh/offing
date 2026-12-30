@@ -1,0 +1,38 @@
+[
+  {
+    "id": "daf1fd557573a133f1696ec86d88b254adb27112f3493f22fd103f4f350ecb0c",
+    "repository": "https://github.com/example/service",
+    "batch": 1,
+    "owners": "@example/platform",
+    "status": "merged",
+    "commit": "1111111111111111111111111111111111111111",
+    "deadline": null
+  },
+  {
+    "id": "69c8e7a777efb7f8004579c7a1359830564385f306208502d6e923f83af1347f",
+    "repository": "https://github.com/example/archive",
+    "batch": 2,
+    "owners": "@example/operations, @example/platform",
+    "status": "cancelled",
+    "commit": "2222222222222222222222222222222222222222",
+    "deadline": null
+  },
+  {
+    "id": "b233dfa281b449c51626592845ab86ea1a0a6e31fbd09efb2d1d651b219d078c",
+    "repository": "https://github.com/example/worker",
+    "batch": 3,
+    "owners": "@example/operations, Operations <review>",
+    "status": "review",
+    "commit": "3333333333333333333333333333333333333333",
+    "deadline": null
+  },
+  {
+    "id": "0bdca4917a1ceaac49a010aefcdd714744bbaee8e3fd9b25647e5f48dd295943",
+    "repository": "https://github.com/example/queued",
+    "batch": 4,
+    "owners": "Unassigned",
+    "status": "queued",
+    "commit": "4444444444444444444444444444444444444444",
+    "deadline": null
+  }
+]

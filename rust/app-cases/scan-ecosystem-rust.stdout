@@ -1,0 +1,613 @@
+{
+  "schemaVersion": "offing.scan.v1",
+  "root": "[CWD]/tests/fixtures/rust",
+  "scannedAt": "[..]",
+  "findings": [
+    {
+      "id": "rust.crate.ansi-term.unmaintained:positive/Cargo.toml:14",
+      "ruleId": "rust.crate.ansi-term.unmaintained",
+      "title": "ansi_term is no longer maintained",
+      "summary": "positive/Cargo.toml declares ansi_term 0.12 in dev-dependencies. The maintainer has advised that ansi_term is deprecated and will not receive any maintenance.",
+      "severity": "medium",
+      "location": {
+        "path": "positive/Cargo.toml",
+        "line": 14
+      },
+      "replacement": "A maintained terminal-styling crate (the advisory lists unvetted alternatives such as anstyle, nu-ansi-term, owo-colors, and console)",
+      "migration": {
+        "constraints": [
+          "Keep the same colors and styles in terminal output."
+        ],
+        "steps": [
+          {
+            "id": "replace-ansi-term",
+            "title": "Replace ansi_term",
+            "instructions": "Replace ansi_term with a maintained styling crate (the advisory lists anstyle, nu-ansi-term, owo-colors, and console as unvetted options) and update `Style`, `Colour`, and `ANSIString` uses.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "cargo build --all-targets && cargo test",
+            "purpose": "Build and test after the styling change."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "RustSec advisory RUSTSEC-2021-0139",
+          "url": "https://rustsec.org/advisories/RUSTSEC-2021-0139.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://raw.githubusercontent.com/RustSec/advisory-db/370cdc73f5332995b61e2dd281f170b41df44319/crates/ansi_term/RUSTSEC-2021-0139.md",
+          "archivedAt": "2023-09-06"
+        }
+      ],
+      "usages": [],
+      "impact": {
+        "usageCount": 0,
+        "affectedFiles": 0,
+        "level": "none"
+      },
+      "detector": "rust",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 1,
+        "likelyHours": 1.5,
+        "highHours": 3,
+        "affectedFiles": 2,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "2 affected files"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "rust.crate.atty.unmaintained:positive/Cargo.toml:11",
+      "ruleId": "rust.crate.atty.unmaintained",
+      "title": "atty is no longer maintained",
+      "summary": "positive/Cargo.toml declares atty 0.2.14 (as console) in dependencies. The maintainer of atty has published an official notice that the crate is no longer under development and that users should rely on the standard library's IsTerminal trait.",
+      "severity": "medium",
+      "location": {
+        "path": "positive/Cargo.toml",
+        "line": 11
+      },
+      "replacement": "std::io::IsTerminal (stable since Rust 1.70), or the is-terminal crate for older compilers",
+      "migration": {
+        "constraints": [
+          "Preserve how colored or interactive output is chosen when stdout or stderr is not a terminal."
+        ],
+        "steps": [
+          {
+            "id": "replace-atty",
+            "title": "Use std::io::IsTerminal",
+            "instructions": "Replace `atty::is(Stream::Stdout)` with `std::io::stdout().is_terminal()` (stable since Rust 1.70, `use std::io::IsTerminal`), or use the is-terminal crate on older compilers, and remove the atty dependency.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "cargo build --all-targets && cargo test",
+            "purpose": "Build and test after removing atty."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "RustSec advisory RUSTSEC-2024-0375",
+          "url": "https://rustsec.org/advisories/RUSTSEC-2024-0375.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://raw.githubusercontent.com/RustSec/advisory-db/cb905e6e405834bdff1eb1e20c9b10edb5403889/crates/atty/RUSTSEC-2024-0375.md",
+          "archivedAt": "2024-09-26"
+        }
+      ],
+      "usages": [],
+      "impact": {
+        "usageCount": 0,
+        "affectedFiles": 0,
+        "level": "none"
+      },
+      "detector": "rust",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 1,
+        "likelyHours": 1.5,
+        "highHours": 3,
+        "affectedFiles": 2,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "2 affected files"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "rust.crate.failure.unmaintained:positive/Cargo.toml:8",
+      "ruleId": "rust.crate.failure.unmaintained",
+      "title": "failure is no longer maintained",
+      "summary": "positive/Cargo.toml declares failure 0.1.8 in dependencies. The failure crate is officially end-of-life: its former maintainer marked it deprecated and announced there will be no further updates or maintenance.",
+      "severity": "medium",
+      "location": {
+        "path": "positive/Cargo.toml",
+        "line": 8
+      },
+      "replacement": "anyhow, eyre, fehler, or snafu",
+      "migration": {
+        "constraints": [
+          "Keep error types, `Display` output, and public error conversions stable for callers of this crate."
+        ],
+        "steps": [
+          {
+            "id": "replace-failure",
+            "title": "Replace failure",
+            "instructions": "Replace failure with anyhow for application errors or thiserror/snafu for library error types, and update `Fail` derives, `failure::Error`, and `format_err!` uses.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "cargo build --all-targets && cargo test",
+            "purpose": "Build and test after the error-handling change."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "RustSec advisory RUSTSEC-2020-0036",
+          "url": "https://rustsec.org/advisories/RUSTSEC-2020-0036.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://raw.githubusercontent.com/RustSec/advisory-db/e1a39a608578ce903f445978702bac79d09263d3/crates/failure/RUSTSEC-2020-0036.md",
+          "archivedAt": "2024-02-10"
+        },
+        {
+          "title": "failure maintainer deprecation notice",
+          "url": "https://github.com/rust-lang-nursery/failure/blob/135e2a3b9af422d9a9dc37ce7c69354c9b36e94b/README.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/rust-lang-nursery/failure/135e2a3b9af422d9a9dc37ce7c69354c9b36e94b/README.md",
+          "archivedAt": "2020-05-02"
+        }
+      ],
+      "usages": [],
+      "impact": {
+        "usageCount": 0,
+        "affectedFiles": 0,
+        "level": "none"
+      },
+      "detector": "rust",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 1,
+        "likelyHours": 1.5,
+        "highHours": 3,
+        "affectedFiles": 2,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "2 affected files"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "rust.crate.failure.unmaintained:positive/workspace/Cargo.toml:8",
+      "ruleId": "rust.crate.failure.unmaintained",
+      "title": "failure is no longer maintained",
+      "summary": "positive/workspace/Cargo.toml declares failure 0.1 in workspace. The failure crate is officially end-of-life: its former maintainer marked it deprecated and announced there will be no further updates or maintenance.",
+      "severity": "medium",
+      "location": {
+        "path": "positive/workspace/Cargo.toml",
+        "line": 8
+      },
+      "replacement": "anyhow, eyre, fehler, or snafu",
+      "migration": {
+        "constraints": [
+          "Keep error types, `Display` output, and public error conversions stable for callers of this crate."
+        ],
+        "steps": [
+          {
+            "id": "replace-failure",
+            "title": "Replace failure",
+            "instructions": "Replace failure with anyhow for application errors or thiserror/snafu for library error types, and update `Fail` derives, `failure::Error`, and `format_err!` uses.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "cargo build --all-targets && cargo test",
+            "purpose": "Build and test after the error-handling change."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "RustSec advisory RUSTSEC-2020-0036",
+          "url": "https://rustsec.org/advisories/RUSTSEC-2020-0036.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://raw.githubusercontent.com/RustSec/advisory-db/e1a39a608578ce903f445978702bac79d09263d3/crates/failure/RUSTSEC-2020-0036.md",
+          "archivedAt": "2024-02-10"
+        },
+        {
+          "title": "failure maintainer deprecation notice",
+          "url": "https://github.com/rust-lang-nursery/failure/blob/135e2a3b9af422d9a9dc37ce7c69354c9b36e94b/README.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/rust-lang-nursery/failure/135e2a3b9af422d9a9dc37ce7c69354c9b36e94b/README.md",
+          "archivedAt": "2020-05-02"
+        }
+      ],
+      "usages": [],
+      "impact": {
+        "usageCount": 0,
+        "affectedFiles": 0,
+        "level": "none"
+      },
+      "detector": "rust",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 1,
+        "likelyHours": 1.5,
+        "highHours": 3,
+        "affectedFiles": 2,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "2 affected files"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "rust.crate.tempdir.unmaintained:positive/Cargo.toml:9",
+      "ruleId": "rust.crate.tempdir.unmaintained",
+      "title": "tempdir is no longer maintained",
+      "summary": "positive/Cargo.toml declares tempdir 0.3 in dependencies. The tempdir crate has been deprecated and its functionality merged into tempfile.",
+      "severity": "medium",
+      "location": {
+        "path": "positive/Cargo.toml",
+        "line": 9
+      },
+      "replacement": "tempfile",
+      "migration": {
+        "constraints": [
+          "Keep temporary directories cleaned up on drop, as before."
+        ],
+        "steps": [
+          {
+            "id": "replace-tempdir",
+            "title": "Replace tempdir with tempfile",
+            "instructions": "Replace the tempdir dependency with tempfile and change `TempDir::new(prefix)` calls to `tempfile::tempdir()` or `tempfile::Builder`.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "cargo build --all-targets && cargo test",
+            "purpose": "Build and run the tests that create temporary directories."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "RustSec advisory RUSTSEC-2018-0017",
+          "url": "https://rustsec.org/advisories/RUSTSEC-2018-0017.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://raw.githubusercontent.com/RustSec/advisory-db/ac125ee29a3b934fc00f52bf56031dc837e9384d/crates/tempdir/RUSTSEC-2018-0017.md",
+          "archivedAt": "2020-10-02"
+        },
+        {
+          "title": "tempdir maintainer deprecation and migration notice",
+          "url": "https://github.com/rust-lang-deprecated/tempdir/blob/403f918d9f3708ca144c727d20d2c1f8738767fc/README.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/rust-lang-deprecated/tempdir/403f918d9f3708ca144c727d20d2c1f8738767fc/README.md",
+          "archivedAt": "2018-04-25"
+        }
+      ],
+      "usages": [],
+      "impact": {
+        "usageCount": 0,
+        "affectedFiles": 0,
+        "level": "none"
+      },
+      "detector": "rust",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 1,
+        "likelyHours": 1.5,
+        "highHours": 3,
+        "affectedFiles": 2,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "2 affected files"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "rust.toolchain.end-of-support-1.98-and-older:positive/legacy/rust-toolchain:1",
+      "ruleId": "rust.toolchain.end-of-support-1.98-and-older",
+      "title": "Rust 1.98 and older are no longer supported",
+      "summary": "positive/legacy/rust-toolchain pins Rust 1.65.0. The Rust project only provides support and security updates for the most recent stable release, so a release line is unsupported once the next stable release ships. Rust 1.99 was released on 2026-10-01.",
+      "severity": "medium",
+      "location": {
+        "path": "positive/legacy/rust-toolchain",
+        "line": 1
+      },
+      "replacement": "The latest stable Rust release",
+      "deadline": "2026-10-01",
+      "migration": {
+        "constraints": [
+          "Keep the toolchain in rust-toolchain(.toml), CI (for example dtolnay/rust-toolchain or rustup), and container images on one supported release.",
+          "Check the project's MSRV (`rust-version`) separately: raising the toolchain does not require raising it."
+        ],
+        "steps": [
+          {
+            "id": "update-toolchain-pin",
+            "title": "Raise the pinned toolchain",
+            "instructions": "Change the reported channel in rust-toolchain(.toml) to the latest stable release, or to `stable`, so the project follows supported releases.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-toolchain-surfaces",
+            "title": "Align other toolchain surfaces",
+            "instructions": "Update CI toolchain setup and Dockerfile `rust:` images so they match the new release.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "rustc --version",
+            "purpose": "Confirm the active toolchain is the intended release."
+          },
+          {
+            "command": "cargo build --all-targets && cargo test",
+            "purpose": "Build and test every target on the new toolchain."
+          },
+          {
+            "command": "cargo clippy --all-targets",
+            "purpose": "Review the lints the newer toolchain reports."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Rust security policy",
+          "url": "https://www.rust-lang.org/policies/security",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261113152656/https://rust-lang.org/policies/security/",
+          "archivedAt": "2026-11-13"
+        },
+        {
+          "title": "Rust release notes (release dates)",
+          "url": "https://github.com/rust-lang/rust/blob/master/RELEASES.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20251103114547/https://github.com/rust-lang/rust/blob/master/RELEASES.md",
+          "archivedAt": "2025-11-03"
+        }
+      ],
+      "detector": "rust",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "rust.toolchain.end-of-support-1.98-and-older:positive/rust-toolchain.toml:2",
+      "ruleId": "rust.toolchain.end-of-support-1.98-and-older",
+      "title": "Rust 1.98 and older are no longer supported",
+      "summary": "positive/rust-toolchain.toml pins Rust 1.70.0. The Rust project only provides support and security updates for the most recent stable release, so a release line is unsupported once the next stable release ships. Rust 1.99 was released on 2026-10-01.",
+      "severity": "medium",
+      "location": {
+        "path": "positive/rust-toolchain.toml",
+        "line": 2
+      },
+      "replacement": "The latest stable Rust release",
+      "deadline": "2026-10-01",
+      "migration": {
+        "constraints": [
+          "Keep the toolchain in rust-toolchain(.toml), CI (for example dtolnay/rust-toolchain or rustup), and container images on one supported release.",
+          "Check the project's MSRV (`rust-version`) separately: raising the toolchain does not require raising it."
+        ],
+        "steps": [
+          {
+            "id": "update-toolchain-pin",
+            "title": "Raise the pinned toolchain",
+            "instructions": "Change the reported channel in rust-toolchain(.toml) to the latest stable release, or to `stable`, so the project follows supported releases.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-toolchain-surfaces",
+            "title": "Align other toolchain surfaces",
+            "instructions": "Update CI toolchain setup and Dockerfile `rust:` images so they match the new release.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "rustc --version",
+            "purpose": "Confirm the active toolchain is the intended release."
+          },
+          {
+            "command": "cargo build --all-targets && cargo test",
+            "purpose": "Build and test every target on the new toolchain."
+          },
+          {
+            "command": "cargo clippy --all-targets",
+            "purpose": "Review the lints the newer toolchain reports."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Rust security policy",
+          "url": "https://www.rust-lang.org/policies/security",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261113152656/https://rust-lang.org/policies/security/",
+          "archivedAt": "2026-11-13"
+        },
+        {
+          "title": "Rust release notes (release dates)",
+          "url": "https://github.com/rust-lang/rust/blob/master/RELEASES.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20251103114547/https://github.com/rust-lang/rust/blob/master/RELEASES.md",
+          "archivedAt": "2025-11-03"
+        }
+      ],
+      "detector": "rust",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    }
+  ],
+  "unclassified": {
+    "count": 0,
+    "references": []
+  },
+  "diagnostics": [],
+  "data": {
+    "source": "bundled",
+    "version": "0.3.4",
+    "createdAt": null,
+    "reviewedThrough": "2026-12-30",
+    [..],
+    "stale": false
+  },
+  "coverage": {
+    "ecosystems": [
+      "rust"
+    ],
+    "filesRead": [
+      "malformed/Cargo.lock",
+      "malformed/Cargo.toml",
+      "malformed/rust-toolchain.toml",
+      "negative/Cargo.lock",
+      "negative/Cargo.toml",
+      "negative/rust-toolchain.toml",
+      "positive/Cargo.lock",
+      "positive/Cargo.toml",
+      "positive/legacy/rust-toolchain",
+      "positive/rust-toolchain.toml",
+      "positive/workspace/Cargo.toml",
+      "README.md",
+      "zero/Cargo.toml",
+      "zero/rust-toolchain.toml"
+    ],
+    "unsupportedFiles": []
+  },
+  "asOf": "2026-12-30",
+  "identity": {
+    "commit": null,
+    "offingVersion": "0.1.9"
+  }
+}

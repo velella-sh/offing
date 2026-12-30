@@ -1,0 +1,7 @@
+examples/inventory/aws-eks.json
+  example-shop  1.29.9  affected  kubernetes.amazon-eks.1-30-and-older  /0/cluster/version
+  example-shop/workers  2  affected  container.host-amazon-linux.eol-2-and-older  /1/nodegroup/amiType
+  example-shop/workers  1.29.9  affected  kubernetes.amazon-eks.1-30-and-older  /1/nodegroup/version
+  example-shop-staging  1.34.2  affected  kubernetes.amazon-eks.1-34  /2/cluster/version
+  example-shop-staging/workers  2023  affected  container.host-amazon-linux.eol-2023  /3/nodegroup/amiType
+  example-shop-staging/workers  1.34.2  affected  kubernetes.amazon-eks.1-34  /3/nodegroup/version

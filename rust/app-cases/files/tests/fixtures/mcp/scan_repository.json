@@ -1,0 +1,172 @@
+{
+  "request": {
+    "name": "scan_repository",
+    "arguments": {
+      "repository_path": "<repository>"
+    }
+  },
+  "response": {
+    "schemaVersion": "offing.scan.v1",
+    "root": "<repository>",
+    "scannedAt": "<timestamp>",
+    "findings": [
+      {
+        "id": "nodejs.runtime.eol-20:.github/workflows/ci.yml:7",
+        "ruleId": "nodejs.runtime.eol-20",
+        "title": "Node.js 20 is end-of-life",
+        "summary": ".github/workflows/ci.yml installs Node.js 20 with actions/setup-node. Node.js 20 no longer receives security or bug fixes.",
+        "severity": "high",
+        "location": {
+          "path": ".github/workflows/ci.yml",
+          "line": 7
+        },
+        "replacement": "Node.js 22 LTS or later",
+        "deadline": "2026-04-30",
+        "migration": {
+          "constraints": [
+            "Keep package metadata, local version files, CI matrices, and deployment runtimes on a mutually compatible Node.js release.",
+            "Confirm native modules and production dependencies support the target Node.js major."
+          ],
+          "steps": [
+            {
+              "id": "update-runtime-declaration",
+              "title": "Update the Node.js declaration",
+              "instructions": "Raise the reported engines or pinned runtime declaration to Node.js 22 LTS or later.",
+              "targets": "declaration"
+            },
+            {
+              "id": "align-runtime-surfaces",
+              "title": "Align runtime surfaces",
+              "instructions": "Update matching local version files, CI matrices, container images, and deployment configuration.",
+              "targets": "all"
+            }
+          ],
+          "verification": [
+            {
+              "command": "node --version",
+              "purpose": "Confirm the active Node.js runtime is supported."
+            },
+            {
+              "command": "npm run test --if-present",
+              "purpose": "Run the repository test suite on the target runtime when defined."
+            },
+            {
+              "command": "npm run build --if-present",
+              "purpose": "Verify the project builds on the target runtime."
+            }
+          ]
+        },
+        "sources": [
+          {
+            "title": "Node.js Release Working Group schedule",
+            "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+            "accessedAt": "2026-12-13",
+            "archiveUrl": "https://web.archive.org/web/20261031163015/https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+            "archivedAt": "2026-10-31",
+            "pointer": "/v20/end"
+          }
+        ],
+        "detector": "github-actions",
+        "confidence": "exact",
+        "effort": {
+          "lowHours": 0.5,
+          "likelyHours": 1,
+          "highHours": 2.5,
+          "affectedFiles": 1,
+          "reasons": [
+            {
+              "factor": "affected-files",
+              "detail": "1 affected file"
+            },
+            {
+              "factor": "breaking-apis",
+              "detail": "0 breaking APIs at 0 call sites"
+            },
+            {
+              "factor": "codemod",
+              "detail": "a codemod covers this rule and may still refuse a site"
+            },
+            {
+              "factor": "receipts",
+              "detail": "0 published receipts for this rule; 5 are needed"
+            }
+          ],
+          "methodUrl": "https://velella.sh/offing/EFFORT/"
+        }
+      }
+    ],
+    "unclassified": {
+      "count": 0,
+      "references": []
+    },
+    "diagnostics": [],
+    "data": "<data: ageDays, createdAt, reviewedThrough, source, stale, version>",
+    "coverage": {
+      "ecosystems": [
+        "github-actions",
+        "npm"
+      ],
+      "filesRead": [
+        ".github/workflows/ci.yml",
+        "composer.json",
+        "composer.lock",
+        "Dockerfile",
+        "package.json",
+        "sbom.json",
+        "src/index.js"
+      ],
+      "unsupportedFiles": []
+    },
+    "identity": {
+      "commit": null,
+      "offingVersion": "0.1.9"
+    },
+    "more": {
+      "truncated": true,
+      "hint": "Call list_deprecations on the same repository_path to see the findings more compactly, then explain_deprecation with one id. The full document: offing scan <path> --json.",
+      "omitted": [
+        {
+          "path": "findings",
+          "shown": 1,
+          "total": 2
+        },
+        {
+          "path": "findings[].migration.constraints",
+          "shown": 2,
+          "total": 3
+        },
+        {
+          "path": "findings[].migration.steps",
+          "shown": 2,
+          "total": 5
+        },
+        {
+          "path": "findings[].migration.verification",
+          "shown": 3,
+          "total": 5
+        },
+        {
+          "path": "findings[].sources",
+          "shown": 1,
+          "total": 2
+        },
+        {
+          "path": "findings[].effort.reasons",
+          "shown": 4,
+          "total": 8
+        },
+        {
+          "path": "findings[].usages",
+          "shown": 0,
+          "total": 1
+        },
+        {
+          "path": "findings[].advisoryIds",
+          "shown": 0,
+          "total": 1
+        }
+      ],
+      "estimatedTokens": 1675
+    }
+  }
+}

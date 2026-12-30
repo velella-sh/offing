@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "offing.release-gate.v1",
+  "asOf": "2026-12-30",
+  "supportUntil": "2027-01-29",
+  "noData": "warn",
+  "decisions": [
+    {
+      "input": {
+        "kind": "path",
+        "target": "examples/forecast/node-before"
+      },
+      "verdict": "block",
+      "reasons": [
+        {
+          "component": "pkg:github/nodejs/node",
+          "location": {
+            "path": ".nvmrc",
+            "line": 1
+          },
+          "code": "lifecycle",
+          "outcome": "block",
+          "ruleId": "nodejs.runtime.eol-20",
+          "deadline": "2026-04-30",
+          "daysLeft": -244,
+          "sources": [
+            "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+          ]
+        }
+      ]
+    }
+  ]
+}

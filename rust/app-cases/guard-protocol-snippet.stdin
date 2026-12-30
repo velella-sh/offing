@@ -1,0 +1,1 @@
+{"schemaVersion":"offing.agent-guard.request.v1","snippet":{"path":"package.json","content":"{\"dependencies\":{\"request\":\"2.88.2\"}}"},"context":{"failOn":"medium"}}

@@ -1,0 +1,5 @@
+python@3.14: blocked (1 blockers, 0 warnings, 0 unknown)
+  1 blocker for python@3.14
+    numpy@1.24.0 (1 blocker)
+      numpy@1.24.0 · first supporting release: 1.13.0
+poetry.lock:6  numpy@1.24.0  numpy@1.24.0 declares python-versions ">=3.8,<3.12", which excludes Python 3.14.  [lockfile: python-versions: >=3.8,<3.12]

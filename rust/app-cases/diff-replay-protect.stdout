@@ -1,0 +1,282 @@
+{
+  "schemaVersion": "offing.policy-replay.v1",
+  "timeBasis": "current-policy-on-historical-code",
+  "replayBenchmark": {
+    "provenance": {
+      "selection": {
+        "kind": "local",
+        "tip": "a9d24072bbc3190130caf84867afe3ea4bafb07e",
+        "last": 100
+      },
+      "evaluatedAt": "[..]",
+      "engineVersion": "0.1.9",
+      "ebbDataVersion": "0.3.4",
+      "scanConfigDigest": "34e28a9413014927376189e18e1d6768570aaf62c8df1e57cc5a86f631cee6a8",
+      "baselineDigest": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "policyDigest": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+    },
+    "counts": {
+      "evaluated": 1,
+      "unknown": 1,
+      "excluded": 0,
+      "noData": 0,
+      "unsupported": 0,
+      "errors": 0,
+      "pending": 0,
+      "policies": [
+        {
+          "policy": {
+            "id": "observe",
+            "mode": "observe"
+          },
+          "blocked": 0
+        },
+        {
+          "policy": {
+            "id": "protect-medium",
+            "mode": "protect",
+            "threshold": "medium"
+          },
+          "blocked": 1
+        },
+        {
+          "policy": {
+            "id": "protect-high",
+            "mode": "protect",
+            "threshold": "high"
+          },
+          "blocked": 1
+        },
+        {
+          "policy": {
+            "id": "enforce",
+            "mode": "enforce"
+          },
+          "blocked": 1
+        }
+      ]
+    },
+    "timing": {
+      "scanned": 1,
+      "cacheHits": 0,
+      [..],
+      [..],
+      "runner": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v24.24.0"
+      }
+    },
+    "stopReason": "complete"
+  },
+  "findings": {
+    "introduced": 4,
+    "existing": 1,
+    "repeated": 0,
+    "fixable": 3,
+    "resolved": 1
+  },
+  "samples": [
+    {
+      "state": "evaluated",
+      "sample": {
+        "id": "a9d24072bbc3190130caf84867afe3ea4bafb07e",
+        "unit": {
+          "kind": "commit",
+          "head": "a9d24072bbc3190130caf84867afe3ea4bafb07e"
+        },
+        "state": "ready",
+        "revisions": {
+          "base": "2ba7f483aca230c9fb338e94eedcf4653ecdd13a",
+          "head": "a9d24072bbc3190130caf84867afe3ea4bafb07e"
+        }
+      },
+      "decisions": [
+        {
+          "policy": {
+            "id": "observe",
+            "mode": "observe"
+          },
+          "decision": {
+            "schemaVersion": "offing.ci-decision.v1",
+            "policy": {
+              "id": "observe",
+              "mode": "observe"
+            },
+            "status": "report-only",
+            "exitCode": 0,
+            "reason": "observe-policy",
+            "context": {
+              "scope": {
+                "base": "2ba7f483aca230c9fb338e94eedcf4653ecdd13a",
+                "head": "a9d24072bbc3190130caf84867afe3ea4bafb07e"
+              },
+              "provenance": {
+                "evaluatedAt": "[..]",
+                "engineVersion": "0.1.9",
+                "ebbDataVersion": "0.3.4"
+              }
+            },
+            "findings": {
+              "introduced": [
+                "a992a99e6b787638a6d1b5eba8d1f4f726cc2ae00d77ceae1d056ecb33eb6295",
+                "d2908e508820c4bf10321d6f585643336ef4d024ddecf2615b7fb0af2dc61075",
+                "375658f1a782b481ec36ae095f8c0fbb148f3c28aa3d033af04c2fe986272f7e",
+                "2baf39c6a574b713db9e58a868c86069fb69f7bd1817381e4bdae5aa057ab3ff"
+              ],
+              "existing": [
+                "ba06316ea55623b0eb5a5ea312ced581a8e04ea159ededdfc8ba4479835efe90"
+              ],
+              "resolved": [
+                "4e899307c6bd17611da5a4f500be955c2cdd24b29e8ace7a73f786f3b4be87b0"
+              ]
+            }
+          }
+        },
+        {
+          "policy": {
+            "id": "protect-medium",
+            "mode": "protect",
+            "threshold": "medium"
+          },
+          "decision": {
+            "schemaVersion": "offing.ci-decision.v1",
+            "policy": {
+              "id": "protect-medium",
+              "mode": "protect",
+              "threshold": "medium"
+            },
+            "status": "policy-fail",
+            "exitCode": 1,
+            "reason": "qualifying-new-finding",
+            "context": {
+              "scope": {
+                "base": "2ba7f483aca230c9fb338e94eedcf4653ecdd13a",
+                "head": "a9d24072bbc3190130caf84867afe3ea4bafb07e"
+              },
+              "provenance": {
+                "evaluatedAt": "[..]",
+                "engineVersion": "0.1.9",
+                "ebbDataVersion": "0.3.4"
+              }
+            },
+            "findings": {
+              "introduced": [
+                "a992a99e6b787638a6d1b5eba8d1f4f726cc2ae00d77ceae1d056ecb33eb6295",
+                "d2908e508820c4bf10321d6f585643336ef4d024ddecf2615b7fb0af2dc61075",
+                "375658f1a782b481ec36ae095f8c0fbb148f3c28aa3d033af04c2fe986272f7e",
+                "2baf39c6a574b713db9e58a868c86069fb69f7bd1817381e4bdae5aa057ab3ff"
+              ],
+              "existing": [
+                "ba06316ea55623b0eb5a5ea312ced581a8e04ea159ededdfc8ba4479835efe90"
+              ],
+              "resolved": [
+                "4e899307c6bd17611da5a4f500be955c2cdd24b29e8ace7a73f786f3b4be87b0"
+              ]
+            }
+          }
+        },
+        {
+          "policy": {
+            "id": "protect-high",
+            "mode": "protect",
+            "threshold": "high"
+          },
+          "decision": {
+            "schemaVersion": "offing.ci-decision.v1",
+            "policy": {
+              "id": "protect-high",
+              "mode": "protect",
+              "threshold": "high"
+            },
+            "status": "policy-fail",
+            "exitCode": 1,
+            "reason": "qualifying-new-finding",
+            "context": {
+              "scope": {
+                "base": "2ba7f483aca230c9fb338e94eedcf4653ecdd13a",
+                "head": "a9d24072bbc3190130caf84867afe3ea4bafb07e"
+              },
+              "provenance": {
+                "evaluatedAt": "[..]",
+                "engineVersion": "0.1.9",
+                "ebbDataVersion": "0.3.4"
+              }
+            },
+            "findings": {
+              "introduced": [
+                "a992a99e6b787638a6d1b5eba8d1f4f726cc2ae00d77ceae1d056ecb33eb6295",
+                "d2908e508820c4bf10321d6f585643336ef4d024ddecf2615b7fb0af2dc61075",
+                "375658f1a782b481ec36ae095f8c0fbb148f3c28aa3d033af04c2fe986272f7e",
+                "2baf39c6a574b713db9e58a868c86069fb69f7bd1817381e4bdae5aa057ab3ff"
+              ],
+              "existing": [
+                "ba06316ea55623b0eb5a5ea312ced581a8e04ea159ededdfc8ba4479835efe90"
+              ],
+              "resolved": [
+                "4e899307c6bd17611da5a4f500be955c2cdd24b29e8ace7a73f786f3b4be87b0"
+              ]
+            }
+          }
+        },
+        {
+          "policy": {
+            "id": "enforce",
+            "mode": "enforce"
+          },
+          "decision": {
+            "schemaVersion": "offing.ci-decision.v1",
+            "policy": {
+              "id": "enforce",
+              "mode": "enforce"
+            },
+            "status": "policy-fail",
+            "exitCode": 1,
+            "reason": "enforce-violation",
+            "context": {
+              "scope": {
+                "base": "2ba7f483aca230c9fb338e94eedcf4653ecdd13a",
+                "head": "a9d24072bbc3190130caf84867afe3ea4bafb07e"
+              },
+              "provenance": {
+                "evaluatedAt": "[..]",
+                "engineVersion": "0.1.9",
+                "ebbDataVersion": "0.3.4"
+              }
+            },
+            "findings": {
+              "introduced": [
+                "a992a99e6b787638a6d1b5eba8d1f4f726cc2ae00d77ceae1d056ecb33eb6295",
+                "d2908e508820c4bf10321d6f585643336ef4d024ddecf2615b7fb0af2dc61075",
+                "375658f1a782b481ec36ae095f8c0fbb148f3c28aa3d033af04c2fe986272f7e",
+                "2baf39c6a574b713db9e58a868c86069fb69f7bd1817381e4bdae5aa057ab3ff"
+              ],
+              "existing": [
+                "ba06316ea55623b0eb5a5ea312ced581a8e04ea159ededdfc8ba4479835efe90"
+              ],
+              "resolved": [
+                "4e899307c6bd17611da5a4f500be955c2cdd24b29e8ace7a73f786f3b4be87b0"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "state": "unknown",
+      "sample": {
+        "id": "2ba7f483aca230c9fb338e94eedcf4653ecdd13a",
+        "unit": {
+          "kind": "commit",
+          "head": "2ba7f483aca230c9fb338e94eedcf4653ecdd13a"
+        },
+        "state": "unknown",
+        "reason": "root-commit"
+      }
+    }
+  ],
+  "suggestion": {
+    "mode": "observe",
+    "reason": "Review incomplete coverage before enabling a blocking policy."
+  }
+}

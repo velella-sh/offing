@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "offing.fix.v1",
+  "patches": [
+    {
+      "path": "input.py",
+      "diff": "--- a/input.py\n+++ b/input.py\n@@ -1,4 +1,4 @@\n-from datetime import datetime\n-\n-started = datetime.utcnow()\n-elapsed = datetime.utcfromtimestamp(1735689600)\n+from datetime import datetime, timezone\n+\n+started = datetime.now(timezone.utc).replace(tzinfo=None)\n+elapsed = datetime.fromtimestamp(1735689600, timezone.utc).replace(tzinfo=None)",
+      "fixer": "python-utcnow"
+    }
+  ],
+  "refusals": []
+}

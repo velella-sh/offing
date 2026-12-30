@@ -1,0 +1,170 @@
+{
+  "schemaVersion": "offing.inventory.v1",
+  "results": [
+    {
+      "item": {
+        "importer": "gcp",
+        "file": "examples/inventory/gke-clusters.json",
+        "pointer": "/0/currentMasterVersion",
+        "resource": "storefront",
+        "purl": "pkg:generic/google-gke",
+        "version": "1.29.7-gke.1000"
+      },
+      "check": {
+        "schemaVersion": "offing.check.v1",
+        "purl": "pkg:generic/google-gke",
+        "version": "1.29.7-gke.1000",
+        "status": "affected",
+        "findings": [
+          {
+            "ruleId": "kubernetes.google-gke.1.29-and-older",
+            "ecosystem": "kubernetes",
+            "event": "end-of-life",
+            "severity": "high",
+            "title": "GKE 1.29 and earlier clusters are no longer supported",
+            "summary": "The GKE release schedule states that GKE 1.29 and earlier have reached end of support and are no longer supported.",
+            "replacement": "GKE 1.35 or later",
+            "deadline": "2026-01-25",
+            "affectedVersions": "vers:semver/<1.30.0",
+            "sources": [
+              {
+                "title": "GKE versioning and support",
+                "url": "https://cloud.google.com/kubernetes-engine/versioning",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://web.archive.org/web/20251122025054/https://cloud.google.com/kubernetes-engine/versioning",
+                "archivedAt": "2025-11-22"
+              },
+              {
+                "title": "GKE release schedule",
+                "url": "https://cloud.google.com/kubernetes-engine/docs/release-schedule",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://web.archive.org/web/20250714090300/https://cloud.google.com/kubernetes-engine/docs/release-schedule",
+                "archivedAt": "2025-07-14"
+              }
+            ],
+            "migration": {
+              "constraints": [
+                "GKE upgrades one minor version at a time and may auto-upgrade a cluster whose version reaches end of support.",
+                "Only a cluster in the Extended channel keeps receiving security patches past the end of standard support.",
+                "Node pools and the control plane must be on compatible versions, so raise both in the same change."
+              ],
+              "steps": [
+                {
+                  "id": "raise-cluster-version",
+                  "title": "Raise the control-plane version",
+                  "instructions": "Raise the cluster's Kubernetes version to a supported release, or let its release channel do it.",
+                  "targets": "declaration"
+                },
+                {
+                  "id": "raise-node-pools",
+                  "title": "Raise the node pools",
+                  "instructions": "Raise every node pool to a compatible version, or let the release channel manage it.",
+                  "targets": "all"
+                },
+                {
+                  "id": "review-removed-apis",
+                  "title": "Remove APIs the new version deleted",
+                  "instructions": "Read the Kubernetes deprecation guide for every minor version crossed and replace removed API versions before applying.",
+                  "targets": "all"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "kubectl version",
+                  "purpose": "Confirm the API server and kubectl agree on the new version."
+                },
+                {
+                  "command": "kubectl get nodes -o wide",
+                  "purpose": "Confirm every node runs a compatible version."
+                }
+              ]
+            }
+          }
+        ],
+        "severity": "high",
+        "message": "pkg:generic/google-gke@1.29.7-gke.1000: GKE 1.29 and earlier clusters are no longer supported. The GKE release schedule states that GKE 1.29 and earlier have reached end of support and are no longer supported. Replacement: GKE 1.35 or later."
+      }
+    },
+    {
+      "item": {
+        "importer": "gcp",
+        "file": "examples/inventory/gke-clusters.json",
+        "pointer": "/1/currentMasterVersion",
+        "resource": "internal-tools",
+        "purl": "pkg:generic/google-gke",
+        "version": "1.35.1-gke.100"
+      },
+      "check": {
+        "schemaVersion": "offing.check.v1",
+        "purl": "pkg:generic/google-gke",
+        "version": "1.35.1-gke.100",
+        "status": "affected",
+        "findings": [
+          {
+            "ruleId": "kubernetes.managed.google-gke.1.35.0.standard",
+            "ecosystem": "kubernetes",
+            "event": "scheduled-end-of-life",
+            "severity": "low",
+            "title": "Google Kubernetes Engine 1.35 reaches the end of standard support",
+            "summary": "Google Kubernetes Engine lists 2027-04-11 as the standard support boundary for 1.35.",
+            "replacement": "Plan an upgrade to Google Kubernetes Engine 1.37.",
+            "deadline": "2027-04-11",
+            "affectedVersions": "vers:semver/>=1.35.0|<1.36.0",
+            "sources": [
+              {
+                "title": "Google Kubernetes Engine calendar, 1.35: standard support",
+                "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+                "accessedAt": "2026-12-21",
+                "archivedAt": "2026-12-09",
+                "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/66a37d0bc3f5c02d9225128226531ebff5e80777/importer-evidence/reverify/2026-12-09/e23962b4bc64fca3b3311f9ea6146ca8af12fe6268f993cd01dd33131547c5f2.snapshot"
+              }
+            ]
+          }
+        ],
+        "severity": "low",
+        "message": "pkg:generic/google-gke@1.35.1-gke.100: Google Kubernetes Engine 1.35 reaches the end of standard support. Google Kubernetes Engine lists 2027-04-11 as the standard support boundary for 1.35. Replacement: Plan an upgrade to Google Kubernetes Engine 1.37.."
+      }
+    },
+    {
+      "item": {
+        "importer": "gcp",
+        "file": "examples/inventory/gke-clusters.json",
+        "pointer": "/1/currentNodeVersion",
+        "resource": "internal-tools",
+        "purl": "pkg:generic/google-gke",
+        "version": "1.34.2-gke.100"
+      },
+      "check": {
+        "schemaVersion": "offing.check.v1",
+        "purl": "pkg:generic/google-gke",
+        "version": "1.34.2-gke.100",
+        "status": "affected",
+        "findings": [
+          {
+            "ruleId": "kubernetes.managed.google-gke.1.34.0.standard",
+            "ecosystem": "kubernetes",
+            "event": "scheduled-end-of-life",
+            "severity": "low",
+            "title": "Google Kubernetes Engine 1.34 reaches the end of standard support",
+            "summary": "Google Kubernetes Engine lists 2027-01-25 as the standard support boundary for 1.34.",
+            "replacement": "Plan an upgrade to Google Kubernetes Engine 1.37.",
+            "deadline": "2027-01-25",
+            "affectedVersions": "vers:semver/>=1.34.0|<1.35.0",
+            "sources": [
+              {
+                "title": "Google Kubernetes Engine calendar, 1.34: standard support",
+                "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+                "accessedAt": "2026-12-21",
+                "archivedAt": "2026-12-09",
+                "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/66a37d0bc3f5c02d9225128226531ebff5e80777/importer-evidence/reverify/2026-12-09/e23962b4bc64fca3b3311f9ea6146ca8af12fe6268f993cd01dd33131547c5f2.snapshot"
+              }
+            ]
+          }
+        ],
+        "severity": "low",
+        "message": "pkg:generic/google-gke@1.34.2-gke.100: Google Kubernetes Engine 1.34 reaches the end of standard support. Google Kubernetes Engine lists 2027-01-25 as the standard support boundary for 1.34. Replacement: Plan an upgrade to Google Kubernetes Engine 1.37.."
+      }
+    }
+  ],
+  "unrecognized": []
+}

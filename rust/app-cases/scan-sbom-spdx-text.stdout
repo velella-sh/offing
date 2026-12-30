@@ -1,0 +1,17 @@
+Offing scan
+Repository: [CWD]
+Findings: 1
+Data: bundled 0.3.4, evidence reviewed through [..] — Ebb: https://github.com/velella-sh/ebb
+Unclassified: 1 pinned reference (use JSON output for details)
+
+HIGH request is deprecated
+examples/sbom/repository.spdx.json#/packages/0
+Confidence: exact
+The package is fully deprecated and no new changes are expected.
+Replacement: Native fetch or a maintained HTTP client
+Deadline: 2020-02-11
+Effort: 0.5 to 2.5 hours, likely 1.5
+  because: 1 affected file; 0 breaking APIs at 0 call sites; no codemod; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+Source: https://www.npmjs.com/package/request
+
+Note: Skipped "example-repository" at /packages/1: missing PURL.

@@ -1,0 +1,33 @@
+Found 2 lifecycle risks. The most urgent:
+  HIGH PostgreSQL 12 is no longer a supported major version (plan_json/plan.json:8)
+  MEDIUM Terraform CLI 1.12 is no longer a supported release line (plan_json/plan.json:3)
+Next: run `offing init --personal` to check every repository before you push.
+
+Offing scan
+Repository: [CWD]/tests/fixtures/terraform
+Findings: 2
+Data: bundled 0.3.4, evidence reviewed through [..] — Ebb: https://github.com/velella-sh/ebb
+
+HIGH PostgreSQL 12 is no longer a supported major version
+plan_json/plan.json:8
+Confidence: exact
+plan_json/plan.json (aws_db_instance.legacy_db) resolves aws_db_instance.legacy_db engine postgres 12.22. The PostgreSQL Global Development Group lists 12 as unsupported: its final release was on November 21, 2024, so it receives no further bug or security fixes. A database image tag or managed engine_version on this line runs unsupported software.
+Replacement: PostgreSQL 16 or later
+Deadline: 2024-11-21
+Effort: 0.5 to 2.5 hours, likely 1.5
+  because: 1 affected file; 0 breaking APIs at 0 call sites; no codemod; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+Source: https://www.postgresql.org/support/versioning/
+Source: https://endoflife.date/postgresql
+
+MEDIUM Terraform CLI 1.12 is no longer a supported release line
+plan_json/plan.json:3
+Confidence: exact
+plan_json/plan.json (/terraform_version) resolves Terraform 1.12.3. HashiCorp supports the two most recent Terraform release lines. Terraform 1.12 (first released 2025-05-14) stopped being one of them when Terraform 1.14 was released on 2025-11-19. endoflife.date records 2025-11-19 as the end-of-life date for the 1.12 line. The HashiCorp support policy page could not be read when this rule was reviewed, so the support window is taken from the endoflife.date record and the dates of the hashicorp/terraform GitHub releases.
+Replacement: Terraform 1.15 or later
+Deadline: 2025-11-19
+Effort: 0.5 to 2.5 hours, likely 1.5
+  because: 1 affected file; 0 breaking APIs at 0 call sites; no codemod; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+Source: https://endoflife.date/terraform
+Source: https://github.com/hashicorp/terraform/releases/tag/v1.14.0
+Source: https://support.hashicorp.com/hc/en-us/articles/360021185113
+Source: https://developer.hashicorp.com/terraform/install

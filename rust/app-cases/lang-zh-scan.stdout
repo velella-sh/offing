@@ -1,0 +1,33 @@
+发现 2 个生命周期风险。最紧急的：
+  HIGH request is deprecated (package.json:5)
+  HIGH Node.js 20 is end-of-life (.nvmrc:1)
+下一步：运行 `offing init --personal`，在推送前检查每个仓库。
+
+Offing 扫描
+仓库：[CWD]/examples/forecast/node-before
+发现项：2
+数据：bundled 0.3.4，依据审核截至 [..] — Ebb: https://github.com/velella-sh/ebb
+
+HIGH request is deprecated
+package.json:5
+置信度：range
+request is declared in dependencies as 2.88.2; resolved: not found in a supported lockfile. The package is fully deprecated and no new changes are expected.
+替代项：Native fetch or a maintained HTTP client
+截止期限：2020-02-11
+安全公告：GHSA-p8p7-x288-28g6
+影响：low（1 个文件中有 2 处使用）
+工作量：1.5 到 6 小时，最可能为 3
+  依据：2 affected files; 1 breaking API at 2 call sites; no codemod; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+使用处：status.cjs:1 — import request
+使用处：status.cjs:3 — call request
+来源：https://www.npmjs.com/package/request
+
+HIGH Node.js 20 is end-of-life
+.nvmrc:1
+置信度：exact
+pinned runtime 20 includes Node.js 20. Node.js 20 no longer receives security or bug fixes.
+替代项：Node.js 22 LTS or later
+截止期限：2026-04-30
+工作量：0.5 到 2.5 小时，最可能为 1
+  依据：1 affected file; 0 breaking APIs at 0 call sites; a codemod covers this rule and may still refuse a site; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+来源：https://raw.githubusercontent.com/nodejs/Release/main/schedule.json

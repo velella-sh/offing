@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "offing.baseline.v1",
+  "createdAt": "[..]",
+  "findings": [
+    {
+      "fingerprint": "375658f1a782b481ec36ae095f8c0fbb148f3c28aa3d033af04c2fe986272f7e",
+      "ruleId": "nodejs.runtime.eol-20",
+      "path": ".nvmrc"
+    },
+    {
+      "fingerprint": "2baf39c6a574b713db9e58a868c86069fb69f7bd1817381e4bdae5aa057ab3ff",
+      "ruleId": "npm.package.request.deprecated",
+      "path": "package.json"
+    }
+  ],
+  "history": [
+    {
+      "at": "[..]",
+      "count": 2
+    }
+  ]
+}

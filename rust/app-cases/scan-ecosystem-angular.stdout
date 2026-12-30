@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "offing.scan.v1",
+  "root": "[CWD]/tests/fixtures/angular",
+  "scannedAt": "[..]",
+  "findings": [],
+  "unclassified": {
+    "count": 0,
+    "references": []
+  },
+  "diagnostics": [],
+  "data": {
+    "source": "bundled",
+    "version": "0.3.4",
+    "createdAt": null,
+    "reviewedThrough": "2026-12-30",
+    [..],
+    "stale": false
+  },
+  "coverage": {
+    "ecosystems": [
+      "npm"
+    ],
+    "filesRead": [
+      "positive/v18/package-lock.json",
+      "positive/v18/package.json",
+      "positive/v19/package-lock.json",
+      "positive/v19/package.json",
+      "positive/v20/package-lock.json",
+      "positive/v20/package.json",
+      "positive/v21/package-lock.json",
+      "positive/v21/package.json",
+      "positive/v22/package-lock.json",
+      "positive/v22/package.json",
+      "zero/no-angular/package.json"
+    ],
+    "unsupportedFiles": []
+  },
+  "asOf": "2026-12-30",
+  "identity": {
+    "commit": null,
+    "offingVersion": "0.1.9"
+  }
+}

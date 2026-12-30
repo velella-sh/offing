@@ -1,0 +1,644 @@
+{
+  "schemaVersion": "offing.scan.v1",
+  "root": "[CWD]/tests/fixtures/ruby",
+  "scannedAt": "[..]",
+  "findings": [
+    {
+      "id": "ruby.gem.rails-7.2.end-of-life:rails/eol/Gemfile.lock:4",
+      "ruleId": "ruby.gem.rails-7.2.end-of-life",
+      "title": "Rails 7.2 is end-of-life",
+      "summary": "rails/eol/Gemfile.lock resolves rails 7.2.4. The Rails maintenance policy no longer lists Rails 7.2.x as supported. The Rails end-of-support announcement set its security support deadline to 2026-08-09.",
+      "severity": "high",
+      "location": {
+        "path": "rails/eol/Gemfile.lock",
+        "line": 4
+      },
+      "replacement": "Rails 8.1.x",
+      "deadline": "2026-08-09",
+      "migration": {
+        "constraints": [
+          "Preserve application behavior and public interfaces while applying the official Rails 8.0 and 8.1 upgrade sections in order.",
+          "Upgrade Ruby separately and first when necessary; Rails 8.0 and 8.1 require Ruby 3.2 or newer.",
+          "Keep the Gemfile requirement and every Gemfile.lock on the same supported Rails release series."
+        ],
+        "steps": [
+          {
+            "id": "update-rails-declaration",
+            "title": "Upgrade Rails 7.2 to Rails 8.0, then 8.1",
+            "instructions": "Set Rails to the latest 8.0 patch and run `bundle update rails`; after the application passes its checks, repeat for Rails 8.1.x.",
+            "targets": "declaration"
+          },
+          {
+            "id": "apply-rails-upgrade-guide",
+            "title": "Apply the Rails 8.0 and 8.1 upgrade sections",
+            "instructions": "Follow the official 7.2-to-8.0 and 8.0-to-8.1 sections, resolve each listed behavior change, and run the application tests between the two upgrades.",
+            "targets": "all"
+          },
+          {
+            "id": "update-framework-defaults",
+            "title": "Review the new framework defaults",
+            "instructions": "Run `bin/rails app:update`, review every generated change, enable the new framework defaults gradually, and update `config.load_defaults` only after the application is ready.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "bundle check",
+            "purpose": "Confirm the updated Rails dependency set is installed and consistent."
+          },
+          {
+            "command": "bin/rails test",
+            "purpose": "Run the Rails test suite after each upgrade step."
+          },
+          {
+            "command": "bin/rails runner 'puts Rails.version'",
+            "purpose": "Confirm the application boots on the intended Rails release."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Ruby on Rails maintenance policy",
+          "url": "https://rubyonrails.org/maintenance",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261129061754/https://rubyonrails.org/maintenance",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Rails releases and end-of-support announcement",
+          "url": "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261202221403/https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement",
+          "archivedAt": "2026-12-02"
+        },
+        {
+          "title": "Upgrading Ruby on Rails",
+          "url": "https://guides.rubyonrails.org/upgrading_ruby_on_rails.html",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261119214542/https://guides.rubyonrails.org/upgrading_ruby_on_rails.html",
+          "archivedAt": "2026-11-19"
+        }
+      ],
+      "detector": "ruby",
+      "confidence": "inferred-from-lock",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "ruby.gem.rails-8.0.scheduled-end-of-life:rails/scheduled/Gemfile.lock:4",
+      "ruleId": "ruby.gem.rails-8.0.scheduled-end-of-life",
+      "title": "Rails 8.0 security support ends",
+      "summary": "rails/scheduled/Gemfile.lock resolves rails 8.0.5.1. Rails 8.0 security support ends on 2027-01-31.",
+      "severity": "low",
+      "location": {
+        "path": "rails/scheduled/Gemfile.lock",
+        "line": 4
+      },
+      "replacement": "Rails 8.1.x",
+      "deadline": "2027-01-31",
+      "migration": {
+        "constraints": [
+          "Preserve application behavior and public interfaces while applying the official Rails 8.1 upgrade section.",
+          "Keep the Gemfile requirement and every Gemfile.lock on the same Rails 8.1 release series."
+        ],
+        "steps": [
+          {
+            "id": "update-rails-declaration",
+            "title": "Upgrade Rails to 8.1",
+            "instructions": "Set Rails to the latest 8.1 patch in the Gemfile and run `bundle update rails` to refresh every Gemfile.lock.",
+            "targets": "declaration"
+          },
+          {
+            "id": "apply-rails-upgrade-guide",
+            "title": "Apply the Rails 8.1 upgrade section",
+            "instructions": "Follow the official 8.0-to-8.1 section and resolve each listed behavior change before enabling the Rails 8.1 framework defaults.",
+            "targets": "all"
+          },
+          {
+            "id": "update-framework-defaults",
+            "title": "Review the Rails 8.1 defaults",
+            "instructions": "Run `bin/rails app:update`, review every generated change, enable the new framework defaults gradually, and update `config.load_defaults` only after the application is ready.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "bundle check",
+            "purpose": "Confirm the updated Rails dependency set is installed and consistent."
+          },
+          {
+            "command": "bin/rails test",
+            "purpose": "Run the Rails test suite after the upgrade."
+          },
+          {
+            "command": "bin/rails runner 'puts Rails.version'",
+            "purpose": "Confirm the application boots on Rails 8.1."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Ruby on Rails maintenance policy",
+          "url": "https://rubyonrails.org/maintenance",
+          "archiveUrl": "https://web.archive.org/web/20261224111244/https://rubyonrails.org/maintenance",
+          "archivedAt": "2026-12-24",
+          "accessedAt": "2026-12-24"
+        },
+        {
+          "title": "Upgrading Ruby on Rails",
+          "url": "https://guides.rubyonrails.org/upgrading_ruby_on_rails.html",
+          "accessedAt": "2026-12-24",
+          "archiveUrl": "https://web.archive.org/web/20261119214542/https://guides.rubyonrails.org/upgrading_ruby_on_rails.html",
+          "archivedAt": "2026-11-19"
+        }
+      ],
+      "detector": "ruby",
+      "confidence": "inferred-from-lock",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "ruby.gem.rails-8.1.scheduled-end-of-life:rails/supported/Gemfile.lock:4",
+      "ruleId": "ruby.gem.rails-8.1.scheduled-end-of-life",
+      "title": "Rails 8.1 security support ends",
+      "summary": "rails/supported/Gemfile.lock resolves rails 8.1.4. Rails 8.1 security support ends on 2027-10-10.",
+      "severity": "low",
+      "location": {
+        "path": "rails/supported/Gemfile.lock",
+        "line": 4
+      },
+      "deadline": "2027-10-10",
+      "sources": [
+        {
+          "title": "New Rails Releases and End of Support Announcement",
+          "url": "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261202221403/https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement",
+          "archivedAt": "2026-12-02"
+        },
+        {
+          "title": "Rails maintenance policy",
+          "url": "https://rubyonrails.org/maintenance",
+          "archiveUrl": "https://raw.githubusercontent.com/rails/website/54bd4cfa58f0be629b719bd692fb05fc48e5072e/_pages/maintenance.html",
+          "archivedAt": "2026-09-24",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "detector": "ruby",
+      "confidence": "inferred-from-lock",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "ruby.runtime.eol-3.2:positive/.ruby-version:1",
+      "ruleId": "ruby.runtime.eol-3.2",
+      "title": "Ruby 3.2 is end-of-life",
+      "summary": "positive/.ruby-version pins Ruby 3.2.2. The Ruby maintenance branches page marks Ruby 3.2 as eol: normal maintenance ended on 2025-04-01 and the branch reached end-of-life on 2026-04-01.",
+      "severity": "high",
+      "location": {
+        "path": "positive/.ruby-version",
+        "line": 1
+      },
+      "replacement": "Ruby 3.4 or later",
+      "deadline": "2026-04-01",
+      "migration": {
+        "constraints": [
+          "Keep .ruby-version, .tool-versions, the Gemfile ruby directive, Gemfile.lock RUBY VERSION, gemspec required_ruby_version, CI matrices, and container images on one supported Ruby branch.",
+          "Confirm gems with native extensions build on the target Ruby and reinstall bundled gems."
+        ],
+        "steps": [
+          {
+            "id": "update-ruby-declaration",
+            "title": "Raise the Ruby version",
+            "instructions": "Change the reported declaration from Ruby 3.2 to a supported release (see the replacement), using the project's existing version manager.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-ruby-surfaces",
+            "title": "Align other Ruby version surfaces",
+            "instructions": "Update CI setup-ruby versions, Dockerfile `ruby:` images, the Gemfile ruby directive, Gemfile.lock, and gemspec required_ruby_version so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "ruby --version",
+            "purpose": "Confirm the active runtime is the intended release."
+          },
+          {
+            "command": "bundle install",
+            "purpose": "Re-resolve and install gems on the new Ruby."
+          },
+          {
+            "command": "bundle exec rake test",
+            "purpose": "Run the test suite on the new Ruby."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Ruby maintenance branches",
+          "url": "https://www.ruby-lang.org/en/downloads/branches/",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261118045641/https://www.ruby-lang.org/en/downloads/branches/",
+          "archivedAt": "2026-11-18"
+        }
+      ],
+      "detector": "ruby",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "ruby.runtime.eol-3.2:positive/.tool-versions:2",
+      "ruleId": "ruby.runtime.eol-3.2",
+      "title": "Ruby 3.2 is end-of-life",
+      "summary": "positive/.tool-versions pins Ruby 3.2.2. The Ruby maintenance branches page marks Ruby 3.2 as eol: normal maintenance ended on 2025-04-01 and the branch reached end-of-life on 2026-04-01.",
+      "severity": "high",
+      "location": {
+        "path": "positive/.tool-versions",
+        "line": 2
+      },
+      "replacement": "Ruby 3.4 or later",
+      "deadline": "2026-04-01",
+      "migration": {
+        "constraints": [
+          "Keep .ruby-version, .tool-versions, the Gemfile ruby directive, Gemfile.lock RUBY VERSION, gemspec required_ruby_version, CI matrices, and container images on one supported Ruby branch.",
+          "Confirm gems with native extensions build on the target Ruby and reinstall bundled gems."
+        ],
+        "steps": [
+          {
+            "id": "update-ruby-declaration",
+            "title": "Raise the Ruby version",
+            "instructions": "Change the reported declaration from Ruby 3.2 to a supported release (see the replacement), using the project's existing version manager.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-ruby-surfaces",
+            "title": "Align other Ruby version surfaces",
+            "instructions": "Update CI setup-ruby versions, Dockerfile `ruby:` images, the Gemfile ruby directive, Gemfile.lock, and gemspec required_ruby_version so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "ruby --version",
+            "purpose": "Confirm the active runtime is the intended release."
+          },
+          {
+            "command": "bundle install",
+            "purpose": "Re-resolve and install gems on the new Ruby."
+          },
+          {
+            "command": "bundle exec rake test",
+            "purpose": "Run the test suite on the new Ruby."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Ruby maintenance branches",
+          "url": "https://www.ruby-lang.org/en/downloads/branches/",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261118045641/https://www.ruby-lang.org/en/downloads/branches/",
+          "archivedAt": "2026-11-18"
+        }
+      ],
+      "detector": "ruby",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "ruby.runtime.eol-3.2:positive/Gemfile:3",
+      "ruleId": "ruby.runtime.eol-3.2",
+      "title": "Ruby 3.2 is end-of-life",
+      "summary": "positive/Gemfile requires Ruby 3.2.2. The Ruby maintenance branches page marks Ruby 3.2 as eol: normal maintenance ended on 2025-04-01 and the branch reached end-of-life on 2026-04-01.",
+      "severity": "high",
+      "location": {
+        "path": "positive/Gemfile",
+        "line": 3
+      },
+      "replacement": "Ruby 3.4 or later",
+      "deadline": "2026-04-01",
+      "migration": {
+        "constraints": [
+          "Keep .ruby-version, .tool-versions, the Gemfile ruby directive, Gemfile.lock RUBY VERSION, gemspec required_ruby_version, CI matrices, and container images on one supported Ruby branch.",
+          "Confirm gems with native extensions build on the target Ruby and reinstall bundled gems."
+        ],
+        "steps": [
+          {
+            "id": "update-ruby-declaration",
+            "title": "Raise the Ruby version",
+            "instructions": "Change the reported declaration from Ruby 3.2 to a supported release (see the replacement), using the project's existing version manager.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-ruby-surfaces",
+            "title": "Align other Ruby version surfaces",
+            "instructions": "Update CI setup-ruby versions, Dockerfile `ruby:` images, the Gemfile ruby directive, Gemfile.lock, and gemspec required_ruby_version so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "ruby --version",
+            "purpose": "Confirm the active runtime is the intended release."
+          },
+          {
+            "command": "bundle install",
+            "purpose": "Re-resolve and install gems on the new Ruby."
+          },
+          {
+            "command": "bundle exec rake test",
+            "purpose": "Run the test suite on the new Ruby."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Ruby maintenance branches",
+          "url": "https://www.ruby-lang.org/en/downloads/branches/",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261118045641/https://www.ruby-lang.org/en/downloads/branches/",
+          "archivedAt": "2026-11-18"
+        }
+      ],
+      "detector": "ruby",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 1,
+        "likelyHours": 1.5,
+        "highHours": 3,
+        "affectedFiles": 2,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "2 affected files"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "ruby.runtime.eol-3.2:positive/Gemfile.lock:15",
+      "ruleId": "ruby.runtime.eol-3.2",
+      "title": "Ruby 3.2 is end-of-life",
+      "summary": "positive/Gemfile.lock resolves Ruby 3.2.2p53. The Ruby maintenance branches page marks Ruby 3.2 as eol: normal maintenance ended on 2025-04-01 and the branch reached end-of-life on 2026-04-01.",
+      "severity": "high",
+      "location": {
+        "path": "positive/Gemfile.lock",
+        "line": 15
+      },
+      "replacement": "Ruby 3.4 or later",
+      "deadline": "2026-04-01",
+      "migration": {
+        "constraints": [
+          "Keep .ruby-version, .tool-versions, the Gemfile ruby directive, Gemfile.lock RUBY VERSION, gemspec required_ruby_version, CI matrices, and container images on one supported Ruby branch.",
+          "Confirm gems with native extensions build on the target Ruby and reinstall bundled gems."
+        ],
+        "steps": [
+          {
+            "id": "update-ruby-declaration",
+            "title": "Raise the Ruby version",
+            "instructions": "Change the reported declaration from Ruby 3.2 to a supported release (see the replacement), using the project's existing version manager.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-ruby-surfaces",
+            "title": "Align other Ruby version surfaces",
+            "instructions": "Update CI setup-ruby versions, Dockerfile `ruby:` images, the Gemfile ruby directive, Gemfile.lock, and gemspec required_ruby_version so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "ruby --version",
+            "purpose": "Confirm the active runtime is the intended release."
+          },
+          {
+            "command": "bundle install",
+            "purpose": "Re-resolve and install gems on the new Ruby."
+          },
+          {
+            "command": "bundle exec rake test",
+            "purpose": "Run the test suite on the new Ruby."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Ruby maintenance branches",
+          "url": "https://www.ruby-lang.org/en/downloads/branches/",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261118045641/https://www.ruby-lang.org/en/downloads/branches/",
+          "archivedAt": "2026-11-18"
+        }
+      ],
+      "detector": "ruby",
+      "confidence": "inferred-from-lock",
+      "effort": {
+        "lowHours": 1,
+        "likelyHours": 1.5,
+        "highHours": 3,
+        "affectedFiles": 2,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "2 affected files"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    }
+  ],
+  "unclassified": {
+    "count": 0,
+    "references": []
+  },
+  "diagnostics": [],
+  "data": {
+    "source": "bundled",
+    "version": "0.3.4",
+    "createdAt": null,
+    "reviewedThrough": "2026-12-30",
+    [..],
+    "stale": false
+  },
+  "coverage": {
+    "ecosystems": [
+      "ruby"
+    ],
+    "filesRead": [
+      "malformed/.ruby-version",
+      "malformed/.tool-versions",
+      "malformed/broken.gemspec",
+      "malformed/Gemfile",
+      "malformed/Gemfile.lock",
+      "negative/.ruby-version",
+      "negative/.tool-versions",
+      "negative/example.gemspec",
+      "negative/Gemfile",
+      "negative/Gemfile.lock",
+      "positive/.ruby-version",
+      "positive/.tool-versions",
+      "positive/example.gemspec",
+      "positive/Gemfile",
+      "positive/Gemfile.lock",
+      "rails/eol/Gemfile.lock",
+      "rails/scheduled/Gemfile.lock",
+      "rails/supported/Gemfile.lock",
+      "README.md",
+      "zero/.ruby-version",
+      "zero/.tool-versions",
+      "zero/example.gemspec",
+      "zero/Gemfile",
+      "zero/Gemfile.lock"
+    ],
+    "unsupportedFiles": []
+  },
+  "asOf": "2026-12-30",
+  "identity": {
+    "commit": null,
+    "offingVersion": "0.1.9"
+  }
+}

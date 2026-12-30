@@ -1,0 +1,614 @@
+{
+  "schemaVersion": "offing.capabilities.v1",
+  "manifestVersion": "1.9.0",
+  "product": {
+    "name": "Offing",
+    "package": "@velella/offing",
+    "version": "0.1.9"
+  },
+  "compatibility": {
+    "node": ">=22",
+    "schemaMajor": 1,
+    "unknownFields": "ignore",
+    "unknownCapabilityIds": "ignore",
+    "unknownSurfaceIds": "ignore",
+    "unlistedCapabilities": "unsupported",
+    "unlistedEcosystems": "unsupported",
+    "unknownSchemaMajor": "reject"
+  },
+  "ecosystems": [
+    {
+      "id": "android",
+      "status": "supported",
+      "maturity": "stable",
+      "detectorIds": [
+        "android"
+      ]
+    },
+    {
+      "id": "browser-extensions",
+      "status": "supported",
+      "maturity": "experimental",
+      "detectorIds": [
+        "browser-extensions"
+      ]
+    },
+    {
+      "id": "bun",
+      "status": "supported",
+      "maturity": "stable",
+      "detectorIds": [
+        "deno"
+      ]
+    },
+    {
+      "id": "ci-images",
+      "status": "supported",
+      "maturity": "stable",
+      "detectorIds": [
+        "ci-images"
+      ]
+    },
+    {
+      "id": "container",
+      "status": "supported",
+      "maturity": "stable",
+      "detectorIds": [
+        "container"
+      ]
+    },
+    {
+      "id": "cpp",
+      "status": "supported",
+      "maturity": "stable",
+      "detectorIds": [
+        "cpp"
+      ]
+    },
+    {
+      "id": "dart",
+      "status": "supported",
+      "maturity": "stable",
+      "detectorIds": [
+        "dart"
+      ]
+    },
+    {
+      "id": "deno",
+      "status": "supported",
+      "maturity": "stable",
+      "detectorIds": [
+        "deno"
+      ]
+    },
+    {
+      "id": "dotnet",
+      "status": "supported",
+      "maturity": "stable",
+      "detectorIds": [
+        "dotnet"
+      ]
+    },
+    {
+      "id": "elixir",
+      "status": "supported",
+      "maturity": "stable",
+      "detectorIds": [
+        "elixir"
+      ]
+    },
+    {
+      "id": "github-actions",
+      "status": "supported",
+      "maturity": "stable",
+      "detectorIds": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "go",
+      "status": "supported",
+      "maturity": "stable",
+      "detectorIds": [
+        "go"
+      ]
+    },
+    {
+      "id": "java",
+      "status": "supported",
+      "maturity": "stable",
+      "detectorIds": [
+        "java"
+      ]
+    },
+    {
+      "id": "kubernetes",
+      "status": "supported",
+      "maturity": "stable",
+      "detectorIds": [
+        "kubernetes"
+      ]
+    },
+    {
+      "id": "nodejs",
+      "status": "supported",
+      "maturity": "stable",
+      "detectorIds": [
+        "npm"
+      ]
+    },
+    {
+      "id": "npm",
+      "status": "supported",
+      "maturity": "stable",
+      "detectorIds": [
+        "npm"
+      ]
+    },
+    {
+      "id": "php",
+      "status": "supported",
+      "maturity": "stable",
+      "detectorIds": [
+        "php"
+      ]
+    },
+    {
+      "id": "python",
+      "status": "supported",
+      "maturity": "stable",
+      "detectorIds": [
+        "python"
+      ]
+    },
+    {
+      "id": "ruby",
+      "status": "supported",
+      "maturity": "stable",
+      "detectorIds": [
+        "ruby"
+      ]
+    },
+    {
+      "id": "rust",
+      "status": "supported",
+      "maturity": "stable",
+      "detectorIds": [
+        "rust"
+      ]
+    },
+    {
+      "id": "scala",
+      "status": "supported",
+      "maturity": "stable",
+      "detectorIds": [
+        "scala"
+      ]
+    },
+    {
+      "id": "serverless",
+      "status": "supported",
+      "maturity": "stable",
+      "detectorIds": [
+        "serverless"
+      ]
+    },
+    {
+      "id": "swift",
+      "status": "supported",
+      "maturity": "stable",
+      "detectorIds": [
+        "swift"
+      ]
+    },
+    {
+      "id": "terraform",
+      "status": "supported",
+      "maturity": "stable",
+      "detectorIds": [
+        "terraform"
+      ]
+    },
+    {
+      "id": "database",
+      "status": "supported",
+      "maturity": "stable",
+      "detectorIds": [
+        "database"
+      ]
+    },
+    {
+      "id": "shell",
+      "status": "supported",
+      "maturity": "beta",
+      "detectorIds": [
+        "shell"
+      ]
+    },
+    {
+      "id": "nix-bazel",
+      "status": "supported",
+      "maturity": "experimental",
+      "detectorIds": [
+        "nix-bazel"
+      ]
+    },
+    {
+      "id": "game-engines",
+      "status": "supported",
+      "maturity": "experimental",
+      "detectorIds": [
+        "game-engines"
+      ]
+    },
+    {
+      "id": "more-languages",
+      "status": "supported",
+      "maturity": "experimental",
+      "detectorIds": [
+        "more-languages"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "repository.scan",
+      "status": "supported",
+      "version": "1",
+      "description": "Scan a local repository with all built-in lifecycle detectors.",
+      "ecosystems": [
+        "android",
+        "browser-extensions",
+        "bun",
+        "ci-images",
+        "container",
+        "cpp",
+        "dart",
+        "database",
+        "deno",
+        "dotnet",
+        "elixir",
+        "game-engines",
+        "github-actions",
+        "go",
+        "java",
+        "kubernetes",
+        "more-languages",
+        "nix-bazel",
+        "nodejs",
+        "npm",
+        "php",
+        "python",
+        "ruby",
+        "rust",
+        "scala",
+        "serverless",
+        "shell",
+        "swift",
+        "terraform"
+      ]
+    },
+    {
+      "id": "deprecation.list",
+      "status": "supported",
+      "version": "1",
+      "description": "List compact lifecycle findings from a fresh local scan.",
+      "ecosystems": [
+        "android",
+        "browser-extensions",
+        "bun",
+        "ci-images",
+        "container",
+        "cpp",
+        "dart",
+        "database",
+        "deno",
+        "dotnet",
+        "elixir",
+        "game-engines",
+        "github-actions",
+        "go",
+        "java",
+        "kubernetes",
+        "more-languages",
+        "nix-bazel",
+        "nodejs",
+        "npm",
+        "php",
+        "python",
+        "ruby",
+        "rust",
+        "scala",
+        "serverless",
+        "shell",
+        "swift",
+        "terraform"
+      ]
+    },
+    {
+      "id": "deprecation.explain",
+      "status": "supported",
+      "version": "1",
+      "description": "Explain one evidence-backed finding by its exact identifier.",
+      "ecosystems": [
+        "android",
+        "browser-extensions",
+        "bun",
+        "ci-images",
+        "container",
+        "cpp",
+        "dart",
+        "database",
+        "deno",
+        "dotnet",
+        "elixir",
+        "game-engines",
+        "github-actions",
+        "go",
+        "java",
+        "kubernetes",
+        "more-languages",
+        "nix-bazel",
+        "nodejs",
+        "npm",
+        "php",
+        "python",
+        "ruby",
+        "rust",
+        "scala",
+        "serverless",
+        "shell",
+        "swift",
+        "terraform"
+      ]
+    },
+    {
+      "id": "migration.context.create",
+      "status": "supported",
+      "version": "1",
+      "description": "Create a validated migration packet for one finding.",
+      "ecosystems": [
+        "android",
+        "browser-extensions",
+        "bun",
+        "ci-images",
+        "container",
+        "cpp",
+        "dart",
+        "database",
+        "deno",
+        "dotnet",
+        "elixir",
+        "game-engines",
+        "github-actions",
+        "go",
+        "java",
+        "kubernetes",
+        "more-languages",
+        "nix-bazel",
+        "nodejs",
+        "npm",
+        "php",
+        "python",
+        "ruby",
+        "rust",
+        "scala",
+        "serverless",
+        "shell",
+        "swift",
+        "terraform"
+      ]
+    },
+    {
+      "id": "migration.verify",
+      "status": "supported",
+      "version": "1",
+      "description": "Re-scan and verify that an observed finding is absent.",
+      "ecosystems": [
+        "android",
+        "browser-extensions",
+        "bun",
+        "ci-images",
+        "container",
+        "cpp",
+        "dart",
+        "database",
+        "deno",
+        "dotnet",
+        "elixir",
+        "game-engines",
+        "github-actions",
+        "go",
+        "java",
+        "kubernetes",
+        "more-languages",
+        "nix-bazel",
+        "nodejs",
+        "npm",
+        "php",
+        "python",
+        "ruby",
+        "rust",
+        "scala",
+        "serverless",
+        "shell",
+        "swift",
+        "terraform"
+      ]
+    },
+    {
+      "id": "environment.doctor",
+      "status": "supported",
+      "version": "1",
+      "description": "Diagnose local and CI prerequisites without changing configuration.",
+      "ecosystems": []
+    },
+    {
+      "id": "snippet.check",
+      "status": "supported",
+      "version": "1",
+      "description": "Check one file snippet before writing it, in an isolated temporary directory.",
+      "ecosystems": [
+        "android",
+        "browser-extensions",
+        "bun",
+        "ci-images",
+        "container",
+        "cpp",
+        "dart",
+        "database",
+        "deno",
+        "dotnet",
+        "elixir",
+        "game-engines",
+        "github-actions",
+        "go",
+        "java",
+        "kubernetes",
+        "more-languages",
+        "nix-bazel",
+        "nodejs",
+        "npm",
+        "php",
+        "python",
+        "ruby",
+        "rust",
+        "scala",
+        "serverless",
+        "shell",
+        "swift",
+        "terraform"
+      ]
+    },
+    {
+      "id": "repository.remote-scan",
+      "status": "unsupported",
+      "version": "1",
+      "description": "Upload a repository to a hosted Offing scanner.",
+      "ecosystems": []
+    },
+    {
+      "id": "migration.execute",
+      "status": "supported",
+      "version": "1",
+      "description": "Run an approved recorded migration with pinned container tests in an isolated Git worktree.",
+      "ecosystems": []
+    },
+    {
+      "id": "version.recommend",
+      "status": "supported",
+      "version": "1",
+      "description": "Recommend which release line of a runtime, image, GitHub Action, or package to write today, from bundled lifecycle data only.",
+      "ecosystems": []
+    },
+    {
+      "id": "ci.adoption-plan",
+      "status": "supported",
+      "version": "1",
+      "description": "Inventory GitHub CI installations and stage a pinned rollout across local authorized checkouts.",
+      "ecosystems": [
+        "github-actions"
+      ]
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "cli",
+      "kind": "cli",
+      "status": "supported",
+      "version": "0.1.9",
+      "entryPoints": [
+        "offing"
+      ],
+      "capabilityIds": [
+        "repository.scan",
+        "deprecation.list",
+        "deprecation.explain",
+        "migration.context.create",
+        "migration.execute",
+        "environment.doctor",
+        "snippet.check",
+        "version.recommend",
+        "ci.adoption-plan"
+      ]
+    },
+    {
+      "id": "mcp",
+      "kind": "mcp",
+      "status": "supported",
+      "version": "0.1.9",
+      "entryPoints": [
+        "offing mcp"
+      ],
+      "capabilityIds": [
+        "repository.scan",
+        "deprecation.list",
+        "deprecation.explain",
+        "migration.context.create",
+        "migration.verify",
+        "snippet.check",
+        "version.recommend"
+      ]
+    },
+    {
+      "id": "skill",
+      "kind": "skill",
+      "status": "supported",
+      "version": "1",
+      "entryPoints": [
+        "skills/offing/SKILL.md"
+      ],
+      "capabilityIds": [
+        "repository.scan",
+        "deprecation.list",
+        "deprecation.explain",
+        "migration.context.create",
+        "migration.verify"
+      ]
+    },
+    {
+      "id": "plugin",
+      "kind": "plugin",
+      "status": "experimental",
+      "version": "0",
+      "entryPoints": [
+        "offing mcp",
+        "skills/offing/SKILL.md"
+      ],
+      "capabilityIds": [
+        "repository.scan",
+        "deprecation.list",
+        "deprecation.explain",
+        "migration.context.create",
+        "migration.verify"
+      ]
+    },
+    {
+      "id": "ci.github-actions",
+      "kind": "ci",
+      "status": "supported",
+      "version": "0.1.9",
+      "entryPoints": [
+        "action.yml",
+        "offing"
+      ],
+      "capabilityIds": [
+        "repository.scan",
+        "environment.doctor"
+      ]
+    },
+    {
+      "id": "ci.gitlab",
+      "kind": "ci",
+      "status": "experimental",
+      "version": "0.1.9",
+      "entryPoints": [
+        "offing"
+      ],
+      "capabilityIds": [
+        "repository.scan",
+        "environment.doctor"
+      ]
+    }
+  ]
+}

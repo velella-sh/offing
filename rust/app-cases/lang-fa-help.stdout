@@ -1,0 +1,9 @@
+Offing — هوشمندی محلی‌محور برای منسوخ‌شدن‌ها
+
+روش استفاده:
+  offing scan [path]   # آنچه به پایان پشتیبانی می‌رسد را پیدا می‌کند
+  offing fix [path] --dry-run   # پیش‌نمایش اصلاح‌ها
+  offing guard npm install <package>   # بستهٔ منسوخ را پیش از نصب متوقف می‌کند
+
+  offing --help --all   # همهٔ دستورها و گزینه‌ها را فهرست می‌کند
+  offing --version

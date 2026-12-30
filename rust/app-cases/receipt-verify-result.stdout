@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "offing.verify-result.v1",
+  "before": {
+    "commit": null,
+    "offingVersion": null,
+    "ebbDataVersion": "0.7.1"
+  },
+  "after": {
+    "commit": null,
+    "offingVersion": "0.1.9",
+    "ebbDataVersion": "0.3.4"
+  },
+  "counts": {
+    "resolved": 5,
+    "remaining": 0,
+    "introduced": 1
+  },
+  "resolved": [
+    {
+      "id": "github-actions.checkout.node20:.github/workflows/ci.yml:9",
+      "rule": "github-actions.checkout.node20",
+      "title": "Unsupported actions/checkout runtime",
+      "severity": "high",
+      "path": ".github/workflows/ci.yml",
+      "line": 9
+    },
+    {
+      "id": "nodejs.runtime.eol-18:package.json:5",
+      "rule": "nodejs.runtime.eol-18",
+      "title": "Node.js 18 is end-of-life",
+      "severity": "medium",
+      "path": "package.json",
+      "line": 5
+    },
+    {
+      "id": "nodejs.runtime.eol-19:package.json:5",
+      "rule": "nodejs.runtime.eol-19",
+      "title": "Node.js 19 is end-of-life",
+      "severity": "medium",
+      "path": "package.json",
+      "line": 5
+    },
+    {
+      "id": "nodejs.runtime.eol-20:package.json:5",
+      "rule": "nodejs.runtime.eol-20",
+      "title": "Node.js 20 is end-of-life",
+      "severity": "medium",
+      "path": "package.json",
+      "line": 5
+    },
+    {
+      "id": "npm.package.request.deprecated:package.json:8",
+      "rule": "npm.package.request.deprecated",
+      "title": "request is deprecated",
+      "severity": "high",
+      "path": "package.json",
+      "line": 8
+    }
+  ],
+  "remaining": [],
+  "introduced": [
+    {
+      "id": "nodejs.runtime.eol-24:.nvmrc:1",
+      "rule": "nodejs.runtime.eol-24",
+      "title": "Node.js 24 reaches end-of-life on 2028-04-30",
+      "severity": "low",
+      "path": ".nvmrc",
+      "line": 1
+    }
+  ],
+  "verdict": "failed",
+  "commands": [
+    {
+      "command": "git diff --check",
+      "purpose": "Validate the edited workflow diff.",
+      "status": "not-run",
+      "exitCode": null,
+      "logSha256": null
+    },
+    {
+      "command": "node --version",
+      "purpose": "Confirm the active Node.js runtime is supported.",
+      "status": "not-run",
+      "exitCode": null,
+      "logSha256": null
+    },
+    {
+      "command": "npm run build --if-present",
+      "purpose": "Verify the project builds on the target runtime.",
+      "status": "not-run",
+      "exitCode": null,
+      "logSha256": null
+    },
+    {
+      "command": "npm run test --if-present",
+      "purpose": "Run the repository test suite on the target runtime when defined.",
+      "status": "not-run",
+      "exitCode": null,
+      "logSha256": null
+    }
+  ]
+}

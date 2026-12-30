@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "offing.scan.v1",
+  "root": "[CWD]/tests/fixtures/drupal",
+  "scannedAt": "[..]",
+  "findings": [
+    {
+      "id": "php.drupal.end-of-life-7:positive/legacy.info:2",
+      "ruleId": "php.drupal.end-of-life-7",
+      "title": "Drupal core 7 end of life",
+      "summary": "positive/legacy.info requires Drupal core 7.x. The Drupal core release schedule marks major 7 end-of-life on 2025-01-05.",
+      "severity": "high",
+      "location": {
+        "path": "positive/legacy.info",
+        "line": 2
+      },
+      "deadline": "2025-01-05",
+      "sources": [
+        {
+          "title": "Drupal core release schedule",
+          "url": "https://www.drupal.org/about/core/policies/core-release-cycles/schedule",
+          "accessedAt": "2026-12-25",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/7f0d51c54066d6c5b8520e62eadaa8aa6e5aa74f88d5a263d341c3a9c19ad165-89e2047450da6ac669e1b4ac53676cea9100bf68b10ac28ccb55fcb452740f21",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "detector": "php",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "php.drupal.end-of-life-9:positive/composer.json:3",
+      "ruleId": "php.drupal.end-of-life-9",
+      "title": "Drupal core 9 end of life",
+      "summary": "positive/composer.json declares drupal/core-recommended ^9.5. The Drupal core release schedule marks major 9 end-of-life on 2023-11-01.",
+      "severity": "high",
+      "location": {
+        "path": "positive/composer.json",
+        "line": 3
+      },
+      "deadline": "2023-11-01",
+      "sources": [
+        {
+          "title": "Drupal core release schedule",
+          "url": "https://www.drupal.org/about/core/policies/core-release-cycles/schedule",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/7f0d51c54066d6c5b8520e62eadaa8aa6e5aa74f88d5a263d341c3a9c19ad165-89e2047450da6ac669e1b4ac53676cea9100bf68b10ac28ccb55fcb452740f21",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "detector": "php",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "php.drupal.end-of-life-9:positive/modules/custom/site/site.info.yml:3",
+      "ruleId": "php.drupal.end-of-life-9",
+      "title": "Drupal core 9 end of life",
+      "summary": "positive/modules/custom/site/site.info.yml requires Drupal core ^8.8 || ^9. The Drupal core release schedule marks major 9 end-of-life on 2023-11-01.",
+      "severity": "high",
+      "location": {
+        "path": "positive/modules/custom/site/site.info.yml",
+        "line": 3
+      },
+      "deadline": "2023-11-01",
+      "sources": [
+        {
+          "title": "Drupal core release schedule",
+          "url": "https://www.drupal.org/about/core/policies/core-release-cycles/schedule",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/7f0d51c54066d6c5b8520e62eadaa8aa6e5aa74f88d5a263d341c3a9c19ad165-89e2047450da6ac669e1b4ac53676cea9100bf68b10ac28ccb55fcb452740f21",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "detector": "php",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    }
+  ],
+  "unclassified": {
+    "count": 0,
+    "references": []
+  },
+  "diagnostics": [],
+  "data": {
+    "source": "bundled",
+    "version": "0.3.4",
+    "createdAt": null,
+    "reviewedThrough": "2026-12-30",
+    [..],
+    "stale": false
+  },
+  "coverage": {
+    "ecosystems": [
+      "php"
+    ],
+    "filesRead": [
+      "positive/composer.json",
+      "positive/contrib/other/other.info.yml",
+      "positive/legacy.info",
+      "positive/modules/custom/site/site.info.yml",
+      "README.md",
+      "zero/composer.json",
+      "zero/current.info.yml"
+    ],
+    "unsupportedFiles": []
+  },
+  "asOf": "2026-12-30",
+  "identity": {
+    "commit": null,
+    "offingVersion": "0.1.9"
+  }
+}

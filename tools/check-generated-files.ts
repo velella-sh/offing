@@ -231,8 +231,10 @@ export function inspectAdditions(files: readonly string[], options: { root?: str
     }
     if (head.includes(0)) continue;
     const marker = markerIn(head.toString("utf8"));
-    // Cargo writes its lockfile with a marker, and it is committed like package-lock.json.
-    if (marker !== undefined && file !== "Cargo.lock" && !isPinnedVendoredSchema(file, root)) {
+    // Cargo writes its lockfile with a marker, and it is committed like package-lock.json. The recording of the
+    // TypeScript CLI holds its output and its fixtures as they are.
+    const expected = file === "Cargo.lock" || file.startsWith("rust/app-cases/");
+    if (marker !== undefined && !expected && !isPinnedVendoredSchema(file, root)) {
       findings.push({ path: file, kind: "marker", marker });
     }
   }

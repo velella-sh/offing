@@ -1,0 +1,382 @@
+{
+  "schemaVersion": "offing.scan.v1",
+  "root": "[CWD]/tests/fixtures/monorepo/go",
+  "scannedAt": "[..]",
+  "findings": [
+    {
+      "id": "go.runtime.end-of-support-1.20-and-older:core/go.mod:3",
+      "ruleId": "go.runtime.end-of-support-1.20-and-older",
+      "title": "Go 1.20 and older are no longer supported",
+      "summary": "core/go.mod go directive 1.20 is on Go 1.20. The Go release policy supports a major release until two newer major releases exist. Go 1.20 support ended when Go 1.22 was released, and every older release lost support before that.",
+      "severity": "medium",
+      "location": {
+        "path": "core/go.mod",
+        "line": 3
+      },
+      "replacement": "Go 1.26 or later",
+      "deadline": "2024-02-06",
+      "migration": {
+        "constraints": [
+          "Keep go.mod, go.work, CI matrices, and container images on one supported Go release.",
+          "Check that every dependency's own go directive is compatible with the target toolchain."
+        ],
+        "steps": [
+          {
+            "id": "update-go-declaration",
+            "title": "Raise the Go version",
+            "instructions": "Raise the reported `go` or `toolchain` line from Go 1.20 or older to a supported release (see the replacement), for example with `go get go@<version> toolchain@<version>`.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-go-surfaces",
+            "title": "Align other Go version surfaces",
+            "instructions": "Update CI setup-go versions, Dockerfile `golang:` images, and other go.mod or go.work files in the repository so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "go version",
+            "purpose": "Confirm the active toolchain is the intended release."
+          },
+          {
+            "command": "go build ./... && go test ./...",
+            "purpose": "Build and test every package on the new release."
+          },
+          {
+            "command": "go vet ./...",
+            "purpose": "Catch problems the newer release reports."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Go release history and support policy",
+          "url": "https://go.dev/doc/devel/release",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261016211450/https://go.dev/doc/devel/release",
+          "archivedAt": "2026-10-16"
+        }
+      ],
+      "detector": "go",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      },
+      "packages": [
+        "example.com/core"
+      ],
+      "affectedPackages": 3
+    },
+    {
+      "id": "go.runtime.end-of-support-1.22:app/go.mod:3",
+      "ruleId": "go.runtime.end-of-support-1.22",
+      "title": "Go 1.22 is no longer supported",
+      "summary": "app/go.mod go directive 1.22 is on Go 1.22. The Go release policy supports a major release until two newer major releases exist. Go 1.22 support ended when Go 1.24 was released.",
+      "severity": "medium",
+      "location": {
+        "path": "app/go.mod",
+        "line": 3
+      },
+      "replacement": "Go 1.26 or later",
+      "deadline": "2025-02-11",
+      "migration": {
+        "constraints": [
+          "Keep go.mod, go.work, CI matrices, and container images on one supported Go release.",
+          "Check that every dependency's own go directive is compatible with the target toolchain."
+        ],
+        "steps": [
+          {
+            "id": "update-go-declaration",
+            "title": "Raise the Go version",
+            "instructions": "Raise the reported `go` or `toolchain` line from Go 1.22 to a supported release (see the replacement), for example with `go get go@<version> toolchain@<version>`.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-go-surfaces",
+            "title": "Align other Go version surfaces",
+            "instructions": "Update CI setup-go versions, Dockerfile `golang:` images, and other go.mod or go.work files in the repository so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "go version",
+            "purpose": "Confirm the active toolchain is the intended release."
+          },
+          {
+            "command": "go build ./... && go test ./...",
+            "purpose": "Build and test every package on the new release."
+          },
+          {
+            "command": "go vet ./...",
+            "purpose": "Catch problems the newer release reports."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Go release history and support policy",
+          "url": "https://go.dev/doc/devel/release",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261130162406/https://go.dev/doc/devel/release",
+          "archivedAt": "2026-11-30"
+        }
+      ],
+      "detector": "go",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      },
+      "packages": [
+        "example.com/app"
+      ],
+      "affectedPackages": 1
+    },
+    {
+      "id": "go.runtime.end-of-support-1.22:go.work:1",
+      "ruleId": "go.runtime.end-of-support-1.22",
+      "title": "Go 1.22 is no longer supported",
+      "summary": "go.work go directive 1.22 is on Go 1.22. The Go release policy supports a major release until two newer major releases exist. Go 1.22 support ended when Go 1.24 was released.",
+      "severity": "medium",
+      "location": {
+        "path": "go.work",
+        "line": 1
+      },
+      "replacement": "Go 1.26 or later",
+      "deadline": "2025-02-11",
+      "migration": {
+        "constraints": [
+          "Keep go.mod, go.work, CI matrices, and container images on one supported Go release.",
+          "Check that every dependency's own go directive is compatible with the target toolchain."
+        ],
+        "steps": [
+          {
+            "id": "update-go-declaration",
+            "title": "Raise the Go version",
+            "instructions": "Raise the reported `go` or `toolchain` line from Go 1.22 to a supported release (see the replacement), for example with `go get go@<version> toolchain@<version>`.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-go-surfaces",
+            "title": "Align other Go version surfaces",
+            "instructions": "Update CI setup-go versions, Dockerfile `golang:` images, and other go.mod or go.work files in the repository so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "go version",
+            "purpose": "Confirm the active toolchain is the intended release."
+          },
+          {
+            "command": "go build ./... && go test ./...",
+            "purpose": "Build and test every package on the new release."
+          },
+          {
+            "command": "go vet ./...",
+            "purpose": "Catch problems the newer release reports."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Go release history and support policy",
+          "url": "https://go.dev/doc/devel/release",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261130162406/https://go.dev/doc/devel/release",
+          "archivedAt": "2026-11-30"
+        }
+      ],
+      "detector": "go",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      },
+      "affectedPackages": 0
+    },
+    {
+      "id": "go.runtime.end-of-support-1.22:ui/go.mod:3",
+      "ruleId": "go.runtime.end-of-support-1.22",
+      "title": "Go 1.22 is no longer supported",
+      "summary": "ui/go.mod go directive 1.22 is on Go 1.22. The Go release policy supports a major release until two newer major releases exist. Go 1.22 support ended when Go 1.24 was released.",
+      "severity": "medium",
+      "location": {
+        "path": "ui/go.mod",
+        "line": 3
+      },
+      "replacement": "Go 1.26 or later",
+      "deadline": "2025-02-11",
+      "migration": {
+        "constraints": [
+          "Keep go.mod, go.work, CI matrices, and container images on one supported Go release.",
+          "Check that every dependency's own go directive is compatible with the target toolchain."
+        ],
+        "steps": [
+          {
+            "id": "update-go-declaration",
+            "title": "Raise the Go version",
+            "instructions": "Raise the reported `go` or `toolchain` line from Go 1.22 to a supported release (see the replacement), for example with `go get go@<version> toolchain@<version>`.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-go-surfaces",
+            "title": "Align other Go version surfaces",
+            "instructions": "Update CI setup-go versions, Dockerfile `golang:` images, and other go.mod or go.work files in the repository so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "go version",
+            "purpose": "Confirm the active toolchain is the intended release."
+          },
+          {
+            "command": "go build ./... && go test ./...",
+            "purpose": "Build and test every package on the new release."
+          },
+          {
+            "command": "go vet ./...",
+            "purpose": "Catch problems the newer release reports."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Go release history and support policy",
+          "url": "https://go.dev/doc/devel/release",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261130162406/https://go.dev/doc/devel/release",
+          "archivedAt": "2026-11-30"
+        }
+      ],
+      "detector": "go",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      },
+      "packages": [
+        "example.com/ui"
+      ],
+      "affectedPackages": 2
+    }
+  ],
+  "unclassified": {
+    "count": 0,
+    "references": []
+  },
+  "diagnostics": [],
+  "data": {
+    "source": "bundled",
+    "version": "0.3.4",
+    "createdAt": null,
+    "reviewedThrough": "2026-12-30",
+    [..],
+    "stale": false
+  },
+  "coverage": {
+    "ecosystems": [
+      "go"
+    ],
+    "filesRead": [
+      "app/go.mod",
+      "core/go.mod",
+      "go.work",
+      "ui/go.mod"
+    ],
+    "unsupportedFiles": []
+  },
+  "asOf": "2026-12-30",
+  "identity": {
+    "commit": null,
+    "offingVersion": "0.1.9"
+  }
+}

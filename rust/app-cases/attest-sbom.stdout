@@ -1,0 +1,77 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  ],
+  "predicateType": "https://velella.sh/offing/attestation/v1/",
+  "predicate": {
+    [..],
+    "offingVersion": "0.1.9",
+    "ebb": {
+      "version": "0.3.4",
+      "digest": "sha256:106bba2c022fe3087545005489f978e77b7f7004c6ed5dd64ce4fef5aaaaa3e8"
+    },
+    "input": "sbom",
+    "components": [
+      {
+        "purl": "pkg:npm/request",
+        "version": "2.88.2",
+        "location": "/components/0",
+        "status": "affected",
+        "rules": [
+          {
+            "ruleId": "npm.package.request.deprecated",
+            "event": "deprecated",
+            "sources": [
+              "https://www.npmjs.com/package/request"
+            ],
+            "date": "2020-02-11",
+            [..],
+            "replacement": "Native fetch or a maintained HTTP client"
+          },
+          {
+            "ruleId": "osv.npm.request",
+            "event": "deprecated",
+            "sources": [
+              "https://osv.dev/vulnerability/GHSA-p8p7-x288-28g6"
+            ]
+          }
+        ]
+      },
+      {
+        "purl": "pkg:docker/library/alpine",
+        "version": "3.18",
+        "location": "/components/2",
+        "status": "affected",
+        "rules": [
+          {
+            "ruleId": "container.alpine.eol-3.20-and-older",
+            "event": "end-of-life",
+            "sources": [
+              "https://alpinelinux.org/releases/",
+              "https://github.com/docker-library/official-images/blob/master/library/alpine"
+            ],
+            "date": "2025-05-09",
+            [..],
+            "replacement": "An alpine image on a supported release line"
+          }
+        ]
+      }
+    ],
+    "noData": [
+      {
+        "name": "unpurlable fixture",
+        "location": "/metadata/component"
+      },
+      {
+        "purl": "pkg:npm/offing-test-unknown-component",
+        "version": "1.2.3",
+        "location": "/components/1"
+      }
+    ]
+  }
+}

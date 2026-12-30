@@ -1,0 +1,8 @@
+examples/inventory/azure-webapps.json
+  orders-portal  18  affected  serverless.azure-app-service.node-18  /0/siteConfig/linuxFxVersion
+  legacy-timer-jobs  3  affected  serverless.azure-functions.runtime-2-x-and-3-x  /1/siteConfig/FUNCTIONS_EXTENSION_VERSION
+  legacy-timer-jobs  3.8  affected  serverless.azure-app-service.python-below-3-10  /1/siteConfig/linuxFxVersion
+  reporting-php  8.1  affected  serverless.azure-app-service.php-8-1  /2/siteConfig/windowsFxVersion
+
+Checked, not affected
+  search-service  24  not-affected    /3/siteConfig/linuxFxVersion

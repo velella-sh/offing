@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "offing.fix.v1",
+  "patches": [
+    {
+      "path": "kustomize/ingress.yaml",
+      "diff": "--- a/kustomize/ingress.yaml\n+++ b/kustomize/ingress.yaml\n@@ -1,3 +1,3 @@\n-apiVersion: networking.k8s.io/v1beta1\n+apiVersion: networking.k8s.io/v1\n kind: Ingress\n metadata:",
+      "fixer": "kubernetes-ingress-v1"
+    },
+    {
+      "path": "manifests/dump.yaml",
+      "diff": "--- a/manifests/dump.yaml\n+++ b/manifests/dump.yaml\n@@ -32,5 +32,5 @@\n             - name: web\n               image: example/web:1.0.0\n-  - apiVersion: batch/v1beta1\n+  - apiVersion: batch/v1\n     kind: CronJob\n     metadata:",
+      "fixer": "kubernetes"
+    },
+    {
+      "path": "manifests/helm-rendered.yaml",
+      "diff": "--- a/manifests/helm-rendered.yaml\n+++ b/manifests/helm-rendered.yaml\n@@ -18,5 +18,5 @@\n ---\n # Source: mychart/templates/cronjob.yml\n-apiVersion: batch/v1beta1\n+apiVersion: batch/v1\n kind: CronJob\n metadata:",
+      "fixer": "kubernetes"
+    },
+    {
+      "path": "manifests/helm-rendered.yaml",
+      "diff": "--- a/manifests/helm-rendered.yaml\n+++ b/manifests/helm-rendered.yaml\n@@ -3,17 +3,20 @@\n # Rendered as if the cluster lacked networking.k8s.io/v1 and v1beta1 Ingress\n # (the legacy branch of negative/helm/mychart/templates/ingress.yaml).\n-apiVersion: extensions/v1beta1\n-kind: Ingress\n-metadata:\n-  name: mychart\n-spec:\n-  rules:\n-    - host: example.test\n-      http:\n-        paths:\n-          - path: /\n-            backend:\n-              serviceName: mychart\n-              servicePort: 80\n+apiVersion: networking.k8s.io/v1\n+kind: Ingress\n+metadata:\n+  name: mychart\n+spec:\n+  rules:\n+    - host: example.test\n+      http:\n+        paths:\n+          - path: /\n+            pathType: ImplementationSpecific\n+            backend:\n+              service:\n+                name: mychart\n+                port:\n+                  number: 80\n ---\n # Source: mychart/templates/cronjob.yml",
+      "fixer": "kubernetes-ingress-v1"
+    },
+    {
+      "path": "manifests/web.yaml",
+      "diff": "--- a/manifests/web.yaml\n+++ b/manifests/web.yaml\n@@ -32,5 +32,5 @@\n           image: example/web:1.0.0\n ---\n-apiVersion: batch/v1beta1\n+apiVersion: batch/v1\n kind: CronJob\n metadata:",
+      "fixer": "kubernetes"
+    },
+    {
+      "path": "manifests/web.yaml",
+      "diff": "--- a/manifests/web.yaml\n+++ b/manifests/web.yaml\n@@ -1,16 +1,19 @@\n # A legacy Ingress and CronJob next to a supported Deployment, in one file.\n-apiVersion: extensions/v1beta1\n-kind: Ingress\n-metadata:\n-  name: web\n-spec:\n-  rules:\n-    - host: example.test\n-      http:\n-        paths:\n-          - path: /\n-            backend:\n-              serviceName: web\n-              servicePort: 80\n+apiVersion: networking.k8s.io/v1\n+kind: Ingress\n+metadata:\n+  name: web\n+spec:\n+  rules:\n+    - host: example.test\n+      http:\n+        paths:\n+          - path: /\n+            pathType: ImplementationSpecific\n+            backend:\n+              service:\n+                name: web\n+                port:\n+                  number: 80\n ---\n apiVersion: apps/v1",
+      "fixer": "kubernetes-ingress-v1"
+    }
+  ],
+  "refusals": [
+    {
+      "fixer": "kubernetes",
+      "findingId": "kubernetes.helm.repository.stable.end-of-life:helm/mychart/Chart.yaml:8",
+      "ruleId": "kubernetes.helm.repository.stable.end-of-life",
+      "path": "helm/mychart/Chart.yaml",
+      "line": 8,
+      "reason": "Offing does not move a chart to another repository. Choose a maintained repository by hand."
+    },
+    {
+      "fixer": "kubernetes",
+      "findingId": "kubernetes.networking-k8s-io.ingress.v1beta1.removed:kustomize/ingress.yaml:1",
+      "ruleId": "kubernetes.networking-k8s-io.ingress.v1beta1.removed",
+      "path": "kustomize/ingress.yaml",
+      "line": 1,
+      "reason": "The replacement needs a spec change, not only an `apiVersion` rewrite."
+    },
+    {
+      "fixer": "kubernetes",
+      "findingId": "kubernetes.batch.cronjob.v1beta1.removed:kustomize/kustomization.yaml:10",
+      "ruleId": "kubernetes.batch.cronjob.v1beta1.removed",
+      "path": "kustomize/kustomization.yaml",
+      "line": 10,
+      "reason": "The line is not an `apiVersion` declaration."
+    },
+    {
+      "fixer": "kubernetes",
+      "findingId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed:kustomize/kustomization.yaml:18",
+      "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
+      "path": "kustomize/kustomization.yaml",
+      "line": 18,
+      "reason": "The Kubernetes resource at the finding no longer matches the parsed API version and kind."
+    },
+    {
+      "fixer": "kubernetes",
+      "findingId": "kubernetes.extensions.ingress.v1beta1.removed:manifests/dump.yaml:4",
+      "ruleId": "kubernetes.extensions.ingress.v1beta1.removed",
+      "path": "manifests/dump.yaml",
+      "line": 4,
+      "reason": "The replacement needs a spec change, not only an `apiVersion` rewrite."
+    },
+    {
+      "fixer": "kubernetes-ingress-v1",
+      "findingId": "kubernetes.extensions.ingress.v1beta1.removed:manifests/dump.yaml:4",
+      "ruleId": "kubernetes.extensions.ingress.v1beta1.removed",
+      "path": "manifests/dump.yaml",
+      "line": 4,
+      "reason": "The line no longer holds the `apiVersion` of a legacy Ingress."
+    },
+    {
+      "fixer": "kubernetes",
+      "findingId": "kubernetes.extensions.ingress.v1beta1.removed:manifests/helm-rendered.yaml:5",
+      "ruleId": "kubernetes.extensions.ingress.v1beta1.removed",
+      "path": "manifests/helm-rendered.yaml",
+      "line": 5,
+      "reason": "The replacement needs a spec change, not only an `apiVersion` rewrite."
+    },
+    {
+      "fixer": "kubernetes",
+      "findingId": "kubernetes.policy.podsecuritypolicy.v1beta1.removed:manifests/psp.yml:3",
+      "ruleId": "kubernetes.policy.podsecuritypolicy.v1beta1.removed",
+      "path": "manifests/psp.yml",
+      "line": 3,
+      "reason": "PodSecurityPolicy has no equivalent API version. Review the migration packet for Pod Security Admission."
+    },
+    {
+      "fixer": "kubernetes",
+      "findingId": "kubernetes.extensions.ingress.v1beta1.removed:manifests/web.yaml:2",
+      "ruleId": "kubernetes.extensions.ingress.v1beta1.removed",
+      "path": "manifests/web.yaml",
+      "line": 2,
+      "reason": "The replacement needs a spec change, not only an `apiVersion` rewrite."
+    }
+  ]
+}

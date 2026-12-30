@@ -1,0 +1,221 @@
+Offing — local-first deprecation intelligence
+
+Usage:
+  offing scan [path] [--no-cache] [--json | --format <text|json|markdown|junit|sarif|rdjson|codequality|compact|html|slack|teams|webhook|mermaid|vex>]
+  offing scan <owner>/<repo>   # scan a public GitHub repository without a token
+  offing scan --demo [--json | --format <text|json|markdown|junit|sarif|rdjson|codequality|compact|html|slack|teams|webhook|mermaid|vex>]   # scan an in-memory demo project that always has findings
+  offing scan [path] --baseline <file> [--baseline <file>...] [--baseline-warn-days <n>] [--on-expired resurface|fail] [--today <YYYY-MM-DD>] [--json]
+  offing scan [path] --as-of <YYYY-MM-DD> [--json]   # scan as the world will look on a date; --today is an alias
+  offing scan [path] --min-support-days <n>   # warn on lines whose support ends within n days
+  offing scan [path] --kube-version <1.29>   # report only the Kubernetes APIs removed by that cluster version
+  offing scan [path] --show-all   # also list findings with no source usage
+  offing scan [path] --write-status
+  offing scan [path] --interactive   # browse findings and open them in $EDITOR; plain text when not a terminal
+  offing scan [path] --fail-on <severity|none>   # exit 1 when a finding is at or above the severity
+  offing scan [path] --ignore <path>   # ignore paths or glob patterns during scan
+  offing scan [path] --only <ecosystem|rule-prefix>   # keep only matching findings; repeatable
+  offing scan [path] --exclude <ecosystem|rule-prefix>   # drop matching findings; repeatable
+  offing scan [path] --no-cache   # bypass the scan cache and re-scan all files fresh
+  offing forecast [path] [--months <n>] [--as-of <YYYY-MM-DD>] [--no-predicted] [--min-confidence <low|medium|high>] [--svg [--animate] | --timeline | --json | --format mermaid]   # what reaches end of life next, by horizon
+  offing forecast [path] [--months <n>] [--as-of <YYYY-MM-DD>] [--no-predicted] [--min-confidence <low|medium|high>] --ics [file] [--force]   # export the forecast as a calendar
+  offing plan [path] [--json] [--wave <n>]   # migration waves from a scan; --wave prints one zero-based wave
+  offing inventory <file>... [--format auto|<importer-id>] [--json] [--fail-on <severity|none>] [--redact]   # lifecycle of what a cloud or cluster export names; reads files only
+  offing drift [path] [--json] [--check] [--runtime <id>] [--align <release>]   # report every runtime version a repository states and whether they agree
+  offing drift [path] [--json] [--check] [--runtime <id>] [--align <release>]   # report runtime versions that disagree, per runtime; never writes a file
+  offing upgrade-check --to <runtime@version> [path] [--json] [--graph] [--format mermaid|svg]   # dependencies whose declared support excludes the target runtime
+  offing badge [path] --snippet <markdown|html|rst> [--repo <owner/name>] [--branch <name>]   # print README markup for the published badge
+  offing badge [path] --shields   # print shields.io endpoint JSON for the current scan
+  offing diff <base>..<head> [path] [--json]   # findings a change introduced or fixed; exit 1 only when it introduced some
+  offing drift [path] [--json] [--check] [--runtime <id>] [--align <release>]   # report runtime versions that disagree; --align prints a patch and writes nothing
+  offing drift [path] [--json] [--check] [--runtime <id>] [--align <release>]   # report every runtime version a repository states and whether they agree
+  offing receipt [path] --before <scan.json> [--format markdown|json|verify-result] [--fail-on-introduced]   # what a change resolved, left, or introduced; never runs a command
+  offing scan <path> <path>... [--all <dir>] [--json]   # several projects, per-project and combined counts
+  offing scan [path] --package <name>   # monorepo: report one workspace package
+  offing scan [path] --action-tree   # also judge the actions that actions use; reads action.yml from GitHub
+  offing scan [path] --by-owner [--json]   # group findings by CODEOWNERS owner; files with no owner are listed as unowned
+  offing scan --sbom <file|-> [--json | --format <format>]   # scan a CycloneDX, SPDX or Syft JSON SBOM
+  offing scan [path] --lookahead <duration>   # fail when a supported deadline is within the lookahead
+  offing scan [path] [--fail-on-eol] [--fail-within <days>]   # block ended or upcoming deadlines
+  offing scan [path] --policy <ref> [--policy-online]   # apply an inherited fleet policy
+  offing scan --image <image:ref|archive.tar> [--image-pull] [--json]   # scan a Linux container image
+  offing scan [path] --ci [--json] [--base <sha> --head <sha>] [--ci-mode <observe|protect|enforce>] [--ci-full] [--ci-fetch-depth <n>] [--ci-incremental]
+  offing scan [path] --ci --ci-provider gitlab [--code-quality-report <file>]
+  offing rollup <report.json>... [--owners <file>] [--json | --html]   # merge saved scan reports by product and owner; reads files only
+  offing renovate-preset [path]   # print Renovate packageRules for replacements and runtime pins; does not edit config
+  offing dependabot-config [path]   # print a dependabot.yml that groups updates for deprecated packages; does not write files
+  offing fix [path] [--dry-run] [--json]   # print patches for deterministic fixes; nothing is written
+  offing fix [path] --branch [--json]      # apply the fixes on a local offing/fix branch and commit; never pushes
+  offing fix [path] --verify [--branch]    # verify the selected findings against an isolated patch result
+  offing fix [path] --show [--branch] [--no-animation]   # play the fixes as a before-and-after view; nothing is written without --branch
+  offing fix [path] --lockfile             # also override transitive end-of-life npm packages; runs npm, pnpm or yarn and uses the network
+  offing fix [path] --check-inputs         # compare action.yml of both action versions; holds a bump that drops a used input; uses the network
+  offing fix [path] --kube-version <1.29>  # fix only the Kubernetes APIs removed by that cluster version
+  offing fix [path] --actions              # only GitHub Actions workflows: actions, workflow commands, job images
+  offing fix --actions --pr                # push the workflow fixes and open or update one pull request
+  offing baseline [path] [--output <file>]
+  offing check-snippet --path <path> [--project-file <path>] [--json]   # check a snippet from stdin, with optional project evidence
+  offing check-snippet --markdown <file|-> [--json]
+  offing guard [--fail-on <severity|none>] [--allow <purl>] [--force] [--verbose] <manager> <install|add> <package>...
+  offing guard --protocol   # read one Agent Guard v1 JSON request from stdin
+  offing usage [--file <path>] [--json]
+  offing mcp
+  offing data status [--json]
+  offing export --format cle [--data-version <version>]   # CLE 1.0 snapshots, one JSON document per line and component; skipped rules reported on stderr
+  offing export --format portal [path...] [--data-version <version>] [--report-base-url <url>]   # developer-portal catalog: severity counts, next end-of-life date, and report link per scanned path
+  offing sbom enrich <bom.json> [--data-version <version>]   # print enriched CycloneDX or SPDX JSON; leaves the input unchanged
+  offing watch add|remove <path>   # register a project for the digest
+  offing watch [run] [--weekly] [--json]   # re-scan registered projects, print only what changed
+  offing watch list [--json]
+  offing init [path] [--file AGENTS.md|CLAUDE.md] [--fail-on <severity>] [--yes] [--dry-run]   # ask what to set up; apply the defaults for CI, the pre-push hook, and agents
+  offing init agent [path] [--file AGENTS.md|CLAUDE.md] [--dry-run]   # detect agent host and write matching config
+  offing init --agents [path] [--file AGENTS.md|CLAUDE.md] [--dry-run]
+  offing init --hooks [path] [--fail-on <severity>] [--dry-run]   # git pre-push hook; combine with --agents
+  offing init --personal [--fail-on <severity>] [--yes] [--dry-run]   # global config and pre-push hook for every repository
+  offing setup [path] [--yes] [--dry-run]
+  offing new-detector <id> [--ecosystem <slug>]
+  offing new-fixtures <id> [--ecosystem <slug>]   # create match/clean fixtures for a rule Ebb defines
+  offing rules test <id>   # run a rule against tests/fixtures/<id>/match and clean; exits 1 on a failed fixture
+  offing data update [--data-version <version>] [--json]
+  offing explain <finding-id> [path] [--json]
+  offing context <finding-id> [path] [--json]
+  offing doctor [path] [--system] [--tests] [--json]
+  offing doctor [path] --ci [--ci-branch <branch>] [--ci-rules <file>]
+  offing report-issue <finding-id> [path] [--output <file>]
+  offing capabilities [--json]
+  offing completions <bash|zsh|fish>   # print a shell completion script
+  offing lsp
+  offing attest [path] --subject <file|sha256:...> [--sbom <file>] [--data-version <version>]
+  offing attest check <statement|bundle> [--subject <file|sha256:...>] [--today <date>]
+  offing autopilot [path] --dry-run [--wave <n> | --finding <id>] [--to <runtime@version>] [--agent <driver>]
+  offing autopilot [path] --prepare [--replay <recording>] [--wave <n> | --finding <id>] [--to <runtime@version>]
+  offing autopilot [path] --run-replay <recording> [--agent replay] [--allow-red-baseline <test>] [--wave <n> | --finding <id>]
+  offing autopilot [path] --resume <run> --run-replay <remaining-recording>
+  offing autopilot [path] --test-only [--container]
+  offing autopilot [path] --undo [run]
+  offing campaign-board <state.json> --out <dir>  # export recorded campaign progress
+  offing campaign plan <campaign.yml> --fleet <fleet.json> [--json]  # preview a pinned migration
+  offing campaign status <state.json> [--json]  # read recorded campaign state
+  offing campaign run <state.json> --inputs <local.json> [--one-batch] [--json]  # replay approved checkouts
+  offing campaign publish <state.json> --hosts <approval.json> [--one-batch] [--json]
+  offing campaign refresh <state.json> --hosts <approval.json> [--json]
+  offing campaign track <state.json> --operations <approval.json> [--json]
+  offing campaign pause|resume <state.json> [--json]
+  offing campaign cancel <state.json> [--hosts <approval.json>] [--json]
+  offing campaign retry <state.json> <repository|--failed> [--json]
+  offing codemod test <dir>    # check a codemod and its fixtures
+  offing config validate [path] [--json]
+  offing diff <base>..<head> [path] --upgrades [--merge-result] [--json]
+  offing diff --replay [path] [--last <n>] [--protect <severity,...>] [--json]
+  offing diff --replay [--remote <provider:repo>] [--budget-ms <n>] [--concurrency <n>] [--compare <report.json>]
+  offing diff (--patch <file> | --stdin) --base <commit> [path] [--json]
+  offing drift [path] --inventory <file>... [--json] [--check] [--redact]   # code version, running version and gap per service; repeat --inventory for each export
+  offing drivers list
+  offing drivers test <driver|command>
+  offing fix [path] --runtime <node|python|go> [--branch | --pr]   # move every version pin to one LTS or supported line
+  offing fleet <organization> --adoption-plan --json [--rollout-template <workflow@SHA>] [--rollout-pilot <n>] [--rollout-wave <n>] [--rollout-max-failures <n>]   # plan a staged CI rollout
+  offing fleet --repos <pins-file> --adoption-plan --json [--rollout-checkouts <map.json>]
+  offing fleet --rollout-apply <plan.json> --rollout-checkouts <map.json> --rollout-journal <journal.json>
+  offing fleet --rollout-rollback <plan.json> --rollout-checkouts <map.json> --rollout-journal <journal.json>
+  offing fleet <organization|group> --policy <file|reference> [--json | --html]
+  offing fleet <organization|group> [--gitlab] [--gitlab-url <url>] [--json | --html]   # scan pinned repository inputs
+  offing fleet <organization|group> [--include <glob>] [--exclude <glob>] [--topic <topic>] [--repos <file>] [--image-lineage --json]
+  offing fleet <organization> --actions --pr [--include <glob>] [--exclude <glob>] [--repos <file>]   # one workflow rescue pull request per repository
+  offing fleet --repos <file> [--json | --html]   # read public github/owner/repository@SHA pins across owners
+  offing fleet <organization|group> --json --forecast-input [--as-of <YYYY-MM-DD>]   # save private forecast evidence
+  offing fleet <organization|group> --json --campaign-input [--as-of <YYYY-MM-DD>]   # save private planning evidence
+  offing fleet <organization|group> --json --what-if-target <runtime@version> [--as-of <YYYY-MM-DD>]
+  offing forecast --fleet <organization|group|fleet.json> [--as-of <YYYY-MM-DD>] [--by owner|repository | --json | --card [--theme light|dark] | --ics <dir> | --digest <dir>]
+  offing forecast [path] --target <runtime@version> [--target <runtime@version>] [--effort] [--format markdown|json]
+  offing forecast --fleet <fleet.json> --target <runtime@version> [--format markdown|json]
+  offing hook <host> [--fail-on <severity|none>]   # check the file an agent just wrote and answer in its hook protocol
+  offing hook session-start <host>   # supply cached lifecycle evidence at session start
+  offing hook session-end <host>   # close the session in local agent memory
+  offing init --hooks-for <host> [path] [--dry-run]   # post-edit hook for one detected agent host
+  offing init --hooks --list [path]   # show agent hook stability and availability
+  offing init --hooks --remove [--hooks-for <host>] [path] [--dry-run]   # remove managed agent hooks
+  offing init --ci <observe|protect|enforce|remove> [path] [--job <workflow>#<job> | --merge-queue] [--dry-run | --yes]
+  offing init --agent-memory [path] [--dry-run]   # remember repeated hook rejections for this project, locally; off by default
+  offing init --agents --agent-memory [path]   # write the suggestions into a managed block; --agents --dry-run previews them
+  offing init --clear-agent-memory [path] [--dry-run]   # delete this project's memory and turn it off
+  offing lineage [path] [--json | --format mermaid] [--resolve-digests]   # trace container base images
+  offing migrate <finding-id> [path] --driver <name> [--replay <recording>] [--timeout-ms <n>]
+  offing migrate <finding-id> [path] --agent <command> [--timeout-ms <n>]
+  offing migrate --from-refusals [path] --agent <command> [--timeout-ms <n>]
+  offing org-dashboard <fleet.json> --out <dir> [--previous <forecast.json>]  # export an organization dashboard
+  offing policy validate [repository] [--policy <ref>] [--today <date>]
+  offing policy explain <rule> [repository] [--policy <ref>]
+  offing policy pull [repository] [--policy <ref>]
+  offing prompt [path] [--format <text|json>] [--symbol <s>]   # shell prompt segment such as ⏳2, read from the scan cache only
+  offing proof verify <file> [--repo <path>]  # check a migration proof against local Git and log evidence
+  offing release-gate <ref|path> | --sbom <file|-> | --attestation <bundle> [--within-days <days> | --support-until <date>] [--today <date>] [--no-data fail|warn|ignore] [--json | --format text|json|sarif]
+    --attestation also requires --subject <artifact> --repo <owner/repo> --signer-workflow <workflow> --trusted-root <file>
+  offing rollback-readiness <release-ref> --candidate <tag> [--within-days <days> | --support-until <date>] [--today <date>] [--no-data fail|warn|ignore] [--json | --format text|json|sarif]
+    Repeat --candidate 1 to 3 times. --within-days defaults to 30.
+  offing scan [path] --instructions [--json | --format markdown]
+  offing scan [path] --actions-lock [--base <ref> --head <ref>] [--json]   # offline GitHub Actions lockfile facts
+  offing scan [path] --why-red <log>   # say whether a failed run's log or annotations show an end of life; repeatable
+  offing setup <path|owner/repo> --proposal --output <directory> [--public-snapshot] [--replay-evidence <file>]
+  offing upgrade <name> <version> [path] [--dry-run | --pr]   # move a runtime, image or direct npm package to a version; --pr opens a pull request
+  offing usage --session <id> [--format json|markdown|svg]
+  offing verify [path]   # check the installed release's files against its manifest and say what it cannot check offline
+  offing verify <offing-proof.json> [--repo <path>]   # check a pull request receipt, the same as offing proof verify
+  offing watch --board [--json]   # ranked risk board across watched projects, with trend arrows
+  offing --debug …   # on unexpected failures, print the stack trace
+  offing --lang <en|zh|ja|es|pt|fa> …   # language of messages; the default follows LANG
+  offing --help --all
+  offing --version
+
+Examples:
+  offing scan . --fail-on high
+  offing baseline . --output offing-baseline.json
+  offing forecast . --months 6
+  offing forecast . --months 6
+  offing plan . --json
+  offing drift . --check
+  offing upgrade-check --to nodejs@22
+  offing inventory lambda.json
+  offing badge . --snippet markdown
+  offing diff main..HEAD
+  offing drift . --check
+  offing receipt . --before before.json
+  offing rollup reports/*.json --owners owners.json --html
+  offing renovate-preset .
+  offing dependabot-config .
+  offing fix . --dry-run
+  offing check-snippet --path Dockerfile < Dockerfile.new
+  offing guard npm install request
+  offing usage --json
+  offing mcp
+  offing data status
+  offing watch add ~/code/my-app
+  offing init --hooks --dry-run
+  offing setup --dry-run
+  offing new-detector my-lang --ecosystem my-lang
+  offing new-fixtures npm.package.sample.deprecated
+  offing rules test npm.package.request.deprecated
+  offing explain <finding-id> .
+  offing context <finding-id> .
+  offing doctor --system
+  offing report-issue <finding-id> . --output issue.md
+  offing capabilities --json
+  offing completions zsh > ~/.zfunc/_offing
+  offing attest --subject package.tgz --sbom sbom.cdx.json > lifecycle.intoto.json
+  offing autopilot . --dry-run --to nodejs@22
+  offing campaign-board state.json --out board
+  offing campaign plan campaign.yml --fleet fleet.json
+  offing codemod test ./my-codemod
+  offing config validate
+  offing drivers test replay
+  offing fleet my-organization --json --jobs 4
+  offing hook claude-code
+  offing lineage . --format mermaid
+  offing lsp
+  offing migrate <finding-id> --agent 'my-agent "$OFFING_MIGRATION_PROMPT_FILE"'
+  offing org-dashboard fleet.json --out dashboard
+  offing policy validate
+  offing prompt --symbol EOL:
+  offing proof verify offing-proof.json
+  offing release-gate . --within-days 30
+  offing rollback-readiness v2.0.0 --candidate v1.9.0
+  offing upgrade nodejs 24 --dry-run
+  offing verify

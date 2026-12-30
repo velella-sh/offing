@@ -1,0 +1,9 @@
+Offing — ローカル優先の非推奨インテリジェンス
+
+使い方:
+  offing scan [path]   # サポート終了を迎えるものを見つける
+  offing fix [path] --dry-run   # 修正をプレビューする
+  offing guard npm install <package>   # 非推奨パッケージをインストール前に止める
+
+  offing --help --all   # すべてのコマンドとフラグを一覧表示する
+  offing --version

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "offing.drift.v1",
+  "runtimes": [
+    {
+      "runtime": "java",
+      "pins": [
+        {
+          "path": ".java-version",
+          "line": 1,
+          "source": ".java-version",
+          "raw": "21",
+          "kind": "pin",
+          "release": "21"
+        },
+        {
+          "path": "Dockerfile",
+          "line": 1,
+          "source": "Dockerfile FROM",
+          "raw": "17",
+          "kind": "pin",
+          "release": "17"
+        },
+        {
+          "path": "Dockerfile",
+          "line": 6,
+          "source": "Dockerfile FROM",
+          "raw": "17",
+          "kind": "pin",
+          "release": "17"
+        },
+        {
+          "path": "pom.xml",
+          "line": 8,
+          "source": "pom.xml compiler setting",
+          "raw": "17",
+          "kind": "floor",
+          "release": "17"
+        }
+      ],
+      "releases": [
+        "17",
+        "21"
+      ],
+      "floorConflicts": [],
+      "drifted": true
+    }
+  ]
+}

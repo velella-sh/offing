@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "offing.fix.v1",
+  "patches": [
+    {
+      "path": ".github/workflows/build.yml",
+      "diff": "--- a/.github/workflows/build.yml\n+++ b/.github/workflows/build.yml\n@@ -5,3 +5,3 @@\n     runs-on: ubuntu-latest\n     steps:\n-      - uses: actions/checkout@v4\n+      - uses: actions/checkout@v5",
+      "fixer": "github-actions-uses"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "diff": "--- a/.github/workflows/test.yml\n+++ b/.github/workflows/test.yml\n@@ -5,5 +5,5 @@\n     runs-on: ubuntu-latest\n     steps:\n-      - uses: actions/setup-node@v4\n+      - uses: actions/setup-node@v5\n         with:\n           node-version: \"24\"",
+      "fixer": "github-actions-uses"
+    }
+  ],
+  "refusals": [
+    {
+      "fixer": "github-actions-uses",
+      "findingId": "nodejs.runtime.eol-24:.github/workflows/test.yml:9",
+      "ruleId": "nodejs.runtime.eol-24",
+      "path": ".github/workflows/test.yml",
+      "line": 9,
+      "reason": "The runtime is not a literal end-of-life version at the finding."
+    }
+  ]
+}

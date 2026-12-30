@@ -1,0 +1,920 @@
+{
+  "schemaVersion": "offing.scan.v1",
+  "root": "[CWD]/tests/fixtures/database",
+  "scannedAt": "[..]",
+  "findings": [
+    {
+      "id": "container.mysql.eol-8.0-and-older:positive/compose.yaml:7",
+      "ruleId": "container.mysql.eol-8.0-and-older",
+      "title": "MySQL image release lines 8.0 and older are past end-of-life",
+      "summary": "positive/compose.yaml uses mysql:5.7. Oracle moved the listed MySQL release lines to Sustaining Support, which does not include new fixes or security updates.",
+      "severity": "high",
+      "location": {
+        "path": "positive/compose.yaml",
+        "line": 7
+      },
+      "replacement": "A mysql image on a supported release such as the 8.4 LTS line",
+      "deadline": "2026-04-21",
+      "migration": {
+        "constraints": [
+          "A new MySQL release line can need a data directory upgrade; read the upgrade notes and take a backup before starting the new image on existing data.",
+          "Check SQL modes, authentication plugins, and client libraries against the target release."
+        ],
+        "steps": [
+          {
+            "id": "update-image-declaration",
+            "title": "Update the base image",
+            "instructions": "Change the reported FROM line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-image-surfaces",
+            "title": "Align other image references",
+            "instructions": "Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Validate the Compose file after changing the image tag."
+          },
+          {
+            "command": "docker compose run --rm db mysqld --version",
+            "purpose": "Confirm the database container runs the intended release (service name may differ)."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "MySQL end-of-life notice",
+          "url": "https://www.mysql.com/support/eol-notice.html",
+          "accessedAt": "2026-12-03",
+          "archiveUrl": "https://web.archive.org/web/20261116134458/https://www.mysql.com/support/eol-notice.html",
+          "archivedAt": "2026-11-16"
+        },
+        {
+          "title": "Docker Official Image tags for mysql",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/mysql",
+          "accessedAt": "2026-12-03",
+          "archiveUrl": "https://web.archive.org/web/20261202040013/https://github.com/docker-library/official-images/blob/master/library/mysql",
+          "archivedAt": "2026-12-02"
+        }
+      ],
+      "detector": "container",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "container.postgres.eol-13-and-older:positive/compose.yaml:3",
+      "ruleId": "container.postgres.eol-13-and-older",
+      "title": "PostgreSQL image major versions 13 and older are end-of-life",
+      "summary": "positive/compose.yaml uses postgres:12. The PostgreSQL project no longer releases fixes for these major versions.",
+      "severity": "high",
+      "location": {
+        "path": "positive/compose.yaml",
+        "line": 3
+      },
+      "replacement": "A postgres image on a supported major version (the upgrade needs a dump/restore or pg_upgrade)",
+      "deadline": "2025-11-13",
+      "migration": {
+        "constraints": [
+          "A major PostgreSQL upgrade does not reuse the old data directory: the data must be dumped and restored, or migrated with pg_upgrade, before the new image can start on it.",
+          "Check extensions, client libraries, and any init scripts against the target major version, and take a backup first."
+        ],
+        "steps": [
+          {
+            "id": "update-image-declaration",
+            "title": "Update the base image",
+            "instructions": "Change the reported FROM line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-image-surfaces",
+            "title": "Align other image references",
+            "instructions": "Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Validate the Compose file after changing the image tag."
+          },
+          {
+            "command": "docker compose run --rm db postgres --version",
+            "purpose": "Confirm the database container runs the intended major version (service name may differ)."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Docker Official Image tags for PostgreSQL",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/postgres",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261128124036/https://github.com/docker-library/official-images/blob/master/library/postgres",
+          "archivedAt": "2026-11-28"
+        }
+      ],
+      "detector": "container",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "container.postgres.eol-17:zero/compose.yaml:3",
+      "ruleId": "container.postgres.eol-17",
+      "title": "PostgreSQL image release line 17 reaches end of life on 2029-11-08",
+      "summary": "zero/compose.yaml uses postgres:17. The PostgreSQL versioning policy lists 2029-11-08 as the final release date for major version 17, which the official postgres image tags follow.",
+      "severity": "low",
+      "location": {
+        "path": "zero/compose.yaml",
+        "line": 3
+      },
+      "deadline": "2029-11-08",
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "detector": "container",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "container.redis.eol-7.4:zero/compose.yaml:11",
+      "ruleId": "container.redis.eol-7.4",
+      "title": "Redis image release line 7.4 reaches end of life on 2029-12-01",
+      "summary": "zero/compose.yaml uses redis:7.4. The Redis Open Source version management page lists December 1, 2029 as the EOL date for Redis 7.4. Official redis image tags follow these release lines.",
+      "severity": "low",
+      "location": {
+        "path": "zero/compose.yaml",
+        "line": 11
+      },
+      "deadline": "2029-12-01",
+      "sources": [
+        {
+          "title": "Redis Open Source supported versions",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261030180244/https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "archivedAt": "2026-10-30"
+        }
+      ],
+      "detector": "container",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "database.mysql.end-of-life-5.7:positive/compose.yaml:7",
+      "ruleId": "database.mysql.end-of-life-5.7",
+      "title": "MySQL 5.7 is end-of-life",
+      "summary": "positive/compose.yaml runs mysql:5.7. MySQL 5.7 reached end of life on 2023-10-31 and no longer receives security or bug fixes from Oracle. The mysql.com lifecycle page could not be read when this rule was reviewed (it refuses automated requests), so the date is taken from the endoflife.date record for MySQL.",
+      "severity": "high",
+      "location": {
+        "path": "positive/compose.yaml",
+        "line": 7
+      },
+      "replacement": "MySQL 8.4 LTS or later",
+      "deadline": "2023-10-31",
+      "migration": {
+        "constraints": [
+          "MySQL does not support skipping major release lines on upgrade. MySQL 5.7 must move to 8.0 before 8.4; 8.0 can move to 8.4 in place.",
+          "A MySQL data directory is upgraded by the new server on first start and cannot be started by the old version again, so a backup is the only way back.",
+          "For managed databases, engine_version changes do not apply major upgrades unless allow_major_version_upgrade is set; plan the maintenance window before applying."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified backup or snapshot of every MySQL instance in the reported files before changing any version. A major version change is not reversible by changing the version back.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-data",
+            "title": "Upgrade the database server",
+            "instructions": "Run mysqlcheck or the MySQL Shell upgrade checker against the old server, fix what it reports, then start the target version on the same data directory, or restore a logical dump into a new instance. On a managed database, upgrade through a snapshot restore or a reviewed engine_version change with allow_major_version_upgrade.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in Compose files, or engine_version in Terraform, to the release in the replacement. Do this in every file and environment that runs this database, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update drivers, ORMs, CI service containers, and local setup documentation that assume the old MySQL version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended MySQL image tag after the change."
+          },
+          {
+            "command": "terraform validate",
+            "purpose": "Check that the Terraform configuration is valid with the new engine_version."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is the only database change, and that it is intended."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "MySQL supported platforms and lifecycle",
+          "url": "https://www.mysql.com/support/supportedplatforms/database.html",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261124083251/https://www.mysql.com/support/supportedplatforms/database.html",
+          "archivedAt": "2026-11-24"
+        },
+        {
+          "title": "endoflife.date: MySQL",
+          "url": "https://endoflife.date/mysql",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261006100709/https://endoflife.date/mysql",
+          "archivedAt": "2026-10-06"
+        },
+        {
+          "title": "MySQL release retirement and upgrade notices",
+          "url": "https://www.mysql.com/support/eol-notice.html",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261116134458/https://www.mysql.com/support/eol-notice.html",
+          "archivedAt": "2026-11-16"
+        }
+      ],
+      "detector": "database",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "database.postgresql.end-of-life-12:positive/compose.yaml:3",
+      "ruleId": "database.postgresql.end-of-life-12",
+      "title": "PostgreSQL 12 is no longer a supported major version",
+      "summary": "positive/compose.yaml runs postgres:12. The PostgreSQL Global Development Group lists 12 as unsupported: its final release was on November 21, 2024, so it receives no further bug or security fixes. A database image tag or managed engine_version on this line runs unsupported software.",
+      "severity": "high",
+      "location": {
+        "path": "positive/compose.yaml",
+        "line": 3
+      },
+      "replacement": "PostgreSQL 16 or later",
+      "deadline": "2024-11-21",
+      "migration": {
+        "constraints": [
+          "A PostgreSQL data directory written by one major version cannot be started by another. Changing the image tag of a service that has a volume will fail or, worse, start with an empty database.",
+          "Upgrade with pg_upgrade or a dump and restore (pg_dumpall, then psql), and move to a supported major in one planned change instead of one major at a time unless the tool you use requires it.",
+          "For managed databases, engine_version changes do not apply major upgrades unless allow_major_version_upgrade is set; plan the maintenance window before applying."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified backup or snapshot of every PostgreSQL instance in the reported files before changing any version. A major version change is not reversible by changing the version back.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-data",
+            "title": "Upgrade the database cluster",
+            "instructions": "Run the upgrade with pg_upgrade or restore a dump into a new instance on the target major version. On a managed database, upgrade through a snapshot restore or a reviewed engine_version change with allow_major_version_upgrade.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in Compose files, or engine_version in Terraform, to the release in the replacement. Do this in every file and environment that runs this database, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update drivers, ORMs, CI service containers, and local setup documentation that assume the old PostgreSQL version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended PostgreSQL image tag after the change."
+          },
+          {
+            "command": "terraform validate",
+            "purpose": "Check that the Terraform configuration is valid with the new engine_version."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is the only database change, and that it is intended."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "endoflife.date: PostgreSQL",
+          "url": "https://endoflife.date/postgresql",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261130113639/https://endoflife.date/postgresql",
+          "archivedAt": "2026-11-30"
+        }
+      ],
+      "detector": "database",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "database.postgresql.end-of-life-12:positive/main.tf:4",
+      "ruleId": "database.postgresql.end-of-life-12",
+      "title": "PostgreSQL 12 is no longer a supported major version",
+      "summary": "positive/main.tf sets aws_db_instance.orders engine postgres 12.22. The PostgreSQL Global Development Group lists 12 as unsupported: its final release was on November 21, 2024, so it receives no further bug or security fixes. A database image tag or managed engine_version on this line runs unsupported software.",
+      "severity": "high",
+      "location": {
+        "path": "positive/main.tf",
+        "line": 4
+      },
+      "replacement": "PostgreSQL 16 or later",
+      "deadline": "2024-11-21",
+      "migration": {
+        "constraints": [
+          "A PostgreSQL data directory written by one major version cannot be started by another. Changing the image tag of a service that has a volume will fail or, worse, start with an empty database.",
+          "Upgrade with pg_upgrade or a dump and restore (pg_dumpall, then psql), and move to a supported major in one planned change instead of one major at a time unless the tool you use requires it.",
+          "For managed databases, engine_version changes do not apply major upgrades unless allow_major_version_upgrade is set; plan the maintenance window before applying."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified backup or snapshot of every PostgreSQL instance in the reported files before changing any version. A major version change is not reversible by changing the version back.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-data",
+            "title": "Upgrade the database cluster",
+            "instructions": "Run the upgrade with pg_upgrade or restore a dump into a new instance on the target major version. On a managed database, upgrade through a snapshot restore or a reviewed engine_version change with allow_major_version_upgrade.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in Compose files, or engine_version in Terraform, to the release in the replacement. Do this in every file and environment that runs this database, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update drivers, ORMs, CI service containers, and local setup documentation that assume the old PostgreSQL version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended PostgreSQL image tag after the change."
+          },
+          {
+            "command": "terraform validate",
+            "purpose": "Check that the Terraform configuration is valid with the new engine_version."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is the only database change, and that it is intended."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "endoflife.date: PostgreSQL",
+          "url": "https://endoflife.date/postgresql",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261130113639/https://endoflife.date/postgresql",
+          "archivedAt": "2026-11-30"
+        }
+      ],
+      "detector": "database",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "database.postgresql.end-of-life-17:zero/compose.yaml:3",
+      "ruleId": "database.postgresql.end-of-life-17",
+      "title": "PostgreSQL 17 reaches end of life on 2029-11-08",
+      "summary": "zero/compose.yaml runs postgres:17. The PostgreSQL Global Development Group lists 2029-11-08 as the final release date for major version 17. Community bug and security fixes end after that release.",
+      "severity": "low",
+      "location": {
+        "path": "zero/compose.yaml",
+        "line": 3
+      },
+      "deadline": "2029-11-08",
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "detector": "database",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "database.postgresql.end-of-life-17:zero/main.tf:4",
+      "ruleId": "database.postgresql.end-of-life-17",
+      "title": "PostgreSQL 17 reaches end of life on 2029-11-08",
+      "summary": "zero/main.tf sets aws_db_instance.orders engine postgres 17.4. The PostgreSQL Global Development Group lists 2029-11-08 as the final release date for major version 17. Community bug and security fixes end after that release.",
+      "severity": "low",
+      "location": {
+        "path": "zero/main.tf",
+        "line": 4
+      },
+      "deadline": "2029-11-08",
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "detector": "database",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "database.redis.end-of-life-7.0:positive/compose.yaml:11",
+      "ruleId": "database.redis.end-of-life-7.0",
+      "title": "Redis 7.0 is end-of-life",
+      "summary": "positive/compose.yaml runs redis:7.0. Redis 7.0 reached end of life on 2024-07-29 and no longer receives fixes from the vendor: the Redis Open Source supported-versions table drops it, and 7.0.15 from 2024-01-09 is the last patch for the line.",
+      "severity": "high",
+      "location": {
+        "path": "positive/compose.yaml",
+        "line": 11
+      },
+      "replacement": "Redis 7.4 or later",
+      "deadline": "2024-07-29",
+      "migration": {
+        "constraints": [
+          "Redis persists data in RDB snapshots and the AOF log; a dataset written by a newer server cannot be read by an older one, so a backup taken before the upgrade is the only way back.",
+          "Replication and ACL behavior changed across the 7.x minor lines; read the release notes for every minor you cross and move traffic to an upgraded replica before switching over.",
+          "Changing a Compose image tag restarts the container but does not migrate data: point the new version at the existing volume, or restore the backup into a fresh one.",
+          "Managed Redis services such as ElastiCache and Memorystore name their own engine version and are not matched by this rule; check their support policy separately."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified RDB snapshot (BGSAVE) or copy the AOF and its directory for every Redis instance in the reported files before changing any version. Keep the backup until the new version serves traffic without errors.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-server",
+            "title": "Upgrade the Redis server",
+            "instructions": "Start the target Redis version against the existing data directory on a staging instance, or as a replica of the current server, and check the log and INFO for load errors. On Compose, change the image tag and confirm the container starts with the same volume.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in every Compose file that runs Redis, including overrides, to the release in the replacement. Do this in every environment, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update Redis client libraries, ACL users that depend on renamed commands, and CI service containers or local setup documentation that assume the old Redis version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended Redis image tag after the change."
+          },
+          {
+            "command": "redis-cli INFO server",
+            "purpose": "Confirm redis_version on the running server reports the target release."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired Redis version line."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Redis Open Source version management",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261030180244/https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "archivedAt": "2026-10-30"
+        },
+        {
+          "title": "endoflife.date: Redis",
+          "url": "https://endoflife.date/redis",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261117223524/https://endoflife.date/redis",
+          "archivedAt": "2026-11-17"
+        }
+      ],
+      "detector": "database",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "database.redis.end-of-life-7.4:zero/compose.yaml:11",
+      "ruleId": "database.redis.end-of-life-7.4",
+      "title": "Redis 7.4 reaches end of life on 2029-12-01",
+      "summary": "zero/compose.yaml runs redis:7.4. The Redis Open Source version management page lists December 1, 2029 as the EOL date for Redis 7.4.",
+      "severity": "low",
+      "location": {
+        "path": "zero/compose.yaml",
+        "line": 11
+      },
+      "replacement": "Redis 8.2",
+      "deadline": "2029-12-01",
+      "sources": [
+        {
+          "title": "Redis Open Source supported versions",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261030180244/https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "archivedAt": "2026-10-30"
+        }
+      ],
+      "detector": "database",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    }
+  ],
+  "unclassified": {
+    "count": 4,
+    "references": [
+      {
+        "component": "library/postgres",
+        "reference": "postgres:${PG_MAJOR:-17}",
+        "reason": "the tag is a build argument or variable without a usable literal default",
+        "location": {
+          "path": "negative/compose.yaml",
+          "line": 4
+        },
+        "detector": "container"
+      },
+      {
+        "component": "aws_db_instance",
+        "reference": "\"${local.pg_major}.22\"",
+        "reason": "the engine_version on reports is not a literal string, so Offing does not evaluate it",
+        "location": {
+          "path": "negative/main.tf",
+          "line": 13
+        },
+        "detector": "database"
+      },
+      {
+        "component": "aws_db_instance",
+        "reference": "var.db_engine",
+        "reason": "the engine on orders is not a literal string, so Offing does not evaluate it",
+        "location": {
+          "path": "negative/main.tf",
+          "line": 4
+        },
+        "detector": "database"
+      },
+      {
+        "component": "aws_db_instance",
+        "reference": "var.db_engine_version",
+        "reason": "the engine_version on orders is not a literal string, so Offing does not evaluate it",
+        "location": {
+          "path": "negative/main.tf",
+          "line": 5
+        },
+        "detector": "database"
+      }
+    ]
+  },
+  "diagnostics": [],
+  "data": {
+    "source": "bundled",
+    "version": "0.3.4",
+    "createdAt": null,
+    "reviewedThrough": "2026-12-30",
+    [..],
+    "stale": false
+  },
+  "coverage": {
+    "ecosystems": [
+      "container",
+      "database"
+    ],
+    "filesRead": [
+      "malformed/compose.yaml",
+      "malformed/main.tf",
+      "negative/compose.yaml",
+      "negative/main.tf",
+      "positive/compose.yaml",
+      "positive/main.tf",
+      "README.md",
+      "zero/compose.yaml",
+      "zero/main.tf"
+    ],
+    "unsupportedFiles": [
+      "negative/compose.yaml",
+      "negative/main.tf"
+    ]
+  },
+  "asOf": "2026-12-30",
+  "identity": {
+    "commit": null,
+    "offingVersion": "0.1.9"
+  }
+}

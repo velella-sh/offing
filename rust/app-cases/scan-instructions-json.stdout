@@ -1,0 +1,161 @@
+{
+  "schemaVersion": "offing.instruction-audit.v1",
+  "ebbDataVersion": "0.3.4",
+  "files": [
+    {
+      "path": ".cursor/rules/worker.mdc",
+      "family": "cursor"
+    },
+    {
+      "path": ".github/copilot-instructions.md",
+      "family": "copilot"
+    },
+    {
+      "path": "AGENTS.md",
+      "family": "agents"
+    },
+    {
+      "path": "CLAUDE.md",
+      "family": "claude"
+    },
+    {
+      "path": "nested/SKILL.md",
+      "family": "skill"
+    }
+  ],
+  "evidence": [
+    {
+      "path": ".cursor/rules/worker.mdc",
+      "section": [
+        "Dependencies"
+      ],
+      "line": 4,
+      "kind": "package",
+      "status": "finding",
+      "ruleId": "npm.package.request.deprecated",
+      "title": "request is deprecated",
+      "severity": "high",
+      "source": {
+        "title": "request package deprecation notice",
+        "url": "https://www.npmjs.com/package/request",
+        "accessedAt": "2026-12-06",
+        "archiveUrl": "https://web.archive.org/web/20260325022525/https://www.npmjs.com/package/request",
+        "archivedAt": "2026-03-25"
+      },
+      "replacement": "Native fetch or a maintained HTTP client"
+    },
+    {
+      "path": ".github/copilot-instructions.md",
+      "section": [
+        "Dependencies"
+      ],
+      "line": 3,
+      "kind": "unknown",
+      "status": "unknown",
+      "reason": "ambiguous-prose"
+    },
+    {
+      "path": ".github/copilot-instructions.md",
+      "section": [
+        "Dependencies"
+      ],
+      "line": 6,
+      "kind": "unknown",
+      "status": "unknown",
+      "reason": "unsupported-command"
+    },
+    {
+      "path": ".github/copilot-instructions.md",
+      "section": [
+        "Dependencies"
+      ],
+      "line": 9,
+      "kind": "package",
+      "status": "finding",
+      "ruleId": "npm.package.request.deprecated",
+      "title": "request is deprecated",
+      "severity": "high",
+      "source": {
+        "title": "request package deprecation notice",
+        "url": "https://www.npmjs.com/package/request",
+        "accessedAt": "2026-12-06",
+        "archiveUrl": "https://web.archive.org/web/20260325022525/https://www.npmjs.com/package/request",
+        "archivedAt": "2026-03-25"
+      },
+      "replacement": "Native fetch or a maintained HTTP client"
+    },
+    {
+      "path": "AGENTS.md",
+      "section": [
+        "Project instructions",
+        "Setup"
+      ],
+      "line": 5,
+      "kind": "package",
+      "status": "finding",
+      "ruleId": "npm.package.request.deprecated",
+      "title": "request is deprecated",
+      "severity": "high",
+      "source": {
+        "title": "request package deprecation notice",
+        "url": "https://www.npmjs.com/package/request",
+        "accessedAt": "2026-12-06",
+        "archiveUrl": "https://web.archive.org/web/20260325022525/https://www.npmjs.com/package/request",
+        "archivedAt": "2026-03-25"
+      },
+      "replacement": "Native fetch or a maintained HTTP client"
+    },
+    {
+      "path": "AGENTS.md",
+      "section": [
+        "Project instructions",
+        "Historical"
+      ],
+      "line": 9,
+      "kind": "historical",
+      "status": "historical",
+      "reason": "historical-or-negative-example"
+    },
+    {
+      "path": "CLAUDE.md",
+      "section": [
+        "Runtime"
+      ],
+      "line": 4,
+      "kind": "typed",
+      "status": "finding",
+      "ruleId": "container.node.eol-21-and-older",
+      "title": "Node.js image release lines 21 and older are end-of-life",
+      "severity": "high",
+      "source": {
+        "title": "Node.js end-of-life releases",
+        "url": "https://nodejs.org/en/about/eol",
+        "accessedAt": "2026-12-03",
+        "archiveUrl": "https://web.archive.org/web/20261203111338/https://nodejs.org/en/about/eol",
+        "archivedAt": "2026-12-03"
+      },
+      "replacement": "A node image on a supported release line, such as node:22"
+    },
+    {
+      "path": "nested/SKILL.md",
+      "section": [
+        "Steps"
+      ],
+      "line": 4,
+      "kind": "runtime",
+      "status": "finding",
+      "ruleId": "nodejs.runtime.legacy",
+      "title": "Legacy Node.js runtime is end-of-life",
+      "severity": "critical",
+      "source": {
+        "title": "Node.js end-of-life releases",
+        "url": "https://nodejs.org/en/about/eol",
+        "accessedAt": "2026-12-05",
+        "archiveUrl": "https://web.archive.org/web/20261203111338/https://nodejs.org/en/about/eol",
+        "archivedAt": "2026-12-03"
+      },
+      "replacement": "Node.js 22 LTS or later"
+    }
+  ],
+  "issues": []
+}

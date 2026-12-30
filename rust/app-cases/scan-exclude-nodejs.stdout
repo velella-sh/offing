@@ -1,0 +1,23 @@
+Found 1 lifecycle risk. The most urgent:
+  HIGH request is deprecated (package.json:5)
+Next: run `offing init --personal` to check every repository before you push.
+
+Offing scan
+Repository: [CWD]/examples/forecast/node-before
+Findings: 1
+Excluded: nodejs
+Data: bundled 0.3.4, evidence reviewed through [..] — Ebb: https://github.com/velella-sh/ebb
+
+HIGH request is deprecated
+package.json:5
+Confidence: range
+request is declared in dependencies as 2.88.2; resolved: not found in a supported lockfile. The package is fully deprecated and no new changes are expected.
+Replacement: Native fetch or a maintained HTTP client
+Deadline: 2020-02-11
+Advisories: GHSA-p8p7-x288-28g6
+Impact: low (2 usages across 1 files)
+Effort: 1.5 to 6 hours, likely 3
+  because: 2 affected files; 1 breaking API at 2 call sites; no codemod; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+Usage: status.cjs:1 — import request
+Usage: status.cjs:3 — call request
+Source: https://www.npmjs.com/package/request

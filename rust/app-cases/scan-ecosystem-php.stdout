@@ -1,0 +1,1421 @@
+{
+  "schemaVersion": "offing.scan.v1",
+  "root": "[CWD]/tests/fixtures/php",
+  "scannedAt": "[..]",
+  "findings": [
+    {
+      "id": "php.package.laravel.framework-10.end-of-support:laravel/v10/composer.lock:5",
+      "ruleId": "php.package.laravel.framework-10.end-of-support",
+      "title": "Laravel 10 is no longer supported",
+      "summary": "laravel/v10/composer.lock resolves laravel/framework v10.48.29. Laravel's support policy states that security fixes for Laravel 10 ended on 2025-02-04; the release no longer receives security or bug fixes from the Laravel project.",
+      "severity": "high",
+      "location": {
+        "path": "laravel/v10/composer.lock",
+        "line": 5
+      },
+      "replacement": "Laravel 13",
+      "deadline": "2025-02-04",
+      "migration": {
+        "constraints": [
+          "Preserve routes, middleware, authentication, authorization, queues, scheduled jobs, database migrations, and externally visible application behavior while changing the Laravel major.",
+          "Upgrade one major at a time and apply each official Laravel upgrade guide in order; do not skip a major when moving to Laravel 13.",
+          "Confirm the target Laravel release supports the project's PHP version and align first-party Laravel packages before regenerating composer.lock."
+        ],
+        "steps": [
+          {
+            "id": "raise-laravel-requirement",
+            "title": "Raise the Laravel requirement",
+            "instructions": "Change laravel/framework from 10.x one major at a time (11, 12, and 13) and update the related first-party package constraints named by each official upgrade guide.",
+            "targets": "declaration"
+          },
+          {
+            "id": "apply-laravel-upgrade-guides",
+            "title": "Apply each Laravel upgrade guide",
+            "instructions": "Work through the official upgrade guides for 11, 12, and 13, in order. Review every high-, medium-, and low-impact change that applies to the application and update configuration and code before continuing.",
+            "targets": "all"
+          },
+          {
+            "id": "regenerate-composer-lock",
+            "title": "Regenerate the Composer lockfile",
+            "instructions": "Run Composer with dependency updates enabled for laravel/framework and its related packages, review the resolved versions, and keep composer.json and composer.lock together.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "composer validate",
+            "purpose": "Validate composer.json and composer.lock after updating the framework and related packages."
+          },
+          {
+            "command": "php artisan about",
+            "purpose": "Confirm the application boots and reports the intended Laravel and PHP versions."
+          },
+          {
+            "command": "php artisan test",
+            "purpose": "Run the Laravel application test suite on the upgraded framework."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Laravel support policy",
+          "url": "https://laravel.com/docs/releases#support-policy",
+          "accessedAt": "2026-10-23",
+          "archiveUrl": "https://web.archive.org/web/20261023000000/https://laravel.com/docs/releases#support-policy",
+          "archivedAt": "2026-10-23"
+        },
+        {
+          "title": "Laravel 11 upgrade guide",
+          "url": "https://laravel.com/docs/11.x/upgrade",
+          "accessedAt": "2026-10-23",
+          "archiveUrl": "https://web.archive.org/web/20260810130943/https://laravel.com/docs/11.x/upgrade",
+          "archivedAt": "2026-08-10"
+        },
+        {
+          "title": "Laravel 12 upgrade guide",
+          "url": "https://laravel.com/docs/12.x/upgrade",
+          "accessedAt": "2026-10-23",
+          "archiveUrl": "https://web.archive.org/web/20260810131218/https://laravel.com/docs/12.x/upgrade",
+          "archivedAt": "2026-08-10"
+        },
+        {
+          "title": "Laravel 13 upgrade guide",
+          "url": "https://laravel.com/docs/13.x/upgrade",
+          "accessedAt": "2026-10-23",
+          "archiveUrl": "https://web.archive.org/web/20260810131238/https://laravel.com/docs/13.x/upgrade",
+          "archivedAt": "2026-08-10"
+        }
+      ],
+      "detector": "php",
+      "confidence": "inferred-from-lock",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "php.package.laravel.framework-11.end-of-support:laravel/v11/composer.lock:5",
+      "ruleId": "php.package.laravel.framework-11.end-of-support",
+      "title": "Laravel 11 is no longer supported",
+      "summary": "laravel/v11/composer.lock resolves laravel/framework v11.46.1. Laravel's support policy states that security fixes for Laravel 11 ended on 2026-03-12; the release no longer receives security or bug fixes from the Laravel project.",
+      "severity": "high",
+      "location": {
+        "path": "laravel/v11/composer.lock",
+        "line": 5
+      },
+      "replacement": "Laravel 13",
+      "deadline": "2026-03-12",
+      "migration": {
+        "constraints": [
+          "Preserve routes, middleware, authentication, authorization, queues, scheduled jobs, database migrations, and externally visible application behavior while changing the Laravel major.",
+          "Upgrade one major at a time and apply each official Laravel upgrade guide in order; do not skip a major when moving to Laravel 13.",
+          "Confirm the target Laravel release supports the project's PHP version and align first-party Laravel packages before regenerating composer.lock."
+        ],
+        "steps": [
+          {
+            "id": "raise-laravel-requirement",
+            "title": "Raise the Laravel requirement",
+            "instructions": "Change laravel/framework from 11.x one major at a time (12 and 13) and update the related first-party package constraints named by each official upgrade guide.",
+            "targets": "declaration"
+          },
+          {
+            "id": "apply-laravel-upgrade-guides",
+            "title": "Apply each Laravel upgrade guide",
+            "instructions": "Work through the official upgrade guides for 12 and 13, in order. Review every high-, medium-, and low-impact change that applies to the application and update configuration and code before continuing.",
+            "targets": "all"
+          },
+          {
+            "id": "regenerate-composer-lock",
+            "title": "Regenerate the Composer lockfile",
+            "instructions": "Run Composer with dependency updates enabled for laravel/framework and its related packages, review the resolved versions, and keep composer.json and composer.lock together.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "composer validate",
+            "purpose": "Validate composer.json and composer.lock after updating the framework and related packages."
+          },
+          {
+            "command": "php artisan about",
+            "purpose": "Confirm the application boots and reports the intended Laravel and PHP versions."
+          },
+          {
+            "command": "php artisan test",
+            "purpose": "Run the Laravel application test suite on the upgraded framework."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Laravel support policy",
+          "url": "https://laravel.com/docs/releases#support-policy",
+          "accessedAt": "2026-10-23",
+          "archiveUrl": "https://web.archive.org/web/20261023000000/https://laravel.com/docs/releases#support-policy",
+          "archivedAt": "2026-10-23"
+        },
+        {
+          "title": "Laravel 12 upgrade guide",
+          "url": "https://laravel.com/docs/12.x/upgrade",
+          "accessedAt": "2026-10-23",
+          "archiveUrl": "https://web.archive.org/web/20260810131218/https://laravel.com/docs/12.x/upgrade",
+          "archivedAt": "2026-08-10"
+        },
+        {
+          "title": "Laravel 13 upgrade guide",
+          "url": "https://laravel.com/docs/13.x/upgrade",
+          "accessedAt": "2026-10-23",
+          "archiveUrl": "https://web.archive.org/web/20260810131238/https://laravel.com/docs/13.x/upgrade",
+          "archivedAt": "2026-08-10"
+        }
+      ],
+      "detector": "php",
+      "confidence": "inferred-from-lock",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "php.package.laravel.framework-12.end-of-support:laravel/v12/composer.lock:5",
+      "ruleId": "php.package.laravel.framework-12.end-of-support",
+      "title": "Laravel 12 security support ends",
+      "summary": "laravel/v12/composer.lock resolves laravel/framework v12.40.1. Laravel lists 2027-02-24 as the end of security fixes for Laravel 12.",
+      "severity": "low",
+      "location": {
+        "path": "laravel/v12/composer.lock",
+        "line": 5
+      },
+      "deadline": "2027-02-24",
+      "sources": [
+        {
+          "title": "Laravel support policy",
+          "url": "https://laravel.com/docs/13.x/releases#support-policy",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260810131253/https://laravel.com/docs/13.x/releases",
+          "archivedAt": "2026-08-10"
+        }
+      ],
+      "detector": "php",
+      "confidence": "inferred-from-lock",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "php.package.laravel.framework-13.end-of-support:laravel/v13/composer.lock:5",
+      "ruleId": "php.package.laravel.framework-13.end-of-support",
+      "title": "Laravel 13 security support ends",
+      "summary": "laravel/v13/composer.lock resolves laravel/framework v13.0.0. Laravel lists 2028-03-17 as the end of security fixes for Laravel 13.",
+      "severity": "low",
+      "location": {
+        "path": "laravel/v13/composer.lock",
+        "line": 5
+      },
+      "deadline": "2028-03-17",
+      "sources": [
+        {
+          "title": "Laravel support policy",
+          "url": "https://laravel.com/docs/13.x/releases#support-policy",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260810131253/https://laravel.com/docs/13.x/releases",
+          "archivedAt": "2026-08-10"
+        }
+      ],
+      "detector": "php",
+      "confidence": "inferred-from-lock",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "php.package.swiftmailer.swiftmailer.abandoned:usage-dynamic/composer.json:3",
+      "ruleId": "php.package.swiftmailer.swiftmailer.abandoned",
+      "title": "swiftmailer/swiftmailer is abandoned",
+      "summary": "usage-dynamic/composer.json declares swiftmailer/swiftmailer ^6.2. Packagist marks swiftmailer/swiftmailer as abandoned and no longer maintained, and the author suggests using symfony/mailer instead. The Symfony project set Swiftmailer's end of maintenance for the end of November 2021.",
+      "severity": "high",
+      "location": {
+        "path": "usage-dynamic/composer.json",
+        "line": 3
+      },
+      "replacement": "symfony/mailer",
+      "deadline": "2021-11-30",
+      "migration": {
+        "constraints": [
+          "Preserve message construction, transport configuration, and delivery behavior while moving from Swiftmailer to Symfony Mailer.",
+          "Keep composer.json, composer.lock, and any package that still requires swiftmailer/swiftmailer consistent after the replacement."
+        ],
+        "steps": [
+          {
+            "id": "replace-swiftmailer-dependency",
+            "title": "Replace the dependency",
+            "instructions": "Remove swiftmailer/swiftmailer from composer.json and require symfony/mailer (and any transport packages the project needs), then run `composer update`.",
+            "targets": "declaration"
+          },
+          {
+            "id": "migrate-swiftmailer-usages",
+            "title": "Migrate Swiftmailer usages",
+            "instructions": "Replace reported Swift_Mailer and Swift_Message requires, use statements, constructors, and newInstance calls with the Symfony Mailer Email and Mailer APIs.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "composer validate && composer show symfony/mailer",
+            "purpose": "Confirm the Composer project is valid and symfony/mailer is installed."
+          },
+          {
+            "command": "composer validate && vendor/bin/phpunit",
+            "purpose": "Validate the Composer project and run the PHPUnit suite with the replacement mailer."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "swiftmailer/swiftmailer on Packagist",
+          "url": "https://packagist.org/packages/swiftmailer/swiftmailer",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260831163256/https://packagist.org/packages/swiftmailer/swiftmailer",
+          "archivedAt": "2026-08-31"
+        },
+        {
+          "title": "The end of Swiftmailer (Symfony Blog)",
+          "url": "https://symfony.com/blog/the-end-of-swiftmailer",
+          "accessedAt": "2026-10-19",
+          "archiveUrl": "https://web.archive.org/web/20260719061626/https://symfony.com/blog/the-end-of-swiftmailer",
+          "archivedAt": "2026-07-19"
+        }
+      ],
+      "usages": [
+        {
+          "kind": "import",
+          "language": "php",
+          "symbol": "Swift_Mailer",
+          "location": {
+            "path": "usage-dynamic/src/literal.php",
+            "line": 3,
+            "column": 5
+          },
+          "excerpt": "use Swift_Mailer;"
+        },
+        {
+          "kind": "import",
+          "language": "php",
+          "symbol": "Swift_Mailer",
+          "location": {
+            "path": "usage-dynamic/src/literal.php",
+            "line": 5,
+            "column": 10
+          },
+          "excerpt": "require 'Swift_Mailer.php';"
+        },
+        {
+          "kind": "call",
+          "language": "php",
+          "symbol": "Swift_Mailer.new Swift_Mailer",
+          "location": {
+            "path": "usage-dynamic/src/literal.php",
+            "line": 7,
+            "column": 11
+          },
+          "excerpt": "$mailer = new Swift_Mailer($transport);"
+        },
+        {
+          "kind": "call",
+          "language": "php",
+          "symbol": "Swift_Mailer.Swift_Mailer::newInstance",
+          "location": {
+            "path": "usage-dynamic/src/literal.php",
+            "line": 8,
+            "column": 15
+          },
+          "excerpt": "$mailer->send(Swift_Mailer::newInstance($transport));"
+        }
+      ],
+      "impact": {
+        "usageCount": 4,
+        "affectedFiles": 1,
+        "level": "medium"
+      },
+      "detector": "php",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 3,
+        "likelyHours": 6,
+        "highHours": 11.5,
+        "affectedFiles": 3,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "3 affected files"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "3 breaking APIs at 4 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "php.package.swiftmailer.swiftmailer.abandoned:usage-dynamic/composer.lock:5",
+      "ruleId": "php.package.swiftmailer.swiftmailer.abandoned",
+      "title": "swiftmailer/swiftmailer is abandoned",
+      "summary": "usage-dynamic/composer.lock resolves swiftmailer/swiftmailer 6.2.7. Packagist marks swiftmailer/swiftmailer as abandoned and no longer maintained, and the author suggests using symfony/mailer instead. The Symfony project set Swiftmailer's end of maintenance for the end of November 2021.",
+      "severity": "high",
+      "location": {
+        "path": "usage-dynamic/composer.lock",
+        "line": 5
+      },
+      "replacement": "symfony/mailer",
+      "deadline": "2021-11-30",
+      "migration": {
+        "constraints": [
+          "Preserve message construction, transport configuration, and delivery behavior while moving from Swiftmailer to Symfony Mailer.",
+          "Keep composer.json, composer.lock, and any package that still requires swiftmailer/swiftmailer consistent after the replacement."
+        ],
+        "steps": [
+          {
+            "id": "replace-swiftmailer-dependency",
+            "title": "Replace the dependency",
+            "instructions": "Remove swiftmailer/swiftmailer from composer.json and require symfony/mailer (and any transport packages the project needs), then run `composer update`.",
+            "targets": "declaration"
+          },
+          {
+            "id": "migrate-swiftmailer-usages",
+            "title": "Migrate Swiftmailer usages",
+            "instructions": "Replace reported Swift_Mailer and Swift_Message requires, use statements, constructors, and newInstance calls with the Symfony Mailer Email and Mailer APIs.",
+            "targets": "usages"
+          }
+        ],
+        "verification": [
+          {
+            "command": "composer validate && composer show symfony/mailer",
+            "purpose": "Confirm the Composer project is valid and symfony/mailer is installed."
+          },
+          {
+            "command": "composer validate && vendor/bin/phpunit",
+            "purpose": "Validate the Composer project and run the PHPUnit suite with the replacement mailer."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "swiftmailer/swiftmailer on Packagist",
+          "url": "https://packagist.org/packages/swiftmailer/swiftmailer",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260831163256/https://packagist.org/packages/swiftmailer/swiftmailer",
+          "archivedAt": "2026-08-31"
+        },
+        {
+          "title": "The end of Swiftmailer (Symfony Blog)",
+          "url": "https://symfony.com/blog/the-end-of-swiftmailer",
+          "accessedAt": "2026-10-19",
+          "archiveUrl": "https://web.archive.org/web/20260719061626/https://symfony.com/blog/the-end-of-swiftmailer",
+          "archivedAt": "2026-07-19"
+        }
+      ],
+      "usages": [
+        {
+          "kind": "import",
+          "language": "php",
+          "symbol": "Swift_Mailer",
+          "location": {
+            "path": "usage-dynamic/src/literal.php",
+            "line": 3,
+            "column": 5
+          },
+          "excerpt": "use Swift_Mailer;"
+        },
+        {
+          "kind": "import",
+          "language": "php",
+          "symbol": "Swift_Mailer",
+          "location": {
+            "path": "usage-dynamic/src/literal.php",
+            "line": 5,
+            "column": 10
+          },
+          "excerpt": "require 'Swift_Mailer.php';"
+        },
+        {
+          "kind": "call",
+          "language": "php",
+          "symbol": "Swift_Mailer.new Swift_Mailer",
+          "location": {
+            "path": "usage-dynamic/src/literal.php",
+            "line": 7,
+            "column": 11
+          },
+          "excerpt": "$mailer = new Swift_Mailer($transport);"
+        },
+        {
+          "kind": "call",
+          "language": "php",
+          "symbol": "Swift_Mailer.Swift_Mailer::newInstance",
+          "location": {
+            "path": "usage-dynamic/src/literal.php",
+            "line": 8,
+            "column": 15
+          },
+          "excerpt": "$mailer->send(Swift_Mailer::newInstance($transport));"
+        }
+      ],
+      "impact": {
+        "usageCount": 4,
+        "affectedFiles": 1,
+        "level": "medium"
+      },
+      "detector": "php",
+      "confidence": "inferred-from-lock",
+      "effort": {
+        "lowHours": 3,
+        "likelyHours": 6,
+        "highHours": 11.5,
+        "affectedFiles": 3,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "3 affected files"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "3 breaking APIs at 4 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "php.runtime.eol-7.4:positive/.php-version:1",
+      "ruleId": "php.runtime.eol-7.4",
+      "title": "PHP 7.4 is end-of-life",
+      "summary": "positive/.php-version pins PHP 7.4.33. The PHP unsupported branches page lists the PHP 7.4 branch as end of life on 2022-11-28; the branch no longer receives security or bug fixes from the PHP project.",
+      "severity": "high",
+      "location": {
+        "path": "positive/.php-version",
+        "line": 1
+      },
+      "replacement": "PHP 8.3 or later",
+      "deadline": "2022-11-28",
+      "migration": {
+        "constraints": [
+          "Keep .php-version, .tool-versions, composer.json require.php and config.platform.php, composer.lock platform.php, CI matrices, and container images on one supported PHP release line.",
+          "Confirm Composer packages and extensions build on the target PHP and reinstall dependencies after changing the runtime."
+        ],
+        "steps": [
+          {
+            "id": "update-php-declaration",
+            "title": "Raise the PHP version",
+            "instructions": "Change the reported declaration from PHP 7.4 to a supported release (see the replacement), using the project's existing version manager.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-php-surfaces",
+            "title": "Align other PHP version surfaces",
+            "instructions": "Update CI setup-php versions, Dockerfile `php:` images, composer.json require.php and config.platform.php, and composer.lock platform.php so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "php --version",
+            "purpose": "Confirm the active runtime is the intended release."
+          },
+          {
+            "command": "composer validate && composer install",
+            "purpose": "Validate and reinstall dependencies on the new PHP."
+          },
+          {
+            "command": "composer validate && vendor/bin/phpunit",
+            "purpose": "Validate the Composer project and run the PHPUnit suite on the new PHP."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PHP unsupported branches",
+          "url": "https://www.php.net/eol.php",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261129093837/https://www.php.net/eol.php",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "PHP supported versions",
+          "url": "https://www.php.net/supported-versions.php",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261129003651/https://www.php.net/supported-versions.php",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "detector": "php",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "php.runtime.eol-7.4:positive/.tool-versions:2",
+      "ruleId": "php.runtime.eol-7.4",
+      "title": "PHP 7.4 is end-of-life",
+      "summary": "positive/.tool-versions pins PHP 7.4.33. The PHP unsupported branches page lists the PHP 7.4 branch as end of life on 2022-11-28; the branch no longer receives security or bug fixes from the PHP project.",
+      "severity": "high",
+      "location": {
+        "path": "positive/.tool-versions",
+        "line": 2
+      },
+      "replacement": "PHP 8.3 or later",
+      "deadline": "2022-11-28",
+      "migration": {
+        "constraints": [
+          "Keep .php-version, .tool-versions, composer.json require.php and config.platform.php, composer.lock platform.php, CI matrices, and container images on one supported PHP release line.",
+          "Confirm Composer packages and extensions build on the target PHP and reinstall dependencies after changing the runtime."
+        ],
+        "steps": [
+          {
+            "id": "update-php-declaration",
+            "title": "Raise the PHP version",
+            "instructions": "Change the reported declaration from PHP 7.4 to a supported release (see the replacement), using the project's existing version manager.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-php-surfaces",
+            "title": "Align other PHP version surfaces",
+            "instructions": "Update CI setup-php versions, Dockerfile `php:` images, composer.json require.php and config.platform.php, and composer.lock platform.php so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "php --version",
+            "purpose": "Confirm the active runtime is the intended release."
+          },
+          {
+            "command": "composer validate && composer install",
+            "purpose": "Validate and reinstall dependencies on the new PHP."
+          },
+          {
+            "command": "composer validate && vendor/bin/phpunit",
+            "purpose": "Validate the Composer project and run the PHPUnit suite on the new PHP."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PHP unsupported branches",
+          "url": "https://www.php.net/eol.php",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261129093837/https://www.php.net/eol.php",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "PHP supported versions",
+          "url": "https://www.php.net/supported-versions.php",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261129003651/https://www.php.net/supported-versions.php",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "detector": "php",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "php.runtime.eol-7.4:positive/composer.json:13",
+      "ruleId": "php.runtime.eol-7.4",
+      "title": "PHP 7.4 is end-of-life",
+      "summary": "positive/composer.json pins PHP 7.4.33. The PHP unsupported branches page lists the PHP 7.4 branch as end of life on 2022-11-28; the branch no longer receives security or bug fixes from the PHP project.",
+      "severity": "high",
+      "location": {
+        "path": "positive/composer.json",
+        "line": 13
+      },
+      "replacement": "PHP 8.3 or later",
+      "deadline": "2022-11-28",
+      "migration": {
+        "constraints": [
+          "Keep .php-version, .tool-versions, composer.json require.php and config.platform.php, composer.lock platform.php, CI matrices, and container images on one supported PHP release line.",
+          "Confirm Composer packages and extensions build on the target PHP and reinstall dependencies after changing the runtime."
+        ],
+        "steps": [
+          {
+            "id": "update-php-declaration",
+            "title": "Raise the PHP version",
+            "instructions": "Change the reported declaration from PHP 7.4 to a supported release (see the replacement), using the project's existing version manager.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-php-surfaces",
+            "title": "Align other PHP version surfaces",
+            "instructions": "Update CI setup-php versions, Dockerfile `php:` images, composer.json require.php and config.platform.php, and composer.lock platform.php so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "php --version",
+            "purpose": "Confirm the active runtime is the intended release."
+          },
+          {
+            "command": "composer validate && composer install",
+            "purpose": "Validate and reinstall dependencies on the new PHP."
+          },
+          {
+            "command": "composer validate && vendor/bin/phpunit",
+            "purpose": "Validate the Composer project and run the PHPUnit suite on the new PHP."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PHP unsupported branches",
+          "url": "https://www.php.net/eol.php",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261129093837/https://www.php.net/eol.php",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "PHP supported versions",
+          "url": "https://www.php.net/supported-versions.php",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261129003651/https://www.php.net/supported-versions.php",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "detector": "php",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 1,
+        "likelyHours": 1.5,
+        "highHours": 3,
+        "affectedFiles": 2,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "2 affected files"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "php.runtime.eol-7.4:positive/composer.lock:25",
+      "ruleId": "php.runtime.eol-7.4",
+      "title": "PHP 7.4 is end-of-life",
+      "summary": "positive/composer.lock resolves PHP 7.4.33. The PHP unsupported branches page lists the PHP 7.4 branch as end of life on 2022-11-28; the branch no longer receives security or bug fixes from the PHP project.",
+      "severity": "high",
+      "location": {
+        "path": "positive/composer.lock",
+        "line": 25
+      },
+      "replacement": "PHP 8.3 or later",
+      "deadline": "2022-11-28",
+      "migration": {
+        "constraints": [
+          "Keep .php-version, .tool-versions, composer.json require.php and config.platform.php, composer.lock platform.php, CI matrices, and container images on one supported PHP release line.",
+          "Confirm Composer packages and extensions build on the target PHP and reinstall dependencies after changing the runtime."
+        ],
+        "steps": [
+          {
+            "id": "update-php-declaration",
+            "title": "Raise the PHP version",
+            "instructions": "Change the reported declaration from PHP 7.4 to a supported release (see the replacement), using the project's existing version manager.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-php-surfaces",
+            "title": "Align other PHP version surfaces",
+            "instructions": "Update CI setup-php versions, Dockerfile `php:` images, composer.json require.php and config.platform.php, and composer.lock platform.php so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "php --version",
+            "purpose": "Confirm the active runtime is the intended release."
+          },
+          {
+            "command": "composer validate && composer install",
+            "purpose": "Validate and reinstall dependencies on the new PHP."
+          },
+          {
+            "command": "composer validate && vendor/bin/phpunit",
+            "purpose": "Validate the Composer project and run the PHPUnit suite on the new PHP."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PHP unsupported branches",
+          "url": "https://www.php.net/eol.php",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261129093837/https://www.php.net/eol.php",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "PHP supported versions",
+          "url": "https://www.php.net/supported-versions.php",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261129003651/https://www.php.net/supported-versions.php",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "detector": "php",
+      "confidence": "inferred-from-lock",
+      "effort": {
+        "lowHours": 1,
+        "likelyHours": 1.5,
+        "highHours": 3,
+        "affectedFiles": 2,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "2 affected files"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "php.runtime.eol-8.3:zero/.php-version:1",
+      "ruleId": "php.runtime.eol-8.3",
+      "title": "PHP 8.3 reaches end of security support on 2027-12-31",
+      "summary": "zero/.php-version pins PHP 8.3.12. The PHP supported versions table schedules the end of security support for PHP 8.3 on 2027-12-31. After that date the branch is end-of-life and receives no further fixes from the PHP project.",
+      "severity": "low",
+      "location": {
+        "path": "zero/.php-version",
+        "line": 1
+      },
+      "replacement": "PHP 8.5 or later",
+      "deadline": "2027-12-31",
+      "migration": {
+        "constraints": [
+          "Keep .php-version, .tool-versions, composer.json require.php and config.platform.php, composer.lock platform.php, CI matrices, and container images on one supported PHP release line.",
+          "Confirm Composer packages and extensions build on the target PHP and reinstall dependencies after changing the runtime."
+        ],
+        "steps": [
+          {
+            "id": "update-php-declaration",
+            "title": "Raise the PHP version",
+            "instructions": "Change the reported declaration from PHP 8.3 to a supported release (see the replacement), using the project's existing version manager.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-php-surfaces",
+            "title": "Align other PHP version surfaces",
+            "instructions": "Update CI setup-php versions, Dockerfile `php:` images, composer.json require.php and config.platform.php, and composer.lock platform.php so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "php --version",
+            "purpose": "Confirm the active runtime is the intended release."
+          },
+          {
+            "command": "composer validate && composer install",
+            "purpose": "Validate and reinstall dependencies on the new PHP."
+          },
+          {
+            "command": "composer validate && vendor/bin/phpunit",
+            "purpose": "Validate the Composer project and run the PHPUnit suite on the new PHP."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PHP supported versions",
+          "url": "https://www.php.net/supported-versions.php",
+          "accessedAt": "2026-12-13",
+          "archiveUrl": "https://web.archive.org/web/20261129003651/https://www.php.net/supported-versions.php",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "PHP unsupported branches",
+          "url": "https://www.php.net/eol.php",
+          "accessedAt": "2026-12-13",
+          "archiveUrl": "https://web.archive.org/web/20261129093837/https://www.php.net/eol.php",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "detector": "php",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "php.runtime.eol-8.3:zero/.tool-versions:2",
+      "ruleId": "php.runtime.eol-8.3",
+      "title": "PHP 8.3 reaches end of security support on 2027-12-31",
+      "summary": "zero/.tool-versions pins PHP 8.3.12. The PHP supported versions table schedules the end of security support for PHP 8.3 on 2027-12-31. After that date the branch is end-of-life and receives no further fixes from the PHP project.",
+      "severity": "low",
+      "location": {
+        "path": "zero/.tool-versions",
+        "line": 2
+      },
+      "replacement": "PHP 8.5 or later",
+      "deadline": "2027-12-31",
+      "migration": {
+        "constraints": [
+          "Keep .php-version, .tool-versions, composer.json require.php and config.platform.php, composer.lock platform.php, CI matrices, and container images on one supported PHP release line.",
+          "Confirm Composer packages and extensions build on the target PHP and reinstall dependencies after changing the runtime."
+        ],
+        "steps": [
+          {
+            "id": "update-php-declaration",
+            "title": "Raise the PHP version",
+            "instructions": "Change the reported declaration from PHP 8.3 to a supported release (see the replacement), using the project's existing version manager.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-php-surfaces",
+            "title": "Align other PHP version surfaces",
+            "instructions": "Update CI setup-php versions, Dockerfile `php:` images, composer.json require.php and config.platform.php, and composer.lock platform.php so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "php --version",
+            "purpose": "Confirm the active runtime is the intended release."
+          },
+          {
+            "command": "composer validate && composer install",
+            "purpose": "Validate and reinstall dependencies on the new PHP."
+          },
+          {
+            "command": "composer validate && vendor/bin/phpunit",
+            "purpose": "Validate the Composer project and run the PHPUnit suite on the new PHP."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PHP supported versions",
+          "url": "https://www.php.net/supported-versions.php",
+          "accessedAt": "2026-12-13",
+          "archiveUrl": "https://web.archive.org/web/20261129003651/https://www.php.net/supported-versions.php",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "PHP unsupported branches",
+          "url": "https://www.php.net/eol.php",
+          "accessedAt": "2026-12-13",
+          "archiveUrl": "https://web.archive.org/web/20261129093837/https://www.php.net/eol.php",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "detector": "php",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "php.runtime.eol-8.3:zero/composer.json:9",
+      "ruleId": "php.runtime.eol-8.3",
+      "title": "PHP 8.3 reaches end of security support on 2027-12-31",
+      "summary": "zero/composer.json pins PHP 8.3.12. The PHP supported versions table schedules the end of security support for PHP 8.3 on 2027-12-31. After that date the branch is end-of-life and receives no further fixes from the PHP project.",
+      "severity": "low",
+      "location": {
+        "path": "zero/composer.json",
+        "line": 9
+      },
+      "replacement": "PHP 8.5 or later",
+      "deadline": "2027-12-31",
+      "migration": {
+        "constraints": [
+          "Keep .php-version, .tool-versions, composer.json require.php and config.platform.php, composer.lock platform.php, CI matrices, and container images on one supported PHP release line.",
+          "Confirm Composer packages and extensions build on the target PHP and reinstall dependencies after changing the runtime."
+        ],
+        "steps": [
+          {
+            "id": "update-php-declaration",
+            "title": "Raise the PHP version",
+            "instructions": "Change the reported declaration from PHP 8.3 to a supported release (see the replacement), using the project's existing version manager.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-php-surfaces",
+            "title": "Align other PHP version surfaces",
+            "instructions": "Update CI setup-php versions, Dockerfile `php:` images, composer.json require.php and config.platform.php, and composer.lock platform.php so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "php --version",
+            "purpose": "Confirm the active runtime is the intended release."
+          },
+          {
+            "command": "composer validate && composer install",
+            "purpose": "Validate and reinstall dependencies on the new PHP."
+          },
+          {
+            "command": "composer validate && vendor/bin/phpunit",
+            "purpose": "Validate the Composer project and run the PHPUnit suite on the new PHP."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PHP supported versions",
+          "url": "https://www.php.net/supported-versions.php",
+          "accessedAt": "2026-12-13",
+          "archiveUrl": "https://web.archive.org/web/20261129003651/https://www.php.net/supported-versions.php",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "PHP unsupported branches",
+          "url": "https://www.php.net/eol.php",
+          "accessedAt": "2026-12-13",
+          "archiveUrl": "https://web.archive.org/web/20261129093837/https://www.php.net/eol.php",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "detector": "php",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 1,
+        "likelyHours": 1.5,
+        "highHours": 3,
+        "affectedFiles": 2,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "2 affected files"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "php.runtime.eol-8.3:zero/composer.lock:11",
+      "ruleId": "php.runtime.eol-8.3",
+      "title": "PHP 8.3 reaches end of security support on 2027-12-31",
+      "summary": "zero/composer.lock resolves PHP 8.3.12. The PHP supported versions table schedules the end of security support for PHP 8.3 on 2027-12-31. After that date the branch is end-of-life and receives no further fixes from the PHP project.",
+      "severity": "low",
+      "location": {
+        "path": "zero/composer.lock",
+        "line": 11
+      },
+      "replacement": "PHP 8.5 or later",
+      "deadline": "2027-12-31",
+      "migration": {
+        "constraints": [
+          "Keep .php-version, .tool-versions, composer.json require.php and config.platform.php, composer.lock platform.php, CI matrices, and container images on one supported PHP release line.",
+          "Confirm Composer packages and extensions build on the target PHP and reinstall dependencies after changing the runtime."
+        ],
+        "steps": [
+          {
+            "id": "update-php-declaration",
+            "title": "Raise the PHP version",
+            "instructions": "Change the reported declaration from PHP 8.3 to a supported release (see the replacement), using the project's existing version manager.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-php-surfaces",
+            "title": "Align other PHP version surfaces",
+            "instructions": "Update CI setup-php versions, Dockerfile `php:` images, composer.json require.php and config.platform.php, and composer.lock platform.php so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "php --version",
+            "purpose": "Confirm the active runtime is the intended release."
+          },
+          {
+            "command": "composer validate && composer install",
+            "purpose": "Validate and reinstall dependencies on the new PHP."
+          },
+          {
+            "command": "composer validate && vendor/bin/phpunit",
+            "purpose": "Validate the Composer project and run the PHPUnit suite on the new PHP."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PHP supported versions",
+          "url": "https://www.php.net/supported-versions.php",
+          "accessedAt": "2026-12-13",
+          "archiveUrl": "https://web.archive.org/web/20261129003651/https://www.php.net/supported-versions.php",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "PHP unsupported branches",
+          "url": "https://www.php.net/eol.php",
+          "accessedAt": "2026-12-13",
+          "archiveUrl": "https://web.archive.org/web/20261129093837/https://www.php.net/eol.php",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "detector": "php",
+      "confidence": "inferred-from-lock",
+      "effort": {
+        "lowHours": 1,
+        "likelyHours": 1.5,
+        "highHours": 3,
+        "affectedFiles": 2,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "2 affected files"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    }
+  ],
+  "unclassified": {
+    "count": 5,
+    "references": [
+      {
+        "component": "php",
+        "reference": "$class::newInstance(",
+        "reason": "the class or function name is a variable, so Offing does not attribute it to a package",
+        "location": {
+          "path": "usage-dynamic/src/dynamic.php",
+          "line": 10,
+          "column": 1
+        },
+        "detector": "php"
+      },
+      {
+        "component": "php",
+        "reference": "require $directory . '/Swift_Mailer.php';",
+        "reason": "the argument is not a string literal, so Offing does not attribute it to a package",
+        "location": {
+          "path": "usage-dynamic/src/dynamic.php",
+          "line": 13,
+          "column": 1
+        },
+        "detector": "php"
+      },
+      {
+        "component": "php",
+        "reference": "require $path;",
+        "reason": "the argument is not a string literal, so Offing does not attribute it to a package",
+        "location": {
+          "path": "usage-dynamic/src/dynamic.php",
+          "line": 4,
+          "column": 1
+        },
+        "detector": "php"
+      },
+      {
+        "component": "php",
+        "reference": "include $this->file();",
+        "reason": "the argument is not a string literal, so Offing does not attribute it to a package",
+        "location": {
+          "path": "usage-dynamic/src/dynamic.php",
+          "line": 6,
+          "column": 1
+        },
+        "detector": "php"
+      },
+      {
+        "component": "php",
+        "reference": "new $class",
+        "reason": "the class or function name is a variable, so Offing does not attribute it to a package",
+        "location": {
+          "path": "usage-dynamic/src/dynamic.php",
+          "line": 9,
+          "column": 11
+        },
+        "detector": "php"
+      }
+    ]
+  },
+  "diagnostics": [],
+  "data": {
+    "source": "bundled",
+    "version": "0.3.4",
+    "createdAt": null,
+    "reviewedThrough": "2026-12-30",
+    [..],
+    "stale": false
+  },
+  "coverage": {
+    "ecosystems": [
+      "php"
+    ],
+    "filesRead": [
+      "laravel/v10/composer.lock",
+      "laravel/v11/composer.lock",
+      "laravel/v12/composer.lock",
+      "laravel/v13/composer.lock",
+      "malformed/.php-version",
+      "malformed/.tool-versions",
+      "malformed/composer.json",
+      "malformed/composer.lock",
+      "negative/.php-version",
+      "negative/.tool-versions",
+      "negative/composer.json",
+      "negative/composer.lock",
+      "positive/.php-version",
+      "positive/.tool-versions",
+      "positive/composer.json",
+      "positive/composer.lock",
+      "README.md",
+      "usage-dynamic/composer.json",
+      "usage-dynamic/composer.lock",
+      "usage-dynamic/src/dynamic.php",
+      "usage-dynamic/src/literal.php",
+      "zero/.php-version",
+      "zero/.tool-versions",
+      "zero/composer.json",
+      "zero/composer.lock"
+    ],
+    "unsupportedFiles": [
+      "usage-dynamic/src/dynamic.php"
+    ]
+  },
+  "asOf": "2026-12-30",
+  "identity": {
+    "commit": null,
+    "offingVersion": "0.1.9"
+  }
+}

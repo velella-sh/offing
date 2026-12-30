@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "offing.production-drift.v1",
+  "services": [
+    {
+      "service": "0c95c7ece1ce",
+      "subject": "nodejs",
+      "status": "behind",
+      "code": "22",
+      "running": "16",
+      "gap": {
+        "unit": "major",
+        "distance": 6
+      },
+      "evidence": [
+        {
+          "path": "services/billing/.nvmrc",
+          "line": 1,
+          "source": ".nvmrc"
+        }
+      ],
+      "inventory": {
+        "file": "tests/fixtures/prod-drift/lambda/inventory.json",
+        "pointer": "/Functions/0/Runtime",
+        "importer": "aws-lambda"
+      },
+      "lifecycle": {
+        "status": "affected",
+        "rules": [
+          "serverless.aws-lambda.nodejs16.x"
+        ]
+      }
+    },
+    {
+      "service": "4f0d9e5f2d15",
+      "subject": "nodejs",
+      "status": "unknown",
+      "code": null,
+      "running": "18",
+      "gap": null,
+      "evidence": [],
+      "inventory": {
+        "file": "tests/fixtures/prod-drift/lambda/inventory.json",
+        "pointer": "/Functions/3/Runtime",
+        "importer": "aws-lambda"
+      },
+      "lifecycle": {
+        "status": "affected",
+        "rules": [
+          "serverless.aws-lambda.nodejs18.x"
+        ]
+      },
+      "reason": "No repository source names this service."
+    },
+    {
+      "service": "1c168adb00d2",
+      "subject": "nodejs",
+      "status": "match",
+      "code": "22",
+      "running": "22",
+      "gap": null,
+      "evidence": [
+        {
+          "path": "infra/main.tf",
+          "line": 3,
+          "source": "Terraform runtime"
+        }
+      ],
+      "inventory": {
+        "file": "tests/fixtures/prod-drift/lambda/inventory.json",
+        "pointer": "/Functions/1/Runtime",
+        "importer": "aws-lambda"
+      },
+      "lifecycle": {
+        "status": "affected",
+        "rules": [
+          "serverless.aws-lambda.nodejs22.x"
+        ]
+      }
+    },
+    {
+      "service": "7f26104f77a7",
+      "subject": "python",
+      "status": "behind",
+      "code": "3.12",
+      "running": "3.9",
+      "gap": {
+        "unit": "minor",
+        "distance": 3
+      },
+      "evidence": [
+        {
+          "path": "services/reports/.python-version",
+          "line": 1,
+          "source": ".python-version"
+        }
+      ],
+      "inventory": {
+        "file": "tests/fixtures/prod-drift/lambda/inventory.json",
+        "pointer": "/Functions/2/Runtime",
+        "importer": "aws-lambda"
+      },
+      "lifecycle": {
+        "status": "affected",
+        "rules": [
+          "serverless.aws-lambda.python3.9"
+        ]
+      }
+    }
+  ],
+  "unrecognized": []
+}

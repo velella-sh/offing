@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "offing.fix.v1",
+  "patches": [
+    {
+      "path": "before.tf",
+      "diff": "--- a/before.tf\n+++ b/before.tf\n@@ -1,5 +1,5 @@\n locals {\n-  name  = \"${var.name}\"\n-  ports = list(80, 443)\n-  tags  = map(\"Environment\", var.environment)\n+  name  = var.name\n+  ports = tolist([80, 443])\n+  tags  = tomap({\"Environment\" = var.environment})\n }",
+      "fixer": "terraform-legacy"
+    }
+  ],
+  "refusals": []
+}

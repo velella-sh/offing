@@ -1,0 +1,7 @@
+{
+  "name": "@s/app",
+  "version": "1.0.0",
+  "dependencies": {
+    "@s/ui": "1.0.0"
+  }
+}

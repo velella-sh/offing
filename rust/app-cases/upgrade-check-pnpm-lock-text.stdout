@@ -1,0 +1,2 @@
+nodejs@24: blocked (1 blockers, 0 warnings, 0 unknown)
+pnpm-lock.yaml:15  sharp@0.30.7  sharp@0.30.7 declares engines.node ">=14.0.0 <17", which excludes Node.js 24.  [lockfile: engines.node: >=14.0.0 <17]

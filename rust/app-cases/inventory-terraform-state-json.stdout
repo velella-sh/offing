@@ -1,0 +1,756 @@
+{
+  "schemaVersion": "offing.inventory.v1",
+  "results": [
+    {
+      "item": {
+        "importer": "terraform-state",
+        "file": "examples/inventory/terraform-state.json",
+        "pointer": "/values/root_module/child_modules/0/resources/0/values/runtime",
+        "resource": "aws_lambda_function.worker",
+        "purl": "pkg:generic/aws-lambda-runtime/python3.7",
+        "version": "python3.7"
+      },
+      "check": {
+        "schemaVersion": "offing.check.v1",
+        "purl": "pkg:generic/aws-lambda-runtime/python3.7",
+        "version": "python3.7",
+        "status": "affected",
+        "findings": [
+          {
+            "ruleId": "serverless.aws-lambda.python3.7",
+            "ecosystem": "serverless",
+            "event": "end-of-life",
+            "severity": "high",
+            "title": "AWS Lambda Python 3.7 runtime is end-of-life",
+            "summary": "The AWS Lambda runtimes table lists python3.7 under Deprecated runtimes with deprecation date 2023-12-04. AWS no longer applies security or other updates to that managed runtime.",
+            "replacement": "python3.14 or python3.13",
+            "deadline": "2023-12-04",
+            "affectedVersions": "vers:semver/*",
+            "sources": [
+              {
+                "title": "AWS Lambda runtimes",
+                "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+                "accessedAt": "2026-12-22",
+                "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+                "archivedAt": "2026-11-29"
+              },
+              {
+                "title": "AWS Lambda runtime deprecation policy and deprecated runtimes",
+                "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+                "accessedAt": "2026-12-22",
+                "archiveUrl": "https://web.archive.org/web/20261127053250/https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+                "archivedAt": "2026-11-27"
+              }
+            ],
+            "migration": {
+              "constraints": [
+                "Keep provider.runtime, Globals.Function.Runtime, per-function Runtime, and Terraform aws_lambda_function.runtime on one AWS Lambda runtime identifier that AWS still supports.",
+                "Raising the managed runtime can require Python language and dependency changes; confirm handlers and native modules run on the replacement before deploying."
+              ],
+              "steps": [
+                {
+                  "id": "raise-lambda-runtime",
+                  "title": "Raise the AWS Lambda runtime",
+                  "instructions": "Change the reported Runtime (or provider.runtime / terraform runtime) from python3.7 to a supported AWS Lambda Python identifier (see the replacement).",
+                  "targets": "declaration"
+                },
+                {
+                  "id": "align-lambda-runtime-surfaces",
+                  "title": "Align other runtime surfaces",
+                  "instructions": "Update every other SAM/CloudFormation Globals or function Runtime, serverless.yml provider or function runtime, Terraform aws_lambda_function.runtime, and CI deploy config that still pins python3.7.",
+                  "targets": "all"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "sam validate || serverless print || terraform validate",
+                  "purpose": "Validate the updated SAM, Serverless Framework, or Terraform declaration before deploy."
+                }
+              ]
+            }
+          }
+        ],
+        "severity": "high",
+        "message": "pkg:generic/aws-lambda-runtime/python3.7@python3.7: AWS Lambda Python 3.7 runtime is end-of-life. The AWS Lambda runtimes table lists python3.7 under Deprecated runtimes with deprecation date 2023-12-04. AWS no longer applies security or other updates to that managed runtime. Replacement: python3.14 or python3.13."
+      }
+    },
+    {
+      "item": {
+        "importer": "terraform-state",
+        "file": "examples/inventory/terraform-state.json",
+        "pointer": "/values/root_module/resources/0/values/runtime",
+        "resource": "aws_lambda_function.checkout",
+        "purl": "pkg:generic/aws-lambda-runtime/nodejs14.x",
+        "version": "nodejs14.x"
+      },
+      "check": {
+        "schemaVersion": "offing.check.v1",
+        "purl": "pkg:generic/aws-lambda-runtime/nodejs14.x",
+        "version": "nodejs14.x",
+        "status": "affected",
+        "findings": [
+          {
+            "ruleId": "serverless.aws-lambda.nodejs14.x",
+            "ecosystem": "serverless",
+            "event": "end-of-life",
+            "severity": "high",
+            "title": "AWS Lambda Node.js 14 runtime is end-of-life",
+            "summary": "The AWS Lambda runtimes table lists nodejs14.x under Deprecated runtimes with deprecation date 2023-12-04. AWS no longer applies security or other updates to that managed runtime.",
+            "replacement": "nodejs22.x or nodejs24.x",
+            "deadline": "2023-12-04",
+            "affectedVersions": "vers:semver/*",
+            "sources": [
+              {
+                "title": "AWS Lambda runtimes",
+                "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+                "accessedAt": "2026-12-22",
+                "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+                "archivedAt": "2026-11-29"
+              },
+              {
+                "title": "AWS Lambda runtime deprecation policy and deprecated runtimes",
+                "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+                "accessedAt": "2026-12-22",
+                "archiveUrl": "https://web.archive.org/web/20261127053250/https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+                "archivedAt": "2026-11-27"
+              }
+            ],
+            "migration": {
+              "constraints": [
+                "Keep provider.runtime, Globals.Function.Runtime, per-function Runtime, and Terraform aws_lambda_function.runtime on one AWS Lambda runtime identifier that AWS still supports.",
+                "Raising the managed runtime can require Node.js language and dependency changes; confirm handlers and native modules run on the replacement before deploying."
+              ],
+              "steps": [
+                {
+                  "id": "raise-lambda-runtime",
+                  "title": "Raise the AWS Lambda runtime",
+                  "instructions": "Change the reported Runtime (or provider.runtime / terraform runtime) from nodejs14.x to a supported AWS Lambda Node.js identifier (see the replacement).",
+                  "targets": "declaration"
+                },
+                {
+                  "id": "align-lambda-runtime-surfaces",
+                  "title": "Align other runtime surfaces",
+                  "instructions": "Update every other SAM/CloudFormation Globals or function Runtime, serverless.yml provider or function runtime, Terraform aws_lambda_function.runtime, and CI deploy config that still pins nodejs14.x.",
+                  "targets": "all"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "sam validate || serverless print || terraform validate",
+                  "purpose": "Validate the updated SAM, Serverless Framework, or Terraform declaration before deploy."
+                }
+              ]
+            }
+          }
+        ],
+        "severity": "high",
+        "message": "pkg:generic/aws-lambda-runtime/nodejs14.x@nodejs14.x: AWS Lambda Node.js 14 runtime is end-of-life. The AWS Lambda runtimes table lists nodejs14.x under Deprecated runtimes with deprecation date 2023-12-04. AWS no longer applies security or other updates to that managed runtime. Replacement: nodejs22.x or nodejs24.x."
+      }
+    },
+    {
+      "item": {
+        "importer": "terraform-state",
+        "file": "examples/inventory/terraform-state.json",
+        "pointer": "/values/root_module/resources/1/values/engine_version",
+        "resource": "aws_db_instance.orders",
+        "purl": "pkg:generic/aws-rds/postgres",
+        "version": "12.22"
+      },
+      "check": {
+        "schemaVersion": "offing.check.v1",
+        "purl": "pkg:generic/aws-rds/postgres",
+        "version": "12.22",
+        "status": "affected",
+        "findings": [
+          {
+            "ruleId": "database.aws-rds-postgres.end-of-support-12",
+            "ecosystem": "database",
+            "event": "end-of-support",
+            "severity": "high",
+            "title": "RDS for PostgreSQL 12 is past end of standard support",
+            "summary": "AWS ended standard support for RDS for PostgreSQL 12 on 2025-02-28. RDS Extended Support may keep it running for a fee through 2028-02-29. Upgrade to PostgreSQL 15 or later.",
+            "replacement": "PostgreSQL 15 or later",
+            "deadline": "2025-02-28",
+            "affectedVersions": "vers:intdot/>=12|<13",
+            "sources": [
+              {
+                "title": "Release calendars for Amazon RDS for PostgreSQL",
+                "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+                "accessedAt": "2026-12-22",
+                "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+                "archivedAt": "2026-12-02"
+              },
+              {
+                "title": "Using Amazon RDS Extended Support",
+                "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
+                "accessedAt": "2026-12-22",
+                "archiveUrl": "https://web.archive.org/web/20261202122442/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
+                "archivedAt": "2026-12-02"
+              }
+            ],
+            "migration": {
+              "constraints": [
+                "A major version upgrade on RDS or Aurora is a separate maintenance action; RDS does not apply it automatically, and changing the engine version back is not a rollback.",
+                "Take a snapshot before a major version upgrade: the change cannot be undone in place.",
+                "Extended Support keeps the instance or cluster running past the end of standard support for a fee; it does not replace moving to a supported major."
+              ],
+              "steps": [
+                {
+                  "id": "back-up-data",
+                  "title": "Take a snapshot",
+                  "instructions": "Take a manual RDS snapshot of every reported instance or cluster and verify that it can be restored.",
+                  "targets": "all"
+                },
+                {
+                  "id": "upgrade-engine",
+                  "title": "Upgrade to a supported major",
+                  "instructions": "Upgrade with ModifyDBInstance or ModifyDBCluster and AllowMajorVersionUpgrade, or restore the snapshot into a new instance or cluster on PostgreSQL 15 or later and move the application connection string to it.",
+                  "targets": "declaration"
+                },
+                {
+                  "id": "raise-declared-version",
+                  "title": "Raise the declared version",
+                  "instructions": "Change engine_version in every aws_db_instance, aws_rds_cluster, Compose, and Helm value that runs this database, not only the reported object.",
+                  "targets": "all"
+                },
+                {
+                  "id": "align-clients",
+                  "title": "Check clients and extensions",
+                  "instructions": "Update database drivers, ORMs, extensions, and parameter groups that assume the old major version.",
+                  "targets": "all"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "terraform plan",
+                  "purpose": "Review the plan and confirm the engine_version change is intended and is the only database change."
+                },
+                {
+                  "command": "docker compose config",
+                  "purpose": "Confirm any local Compose service that mirrors this database is valid and uses an image tag that matches PostgreSQL 15 or later."
+                },
+                {
+                  "command": "aws rds describe-db-instances --query \"DBInstances[?Engine=='postgres'].[DBInstanceIdentifier,EngineVersion]\" --output table",
+                  "purpose": "Confirm each reported DB instance now reports a supported engine version."
+                }
+              ]
+            }
+          },
+          {
+            "ruleId": "database.managed.aws-rds.postgres.12.22.standard",
+            "ecosystem": "database",
+            "event": "end-of-support",
+            "severity": "high",
+            "title": "Amazon RDS for PostgreSQL 12.22 reaches the end of standard support",
+            "summary": "Amazon RDS for PostgreSQL lists 2025-02-28 as the standard support boundary for 12.22.",
+            "deadline": "2025-02-28",
+            "affectedVersions": "vers:intdot/12.22",
+            "sources": [
+              {
+                "title": "Amazon RDS for PostgreSQL calendar, 12.22: standard support",
+                "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+                "accessedAt": "2026-12-22",
+                "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+                "archivedAt": "2026-12-02"
+              }
+            ]
+          }
+        ],
+        "severity": "high",
+        "message": "pkg:generic/aws-rds/postgres@12.22: RDS for PostgreSQL 12 is past end of standard support. AWS ended standard support for RDS for PostgreSQL 12 on 2025-02-28. RDS Extended Support may keep it running for a fee through 2028-02-29. Upgrade to PostgreSQL 15 or later. Replacement: PostgreSQL 15 or later."
+      }
+    },
+    {
+      "item": {
+        "importer": "terraform-state",
+        "file": "examples/inventory/terraform-state.json",
+        "pointer": "/values/root_module/resources/1/values/engine_version",
+        "resource": "aws_db_instance.orders",
+        "purl": "pkg:generic/postgresql",
+        "version": "12.22"
+      },
+      "check": {
+        "schemaVersion": "offing.check.v1",
+        "purl": "pkg:generic/postgresql",
+        "version": "12.22",
+        "status": "affected",
+        "findings": [
+          {
+            "ruleId": "database.postgresql.end-of-life-12",
+            "ecosystem": "database",
+            "event": "end-of-life",
+            "severity": "high",
+            "title": "PostgreSQL 12 is no longer a supported major version",
+            "summary": "The PostgreSQL Global Development Group lists 12 as unsupported: its final release was on November 21, 2024, so it receives no further bug or security fixes. A database image tag or managed engine_version on this line runs unsupported software.",
+            "replacement": "PostgreSQL 16 or later",
+            "deadline": "2024-11-21",
+            "affectedVersions": "vers:semver/>=12.0.0|<13.0.0",
+            "sources": [
+              {
+                "title": "PostgreSQL versioning policy",
+                "url": "https://www.postgresql.org/support/versioning/",
+                "accessedAt": "2026-12-09",
+                "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+                "archivedAt": "2026-11-29"
+              },
+              {
+                "title": "endoflife.date: PostgreSQL",
+                "url": "https://endoflife.date/postgresql",
+                "accessedAt": "2026-12-09",
+                "archiveUrl": "https://web.archive.org/web/20261130113639/https://endoflife.date/postgresql",
+                "archivedAt": "2026-11-30"
+              }
+            ],
+            "migration": {
+              "constraints": [
+                "A PostgreSQL data directory written by one major version cannot be started by another. Changing the image tag of a service that has a volume will fail or, worse, start with an empty database.",
+                "Upgrade with pg_upgrade or a dump and restore (pg_dumpall, then psql), and move to a supported major in one planned change instead of one major at a time unless the tool you use requires it.",
+                "For managed databases, engine_version changes do not apply major upgrades unless allow_major_version_upgrade is set; plan the maintenance window before applying."
+              ],
+              "steps": [
+                {
+                  "id": "back-up-data",
+                  "title": "Back up the data first",
+                  "instructions": "Take a verified backup or snapshot of every PostgreSQL instance in the reported files before changing any version. A major version change is not reversible by changing the version back.",
+                  "targets": "all"
+                },
+                {
+                  "id": "upgrade-data",
+                  "title": "Upgrade the database cluster",
+                  "instructions": "Run the upgrade with pg_upgrade or restore a dump into a new instance on the target major version. On a managed database, upgrade through a snapshot restore or a reviewed engine_version change with allow_major_version_upgrade.",
+                  "targets": "declaration"
+                },
+                {
+                  "id": "raise-declared-version",
+                  "title": "Raise the declared version",
+                  "instructions": "Change the image tag in Compose files, or engine_version in Terraform, to the release in the replacement. Do this in every file and environment that runs this database, not only the reported line.",
+                  "targets": "all"
+                },
+                {
+                  "id": "align-clients",
+                  "title": "Check clients and tooling",
+                  "instructions": "Update drivers, ORMs, CI service containers, and local setup documentation that assume the old PostgreSQL version.",
+                  "targets": "all"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "docker compose config",
+                  "purpose": "Confirm the Compose file is valid and shows the intended PostgreSQL image tag after the change."
+                },
+                {
+                  "command": "terraform validate",
+                  "purpose": "Check that the Terraform configuration is valid with the new engine_version."
+                },
+                {
+                  "command": "terraform plan",
+                  "purpose": "Review the plan and confirm the engine_version change is the only database change, and that it is intended."
+                }
+              ]
+            }
+          }
+        ],
+        "severity": "high",
+        "message": "pkg:generic/postgresql@12.22: PostgreSQL 12 is no longer a supported major version. The PostgreSQL Global Development Group lists 12 as unsupported: its final release was on November 21, 2024, so it receives no further bug or security fixes. A database image tag or managed engine_version on this line runs unsupported software. Replacement: PostgreSQL 16 or later."
+      }
+    },
+    {
+      "item": {
+        "importer": "terraform-state",
+        "file": "examples/inventory/terraform-state.json",
+        "pointer": "/values/root_module/resources/2/values/engine_version",
+        "resource": "aws_elasticache_cluster.sessions",
+        "purl": "pkg:generic/aws-elasticache/redis",
+        "version": "6.2.6"
+      },
+      "check": {
+        "schemaVersion": "offing.check.v1",
+        "purl": "pkg:generic/aws-elasticache/redis",
+        "version": "6.2.6",
+        "status": "affected",
+        "findings": [
+          {
+            "ruleId": "database.aws-elasticache-redis.scheduled-end-of-support-6",
+            "ecosystem": "database",
+            "event": "scheduled-end-of-life",
+            "severity": "low",
+            "title": "ElastiCache for Redis OSS 6 reaches end of standard support on 2027-01-31",
+            "summary": "AWS ends standard support for ElastiCache for Redis OSS 6 on 2027-01-31. RDS Extended Support may keep it running for a fee through 2030-01-31. Upgrade to Valkey or Redis OSS 7.1 or later before then.",
+            "replacement": "Valkey or Redis OSS 7.1 or later",
+            "deadline": "2027-01-31",
+            "affectedVersions": "vers:intdot/>=6|<7",
+            "sources": [
+              {
+                "title": "Engine versions and upgrading in ElastiCache",
+                "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/engine-versions.html",
+                "accessedAt": "2026-11-28",
+                "archiveUrl": "https://web.archive.org/web/20261128113334/https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/engine-versions.html",
+                "archivedAt": "2026-11-28"
+              },
+              {
+                "title": "ElastiCache Extended Support",
+                "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/extended-support.html",
+                "accessedAt": "2026-11-28",
+                "archiveUrl": "https://web.archive.org/web/20261113111056/https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/extended-support.html",
+                "archivedAt": "2026-11-13"
+              }
+            ],
+            "migration": {
+              "constraints": [
+                "An ElastiCache engine upgrade is an in-place modification; the cache is unavailable while nodes are replaced, and restoring a cluster-mode-disabled cache over a newer engine is not a rollback.",
+                "Take a manual backup before the change and verify that it can be restored.",
+                "Extended Support keeps the cache running past the end of standard support for a fee; it does not replace moving to Valkey or Redis OSS 7.1 or later."
+              ],
+              "steps": [
+                {
+                  "id": "back-up-data",
+                  "title": "Take a backup",
+                  "instructions": "Take a manual ElastiCache backup of every reported cluster and verify that it can be restored.",
+                  "targets": "all"
+                },
+                {
+                  "id": "upgrade-engine",
+                  "title": "Upgrade the engine",
+                  "instructions": "Modify the cache cluster or replication group to a supported engine version, or create a new cache on Valkey or Redis OSS 7.1 or later and move clients to it.",
+                  "targets": "declaration"
+                },
+                {
+                  "id": "raise-declared-version",
+                  "title": "Raise the declared version",
+                  "instructions": "Change engine_version in every aws_elasticache_cluster and aws_elasticache_replication_group block, Compose service, and Helm value that runs this cache.",
+                  "targets": "all"
+                },
+                {
+                  "id": "align-clients",
+                  "title": "Check clients and parameter groups",
+                  "instructions": "Update Redis clients, connection strings, and parameter groups that assume the old engine version.",
+                  "targets": "all"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "terraform plan",
+                  "purpose": "Review the plan and confirm the engine_version change is intended and is the only cache change."
+                },
+                {
+                  "command": "docker compose config",
+                  "purpose": "Confirm any local Compose service that mirrors this cache is valid and uses an image tag that matches Valkey or Redis OSS 7.1 or later."
+                },
+                {
+                  "command": "aws elasticache describe-cache-clusters --query \"CacheClusters[?Engine=='redis'].[CacheClusterId,EngineVersion]\" --output table",
+                  "purpose": "Confirm each reported cache cluster now reports a supported Redis OSS engine version."
+                }
+              ]
+            }
+          }
+        ],
+        "severity": "low",
+        "message": "pkg:generic/aws-elasticache/redis@6.2.6: ElastiCache for Redis OSS 6 reaches end of standard support on 2027-01-31. AWS ends standard support for ElastiCache for Redis OSS 6 on 2027-01-31. RDS Extended Support may keep it running for a fee through 2030-01-31. Upgrade to Valkey or Redis OSS 7.1 or later before then. Replacement: Valkey or Redis OSS 7.1 or later."
+      }
+    },
+    {
+      "item": {
+        "importer": "terraform-state",
+        "file": "examples/inventory/terraform-state.json",
+        "pointer": "/values/root_module/resources/2/values/engine_version",
+        "resource": "aws_elasticache_cluster.sessions",
+        "purl": "pkg:generic/redis",
+        "version": "6.2.6"
+      },
+      "check": {
+        "schemaVersion": "offing.check.v1",
+        "purl": "pkg:generic/redis",
+        "version": "6.2.6",
+        "status": "affected",
+        "findings": [
+          {
+            "ruleId": "database.redis.end-of-life-6.2",
+            "ecosystem": "database",
+            "event": "scheduled-end-of-life",
+            "severity": "low",
+            "title": "Redis 6.2 reaches end of life on 2027-04-01",
+            "summary": "The Redis Open Source version management page lists April 1, 2027 as the EOL date for Redis 6.2.",
+            "replacement": "Redis 7.2",
+            "deadline": "2027-04-01",
+            "affectedVersions": "vers:semver/>=6.2.0|<6.3.0",
+            "sources": [
+              {
+                "title": "Redis Open Source supported versions",
+                "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+                "accessedAt": "2026-12-09",
+                "archiveUrl": "https://web.archive.org/web/20261030180244/https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+                "archivedAt": "2026-10-30"
+              }
+            ]
+          }
+        ],
+        "severity": "low",
+        "message": "pkg:generic/redis@6.2.6: Redis 6.2 reaches end of life on 2027-04-01. The Redis Open Source version management page lists April 1, 2027 as the EOL date for Redis 6.2. Replacement: Redis 7.2."
+      }
+    },
+    {
+      "item": {
+        "importer": "terraform-state",
+        "file": "examples/inventory/terraform-state.json",
+        "pointer": "/values/root_module/resources/3/values/version",
+        "resource": "aws_eks_cluster.main",
+        "purl": "pkg:generic/amazon-eks",
+        "version": "1.29"
+      },
+      "check": {
+        "schemaVersion": "offing.check.v1",
+        "purl": "pkg:generic/amazon-eks",
+        "version": "1.29",
+        "status": "affected",
+        "findings": [
+          {
+            "ruleId": "kubernetes.amazon-eks.1-30-and-older",
+            "ecosystem": "kubernetes",
+            "event": "end-of-life",
+            "severity": "high",
+            "title": "EKS 1.30 and earlier clusters are past end of extended support",
+            "summary": "Amazon EKS 1.30 and older have left extended support. AWS removes retired releases from its current calendar. An archived calendar and the AWS extended support FAQ give the recorded dates. After extended support ends, Amazon EKS upgrades clusters to a version still in support.",
+            "replacement": "Amazon EKS 1.35 or later",
+            "deadline": "2026-03-23",
+            "affectedVersions": "vers:semver/<1.31.0",
+            "sources": [
+              {
+                "title": "Amazon EKS: Understand the Kubernetes version lifecycle",
+                "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://web.archive.org/web/20250304065854/https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+                "archivedAt": "2025-03-04"
+              }
+            ],
+            "migration": {
+              "constraints": [
+                "Amazon EKS upgrades one minor version at a time, so cross each intervening minor version and read its upgrade notes before applying the next one.",
+                "A control plane and its node groups upgrade separately: raise the control plane first, then every node group and every add-on that pins a Kubernetes version.",
+                "Managed node groups and self-managed nodes do not follow a control-plane upgrade, so a node group left behind keeps running the older release line."
+              ],
+              "steps": [
+                {
+                  "id": "raise-cluster-version",
+                  "title": "Raise the control-plane version",
+                  "instructions": "Run aws eks update-cluster-version with the version in the replacement, or set version and spec.version in the CloudFormation, Terraform, or eksctl declaration of the cluster, and confirm the result with aws eks describe-cluster.",
+                  "targets": "declaration"
+                },
+                {
+                  "id": "raise-node-groups",
+                  "title": "Raise the node groups",
+                  "instructions": "Run aws eks update-nodegroup-version for each managed node group, and replace the Amazon EKS optimized AMI in the launch template of each self-managed group so its nodes roll onto the new version.",
+                  "targets": "all"
+                },
+                {
+                  "id": "update-versioned-addons",
+                  "title": "Update the add-ons that pin a version",
+                  "instructions": "Set kube-proxy, Amazon VPC CNI, and CoreDNS to the version Amazon EKS recommends for the new cluster version, and check any other add-on that declares a Kubernetes version.",
+                  "targets": "all"
+                },
+                {
+                  "id": "review-removed-apis",
+                  "title": "Remove APIs the new version deleted",
+                  "instructions": "Read the Kubernetes deprecation guide for every minor version crossed and replace removed API versions in manifests and Helm charts before applying.",
+                  "targets": "all"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "kubectl version",
+                  "purpose": "Confirm the API server reports the new version."
+                },
+                {
+                  "command": "kubectl get nodes -o wide",
+                  "purpose": "Confirm every node runs a kubelet of the new version."
+                },
+                {
+                  "command": "kubeconform -strict -summary .",
+                  "purpose": "Confirm the manifests still validate against the new API versions."
+                }
+              ]
+            }
+          }
+        ],
+        "severity": "high",
+        "message": "pkg:generic/amazon-eks@1.29: EKS 1.30 and earlier clusters are past end of extended support. Amazon EKS 1.30 and older have left extended support. AWS removes retired releases from its current calendar. An archived calendar and the AWS extended support FAQ give the recorded dates. After extended support ends, Amazon EKS upgrades clusters to a version still in support. Replacement: Amazon EKS 1.35 or later."
+      }
+    },
+    {
+      "item": {
+        "importer": "terraform-state",
+        "file": "examples/inventory/terraform-state.json",
+        "pointer": "/values/root_module/resources/4/values/master_version",
+        "resource": "google_container_cluster.gke",
+        "purl": "pkg:generic/google-gke",
+        "version": "1.29.7-gke.1000"
+      },
+      "check": {
+        "schemaVersion": "offing.check.v1",
+        "purl": "pkg:generic/google-gke",
+        "version": "1.29.7-gke.1000",
+        "status": "affected",
+        "findings": [
+          {
+            "ruleId": "kubernetes.google-gke.1.29-and-older",
+            "ecosystem": "kubernetes",
+            "event": "end-of-life",
+            "severity": "high",
+            "title": "GKE 1.29 and earlier clusters are no longer supported",
+            "summary": "The GKE release schedule states that GKE 1.29 and earlier have reached end of support and are no longer supported.",
+            "replacement": "GKE 1.35 or later",
+            "deadline": "2026-01-25",
+            "affectedVersions": "vers:semver/<1.30.0",
+            "sources": [
+              {
+                "title": "GKE versioning and support",
+                "url": "https://cloud.google.com/kubernetes-engine/versioning",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://web.archive.org/web/20251122025054/https://cloud.google.com/kubernetes-engine/versioning",
+                "archivedAt": "2025-11-22"
+              },
+              {
+                "title": "GKE release schedule",
+                "url": "https://cloud.google.com/kubernetes-engine/docs/release-schedule",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://web.archive.org/web/20250714090300/https://cloud.google.com/kubernetes-engine/docs/release-schedule",
+                "archivedAt": "2025-07-14"
+              }
+            ],
+            "migration": {
+              "constraints": [
+                "GKE upgrades one minor version at a time and may auto-upgrade a cluster whose version reaches end of support.",
+                "Only a cluster in the Extended channel keeps receiving security patches past the end of standard support.",
+                "Node pools and the control plane must be on compatible versions, so raise both in the same change."
+              ],
+              "steps": [
+                {
+                  "id": "raise-cluster-version",
+                  "title": "Raise the control-plane version",
+                  "instructions": "Raise the cluster's Kubernetes version to a supported release, or let its release channel do it.",
+                  "targets": "declaration"
+                },
+                {
+                  "id": "raise-node-pools",
+                  "title": "Raise the node pools",
+                  "instructions": "Raise every node pool to a compatible version, or let the release channel manage it.",
+                  "targets": "all"
+                },
+                {
+                  "id": "review-removed-apis",
+                  "title": "Remove APIs the new version deleted",
+                  "instructions": "Read the Kubernetes deprecation guide for every minor version crossed and replace removed API versions before applying.",
+                  "targets": "all"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "kubectl version",
+                  "purpose": "Confirm the API server and kubectl agree on the new version."
+                },
+                {
+                  "command": "kubectl get nodes -o wide",
+                  "purpose": "Confirm every node runs a compatible version."
+                }
+              ]
+            }
+          }
+        ],
+        "severity": "high",
+        "message": "pkg:generic/google-gke@1.29.7-gke.1000: GKE 1.29 and earlier clusters are no longer supported. The GKE release schedule states that GKE 1.29 and earlier have reached end of support and are no longer supported. Replacement: GKE 1.35 or later."
+      }
+    },
+    {
+      "item": {
+        "importer": "terraform-state",
+        "file": "examples/inventory/terraform-state.json",
+        "pointer": "/values/root_module/resources/5/values/site_config/0/application_stack/0/python_version",
+        "resource": "azurerm_linux_function_app.reports",
+        "purl": "pkg:generic/azure-app-service/python",
+        "version": "3.8"
+      },
+      "check": {
+        "schemaVersion": "offing.check.v1",
+        "purl": "pkg:generic/azure-app-service/python",
+        "version": "3.8",
+        "status": "affected",
+        "findings": [
+          {
+            "ruleId": "serverless.azure-app-service.python-below-3-10",
+            "ecosystem": "serverless",
+            "event": "end-of-life",
+            "severity": "high",
+            "title": "App Service Python stacks older than 3.10 are past end of life",
+            "summary": "Microsoft retired Python 3.8 on App Service on 2024-10-01 and Python 3.9 on 2025-10-01. It says apps can still run after their runtime reaches the end of support, when security patches and related support end.",
+            "replacement": "App Service Python 3.11 or later",
+            "deadline": "2024-10-01",
+            "affectedVersions": "vers:semver/<3.10.0",
+            "sources": [
+              {
+                "title": "Language Runtime Support Policy - Azure App Service",
+                "url": "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+                "accessedAt": "2026-12-05",
+                "archiveUrl": "https://web.archive.org/web/20261123174406/https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+                "archivedAt": "2026-11-23"
+              },
+              {
+                "title": "Microsoft lifecycle retirement dates for 2024",
+                "url": "https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2024",
+                "accessedAt": "2026-12-05",
+                "archiveUrl": "https://web.archive.org/web/20260427075346/https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2024",
+                "archivedAt": "2026-04-27"
+              },
+              {
+                "title": "Azure end-of-life service inventory",
+                "url": "https://raw.githubusercontent.com/Azure/EOL/main/service_list.json",
+                "accessedAt": "2026-12-05",
+                "archiveUrl": "https://web.archive.org/web/20260805150841if_/https://raw.githubusercontent.com/Azure/EOL/main/service_list.json",
+                "archivedAt": "2026-08-05"
+              },
+              {
+                "title": "Azure App Service Python runtime example",
+                "url": "https://learn.microsoft.com/en-us/azure/developer/python/configure-python-web-app-on-app-service",
+                "accessedAt": "2026-11-28",
+                "archiveUrl": "https://web.archive.org/web/20260123213225/https://learn.microsoft.com/en-us/azure/developer/python/configure-python-web-app-on-app-service",
+                "archivedAt": "2026-01-23"
+              }
+            ],
+            "migration": {
+              "constraints": [
+                "App Service follows the community end-of-support date for each language stack and stops providing security patches and related support for that runtime version past the date.",
+                "The platform controls the minor and patch version of a managed stack, so raising the stack version is the only way to get a patched runtime.",
+                "The stack is declared in siteConfig.linuxFxVersion on Linux and siteConfig.windowsFxVersion on Windows; both are set with az webapp config set."
+              ],
+              "steps": [
+                {
+                  "id": "raise-app-service-stack",
+                  "title": "Raise the App Service language stack",
+                  "instructions": "Set python to a supported stack version (see the replacement) with az webapp config set --linux-fx-version or --windows-fx-version, then redeploy the app.",
+                  "targets": "all"
+                },
+                {
+                  "id": "align-stack-declaration",
+                  "title": "Align the stack declaration",
+                  "instructions": "Change the same stack in the deployment source too - the siteConfig resource in an Azure Resource Manager template, the azurerm_linux_web_app linux_fx_version or azurerm_windows_web_app windows_fx_version in Terraform, and the Bicep equivalent - so the next deployment does not reset python.",
+                  "targets": "declaration"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "az webapp config show --resource-group <group> --name <app> --query linuxFxVersion",
+                  "purpose": "Confirm the app reports the new stack version."
+                },
+                {
+                  "command": "az webapp restart --resource-group <group> --name <app> && az webapp log tail --resource-group <group> --name <app>",
+                  "purpose": "Restart the app and watch the startup log for runtime errors on the new stack."
+                }
+              ]
+            }
+          }
+        ],
+        "severity": "high",
+        "message": "pkg:generic/azure-app-service/python@3.8: App Service Python stacks older than 3.10 are past end of life. Microsoft retired Python 3.8 on App Service on 2024-10-01 and Python 3.9 on 2025-10-01. It says apps can still run after their runtime reaches the end of support, when security patches and related support end. Replacement: App Service Python 3.11 or later."
+      }
+    }
+  ],
+  "unrecognized": []
+}

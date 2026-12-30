@@ -1,0 +1,5 @@
+examples/inventory/docker-inspect.json
+  web  18-alpine  affected  container.node.eol-21-and-older  /0/Config/Image
+  web  18  affected  container.node.eol-21-and-older  /0/Config/Labels/org.opencontainers.image.base.name
+  web  18.20.4  affected  container.node.eol-21-and-older  /0/Config/Labels/org.opencontainers.image.version
+  cache  6.0  affected  container.redis.eol-6.0-and-older  /1/Config/Image

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "offing.config-validation.v1",
+  "file": "[CWD]/project/.offing.json",
+  "valid": false,
+  "diagnostics": [
+    {
+      "file": "[CWD]/project/.offing.json",
+      "line": 2,
+      "column": 13,
+      "pointer": "/failOn",
+      "code": "invalid-value",
+      "severity": "error",
+      "message": "/failOn must be equal to one of the allowed values.",
+      "suggestion": "Use one of: \"none\", \"info\", \"low\", \"medium\", \"high\", \"critical\", null."
+    },
+    {
+      "file": "[CWD]/project/.offing.json",
+      "line": 3,
+      "column": 3,
+      "pointer": "/ignorePaths",
+      "code": "deprecated-key",
+      "severity": "warning",
+      "message": "Key \"ignorePaths\" is deprecated.",
+      "suggestion": "Use \"ignore\" and keep the effective value if both spellings are present."
+    },
+    {
+      "file": "[CWD]/project/.offing.json",
+      "line": 3,
+      "column": 30,
+      "pointer": "/ignorePaths/1",
+      "code": "invalid-value",
+      "severity": "error",
+      "message": "/ignorePaths/1 must be string.",
+      "suggestion": "Use a value of type string."
+    },
+    {
+      "file": "[CWD]/project/.offing.json",
+      "line": 3,
+      "column": 33,
+      "pointer": "/ignorePaths/2",
+      "code": "invalid-value",
+      "severity": "error",
+      "message": "/ignorePaths/2 must match pattern \"\\S\".",
+      "suggestion": "Use a string containing at least one non-whitespace character."
+    },
+    {
+      "file": "[CWD]/project/.offing.json",
+      "line": 4,
+      "column": 3,
+      "pointer": "/unknown",
+      "code": "unknown-key",
+      "severity": "error",
+      "message": "Unknown key \"unknown\".",
+      "suggestion": "Remove the key or use a supported key such as failOn, ignore, dataVersion, or baseline."
+    }
+  ]
+}

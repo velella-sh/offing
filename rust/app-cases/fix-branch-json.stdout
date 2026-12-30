@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "offing.verify-result.v1",
+  "before": {
+    "commit": "a9d24072bbc3190130caf84867afe3ea4bafb07e",
+    "offingVersion": "0.1.9",
+    "ebbDataVersion": "0.3.4"
+  },
+  "after": {
+    "commit": "7f5bb0faf6d9ace73cc2725d2d7f7b2a8fa92904",
+    "offingVersion": "0.1.9",
+    "ebbDataVersion": "0.3.4"
+  },
+  "counts": {
+    "resolved": 2,
+    "remaining": 1,
+    "introduced": 0
+  },
+  "resolved": [
+    {
+      "id": "github-actions.checkout.node20:.github/workflows/build.yml:7",
+      "rule": "github-actions.checkout.node20",
+      "title": "Unsupported actions/checkout Node.js 20 runtime",
+      "severity": "high",
+      "path": ".github/workflows/build.yml",
+      "line": 7
+    },
+    {
+      "id": "github-actions.setup-node.node20:.github/workflows/test.yml:7",
+      "rule": "github-actions.setup-node.node20",
+      "title": "Unsupported actions/setup-node Node.js 20 runtime",
+      "severity": "high",
+      "path": ".github/workflows/test.yml",
+      "line": 7
+    }
+  ],
+  "remaining": [
+    {
+      "id": "nodejs.runtime.eol-24:.github/workflows/test.yml:9",
+      "rule": "nodejs.runtime.eol-24",
+      "title": "Node.js 24 reaches end-of-life on 2028-04-30",
+      "severity": "low",
+      "path": ".github/workflows/test.yml",
+      "line": 9
+    }
+  ],
+  "introduced": [],
+  "verdict": "failed",
+  "commands": [
+    {
+      "command": "git diff --check",
+      "purpose": "Validate the edited workflow diff.",
+      "status": "not-run",
+      "exitCode": null,
+      "logSha256": null
+    },
+    {
+      "command": "node --version",
+      "purpose": "Confirm the active Node.js runtime is supported.",
+      "status": "not-run",
+      "exitCode": null,
+      "logSha256": null
+    },
+    {
+      "command": "npm run build --if-present",
+      "purpose": "Verify the project builds on the target runtime.",
+      "status": "not-run",
+      "exitCode": null,
+      "logSha256": null
+    },
+    {
+      "command": "npm run test --if-present",
+      "purpose": "Run the repository test suite on the target runtime when defined.",
+      "status": "not-run",
+      "exitCode": null,
+      "logSha256": null
+    }
+  ]
+}

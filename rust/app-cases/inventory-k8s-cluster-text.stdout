@@ -1,0 +1,2 @@
+examples/inventory/k8s-cluster.json
+  control-plane  1.27.3  affected  kubernetes.release.1.28-and-older  /serverVersion/gitVersion

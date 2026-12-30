@@ -1,0 +1,12 @@
+# Offing instruction audit
+
+5 files, 5 findings · Ebb 0.3.4
+
+- .cursor/rules/worker.mdc:4 · Dependencies · package · finding · request is deprecated (high) · <https://www.npmjs.com/package/request> · Replacement Native fetch or a maintained HTTP client
+- .github/copilot-instructions.md:3 · Dependencies · unknown · unknown · ambiguous-prose
+- .github/copilot-instructions.md:6 · Dependencies · unknown · unknown · unsupported-command
+- .github/copilot-instructions.md:9 · Dependencies · package · finding · request is deprecated (high) · <https://www.npmjs.com/package/request> · Replacement Native fetch or a maintained HTTP client
+- AGENTS.md:5 · Project instructions / Setup · package · finding · request is deprecated (high) · <https://www.npmjs.com/package/request> · Replacement Native fetch or a maintained HTTP client
+- AGENTS.md:9 · Project instructions / Historical · historical · historical · historical-or-negative-example
+- CLAUDE.md:4 · Runtime · typed · finding · Node.js image release lines 21 and older are end-of-life (high) · <https://nodejs.org/en/about/eol> · Replacement A node image on a supported release line, such as node:22
+- nested/SKILL.md:4 · Steps · runtime · finding · Legacy Node.js runtime is end-of-life (critical) · <https://nodejs.org/en/about/eol> · Replacement Node.js 22 LTS or later

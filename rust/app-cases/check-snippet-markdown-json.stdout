@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "offing.answer-check.v1",
+  "ebbDataVersion": "0.3.4",
+  "counts": {
+    "checked": 1,
+    "withFindings": 1,
+    "skipped": 1,
+    "errors": 0
+  },
+  "blocks": [
+    {
+      "number": 1,
+      "kind": "typed",
+      "line": 3,
+      "contentLine": 4,
+      "virtualPath": "package.json",
+      "checks": [
+        {
+          "line": 4,
+          "localLine": 1,
+          "outcome": "finding",
+          "findings": [
+            {
+              "localLine": 1,
+              "line": 4,
+              "ruleId": "npm.package.request.deprecated",
+              "title": "request is deprecated",
+              "severity": "high",
+              "sources": [
+                {
+                  "title": "request package deprecation notice",
+                  "url": "https://www.npmjs.com/package/request",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://web.archive.org/web/20260325022525/https://www.npmjs.com/package/request",
+                  "archivedAt": "2026-03-25"
+                }
+              ],
+              "replacement": "Native fetch or a maintained HTTP client"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "kind": "shell",
+      "line": 9,
+      "contentLine": 10,
+      "checks": [
+        {
+          "line": 10,
+          "localLine": 1,
+          "outcome": "unsupported",
+          "reason": "unsupported-command",
+          "findings": []
+        }
+      ]
+    }
+  ]
+}

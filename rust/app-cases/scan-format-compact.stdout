@@ -1,0 +1,6 @@
+Offing: 5 findings
+npm.package.request.deprecated:package.json:8 package.json:8 high Native fetch or a maintained HTTP client
+nodejs.runtime.eol-19:package.json:5 package.json:5 medium Node.js 22 LTS or later
+nodejs.runtime.eol-18:package.json:5 package.json:5 medium Node.js 22 LTS or later
+nodejs.runtime.eol-20:package.json:5 package.json:5 medium Node.js 22 LTS or later
+github-actions.checkout.node20:.github/workflows/ci.yml:9 .github/workflows/ci.yml:9 high actions/checkout@v5 or later

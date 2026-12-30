@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "offing.scan.v1",
+  "root": "[CWD]/tests/fixtures/game-engines",
+  "scannedAt": "[..]",
+  "findings": [
+    {
+      "id": "infrastructure.godot.end-of-life-4.2:positive/project.godot:6",
+      "ruleId": "infrastructure.godot.end-of-life-4.2",
+      "title": "Godot 4.2 end of life",
+      "summary": "positive/project.godot was saved with Godot 4.2. Godot's release policy lists 4.2 as no longer supported without giving a retirement date.",
+      "severity": "high",
+      "location": {
+        "path": "positive/project.godot",
+        "line": 6
+      },
+      "sources": [
+        {
+          "title": "Godot release policy",
+          "url": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/39c8c9b1ee53a87608c0e9b69f7c52ae21cbb02e5ab4713a81404b927b7718fb-d00894a522ba7fa5e4354799089331a1f11eb4ab234b58caa6ffcbbeee57f6e9",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "detector": "game-engines",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "infrastructure.unity.end-of-life-2021.3:positive/unity/ProjectSettings/ProjectVersion.txt:1",
+      "ruleId": "infrastructure.unity.end-of-life-2021.3",
+      "title": "Unity Editor 2021.3 end of life",
+      "summary": "positive/unity/ProjectSettings/ProjectVersion.txt was saved with Unity 2021.3.45. Standard Unity 2021 LTS coverage ended with the public Unity 6 launch. Unity separately offered an additional year for enterprise customers.",
+      "severity": "high",
+      "location": {
+        "path": "positive/unity/ProjectSettings/ProjectVersion.txt",
+        "line": 1
+      },
+      "deadline": "2024-10-17",
+      "sources": [
+        {
+          "title": "Unity 2021 LTS support extension",
+          "url": "https://unity.com/blog/unity-2021-long-term-support-extended",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/2d989fae65dfe95cd314c144c77b36d749c112b53f93eef37f24261b63ede54e-f656a9336aea9e813e6ab8ddb7cc6c1b1fbe92ed6518a54d28884d4eff2dab6d",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Unity 6 release announcement",
+          "url": "https://unity.com/blog/unity-6-features-announcement",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/5a56b596ba80ed3d593ac42b23e9d7883f54dd94676137677b6f7acd143762cf-5332a4a24c672f61d45fda7d659435f9c686870e2149e0f39f79f2ab5e1f1878",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "detector": "game-engines",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    }
+  ],
+  "unclassified": {
+    "count": 0,
+    "references": []
+  },
+  "diagnostics": [],
+  "data": {
+    "source": "bundled",
+    "version": "0.3.4",
+    "createdAt": null,
+    "reviewedThrough": "2026-12-30",
+    [..],
+    "stale": false
+  },
+  "coverage": {
+    "ecosystems": [
+      "game-engines"
+    ],
+    "filesRead": [
+      "malformed/project.godot",
+      "positive/project.godot",
+      "positive/unity/ProjectSettings/ProjectVersion.txt",
+      "README.md",
+      "zero/project.godot",
+      "zero/unity/ProjectSettings/ProjectVersion.txt"
+    ],
+    "unsupportedFiles": []
+  },
+  "asOf": "2026-12-30",
+  "identity": {
+    "commit": null,
+    "offingVersion": "0.1.9"
+  }
+}

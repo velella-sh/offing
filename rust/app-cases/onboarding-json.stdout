@@ -1,0 +1,351 @@
+{
+  "schemaVersion": "ebb.forecast.v1",
+  "root": "[CWD]",
+  "today": "2026-12-30",
+  "until": "2027-12-30",
+  "months": 12,
+  "buckets": [
+    {
+      "from": 0,
+      "to": 3,
+      "until": "2027-03-30",
+      "label": "0-3 months",
+      "total": 1,
+      "affecting": 1,
+      "events": [
+        {
+          "date": "2026-12-31",
+          "ruleId": "php.runtime.eol-8.2",
+          "ecosystem": "php",
+          "title": "PHP 8.2 reaches end of security support on 2026-12-31",
+          "severity": "low",
+          "source": "https://www.php.net/supported-versions.php",
+          "findings": [
+            {
+              "id": "php.runtime.eol-8.2:examples/drift/php/.php-version:1",
+              "path": "examples/drift/php/.php-version",
+              "line": 1
+            },
+            {
+              "id": "php.runtime.eol-8.2:examples/drift/php/.tool-versions:1",
+              "path": "examples/drift/php/.tool-versions",
+              "line": 1
+            },
+            {
+              "id": "php.runtime.eol-8.2:examples/drift/php/composer.json:7",
+              "path": "examples/drift/php/composer.json",
+              "line": 7
+            }
+          ]
+        }
+      ],
+      "predictions": [
+        {
+          "purl": "pkg:generic/golang@1.26",
+          "date": "2027-02-15",
+          "interval": {
+            "earliest": "2027-01-25",
+            "latest": "2027-03-07"
+          },
+          "confidence": "medium",
+          "method": "policy",
+          "sources": [
+            "https://github.com/golang/go/blob/master/doc/next/1-intro.md",
+            "https://go.dev/doc/devel/release"
+          ],
+          "modelVersion": "1.0.0"
+        }
+      ]
+    },
+    {
+      "from": 3,
+      "to": 6,
+      "until": "2027-06-30",
+      "label": "3-6 months",
+      "total": 6,
+      "affecting": 2,
+      "events": [
+        {
+          "date": "2027-03-31",
+          "ruleId": "ruby.runtime.eol-3.3",
+          "ecosystem": "ruby",
+          "title": "Ruby 3.3 reaches end-of-life on 2027-03-31",
+          "severity": "low",
+          "source": "https://www.ruby-lang.org/en/downloads/branches/",
+          "findings": [
+            {
+              "id": "ruby.runtime.eol-3.3:examples/drift/ruby/.ruby-version:1",
+              "path": "examples/drift/ruby/.ruby-version",
+              "line": 1
+            },
+            {
+              "id": "ruby.runtime.eol-3.3:examples/drift/ruby/Gemfile:3",
+              "path": "examples/drift/ruby/Gemfile",
+              "line": 3
+            }
+          ]
+        },
+        {
+          "date": "2027-04-30",
+          "ruleId": "container.node.eol-22-and-older",
+          "ecosystem": "container",
+          "title": "Node.js image release line 22 reaches end-of-life on 2027-04-30",
+          "severity": "low",
+          "source": "https://nodejs.org/en/about/eol",
+          "findings": [
+            {
+              "id": "container.node.eol-22-and-older:examples/drift/nodejs/Dockerfile:1",
+              "path": "examples/drift/nodejs/Dockerfile",
+              "line": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": 6,
+      "to": 12,
+      "until": "2027-12-30",
+      "label": "6-12 months",
+      "total": 5,
+      "affecting": 0,
+      "events": [],
+      "predictions": [
+        {
+          "purl": "pkg:generic/golang@1.27",
+          "date": "2027-08-16",
+          "interval": {
+            "earliest": "2027-07-19",
+            "latest": "2027-09-20"
+          },
+          "confidence": "medium",
+          "method": "policy",
+          "sources": [
+            "https://github.com/golang/go/blob/master/doc/next/1-intro.md",
+            "https://go.dev/doc/devel/release"
+          ],
+          "modelVersion": "1.0.0"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "month": "2026-12",
+      "events": [
+        {
+          "date": "2026-12-31",
+          "ruleId": "php.runtime.eol-8.2",
+          "ecosystem": "php",
+          "title": "PHP 8.2 reaches end of security support on 2026-12-31",
+          "severity": "low",
+          "source": "https://www.php.net/supported-versions.php",
+          "findings": [
+            {
+              "id": "php.runtime.eol-8.2:examples/drift/php/.php-version:1",
+              "path": "examples/drift/php/.php-version",
+              "line": 1
+            },
+            {
+              "id": "php.runtime.eol-8.2:examples/drift/php/.tool-versions:1",
+              "path": "examples/drift/php/.tool-versions",
+              "line": 1
+            },
+            {
+              "id": "php.runtime.eol-8.2:examples/drift/php/composer.json:7",
+              "path": "examples/drift/php/composer.json",
+              "line": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "month": "2027-03",
+      "events": [
+        {
+          "date": "2027-03-31",
+          "ruleId": "ruby.runtime.eol-3.3",
+          "ecosystem": "ruby",
+          "title": "Ruby 3.3 reaches end-of-life on 2027-03-31",
+          "severity": "low",
+          "source": "https://www.ruby-lang.org/en/downloads/branches/",
+          "findings": [
+            {
+              "id": "ruby.runtime.eol-3.3:examples/drift/ruby/.ruby-version:1",
+              "path": "examples/drift/ruby/.ruby-version",
+              "line": 1
+            },
+            {
+              "id": "ruby.runtime.eol-3.3:examples/drift/ruby/Gemfile:3",
+              "path": "examples/drift/ruby/Gemfile",
+              "line": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "month": "2027-04",
+      "events": [
+        {
+          "date": "2027-04-17",
+          "ruleId": "github-actions.runner.ubuntu-22-04",
+          "ecosystem": "github-actions",
+          "title": "GitHub Actions runner ubuntu-22.04 is scheduled for removal",
+          "severity": "low",
+          "source": "https://github.com/actions/runner-images/issues/14254",
+          "findings": []
+        },
+        {
+          "date": "2027-04-17",
+          "ruleId": "github-actions.runner.ubuntu-22-04-arm",
+          "ecosystem": "github-actions",
+          "title": "GitHub Actions runner ubuntu-22.04-arm is scheduled for removal",
+          "severity": "low",
+          "source": "https://github.com/actions/runner-images/issues/14254",
+          "findings": []
+        },
+        {
+          "date": "2027-04-30",
+          "ruleId": "container.node.eol-22-and-older",
+          "ecosystem": "container",
+          "title": "Node.js image release line 22 reaches end-of-life on 2027-04-30",
+          "severity": "low",
+          "source": "https://nodejs.org/en/about/eol",
+          "findings": [
+            {
+              "id": "container.node.eol-22-and-older:examples/drift/nodejs/Dockerfile:1",
+              "path": "examples/drift/nodejs/Dockerfile",
+              "line": 1
+            }
+          ]
+        },
+        {
+          "date": "2027-04-30",
+          "ruleId": "nodejs.runtime.eol-22",
+          "ecosystem": "nodejs",
+          "title": "Node.js 22 reaches end-of-life on 2027-04-30",
+          "severity": "low",
+          "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+          "findings": []
+        }
+      ]
+    },
+    {
+      "month": "2027-06",
+      "events": [
+        {
+          "date": "2027-06-30",
+          "ruleId": "npm.package.angular.core.v21.scheduled-end-of-life",
+          "ecosystem": "npm",
+          "title": "@angular/core v21 reaches end of life on 2027-06-30",
+          "severity": "low",
+          "source": "https://angular.dev/reference/releases",
+          "findings": []
+        }
+      ]
+    },
+    {
+      "month": "2027-10",
+      "events": [
+        {
+          "date": "2027-10-31",
+          "ruleId": "python.runtime.eol-3.11",
+          "ecosystem": "python",
+          "title": "Python 3.11 reaches end-of-life in October 2027",
+          "severity": "low",
+          "source": "https://devguide.python.org/versions/",
+          "findings": []
+        }
+      ]
+    },
+    {
+      "month": "2027-11",
+      "events": [
+        {
+          "date": "2027-11-29",
+          "ruleId": "github-actions.runner.macos-15",
+          "ecosystem": "github-actions",
+          "title": "GitHub Actions runner macos-15 is scheduled for removal",
+          "severity": "low",
+          "source": "https://github.com/actions/runner-images/issues/15456",
+          "findings": []
+        },
+        {
+          "date": "2027-11-29",
+          "ruleId": "github-actions.runner.macos-15-intel",
+          "ecosystem": "github-actions",
+          "title": "GitHub Actions runner macos-15-intel is scheduled for removal",
+          "severity": "low",
+          "source": "https://github.com/actions/runner-images/issues/15456",
+          "findings": []
+        },
+        {
+          "date": "2027-11-29",
+          "ruleId": "github-actions.runner.macos-15-large",
+          "ecosystem": "github-actions",
+          "title": "GitHub Actions runner macos-15-large is scheduled for removal",
+          "severity": "low",
+          "source": "https://github.com/actions/runner-images/issues/15456",
+          "findings": []
+        },
+        {
+          "date": "2027-11-29",
+          "ruleId": "github-actions.runner.macos-15-xlarge",
+          "ecosystem": "github-actions",
+          "title": "GitHub Actions runner macos-15-xlarge is scheduled for removal",
+          "severity": "low",
+          "source": "https://github.com/actions/runner-images/issues/15456",
+          "findings": []
+        }
+      ]
+    }
+  ],
+  "affecting": 3,
+  "total": 12,
+  "noData": [
+    {
+      "component": "library/php",
+      "reference": "php:8.3-fpm",
+      "reason": "the tag \"8.3-fpm\" has a suffix Offing does not recognize",
+      "location": {
+        "path": "examples/drift/php/Dockerfile",
+        "line": 1
+      },
+      "detector": "container"
+    }
+  ],
+  "predictions": [
+    {
+      "purl": "pkg:generic/golang@1.26",
+      "date": "2027-02-15",
+      "interval": {
+        "earliest": "2027-01-25",
+        "latest": "2027-03-07"
+      },
+      "confidence": "medium",
+      "method": "policy",
+      "sources": [
+        "https://github.com/golang/go/blob/master/doc/next/1-intro.md",
+        "https://go.dev/doc/devel/release"
+      ],
+      "modelVersion": "1.0.0"
+    },
+    {
+      "purl": "pkg:generic/golang@1.27",
+      "date": "2027-08-16",
+      "interval": {
+        "earliest": "2027-07-19",
+        "latest": "2027-09-20"
+      },
+      "confidence": "medium",
+      "method": "policy",
+      "sources": [
+        "https://github.com/golang/go/blob/master/doc/next/1-intro.md",
+        "https://go.dev/doc/devel/release"
+      ],
+      "modelVersion": "1.0.0"
+    }
+  ]
+}

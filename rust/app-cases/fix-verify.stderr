@@ -1,0 +1,4 @@
+warning: .github/workflows/test.yml:9: The runtime is not a literal end-of-life version at the finding.
+Fix verification: 2 resolved, 0 remaining, 0 ambiguous, 0 introduced, 1 unrelated.
+Repeatable: yes.
+2 patches printed; nothing was written. Apply with: offing fix | git apply

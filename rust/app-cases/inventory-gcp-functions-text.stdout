@@ -1,0 +1,5 @@
+examples/inventory/gcp-functions.json
+  order-webhook  -  affected  serverless.google-cloud-functions.nodejs16  /0/buildConfig/runtime
+
+No lifecycle data (not a statement that it is safe)
+  nightly-cleanup  -  /1/runtime

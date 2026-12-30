@@ -1,0 +1,1 @@
+Usage: offing receipt [path] --before <scan.json> [--format markdown|json|verify-result] [--fail-on-introduced]

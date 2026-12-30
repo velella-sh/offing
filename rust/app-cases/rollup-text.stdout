@@ -1,0 +1,13 @@
+Offing rollup: 9 findings across 2 repositories
+
+By repository:
+  before: 5 (2 high, 3 medium; nearest deadline 2020-02-11)
+  after: 4 (1 high, 3 medium; nearest deadline 2023-06-01)
+
+By product:
+  nodejs: 6 (6 medium) in after, before
+  github-actions: 2 (2 high) in after, before
+  npm: 1 (1 high) in before
+
+By owner:
+  unowned: 9 (3 high, 6 medium) in after, before

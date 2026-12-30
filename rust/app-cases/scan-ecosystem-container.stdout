@@ -1,0 +1,1866 @@
+{
+  "schemaVersion": "offing.scan.v1",
+  "root": "[CWD]/tests/fixtures/container",
+  "scannedAt": "[..]",
+  "findings": [
+    {
+      "id": "container.alpine.eol-3.20-and-older:positive/os-images.Dockerfile:3",
+      "ruleId": "container.alpine.eol-3.20-and-older",
+      "title": "Alpine Linux image release lines 3.20 and older are end-of-life",
+      "summary": "positive/os-images.Dockerfile uses alpine:3.17. These Alpine Linux releases no longer receive security updates from the vendor.",
+      "severity": "high",
+      "location": {
+        "path": "positive/os-images.Dockerfile",
+        "line": 3
+      },
+      "replacement": "An alpine image on a supported release line",
+      "deadline": "2026-04-01",
+      "migration": {
+        "constraints": [
+          "Keep the base image and deployment manifests that use alpine on one supported Alpine release line.",
+          "Confirm the application and its dependencies work on the target Alpine release."
+        ],
+        "steps": [
+          {
+            "id": "update-image-declaration",
+            "title": "Update the base image",
+            "instructions": "Change the reported FROM line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-image-surfaces",
+            "title": "Align other image references",
+            "instructions": "Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker build .",
+            "purpose": "Build the image on the new base."
+          },
+          {
+            "command": "docker run --rm IMAGE sh -c 'echo ok'",
+            "purpose": "Confirm the container starts on the new base."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Alpine Linux releases",
+          "url": "https://alpinelinux.org/releases/",
+          "accessedAt": "2026-12-03",
+          "archiveUrl": "https://web.archive.org/web/20261204041655/https://alpinelinux.org/releases/",
+          "archivedAt": "2026-12-04"
+        },
+        {
+          "title": "Docker Official Image tags for alpine",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/alpine",
+          "accessedAt": "2026-12-03",
+          "archiveUrl": "https://web.archive.org/web/20261029014201/https://github.com/docker-library/official-images/blob/master/library/alpine",
+          "archivedAt": "2026-10-29"
+        }
+      ],
+      "detector": "container",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "container.alpine.eol-3.21:positive/os-images.Dockerfile:8",
+      "ruleId": "container.alpine.eol-3.21",
+      "title": "Alpine Linux image release line 3.21 is end-of-life",
+      "summary": "positive/os-images.Dockerfile uses alpine:3.21. Alpine Linux 3.21 no longer receives security updates; its release branch ended on 2026-11-01.",
+      "severity": "high",
+      "location": {
+        "path": "positive/os-images.Dockerfile",
+        "line": 8
+      },
+      "replacement": "An alpine image on a later supported release line",
+      "deadline": "2026-11-01",
+      "migration": {
+        "constraints": [
+          "Keep the base image and deployment manifests that use alpine on one supported Alpine release line.",
+          "Confirm the application and its dependencies work on the target Alpine release."
+        ],
+        "steps": [
+          {
+            "id": "update-image-declaration",
+            "title": "Update the base image",
+            "instructions": "Change the reported FROM line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-image-surfaces",
+            "title": "Align other image references",
+            "instructions": "Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker build .",
+            "purpose": "Build the image on the new base."
+          },
+          {
+            "command": "docker run --rm IMAGE sh -c 'echo ok'",
+            "purpose": "Confirm the container starts on the new base."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Alpine Linux releases",
+          "url": "https://alpinelinux.org/releases/",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261126103318/https://alpinelinux.org/releases/",
+          "archivedAt": "2026-11-26"
+        },
+        {
+          "title": "Docker Official Image tags for alpine",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/alpine",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261029014201/https://github.com/docker-library/official-images/blob/master/library/alpine",
+          "archivedAt": "2026-10-29"
+        }
+      ],
+      "detector": "container",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "container.debian.eol-11-and-older:positive/os-images.Dockerfile:2",
+      "ruleId": "container.debian.eol-11-and-older",
+      "title": "Debian image release lines 11 and older are end-of-life",
+      "summary": "positive/os-images.Dockerfile uses debian:10. These Debian releases no longer receive LTS security updates from the vendor.",
+      "severity": "high",
+      "location": {
+        "path": "positive/os-images.Dockerfile",
+        "line": 2
+      },
+      "replacement": "A debian image on a supported release line",
+      "deadline": "2026-08-31",
+      "migration": {
+        "constraints": [
+          "Keep the base image and deployment manifests that use debian on one supported Debian release line.",
+          "Confirm the application and its dependencies work on the target Debian release."
+        ],
+        "steps": [
+          {
+            "id": "update-image-declaration",
+            "title": "Update the base image",
+            "instructions": "Change the reported FROM line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-image-surfaces",
+            "title": "Align other image references",
+            "instructions": "Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker build .",
+            "purpose": "Build the image on the new base."
+          },
+          {
+            "command": "docker run --rm IMAGE sh -c 'echo ok'",
+            "purpose": "Confirm the container starts on the new base."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Debian LTS",
+          "url": "https://wiki.debian.org/LTS",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261128113331/https://wiki.debian.org/LTS",
+          "archivedAt": "2026-11-28"
+        },
+        {
+          "title": "Debian Releases",
+          "url": "https://www.debian.org/releases/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261202144300/https://www.debian.org/releases/",
+          "archivedAt": "2026-12-02"
+        },
+        {
+          "title": "Docker Official Image tags for debian",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/debian",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261201123248/https://github.com/docker-library/official-images/blob/master/library/debian",
+          "archivedAt": "2026-12-01"
+        }
+      ],
+      "detector": "container",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "container.debian.eol-11-and-older:positive/os-images.Dockerfile:4",
+      "ruleId": "container.debian.eol-11-and-older",
+      "title": "Debian image release lines 11 and older are end-of-life",
+      "summary": "positive/os-images.Dockerfile uses debian:buster. These Debian releases no longer receive LTS security updates from the vendor.",
+      "severity": "high",
+      "location": {
+        "path": "positive/os-images.Dockerfile",
+        "line": 4
+      },
+      "replacement": "A debian image on a supported release line",
+      "deadline": "2026-08-31",
+      "migration": {
+        "constraints": [
+          "Keep the base image and deployment manifests that use debian on one supported Debian release line.",
+          "Confirm the application and its dependencies work on the target Debian release."
+        ],
+        "steps": [
+          {
+            "id": "update-image-declaration",
+            "title": "Update the base image",
+            "instructions": "Change the reported FROM line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-image-surfaces",
+            "title": "Align other image references",
+            "instructions": "Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker build .",
+            "purpose": "Build the image on the new base."
+          },
+          {
+            "command": "docker run --rm IMAGE sh -c 'echo ok'",
+            "purpose": "Confirm the container starts on the new base."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Debian LTS",
+          "url": "https://wiki.debian.org/LTS",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261128113331/https://wiki.debian.org/LTS",
+          "archivedAt": "2026-11-28"
+        },
+        {
+          "title": "Debian Releases",
+          "url": "https://www.debian.org/releases/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261202144300/https://www.debian.org/releases/",
+          "archivedAt": "2026-12-02"
+        },
+        {
+          "title": "Docker Official Image tags for debian",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/debian",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261201123248/https://github.com/docker-library/official-images/blob/master/library/debian",
+          "archivedAt": "2026-12-01"
+        }
+      ],
+      "detector": "container",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "container.debian.eol-11-and-older:positive/os-images.Dockerfile:7",
+      "ruleId": "container.debian.eol-11-and-older",
+      "title": "Debian image release lines 11 and older are end-of-life",
+      "summary": "positive/os-images.Dockerfile uses debian:11. These Debian releases no longer receive LTS security updates from the vendor.",
+      "severity": "high",
+      "location": {
+        "path": "positive/os-images.Dockerfile",
+        "line": 7
+      },
+      "replacement": "A debian image on a supported release line",
+      "deadline": "2026-08-31",
+      "migration": {
+        "constraints": [
+          "Keep the base image and deployment manifests that use debian on one supported Debian release line.",
+          "Confirm the application and its dependencies work on the target Debian release."
+        ],
+        "steps": [
+          {
+            "id": "update-image-declaration",
+            "title": "Update the base image",
+            "instructions": "Change the reported FROM line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-image-surfaces",
+            "title": "Align other image references",
+            "instructions": "Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker build .",
+            "purpose": "Build the image on the new base."
+          },
+          {
+            "command": "docker run --rm IMAGE sh -c 'echo ok'",
+            "purpose": "Confirm the container starts on the new base."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Debian LTS",
+          "url": "https://wiki.debian.org/LTS",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261128113331/https://wiki.debian.org/LTS",
+          "archivedAt": "2026-11-28"
+        },
+        {
+          "title": "Debian Releases",
+          "url": "https://www.debian.org/releases/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261202144300/https://www.debian.org/releases/",
+          "archivedAt": "2026-12-02"
+        },
+        {
+          "title": "Docker Official Image tags for debian",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/debian",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261201123248/https://github.com/docker-library/official-images/blob/master/library/debian",
+          "archivedAt": "2026-12-01"
+        }
+      ],
+      "detector": "container",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "container.node.eol-21-and-older:positive/.devcontainer/devcontainer.json:5",
+      "ruleId": "container.node.eol-21-and-older",
+      "title": "Node.js image release lines 21 and older are end-of-life",
+      "summary": "positive/.devcontainer/devcontainer.json uses node:16. These Node.js release lines no longer receive security or bug fixes, so images tagged with them are built on an unsupported runtime.",
+      "severity": "high",
+      "location": {
+        "path": "positive/.devcontainer/devcontainer.json",
+        "line": 5
+      },
+      "replacement": "A node image on a supported release line, such as node:22",
+      "deadline": "2026-04-30",
+      "migration": {
+        "constraints": [
+          "Keep the Dockerfile base image, Compose image, CI service containers, and the engines field in package.json on one supported Node.js release line.",
+          "Confirm native modules and production dependencies support the target Node.js major."
+        ],
+        "steps": [
+          {
+            "id": "update-image-declaration",
+            "title": "Update the base image",
+            "instructions": "Change the reported FROM line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-image-surfaces",
+            "title": "Align other image references",
+            "instructions": "Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker build .",
+            "purpose": "Build the image on the new base."
+          },
+          {
+            "command": "docker run --rm IMAGE node --version",
+            "purpose": "Confirm the container runs the intended Node.js version."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Node.js end-of-life releases",
+          "url": "https://nodejs.org/en/about/eol",
+          "accessedAt": "2026-12-03",
+          "archiveUrl": "https://web.archive.org/web/20261203111338/https://nodejs.org/en/about/eol",
+          "archivedAt": "2026-12-03"
+        },
+        {
+          "title": "Node.js Release Working Group schedule",
+          "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+          "accessedAt": "2026-12-03",
+          "archiveUrl": "https://web.archive.org/web/20261103211635/https://github.com/nodejs/Release/blob/main/schedule.json",
+          "archivedAt": "2026-11-03"
+        },
+        {
+          "title": "Docker Official Image tags for node",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/node",
+          "accessedAt": "2026-12-03",
+          "archiveUrl": "https://web.archive.org/web/20261129170207/https://github.com/docker-library/official-images/blob/master/library/node",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "detector": "container",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "container.node.eol-21-and-older:positive/docker-compose.yml:3",
+      "ruleId": "container.node.eol-21-and-older",
+      "title": "Node.js image release lines 21 and older are end-of-life",
+      "summary": "positive/docker-compose.yml uses docker.io/library/node:16-alpine. These Node.js release lines no longer receive security or bug fixes, so images tagged with them are built on an unsupported runtime.",
+      "severity": "high",
+      "location": {
+        "path": "positive/docker-compose.yml",
+        "line": 3
+      },
+      "replacement": "A node image on a supported release line, such as node:22",
+      "deadline": "2026-04-30",
+      "migration": {
+        "constraints": [
+          "Keep the Dockerfile base image, Compose image, CI service containers, and the engines field in package.json on one supported Node.js release line.",
+          "Confirm native modules and production dependencies support the target Node.js major."
+        ],
+        "steps": [
+          {
+            "id": "update-image-declaration",
+            "title": "Update the base image",
+            "instructions": "Change the reported FROM line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-image-surfaces",
+            "title": "Align other image references",
+            "instructions": "Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker build .",
+            "purpose": "Build the image on the new base."
+          },
+          {
+            "command": "docker run --rm IMAGE node --version",
+            "purpose": "Confirm the container runs the intended Node.js version."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Node.js end-of-life releases",
+          "url": "https://nodejs.org/en/about/eol",
+          "accessedAt": "2026-12-03",
+          "archiveUrl": "https://web.archive.org/web/20261203111338/https://nodejs.org/en/about/eol",
+          "archivedAt": "2026-12-03"
+        },
+        {
+          "title": "Node.js Release Working Group schedule",
+          "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+          "accessedAt": "2026-12-03",
+          "archiveUrl": "https://web.archive.org/web/20261103211635/https://github.com/nodejs/Release/blob/main/schedule.json",
+          "archivedAt": "2026-11-03"
+        },
+        {
+          "title": "Docker Official Image tags for node",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/node",
+          "accessedAt": "2026-12-03",
+          "archiveUrl": "https://web.archive.org/web/20261129170207/https://github.com/docker-library/official-images/blob/master/library/node",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "detector": "container",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "container.node.eol-21-and-older:positive/Dockerfile:2",
+      "ruleId": "container.node.eol-21-and-older",
+      "title": "Node.js image release lines 21 and older are end-of-life",
+      "summary": "positive/Dockerfile uses node:16. These Node.js release lines no longer receive security or bug fixes, so images tagged with them are built on an unsupported runtime.",
+      "severity": "high",
+      "location": {
+        "path": "positive/Dockerfile",
+        "line": 2
+      },
+      "replacement": "A node image on a supported release line, such as node:22",
+      "deadline": "2026-04-30",
+      "migration": {
+        "constraints": [
+          "Keep the Dockerfile base image, Compose image, CI service containers, and the engines field in package.json on one supported Node.js release line.",
+          "Confirm native modules and production dependencies support the target Node.js major."
+        ],
+        "steps": [
+          {
+            "id": "update-image-declaration",
+            "title": "Update the base image",
+            "instructions": "Change the reported FROM line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-image-surfaces",
+            "title": "Align other image references",
+            "instructions": "Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker build .",
+            "purpose": "Build the image on the new base."
+          },
+          {
+            "command": "docker run --rm IMAGE node --version",
+            "purpose": "Confirm the container runs the intended Node.js version."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Node.js end-of-life releases",
+          "url": "https://nodejs.org/en/about/eol",
+          "accessedAt": "2026-12-03",
+          "archiveUrl": "https://web.archive.org/web/20261203111338/https://nodejs.org/en/about/eol",
+          "archivedAt": "2026-12-03"
+        },
+        {
+          "title": "Node.js Release Working Group schedule",
+          "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+          "accessedAt": "2026-12-03",
+          "archiveUrl": "https://web.archive.org/web/20261103211635/https://github.com/nodejs/Release/blob/main/schedule.json",
+          "archivedAt": "2026-11-03"
+        },
+        {
+          "title": "Docker Official Image tags for node",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/node",
+          "accessedAt": "2026-12-03",
+          "archiveUrl": "https://web.archive.org/web/20261129170207/https://github.com/docker-library/official-images/blob/master/library/node",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "detector": "container",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "container.node.eol-21-and-older:positive/Dockerfile:5",
+      "ruleId": "container.node.eol-21-and-older",
+      "title": "Node.js image release lines 21 and older are end-of-life",
+      "summary": "positive/Dockerfile uses node:16-alpine. These Node.js release lines no longer receive security or bug fixes, so images tagged with them are built on an unsupported runtime.",
+      "severity": "high",
+      "location": {
+        "path": "positive/Dockerfile",
+        "line": 5
+      },
+      "replacement": "A node image on a supported release line, such as node:22",
+      "deadline": "2026-04-30",
+      "migration": {
+        "constraints": [
+          "Keep the Dockerfile base image, Compose image, CI service containers, and the engines field in package.json on one supported Node.js release line.",
+          "Confirm native modules and production dependencies support the target Node.js major."
+        ],
+        "steps": [
+          {
+            "id": "update-image-declaration",
+            "title": "Update the base image",
+            "instructions": "Change the reported FROM line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-image-surfaces",
+            "title": "Align other image references",
+            "instructions": "Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker build .",
+            "purpose": "Build the image on the new base."
+          },
+          {
+            "command": "docker run --rm IMAGE node --version",
+            "purpose": "Confirm the container runs the intended Node.js version."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Node.js end-of-life releases",
+          "url": "https://nodejs.org/en/about/eol",
+          "accessedAt": "2026-12-03",
+          "archiveUrl": "https://web.archive.org/web/20261203111338/https://nodejs.org/en/about/eol",
+          "archivedAt": "2026-12-03"
+        },
+        {
+          "title": "Node.js Release Working Group schedule",
+          "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+          "accessedAt": "2026-12-03",
+          "archiveUrl": "https://web.archive.org/web/20261103211635/https://github.com/nodejs/Release/blob/main/schedule.json",
+          "archivedAt": "2026-11-03"
+        },
+        {
+          "title": "Docker Official Image tags for node",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/node",
+          "accessedAt": "2026-12-03",
+          "archiveUrl": "https://web.archive.org/web/20261129170207/https://github.com/docker-library/official-images/blob/master/library/node",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "detector": "container",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "container.postgres.eol-13-and-older:positive/api.Dockerfile:1",
+      "ruleId": "container.postgres.eol-13-and-older",
+      "title": "PostgreSQL image major versions 13 and older are end-of-life",
+      "summary": "positive/api.Dockerfile uses postgres:11.5-bullseye. The PostgreSQL project no longer releases fixes for these major versions.",
+      "severity": "high",
+      "location": {
+        "path": "positive/api.Dockerfile",
+        "line": 1
+      },
+      "replacement": "A postgres image on a supported major version (the upgrade needs a dump/restore or pg_upgrade)",
+      "deadline": "2025-11-13",
+      "migration": {
+        "constraints": [
+          "A major PostgreSQL upgrade does not reuse the old data directory: the data must be dumped and restored, or migrated with pg_upgrade, before the new image can start on it.",
+          "Check extensions, client libraries, and any init scripts against the target major version, and take a backup first."
+        ],
+        "steps": [
+          {
+            "id": "update-image-declaration",
+            "title": "Update the base image",
+            "instructions": "Change the reported FROM line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-image-surfaces",
+            "title": "Align other image references",
+            "instructions": "Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Validate the Compose file after changing the image tag."
+          },
+          {
+            "command": "docker compose run --rm db postgres --version",
+            "purpose": "Confirm the database container runs the intended major version (service name may differ)."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Docker Official Image tags for PostgreSQL",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/postgres",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261128124036/https://github.com/docker-library/official-images/blob/master/library/postgres",
+          "archivedAt": "2026-11-28"
+        }
+      ],
+      "detector": "container",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "container.postgres.eol-13-and-older:positive/compose.yaml:3",
+      "ruleId": "container.postgres.eol-13-and-older",
+      "title": "PostgreSQL image major versions 13 and older are end-of-life",
+      "summary": "positive/compose.yaml uses postgres:11. The PostgreSQL project no longer releases fixes for these major versions.",
+      "severity": "high",
+      "location": {
+        "path": "positive/compose.yaml",
+        "line": 3
+      },
+      "replacement": "A postgres image on a supported major version (the upgrade needs a dump/restore or pg_upgrade)",
+      "deadline": "2025-11-13",
+      "migration": {
+        "constraints": [
+          "A major PostgreSQL upgrade does not reuse the old data directory: the data must be dumped and restored, or migrated with pg_upgrade, before the new image can start on it.",
+          "Check extensions, client libraries, and any init scripts against the target major version, and take a backup first."
+        ],
+        "steps": [
+          {
+            "id": "update-image-declaration",
+            "title": "Update the base image",
+            "instructions": "Change the reported FROM line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-image-surfaces",
+            "title": "Align other image references",
+            "instructions": "Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Validate the Compose file after changing the image tag."
+          },
+          {
+            "command": "docker compose run --rm db postgres --version",
+            "purpose": "Confirm the database container runs the intended major version (service name may differ)."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Docker Official Image tags for PostgreSQL",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/postgres",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261128124036/https://github.com/docker-library/official-images/blob/master/library/postgres",
+          "archivedAt": "2026-11-28"
+        }
+      ],
+      "detector": "container",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "container.python.eol-3.10-and-older:positive/Dockerfile:8",
+      "ruleId": "container.python.eol-3.10-and-older",
+      "title": "Python image release lines 3.10 and older are end-of-life",
+      "summary": "positive/Dockerfile uses docker.io/library/python:3.8-slim. These Python release lines no longer receive security or bug fixes from the Python core team.",
+      "severity": "high",
+      "location": {
+        "path": "positive/Dockerfile",
+        "line": 8
+      },
+      "replacement": "A python image on a supported release line",
+      "deadline": "2026-10-01",
+      "migration": {
+        "constraints": [
+          "Keep the base image, requires-python, CI matrices, and deployment runtimes on one supported Python release.",
+          "Confirm binary wheels and dependencies support the target Python release; rebuild any virtual environment or wheel cache inside the image."
+        ],
+        "steps": [
+          {
+            "id": "update-image-declaration",
+            "title": "Update the base image",
+            "instructions": "Change the reported FROM line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-image-surfaces",
+            "title": "Align other image references",
+            "instructions": "Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker build .",
+            "purpose": "Build the image on the new base."
+          },
+          {
+            "command": "docker run --rm IMAGE python --version",
+            "purpose": "Confirm the container runs the intended Python version."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Status of Python versions",
+          "url": "https://devguide.python.org/versions/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261128223941/https://devguide.python.org/versions/",
+          "archivedAt": "2026-11-28"
+        },
+        {
+          "title": "Python release cycle (machine-readable)",
+          "url": "https://peps.python.org/api/release-cycle.json",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261031163015/https://peps.python.org/api/release-cycle.json",
+          "archivedAt": "2026-10-31"
+        },
+        {
+          "title": "Docker Official Image tags for python",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/python",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261127052442/https://github.com/docker-library/official-images/blob/master/library/python",
+          "archivedAt": "2026-11-27"
+        }
+      ],
+      "detector": "container",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "container.redis.eol-6.0-and-older:positive/compose.yaml:5",
+      "ruleId": "container.redis.eol-6.0-and-older",
+      "title": "Redis image release lines 6.0 and older are end-of-life",
+      "summary": "positive/compose.yaml uses redis:5-alpine. These Redis release lines no longer receive fixes from the vendor.",
+      "severity": "high",
+      "location": {
+        "path": "positive/compose.yaml",
+        "line": 5
+      },
+      "replacement": "A redis image on a supported release line",
+      "deadline": "2022-05-31",
+      "migration": {
+        "constraints": [
+          "Keep the base image, Compose image, CI service containers, and deployment manifests that use redis on one supported Redis release line.",
+          "Confirm the application and its data or configuration work on the target Redis release; read the vendor's upgrade notes before moving across several release lines."
+        ],
+        "steps": [
+          {
+            "id": "update-image-declaration",
+            "title": "Update the base image",
+            "instructions": "Change the reported FROM line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-image-surfaces",
+            "title": "Align other image references",
+            "instructions": "Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker build .",
+            "purpose": "Build the image on the new base."
+          },
+          {
+            "command": "docker run --rm IMAGE sh -c 'echo ok'",
+            "purpose": "Confirm the container starts on the new base."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Redis release policy (vendor)",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261030180244/https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "archivedAt": "2026-10-30"
+        },
+        {
+          "title": "Docker Official Image tags for redis",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/redis",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261024093844/https://github.com/docker-library/official-images/blob/master/library/redis",
+          "archivedAt": "2026-10-24"
+        }
+      ],
+      "detector": "container",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "container.redis.eol-6.0-and-older:positive/Containerfile:1",
+      "ruleId": "container.redis.eol-6.0-and-older",
+      "title": "Redis image release lines 6.0 and older are end-of-life",
+      "summary": "positive/Containerfile uses redis:5@sha256:0000000000000000000000000000000000000000000000000000000000000000. These Redis release lines no longer receive fixes from the vendor.",
+      "severity": "high",
+      "location": {
+        "path": "positive/Containerfile",
+        "line": 1
+      },
+      "replacement": "A redis image on a supported release line",
+      "deadline": "2022-05-31",
+      "migration": {
+        "constraints": [
+          "Keep the base image, Compose image, CI service containers, and deployment manifests that use redis on one supported Redis release line.",
+          "Confirm the application and its data or configuration work on the target Redis release; read the vendor's upgrade notes before moving across several release lines."
+        ],
+        "steps": [
+          {
+            "id": "update-image-declaration",
+            "title": "Update the base image",
+            "instructions": "Change the reported FROM line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-image-surfaces",
+            "title": "Align other image references",
+            "instructions": "Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker build .",
+            "purpose": "Build the image on the new base."
+          },
+          {
+            "command": "docker run --rm IMAGE sh -c 'echo ok'",
+            "purpose": "Confirm the container starts on the new base."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Redis release policy (vendor)",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261030180244/https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "archivedAt": "2026-10-30"
+        },
+        {
+          "title": "Docker Official Image tags for redis",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/redis",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261024093844/https://github.com/docker-library/official-images/blob/master/library/redis",
+          "archivedAt": "2026-10-24"
+        }
+      ],
+      "detector": "container",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "container.redis.eol-6.2-and-older:positive/redis.Dockerfile:1",
+      "ruleId": "container.redis.eol-6.2-and-older",
+      "title": "Redis image release line 6.2 reaches end-of-life on 2027-04-01",
+      "summary": "positive/redis.Dockerfile uses redis:6.2. The Redis 6.2 release line is scheduled to stop receiving fixes from the vendor on 2027-04-01.",
+      "severity": "low",
+      "location": {
+        "path": "positive/redis.Dockerfile",
+        "line": 1
+      },
+      "replacement": "A redis image on a later supported release line",
+      "deadline": "2027-04-01",
+      "migration": {
+        "constraints": [
+          "Keep the base image, Compose image, CI service containers, and deployment manifests that use redis on one supported Redis release line.",
+          "Confirm the application and its data or configuration work on the target Redis release; read the vendor's upgrade notes before moving across several release lines."
+        ],
+        "steps": [
+          {
+            "id": "update-image-declaration",
+            "title": "Update the base image",
+            "instructions": "Change the reported FROM line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-image-surfaces",
+            "title": "Align other image references",
+            "instructions": "Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker build .",
+            "purpose": "Build the image on the new base."
+          },
+          {
+            "command": "docker run --rm IMAGE sh -c 'echo ok'",
+            "purpose": "Confirm the container starts on the new base."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Redis release policy (vendor)",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261030180244/https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "archivedAt": "2026-10-30"
+        },
+        {
+          "title": "Docker Official Image tags for redis",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/redis",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261024093844/https://github.com/docker-library/official-images/blob/master/library/redis",
+          "archivedAt": "2026-10-24"
+        }
+      ],
+      "detector": "container",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "container.ubuntu.eol-20.04-and-older:positive/os-images.Dockerfile:1",
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "title": "Ubuntu image release lines 20.04 and older are past standard support end-of-life",
+      "summary": "positive/os-images.Dockerfile uses ubuntu:20.04. These releases reached the end of standard support by 29 May 2025, when Canonical moved Ubuntu 20.04 LTS to Extended Security Maintenance. Each recorded line has its own support end date.",
+      "severity": "high",
+      "location": {
+        "path": "positive/os-images.Dockerfile",
+        "line": 1
+      },
+      "replacement": "An ubuntu image on a supported release line",
+      "deadline": "2025-05-29",
+      "migration": {
+        "constraints": [
+          "Keep the base image and deployment manifests that use ubuntu on one supported Ubuntu release line.",
+          "Confirm the application and its dependencies work on the target Ubuntu release."
+        ],
+        "steps": [
+          {
+            "id": "update-image-declaration",
+            "title": "Update the base image",
+            "instructions": "Change the reported FROM line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-image-surfaces",
+            "title": "Align other image references",
+            "instructions": "Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker build .",
+            "purpose": "Build the image on the new base."
+          },
+          {
+            "command": "docker run --rm IMAGE sh -c 'echo ok'",
+            "purpose": "Confirm the container starts on the new base."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Ubuntu release cycle",
+          "url": "https://ubuntu.com/about/release-cycle",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261128210756/https://ubuntu.com/about/release-cycle",
+          "archivedAt": "2026-11-28"
+        },
+        {
+          "title": "Docker Official Image tags for ubuntu",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/ubuntu",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261129052751/https://github.com/docker-library/official-images/blob/master/library/ubuntu",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Ubuntu Release Team release archive",
+          "url": "https://ubuntu.com/project/docs/release-team/list-of-releases/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261129134743/https://ubuntu.com/project/docs/release-team/list-of-releases/",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Ubuntu 14.04 basic support ended 25 April 2019",
+          "url": "https://lists.ubuntu.com/archives/ubuntu-announce/2019-May/000244.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20240803141446/https://lists.ubuntu.com/archives/ubuntu-announce/2019-May/000244.html",
+          "archivedAt": "2024-08-03"
+        },
+        {
+          "title": "Ubuntu 18.04 standard support ended 31 May 2023",
+          "url": "https://lists.ubuntu.com/archives/ubuntu-security-announce/2023-June/007463.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260621005340/https://lists.ubuntu.com/archives/ubuntu-security-announce/2023-June/007463.html",
+          "archivedAt": "2026-06-21"
+        },
+        {
+          "title": "Ubuntu 20.04 standard support ended 29 May 2025",
+          "url": "https://lists.ubuntu.com/archives/ubuntu-announce/2025-May/000312.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260820133610/https://lists.ubuntu.com/archives/ubuntu-announce/2025-May/000312.html",
+          "archivedAt": "2026-08-20"
+        }
+      ],
+      "detector": "container",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "container.ubuntu.eol-20.04-and-older:positive/os-images.Dockerfile:5",
+      "ruleId": "container.ubuntu.eol-20.04-and-older",
+      "title": "Ubuntu image release lines 20.04 and older are past standard support end-of-life",
+      "summary": "positive/os-images.Dockerfile uses ubuntu:focal. These releases reached the end of standard support by 29 May 2025, when Canonical moved Ubuntu 20.04 LTS to Extended Security Maintenance. Each recorded line has its own support end date.",
+      "severity": "high",
+      "location": {
+        "path": "positive/os-images.Dockerfile",
+        "line": 5
+      },
+      "replacement": "An ubuntu image on a supported release line",
+      "deadline": "2025-05-29",
+      "migration": {
+        "constraints": [
+          "Keep the base image and deployment manifests that use ubuntu on one supported Ubuntu release line.",
+          "Confirm the application and its dependencies work on the target Ubuntu release."
+        ],
+        "steps": [
+          {
+            "id": "update-image-declaration",
+            "title": "Update the base image",
+            "instructions": "Change the reported FROM line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-image-surfaces",
+            "title": "Align other image references",
+            "instructions": "Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker build .",
+            "purpose": "Build the image on the new base."
+          },
+          {
+            "command": "docker run --rm IMAGE sh -c 'echo ok'",
+            "purpose": "Confirm the container starts on the new base."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Ubuntu release cycle",
+          "url": "https://ubuntu.com/about/release-cycle",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261128210756/https://ubuntu.com/about/release-cycle",
+          "archivedAt": "2026-11-28"
+        },
+        {
+          "title": "Docker Official Image tags for ubuntu",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/ubuntu",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261129052751/https://github.com/docker-library/official-images/blob/master/library/ubuntu",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Ubuntu Release Team release archive",
+          "url": "https://ubuntu.com/project/docs/release-team/list-of-releases/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261129134743/https://ubuntu.com/project/docs/release-team/list-of-releases/",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Ubuntu 14.04 basic support ended 25 April 2019",
+          "url": "https://lists.ubuntu.com/archives/ubuntu-announce/2019-May/000244.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20240803141446/https://lists.ubuntu.com/archives/ubuntu-announce/2019-May/000244.html",
+          "archivedAt": "2024-08-03"
+        },
+        {
+          "title": "Ubuntu 18.04 standard support ended 31 May 2023",
+          "url": "https://lists.ubuntu.com/archives/ubuntu-security-announce/2023-June/007463.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260621005340/https://lists.ubuntu.com/archives/ubuntu-security-announce/2023-June/007463.html",
+          "archivedAt": "2026-06-21"
+        },
+        {
+          "title": "Ubuntu 20.04 standard support ended 29 May 2025",
+          "url": "https://lists.ubuntu.com/archives/ubuntu-announce/2025-May/000312.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260820133610/https://lists.ubuntu.com/archives/ubuntu-announce/2025-May/000312.html",
+          "archivedAt": "2026-08-20"
+        }
+      ],
+      "detector": "container",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "container.ubuntu.eol-22.04:positive/os-images.Dockerfile:6",
+      "ruleId": "container.ubuntu.eol-22.04",
+      "title": "Ubuntu image release line 22.04 reaches standard support end-of-life on 2027-06-01",
+      "summary": "positive/os-images.Dockerfile uses ubuntu:22.04. Ubuntu 22.04 is scheduled to stop receiving standard security updates on 2027-06-01.",
+      "severity": "low",
+      "location": {
+        "path": "positive/os-images.Dockerfile",
+        "line": 6
+      },
+      "replacement": "An ubuntu image on a later supported release line",
+      "deadline": "2027-06-01",
+      "migration": {
+        "constraints": [
+          "Keep the base image and deployment manifests that use ubuntu on one supported Ubuntu release line.",
+          "Confirm the application and its dependencies work on the target Ubuntu release."
+        ],
+        "steps": [
+          {
+            "id": "update-image-declaration",
+            "title": "Update the base image",
+            "instructions": "Change the reported FROM line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-image-surfaces",
+            "title": "Align other image references",
+            "instructions": "Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker build .",
+            "purpose": "Build the image on the new base."
+          },
+          {
+            "command": "docker run --rm IMAGE sh -c 'echo ok'",
+            "purpose": "Confirm the container starts on the new base."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Ubuntu release cycle",
+          "url": "https://ubuntu.com/about/release-cycle",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261128210756/https://ubuntu.com/about/release-cycle",
+          "archivedAt": "2026-11-28"
+        },
+        {
+          "title": "Docker Official Image tags for ubuntu",
+          "url": "https://github.com/docker-library/official-images/blob/master/library/ubuntu",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261129052751/https://github.com/docker-library/official-images/blob/master/library/ubuntu",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "detector": "container",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "a codemod covers this rule and may still refuse a site"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    },
+    {
+      "id": "database.postgresql.end-of-life-11:positive/compose.yaml:3",
+      "ruleId": "database.postgresql.end-of-life-11",
+      "title": "PostgreSQL 11 is no longer a supported major version",
+      "summary": "positive/compose.yaml runs postgres:11. The PostgreSQL Global Development Group lists 11 as unsupported: its final release was on November 9, 2023, so it receives no further bug or security fixes. A database image tag or managed engine_version on this line runs unsupported software.",
+      "severity": "high",
+      "location": {
+        "path": "positive/compose.yaml",
+        "line": 3
+      },
+      "replacement": "PostgreSQL 16 or later",
+      "deadline": "2023-11-09",
+      "migration": {
+        "constraints": [
+          "A PostgreSQL data directory written by one major version cannot be started by another. Changing the image tag of a service that has a volume will fail or, worse, start with an empty database.",
+          "Upgrade with pg_upgrade or a dump and restore (pg_dumpall, then psql), and move to a supported major in one planned change instead of one major at a time unless the tool you use requires it.",
+          "For managed databases, engine_version changes do not apply major upgrades unless allow_major_version_upgrade is set; plan the maintenance window before applying."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified backup or snapshot of every PostgreSQL instance in the reported files before changing any version. A major version change is not reversible by changing the version back.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-data",
+            "title": "Upgrade the database cluster",
+            "instructions": "Run the upgrade with pg_upgrade or restore a dump into a new instance on the target major version. On a managed database, upgrade through a snapshot restore or a reviewed engine_version change with allow_major_version_upgrade.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in Compose files, or engine_version in Terraform, to the release in the replacement. Do this in every file and environment that runs this database, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update drivers, ORMs, CI service containers, and local setup documentation that assume the old PostgreSQL version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended PostgreSQL image tag after the change."
+          },
+          {
+            "command": "terraform validate",
+            "purpose": "Check that the Terraform configuration is valid with the new engine_version."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is the only database change, and that it is intended."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "endoflife.date: PostgreSQL",
+          "url": "https://endoflife.date/postgresql",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261130113639/https://endoflife.date/postgresql",
+          "archivedAt": "2026-11-30"
+        }
+      ],
+      "detector": "database",
+      "confidence": "exact",
+      "effort": {
+        "lowHours": 0.5,
+        "likelyHours": 1.5,
+        "highHours": 2.5,
+        "affectedFiles": 1,
+        "reasons": [
+          {
+            "factor": "affected-files",
+            "detail": "1 affected file"
+          },
+          {
+            "factor": "breaking-apis",
+            "detail": "0 breaking APIs at 0 call sites"
+          },
+          {
+            "factor": "codemod",
+            "detail": "no codemod"
+          },
+          {
+            "factor": "receipts",
+            "detail": "0 published receipts for this rule; 5 are needed"
+          }
+        ],
+        "methodUrl": "https://velella.sh/offing/EFFORT/"
+      }
+    }
+  ],
+  "unclassified": {
+    "count": 5,
+    "references": [
+      {
+        "component": "library/node",
+        "reference": "node:latest",
+        "reason": "the tag \"latest\" does not name a release line",
+        "location": {
+          "path": "negative/compose.yaml",
+          "line": 8
+        },
+        "detector": "container"
+      },
+      {
+        "component": "library/node",
+        "reference": "node:${NODE_VERSION}",
+        "reason": "the tag is a build argument or variable without a usable literal default",
+        "location": {
+          "path": "negative/Dockerfile",
+          "line": 2
+        },
+        "detector": "container"
+      },
+      {
+        "component": "library/node",
+        "reference": "node:latest",
+        "reason": "the tag \"latest\" does not name a release line",
+        "location": {
+          "path": "negative/Dockerfile",
+          "line": 4
+        },
+        "detector": "container"
+      },
+      {
+        "component": "library/node",
+        "reference": "node",
+        "reason": "the image has no tag, so it follows the latest release",
+        "location": {
+          "path": "negative/Dockerfile",
+          "line": 5
+        },
+        "detector": "container"
+      },
+      {
+        "component": "library/node",
+        "reference": "node@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "reason": "the image is pinned by digest only, with no tag naming a release line",
+        "location": {
+          "path": "negative/Dockerfile",
+          "line": 6
+        },
+        "detector": "container"
+      }
+    ]
+  },
+  "diagnostics": [],
+  "data": {
+    "source": "bundled",
+    "version": "0.3.4",
+    "createdAt": null,
+    "reviewedThrough": "2026-12-30",
+    [..],
+    "stale": false
+  },
+  "coverage": {
+    "ecosystems": [
+      "container",
+      "database"
+    ],
+    "filesRead": [
+      "malformed/compose.yaml",
+      "malformed/Dockerfile",
+      "negative/compose.yaml",
+      "negative/Dockerfile",
+      "positive/.devcontainer/devcontainer.json",
+      "positive/api.Dockerfile",
+      "positive/compose.yaml",
+      "positive/Containerfile",
+      "positive/docker-compose.yml",
+      "positive/Dockerfile",
+      "positive/os-images.Dockerfile",
+      "positive/redis.Dockerfile",
+      "README.md",
+      "zero/compose.yaml",
+      "zero/Dockerfile"
+    ],
+    "unsupportedFiles": [
+      "negative/compose.yaml",
+      "negative/Dockerfile"
+    ]
+  },
+  "asOf": "2026-12-30",
+  "identity": {
+    "commit": null,
+    "offingVersion": "0.1.9"
+  }
+}

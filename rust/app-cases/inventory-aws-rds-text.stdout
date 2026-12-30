@@ -1,0 +1,5 @@
+examples/inventory/aws-rds.json
+  example-orders-postgres  12.22  affected  database.aws-rds-postgres.end-of-support-12,database.managed.aws-rds.postgres.12.22.standard  /DBInstances/0/EngineVersion
+  example-orders-postgres  12.22  affected  database.postgresql.end-of-life-12  /DBInstances/0/EngineVersion
+  example-billing-mysql  8.0.35  affected  database.aws-rds-mysql.end-of-support-8.0  /DBInstances/1/EngineVersion
+  example-billing-mysql  8.0.35  affected  database.mysql.end-of-life-8.0  /DBInstances/1/EngineVersion

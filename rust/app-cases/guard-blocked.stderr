@@ -1,0 +1,5 @@
+offing guard: refused to run npm (1 blocked, --fail-on high).
+pkg:npm/request — request is deprecated
+Replacement: Native fetch or a maintained HTTP client
+Evidence: https://www.npmjs.com/package/request
+Use --allow <purl> or --force before npm to override, or --verbose for details.

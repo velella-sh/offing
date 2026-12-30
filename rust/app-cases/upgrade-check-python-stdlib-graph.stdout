@@ -1,0 +1,7 @@
+python@3.14: blocked (2 blockers, 0 warnings, 0 unknown)
+  2 blockers for python@3.14
+    No recorded dependency path
+      cgi · first supporting release: unknown
+      telnetlib · first supporting release: unknown
+app.py:3  cgi  Python 3.13 removed the cgi module (PEP 594), so importing it raises ModuleNotFoundError.  [rule: python.module.cgi.removed]
+app.py:5  telnetlib  Python 3.13 removed the telnetlib module (PEP 594), so importing it raises ModuleNotFoundError.  [rule: python.module.telnetlib.removed]

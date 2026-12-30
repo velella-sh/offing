@@ -1,0 +1,17 @@
+--- a/input.js
++++ b/input.js
+@@ -4,8 +4,8 @@
+ const crypto = require("node:crypto");
+ 
+-const directory = os.tmpDir();
+-const long = path._makeLong("/tmp/file.txt");
+-const current = asyncHooks.currentId();
+-const trigger = asyncHooks.triggerId();
+-const hash = crypto.Hash("sha256");
+-const hmac = crypto.Hmac("sha256", "secret");
++const directory = os.tmpdir();
++const long = path.toNamespacedPath("/tmp/file.txt");
++const current = asyncHooks.executionAsyncId();
++const trigger = asyncHooks.triggerAsyncId();
++const hash = crypto.createHash("sha256");
++const hmac = crypto.createHmac("sha256", "secret");

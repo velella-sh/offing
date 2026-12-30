@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "offing.upgrade.v1",
+  "target": {
+    "runtime": "python",
+    "version": "3.14"
+  },
+  "verdict": "blocked",
+  "analyzers": [
+    "uv-pdm-lock"
+  ],
+  "issues": [
+    {
+      "analyzer": "uv-pdm-lock",
+      "level": "blocker",
+      "subject": "twisted@24.3.0",
+      "path": "uv.lock",
+      "line": 7,
+      "reason": "twisted@24.3.0 resolves only for Python versions matching \"python_full_version < '3.13'\", which excludes Python 3.14.",
+      "evidence": {
+        "kind": "lockfile",
+        "value": "resolution-markers: python_full_version < '3.13'"
+      },
+      "chain": [
+        "twisted@24.3.0"
+      ]
+    },
+    {
+      "analyzer": "uv-pdm-lock",
+      "level": "warning",
+      "subject": "black@24.3.0",
+      "path": "pdm.lock",
+      "line": 4,
+      "reason": "black@24.3.0 is in the dev group and its requires_python \">=3.9,<3.13\" excludes Python 3.14.",
+      "evidence": {
+        "kind": "lockfile",
+        "value": "requires_python: >=3.9,<3.13"
+      },
+      "chain": [
+        "black@24.3.0"
+      ]
+    }
+  ]
+}

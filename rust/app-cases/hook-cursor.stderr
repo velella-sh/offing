@@ -1,0 +1,6 @@
+Offing found 1 lifecycle issue in Dockerfile:
+1) [high] Node.js image release lines 21 and older are end-of-life — Dockerfile:1
+   Replacement: A node image on a supported release line, such as node:22
+   Evidence: https://nodejs.org/en/about/eol
+
+Fix this before continuing; nothing was changed automatically.

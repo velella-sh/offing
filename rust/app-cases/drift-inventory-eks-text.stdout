@@ -1,0 +1,2 @@
+other  kubernetes  code ?  running 1.31  unknown: No Terraform source declares a cluster with this name.  [kubernetes.amazon-eks.1-31]
+shop  kubernetes  code 1.31  running 1.29  behind by 2 minor  [kubernetes.amazon-eks.1-30-and-older]  (main.tf:3)

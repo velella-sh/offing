@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "offing.error.v1",
+  "error": {
+    "code": "data",
+    "reason": "data-unavailable",
+    "exitCode": 3,
+    "message": "Cannot update data: Ebb is running in offline mode (EBB_OFFLINE=1). Network requests are disabled. Suggested next step: Unset EBB_OFFLINE or remove the --offline flag, or update from a local file using --from <bundle>."
+  }
+}

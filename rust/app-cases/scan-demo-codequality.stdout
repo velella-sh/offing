@@ -1,0 +1,62 @@
+[
+  {
+    "description": "actions/checkout@v4: Releases 4.0.0 to 4.4.0 of actions/checkout run on Node.js 20. GitHub removed Node.js 20 from Actions runners on 2026-09-23.",
+    "check_name": "github-actions.checkout.node20",
+    "fingerprint": "8a90b339348cbf1f4ffffbdc25626653fbe41923c88b65440bb937c33beda160",
+    "severity": "critical",
+    "location": {
+      "path": ".github/workflows/ci.yml",
+      "lines": {
+        "begin": 9
+      }
+    }
+  },
+  {
+    "description": "compatibility range >=18 includes Node.js 18. Node.js 18 no longer receives security or bug fixes.",
+    "check_name": "nodejs.runtime.eol-18",
+    "fingerprint": "8411e68a8d5f3193c9a505023167f8b6464d7c4da5d818882faf8527c2d5b178",
+    "severity": "major",
+    "location": {
+      "path": "package.json",
+      "lines": {
+        "begin": 5
+      }
+    }
+  },
+  {
+    "description": "compatibility range >=18 includes Node.js 19. Node.js 19 no longer receives security or bug fixes.",
+    "check_name": "nodejs.runtime.eol-19",
+    "fingerprint": "0191eac8f9ad111d3225d688b71ec6609063fd7ef4e74253945557533ef08cee",
+    "severity": "major",
+    "location": {
+      "path": "package.json",
+      "lines": {
+        "begin": 5
+      }
+    }
+  },
+  {
+    "description": "compatibility range >=18 includes Node.js 20. Node.js 20 no longer receives security or bug fixes.",
+    "check_name": "nodejs.runtime.eol-20",
+    "fingerprint": "7679abedf12a74ce427d72e20a4c6dcdc28f6b0081121dfad9a9c02cbdacb2ef",
+    "severity": "major",
+    "location": {
+      "path": "package.json",
+      "lines": {
+        "begin": 5
+      }
+    }
+  },
+  {
+    "description": "request is declared in dependencies as 2.88.2; resolved: not found in a supported lockfile. The package is fully deprecated and no new changes are expected.",
+    "check_name": "npm.package.request.deprecated",
+    "fingerprint": "d71fef59ee99104a63b0fbb11970f715f1ab43c962dac2fdd870068af06f9a09",
+    "severity": "critical",
+    "location": {
+      "path": "package.json",
+      "lines": {
+        "begin": 8
+      }
+    }
+  }
+]

@@ -1,5 +1,8 @@
 {
   "action": {
     "upload-badge": true
-  }
+  },
+  "ignore": [
+    "rust/app-cases"
+  ]
 }

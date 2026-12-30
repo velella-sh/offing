@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "offing.drift.v1",
+  "runtimes": [
+    {
+      "runtime": "terraform",
+      "pins": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "line": 10,
+          "source": "hashicorp/setup-terraform terraform_version",
+          "raw": "1.16.0",
+          "kind": "pin",
+          "release": "1.16"
+        },
+        {
+          "path": ".terraform-version",
+          "line": 1,
+          "source": ".terraform-version",
+          "raw": "1.16.0",
+          "kind": "pin",
+          "scope": ".",
+          "release": "1.16"
+        },
+        {
+          "path": "Dockerfile",
+          "line": 1,
+          "source": "Dockerfile FROM",
+          "raw": "1.17.0",
+          "kind": "pin",
+          "release": "1.17"
+        },
+        {
+          "path": "main.tf",
+          "line": 2,
+          "source": "terraform required_version",
+          "raw": ">= 1.16.0",
+          "kind": "floor",
+          "scope": ".",
+          "release": "1.16"
+        },
+        {
+          "path": "modules/network/.terraform-version",
+          "line": 1,
+          "source": ".terraform-version",
+          "raw": "1.17.0",
+          "kind": "pin",
+          "scope": "modules/network",
+          "release": "1.17"
+        },
+        {
+          "path": "modules/network/main.tf",
+          "line": 2,
+          "source": "terraform required_version",
+          "raw": ">= 1.17.0",
+          "kind": "floor",
+          "scope": "modules/network",
+          "release": "1.17"
+        }
+      ],
+      "releases": [
+        "1.16",
+        "1.17"
+      ],
+      "floorConflicts": [],
+      "drifted": true
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+examples/inventory/aks.json
+  payments-cluster  1.30.4  affected  kubernetes.azure-aks.1-30,kubernetes.managed.azure-aks.1.30.0.standard  /0/agentPoolProfiles/1/orchestratorVersion
+  payments-cluster  1.31.5  affected  kubernetes.azure-aks.1-31  /0/kubernetesVersion
+
+Checked, not affected
+  staging-cluster  1.35.2  not-affected    /1/kubernetesVersion

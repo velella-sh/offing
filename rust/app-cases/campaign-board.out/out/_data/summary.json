@@ -1,0 +1,16 @@
+[
+  {
+    "id": "synthetic-board",
+    "asOf": "2026-11-20",
+    "observedAt": "[..]",
+    "omitted": 1,
+    "total": 4,
+    "complete": 2,
+    "merged": 1,
+    "awaitingReview": 1,
+    "completedBatches": 2,
+    "remainingBatches": 2,
+    "meanIntervalMs": 172800000,
+    "projectedFinish": "[..]"
+  }
+]

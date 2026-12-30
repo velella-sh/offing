@@ -18,3 +18,7 @@ tests/fixtures/sigstore/* -text
 /docs/spec -export-ignore
 /tests export-ignore
 /validation export-ignore
+/rust export-ignore
+
+# Recorded output is compared byte for byte.
+rust/app-cases/** -text

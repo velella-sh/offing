@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "offing.drift.v1",
+  "runtimes": [
+    {
+      "runtime": "php",
+      "pins": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "line": 10,
+          "source": "GitHub Actions shivammathur/setup-php php-version",
+          "raw": "8.3",
+          "kind": "pin",
+          "release": "8.3"
+        },
+        {
+          "path": ".php-version",
+          "line": 1,
+          "source": ".php-version",
+          "raw": "8.2.29",
+          "kind": "pin",
+          "release": "8.2"
+        },
+        {
+          "path": ".tool-versions",
+          "line": 1,
+          "source": ".tool-versions",
+          "raw": "8.2.29",
+          "kind": "pin",
+          "release": "8.2"
+        },
+        {
+          "path": "composer.json",
+          "line": 3,
+          "source": "composer.json require.php",
+          "raw": "^8.2",
+          "kind": "floor",
+          "release": "8.2"
+        },
+        {
+          "path": "composer.json",
+          "line": 7,
+          "source": "composer.json config.platform.php",
+          "raw": "8.2.29",
+          "kind": "pin",
+          "release": "8.2"
+        },
+        {
+          "path": "Dockerfile",
+          "line": 1,
+          "source": "Dockerfile FROM",
+          "raw": "8.3-fpm",
+          "kind": "pin",
+          "release": "8.3"
+        }
+      ],
+      "releases": [
+        "8.2",
+        "8.3"
+      ],
+      "floorConflicts": [],
+      "drifted": true
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+Found 19 lifecycle risks. The most urgent:
+  HIGH Redis image release lines 6.0 and older are end-of-life (positive/compose.yaml:5)
+  HIGH Redis image release lines 6.0 and older are end-of-life (positive/Containerfile:1)
+  HIGH PostgreSQL 11 is no longer a supported major version (positive/compose.yaml:3)
+  …and 16 more below.
+Next: run `offing init --personal` to check every repository before you push.
+
+Offing scan
+Repository: [CWD]/tests/fixtures/container
+Findings: 19
+Data: bundled 0.3.4, evidence reviewed through [..] — Ebb: https://github.com/velella-sh/ebb
+Unclassified: 5 pinned references (use JSON output for details)
+
+HIGH Redis image release lines 6.0 and older are end-of-life
+positive/compose.yaml:5
+Confidence: exact
+positive/compose.yaml uses redis:5-alpine. These Redis release lines no longer receive fixes from the vendor.
+Replacement: A redis image on a supported release line
+Deadline: 2022-05-31
+Effort: 0.5 to 2.5 hours, likely 1
+  because: 1 affected file; 0 breaking APIs at 0 call sites; a codemod covers this rule and may still refuse a site; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+Source: https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/
+Source: https://github.com/docker-library/official-images/blob/master/library/redis
+
+HIGH Redis image release lines 6.0 and older are end-of-life
+positive/Containerfile:1
+Confidence: exact
+positive/Containerfile uses redis:5@sha256:0000000000000000000000000000000000000000000000000000000000000000. These Redis release lines no longer receive fixes from the vendor.
+Replacement: A redis image on a supported release line
+Deadline: 2022-05-31
+Effort: 0.5 to 2.5 hours, likely 1
+  because: 1 affected file; 0 breaking APIs at 0 call sites; a codemod covers this rule and may still refuse a site; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+Source: https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/
+Source: https://github.com/docker-library/official-images/blob/master/library/redis
+
+HIGH PostgreSQL 11 is no longer a supported major version
+positive/compose.yaml:3
+Confidence: exact
+positive/compose.yaml runs postgres:11. The PostgreSQL Global Development Group lists 11 as unsupported: its final release was on November 9, 2023, so it receives no further bug or security fixes. A database image tag or managed engine_version on this line runs unsupported software.
+Replacement: PostgreSQL 16 or later
+Deadline: 2023-11-09
+Effort: 0.5 to 2.5 hours, likely 1.5
+  because: 1 affected file; 0 breaking APIs at 0 call sites; no codemod; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+Source: https://www.postgresql.org/support/versioning/
+Source: https://endoflife.date/postgresql
+
+HIGH Ubuntu image release lines 20.04 and older are past standard support end-of-life
+positive/os-images.Dockerfile:1
+Confidence: exact
+positive/os-images.Dockerfile uses ubuntu:20.04. These releases reached the end of standard support by 29 May 2025, when Canonical moved Ubuntu 20.04 LTS to Extended Security Maintenance. Each recorded line has its own support end date.
+Replacement: An ubuntu image on a supported release line
+Deadline: 2025-05-29
+Effort: 0.5 to 2.5 hours, likely 1
+  because: 1 affected file; 0 breaking APIs at 0 call sites; a codemod covers this rule and may still refuse a site; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+Source: https://ubuntu.com/about/release-cycle
+Source: https://github.com/docker-library/official-images/blob/master/library/ubuntu
+Source: https://ubuntu.com/project/docs/release-team/list-of-releases/
+Source: https://lists.ubuntu.com/archives/ubuntu-announce/2019-May/000244.html
+Source: https://lists.ubuntu.com/archives/ubuntu-security-announce/2023-June/007463.html
+Source: https://lists.ubuntu.com/archives/ubuntu-announce/2025-May/000312.html
+
+HIGH Ubuntu image release lines 20.04 and older are past standard support end-of-life
+positive/os-images.Dockerfile:5
+Confidence: exact
+positive/os-images.Dockerfile uses ubuntu:focal. These releases reached the end of standard support by 29 May 2025, when Canonical moved Ubuntu 20.04 LTS to Extended Security Maintenance. Each recorded line has its own support end date.
+Replacement: An ubuntu image on a supported release line
+Deadline: 2025-05-29
+Effort: 0.5 to 2.5 hours, likely 1
+  because: 1 affected file; 0 breaking APIs at 0 call sites; a codemod covers this rule and may still refuse a site; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+Source: https://ubuntu.com/about/release-cycle
+Source: https://github.com/docker-library/official-images/blob/master/library/ubuntu
+Source: https://ubuntu.com/project/docs/release-team/list-of-releases/
+Source: https://lists.ubuntu.com/archives/ubuntu-announce/2019-May/000244.html
+Source: https://lists.ubuntu.com/archives/ubuntu-security-announce/2023-June/007463.html
+Source: https://lists.ubuntu.com/archives/ubuntu-announce/2025-May/000312.html
+
+HIGH PostgreSQL image major versions 13 and older are end-of-life
+positive/api.Dockerfile:1
+Confidence: exact
+positive/api.Dockerfile uses postgres:11.5-bullseye. The PostgreSQL project no longer releases fixes for these major versions.
+Replacement: A postgres image on a supported major version (the upgrade needs a dump/restore or pg_upgrade)
+Deadline: 2025-11-13
+Effort: 0.5 to 2.5 hours, likely 1
+  because: 1 affected file; 0 breaking APIs at 0 call sites; a codemod covers this rule and may still refuse a site; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+Source: https://www.postgresql.org/support/versioning/
+Source: https://github.com/docker-library/official-images/blob/master/library/postgres
+
+HIGH PostgreSQL image major versions 13 and older are end-of-life
+positive/compose.yaml:3
+Confidence: exact
+positive/compose.yaml uses postgres:11. The PostgreSQL project no longer releases fixes for these major versions.
+Replacement: A postgres image on a supported major version (the upgrade needs a dump/restore or pg_upgrade)
+Deadline: 2025-11-13
+Effort: 0.5 to 2.5 hours, likely 1
+  because: 1 affected file; 0 breaking APIs at 0 call sites; a codemod covers this rule and may still refuse a site; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+Source: https://www.postgresql.org/support/versioning/
+Source: https://github.com/docker-library/official-images/blob/master/library/postgres
+
+HIGH Alpine Linux image release lines 3.20 and older are end-of-life
+positive/os-images.Dockerfile:3
+Confidence: exact
+positive/os-images.Dockerfile uses alpine:3.17. These Alpine Linux releases no longer receive security updates from the vendor.
+Replacement: An alpine image on a supported release line
+Deadline: 2026-04-01
+Effort: 0.5 to 2.5 hours, likely 1
+  because: 1 affected file; 0 breaking APIs at 0 call sites; a codemod covers this rule and may still refuse a site; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+Source: https://alpinelinux.org/releases/
+Source: https://github.com/docker-library/official-images/blob/master/library/alpine
+
+HIGH Node.js image release lines 21 and older are end-of-life
+positive/.devcontainer/devcontainer.json:5
+Confidence: exact
+positive/.devcontainer/devcontainer.json uses node:16. These Node.js release lines no longer receive security or bug fixes, so images tagged with them are built on an unsupported runtime.
+Replacement: A node image on a supported release line, such as node:22
+Deadline: 2026-04-30
+Effort: 0.5 to 2.5 hours, likely 1
+  because: 1 affected file; 0 breaking APIs at 0 call sites; a codemod covers this rule and may still refuse a site; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+Source: https://nodejs.org/en/about/eol
+Source: https://github.com/nodejs/Release/blob/main/schedule.json
+Source: https://github.com/docker-library/official-images/blob/master/library/node
+
+HIGH Node.js image release lines 21 and older are end-of-life
+positive/docker-compose.yml:3
+Confidence: exact
+positive/docker-compose.yml uses docker.io/library/node:16-alpine. These Node.js release lines no longer receive security or bug fixes, so images tagged with them are built on an unsupported runtime.
+Replacement: A node image on a supported release line, such as node:22
+Deadline: 2026-04-30
+Effort: 0.5 to 2.5 hours, likely 1
+  because: 1 affected file; 0 breaking APIs at 0 call sites; a codemod covers this rule and may still refuse a site; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+Source: https://nodejs.org/en/about/eol
+Source: https://github.com/nodejs/Release/blob/main/schedule.json
+Source: https://github.com/docker-library/official-images/blob/master/library/node
+
+HIGH Node.js image release lines 21 and older are end-of-life
+positive/Dockerfile:2
+Confidence: exact
+positive/Dockerfile uses node:16. These Node.js release lines no longer receive security or bug fixes, so images tagged with them are built on an unsupported runtime.
+Replacement: A node image on a supported release line, such as node:22
+Deadline: 2026-04-30
+Effort: 0.5 to 2.5 hours, likely 1
+  because: 1 affected file; 0 breaking APIs at 0 call sites; a codemod covers this rule and may still refuse a site; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+Source: https://nodejs.org/en/about/eol
+Source: https://github.com/nodejs/Release/blob/main/schedule.json
+Source: https://github.com/docker-library/official-images/blob/master/library/node
+
+HIGH Node.js image release lines 21 and older are end-of-life
+positive/Dockerfile:5
+Confidence: exact
+positive/Dockerfile uses node:16-alpine. These Node.js release lines no longer receive security or bug fixes, so images tagged with them are built on an unsupported runtime.
+Replacement: A node image on a supported release line, such as node:22
+Deadline: 2026-04-30
+Effort: 0.5 to 2.5 hours, likely 1
+  because: 1 affected file; 0 breaking APIs at 0 call sites; a codemod covers this rule and may still refuse a site; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+Source: https://nodejs.org/en/about/eol
+Source: https://github.com/nodejs/Release/blob/main/schedule.json
+Source: https://github.com/docker-library/official-images/blob/master/library/node
+
+HIGH Debian image release lines 11 and older are end-of-life
+positive/os-images.Dockerfile:2
+Confidence: exact
+positive/os-images.Dockerfile uses debian:10. These Debian releases no longer receive LTS security updates from the vendor.
+Replacement: A debian image on a supported release line
+Deadline: 2026-08-31
+Effort: 0.5 to 2.5 hours, likely 1
+  because: 1 affected file; 0 breaking APIs at 0 call sites; a codemod covers this rule and may still refuse a site; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+Source: https://wiki.debian.org/LTS
+Source: https://www.debian.org/releases/
+Source: https://github.com/docker-library/official-images/blob/master/library/debian
+
+HIGH Debian image release lines 11 and older are end-of-life
+positive/os-images.Dockerfile:4
+Confidence: exact
+positive/os-images.Dockerfile uses debian:buster. These Debian releases no longer receive LTS security updates from the vendor.
+Replacement: A debian image on a supported release line
+Deadline: 2026-08-31
+Effort: 0.5 to 2.5 hours, likely 1
+  because: 1 affected file; 0 breaking APIs at 0 call sites; a codemod covers this rule and may still refuse a site; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+Source: https://wiki.debian.org/LTS
+Source: https://www.debian.org/releases/
+Source: https://github.com/docker-library/official-images/blob/master/library/debian
+
+HIGH Debian image release lines 11 and older are end-of-life
+positive/os-images.Dockerfile:7
+Confidence: exact
+positive/os-images.Dockerfile uses debian:11. These Debian releases no longer receive LTS security updates from the vendor.
+Replacement: A debian image on a supported release line
+Deadline: 2026-08-31
+Effort: 0.5 to 2.5 hours, likely 1
+  because: 1 affected file; 0 breaking APIs at 0 call sites; a codemod covers this rule and may still refuse a site; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+Source: https://wiki.debian.org/LTS
+Source: https://www.debian.org/releases/
+Source: https://github.com/docker-library/official-images/blob/master/library/debian
+
+HIGH Python image release lines 3.10 and older are end-of-life
+positive/Dockerfile:8
+Confidence: exact
+positive/Dockerfile uses docker.io/library/python:3.8-slim. These Python release lines no longer receive security or bug fixes from the Python core team.
+Replacement: A python image on a supported release line
+Deadline: 2026-10-01
+Effort: 0.5 to 2.5 hours, likely 1
+  because: 1 affected file; 0 breaking APIs at 0 call sites; a codemod covers this rule and may still refuse a site; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+Source: https://devguide.python.org/versions/
+Source: https://peps.python.org/api/release-cycle.json
+Source: https://github.com/docker-library/official-images/blob/master/library/python
+
+HIGH Alpine Linux image release line 3.21 is end-of-life
+positive/os-images.Dockerfile:8
+Confidence: exact
+positive/os-images.Dockerfile uses alpine:3.21. Alpine Linux 3.21 no longer receives security updates; its release branch ended on 2026-11-01.
+Replacement: An alpine image on a later supported release line
+Deadline: 2026-11-01
+Effort: 0.5 to 2.5 hours, likely 1
+  because: 1 affected file; 0 breaking APIs at 0 call sites; a codemod covers this rule and may still refuse a site; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+Source: https://alpinelinux.org/releases/
+Source: https://github.com/docker-library/official-images/blob/master/library/alpine
+
+LOW Redis image release line 6.2 reaches end-of-life on 2027-04-01
+positive/redis.Dockerfile:1
+Confidence: exact
+positive/redis.Dockerfile uses redis:6.2. The Redis 6.2 release line is scheduled to stop receiving fixes from the vendor on 2027-04-01.
+Replacement: A redis image on a later supported release line
+Deadline: 2027-04-01
+Effort: 0.5 to 2.5 hours, likely 1
+  because: 1 affected file; 0 breaking APIs at 0 call sites; a codemod covers this rule and may still refuse a site; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+Source: https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/
+Source: https://github.com/docker-library/official-images/blob/master/library/redis
+
+LOW Ubuntu image release line 22.04 reaches standard support end-of-life on 2027-06-01
+positive/os-images.Dockerfile:6
+Confidence: exact
+positive/os-images.Dockerfile uses ubuntu:22.04. Ubuntu 22.04 is scheduled to stop receiving standard security updates on 2027-06-01.
+Replacement: An ubuntu image on a later supported release line
+Deadline: 2027-06-01
+Effort: 0.5 to 2.5 hours, likely 1
+  because: 1 affected file; 0 breaking APIs at 0 call sites; a codemod covers this rule and may still refuse a site; 0 published receipts for this rule; 5 are needed (https://velella.sh/offing/EFFORT/)
+Source: https://ubuntu.com/about/release-cycle
+Source: https://github.com/docker-library/official-images/blob/master/library/ubuntu
