@@ -9,14 +9,27 @@ const action = resolve(process.env.OFFING_CANDIDATE_ACTION ?? "dist/src/action.j
 const workflow = (node: string, checkout: string) =>
   `name: Test\non: pull_request\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/setup-node@${node}\n      - uses: actions/checkout@${checkout}\n`;
 
-async function candidate(root: string, event: string, payload: unknown, sha: string, review: boolean) {
+interface CandidateOptions {
+  malformedPayload?: boolean;
+  exit?: number;
+  env?: NodeJS.ProcessEnv;
+}
+
+async function candidate(
+  root: string,
+  event: string,
+  payload: unknown,
+  sha: string,
+  review: boolean,
+  options: CandidateOptions = {},
+) {
   const runner = join(root, ".runner");
   await mkdir(runner, { recursive: true });
   const eventPath = join(runner, "event.json");
   const summary = join(runner, "summary.md");
   const requests = join(runner, "requests");
   const hook = join(runner, "no-network.mjs");
-  await writeFile(eventPath, JSON.stringify(payload));
+  await writeFile(eventPath, options.malformedPayload ? "{" : JSON.stringify(payload));
   await writeFile(summary, "");
   await writeFile(requests, "");
   await writeFile(
@@ -45,10 +58,11 @@ async function candidate(root: string, event: string, payload: unknown, sha: str
       INPUT_AUTOPILOT: "true",
       INPUT_TOKEN: "fixture-read-only",
       GITHUB_OUTPUT: join(runner, "output"),
+      ...options.env,
     },
   });
   assert.equal(await readFile(requests, "utf8"), "");
-  assert.equal(run.status, 0, run.stdout + run.stderr);
+  assert.equal(run.status, options.exit ?? 0, run.stdout + run.stderr);
   const decision = JSON.parse(await readFile(join(runner, "offing-ci-decision.json"), "utf8"));
   delete decision.context?.provenance.evaluatedAt;
   delete decision.provenance?.evaluatedAt;
@@ -112,4 +126,21 @@ test("the Job Summary offers a patch only for an exact, resolved Actions transit
   assert.match(await readFile(b, "utf8"), /uses: actions\/checkout@v4/);
   const unverified = await candidate(root, "pull_request", payload, head, true);
   assert.doesNotMatch(unverified.summary, /Verified patch for the pull request head/);
+});
+
+test("the upgrade summary preserves the CI error for malformed events and invalid inputs", async (t) => {
+  const root = await fixtureRoot(t);
+  const malformed = await candidate(root, "pull_request", {}, "", true, { malformedPayload: true, exit: 5 });
+  assert.equal(malformed.decision.reason, "invalid-action-input");
+  assert.match(malformed.summary, /Comparison evidence unavailable/);
+  const incompatible = await candidate(root, "pull_request", {}, "", false, {
+    env: { INPUT_SBOM: "input.json" },
+    exit: 5,
+  });
+  assert.equal(incompatible.decision.reason, "incompatible-action-input");
+  const invalid = await candidate(root, "pull_request", {}, "", false, {
+    env: { "INPUT_CI-MODE": "invalid" },
+    exit: 5,
+  });
+  assert.equal(invalid.decision.reason, "invalid-action-input");
 });

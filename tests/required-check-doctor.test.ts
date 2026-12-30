@@ -25,3 +25,21 @@ test("doctor attributes workflow risks and optional branch rules without changin
   assert.doesNotMatch((await runCli(args)).stdout, /missing-merge-group/);
   assert.match((await runCli(["doctor", root, "--ci"])).stdout, /derived from workflow files/);
 });
+
+test("doctor CI reports incompatible options and unusable rules files", async (t) => {
+  const root = await fixtureRoot(t);
+  const rules = join(root, "rules.json");
+  const args = ["doctor", root, "--ci"];
+  for (const flags of [["--json"], ["--ci-rules"], ["--ci-branch"]]) {
+    const invalid = await runCli([...args, ...flags]);
+    assert.equal(invalid.code, 2);
+    assert.match(invalid.stderr, /Usage: offing doctor/);
+  }
+  const missing = await runCli([...args, "--ci-rules", rules]);
+  assert.equal(missing.code, 2);
+  assert.match(missing.stderr, /needs a readable JSON file/);
+  await writeFile(rules, "{");
+  const malformed = await runCli([...args, "--ci-rules", rules]);
+  assert.equal(malformed.code, 2);
+  assert.match(malformed.stderr, /JSON/);
+});
