@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { Ajv2020 } from "ajv/dist/2020.js";
 
+import { companionActionSummary } from "../src/dependency-bot-companion/adapter.js";
 import { runCli } from "./cli-runner.js";
 import { fixtureCommit, fixtureRoot } from "./upgrade-completeness-fixture.js";
 
@@ -45,6 +46,16 @@ test("reports the lost PR coverage while keeping scheduled coverage and intentio
     ]),
     [["schedule", "configured", "configuration-only"]],
   );
+  const text = await runCli(["diff", base + ".." + head, root, "--upgrades"]);
+  assert.match(text.stdout, /node 20 \(\., pull_request\): coverage-regression/);
+  assert.match(text.stdout, /schedule: configured/);
+  assert.match(text.stdout, /restore tests or revise the declared support scope/);
+  const summary = await companionActionSummary(
+    root,
+    { GITHUB_EVENT_NAME: "merge_group", GITHUB_SHA: head },
+    { merge_group: { base_sha: base, head_sha: head } },
+  );
+  assert.match(summary, /Support coverage:.*coverage-regression.*schedule configured.*restore tests/);
   await writeFile(policy, 'version: 1\nworkspaces:\n  ".":\n    node: ["22", "24"]\n');
   const reduction = fixtureCommit(root, "Explicitly reduce supported scope");
   const [deliberate] = await run(reduction);

@@ -117,7 +117,7 @@ function appendVerification(lines: string[], { verification }: Report): void {
 }
 
 function describeSupport(item: NonNullable<Report["verification"]>["support"][number]): string {
-  const current = bounded(item.retained, ({ trigger, configuration }) => `(${safe(trigger)} ${safe(configuration)}`);
+  const current = bounded(item.retained, ({ trigger, configuration }) => `${safe(trigger)} ${safe(configuration)}`);
   const scope = `(${safe(item.workspace)}, ${safe(item.trigger)})`;
   const options = item.reviewOptions.length ? " · restore tests or revise the declared support scope" : "";
   return `${safe(item.runtime)} ${safe(item.version)} ${scope}: ${safe(item.reason)}${current ? " · " + current : ""}${options}`;

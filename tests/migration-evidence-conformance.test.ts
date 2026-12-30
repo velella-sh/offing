@@ -45,6 +45,11 @@ test("public JSON and PR summary identify advisory and removed validation with u
   );
   assert.deepEqual(evidence.runs[0].evidence, { status: "unknown", reason: expected.fork });
   assert.deepEqual(evidence.proof, { status: "unknown", reason: "proof-unavailable" });
+  const text = await runCli([...args.slice(0, -1), "--merge-result"], { env });
+  assert.match(text.stdout, /Verification evidence/);
+  assert.match(text.stdout, /actions\/setup-node: validation-advisory/);
+  assert.match(text.stdout, /actions\/setup-node: validation-removed/);
+  assert.match(text.stdout, /fork-evidence-unavailable/);
   const summary = await companionActionSummary(root, env, payload);
   for (const reason of [...expected.configuration, expected.fork]) assert.ok(summary.includes(reason), summary);
 });

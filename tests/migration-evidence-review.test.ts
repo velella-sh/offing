@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { verificationJobs } from "../src/migration-evidence-review/config.js";
 import { reviewMigrationEvidence } from "../src/migration-evidence-review/review.js";
 import { actionOccurrences } from "../src/upgrade-completeness/actions.js";
+import { renderUpgradeReview } from "../src/upgrade-completeness/render.js";
 import { reviewUpgrades } from "../src/upgrade-completeness/review.js";
 
 test("only associates changed validation with selected, updated jobs", async () => {
@@ -43,4 +44,32 @@ test("only associates changed validation with selected, updated jobs", async () 
     status: "unknown",
     reason: "ambiguous-proof",
   });
+});
+
+test("the text review renders a verified proof verdict independently of CI run evidence", () => {
+  const sha = "1".repeat(40);
+  const proofId = "a".repeat(64);
+  const rendered = renderUpgradeReview({
+    schemaVersion: "offing.upgrade-review.v1",
+    base: sha,
+    head: sha,
+    groups: [],
+    unmatched: [],
+    lockfile: { base: "missing", head: "missing", changes: [] },
+    consistency: [],
+    verification: {
+      base: sha,
+      head: sha,
+      support: [],
+      migration: [
+        {
+          upgrade: { ecosystem: "node", identity: "node", workspace: ".", basis: "effective", from: "20", to: "22" },
+          configuration: [],
+          runs: [],
+          proof: { status: "verified", id: proofId, verdict: "failed" },
+        },
+      ],
+    },
+  });
+  assert.ok(rendered.includes(proofId + " · failed"));
 });
