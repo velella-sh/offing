@@ -628,6 +628,66 @@
         }
       }
     },
+    "incompatibilities": {
+      "type": "array",
+      "description": "Version pairs the repository states that a sourced Ebb compatibility row rejects. Informational: they fail no gate. Absent when there are none.",
+      "items": {
+        "type": "object",
+        "required": ["domain", "subject", "requires", "constraint", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "enum": ["javascript", "python", "database-driver", "build-tool", "bioconductor", "kubernetes", "gpu"]
+          },
+          "subject": {
+              "type": "object",
+              "required": ["purl", "version", "location"],
+              "additionalProperties": false,
+              "properties": {
+                "purl": { "type": "string", "minLength": 1 },
+                "version": { "type": "string", "minLength": 1 },
+                "location": {
+                  "type": "object",
+                  "required": ["path"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "path": { "type": "string", "minLength": 1 },
+                    "line": { "type": "integer", "minimum": 1 }
+                  }
+                }
+              }
+            },
+          "requires": {
+              "type": "object",
+              "required": ["purl", "version", "location"],
+              "additionalProperties": false,
+              "properties": {
+                "purl": { "type": "string", "minLength": 1 },
+                "version": { "type": "string", "minLength": 1 },
+                "location": {
+                  "type": "object",
+                  "required": ["path"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "path": { "type": "string", "minLength": 1 },
+                    "line": { "type": "integer", "minimum": 1 }
+                  }
+                }
+              }
+            },
+          "constraint": { "type": "string", "minLength": 1 },
+          "source": {
+            "type": "object",
+            "required": ["url", "title"],
+            "additionalProperties": false,
+            "properties": {
+              "url": { "type": "string", "minLength": 1 },
+              "title": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
     "suppressions": {
       "type": "object",
       "description": "What a baseline did to this scan. Present only when a baseline was applied.",
