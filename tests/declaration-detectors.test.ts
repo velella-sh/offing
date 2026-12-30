@@ -53,13 +53,20 @@ async function check(detector: Detector, directory: string, expected: [string, s
 }
 
 test("game-engines reports an ended Godot line", async () => {
-  await check(gameEnginesDetector, "game-engines", [["infrastructure.godot.end-of-life-4.2", "project.godot", 6]]);
+  await check(gameEnginesDetector, "game-engines", [
+    ["infrastructure.godot.end-of-life-4.2", "project.godot", 6],
+    ["infrastructure.unity.end-of-life-2021.3", "unity/ProjectSettings/ProjectVersion.txt", 1],
+  ]);
 });
 
 test("more-languages reports constraints that allow only ended lines", async () => {
   await check(moreLanguagesDetector, "more-languages", [
+    ["infrastructure.julia.end-of-life-1.6", "Manifest.toml", 1],
+    ["infrastructure.julia.end-of-life-1.6", "Project.toml", 2],
     ["infrastructure.perl.end-of-life-5.28", "cpanfile", 1],
     ["infrastructure.lua.end-of-life-5.3", "old-1.0-1.rockspec", 3],
+    ["haskell.ghc.deprecated-9.4", "old.cabal", 2],
+    ["haskell.ghc.deprecated-9.2", "stack.yaml", 2],
   ]);
 });
 
@@ -68,6 +75,15 @@ test("php reports ended Drupal core requirements and skips contrib", async () =>
     ["php.drupal.end-of-life-9", "composer.json", 3],
     ["php.drupal.end-of-life-7", "legacy.info", 2],
     ["php.drupal.end-of-life-9", "modules/custom/site/site.info.yml", 3],
+  ]);
+});
+
+test("php reports WordPress headers, core, and Magento", async () => {
+  await check(phpDetector, "wordpress", [
+    ["php.magento.end-of-life-2.3", "composer.json", 3],
+    ["php.runtime.eol-7.4", "plugin/plugin.php", 4],
+    ["php.wordpress.end-of-support-4.7-7.1", "plugin/readme.txt", 3],
+    ["php.wordpress.end-of-life-4.1-4.6", "wordpress/wp-includes/version.php", 2],
   ]);
 });
 

@@ -102,6 +102,15 @@
         "kind": "maintainer-review",
         "note": "Read .github/workflows/release.yml:48 at this commit: `php-version: \"7.4\"`; the setup action installs this version, which is in the rule's affected range."
       }
+    },
+    {
+      "ruleId": "php.runtime.eol-7.4",
+      "path": "main.php",
+      "line": 16,
+      "groundTruthSource": {
+        "kind": "maintainer-review",
+        "note": "Read main.php:16 at this commit: `* Requires PHP:      7.4`; it declares the oldest PHP the plugin accepts, on an ended line."
+      }
     }
   ]
 }

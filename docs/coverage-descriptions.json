@@ -49,7 +49,7 @@
     {
       "ecosystems": ["php"],
       "name": "PHP",
-      "coverage": "Pinned runtime declarations in `.php-version`, `.tool-versions`, `composer.json`, and `composer.lock`, for PHP release lines past end of support and abandoned Composer packages. Drupal core constraints in `composer.json`, `*.info.yml`, and `*.info` are reported when no supported major is allowed. See [PHP](#php-detector)."
+      "coverage": "Pinned runtime declarations in `.php-version`, `.tool-versions`, `composer.json`, and `composer.lock`, for PHP release lines past end of support and abandoned Composer packages. Drupal core constraints in `composer.json`, `*.info.yml`, and `*.info` are reported when no supported major is allowed, as are ended WordPress and Magento versions. See [PHP](#php-detector)."
     },
     {
       "ecosystems": ["python"],
@@ -104,12 +104,12 @@
     {
       "ecosystems": ["game-engines"],
       "name": "Game engines",
-      "coverage": "The Godot version a `project.godot` records in `config/features`, for Godot release lines past end of life. See [Game engines](detectors/game-engines.md)."
+      "coverage": "The Godot version a `project.godot` records in `config/features` and the Unity editor version in `ProjectVersion.txt`, for release lines past end of life. See [Game engines](detectors/game-engines.md)."
     },
     {
       "ecosystems": ["more-languages"],
-      "name": "Lua and Perl",
-      "coverage": "The `lua` dependency in `*.rockspec` and the `perl` requirement in `cpanfile`, when the newest release line the constraint allows is past end of life. A minimum version alone is not judged. See [Lua and Perl](detectors/more-languages.md)."
+      "name": "Haskell, Julia, Lua, and Perl",
+      "coverage": "GHC in `stack.yaml` and `*.cabal`, Julia in `Project.toml` and `Manifest.toml`, the `lua` dependency in `*.rockspec`, and the `perl` requirement in `cpanfile`, when the newest release line the constraint allows is retired. A minimum version alone is not judged. See [Haskell, Julia, Lua, and Perl](detectors/more-languages.md)."
     },
     {
       "ecosystems": ["elixir"],

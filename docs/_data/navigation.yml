@@ -177,7 +177,7 @@ main:
         url: /detectors/nix-bazel/
       - title: "Game engines"
         url: /detectors/game-engines/
-      - title: "Lua and Perl"
+      - title: "Haskell, Julia, Lua, and Perl"
         url: /detectors/more-languages/
       - title: "Rust"
         url: /detectors/rust/

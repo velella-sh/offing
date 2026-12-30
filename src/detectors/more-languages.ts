@@ -1,11 +1,19 @@
-import { ceilingRule } from "../version-ceiling.js";
+import { ceilingRule, containingRule } from "../version-ceiling.js";
 import { declarationDetector } from "./declaration-detector.js";
-import { parseCpanfile, parseRockspec } from "./more-languages/parse.js";
+import {
+  parseCabal,
+  parseCpanfile,
+  parseJuliaManifest,
+  parseJuliaProject,
+  parseRockspec,
+  parseStackYaml,
+} from "./more-languages/parse.js";
 
 /**
- * Lua and Perl lifecycle detector: the `lua` dependency of a `*.rockspec` and the `perl` requirement of a
- * `cpanfile`, against the rules in `registry/infrastructure.json`. Only a constraint whose newest allowed
- * release line is retired is reported; a minimum version alone is not. Neither file is evaluated.
+ * Lua, Perl, Haskell, and Julia lifecycle detector: the `lua` dependency of a `*.rockspec`, the `perl` requirement
+ * of a `cpanfile`, the GHC version in `stack.yaml` and `*.cabal` `tested-with`, and Julia's `[compat]` and
+ * `julia_version`. GHC rules come from `registry/haskell.json`, the rest from `registry/infrastructure.json`. A
+ * constraint is reported only when its newest allowed release line is retired. No file is evaluated.
  */
 export const moreLanguagesDetector = declarationDetector("more-languages", [
   {
@@ -22,5 +30,36 @@ export const moreLanguagesDetector = declarationDetector("more-languages", [
     // Stable Perl lines have even minor numbers.
     judge: (rules, value) => ceilingRule(rules, value, 1, 2),
     declares: (value) => `requires Perl ${value}`,
+  },
+  {
+    name: "stack.yaml",
+    purl: "pkg:generic/ghc",
+    registry: "registry/haskell.json",
+    parse: parseStackYaml,
+    judge: containingRule,
+    declares: (value) => `pins GHC ${value}`,
+  },
+  {
+    name: "*.cabal",
+    purl: "pkg:generic/ghc",
+    registry: "registry/haskell.json",
+    parse: parseCabal,
+    // Stable GHC lines have even minor numbers.
+    judge: (rules, value) => ceilingRule(rules, value, 1, 2),
+    declares: (value) => `is tested with GHC ${value}`,
+  },
+  {
+    name: "Project.toml",
+    purl: "pkg:github/julialang/julia",
+    parse: parseJuliaProject,
+    judge: (rules, value) => ceilingRule(rules, value, 1),
+    declares: (value) => `allows Julia ${value}`,
+  },
+  {
+    name: "Manifest.toml",
+    purl: "pkg:github/julialang/julia",
+    parse: parseJuliaManifest,
+    judge: containingRule,
+    declares: (value) => `was resolved with Julia ${value}`,
   },
 ]);
