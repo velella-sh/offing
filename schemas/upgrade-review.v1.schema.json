@@ -79,6 +79,38 @@
     },
     "merge": {
       "$ref": "#/$defs/merge"
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base",
+        "head",
+        "migration",
+        "support"
+      ],
+      "properties": {
+        "base": {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "head": {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "migration": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/migrationEvidence"
+          }
+        },
+        "support": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/supportCoverageReview"
+          }
+        }
+      }
     }
   },
   "$defs": {
@@ -521,6 +553,424 @@
           }
         }
       ]
+    },
+    "jobRunObservation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "id",
+            "started",
+            "successful",
+            "conclusion"
+          ],
+          "properties": {
+            "status": {
+              "const": "observed"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            },
+            "started": {
+              "type": "boolean"
+            },
+            "successful": {
+              "type": "boolean"
+            },
+            "conclusion": {
+              "enum": [
+                "success",
+                "failure",
+                "cancelled",
+                "skipped",
+                "in-progress"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "reason"
+          ],
+          "properties": {
+            "status": {
+              "const": "unknown"
+            },
+            "reason": {
+              "enum": [
+                "configuration-only",
+                "fork-evidence-unavailable",
+                "run-evidence-unavailable",
+                "run-not-found",
+                "ambiguous-run"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "validationChange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "line",
+        "job",
+        "reason"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "job": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "enum": [
+            "validation-removed",
+            "validation-advisory",
+            "validation-conditional",
+            "matrix-shrunk",
+            "configuration-unknown"
+          ]
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "migrationEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "upgrade",
+        "configuration",
+        "runs",
+        "proof"
+      ],
+      "properties": {
+        "upgrade": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ecosystem",
+            "identity",
+            "workspace",
+            "basis",
+            "from",
+            "to"
+          ],
+          "properties": {
+            "ecosystem": {
+              "enum": [
+                "actions",
+                "node",
+                "python"
+              ]
+            },
+            "identity": {
+              "type": "string",
+              "minLength": 1
+            },
+            "workspace": {
+              "type": "string",
+              "minLength": 1
+            },
+            "basis": {
+              "enum": [
+                "declared",
+                "effective"
+              ]
+            },
+            "from": {
+              "type": "string",
+              "minLength": 1
+            },
+            "to": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "configuration": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/validationChange"
+          }
+        },
+        "runs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "job",
+              "evidence"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "job": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence": {
+                "$ref": "#/$defs/jobRunObservation"
+              }
+            }
+          }
+        },
+        "proof": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "reason"
+              ],
+              "properties": {
+                "status": {
+                  "const": "unknown"
+                },
+                "reason": {
+                  "enum": [
+                    "proof-unavailable",
+                    "ambiguous-proof"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "id",
+                "verdict"
+              ],
+              "properties": {
+                "status": {
+                  "const": "verified"
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "verdict": {
+                  "enum": [
+                    "passed",
+                    "failed"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "supportDeclaration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runtime",
+        "workspace",
+        "source",
+        "value",
+        "path",
+        "line"
+      ],
+      "properties": {
+        "runtime": {
+          "enum": [
+            "node",
+            "python"
+          ]
+        },
+        "workspace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "enum": [
+            "manifest-constraint",
+            "explicit-commitment"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "supportCoverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runtime",
+        "workspace",
+        "version",
+        "trigger",
+        "path",
+        "line",
+        "job",
+        "configuration",
+        "run"
+      ],
+      "properties": {
+        "runtime": {
+          "enum": [
+            "node",
+            "python"
+          ]
+        },
+        "workspace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trigger": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "job": {
+          "type": "string",
+          "minLength": 1
+        },
+        "configuration": {
+          "enum": [
+            "configured",
+            "conditional",
+            "unknown"
+          ]
+        },
+        "run": {
+          "$ref": "#/$defs/jobRunObservation"
+        }
+      }
+    },
+    "supportCoverageReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runtime",
+        "workspace",
+        "version",
+        "reason",
+        "trigger",
+        "support",
+        "before",
+        "after",
+        "lost",
+        "retained",
+        "reviewOptions"
+      ],
+      "properties": {
+        "runtime": {
+          "enum": [
+            "node",
+            "python"
+          ]
+        },
+        "workspace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "enum": [
+            "coverage-regression",
+            "scope-reduced",
+            "coverage-unknown",
+            "declared-not-covered",
+            "conflicting-sources"
+          ]
+        },
+        "trigger": {
+          "type": "string",
+          "minLength": 1
+        },
+        "support": {
+          "enum": [
+            "conflicting",
+            "committed",
+            "allowed-by-manifest",
+            "undeclared",
+          "unknown"
+          ]
+        },
+        "before": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/supportDeclaration"
+          }
+        },
+        "after": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/supportDeclaration"
+          }
+        },
+        "lost": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/supportCoverage"
+          }
+        },
+        "retained": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/supportCoverage"
+          }
+        },
+        "reviewOptions": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "restore-tests",
+              "revise-support-scope"
+            ]
+          }
+        }
+      }
     }
   }
 }

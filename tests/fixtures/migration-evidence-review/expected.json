@@ -1,0 +1,5 @@
+{
+  "configuration": ["validation-advisory", "validation-removed"],
+  "offline": "configuration-only",
+  "fork": "fork-evidence-unavailable"
+}

@@ -67,6 +67,7 @@ export function renderCompanion(report: Report, details: SummaryDetails = {}): s
   }
   if (groups.length > rowLimit) header.push("", `${groups.length - rowLimit} more upgrades omitted.`);
   appendSupplementary(header, report);
+  appendVerification(header, report);
   if (details.patch) appendPatch(header, details.patch);
   return `\n\n${header.join("\n")}\n`;
 }
@@ -87,6 +88,39 @@ function appendSupplementary(lines: string[], report: Report): void {
       "",
       `Lockfile changes: ${bounded(report.lockfile.changes, (item) => `${safe(item.workflow)} (${safe(item.kind)})`)}.`,
     );
+}
+
+function appendVerification(lines: string[], { verification }: Report): void {
+  if (!verification) return;
+  const { migration, support } = verification;
+  if (migration.length) {
+    lines.push(
+      "",
+      "Migration verification: " +
+        bounded(
+          migration.flatMap(({ upgrade, configuration, runs }) => [
+            ...configuration.map(
+              (item) =>
+                safe(upgrade.identity) + " " + safe(item.reason) + " (" + safe(item.path) + ":" + item.line + ")",
+            ),
+            ...runs.map(
+              ({ job, evidence }) =>
+                safe(job) + " " + safe(evidence.status === "unknown" ? evidence.reason : evidence.conclusion),
+            ),
+          ]),
+          (item) => item,
+        ) +
+        ".",
+    );
+  }
+  if (support.length) lines.push("", "Support coverage: " + bounded(support, describeSupport) + ".");
+}
+
+function describeSupport(item: NonNullable<Report["verification"]>["support"][number]): string {
+  const current = bounded(item.retained, ({ trigger, configuration }) => `(${safe(trigger)} ${safe(configuration)}`);
+  const scope = `(${safe(item.workspace)}, ${safe(item.trigger)})`;
+  const options = item.reviewOptions.length ? " · restore tests or revise the declared support scope" : "";
+  return `${safe(item.runtime)} ${safe(item.version)} ${scope}: ${safe(item.reason)}${current ? " · " + current : ""}${options}`;
 }
 
 function appendPatch(lines: string[], patch: string): void {

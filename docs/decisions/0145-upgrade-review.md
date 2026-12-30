@@ -20,3 +20,5 @@ Add `--merge-result` in GitHub Actions to request review of the provider result.
 ## Consequences
 
 The extra review reads local objects and runs without network access. The ordinary diff remains compatible, and policy exits continue to come from introduced lifecycle findings. Ref changes are review evidence even when a release ordering cannot be established.
+See [decision 0148](0148-upgrade-verification-evidence.md) for the optional
+migration and support verification evidence.

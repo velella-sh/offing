@@ -1,0 +1,14 @@
+name: CI
+on: pull_request
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - id: setup
+        uses: actions/setup-node@v4
+      - run: npm test
+      - run: npm run verify:integration
+  unrelated:
+    runs-on: ubuntu-latest
+    steps:
+      - run: npm run check:docs
