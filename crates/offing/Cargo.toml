@@ -11,6 +11,10 @@ path = "src/lib.rs"
 name = "offing"
 path = "src/main.rs"
 
+[features]
+network = ["dep:ureq"]
+signature-verification = ["dep:sigstore-verify"]
+
 [dependencies]
 chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
 fancy-regex = "0.17"
@@ -20,6 +24,6 @@ regex = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
 sha2 = "0.10"
-sigstore-verify = { version = "0.18", default-features = false, features = ["aws-lc-rs"] }
-ureq = "3"
+sigstore-verify = { version = "0.18", default-features = false, features = ["aws-lc-rs"], optional = true }
+ureq = { version = "3", optional = true }
 velella-ebb = { version = "=0.4.0-alpha.2", default-features = false }
