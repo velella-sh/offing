@@ -40,71 +40,74 @@ static LATIN: LazyLock<HashMap<char, (char, u32)>> = LazyLock::new(|| {
         .collect()
 });
 
-fn compatibility_decomposition(character: char) -> Option<(Vec<char>, Vec<Vec<u32>>)> {
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+enum Form {
+    Plain,
+    Fullwidth,
+    Circled,
+    Superscript,
+    Subscript,
+    Ligature,
+}
+
+fn compatibility_decomposition(character: char) -> Option<(Vec<char>, Option<u32>, Form)> {
     if ('\u{FF01}'..='\u{FF5E}').contains(&character) {
         let ascii = char::from_u32(character as u32 - 0xFEE0)?;
-        return Some((vec![ascii], vec![vec![0]]));
+        return Some((vec![ascii], None, Form::Fullwidth));
     }
     if character == '\u{3000}' {
-        return Some((vec![' '], vec![vec![0]]));
+        return Some((vec![' '], None, Form::Fullwidth));
     }
-    let lowercase = character.to_lowercase().next().unwrap_or(character);
-    match lowercase {
-        '¹' => Some((vec!['1'], vec![vec![0]])),
-        '²' => Some((vec!['2'], vec![vec![0]])),
-        '³' => Some((vec!['3'], vec![vec![0]])),
-        '⁰' => Some((vec!['0'], vec![vec![0]])),
-        '⁴'..='⁹' => Some((
-            vec![char::from(b'0' + (lowercase as u32 - 0x2074 + 4) as u8)],
-            vec![vec![0]],
-        )),
-        '₀'..='₉' => Some((
-            vec![char::from(b'0' + (lowercase as u32 - 0x2080) as u8)],
-            vec![vec![0]],
-        )),
-        '⓪' => Some((vec!['0'], vec![vec![0]])),
-        '①'..='⑨' => Some((
-            vec![char::from(b'1' + (lowercase as u32 - 0x2460) as u8)],
-            vec![vec![0]],
-        )),
-        '⑩'..='⑳' => {
-            let value = lowercase as u32 - 0x2460 + 1;
-            let bases = value.to_string().chars().collect::<Vec<_>>();
-            let mut marks = vec![Vec::new(); bases.len()];
-            if let Some(last) = marks.last_mut() {
-                last.push(0);
-            }
-            Some((bases, marks))
+    let lowercase = character.to_lowercase().next()?;
+    let (bases, form) = match lowercase {
+        '¹' => (vec!['1'], Form::Superscript),
+        '²' => (vec!['2'], Form::Superscript),
+        '³' => (vec!['3'], Form::Superscript),
+        '⁰' => (vec!['0'], Form::Superscript),
+        '⁴'..='⁹' => (
+            vec![char::from(b'4' + (lowercase as u32 - '⁴' as u32) as u8)],
+            Form::Superscript,
+        ),
+        '₀'..='₉' => (
+            vec![char::from(b'0' + (lowercase as u32 - '₀' as u32) as u8)],
+            Form::Subscript,
+        ),
+        '⓪' => (vec!['0'], Form::Circled),
+        '①'..='⑳' => {
+            let value = lowercase as u32 - '①' as u32 + 1;
+            (value.to_string().chars().collect(), Form::Circled)
         }
-        '\u{0660}'..='\u{0669}' => Some((
+        '\u{0660}'..='\u{0669}' => (
             vec![char::from(b'0' + (lowercase as u32 - 0x0660) as u8)],
-            vec![vec![]],
-        )),
-        '\u{06F0}'..='\u{06F9}' => Some((
+            Form::Plain,
+        ),
+        '\u{06F0}'..='\u{06F9}' => (
             vec![char::from(b'0' + (lowercase as u32 - 0x06F0) as u8)],
-            vec![vec![]],
-        )),
-        'æ' => Some((vec!['a', 'e'], vec![vec![], vec![0]])),
-        'œ' => Some((vec!['o', 'e'], vec![vec![], vec![0]])),
-        'ß' => Some((vec!['s', 's'], vec![vec![], vec![0]])),
-        'ﬀ' => Some((vec!['f', 'f'], vec![vec![], vec![0]])),
-        'ﬁ' => Some((vec!['f', 'i'], vec![vec![], vec![0]])),
-        'ﬂ' => Some((vec!['f', 'l'], vec![vec![], vec![0]])),
-        'ﬃ' => Some((vec!['f', 'f', 'i'], vec![vec![], vec![], vec![0]])),
-        'ﬄ' => Some((vec!['f', 'f', 'l'], vec![vec![], vec![], vec![0]])),
-        'ﬅ' | 'ﬆ' => Some((vec!['s', 't'], vec![vec![], vec![0]])),
-        'ĳ' => Some((vec!['i', 'j'], vec![vec![], vec![0]])),
-        'ø' => Some((vec!['o'], vec![vec![18]])),
-        'ł' => Some((vec!['l'], vec![vec![27]])),
-        'đ' => Some((vec!['d'], vec![vec![27]])),
-        'ð' => Some((vec!['d'], vec![vec![28]])),
-        'ı' => Some((vec!['i'], vec![vec![27]])),
-        'ŋ' => Some((vec!['n'], vec![vec![27]])),
-        'ŧ' => Some((vec!['t'], vec![vec![27]])),
-        'ħ' => Some((vec!['h'], vec![vec![27]])),
-        'ə' => Some((vec!['e'], vec![vec![27]])),
-        _ => None,
-    }
+            Form::Plain,
+        ),
+        'ﬀ' => (vec!['f', 'f'], Form::Ligature),
+        'ﬁ' => (vec!['f', 'i'], Form::Ligature),
+        'ﬂ' => (vec!['f', 'l'], Form::Ligature),
+        'ﬃ' => (vec!['f', 'f', 'i'], Form::Ligature),
+        'ﬄ' => (vec!['f', 'f', 'l'], Form::Ligature),
+        'ﬅ' | 'ﬆ' => (vec!['s', 't'], Form::Ligature),
+        'ĳ' => (vec!['i', 'j'], Form::Ligature),
+        // These letters differ from their expansions at the accent level.
+        'æ' => return Some((vec!['a', 'e'], Some(30), Form::Plain)),
+        'œ' => return Some((vec!['o', 'e'], Some(30), Form::Plain)),
+        'ß' => return Some((vec!['s', 's'], Some(30), Form::Plain)),
+        'ø' => return Some((vec!['o'], Some(18), Form::Plain)),
+        'ł' => return Some((vec!['l'], Some(27), Form::Plain)),
+        'đ' => return Some((vec!['d'], Some(27), Form::Plain)),
+        'ð' => return Some((vec!['d'], Some(28), Form::Plain)),
+        'ı' => return Some((vec!['i'], Some(27), Form::Plain)),
+        'ŋ' => return Some((vec!['n'], Some(27), Form::Plain)),
+        'ŧ' => return Some((vec!['t'], Some(27), Form::Plain)),
+        'ħ' => return Some((vec!['h'], Some(27), Form::Plain)),
+        'ə' => return Some((vec!['e'], Some(27), Form::Plain)),
+        _ => return None,
+    };
+    Some((bases, None, form))
 }
 
 fn ascii_weight(character: char) -> Option<u32> {
@@ -176,10 +179,15 @@ fn insert_combining_rank(marks: &mut Vec<u32>, rank: u32) {
 struct CollationKey {
     primary: Vec<u32>,
     secondary: Vec<Vec<u32>>,
-    tertiary: Vec<u32>,
+    tertiary: Vec<(bool, Form)>,
 }
 
-fn push_collation_unit(key: &mut CollationKey, primary: u32, secondary: Vec<u32>, tertiary: u32) {
+fn push_collation_unit(
+    key: &mut CollationKey,
+    primary: u32,
+    secondary: Vec<u32>,
+    tertiary: (bool, Form),
+) {
     key.primary.push(primary);
     key.secondary.push(secondary);
     key.tertiary.push(tertiary);
@@ -189,7 +197,7 @@ fn push_marks_unit(
     key: &mut CollationKey,
     primary: u32,
     marks: &[u32],
-    tertiary: u32,
+    tertiary: (bool, Form),
     pending: &mut Vec<u32>,
 ) {
     let mut secondary = std::mem::take(pending);
@@ -215,14 +223,21 @@ fn collation_key(text: &str) -> CollationKey {
             }
             continue;
         }
-        let upper = u32::from(character.is_uppercase());
-        if let Some((bases, marks)) = compatibility_decomposition(character) {
-            for (base, mark_list) in bases.into_iter().zip(marks) {
+        let upper = character.is_uppercase();
+        let plain = (upper, Form::Plain);
+        if let Some((bases, secondary, form)) = compatibility_decomposition(character) {
+            let last = bases.len() - 1;
+            for (index, base) in bases.into_iter().enumerate() {
+                let (mark, form) = if index == last {
+                    (secondary, form)
+                } else {
+                    (None, Form::Plain)
+                };
                 push_marks_unit(
                     &mut key,
                     ascii_weight(base).unwrap_or(0),
-                    &mark_list,
-                    upper,
+                    mark.as_slice(),
+                    (upper, form),
                     &mut pending_marks,
                 );
             }
@@ -233,19 +248,19 @@ fn collation_key(text: &str) -> CollationKey {
                 &mut key,
                 ascii_weight(base).unwrap_or(0),
                 &[rank],
-                upper,
+                plain,
                 &mut pending_marks,
             );
             continue;
         }
         if let Some(weight) = ascii_weight(character) {
-            push_marks_unit(&mut key, weight, &[], upper, &mut pending_marks);
+            push_marks_unit(&mut key, weight, &[], plain, &mut pending_marks);
             continue;
         }
         if let Some(weight) = symbol_weight(character) {
             let mut secondary = std::mem::take(&mut pending_marks);
             secondary.push(character as u32);
-            push_collation_unit(&mut key, weight, secondary, 0);
+            push_collation_unit(&mut key, weight, secondary, (false, Form::Plain));
             continue;
         }
         let lower = character.to_lowercase().next().unwrap_or(character);
@@ -254,10 +269,10 @@ fn collation_key(text: &str) -> CollationKey {
         } else {
             300_000 + character as u32
         };
-        push_marks_unit(&mut key, primary, &[], upper, &mut pending_marks);
+        push_marks_unit(&mut key, primary, &[], plain, &mut pending_marks);
     }
     if !pending_marks.is_empty() {
-        push_collation_unit(&mut key, 0, pending_marks, 0);
+        push_collation_unit(&mut key, 0, pending_marks, (false, Form::Plain));
     }
     key
 }
