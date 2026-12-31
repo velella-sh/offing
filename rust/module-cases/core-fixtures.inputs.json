@@ -1,0 +1,4671 @@
+[
+  {
+    "id": "jsonc:tests/fixtures/action-autopilot/driver/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/action-autopilot/driver/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/action-autopilot/driver/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/action-autopilot/driver/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/action/forecast-replay.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/action/forecast-replay.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-drivers/turns.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-drivers/turns.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/claude-code/bash.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/claude-code/bash.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/claude-code/edit.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/claude-code/edit.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/claude-code/multiedit.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/claude-code/multiedit.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/claude-code/settings-with-guard.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/claude-code/settings-with-guard.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/claude-code/write.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/claude-code/write.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/cline/execute-command.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/cline/execute-command.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/cline/post-tool-use.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/cline/post-tool-use.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/cline/replace-in-file.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/cline/replace-in-file.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/cline/tool-result.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/cline/tool-result.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/codex/bash.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/codex/bash.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/codex/hooks-with-existing.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/codex/hooks-with-existing.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/codex/patch-multi.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/codex/patch-multi.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/codex/patch-update.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/codex/patch-update.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/copilot/create-file.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/copilot/create-file.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/copilot/hooks-with-existing.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/copilot/hooks-with-existing.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/copilot/post-tool-use-vscode.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/copilot/post-tool-use-vscode.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/copilot/post-tool-use.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/copilot/post-tool-use.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/copilot/run-shell.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/copilot/run-shell.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/cursor/after-edit-relative.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/cursor/after-edit-relative.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/cursor/after-edit.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/cursor/after-edit.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/cursor/hooks-with-existing.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/cursor/hooks-with-existing.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/cursor/session-start.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/cursor/session-start.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/devin/apply-patch.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/devin/apply-patch.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/devin/edit.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/devin/edit.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/devin/exec.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/devin/exec.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/devin/hooks-with-existing.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/devin/hooks-with-existing.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/devin/write.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/devin/write.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/gemini/replace.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/gemini/replace.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/gemini/run-shell.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/gemini/run-shell.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/gemini/settings-with-existing.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/gemini/settings-with-existing.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-hooks/gemini/write-file.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-hooks/gemini/write-file.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-instruction-audit-02d/.offing.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-instruction-audit-02d/.offing.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-leaderboard/expected.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-leaderboard/expected.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-leaderboard/recorded/plain/node-dates-format/1/meta.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-leaderboard/recorded/plain/node-dates-format/1/meta.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-leaderboard/recorded/plain/node-dates-format/1/result.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-leaderboard/recorded/plain/node-dates-format/1/result.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-leaderboard/recorded/plan.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-leaderboard/recorded/plan.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-leaderboard/recordings/plain/node-dates-format/1.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-leaderboard/recordings/plain/node-dates-format/1.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-review/provider-replays.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-review/provider-replays.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/agent-session-report-05a/events.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/agent-session-report-05a/events.json"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/android/malformed/libs.versions.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/android/malformed/libs.versions.toml"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/android/negative/libs.versions.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/android/negative/libs.versions.toml"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/android/positive/libs.versions.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/android/positive/libs.versions.toml"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/android/zero/libs.versions.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/android/zero/libs.versions.toml"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/angular/positive/v18/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/angular/positive/v18/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/angular/positive/v18/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/angular/positive/v18/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/angular/positive/v19/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/angular/positive/v19/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/angular/positive/v19/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/angular/positive/v19/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/angular/positive/v20/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/angular/positive/v20/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/angular/positive/v20/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/angular/positive/v20/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/angular/positive/v21/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/angular/positive/v21/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/angular/positive/v21/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/angular/positive/v21/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/angular/positive/v22/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/angular/positive/v22/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/angular/positive/v22/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/angular/positive/v22/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/angular/zero/no-angular/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/angular/zero/no-angular/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/attestation/bom.cdx.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/attestation/bom.cdx.json"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/attestation/osv-scanner.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/attestation/osv-scanner.toml"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/autopilot-evals/recorded/results.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/autopilot-evals/recorded/results.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/autopilot-evals/results.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/autopilot-evals/results.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/baselines/v0.1.0.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/baselines/v0.1.0.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/browser-extensions/malformed/manifest.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/browser-extensions/malformed/manifest.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/browser-extensions/mv2/manifest.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/browser-extensions/mv2/manifest.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/browser-extensions/mv3-keys/manifest.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/browser-extensions/mv3-keys/manifest.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/browser-extensions/zero/manifest.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/browser-extensions/zero/manifest.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/campaign-20/campaign.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/campaign-20/campaign.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/campaign-20/evidence.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/campaign-20/evidence.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/campaign-20/fleet.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/campaign-20/fleet.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/campaign-20/plan.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/campaign-20/plan.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/campaign-20/sha256.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/campaign-20/sha256.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/campaign-20/state.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/campaign-20/state.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/campaign-board/synthetic-state.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/campaign-board/synthetic-state.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/ci-policy-replay-10a/acceptance.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/ci-policy-replay-10a/acceptance.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/cle-ingest/packages/current-widget/cle.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/cle-ingest/packages/current-widget/cle.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/cle-ingest/packages/current-widget/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/cle-ingest/packages/current-widget/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/cle-ingest/packages/legacy-widget/cle.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/cle-ingest/packages/legacy-widget/cle.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/cle-ingest/packages/legacy-widget/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/cle-ingest/packages/legacy-widget/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/action-runtime/action-anchor-refusal/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/action-runtime/action-anchor-refusal/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/action-runtime/idempotency/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/action-runtime/idempotency/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/codemods/idempotency/after/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/codemods/idempotency/after/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/codemods/idempotency/before/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/codemods/idempotency/before/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/codemods/idempotency/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/codemods/idempotency/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/codemods/replacements/after/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/codemods/replacements/after/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/codemods/replacements/before/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/codemods/replacements/before/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/codemods/replacements/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/codemods/replacements/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/codemods/syntax/after/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/codemods/syntax/after/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/codemods/syntax/before/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/codemods/syntax/before/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/codemods/syntax/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/codemods/syntax/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/dockerfile-legacy/idempotency/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/dockerfile-legacy/idempotency/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/dockerfile-legacy/syntax/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/dockerfile-legacy/syntax/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/dockerfile/idempotency/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/dockerfile/idempotency/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/github-actions-uses/idempotency/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/github-actions-uses/idempotency/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/github-actions-uses/public-runtime-matrix/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/github-actions-uses/public-runtime-matrix/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/github-actions-uses/runtime-matrix-refusals/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/github-actions-uses/runtime-matrix-refusals/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/go-mod/idempotency/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/go-mod/idempotency/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/java/idempotency/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/java/idempotency/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/javax-jakarta/idempotency/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/javax-jakarta/idempotency/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/javax-jakarta/spring-boot-3/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/javax-jakarta/spring-boot-3/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/kubernetes-ingress-v1/idempotency/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/kubernetes-ingress-v1/idempotency/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/kubernetes-ingress-v1/syntax/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/kubernetes-ingress-v1/syntax/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/kubernetes/api-manual-cases/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/kubernetes/api-manual-cases/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/kubernetes/helm-pdb/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/kubernetes/helm-pdb/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/kubernetes/idempotency/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/kubernetes/idempotency/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/kubernetes/public-api-migrations/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/kubernetes/public-api-migrations/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/kubernetes/syntax/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/kubernetes/syntax/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/node-buffer/idempotency/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/node-buffer/idempotency/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/node-buffer/refusals/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/node-buffer/refusals/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/node-buffer/syntax/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/node-buffer/syntax/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/node-renames/idempotency/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/node-renames/idempotency/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/node-renames/refusals/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/node-renames/refusals/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/node-renames/syntax/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/node-renames/syntax/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/node-util-is/idempotency/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/node-util-is/idempotency/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/node-util-is/refusals/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/node-util-is/refusals/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/node-util-is/syntax/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/node-util-is/syntax/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/php-8/idempotency/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/php-8/idempotency/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/php-8/removals/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/php-8/removals/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-imp/cache-from-source/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-imp/cache-from-source/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-imp/get-magic/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-imp/get-magic/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-imp/get-tag/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-imp/get-tag/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-imp/idempotency/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-imp/idempotency/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-imp/mixed/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-imp/mixed/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-imp/new-module/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-imp/new-module/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-imp/refuse-aliased-import/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-imp/refuse-aliased-import/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-imp/refuse-from-import/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-imp/refuse-from-import/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-imp/refuse-functions/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-imp/refuse-functions/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-imp/refuse-keywords/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-imp/refuse-keywords/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-imp/refuse-multiple-import/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-imp/refuse-multiple-import/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-imp/refuse-rebinding/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-imp/refuse-rebinding/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-imp/reload/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-imp/reload/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-imp/source-from-cache/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-imp/source-from-cache/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-renames/idempotency/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-renames/idempotency/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-renames/mixed/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-renames/mixed/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-renames/module-renames/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-renames/module-renames/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-renames/refuse-assert-dict-contains-subset/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-renames/refuse-assert-dict-contains-subset/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-renames/refuse-local-binding/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-renames/refuse-local-binding/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-renames/refuse-non-testcase/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-renames/refuse-non-testcase/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-renames/refuse-not-unittest/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-renames/refuse-not-unittest/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-renames/testcase-aliases/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-renames/testcase-aliases/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-utcnow/alias-utcfromtimestamp/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-utcnow/alias-utcfromtimestamp/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-utcnow/alias-utcnow/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-utcnow/alias-utcnow/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-utcnow/from-import-utcfromtimestamp/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-utcnow/from-import-utcfromtimestamp/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-utcnow/from-import-utcnow/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-utcnow/from-import-utcnow/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-utcnow/idempotency/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-utcnow/idempotency/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-utcnow/mixed/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-utcnow/mixed/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-utcnow/module-utcfromtimestamp/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-utcnow/module-utcfromtimestamp/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-utcnow/module-utcnow/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-utcnow/module-utcnow/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-utcnow/refuse-aliased-import/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-utcnow/refuse-aliased-import/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-utcnow/refuse-ambiguous/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-utcnow/refuse-ambiguous/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-utcnow/refuse-arguments/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-utcnow/refuse-arguments/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-utcnow/refuse-multiline-import/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-utcnow/refuse-multiline-import/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-utcnow/refuse-parenthesized-import/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-utcnow/refuse-parenthesized-import/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-utcnow/refuse-rebinding/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-utcnow/refuse-rebinding/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-utcnow/refuse-star-import/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-utcnow/refuse-star-import/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-utcnow/refuse-timezone-conflict/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-utcnow/refuse-timezone-conflict/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python-utcnow/timezone-imported/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python-utcnow/timezone-imported/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python/compound-ini-refusal/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python/compound-ini-refusal/expect.json"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/codemods/python/idempotency/after/pyproject.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/codemods/python/idempotency/after/pyproject.toml.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/codemods/python/idempotency/before/pyproject.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/codemods/python/idempotency/before/pyproject.toml.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python/idempotency/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python/idempotency/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python/notebook-kernel/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python/notebook-kernel/expect.json"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/codemods/python/public-packaging-config/after/pyproject.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/codemods/python/public-packaging-config/after/pyproject.toml.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/codemods/python/public-packaging-config/before/pyproject.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/codemods/python/public-packaging-config/before/pyproject.toml.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/python/public-packaging-config/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/python/public-packaging-config/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/runtime-pins/idempotency/after/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/runtime-pins/idempotency/after/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/runtime-pins/idempotency/before/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/runtime-pins/idempotency/before/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/runtime-pins/idempotency/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/runtime-pins/idempotency/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/runtime-pins/public-toolchain-refusals/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/runtime-pins/public-toolchain-refusals/expect.json"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/codemods/runtime-pins/public-toolchain/after/mise.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/codemods/runtime-pins/public-toolchain/after/mise.toml"
+    }
+  },
+  {
+    "id": "mise:tests/fixtures/codemods/runtime-pins/public-toolchain/after/mise.toml",
+    "input": {
+      "op": "mise",
+      "path": "tests/fixtures/codemods/runtime-pins/public-toolchain/after/mise.toml"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/runtime-pins/public-toolchain/after/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/runtime-pins/public-toolchain/after/package.json.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/codemods/runtime-pins/public-toolchain/before/mise.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/codemods/runtime-pins/public-toolchain/before/mise.toml"
+    }
+  },
+  {
+    "id": "mise:tests/fixtures/codemods/runtime-pins/public-toolchain/before/mise.toml",
+    "input": {
+      "op": "mise",
+      "path": "tests/fixtures/codemods/runtime-pins/public-toolchain/before/mise.toml"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/runtime-pins/public-toolchain/before/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/runtime-pins/public-toolchain/before/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/runtime-pins/public-toolchain/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/runtime-pins/public-toolchain/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/terraform-legacy/idempotency/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/terraform-legacy/idempotency/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/terraform-legacy/syntax/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/terraform-legacy/syntax/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/workflow-commands/idempotency/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/workflow-commands/idempotency/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/codemods/workflow-commands/syntax/expect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/codemods/workflow-commands/syntax/expect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/config-validate/invalid.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/config-validate/invalid.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/config-validate/valid.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/config-validate/valid.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/container/positive/.devcontainer/devcontainer.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/container/positive/.devcontainer/devcontainer.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/cpp/malformed/vcpkg.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/cpp/malformed/vcpkg.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/cpp/negative/vcpkg.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/cpp/negative/vcpkg.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/cpp/positive/vcpkg.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/cpp/positive/vcpkg.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/cpp/zero/vcpkg.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/cpp/zero/vcpkg.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/cyclonedx/bom-1.5.schema.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/cyclonedx/bom-1.5.schema.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/cyclonedx/bom-1.6.schema.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/cyclonedx/bom-1.6.schema.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/cyclonedx/input.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/cyclonedx/input.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/cyclonedx/jsf-0.82.schema.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/cyclonedx/jsf-0.82.schema.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/cyclonedx/spdx.schema.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/cyclonedx/spdx.schema.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/cyclonedx/vex-findings.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/cyclonedx/vex-findings.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/dart/malformed/.fvm/fvm_config.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/dart/malformed/.fvm/fvm_config.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/dart/negative/.fvm/fvm_config.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/dart/negative/.fvm/fvm_config.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/dart/positive/.fvm/fvm_config.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/dart/positive/.fvm/fvm_config.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/dart/zero/.fvm/fvm_config.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/dart/zero/.fvm/fvm_config.json"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/deno/bun-1/bunfig.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/deno/bun-1/bunfig.toml"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/deno/deno-1/deno.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/deno/deno-1/deno.json"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/deno/malformed/bunfig.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/deno/malformed/bunfig.toml"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/deno/malformed/deno.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/deno/malformed/deno.json"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/deno/negative/bunfig.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/deno/negative/bunfig.toml"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/deno/negative/deno.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/deno/negative/deno.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/deno/zero/deno.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/deno/zero/deno.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/differential/excalidraw.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/differential/excalidraw.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/differential/homepage.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/differential/homepage.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/differential/mealie.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/differential/mealie.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/differential/outline.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/differential/outline.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/differential/umami.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/differential/umami.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/dotnet/malformed/global.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/dotnet/malformed/global.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/dotnet/malformed/packages.lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/dotnet/malformed/packages.lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/dotnet/negative/global.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/dotnet/negative/global.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/dotnet/negative/packages.lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/dotnet/negative/packages.lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/dotnet/positive/global.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/dotnet/positive/global.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/dotnet/positive/lock/packages.lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/dotnet/positive/lock/packages.lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/dotnet/zero/global.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/dotnet/zero/global.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/drift-golden/examples.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/drift-golden/examples.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/drift/dotnet/align/global.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/drift/dotnet/align/global.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/drift/dotnet/consistent/global.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/drift/dotnet/consistent/global.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/drift/dotnet/drifted/global.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/drift/dotnet/drifted/global.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/drift/nodejs/align/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/drift/nodejs/align/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/drift/nodejs/consistent/.devcontainer/devcontainer.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/drift/nodejs/consistent/.devcontainer/devcontainer.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/drift/nodejs/consistent/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/drift/nodejs/consistent/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/drift/nodejs/drifted/.devcontainer/devcontainer.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/drift/nodejs/drifted/.devcontainer/devcontainer.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/drift/nodejs/drifted/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/drift/nodejs/drifted/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/drift/nodejs/floor-conflict/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/drift/nodejs/floor-conflict/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/drift/nodejs/unresolved/.devcontainer/devcontainer.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/drift/nodejs/unresolved/.devcontainer/devcontainer.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/drift/nodejs/unresolved/.devcontainer/optional/devcontainer.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/drift/nodejs/unresolved/.devcontainer/optional/devcontainer.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/drift/nodejs/unresolved/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/drift/nodejs/unresolved/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/drift/php/align/composer.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/drift/php/align/composer.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/drift/php/consistent/composer.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/drift/php/consistent/composer.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/drift/php/drifted/composer.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/drift/php/drifted/composer.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/drift/php/floor-conflict/composer.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/drift/php/floor-conflict/composer.json.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/drift/python/align/pyproject.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/drift/python/align/pyproject.toml.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/drift/python/consistent/pyproject.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/drift/python/consistent/pyproject.toml.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/drift/python/drifted/pyproject.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/drift/python/drifted/pyproject.toml.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/drift/rust/consistent/Cargo.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/drift/rust/consistent/Cargo.toml.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/drift/rust/consistent/rust-toolchain.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/drift/rust/consistent/rust-toolchain.toml"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/drift/rust/drifted/Cargo.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/drift/rust/drifted/Cargo.toml.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/drift/rust/drifted/rust-toolchain.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/drift/rust/drifted/rust-toolchain.toml"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/drift/rust/floor-conflict/Cargo.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/drift/rust/floor-conflict/Cargo.toml.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/drift/rust/unresolved/rust-toolchain.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/drift/rust/unresolved/rust-toolchain.toml"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/drupal/positive/composer.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/drupal/positive/composer.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/drupal/zero/composer.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/drupal/zero/composer.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/fix-evals/flaky/.offing.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/fix-evals/flaky/.offing.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/fix-evals/flaky/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/fix-evals/flaky/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/fix-evals/flaky/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/fix-evals/flaky/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/fix-evals/green/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/fix-evals/green/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/fix-evals/green/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/fix-evals/green/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/fix-evals/kubernetes/schemas/configmap-v1.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/fix-evals/kubernetes/schemas/configmap-v1.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/fix-evals/red/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/fix-evals/red/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/fix-evals/red/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/fix-evals/red/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/fix-evals/review-baseline.report.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/fix-evals/review-baseline.report.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/fleet/github-repositories.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/fleet/github-repositories.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/fleet/gitlab-projects.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/fleet/gitlab-projects.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/forecast-link/github.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/forecast-link/github.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/forecast-link/http-replies.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/forecast-link/http-replies.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/forecast-link/parity-pins.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/forecast-link/parity-pins.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/forecast-link/parity-regressions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/forecast-link/parity-regressions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/forecast-web/package-lock-v2.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/forecast-web/package-lock-v2.json"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/forecast-web/pyproject.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/forecast-web/pyproject.toml.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/fuzz/npm/bun.lock.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/fuzz/npm/bun.lock.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/fuzz/npm/npm-shrinkwrap.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/fuzz/npm/npm-shrinkwrap.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/fuzz/npm/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/fuzz/npm/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/fuzz/python/pyproject.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/fuzz/python/pyproject.toml.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/gradle/repos/02-spring-boot-kotlin-catalog/gradle/libs.versions.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/gradle/repos/02-spring-boot-kotlin-catalog/gradle/libs.versions.toml"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/gradle/repos/03-android-compose-kotlin/gradle/libs.versions.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/gradle/repos/03-android-compose-kotlin/gradle/libs.versions.toml"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/gradle/repos/05-mise-and-tool-versions/mise.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/gradle/repos/05-mise-and-tool-versions/mise.toml"
+    }
+  },
+  {
+    "id": "mise:tests/fixtures/gradle/repos/05-mise-and-tool-versions/mise.toml",
+    "input": {
+      "op": "mise",
+      "path": "tests/fixtures/gradle/repos/05-mise-and-tool-versions/mise.toml"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/gradle/repos/06-lts-control-catalog/gradle/libs.versions.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/gradle/repos/06-lts-control-catalog/gradle/libs.versions.toml"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/gradle/repos/07-multiline-subtable-catalog/gradle/libs.versions.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/gradle/repos/07-multiline-subtable-catalog/gradle/libs.versions.toml"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/gradle/repos/10-android-billing-and-agp-catalog/gradle/libs.versions.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/gradle/repos/10-android-billing-and-agp-catalog/gradle/libs.versions.toml"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/hook-payloads/claude-code.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/hook-payloads/claude-code.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/hook-payloads/codex.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/hook-payloads/codex.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/hook-payloads/cursor.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/hook-payloads/cursor.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/aws-eks/describe-all.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/aws-eks/describe-all.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/aws-eks/describe-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/aws-eks/describe-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/aws-eks/describe-nodegroup.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/aws-eks/describe-nodegroup.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/aws-eks/nodegroup-other-ami.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/aws-eks/nodegroup-other-ami.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/aws-eks/nodegroup-self-managed.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/aws-eks/nodegroup-self-managed.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/aws-eks/rejects/array-of-strings.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/aws-eks/rejects/array-of-strings.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/aws-eks/rejects/cluster-no-name.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/aws-eks/rejects/cluster-no-name.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/aws-eks/rejects/cluster-no-version.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/aws-eks/rejects/cluster-no-version.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/aws-eks/rejects/cluster-suffixed-version.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/aws-eks/rejects/cluster-suffixed-version.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/aws-eks/rejects/cluster-version-not-text.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/aws-eks/rejects/cluster-version-not-text.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/aws-eks/rejects/describe-cluster-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/aws-eks/rejects/describe-cluster-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/aws-eks/rejects/empty-array.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/aws-eks/rejects/empty-array.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/aws-eks/rejects/list-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/aws-eks/rejects/list-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/aws-eks/rejects/list-nodegroups.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/aws-eks/rejects/list-nodegroups.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/aws-eks/rejects/nodegroup-no-version.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/aws-eks/rejects/nodegroup-no-version.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/aws-eks/rejects/wrapper-not-an-object.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/aws-eks/rejects/wrapper-not-an-object.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/aws-lambda/deprecated.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/aws-lambda/deprecated.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/aws-lambda/image.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/aws-lambda/image.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/aws-lambda/pages.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/aws-lambda/pages.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/aws-lambda/scheduled.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/aws-lambda/scheduled.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/aws-lambda/supported.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/aws-lambda/supported.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/aws-rds/describe-cache-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/aws-rds/describe-cache-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/aws-rds/describe-db-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/aws-rds/describe-db-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/aws-rds/describe-db-instances.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/aws-rds/describe-db-instances.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/azure/aks.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/azure/aks.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/azure/functionapps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/azure/functionapps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/azure/webapps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/azure/webapps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/docker/compose-array.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/docker/compose-array.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/docker/compose-ps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/docker/compose-ps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/docker/id-only.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/docker/id-only.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/docker/inspect.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/docker/inspect.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/gcp/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/gcp/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/gcp/cloud-run-services.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/gcp/cloud-run-services.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/gcp/functions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/gcp/functions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/gcp/gke-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/gcp/gke-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/k8s-cluster/nodes.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/k8s-cluster/nodes.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/k8s-cluster/version.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/k8s-cluster/version.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/k8s-workloads/empty-list.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/k8s-workloads/empty-list.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/k8s-workloads/nodes.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/k8s-workloads/nodes.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/k8s-workloads/single-pod.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/k8s-workloads/single-pod.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/k8s-workloads/workloads.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/k8s-workloads/workloads.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/os-release/rejects/export.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/os-release/rejects/export.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/terraform-state/show.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/terraform-state/show.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/inventory/terraform-state/state-v4.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/inventory/terraform-state/state-v4.json"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/java/positive/gradle-catalog/gradle/libs.versions.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/java/positive/gradle-catalog/gradle/libs.versions.toml"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.amazon-eks.1-30-and-older/clean/describe-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.amazon-eks.1-30-and-older/clean/describe-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.amazon-eks.1-30-and-older/match/describe-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.amazon-eks.1-30-and-older/match/describe-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.amazon-eks.1-31/clean/describe-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.amazon-eks.1-31/clean/describe-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.amazon-eks.1-31/match/describe-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.amazon-eks.1-31/match/describe-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.amazon-eks.1-32/clean/describe-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.amazon-eks.1-32/clean/describe-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.amazon-eks.1-32/match/describe-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.amazon-eks.1-32/match/describe-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.amazon-eks.1-33/clean/describe-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.amazon-eks.1-33/clean/describe-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.amazon-eks.1-33/match/describe-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.amazon-eks.1-33/match/describe-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.amazon-eks.1-34/clean/describe-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.amazon-eks.1-34/clean/describe-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.amazon-eks.1-34/match/describe-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.amazon-eks.1-34/match/describe-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.amazon-eks.1-35/clean/describe-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.amazon-eks.1-35/clean/describe-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.amazon-eks.1-35/match/describe-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.amazon-eks.1-35/match/describe-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.amazon-eks.1-36/clean/describe-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.amazon-eks.1-36/clean/describe-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.amazon-eks.1-36/match/describe-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.amazon-eks.1-36/match/describe-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.azure-aks.1-28-and-older/clean/aks-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.azure-aks.1-28-and-older/clean/aks-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.azure-aks.1-28-and-older/match/aks-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.azure-aks.1-28-and-older/match/aks-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.azure-aks.1-29/clean/aks-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.azure-aks.1-29/clean/aks-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.azure-aks.1-29/match/aks-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.azure-aks.1-29/match/aks-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.azure-aks.1-30/clean/aks-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.azure-aks.1-30/clean/aks-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.azure-aks.1-30/match/aks-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.azure-aks.1-30/match/aks-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.azure-aks.1-31/clean/aks-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.azure-aks.1-31/clean/aks-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.azure-aks.1-31/match/aks-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.azure-aks.1-31/match/aks-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.azure-aks.1-32/clean/aks-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.azure-aks.1-32/clean/aks-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.azure-aks.1-32/match/aks-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.azure-aks.1-32/match/aks-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.azure-aks.1-33/clean/aks-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.azure-aks.1-33/clean/aks-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.azure-aks.1-33/match/aks-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.azure-aks.1-33/match/aks-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.azure-aks.1-34/clean/aks-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.azure-aks.1-34/clean/aks-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.azure-aks.1-34/match/aks-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.azure-aks.1-34/match/aks-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.google-gke.1.29-and-older/clean/gke-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.google-gke.1.29-and-older/clean/gke-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.google-gke.1.29-and-older/match/gke-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.google-gke.1.29-and-older/match/gke-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.google-gke.1.30/clean/gke-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.google-gke.1.30/clean/gke-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.google-gke.1.30/match/gke-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.google-gke.1.30/match/gke-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.google-gke.1.31/clean/gke-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.google-gke.1.31/clean/gke-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.google-gke.1.31/match/gke-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.google-gke.1.31/match/gke-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.google-gke.1.32/clean/gke-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.google-gke.1.32/clean/gke-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.google-gke.1.32/match/gke-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.google-gke.1.32/match/gke-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.google-gke.1.33/clean/gke-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.google-gke.1.33/clean/gke-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.google-gke.1.33/match/gke-clusters.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.google-gke.1.33/match/gke-clusters.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.release.1.28-and-older/clean/k8s-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.release.1.28-and-older/clean/k8s-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.release.1.28-and-older/match/k8s-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.release.1.28-and-older/match/k8s-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.release.end-of-life-1.29/clean/k8s-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.release.end-of-life-1.29/clean/k8s-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.release.end-of-life-1.29/match/k8s-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.release.end-of-life-1.29/match/k8s-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.release.end-of-life-1.30/clean/k8s-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.release.end-of-life-1.30/clean/k8s-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.release.end-of-life-1.30/match/k8s-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.release.end-of-life-1.30/match/k8s-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.release.end-of-life-1.31/clean/k8s-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.release.end-of-life-1.31/clean/k8s-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.release.end-of-life-1.31/match/k8s-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.release.end-of-life-1.31/match/k8s-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.release.end-of-life-1.32/clean/k8s-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.release.end-of-life-1.32/clean/k8s-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.release.end-of-life-1.32/match/k8s-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.release.end-of-life-1.32/match/k8s-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.release.end-of-life-1.33/clean/k8s-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.release.end-of-life-1.33/clean/k8s-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.release.end-of-life-1.33/match/k8s-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.release.end-of-life-1.33/match/k8s-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.release.end-of-life-1.34/clean/k8s-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.release.end-of-life-1.34/clean/k8s-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.release.end-of-life-1.34/match/k8s-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.release.end-of-life-1.34/match/k8s-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.release.end-of-life-1.35/clean/k8s-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.release.end-of-life-1.35/clean/k8s-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.release.end-of-life-1.35/match/k8s-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.release.end-of-life-1.35/match/k8s-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.release.end-of-life-1.36/clean/k8s-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.release.end-of-life-1.36/clean/k8s-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/kubernetes.release.end-of-life-1.36/match/k8s-cluster.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/kubernetes.release.end-of-life-1.36/match/k8s-cluster.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/launch-readiness/docs-workflows.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/launch-readiness/docs-workflows.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/lineage/.devcontainer/devcontainer.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/lineage/.devcontainer/devcontainer.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/mcp-tool-schemas.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/mcp-tool-schemas.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/mcp/agent_guard.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/mcp/agent_guard.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/mcp/campaign_status.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/mcp/campaign_status.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/mcp/check_snippet.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/mcp/check_snippet.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/mcp/check_upgrade.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/mcp/check_upgrade.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/mcp/create_migration_context.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/mcp/create_migration_context.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/mcp/explain_deprecation.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/mcp/explain_deprecation.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/mcp/forecast_repository.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/mcp/forecast_repository.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/mcp/image_lineage.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/mcp/image_lineage.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/mcp/list_deprecations.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/mcp/list_deprecations.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/mcp/plan_migrations.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/mcp/plan_migrations.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/mcp/production_drift.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/mcp/production_drift.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/mcp/repository/composer.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/mcp/repository/composer.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/mcp/repository/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/mcp/repository/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/mcp/repository/sbom.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/mcp/repository/sbom.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/mcp/scan_repository.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/mcp/scan_repository.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/mcp/scan_sbom.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/mcp/scan_sbom.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/mcp/simulate_upgrade.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/mcp/simulate_upgrade.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/mcp/stack_context.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/mcp/stack_context.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/mcp/verify_migration.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/mcp/verify_migration.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/merge-result-review/expected.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/merge-result-review/expected.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/migration-evidence-review/expected.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/migration-evidence-review/expected.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/mining-evidence.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/mining-evidence.json"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/monorepo/cargo/Cargo.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/monorepo/cargo/Cargo.toml.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/monorepo/cargo/crates/app/Cargo.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/monorepo/cargo/crates/app/Cargo.toml.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/monorepo/cargo/crates/core/Cargo.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/monorepo/cargo/crates/core/Cargo.toml.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/monorepo/cargo/crates/ui/Cargo.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/monorepo/cargo/crates/ui/Cargo.toml.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/monorepo/npm/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/monorepo/npm/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/monorepo/npm/packages/app/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/monorepo/npm/packages/app/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/monorepo/npm/packages/core/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/monorepo/npm/packages/core/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/monorepo/npm/packages/other/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/monorepo/npm/packages/other/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/monorepo/npm/packages/ui/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/monorepo/npm/packages/ui/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/monorepo/nx/nx.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/monorepo/nx/nx.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/monorepo/nx/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/monorepo/nx/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/monorepo/nx/packages/app/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/monorepo/nx/packages/app/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/monorepo/nx/packages/core/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/monorepo/nx/packages/core/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/monorepo/nx/packages/other/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/monorepo/nx/packages/other/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/monorepo/nx/packages/ui/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/monorepo/nx/packages/ui/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/monorepo/nx/packages/ui/project.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/monorepo/nx/packages/ui/project.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/monorepo/turbo/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/monorepo/turbo/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/monorepo/turbo/packages/app/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/monorepo/turbo/packages/app/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/monorepo/turbo/packages/core/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/monorepo/turbo/packages/core/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/monorepo/turbo/packages/other/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/monorepo/turbo/packages/other/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/monorepo/turbo/packages/ui/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/monorepo/turbo/packages/ui/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/monorepo/turbo/turbo.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/monorepo/turbo/turbo.json"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/monorepo/uv/packages/app/pyproject.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/monorepo/uv/packages/app/pyproject.toml.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/monorepo/uv/packages/core/pyproject.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/monorepo/uv/packages/core/pyproject.toml.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/monorepo/uv/packages/ui/pyproject.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/monorepo/uv/packages/ui/pyproject.toml.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/monorepo/uv/pyproject.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/monorepo/uv/pyproject.toml.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/more-languages/positive/Manifest.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/more-languages/positive/Manifest.toml"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/more-languages/positive/Project.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/more-languages/positive/Project.toml"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/more-languages/zero/Manifest.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/more-languages/zero/Manifest.toml"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/more-languages/zero/Project.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/more-languages/zero/Project.toml"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/nextjs/malformed/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/nextjs/malformed/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/nextjs/negative/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/nextjs/negative/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/nextjs/negative/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/nextjs/negative/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/nextjs/positive/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/nextjs/positive/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/nextjs/positive/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/nextjs/positive/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/nextjs/zero/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/nextjs/zero/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/nextjs/zero/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/nextjs/zero/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/nodejs/engines/negative/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/nodejs/engines/negative/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/nodejs/engines/negative/packages/range/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/nodejs/engines/negative/packages/range/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/nodejs/engines/negative/packages/supported/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/nodejs/engines/negative/packages/supported/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/nodejs/engines/positive/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/nodejs/engines/positive/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/npm/bun-package-manager/clean/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/npm/bun-package-manager/clean/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/npm/bun-package-manager/match/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/npm/bun-package-manager/match/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/npm/node-sass-deprecated/negative/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/npm/node-sass-deprecated/negative/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/npm/node-sass-deprecated/negative/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/npm/node-sass-deprecated/negative/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/npm/node-sass-deprecated/positive/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/npm/node-sass-deprecated/positive/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/npm/node-sass-deprecated/positive/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/npm/node-sass-deprecated/positive/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/npm/types-stubs/negative/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/npm/types-stubs/negative/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/npm/types-stubs/negative/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/npm/types-stubs/negative/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/npm/types-stubs/positive/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/npm/types-stubs/positive/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/npm/types-stubs/positive/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/npm/types-stubs/positive/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/php/malformed/composer.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/php/malformed/composer.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/php/negative/composer.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/php/negative/composer.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/php/positive/composer.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/php/positive/composer.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/php/usage-dynamic/composer.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/php/usage-dynamic/composer.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/php/zero/composer.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/php/zero/composer.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/plan/monorepo/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/plan/monorepo/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/plan/monorepo/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/plan/monorepo/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/plan/monorepo/packages/api/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/plan/monorepo/packages/api/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/plan/monorepo/packages/web/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/plan/monorepo/packages/web/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/plan/monorepo/packages/worker/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/plan/monorepo/packages/worker/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/plan/monorepo/services/billing/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/plan/monorepo/services/billing/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/plan/monorepo/services/billing/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/plan/monorepo/services/billing/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/pluto/FairwindsOps__pluto.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/pluto/FairwindsOps__pluto.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/pluto/doitintl__kube-no-trouble.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/pluto/doitintl__kube-no-trouble.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/pluto/hasura__skor.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/pluto/hasura__skor.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/pluto/kelseyhightower__ingress-with-static-ip.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/pluto/kelseyhightower__ingress-with-static-ip.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/pluto/kelseyhightower__kubernetes-cluster-federation.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/pluto/kelseyhightower__kubernetes-cluster-federation.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/pluto/knrt10__kubernetes-basicLearning.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/pluto/knrt10__kubernetes-basicLearning.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/pluto/kubernetes__examples.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/pluto/kubernetes__examples.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/pluto/luksa__kubernetes-in-action.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/pluto/luksa__kubernetes-in-action.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/pluto/lusyoe__springboot-k8s-example.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/pluto/lusyoe__springboot-k8s-example.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/pluto/motiv-labs__janus.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/pluto/motiv-labs__janus.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/pluto/ossf__package-analysis.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/pluto/ossf__package-analysis.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/pluto/unixhot__salt-kubebin.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/pluto/unixhot__salt-kubebin.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/prod-drift/eks/inventory.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/prod-drift/eks/inventory.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/prod-drift/k8s/inventory.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/prod-drift/k8s/inventory.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/prod-drift/lambda/inventory.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/prod-drift/lambda/inventory.json"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/python.package.django-nose.maintenance-only/clean/pyproject.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/python.package.django-nose.maintenance-only/clean/pyproject.toml.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/python.package.django-nose.maintenance-only/match/pyproject.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/python.package.django-nose.maintenance-only/match/pyproject.toml.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/react-native/malformed/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/react-native/malformed/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/react-native/negative/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/react-native/negative/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/react-native/negative/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/react-native/negative/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/react-native/positive/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/react-native/positive/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/react-native/positive/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/react-native/positive/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/react-native/zero/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/react-native/zero/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/react-native/zero/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/react-native/zero/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/release-gate/blocked.cdx.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/release-gate/blocked.cdx.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/reporters-golden/slack-empty.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/reporters-golden/slack-empty.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/reporters-golden/slack-long.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/reporters-golden/slack-long.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/reporters-golden/slack-many.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/reporters-golden/slack-many.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/reporters-golden/slack-one-over.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/reporters-golden/slack-one-over.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/reporters-golden/slack-rich.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/reporters-golden/slack-rich.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/reporters-golden/slack-single.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/reporters-golden/slack-single.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/reporters-golden/teams-empty.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/reporters-golden/teams-empty.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/reporters-golden/teams-many.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/reporters-golden/teams-many.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/reporters-golden/teams-one-over.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/reporters-golden/teams-one-over.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/reporters-golden/teams-rich.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/reporters-golden/teams-rich.json"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/rust/malformed/Cargo.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/rust/malformed/Cargo.toml.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/rust/malformed/rust-toolchain.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/rust/malformed/rust-toolchain.toml"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/rust/negative/Cargo.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/rust/negative/Cargo.toml.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/rust/negative/rust-toolchain.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/rust/negative/rust-toolchain.toml"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/rust/positive/Cargo.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/rust/positive/Cargo.toml.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/rust/positive/rust-toolchain.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/rust/positive/rust-toolchain.toml"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/rust/positive/workspace/Cargo.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/rust/positive/workspace/Cargo.toml.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/rust/zero/Cargo.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/rust/zero/Cargo.toml.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/rust/zero/rust-toolchain.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/rust/zero/rust-toolchain.toml"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/sarif-scan.expected.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/sarif-scan.expected.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/sarif-scan.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/sarif-scan.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/scorecard/published-2026-11-01.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/scorecard/published-2026-11-01.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.dotnet-6-0/clean/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.dotnet-6-0/clean/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.dotnet-6-0/match/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.dotnet-6-0/match/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.dotnet-7-0/clean/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.dotnet-7-0/clean/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.dotnet-7-0/match/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.dotnet-7-0/match/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.dotnet-8-0/clean/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.dotnet-8-0/clean/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.dotnet-8-0/match/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.dotnet-8-0/match/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.dotnet-below-6-0/clean/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.dotnet-below-6-0/clean/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.dotnet-below-6-0/match/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.dotnet-below-6-0/match/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.dotnet-isolated-6-0/clean/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.dotnet-isolated-6-0/clean/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.dotnet-isolated-6-0/match/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.dotnet-isolated-6-0/match/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.dotnet-isolated-7-0/clean/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.dotnet-isolated-7-0/clean/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.dotnet-isolated-7-0/match/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.dotnet-isolated-7-0/match/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.java-7-and-older/clean/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.java-7-and-older/clean/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.java-7-and-older/match/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.java-7-and-older/match/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.node-18/clean/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.node-18/clean/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.node-18/match/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.node-18/match/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.node-20/clean/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.node-20/clean/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.node-20/match/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.node-20/match/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.node-22/clean/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.node-22/clean/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.node-22/match/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.node-22/match/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.node-below-18/clean/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.node-below-18/clean/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.node-below-18/match/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.node-below-18/match/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.php-8-0/clean/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.php-8-0/clean/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.php-8-0/match/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.php-8-0/match/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.php-8-1/clean/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.php-8-1/clean/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.php-8-1/match/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.php-8-1/match/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.php-below-8-0/clean/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.php-below-8-0/clean/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.php-below-8-0/match/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.php-below-8-0/match/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.python-3-10/clean/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.python-3-10/clean/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.python-3-10/match/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.python-3-10/match/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.python-below-3-10/clean/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.python-below-3-10/clean/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-app-service.python-below-3-10/match/web-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-app-service.python-below-3-10/match/web-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-functions.runtime-1-x/clean/function-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-functions.runtime-1-x/clean/function-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-functions.runtime-1-x/match/function-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-functions.runtime-1-x/match/function-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-functions.runtime-2-x-and-3-x/clean/function-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-functions.runtime-2-x-and-3-x/clean/function-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.azure-functions.runtime-2-x-and-3-x/match/function-apps.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.azure-functions.runtime-2-x-and-3-x/match/function-apps.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.go111/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.go111/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.go111/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.go111/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.go112/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.go112/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.go112/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.go112/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.go113/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.go113/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.go113/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.go113/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.go114/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.go114/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.go114/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.go114/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.go115/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.go115/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.go115/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.go115/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.go116/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.go116/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.go116/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.go116/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.go118/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.go118/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.go118/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.go118/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.go119/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.go119/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.go119/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.go119/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.go120/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.go120/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.go120/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.go120/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.go121/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.go121/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.go121/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.go121/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.go122/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.go122/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.go122/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.go122/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.go123/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.go123/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.go123/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.go123/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.java11/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.java11/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.java11/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.java11/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.java8/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.java8/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.java8/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.java8/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.nodejs10/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.nodejs10/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.nodejs10/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.nodejs10/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.nodejs12/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.nodejs12/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.nodejs12/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.nodejs12/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.nodejs14/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.nodejs14/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.nodejs14/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.nodejs14/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.nodejs16/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.nodejs16/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.nodejs16/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.nodejs16/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.nodejs18/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.nodejs18/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.nodejs18/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.nodejs18/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.nodejs20/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.nodejs20/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.nodejs20/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.nodejs20/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.nodejs8/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.nodejs8/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.nodejs8/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.nodejs8/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.php55/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.php55/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.php55/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.php55/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.php72/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.php72/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.php72/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.php72/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.php73/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.php73/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.php73/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.php73/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.php74/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.php74/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.php74/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.php74/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.php81/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.php81/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.php81/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.php81/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.python27/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.python27/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.python27/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.python27/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.python310/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.python310/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.python310/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.python310/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.python37/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.python37/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.python37/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.python37/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.python38/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.python38/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.python38/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.python38/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.python39/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.python39/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.python39/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.python39/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.ruby25/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.ruby25/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.ruby25/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.ruby25/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.ruby26/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.ruby26/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.ruby26/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.ruby26/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.ruby27/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.ruby27/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.ruby27/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.ruby27/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.ruby30/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.ruby30/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.ruby30/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.ruby30/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.ruby32/clean/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.ruby32/clean/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-appengine-runtime.ruby32/match/app-engine-versions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-appengine-runtime.ruby32/match/app-engine-versions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-cloud-functions.dotnet6/clean/functions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-cloud-functions.dotnet6/clean/functions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-cloud-functions.dotnet6/match/functions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-cloud-functions.dotnet6/match/functions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-cloud-functions.java11/clean/functions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-cloud-functions.java11/clean/functions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless.google-cloud-functions.java11/match/functions.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless.google-cloud-functions.java11/match/functions.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/serverless/formats/function.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/serverless/formats/function.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/sigstore/cosign_checksums.txt.sigstore.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/sigstore/cosign_checksums.txt.sigstore.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/site-urls.baseline.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/site-urls.baseline.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/smoke/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/smoke/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/spdx/input.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/spdx/input.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/spdx/spdx-schema.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/spdx/spdx-schema.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/terraform/plan_json/plan.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/terraform/plan_json/plan.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/test-runners/npm/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/test-runners/npm/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/test-runners/npm/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/test-runners/npm/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/test-runners/pnpm/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/test-runners/pnpm/package.json.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/test-runners/pytest/pyproject.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/test-runners/pytest/pyproject.toml.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/test-runners/yarn/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/test-runners/yarn/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/upgrade/composer-lock/blocked/composer.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/upgrade/composer-lock/blocked/composer.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/upgrade/composer-lock/manifest/composer.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/upgrade/composer-lock/manifest/composer.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/upgrade/composer-lock/ready/composer.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/upgrade/composer-lock/ready/composer.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/upgrade/node-apis/clean/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/upgrade/node-apis/clean/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/upgrade/node-apis/mixed/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/upgrade/node-apis/mixed/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/upgrade/npm-lock/shrinkwrap/npm-shrinkwrap.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/upgrade/npm-lock/shrinkwrap/npm-shrinkwrap.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/upgrade/npm-lock/v1/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/upgrade/npm-lock/v1/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/upgrade/npm-lock/v2/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/upgrade/npm-lock/v2/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/upgrade/npm-lock/v3/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/upgrade/npm-lock/v3/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/upgrade/poetry-lock/project-exclusion/pyproject.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/upgrade/poetry-lock/project-exclusion/pyproject.toml.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/upgrade/python-stdlib/pyproject.toml.fixture",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/upgrade/python-stdlib/pyproject.toml.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/upgrade/target-lifecycle/soon-ending/global.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/upgrade/target-lifecycle/soon-ending/global.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/validation/css-escape.package.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/validation/css-escape.package.json"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/version-files/consumer/mise.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/version-files/consumer/mise.toml"
+    }
+  },
+  {
+    "id": "mise:tests/fixtures/version-files/consumer/mise.toml",
+    "input": {
+      "op": "mise",
+      "path": "tests/fixtures/version-files/consumer/mise.toml"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/version-files/dev-engines/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/version-files/dev-engines/package.json.fixture"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/version-files/dot-mise/.mise.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/version-files/dot-mise/.mise.toml"
+    }
+  },
+  {
+    "id": "mise:tests/fixtures/version-files/dot-mise/.mise.toml",
+    "input": {
+      "op": "mise",
+      "path": "tests/fixtures/version-files/dot-mise/.mise.toml"
+    }
+  },
+  {
+    "id": "tomlLines:tests/fixtures/version-files/mise/mise.toml",
+    "input": {
+      "op": "tomlLines",
+      "path": "tests/fixtures/version-files/mise/mise.toml"
+    }
+  },
+  {
+    "id": "mise:tests/fixtures/version-files/mise/mise.toml",
+    "input": {
+      "op": "mise",
+      "path": "tests/fixtures/version-files/mise/mise.toml"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/vue/negative/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/vue/negative/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/vue/positive/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/vue/positive/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/vue/positive/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/vue/positive/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/vue/zero/package-lock.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/vue/zero/package-lock.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/vue/zero/package.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/vue/zero/package.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/wordpress/positive/composer.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/wordpress/positive/composer.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/wordpress/zero/composer.json.fixture",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/wordpress/zero/composer.json.fixture"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/xeol/excalidraw.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/xeol/excalidraw.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/xeol/homepage.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/xeol/homepage.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/xeol/mealie.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/xeol/mealie.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/xeol/outline.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/xeol/outline.json"
+    }
+  },
+  {
+    "id": "jsonc:tests/fixtures/xeol/umami.json",
+    "input": {
+      "op": "jsonc.hash",
+      "path": "tests/fixtures/xeol/umami.json"
+    }
+  }
+]

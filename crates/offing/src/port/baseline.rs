@@ -3,11 +3,11 @@
 use std::cmp::Ordering;
 use std::collections::HashMap;
 
+use crate::port::collation::locale_compare;
 use chrono::{DateTime, NaiveDate, SecondsFormat, Utc};
 use serde_json::{Map, Value};
 use sha2::{Digest, Sha256};
 use velella_ebb::registry::is_iso_date;
-use velella_ebb::validate::js::locale_compare;
 
 use crate::port::required::{CoreResult, JsError, js_number, js_string, js_trim, required};
 use crate::types::{Finding, ScanResult, SuppressionRef, SuppressionState};

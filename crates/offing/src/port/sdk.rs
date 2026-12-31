@@ -204,8 +204,29 @@ fn compat_error(message: impl Into<String>) -> JsError {
     JsError::new("DetectorCompatibilityError", message)
 }
 
-/// Checks a detector at definition time and returns it.
-pub fn define_detector(adapter: &Value) -> CoreResult<Value> {
+/// Checks a native detector at definition time and returns the same callable detector.
+pub fn define_detector<D: crate::types::Detector>(detector: D) -> CoreResult<D> {
+    let api_version = detector.api_version();
+    if api_version != DETECTOR_API_VERSION {
+        let missing = if api_version.is_empty() {
+            "missing".to_owned()
+        } else {
+            api_version.to_owned()
+        };
+        return Err(compat_error(format!(
+            "Unsupported detector API: {missing}; expected {DETECTOR_API_VERSION}."
+        )));
+    }
+    if detector.id().is_empty() || !valid_id(detector.id()) {
+        return Err(compat_error(
+            "Detector id must contain lowercase letters, numbers, and single hyphens.",
+        ));
+    }
+    Ok(detector)
+}
+
+/// JSON boundary used by the recording adapter; keeps the `$function` marker for `scan`.
+pub fn define_detector_value(adapter: &Value) -> CoreResult<Value> {
     assert_detector_compatible(adapter)?;
     Ok(adapter.clone())
 }
@@ -213,6 +234,7 @@ pub fn define_detector(adapter: &Value) -> CoreResult<Value> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::types::Detector;
     use serde_json::json;
 
     #[test]
@@ -291,5 +313,99 @@ mod tests {
         let mut callable = base;
         callable["scan"] = json!({"$function": true});
         assert!(assert_detector_compatible(&callable).is_ok());
+    }
+
+    struct TestDetector {
+        id: String,
+        api_version: String,
+        inputs: Option<crate::types::DetectorInputs>,
+        scans: std::sync::Arc<std::sync::atomic::AtomicUsize>,
+    }
+
+    impl crate::types::Detector for TestDetector {
+        fn id(&self) -> &str {
+            &self.id
+        }
+
+        fn api_version(&self) -> &str {
+            &self.api_version
+        }
+
+        fn inputs(&self) -> Option<&crate::types::DetectorInputs> {
+            self.inputs.as_ref()
+        }
+
+        fn scan(
+            &self,
+            _context: &crate::types::DetectorContext,
+        ) -> crate::StubResult<Vec<crate::types::DetectorFinding>> {
+            self.scans.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+            Ok(vec![
+                serde_json::from_value(json!({
+                    "id": "fixture:package.json:1",
+                    "ruleId": "fixture.rule",
+                    "title": "Fixture",
+                    "summary": "Fixture summary",
+                    "severity": "high",
+                    "location": {"path": "package.json", "line": 1},
+                    "sources": [{"title": "Source", "url": "https://example.com"}]
+                }))
+                .map_err(|_| crate::Unimplemented {
+                    module: "sdk",
+                    function: "test",
+                })?,
+            ])
+        }
+    }
+
+    #[test]
+    fn define_detector_validates_and_returns_the_same_callable_detector() {
+        let scans = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+        let inputs = crate::types::DetectorInputs {
+            file_names: Some(vec!["package.json".into()]),
+            extensions: None,
+            directories: None,
+            source_extensions: None,
+        };
+        let detector = TestDetector {
+            id: "test-detector".into(),
+            api_version: DETECTOR_API_VERSION.into(),
+            inputs: Some(inputs.clone()),
+            scans: std::sync::Arc::clone(&scans),
+        };
+        let defined = define_detector(detector).unwrap();
+        assert_eq!(defined.id(), "test-detector");
+        assert_eq!(defined.api_version(), DETECTOR_API_VERSION);
+        assert_eq!(defined.inputs(), Some(&inputs));
+        let findings = defined
+            .scan(&crate::types::DetectorContext {
+                root: "/repo".into(),
+                scanned_at: Some("2026-10-01T00:00:00.000Z".into()),
+            })
+            .unwrap();
+        assert_eq!(findings.len(), 1);
+        assert_eq!(findings[0].rule_id, "fixture.rule");
+        assert_eq!(scans.load(std::sync::atomic::Ordering::SeqCst), 1);
+
+        let bad_api = TestDetector {
+            id: "test-detector".into(),
+            api_version: "wrong".into(),
+            inputs: None,
+            scans: std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0)),
+        };
+        assert_eq!(
+            define_detector(bad_api).err().unwrap().message,
+            "Unsupported detector API: wrong; expected offing.detector.v1."
+        );
+        let bad_id = TestDetector {
+            id: "Bad".into(),
+            api_version: DETECTOR_API_VERSION.into(),
+            inputs: None,
+            scans: std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0)),
+        };
+        assert_eq!(
+            define_detector(bad_id).err().unwrap().message,
+            "Detector id must contain lowercase letters, numbers, and single hyphens."
+        );
     }
 }

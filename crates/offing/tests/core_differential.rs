@@ -174,10 +174,17 @@ fn adapter(input: &Value) -> Result<Outcome, String> {
             text(input, "prefix")?,
             text(input, "name")?,
         )),
-        "paths.relative" => result_value(paths::relative_posix(
-            text(input, "root")?,
-            text(input, "target")?,
-        )),
+        "paths.relative" => match input.get("cwd").and_then(Value::as_str) {
+            Some(cwd) => result_value(paths::relative_posix_with_cwd(
+                text(input, "root")?,
+                text(input, "target")?,
+                cwd,
+            )),
+            None => result_value(paths::relative_posix(
+                text(input, "root")?,
+                text(input, "target")?,
+            )),
+        },
         "jsonLines.read" => {
             let options = json!({"comments": input.get("comments").and_then(Value::as_bool).unwrap_or(false)});
             let node = detectors::json_lines::read_json_lines(text(input, "text")?, &options)
@@ -298,9 +305,22 @@ fn adapter(input: &Value) -> Result<Outcome, String> {
             "assert" => result_unit(sdk::assert_detector_compatible(
                 input.get("value").unwrap_or(&Value::Null),
             )),
-            _ => result_value(sdk::define_detector(
-                input.get("value").unwrap_or(&Value::Null),
-            )),
+            _ => {
+                let value = input.get("value").cloned().unwrap_or(Value::Null);
+                let defined = match sdk::define_detector_value(&value) {
+                    Ok(value) => value,
+                    Err(error) => return error_outcome(error),
+                };
+                if mode == "define" {
+                    value_outcome(json!({
+                        "apiVersion": defined.get("apiVersion").cloned().unwrap_or(Value::Null),
+                        "id": defined.get("id").cloned().unwrap_or(Value::Null),
+                        "scan": "function",
+                    }))
+                } else {
+                    value_outcome(defined)
+                }
+            }
         },
         "cachePaths" => {
             let outcome = match mode {
@@ -732,31 +752,33 @@ fn adapter(input: &Value) -> Result<Outcome, String> {
             }
         }
         "define" => {
-            let mut definition = input
-                .get("definition")
-                .cloned()
-                .unwrap_or_else(|| json!({}));
-            if let Some(object) = definition.as_object_mut() {
-                let plan = match input.get("plan").and_then(Value::as_str) {
-                    Some("filtered") => json!({"useFilteredResult": true}),
-                    Some("empty") => json!([]),
-                    _ => Value::Null,
+            let run_definition = |entry: &Value| -> Result<Outcome, String> {
+                let entry_mode = entry.get("mode").and_then(Value::as_str).unwrap_or("");
+                let mut definition = entry
+                    .get("definition")
+                    .cloned()
+                    .unwrap_or_else(|| json!({}));
+                if let Some(object) = definition.as_object_mut() {
+                    let plan = match entry.get("plan").and_then(Value::as_str) {
+                        Some("filtered") => json!({"useFilteredResult": true}),
+                        Some("empty") => json!([]),
+                        _ => Value::Null,
+                    };
+                    object.insert("plan".to_owned(), plan);
+                }
+                let fixer = match fix::kit::define::define_codemod(&definition) {
+                    Ok(value) => value,
+                    Err(error) => return error_outcome(error),
                 };
-                object.insert("plan".to_owned(), plan);
-            }
-            let fixer = match fix::kit::define::define_codemod(&definition) {
-                Ok(value) => value,
-                Err(error) => return error_outcome(error),
-            };
-            if mode == "covers" {
-                result_value(fix::kit::define::define_codemod_covers_for(
-                    &fixer,
-                    input.get("finding").unwrap_or(&Value::Null),
-                ))
-            } else {
+                if entry_mode == "covers" {
+                    return result_value(fix::kit::define::define_codemod_covers_for(
+                        &fixer,
+                        entry.get("finding").unwrap_or(&Value::Null),
+                    ));
+                }
                 let result = json!({
-                    "root": input.get("root").cloned().unwrap_or_else(|| json!("")),
-                    "findings": input.get("findings").cloned().unwrap_or_else(|| json!([])),
+                    "root": entry.get("root").cloned().unwrap_or_else(|| json!("")),
+                    "findings": entry.get("findings").cloned().unwrap_or_else(|| json!([])),
                 });
                 if let Err(error) = fix::kit::define::define_codemod_take_refusals() {
                     return error_outcome(error);
@@ -785,6 +807,23 @@ fn adapter(input: &Value) -> Result<Outcome, String> {
                     })
                     .collect();
                 value_outcome(json!({"result": plan, "refusals": refusals}))
+            };
+            if mode == "independent" {
+                let mut outcomes = Vec::new();
+                for entry in input
+                    .get("definitions")
+                    .and_then(Value::as_array)
+                    .into_iter()
+                    .flatten()
+                {
+                    match run_definition(entry)? {
+                        Outcome::Value { value } => outcomes.push(value),
+                        other => return Ok(other),
+                    }
+                }
+                value_outcome(outcomes)
+            } else {
+                run_definition(input)
             }
         }
         "pythonStdlib" => {
@@ -818,10 +857,10 @@ fn adapter(input: &Value) -> Result<Outcome, String> {
                 let language: offing::types::SourceLanguage =
                     serde_json::from_value(input.get("language").cloned().unwrap_or(Value::Null))
                         .map_err(|error| error.to_string())?;
-                result_option(usage::tree_sitter::grammar_for(
-                    &language,
-                    text(input, "path")?,
-                ))
+                match usage::tree_sitter::grammar_for(&language, text(input, "path")?) {
+                    Ok(grammar) => option_outcome(grammar.map(|value| value.name())),
+                    Err(error) => error_outcome(error),
+                }
             }
             "locate" => {
                 let locate = match usage::tree_sitter::line_locator(text(input, "source")?) {

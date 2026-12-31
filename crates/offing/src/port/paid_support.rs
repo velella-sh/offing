@@ -3,8 +3,8 @@
 use std::collections::HashMap;
 use std::sync::{LazyLock, Mutex};
 
+use crate::port::collation::locale_compare;
 use serde_json::{Map, Value};
-use velella_ebb::validate::js::locale_compare;
 
 use crate::port::required::{CoreResult, JsError, js_number, js_string};
 use crate::types::Finding;

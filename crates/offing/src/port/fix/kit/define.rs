@@ -154,9 +154,50 @@ pub fn matches(finding: &Finding, rule: &Value) -> CoreResult<bool> {
     })
 }
 
+type CodemodPlan = dyn Fn(&Value, &mut dyn FnMut(&Value, &str)) -> CoreResult<Value> + Send + Sync;
+
+/// Native codemod definition that keeps its callable `plan(result, refuse)`.
+pub struct NativeCodemod {
+    id: String,
+    rules: Vec<Rule>,
+    automates: Option<Vec<String>>,
+    plan: Box<CodemodPlan>,
+}
+
+impl NativeCodemod {
+    pub fn id(&self) -> &str {
+        &self.id
+    }
+
+    pub fn covers(&self, finding: &Value) -> CoreResult<bool> {
+        covers_rules(&self.rules, self.automates.as_ref(), finding)
+    }
+
+    /// Filters the scan result by declared rules, then calls the definition's plan with the
+    /// filtered result and refusal callback.
+    pub fn plan(&self, result: &Value, refuse: &mut dyn FnMut(&Value, &str)) -> CoreResult<Value> {
+        let filtered = filter_plan_result(&self.rules, result, refuse)?;
+        (self.plan)(&filtered, refuse)
+    }
+}
+
+/// Defines a native codemod whose plan receives the filtered scan result and refusal callback.
+pub fn define_codemod_native<F>(definition: &Value, plan: F) -> CoreResult<NativeCodemod>
+where
+    F: Fn(&Value, &mut dyn FnMut(&Value, &str)) -> CoreResult<Value> + Send + Sync + 'static,
+{
+    let parsed = parse_definition(definition)?;
+    Ok(NativeCodemod {
+        id: parsed.id,
+        rules: parsed.rules,
+        automates: parsed.automates,
+        plan: Box::new(plan),
+    })
+}
+
 /// Dispatches only declared rules and refuses a finding when its rule no longer names the expected replacement.
-// shortcut: a JavaScript plan(result, refuse) callback cannot be serialized, so only JSON
-// descriptors and the Rust closure entry points run plans; the codemod packages supply real plans.
+// shortcut: the JSON adapter carries no Rust closure; native codemods use `define_codemod_native`,
+// while this handle entry point keeps JSON plan descriptors for baseline replay.
 pub fn define_codemod(definition: &Value) -> CoreResult<Value> {
     let parsed = parse_definition(definition)?;
     let handle = NEXT_HANDLE.fetch_add(1, Ordering::Relaxed);
@@ -200,28 +241,36 @@ pub fn define_codemod_covers(finding: &Value) -> CoreResult<Value> {
     define_codemod_covers_for(&Value::Null, finding)
 }
 
+fn covers_rules(
+    rules: &[Rule],
+    automates: Option<&Vec<String>>,
+    finding: &Value,
+) -> CoreResult<bool> {
+    let rule_id = finding.get("ruleId").and_then(Value::as_str);
+    let detector = finding.get("detector").and_then(Value::as_str);
+    let allowed =
+        automates.is_none_or(|list| rule_id.is_some_and(|id| list.iter().any(|item| item == id)));
+    Ok(allowed
+        && rules
+            .iter()
+            .any(|rule| rule_matches_fields(rule, rule_id, detector)))
+}
+
 /// `covers(finding)` for one definition handle returned by `define_codemod`.
 pub fn define_codemod_covers_for(fixer: &Value, finding: &Value) -> CoreResult<Value> {
     let definition = definition_for(Some(fixer))
         .ok_or_else(|| JsError::type_error("(intermediate value) is not a function"))?;
-    let rule_id = finding.get("ruleId").and_then(Value::as_str);
-    let detector = finding.get("detector").and_then(Value::as_str);
-    let allowed = definition
-        .automates
-        .as_ref()
-        .is_none_or(|list| rule_id.is_some_and(|id| list.iter().any(|item| item == id)));
-    let covered = allowed
-        && definition
-            .rules
-            .iter()
-            .any(|rule| rule_matches_fields(rule, rule_id, detector));
-    Ok(Value::Bool(covered))
+    Ok(Value::Bool(covers_rules(
+        &definition.rules,
+        definition.automates.as_ref(),
+        finding,
+    )?))
 }
 
-fn filtered_plan_result(
-    definition: &Definition,
+fn filter_plan_result(
+    rules: &[Rule],
     result: &Value,
-    mut refuse: impl FnMut(&Value, &str),
+    refuse: &mut dyn FnMut(&Value, &str),
 ) -> CoreResult<Value> {
     if result.is_null() {
         return Err(JsError::type_error(
@@ -250,8 +299,7 @@ fn filtered_plan_result(
     for finding in findings {
         let rule_id = finding.get("ruleId").and_then(Value::as_str);
         let detector = finding.get("detector").and_then(Value::as_str);
-        let Some(rule) = definition
-            .rules
+        let Some(rule) = rules
             .iter()
             .find(|rule| rule_matches_fields(rule, rule_id, detector))
         else {
@@ -279,6 +327,14 @@ fn filtered_plan_result(
         }
         _ => Value::Object(Map::from_iter([("findings".into(), Value::Array(kept))])),
     })
+}
+
+fn filtered_plan_result(
+    definition: &Definition,
+    result: &Value,
+    refuse: &mut dyn FnMut(&Value, &str),
+) -> CoreResult<Value> {
+    filter_plan_result(&definition.rules, result, refuse)
 }
 
 fn run_plan(
@@ -479,5 +535,84 @@ mod tests {
                 .message,
             "definition.plan is not a function"
         );
+    }
+
+    #[test]
+    fn native_plan_keeps_the_definition_callable_and_filters_in_order() {
+        let first = define_codemod_native(
+            &json!({
+                "id": "first",
+                "rules": [
+                    {"id": "npm.*", "replacement": "one", "reason": "first rule refuses"},
+                    {"id": "npm.x", "replacement": "two", "reason": "second rule"}
+                ],
+                "automates": ["npm.x", "npm.y"]
+            }),
+            |filtered, refuse| {
+                let patches: Vec<Value> = filtered["findings"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .map(|finding| {
+                        json!({
+                            "path": "package.json",
+                            "ruleId": finding["ruleId"],
+                            "replacement": finding["replacement"]
+                        })
+                    })
+                    .collect();
+                refuse(&json!({"ruleId": "inside-plan"}), "plan refusal");
+                Ok(Value::Array(patches))
+            },
+        )
+        .unwrap();
+        let second = define_codemod_native(
+            &json!({"id": "second", "rules": ["python.x"]}),
+            |_filtered, _refuse| Ok(json!([{"path": "app.py"}])),
+        )
+        .unwrap();
+        assert_eq!(first.id(), "first");
+        assert_eq!(second.id(), "second");
+        assert!(first.covers(&json!({"ruleId": "npm.x"})).unwrap());
+        assert!(!first.covers(&json!({"ruleId": "npm.z"})).unwrap());
+        assert!(!second.covers(&json!({"ruleId": "npm.x"})).unwrap());
+        assert!(second.covers(&json!({"ruleId": "python.x"})).unwrap());
+
+        let mut refusals = Vec::new();
+        let mut refuse = |finding: &Value, reason: &str| {
+            refusals.push((
+                finding["ruleId"].as_str().unwrap_or("").to_owned(),
+                reason.to_owned(),
+            ));
+        };
+        let patches = first
+            .plan(
+                &json!({"root": "/r", "findings": [
+                    {"ruleId": "npm.x", "replacement": "changed"},
+                    {"ruleId": "npm.y", "replacement": "one"},
+                    {"ruleId": "other", "replacement": "changed"}
+                ]}),
+                &mut refuse,
+            )
+            .unwrap();
+        assert_eq!(
+            patches,
+            json!([{"path": "package.json", "ruleId": "npm.y", "replacement": "one"}])
+        );
+        assert_eq!(
+            refusals,
+            vec![
+                ("npm.x".to_owned(), "first rule refuses".to_owned()),
+                ("inside-plan".to_owned(), "plan refusal".to_owned())
+            ]
+        );
+
+        let patches = second
+            .plan(
+                &json!({"findings": [{"ruleId": "python.x"}]}),
+                &mut |_, _| panic!("filter should not refuse a matching rule"),
+            )
+            .unwrap();
+        assert_eq!(patches, json!([{"path": "app.py"}]));
     }
 }

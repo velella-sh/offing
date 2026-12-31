@@ -199,6 +199,24 @@ pub fn mise_declarations(
     Ok(declarations)
 }
 
+fn looks_like_toml_date(token: &str) -> bool {
+    let bytes = token.as_bytes();
+    bytes.len() == 10
+        && bytes[0..4].iter().all(u8::is_ascii_digit)
+        && bytes[4] == b'-'
+        && bytes[5..7].iter().all(u8::is_ascii_digit)
+        && bytes[7] == b'-'
+        && bytes[8..10].iter().all(u8::is_ascii_digit)
+}
+
+fn looks_like_toml_time(token: &str) -> bool {
+    let bytes = token.as_bytes();
+    bytes.len() >= 5
+        && bytes[0..2].iter().all(u8::is_ascii_digit)
+        && bytes[2] == b':'
+        && bytes[3..5].iter().all(u8::is_ascii_digit)
+}
+
 // ---------------------------------------------------------------------------
 // Minimal TOML subset parser for the `[tools]` table used by `parseMisePins`.
 // ---------------------------------------------------------------------------
@@ -285,6 +303,7 @@ impl TomlParser {
     fn parse_document(&mut self) -> TomlResult<Value> {
         let mut root = Value::Object(Map::new());
         let mut current_path: Vec<String> = Vec::new();
+        let mut defined_tables: HashSet<Vec<String>> = HashSet::new();
         loop {
             self.skip_ws_newlines_comments();
             if self.position >= self.chars.len() {
@@ -307,6 +326,9 @@ impl TomlParser {
                     return Err(());
                 }
                 self.consume_line_end()?;
+                if !array && !defined_tables.insert(path.clone()) {
+                    return Err(());
+                }
                 define_table(&mut root, &path, array)?;
                 current_path = path;
             } else {
@@ -525,6 +547,27 @@ impl TomlParser {
             return Err(());
         }
         let token: String = self.chars[start..self.position].iter().collect();
+        if looks_like_toml_date(&token) {
+            let after_date = self.position;
+            self.skip_spaces();
+            if self
+                .peek()
+                .is_some_and(|character| character.is_ascii_digit())
+            {
+                let time_start = self.position;
+                while let Some(character) = self.peek() {
+                    if matches!(character, ' ' | '\t' | '\r' | '\n' | ',' | ']' | '}' | '#') {
+                        break;
+                    }
+                    self.position += 1;
+                }
+                let time: String = self.chars[time_start..self.position].iter().collect();
+                if looks_like_toml_time(&time) {
+                    return Ok(Value::Null);
+                }
+            }
+            self.position = after_date;
+        }
         match token.as_str() {
             "true" => Ok(Value::Bool(true)),
             "false" => Ok(Value::Bool(false)),
@@ -761,6 +804,20 @@ mod tests {
         assert!(parse_mise_pins("[tools]\nnode = 18\n").unwrap().is_empty());
         assert!(parse_mise_pins("[tools]\nnode = [").unwrap().is_empty());
         assert!(parse_mise_pins("tools = [\"node\"]").unwrap().is_empty());
+        assert_eq!(
+            parse_mise_pins("published = 1979-05-27 07:32:00\n[tools]\nnode = \"20\"\n").unwrap(),
+            vec![json!({
+                "tool": "node",
+                "purl": "pkg:generic/nodejs",
+                "value": "20",
+                "line": 3,
+            })]
+        );
+        assert!(
+            parse_mise_pins("[tools]\nnode = \"20\"\n[tools]\npython = \"3.12\"\n")
+                .unwrap()
+                .is_empty()
+        );
     }
 
     #[test]

@@ -64,6 +64,8 @@ pub mod bundled_assets;
 
 pub mod cache_paths;
 
+pub mod collation;
+
 pub mod campaign_board;
 
 pub mod campaign;

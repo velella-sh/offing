@@ -1,7 +1,8 @@
 //! Port of `src/verify-result.ts`.
 
 use std::cmp::Ordering;
-use std::process::Command;
+use std::process::{Command, Output, Stdio};
+use std::time::{Duration, Instant};
 
 use serde_json::{Map, Value};
 use velella_ebb::validate::js::stringify;
@@ -49,28 +50,65 @@ fn trim_js(text: &str) -> &str {
     js_trim(text)
 }
 
-/// ```typescript
-/// identifyScan(scan: ScanResult): Promise<ScanResult>
-/// ```
-pub fn identify_scan(scan: &ScanResult) -> CoreResult<ScanResult> {
-    // shortcut: no wall-clock timeout on the git child; rev-parse is local and bounded in practice.
-    let commit = Command::new("git")
-        .args(["rev-parse", "--verify", "HEAD^{commit}"])
-        .current_dir(&scan.root)
-        .output()
-        .ok()
-        .filter(|output| output.status.success())
-        .and_then(|output| {
-            let text = String::from_utf8_lossy(&output.stdout).into_owned();
-            let trimmed = trim_js(&text).to_owned();
-            is_commit_text(&trimmed).then_some(trimmed)
-        });
+const IDENTIFY_SCAN_TIMEOUT: Duration = Duration::from_millis(2_000);
+
+fn output_with_timeout(command: &mut Command, timeout: Duration) -> Option<Output> {
+    let mut child = command
+        .stdin(Stdio::null())
+        .stderr(Stdio::null())
+        .stdout(Stdio::piped())
+        .spawn()
+        .ok()?;
+    let deadline = Instant::now() + timeout;
+    loop {
+        match child.try_wait() {
+            Ok(Some(_)) => return child.wait_with_output().ok(),
+            Ok(None) => {
+                if Instant::now() >= deadline {
+                    let _ = child.kill();
+                    let _ = child.wait();
+                    return None;
+                }
+                std::thread::sleep(Duration::from_millis(10));
+            }
+            Err(_) => {
+                let _ = child.kill();
+                let _ = child.wait();
+                return None;
+            }
+        }
+    }
+}
+
+fn commit_from_command(command: &mut Command, timeout: Duration) -> Option<String> {
+    let output = output_with_timeout(command, timeout)?;
+    if !output.status.success() {
+        return None;
+    }
+    let text = String::from_utf8_lossy(&output.stdout).into_owned();
+    let trimmed = trim_js(&text).to_owned();
+    is_commit_text(&trimmed).then_some(trimmed)
+}
+
+fn identify_scan_command(scan: &ScanResult, command: &mut Command) -> CoreResult<ScanResult> {
+    let commit = commit_from_command(command, IDENTIFY_SCAN_TIMEOUT);
     let mut identified = scan.clone();
     identified.identity = Some(ScanIdentity {
         commit,
         offing_version: Some(VERSION.to_owned()),
     });
     Ok(identified)
+}
+
+/// ```typescript
+/// identifyScan(scan: ScanResult): Promise<ScanResult>
+/// ```
+pub fn identify_scan(scan: &ScanResult) -> CoreResult<ScanResult> {
+    let mut command = Command::new("git");
+    command
+        .args(["rev-parse", "--verify", "HEAD^{commit}"])
+        .current_dir(&scan.root);
+    identify_scan_command(scan, &mut command)
 }
 
 /// ```typescript
@@ -228,5 +266,96 @@ mod tests {
             render_verify_result_block(&big).unwrap(),
             render_verify_result_artifact_block().unwrap()
         );
+    }
+
+    fn scan_at(root: String) -> ScanResult {
+        ScanResult {
+            schema_version: crate::types::ScanResultSchemaVersion::OffingScanV1,
+            root,
+            scanned_at: "2026-10-01T00:00:00.000Z".into(),
+            identity: None,
+            image: None,
+            policy: None,
+            findings: Vec::new(),
+            jobs: None,
+            unclassified: None,
+            diagnostics: Vec::new(),
+            selection: None,
+            data: None,
+            suppressions: None,
+            as_of: None,
+            coverage: None,
+            incompatibilities: None,
+        }
+    }
+
+    #[test]
+    fn identify_scan_gives_up_after_the_timeout_and_falls_back_to_no_commit() {
+        let dummy = json!("a".repeat(40));
+        let root = std::env::temp_dir();
+        let scan = scan_at(root.to_string_lossy().into_owned());
+        #[cfg(unix)]
+        let (mut command, temporary_git): (Command, Option<std::path::PathBuf>) = {
+            use std::os::unix::fs::PermissionsExt;
+            let directory =
+                std::env::temp_dir().join(format!("offing-fake-git-{}", std::process::id()));
+            let _ = std::fs::remove_dir_all(&directory);
+            std::fs::create_dir_all(&directory).unwrap();
+            let script = directory.join("git");
+            std::fs::write(
+                &script,
+                format!("#!/bin/sh\nsleep 3\nprintf '%s\\n' {}\n", "a".repeat(40)),
+            )
+            .unwrap();
+            let mut permissions = std::fs::metadata(&script).unwrap().permissions();
+            permissions.set_mode(0o755);
+            std::fs::set_permissions(&script, permissions).unwrap();
+            (Command::new(&script), Some(directory))
+        };
+        #[cfg(windows)]
+        let (mut command, temporary_git): (Command, Option<std::path::PathBuf>) = {
+            let mut command = Command::new("cmd");
+            command.args([
+                "/C",
+                &format!("ping -n 4 127.0.0.1 > nul & echo {}", "a".repeat(40)),
+            ]);
+            (command, None)
+        };
+        let started = Instant::now();
+        let identified = identify_scan_command(&scan, &mut command).unwrap();
+        let elapsed = started.elapsed();
+        assert!(elapsed >= IDENTIFY_SCAN_TIMEOUT);
+        assert!(elapsed < IDENTIFY_SCAN_TIMEOUT + Duration::from_secs(2));
+        assert_eq!(
+            identified
+                .identity
+                .as_ref()
+                .and_then(|identity| identity.commit.clone()),
+            None
+        );
+        assert_eq!(
+            identified
+                .identity
+                .as_ref()
+                .and_then(|identity| identity.offing_version.as_deref()),
+            Some(VERSION)
+        );
+        let mut fast = if cfg!(windows) {
+            let mut command = Command::new("cmd");
+            command.args(["/C", &format!("echo {}", dummy.as_str().unwrap())]);
+            command
+        } else {
+            let mut command = Command::new("sh");
+            command.args(["-c", &format!("echo {}", dummy.as_str().unwrap())]);
+            command
+        };
+        let identified = identify_scan_command(&scan, &mut fast).unwrap();
+        assert_eq!(
+            identified.identity.and_then(|identity| identity.commit),
+            Some(dummy.as_str().unwrap().to_owned())
+        );
+        if let Some(directory) = temporary_git {
+            let _ = std::fs::remove_dir_all(directory);
+        }
     }
 }

@@ -2,8 +2,8 @@
 
 use std::collections::HashSet;
 
+use crate::port::collation::locale_compare;
 use serde_json::Value;
-use velella_ebb::validate::js::locale_compare;
 
 use crate::port::required::{CoreResult, JsError};
 use crate::types::Finding;

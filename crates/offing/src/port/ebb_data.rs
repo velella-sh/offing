@@ -431,18 +431,7 @@ fn replay_edit_distance(left: &str, right: &str) -> usize {
 }
 
 fn replay_locale_compare(left: &str, right: &str) -> std::cmp::Ordering {
-    const COLLATION: &str = " _-,;:!?.'\"()[]{}@*/\\&#%`^+<=>|~$0123456789aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrRsStTuUvVwWxXyYzZ";
-    let primary = |c: char| match COLLATION.find(c.to_ascii_lowercase()) {
-        Some(index) => index as u32,
-        None => 0x100 + c as u32,
-    };
-    left.chars()
-        .map(primary)
-        .cmp(right.chars().map(primary))
-        .then_with(|| {
-            let upper = |c: char| c.is_ascii_uppercase();
-            left.chars().map(upper).cmp(right.chars().map(upper))
-        })
+    crate::port::collation::locale_compare(left, right)
 }
 
 fn replay_lookup_error(message: impl Into<String>) -> JsError {

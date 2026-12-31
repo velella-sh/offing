@@ -4193,6 +4193,504 @@
           }
         ]
       }
+    },
+    {
+      "id": "mise-date-time",
+      "input": {
+        "op": "mise.parse",
+        "text": "published = 1979-05-27 07:32:00\n[tools]\nnode = \"20\"\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "tool": "node",
+            "purl": "pkg:generic/nodejs",
+            "value": "20",
+            "line": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "mise-duplicate-tools",
+      "input": {
+        "op": "mise.parse",
+        "text": "[tools]\nnode = \"20\"\n[tools]\npython = \"3.12\"\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "workspaces-pnpm-multiline-plain",
+      "input": {
+        "op": "workspaces",
+        "mode": "npmPatterns",
+        "pnpm": "packages: [some\n  workspace/*]\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "some workspace/*"
+        ]
+      }
+    },
+    {
+      "id": "paths-relative-root-cwd",
+      "input": {
+        "op": "paths.relative",
+        "root": "/",
+        "target": "./src",
+        "cwd": "/work"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "work/src"
+      }
+    },
+    {
+      "id": "paths-relative-absolute-cwd",
+      "input": {
+        "op": "paths.relative",
+        "root": "/",
+        "target": "/work/src",
+        "cwd": "/work"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "work/src"
+      }
+    },
+    {
+      "id": "rule-finding-sort-non-ascii",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "a_b",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "a:b",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "a-ä",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "a_z",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "a-Ä",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "aé",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "npm.ä",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "npm.a",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "npm.z",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "😀",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "1",
+            "location": {
+              "path": "a"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "😀",
+          "1",
+          "a_b",
+          "a_z",
+          "a-ä",
+          "a-Ä",
+          "a:b",
+          "aé",
+          "npm.a",
+          "npm.ä",
+          "npm.z"
+        ]
+      }
+    },
+    {
+      "id": "sdk-define-callable",
+      "input": {
+        "op": "sdk",
+        "mode": "define",
+        "value": {
+          "apiVersion": "offing.detector.v1",
+          "id": "valid-detector",
+          "scan": {
+            "$function": true
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "apiVersion": "offing.detector.v1",
+          "id": "valid-detector",
+          "scan": "function"
+        }
+      }
+    },
+    {
+      "id": "define-plan-first-rule-priority",
+      "input": {
+        "op": "define",
+        "plan": "filtered",
+        "definition": {
+          "id": "x",
+          "rules": [
+            {
+              "id": "npm.*",
+              "replacement": "first",
+              "reason": "First rule."
+            },
+            {
+              "id": "npm.x",
+              "replacement": "second",
+              "reason": "Second rule."
+            }
+          ]
+        },
+        "root": "/r",
+        "findings": [
+          {
+            "ruleId": "npm.x",
+            "replacement": "second"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "result": {
+            "root": "/r",
+            "findings": []
+          },
+          "refusals": [
+            {
+              "ruleId": "npm.x",
+              "reason": "First rule."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "define-plan-refusal-order",
+      "input": {
+        "op": "define",
+        "plan": "empty",
+        "definition": {
+          "id": "x",
+          "rules": [
+            {
+              "id": "npm.*",
+              "replacement": "next",
+              "reason": "Use next."
+            }
+          ]
+        },
+        "root": "/r",
+        "findings": [
+          {
+            "ruleId": "npm.b",
+            "replacement": "old"
+          },
+          {
+            "ruleId": "npm.a",
+            "replacement": "old"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "result": [],
+          "refusals": [
+            {
+              "ruleId": "npm.b",
+              "reason": "Use next."
+            },
+            {
+              "ruleId": "npm.a",
+              "reason": "Use next."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "define-independent-fixers",
+      "input": {
+        "op": "define",
+        "mode": "independent",
+        "definitions": [
+          {
+            "definition": {
+              "id": "first",
+              "rules": [
+                {
+                  "id": "npm.first",
+                  "replacement": "next",
+                  "reason": "Now next."
+                }
+              ]
+            },
+            "plan": "filtered",
+            "root": "/first",
+            "findings": [
+              {
+                "ruleId": "npm.first",
+                "replacement": "old"
+              }
+            ]
+          },
+          {
+            "definition": {
+              "id": "second",
+              "rules": [
+                "python.second"
+              ]
+            },
+            "plan": "empty",
+            "root": "/second",
+            "findings": [
+              {
+                "ruleId": "python.second"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "result": {
+              "root": "/first",
+              "findings": []
+            },
+            "refusals": [
+              {
+                "ruleId": "npm.first",
+                "reason": "Now next."
+              }
+            ]
+          },
+          {
+            "result": [],
+            "refusals": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "version-ceiling-prerelease-or",
+      "input": {
+        "op": "versionCeiling",
+        "mode": "ceiling",
+        "rules": [
+          {
+            "id": "a",
+            "vers": "vers:npm/>=0.0.1"
+          },
+          {
+            "id": "b",
+            "vers": "vers:npm/>=1.0.0"
+          }
+        ],
+        "constraint": "0.1.0-beta2 || >=1",
+        "segment": 0,
+        "step": 1
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "version-ceiling-wildcard-eq",
+      "input": {
+        "op": "versionCeiling",
+        "mode": "ceiling",
+        "rules": [
+          {
+            "id": "a",
+            "vers": "vers:semver/>=3.8.0"
+          },
+          {
+            "id": "b",
+            "vers": "vers:semver/>=3.9.0"
+          },
+          {
+            "id": "c",
+            "vers": "vers:semver/>=3.10.0"
+          }
+        ],
+        "constraint": "<=3.9",
+        "segment": 1,
+        "step": 1
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "id": "b",
+          "vers": "vers:semver/>=3.9.0"
+        }
+      }
+    },
+    {
+      "id": "version-ceiling-pessimistic",
+      "input": {
+        "op": "versionCeiling",
+        "mode": "ceiling",
+        "rules": [
+          {
+            "id": "a",
+            "vers": "vers:semver/>=3.8.0"
+          },
+          {
+            "id": "b",
+            "vers": "vers:semver/>=3.9.0"
+          }
+        ],
+        "constraint": "~=3.9.0",
+        "segment": 1,
+        "step": 1
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "version-ceiling-two-clauses",
+      "input": {
+        "op": "versionCeiling",
+        "mode": "ceiling",
+        "rules": [
+          {
+            "id": "a",
+            "vers": "vers:semver/>=1.8.0"
+          },
+          {
+            "id": "b",
+            "vers": "vers:semver/>=1.9.0"
+          },
+          {
+            "id": "c",
+            "vers": "vers:semver/>=1.10.0"
+          }
+        ],
+        "constraint": "1.9.8 1.8.0",
+        "segment": 1,
+        "step": 1
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "id": "a",
+          "vers": "vers:semver/>=1.8.0"
+        }
+      }
+    },
+    {
+      "id": "version-containing-wildcard-eq",
+      "input": {
+        "op": "versionCeiling",
+        "mode": "containing",
+        "rules": [
+          {
+            "id": "r",
+            "vers": "vers:semver/==3.9.*"
+          }
+        ],
+        "exact": "3.9.4"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "version-containing-upper-short",
+      "input": {
+        "op": "versionCeiling",
+        "mode": "containing",
+        "rules": [
+          {
+            "id": "r",
+            "vers": "vers:semver/<=3.9"
+          }
+        ],
+        "exact": "3.9.18"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "version-containing-prerelease-range",
+      "input": {
+        "op": "versionCeiling",
+        "mode": "containing",
+        "rules": [
+          {
+            "id": "r",
+            "vers": "vers:npm/>=0.77.0-0|<0.85.0-0"
+          }
+        ],
+        "exact": "0.80.0"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "id": "r",
+          "vers": "vers:npm/>=0.77.0-0|<0.85.0-0"
+        }
+      }
     }
   ]
 }

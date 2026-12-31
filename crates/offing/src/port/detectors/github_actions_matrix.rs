@@ -536,8 +536,53 @@ fn parse_yaml_number(text: &str) -> Option<(serde_json::Number, bool)> {
     Some((serde_json::Number::from_f64(number)?, true))
 }
 
+fn fold_plain_scalar(raw: &str) -> String {
+    let trimmed = raw.trim_matches(js_whitespace);
+    let chars: Vec<char> = trimmed.chars().collect();
+    let mut out = String::new();
+    let mut index = 0usize;
+    while index < chars.len() {
+        let character = chars[index];
+        if character != '\n' && character != '\r' {
+            out.push(character);
+            index += 1;
+            continue;
+        }
+        while out.ends_with([' ', '\t']) {
+            out.pop();
+        }
+        let mut breaks = 0usize;
+        while index < chars.len() && matches!(chars[index], ' ' | '\t' | '\n' | '\r') {
+            if chars[index] == '\r' {
+                breaks += 1;
+                index += 1;
+                if index < chars.len() && chars[index] == '\n' {
+                    index += 1;
+                }
+            } else if chars[index] == '\n' {
+                breaks += 1;
+                index += 1;
+            } else {
+                index += 1;
+            }
+        }
+        if index >= chars.len() {
+            break;
+        }
+        if breaks == 1 {
+            out.push(' ');
+        } else {
+            for _ in 1..breaks {
+                out.push('\n');
+            }
+        }
+    }
+    out
+}
+
 fn plain_scalar_node(raw: &str, line: usize, offset: usize) -> Node {
-    let text = raw.trim_matches(js_whitespace);
+    let folded = fold_plain_scalar(raw);
+    let text = folded.trim_matches(js_whitespace);
     if text.is_empty() || matches!(text, "null" | "Null" | "NULL" | "~") {
         return null_node(line, offset);
     }
@@ -1385,8 +1430,7 @@ impl Flow<'_> {
                 let mut previous_whitespace = false;
                 while self.pos < self.text.len() {
                     let current = self.text[self.pos..].chars().next().ok_or(())?;
-                    if matches!(current, ',' | ']' | '}' | '\n')
-                        || (current == '#' && previous_whitespace)
+                    if matches!(current, ',' | ']' | '}') || (current == '#' && previous_whitespace)
                     {
                         break;
                     }

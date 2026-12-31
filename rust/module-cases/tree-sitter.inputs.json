@@ -1,0 +1,4067 @@
+[
+  {
+    "id": "tracked:tests/fixtures/agent-leaderboard/recorded/plain/node-dates-format/1/src/dates.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/agent-leaderboard/recorded/plain/node-dates-format/1/src/dates.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/codemods/idempotency/after/index.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/codemods/codemods/idempotency/after/index.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/codemods/idempotency/before/index.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/codemods/codemods/idempotency/before/index.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/codemods/replacements/after/app.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/codemods/codemods/replacements/after/app.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/codemods/replacements/after/check.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/codemods/replacements/after/check.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/codemods/replacements/before/app.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/codemods/codemods/replacements/before/app.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/codemods/replacements/before/check.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/codemods/replacements/before/check.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/codemods/syntax/after/index.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/codemods/codemods/syntax/after/index.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/codemods/syntax/before/index.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/codemods/codemods/syntax/before/index.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/javax-jakarta/idempotency/after/A.java",
+    "input": {
+      "grammar": "java",
+      "names": [
+        "java"
+      ],
+      "path": "tests/fixtures/codemods/javax-jakarta/idempotency/after/A.java"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/javax-jakarta/idempotency/before/A.java",
+    "input": {
+      "grammar": "java",
+      "names": [
+        "java"
+      ],
+      "path": "tests/fixtures/codemods/javax-jakarta/idempotency/before/A.java"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/javax-jakarta/spring-boot-3/after/src/main/java/app/Note.java",
+    "input": {
+      "grammar": "java",
+      "names": [
+        "java"
+      ],
+      "path": "tests/fixtures/codemods/javax-jakarta/spring-boot-3/after/src/main/java/app/Note.java"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/javax-jakarta/spring-boot-3/after/src/main/java/app/User.java",
+    "input": {
+      "grammar": "java",
+      "names": [
+        "java"
+      ],
+      "path": "tests/fixtures/codemods/javax-jakarta/spring-boot-3/after/src/main/java/app/User.java"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/javax-jakarta/spring-boot-3/before/src/main/java/app/Note.java",
+    "input": {
+      "grammar": "java",
+      "names": [
+        "java"
+      ],
+      "path": "tests/fixtures/codemods/javax-jakarta/spring-boot-3/before/src/main/java/app/Note.java"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/javax-jakarta/spring-boot-3/before/src/main/java/app/User.java",
+    "input": {
+      "grammar": "java",
+      "names": [
+        "java"
+      ],
+      "path": "tests/fixtures/codemods/javax-jakarta/spring-boot-3/before/src/main/java/app/User.java"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-buffer/idempotency/after/index.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/codemods/node-buffer/idempotency/after/index.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-buffer/idempotency/before/index.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/codemods/node-buffer/idempotency/before/index.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-buffer/refusals/after/index.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/codemods/node-buffer/refusals/after/index.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-buffer/refusals/after/index.ts",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "tests/fixtures/codemods/node-buffer/refusals/after/index.ts"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-buffer/refusals/before/index.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/codemods/node-buffer/refusals/before/index.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-buffer/refusals/before/index.ts",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "tests/fixtures/codemods/node-buffer/refusals/before/index.ts"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-buffer/syntax/after/index.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/codemods/node-buffer/syntax/after/index.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-buffer/syntax/after/index.ts",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "tests/fixtures/codemods/node-buffer/syntax/after/index.ts"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-buffer/syntax/before/index.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/codemods/node-buffer/syntax/before/index.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-buffer/syntax/before/index.ts",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "tests/fixtures/codemods/node-buffer/syntax/before/index.ts"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-renames/idempotency/after/index.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/codemods/node-renames/idempotency/after/index.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-renames/idempotency/before/index.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/codemods/node-renames/idempotency/before/index.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-renames/refusals/after/index.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/codemods/node-renames/refusals/after/index.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-renames/refusals/after/index.ts",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "tests/fixtures/codemods/node-renames/refusals/after/index.ts"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-renames/refusals/before/index.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/codemods/node-renames/refusals/before/index.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-renames/refusals/before/index.ts",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "tests/fixtures/codemods/node-renames/refusals/before/index.ts"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-renames/syntax/after/index.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/codemods/node-renames/syntax/after/index.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-renames/syntax/after/index.ts",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "tests/fixtures/codemods/node-renames/syntax/after/index.ts"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-renames/syntax/before/index.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/codemods/node-renames/syntax/before/index.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-renames/syntax/before/index.ts",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "tests/fixtures/codemods/node-renames/syntax/before/index.ts"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-util-is/idempotency/after/index.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/codemods/node-util-is/idempotency/after/index.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-util-is/idempotency/before/index.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/codemods/node-util-is/idempotency/before/index.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-util-is/refusals/after/destructured.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/codemods/node-util-is/refusals/after/destructured.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-util-is/refusals/after/index.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/codemods/node-util-is/refusals/after/index.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-util-is/refusals/after/index.ts",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "tests/fixtures/codemods/node-util-is/refusals/after/index.ts"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-util-is/refusals/before/destructured.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/codemods/node-util-is/refusals/before/destructured.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-util-is/refusals/before/index.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/codemods/node-util-is/refusals/before/index.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-util-is/refusals/before/index.ts",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "tests/fixtures/codemods/node-util-is/refusals/before/index.ts"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-util-is/syntax/after/index.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/codemods/node-util-is/syntax/after/index.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-util-is/syntax/after/index.ts",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "tests/fixtures/codemods/node-util-is/syntax/after/index.ts"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-util-is/syntax/before/index.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/codemods/node-util-is/syntax/before/index.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/node-util-is/syntax/before/index.ts",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "tests/fixtures/codemods/node-util-is/syntax/before/index.ts"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/cache-from-source/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/cache-from-source/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/cache-from-source/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/cache-from-source/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/get-magic/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/get-magic/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/get-magic/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/get-magic/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/get-tag/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/get-tag/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/get-tag/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/get-tag/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/idempotency/after/index.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/idempotency/after/index.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/idempotency/before/index.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/idempotency/before/index.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/mixed/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/mixed/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/mixed/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/mixed/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/new-module/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/new-module/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/new-module/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/new-module/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/refuse-aliased-import/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/refuse-aliased-import/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/refuse-aliased-import/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/refuse-aliased-import/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/refuse-from-import/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/refuse-from-import/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/refuse-from-import/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/refuse-from-import/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/refuse-functions/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/refuse-functions/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/refuse-functions/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/refuse-functions/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/refuse-keywords/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/refuse-keywords/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/refuse-keywords/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/refuse-keywords/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/refuse-multiple-import/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/refuse-multiple-import/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/refuse-multiple-import/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/refuse-multiple-import/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/refuse-rebinding/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/refuse-rebinding/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/refuse-rebinding/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/refuse-rebinding/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/reload/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/reload/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/reload/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/reload/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/source-from-cache/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/source-from-cache/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-imp/source-from-cache/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-imp/source-from-cache/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-renames/idempotency/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-renames/idempotency/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-renames/idempotency/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-renames/idempotency/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-renames/mixed/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-renames/mixed/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-renames/mixed/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-renames/mixed/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-renames/module-renames/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-renames/module-renames/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-renames/module-renames/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-renames/module-renames/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-renames/refuse-assert-dict-contains-subset/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-renames/refuse-assert-dict-contains-subset/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-renames/refuse-assert-dict-contains-subset/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-renames/refuse-assert-dict-contains-subset/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-renames/refuse-local-binding/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-renames/refuse-local-binding/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-renames/refuse-local-binding/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-renames/refuse-local-binding/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-renames/refuse-non-testcase/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-renames/refuse-non-testcase/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-renames/refuse-non-testcase/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-renames/refuse-non-testcase/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-renames/refuse-not-unittest/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-renames/refuse-not-unittest/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-renames/refuse-not-unittest/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-renames/refuse-not-unittest/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-renames/testcase-aliases/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-renames/testcase-aliases/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-renames/testcase-aliases/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-renames/testcase-aliases/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/alias-utcfromtimestamp/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/alias-utcfromtimestamp/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/alias-utcfromtimestamp/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/alias-utcfromtimestamp/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/alias-utcnow/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/alias-utcnow/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/alias-utcnow/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/alias-utcnow/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/from-import-utcfromtimestamp/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/from-import-utcfromtimestamp/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/from-import-utcfromtimestamp/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/from-import-utcfromtimestamp/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/from-import-utcnow/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/from-import-utcnow/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/from-import-utcnow/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/from-import-utcnow/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/idempotency/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/idempotency/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/idempotency/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/idempotency/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/mixed/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/mixed/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/mixed/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/mixed/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/module-utcfromtimestamp/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/module-utcfromtimestamp/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/module-utcfromtimestamp/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/module-utcfromtimestamp/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/module-utcnow/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/module-utcnow/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/module-utcnow/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/module-utcnow/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/refuse-aliased-import/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/refuse-aliased-import/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/refuse-aliased-import/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/refuse-aliased-import/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/refuse-ambiguous/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/refuse-ambiguous/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/refuse-ambiguous/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/refuse-ambiguous/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/refuse-arguments/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/refuse-arguments/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/refuse-arguments/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/refuse-arguments/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/refuse-multiline-import/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/refuse-multiline-import/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/refuse-multiline-import/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/refuse-multiline-import/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/refuse-parenthesized-import/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/refuse-parenthesized-import/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/refuse-parenthesized-import/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/refuse-parenthesized-import/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/refuse-rebinding/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/refuse-rebinding/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/refuse-rebinding/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/refuse-rebinding/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/refuse-star-import/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/refuse-star-import/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/refuse-star-import/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/refuse-star-import/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/refuse-timezone-conflict/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/refuse-timezone-conflict/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/refuse-timezone-conflict/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/refuse-timezone-conflict/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/timezone-imported/after/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/timezone-imported/after/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/codemods/python-utcnow/timezone-imported/before/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/codemods/python-utcnow/timezone-imported/before/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/coordinates/go/queue.go",
+    "input": {
+      "grammar": "go",
+      "names": [
+        "go"
+      ],
+      "path": "tests/fixtures/coordinates/go/queue.go"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/coordinates/go/queue_test.go",
+    "input": {
+      "grammar": "go",
+      "names": [
+        "go"
+      ],
+      "path": "tests/fixtures/coordinates/go/queue_test.go"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/coordinates/maven/src/main/java/Orders.java",
+    "input": {
+      "grammar": "java",
+      "names": [
+        "java"
+      ],
+      "path": "tests/fixtures/coordinates/maven/src/main/java/Orders.java"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/coordinates/nuget/Program.cs",
+    "input": {
+      "grammar": "csharp",
+      "names": [
+        "csharp"
+      ],
+      "path": "tests/fixtures/coordinates/nuget/Program.cs"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/cpp/malformed/conanfile.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/cpp/malformed/conanfile.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/cpp/negative/conanfile.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/cpp/negative/conanfile.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/cpp/positive/conanfile.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/cpp/positive/conanfile.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/cpp/zero/conanfile.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/cpp/zero/conanfile.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/dotnet/negative/Unrelated.cs",
+    "input": {
+      "grammar": "csharp",
+      "names": [
+        "csharp"
+      ],
+      "path": "tests/fixtures/dotnet/negative/Unrelated.cs"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/dotnet/positive/app/Program.cs",
+    "input": {
+      "grammar": "csharp",
+      "names": [
+        "csharp"
+      ],
+      "path": "tests/fixtures/dotnet/positive/app/Program.cs"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/drift/python/drifted/setup.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/drift/python/drifted/setup.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/first-run-no-network.mjs",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/first-run-no-network.mjs"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/fix-evals/flaky/index.cjs",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/fix-evals/flaky/index.cjs"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/fix-evals/green/index.cjs",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/fix-evals/green/index.cjs"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/fix-evals/red/index.cjs",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/fix-evals/red/index.cjs"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/mcp/repository/src/index.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/mcp/repository/src/index.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/npm/node-sass-deprecated/negative/src/mention.ts",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "tests/fixtures/npm/node-sass-deprecated/negative/src/mention.ts"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/npm/types-stubs/negative/src/mention.ts",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "tests/fixtures/npm/types-stubs/negative/src/mention.ts"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/python.symbol.unittest.removed-aliases/clean/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/python.symbol.unittest.removed-aliases/clean/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/python.symbol.unittest.removed-aliases/match/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/python.symbol.unittest.removed-aliases/match/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/react-native/positive/src/App.tsx",
+    "input": {
+      "grammar": "tsx",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "tests/fixtures/react-native/positive/src/App.tsx"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/serverless/formats/cdk-stack.ts",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "tests/fixtures/serverless/formats/cdk-stack.ts"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/serverless/formats/cdk_stack.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/serverless/formats/cdk_stack.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/serverless/formats/pulumi.ts",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "tests/fixtures/serverless/formats/pulumi.ts"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/serverless/formats/pulumi_main.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/serverless/formats/pulumi_main.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/serverless/formats/serverless.ts",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "tests/fixtures/serverless/formats/serverless.ts"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/assert.calltracker.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/assert.calltracker.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/async-hooks.currentid.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/async-hooks.currentid.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/async-hooks.runinasyncidscope.removed.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/async-hooks.runinasyncidscope.removed.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/async-hooks.triggerid.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/async-hooks.triggerid.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/buffer.constructor.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/buffer.constructor.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/child-process.customfds.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/child-process.customfds.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/crypto.certificate.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/crypto.certificate.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/crypto.createcipher.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/crypto.createcipher.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/crypto.createcredentials.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/crypto.createcredentials.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/crypto.credentials.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/crypto.credentials.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/crypto.default-encoding.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/crypto.default-encoding.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/crypto.fips.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/crypto.fips.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/crypto.hash.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/crypto.hash.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/crypto.hmac.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/crypto.hmac.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/crypto.prng.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/crypto.prng.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/crypto.rsa-pss-options.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/crypto.rsa-pss-options.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/crypto.tobuf.removed.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/crypto.tobuf.removed.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/fs.access-constants.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/fs.access-constants.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/fs.exists.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/fs.exists.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/fs.lchmod.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/fs.lchmod.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/fs.rmdir-recursive.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/fs.rmdir-recursive.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/fs.stats.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/fs.stats.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/fs.syncwritestream.removed.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/fs.syncwritestream.removed.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/global-alias.removed.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/global-alias.removed.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/intl.v8breakiterator.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/intl.v8breakiterator.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/module.createrequirefrompath.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/module.createrequirefrompath.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/module.debug.removed.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/module.debug.removed.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/module.parent.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/module.parent.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/module.register.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/module.register.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/net.setsimultaneousaccepts.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/net.setsimultaneousaccepts.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/os.getnetworkinterfaces.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/os.getnetworkinterfaces.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/os.tmpdir.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/os.tmpdir.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/path.makelong.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/path.makelong.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/process.assert.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/process.assert.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/process.binding.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/process.binding.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/process.getactive.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/process.getactive.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/process.mainmodule.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/process.mainmodule.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/process.tickcallback.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/process.tickcallback.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/repl.builtinlibs.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/repl.builtinlibs.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/repl.builtinmodules.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/repl.builtinmodules.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/require.extensions.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/require.extensions.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/slowbuffer.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/slowbuffer.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/timers.active.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/timers.active.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/timers.enroll.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/timers.enroll.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/timers.unenroll.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/timers.unenroll.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/timers.unrefactive.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/timers.unrefactive.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/tls.convertnpnprotocols.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/tls.convertnpnprotocols.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/tls.createsecurepair.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/tls.createsecurepair.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/tls.cryptostream.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/tls.cryptostream.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/tls.parsecertstring.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/tls.parsecertstring.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/tls.securepair.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/tls.securepair.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/url.parse.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/url.parse.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/util.debug.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/util.debug.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/util.error.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/util.error.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/util.extend.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/util.extend.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/util.isarray.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/util.isarray.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/util.isboolean.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/util.isboolean.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/util.isbuffer.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/util.isbuffer.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/util.isdate.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/util.isdate.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/util.iserror.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/util.iserror.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/util.isfunction.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/util.isfunction.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/util.isnull.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/util.isnull.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/util.isnullorundefined.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/util.isnullorundefined.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/util.isnumber.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/util.isnumber.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/util.isobject.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/util.isobject.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/util.isprimitive.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/util.isprimitive.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/util.isregexp.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/util.isregexp.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/util.isstring.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/util.isstring.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/util.issymbol.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/util.issymbol.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/util.isundefined.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/util.isundefined.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/util.log.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/util.log.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/util.print.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/util.print.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/util.puts.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/util.puts.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/util.tousvstring.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/util.tousvstring.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/util.types.isnativeerror.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/util.types.isnativeerror.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/util.types.iswebassemblycompiledmodule.removed.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/util.types.iswebassemblycompiledmodule.removed.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/vm.runindebugcontext.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/vm.runindebugcontext.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/nodejs/vm.script.producecacheddata.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/symbol-rules/nodejs/vm.script.producecacheddata.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/argparse.booleanoptionalaction-params.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/argparse.booleanoptionalaction-params.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/ast.constant-aliases.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/ast.constant-aliases.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/ast.constant-nodes.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/ast.constant-nodes.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/asyncio.child-watcher.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/asyncio.child-watcher.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/asyncio.child-watchers.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/asyncio.child-watchers.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/asyncio.coroutine.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/asyncio.coroutine.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/asyncio.get-event-loop.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/asyncio.get-event-loop.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/binascii.hqx.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/binascii.hqx.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/configparser.legacyinterpolation.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/configparser.legacyinterpolation.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/configparser.safeconfigparser.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/configparser.safeconfigparser.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/ctypes.setpointertype.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/ctypes.setpointertype.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/ctypes.setpointertype.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/ctypes.setpointertype.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/datetime.utcfromtimestamp.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/datetime.utcfromtimestamp.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/datetime.utcnow.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/datetime.utcnow.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/django.4.0.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/django.4.0.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/django.5.0.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/django.5.0.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/django.5.1.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/django.5.1.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/django.6.0.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/django.6.0.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/email.utils.localtime-isdst.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/email.utils.localtime-isdst.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/ftplib.ssl-version.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/ftplib.ssl-version.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/gettext.codeset.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/gettext.codeset.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/glob.glob0.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/glob.glob0.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/glob.glob0.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/glob.glob0.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/http.server.cgihttprequesthandler.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/http.server.cgihttprequesthandler.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/http.server.cgihttprequesthandler.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/http.server.cgihttprequesthandler.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/imp.cache-from-source.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/imp.cache-from-source.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/imp.find-module.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/imp.find-module.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/imp.get-magic.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/imp.get-magic.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/imp.get-suffixes.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/imp.get-suffixes.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/imp.get-tag.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/imp.get-tag.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/imp.load-module.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/imp.load-module.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/imp.load-source.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/imp.load-source.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/imp.new-module.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/imp.new-module.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/imp.reload.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/imp.reload.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/imp.source-from-cache.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/imp.source-from-cache.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/importlib.abc.finder.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/importlib.abc.finder.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/importlib.abc.resources.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/importlib.abc.resources.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/importlib.resources.files-package.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/importlib.resources.files-package.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/importlib.util.module-for-loader.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/importlib.util.module-for-loader.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/importlib.util.set-loader.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/importlib.util.set-loader.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/importlib.util.set-package.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/importlib.util.set-package.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/inspect.getargspec.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/inspect.getargspec.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/io.openwrapper.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/io.openwrapper.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/locale.format.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/locale.format.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/locale.getdefaultlocale.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/locale.getdefaultlocale.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/locale.resetlocale.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/locale.resetlocale.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/opcode.pseudo.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/opcode.pseudo.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/pandas.2.0.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/pandas.2.0.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/pandas.3.0.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/pandas.3.0.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/pkgutil.find-loader.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/pkgutil.find-loader.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/pkgutil.get-loader.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/pkgutil.get-loader.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/pkgutil.impimporter.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/pkgutil.impimporter.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/platform.java-ver.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/platform.java-ver.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/platform.java-ver.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/platform.java-ver.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/pty.master-open.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/pty.master-open.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/pty.master-open.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/pty.master-open.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/re.template.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/re.template.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/shutil.rmtree-onerror.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/shutil.rmtree-onerror.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/smtpd.mailmanproxy.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/smtpd.mailmanproxy.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/sqlite3.enable-shared-cache.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/sqlite3.enable-shared-cache.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/sqlite3.optimizedunicode.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/sqlite3.optimizedunicode.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/sqlite3.version.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/sqlite3.version.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/ssl.match-hostname.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/ssl.match-hostname.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/ssl.rand-pseudo-bytes.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/ssl.rand-pseudo-bytes.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/ssl.wrap-socket.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/ssl.wrap-socket.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/stdlib.keyfile-certfile.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/stdlib.keyfile-certfile.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/sys.enablelegacywindowsfsencoding.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/sys.enablelegacywindowsfsencoding.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/sysconfig.expand-makefile-vars.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/sysconfig.expand-makefile-vars.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/sysconfig.is-python-build-check-home.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/sysconfig.is-python-build-check-home.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/typing.bytestring.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/typing.bytestring.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/typing.no-type-check-decorator.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/typing.no-type-check-decorator.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/typing.no-type-check-decorator.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/typing.no-type-check-decorator.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/unittest.make-suite.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/unittest.make-suite.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/unittest.removed-aliases.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/unittest.removed-aliases.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/unittest.texttestresult-alias.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/unittest.texttestresult-alias.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/urllib.parse.quoter.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/urllib.parse.quoter.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/urllib.request.urlopen-cafile.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/urllib.request.urlopen-cafile.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/urllib.request.urlopener.removed.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/urllib.request.urlopener.removed.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/symbol-rules/python/webbrowser.macosx.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/symbol-rules/python/webbrowser.macosx.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/test-runners/dotnet/FixtureTest.cs",
+    "input": {
+      "grammar": "csharp",
+      "names": [
+        "csharp"
+      ],
+      "path": "tests/fixtures/test-runners/dotnet/FixtureTest.cs"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/test-runners/go/fixture.go",
+    "input": {
+      "grammar": "go",
+      "names": [
+        "go"
+      ],
+      "path": "tests/fixtures/test-runners/go/fixture.go"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/test-runners/go/fixture_test.go",
+    "input": {
+      "grammar": "go",
+      "names": [
+        "go"
+      ],
+      "path": "tests/fixtures/test-runners/go/fixture_test.go"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/test-runners/gradle/src/test/java/FixtureTest.java",
+    "input": {
+      "grammar": "java",
+      "names": [
+        "java"
+      ],
+      "path": "tests/fixtures/test-runners/gradle/src/test/java/FixtureTest.java"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/test-runners/maven/src/test/java/FixtureTest.java",
+    "input": {
+      "grammar": "java",
+      "names": [
+        "java"
+      ],
+      "path": "tests/fixtures/test-runners/maven/src/test/java/FixtureTest.java"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/test-runners/npm/tests.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/test-runners/npm/tests.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/test-runners/pnpm/tests.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/test-runners/pnpm/tests.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/test-runners/pytest/test_fixture.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/test-runners/pytest/test_fixture.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/test-runners/tox/test_fixture.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/test-runners/tox/test_fixture.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/test-runners/yarn/tests.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/test-runners/yarn/tests.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/upgrade/node-apis/clean/app.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/upgrade/node-apis/clean/app.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/upgrade/node-apis/mixed/app.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/upgrade/node-apis/mixed/app.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/upgrade/python-stdlib/app.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/upgrade/python-stdlib/app.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/usage-parity/client.mts",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "tests/fixtures/usage-parity/client.mts"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/usage-parity/legacy.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/usage-parity/legacy.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/usage-parity/modern.mts",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "tests/fixtures/usage-parity/modern.mts"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/usage-parity/modern.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/usage-parity/modern.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/usage-parity/service.py",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "tests/fixtures/usage-parity/service.py"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/usage-parity/view.tsx",
+    "input": {
+      "grammar": "tsx",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "tests/fixtures/usage-parity/view.tsx"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/vue/negative/src/main.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/vue/negative/src/main.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/vue/positive/src/main.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/vue/positive/src/main.js"
+    }
+  },
+  {
+    "id": "tracked:tests/fixtures/vue/zero/src/main.js",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "tests/fixtures/vue/zero/src/main.js"
+    }
+  },
+  {
+    "id": "inline:csharp:dotnet-usage.test.ts:A.cs:0",
+    "input": {
+      "grammar": "csharp",
+      "names": [
+        "csharp"
+      ],
+      "path": "A.cs",
+      "source": "using Acme.Storage;\n\nclass A { void M() { var a = Account.Parse(\"x\"); var b = new Account(); var c = Acme.Storage.Account.Parse(\"y\"); } }\n"
+    }
+  },
+  {
+    "id": "inline:csharp:dotnet-usage.test.ts:A.cs:1",
+    "input": {
+      "grammar": "csharp",
+      "names": [
+        "csharp"
+      ],
+      "path": "A.cs",
+      "source": "global using Acme.Storage.Blob;\nusing static Acme.Storage.Account;\nusing S = Acme.Storage;\nclass A { void M() { S.Account.Parse(\"x\"); BlobClient(); Parse(); } }\n"
+    }
+  },
+  {
+    "id": "inline:csharp:dotnet-usage.test.ts:A.cs:2",
+    "input": {
+      "grammar": "csharp",
+      "names": [
+        "csharp"
+      ],
+      "path": "A.cs",
+      "source": "using Acme.Storage;\nclass A { void M() { BlobClient(); } }\n"
+    }
+  },
+  {
+    "id": "inline:csharp:dotnet-usage.test.ts:A.cs:3",
+    "input": {
+      "grammar": "csharp",
+      "names": [
+        "csharp"
+      ],
+      "path": "A.cs",
+      "source": "using Acme.Storage.Blob;\nclass A { void M() { Account(); } }\n"
+    }
+  },
+  {
+    "id": "inline:csharp:dotnet-usage.test.ts:A.cs:4",
+    "input": {
+      "grammar": "csharp",
+      "names": [
+        "csharp"
+      ],
+      "path": "A.cs",
+      "source": "using System;\nusing (var s = new System.IO.MemoryStream()) { }\nusing var t = new System.IO.MemoryStream();\n// using Acme.Storage;\n/* Account.Parse(x) */\nclass A { void M(Helper h) { h.Account.Parse(\"x\"); Other.Account(); var s = \"Acme.Storage.Account.Parse(x)\"; } }"
+    }
+  },
+  {
+    "id": "inline:csharp:dotnet-usage.test.ts:B.cs:5",
+    "input": {
+      "grammar": "csharp",
+      "names": [
+        "csharp"
+      ],
+      "path": "B.cs",
+      "source": "class B { }\n"
+    }
+  },
+  {
+    "id": "inline:csharp:dotnet-usage.test.ts:A.cs:6",
+    "input": {
+      "grammar": "csharp",
+      "names": [
+        "csharp"
+      ],
+      "path": "A.cs",
+      "source": "using Acme.Storage;\nclass A { void M() { var p = @\"C:\\dir\\\"; var a = Account.Parse(p); } }\n"
+    }
+  },
+  {
+    "id": "inline:csharp:dotnet-usage.test.ts:A.cs:7",
+    "input": {
+      "grammar": "csharp",
+      "names": [
+        "csharp"
+      ],
+      "path": "A.cs",
+      "source": "using Acme.Storage;\nclass A { void M() {\n  var s = $@\"say \"\"Account.Parse(x)\"\" and\nAccount.Parse(y) still text\";\n  var a = Account.Parse(s);\n} }"
+    }
+  },
+  {
+    "id": "inline:csharp:dotnet-usage.test.ts:A.cs:8",
+    "input": {
+      "grammar": "csharp",
+      "names": [
+        "csharp"
+      ],
+      "path": "A.cs",
+      "source": "using Acme.Storage;\nclass A { string s = @\"open\n Account.Parse(x);\n"
+    }
+  },
+  {
+    "id": "inline:csharp:dotnet-usage.test.ts:A.cs:9",
+    "input": {
+      "grammar": "csharp",
+      "names": [
+        "csharp"
+      ],
+      "path": "A.cs",
+      "source": "using Acme.Storage;\nclass A { void M(CloudStorageAccount account) { var c = account.CreateCloudBlobClient(); } }\n"
+    }
+  },
+  {
+    "id": "inline:go:go-usage.test.ts:main.go:0",
+    "input": {
+      "grammar": "go",
+      "names": [
+        "go"
+      ],
+      "path": "main.go",
+      "source": "package main\n\nimport \"example.com/old\"\n\nfunc main() {\n\told.Do()\n\told.Other()\n}"
+    }
+  },
+  {
+    "id": "inline:go:go-usage.test.ts:svc/svc.go:1",
+    "input": {
+      "grammar": "go",
+      "names": [
+        "go"
+      ],
+      "path": "svc/svc.go",
+      "source": "package svc\n\nimport (\n\t\"fmt\"\n\tlegacy \"example.com/old/sub\"\n\t_ \"example.com/old/side\"\n)\n\nfunc f() { legacy.Run(); fmt.Println(\"old.Do()\") }"
+    }
+  },
+  {
+    "id": "inline:go:go-usage.test.ts:a.go:2",
+    "input": {
+      "grammar": "go",
+      "names": [
+        "go"
+      ],
+      "path": "a.go",
+      "source": "package a\n\nimport \"example.com/old/v2\"\n// old.Do() in a comment\nvar s = \"old.Do()\"\nfunc f() { old.Do() }"
+    }
+  },
+  {
+    "id": "inline:go:go-usage.test.ts:a.go:3",
+    "input": {
+      "grammar": "go",
+      "names": [
+        "go"
+      ],
+      "path": "a.go",
+      "source": "package a\n\nimport (\n\t. \"example.com/old\"\n)\nfunc f() { Do() }"
+    }
+  },
+  {
+    "id": "inline:go:go-usage.test.ts:a.go:4",
+    "input": {
+      "grammar": "go",
+      "names": [
+        "go"
+      ],
+      "path": "a.go",
+      "source": "package a\n\nimport (\n\t// \"example.com/old\"\n\t\"example.com/older\"\n)"
+    }
+  },
+  {
+    "id": "inline:go:go-usage.test.ts:main.go:5",
+    "input": {
+      "grammar": "go",
+      "names": [
+        "go"
+      ],
+      "path": "main.go",
+      "source": "package main\n\nimport \"example.com/old\"\n\nfunc main() { old.Do() }"
+    }
+  },
+  {
+    "id": "inline:java:java-usage.test.ts:src/main/java/App.java:0",
+    "input": {
+      "grammar": "java",
+      "names": [
+        "java"
+      ],
+      "path": "src/main/java/App.java",
+      "source": "package app;\n\nimport com.mysql.jdbc.Driver;\nimport static com.mysql.cj.util.StringUtils.isNullOrEmpty;\nimport com.mysql.cj.jdbc.*;\nimport java.util.List;\nimport com.mysqlx.Other;\n\nclass App {}"
+    }
+  },
+  {
+    "id": "inline:java:java-usage.test.ts:A.java:1",
+    "input": {
+      "grammar": "java",
+      "names": [
+        "java"
+      ],
+      "path": "A.java",
+      "source": "// import com.mysql.jdbc.Driver;\n/* import com.mysql.jdbc.Driver;\nimport com.mysql.jdbc.Driver; */\nclass A { String s = \"import com.mysql.jdbc.Driver;\"; }"
+    }
+  },
+  {
+    "id": "inline:java:java-usage.test.ts:A.java:2",
+    "input": {
+      "grammar": "java",
+      "names": [
+        "java"
+      ],
+      "path": "A.java",
+      "source": "import com.mysql.Driver;\n"
+    }
+  },
+  {
+    "id": "inline:java:java-usage.test.ts:src/main/java/Db.java:3",
+    "input": {
+      "grammar": "java",
+      "names": [
+        "java"
+      ],
+      "path": "src/main/java/Db.java",
+      "source": "import com.mysql.cj.jdbc.Driver;\n\nclass Db {}\n"
+    }
+  },
+  {
+    "id": "inline:java:java-usage.test.ts:A.java:4",
+    "input": {
+      "grammar": "java",
+      "names": [
+        "java"
+      ],
+      "path": "A.java",
+      "source": "import com.mysql.Driver;\n"
+    }
+  },
+  {
+    "id": "inline:javascript:source-usage.test.ts:src/worker.cjs:0",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "src/worker.cjs",
+      "source": "const { post: send } = require(\"request\");\nsend({ url: \"https://example.com\" });\n"
+    }
+  },
+  {
+    "id": "inline:javascript:source-usage.test.ts:node_modules/request/index.js:1",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "node_modules/request/index.js",
+      "source": "module.exports = request;\nrequest.get();\n"
+    }
+  },
+  {
+    "id": "inline:javascript:source-usage.test.ts:src/app.js:2",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "src/app.js",
+      "source": "import { render } from 'react-dom';\nrender(app, root);\n"
+    }
+  },
+  {
+    "id": "inline:javascript:usage-js.test.ts:default-and-named.js:3",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "default-and-named.js",
+      "source": "import request, { get } from \"request\";\nrequest(url);\nget(url);\n"
+    }
+  },
+  {
+    "id": "inline:javascript:usage-js.test.ts:side-effect.js:4",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "side-effect.js",
+      "source": "import \"request\";\n"
+    }
+  },
+  {
+    "id": "inline:javascript:usage-js.test.ts:commonjs.cjs:5",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "commonjs.cjs",
+      "source": "const { post: send } = require(\"request\");\nsend({ url: \"https://example.com\" });\nconst request = require('request');\nrequest.get(url);\nrequest(url);\nlet old = require(\"request\");\nold.post(url);\n"
+    }
+  },
+  {
+    "id": "inline:javascript:usage-js.test.ts:dynamic.mjs:6",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "dynamic.mjs",
+      "source": "const loaded = import(\"request\");\n"
+    }
+  },
+  {
+    "id": "inline:javascript:usage-js.test.ts:constructors.js:7",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "constructors.js",
+      "source": "const r = require(\"request\");\nconst client = new r.Client();\n"
+    }
+  },
+  {
+    "id": "inline:javascript:usage-js.test.ts:alias-require.js:8",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "alias-require.js",
+      "source": "const get = require(\"request\").get;\nget(url);\nconst lib = require(\"request\");\nconst defaults = lib.defaults;\ndefaults.get(url);\n"
+    }
+  },
+  {
+    "id": "inline:javascript:usage-js.test.ts:inline.js:9",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "inline.js",
+      "source": "module.exports = require(\"request\");\nrequire(\"request\").get(url);\nconst mod = await import(\"request\");\nmod.post(url);\nconst { get } = await import(\"request\");\nget(url);\n"
+    }
+  },
+  {
+    "id": "inline:javascript:usage-js.test.ts:broken.js:10",
+    "input": {
+      "grammar": "javascript",
+      "names": [
+        "javascript"
+      ],
+      "path": "broken.js",
+      "source": "import request from \"request\";\nrequest.get(url);\nfunction (( {\n"
+    }
+  },
+  {
+    "id": "inline:python:source-usage.test.ts:app.py:0",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "app.py",
+      "source": "import nose as legacy\nlegacy.run()\nfrom nose import main as nose_main\nnose_main()\n"
+    }
+  },
+  {
+    "id": "inline:python:source-usage.test.ts:settings.py:1",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "settings.py",
+      "source": "TEST_RUNNER = \"django_nose.NoseTestSuiteRunner\"\n"
+    }
+  },
+  {
+    "id": "inline:python:usage-python.test.ts:plain.py:2",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "plain.py",
+      "source": "import requests\nrequests.get(\"https://example.com\")\ntext = \"requests.post()\"\n# requests.post(\"ignored\")\n"
+    }
+  },
+  {
+    "id": "inline:python:usage-python.test.ts:aliased.py:3",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "aliased.py",
+      "source": "import requests as http\nhttp.post(url, data=data)\nhttp(options)\n"
+    }
+  },
+  {
+    "id": "inline:python:usage-python.test.ts:from-import.py:4",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "from-import.py",
+      "source": "from requests import get, post as send\nget(url)\nsend(url)\n"
+    }
+  },
+  {
+    "id": "inline:python:usage-python.test.ts:submodule.py:5",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "submodule.py",
+      "source": "import requests.adapters\nrequests.get(url)\nfrom requests.adapters import HTTPAdapter\nHTTPAdapter()\n"
+    }
+  },
+  {
+    "id": "inline:python:usage-python.test.ts:constructors.py:6",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "constructors.py",
+      "source": "import requests\nsession = requests.Session()\n"
+    }
+  },
+  {
+    "id": "inline:python:usage-python.test.ts:lookalikes.py:7",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "lookalikes.py",
+      "source": "# import requests\nexample = \"requests.get()\"\ndef requests_factory(): pass\nimport requests_toolbelt\nrequests_toolbelt.get(url)\n"
+    }
+  },
+  {
+    "id": "inline:python:usage-python.test.ts:src/client.py:8",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "src/client.py",
+      "source": "import requests\n  requests.get(\"https://example.com\")\n"
+    }
+  },
+  {
+    "id": "inline:python:usage-python.test.ts:imports.py:9",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "imports.py",
+      "source": "import os, requests\nimport requests.adapters as adapters\nfrom requests import *\nfrom requests.adapters import (\n    HTTPAdapter,\n)\nfrom . import requests\n"
+    }
+  },
+  {
+    "id": "inline:python:usage-python.test.ts:alias.py:10",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "alias.py",
+      "source": "import requests\nget = requests.get\nsession = requests\nfetch = session.get\nget(url)\nsession.post(url)\nfetch(url)\nsession(options)\n"
+    }
+  },
+  {
+    "id": "inline:python:usage-python.test.ts:from-alias.py:11",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "from-alias.py",
+      "source": "from requests import get as fetch, adapters as a\nagain = fetch\nagain(url)\na.HTTPAdapter()\n"
+    }
+  },
+  {
+    "id": "inline:python:usage-python.test.ts:multiline.py:12",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "multiline.py",
+      "source": "def handler():\n    import requests\n    return requests.get(\n        \"https://example.com\",\n    )\n\nclient = (requests\n    .Session())\n"
+    }
+  },
+  {
+    "id": "inline:python:usage-python.test.ts:lookalike.py:13",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "lookalike.py",
+      "source": "import requests_toolbelt\nfrom other import requests\nrequests_toolbelt.get(url)\nrequests.get(url)\nholder = {\"requests\": lambda: 1}\nholder[\"requests\"]()\nget = lambda: 1\nget()\n# import requests\ntext = \"\"\"requests.get()\"\"\"\n"
+    }
+  },
+  {
+    "id": "inline:python:usage-python.test.ts:unicode.py:14",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "unicode.py",
+      "source": "label = \"héllo 😀\"; import requests; requests.get(label)\n"
+    }
+  },
+  {
+    "id": "inline:python:usage-python.test.ts:broken.py:15",
+    "input": {
+      "grammar": "python",
+      "names": [
+        "python"
+      ],
+      "path": "broken.py",
+      "source": "import requests\nrequests.get(url)\ndef (( :\n"
+    }
+  },
+  {
+    "id": "inline:typescript:source-usage.test.ts:src/client.ts:0",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "src/client.ts",
+      "source": "import legacyRequest from \"request\";\nlegacyRequest.get(\"https://example.com\");\nconst text = \"legacyRequest.post()\";\n// legacyRequest.post(\"ignored\");\n"
+    }
+  },
+  {
+    "id": "inline:typescript:source-usage.test.ts:src/clean.ts:1",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "src/clean.ts",
+      "source": "// import request from \"request\";\nconst example = \"request.get()\";\nexport function requestFactory() {}\n"
+    }
+  },
+  {
+    "id": "inline:typescript:source-usage.test.ts:src/client.ts:2",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "src/client.ts",
+      "source": "import legacyRequest from \"request\";\nlegacyRequest.get(\"https://example.com\");\n"
+    }
+  },
+  {
+    "id": "inline:typescript:source-usage.test.ts:locked/hidden.ts:3",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "locked/hidden.ts",
+      "source": "import legacyRequest from \"request\";\nlegacyRequest.get(\"https://example.com\");\n"
+    }
+  },
+  {
+    "id": "inline:typescript:source-usage.test.ts:vendor/legacy/client.ts:4",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "vendor/legacy/client.ts",
+      "source": "import legacyRequest from \"request\";\nlegacyRequest.get(\"https://example.com\");\n"
+    }
+  },
+  {
+    "id": "inline:typescript:usage-js.test.ts:default-import.ts:5",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "default-import.ts",
+      "source": "import legacyRequest from \"request\";\nlegacyRequest.get(\"https://example.com\");\nconst text = \"legacyRequest.post()\";\n// legacyRequest.post(\"ignored\");\n"
+    }
+  },
+  {
+    "id": "inline:typescript:usage-js.test.ts:namespace.ts:6",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "namespace.ts",
+      "source": "import * as r from 'request';\nr.post({ url });\nr(options);\n"
+    }
+  },
+  {
+    "id": "inline:typescript:usage-js.test.ts:named.ts:7",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "named.ts",
+      "source": "import { get as fetchIt, post } from \"request\";\nfetchIt(url);\npost(url);\n"
+    }
+  },
+  {
+    "id": "inline:typescript:usage-js.test.ts:type-only.ts:8",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "type-only.ts",
+      "source": "import type { Options } from \"request\";\nimport request from \"request\";\nrequest.get(url as string);\n"
+    }
+  },
+  {
+    "id": "inline:typescript:usage-js.test.ts:lookalikes.ts:9",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "lookalikes.ts",
+      "source": "// import request from \"request\";\nconst example = \"request.get()\";\nexport function requestFactory() {}\n"
+    }
+  },
+  {
+    "id": "inline:typescript:usage-js.test.ts:src/client.ts:10",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "src/client.ts",
+      "source": "import legacyRequest from \"request\";\n  legacyRequest.get(\"https://example.com\");\n"
+    }
+  },
+  {
+    "id": "inline:typescript:usage-js.test.ts:alias.ts:11",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "alias.ts",
+      "source": "import request from \"request\";\nconst get = request.get;\nconst { post: send } = request;\nconst again = request;\nget(url);\nsend(url);\nagain.get(url);\nagain(options);\nconst { get: finalGet } = again;\nfinalGet(url);\n"
+    }
+  },
+  {
+    "id": "inline:typescript:usage-js.test.ts:multiline.ts:12",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "multiline.ts",
+      "source": "import request from \"request\";\nrequest\n  .get(\n    \"https://example.com\",\n  );\nconst client = new request\n  .Client();\nrequest?.post(url);\n(request as any).get(url);\nrequest!.get(url);\n"
+    }
+  },
+  {
+    "id": "inline:typescript:usage-js.test.ts:reexport.ts:13",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "reexport.ts",
+      "source": "export { get } from \"request\";\nexport * from 'request';\nimport legacy = require(\"request\");\nlegacy.get(url);\n"
+    }
+  },
+  {
+    "id": "inline:typescript:usage-js.test.ts:multi.ts:14",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "multi.ts",
+      "source": "import {\n  get,\n  post as send,\n} from \"request\";\nsend(url);\nget(url);\n"
+    }
+  },
+  {
+    "id": "inline:typescript:usage-js.test.ts:lookalike.ts:15",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "lookalike.ts",
+      "source": "import other from \"requests\";\nimport request from \"request-promise\";\nother.get(url);\nrequest.get(url);\nconst holder = { request: () => 1 };\nholder.request();\nconst get = () => 1;\nget();\n/* import request from \"request\" */\nconst text = `request.get()`;\n"
+    }
+  },
+  {
+    "id": "inline:typescript:usage-js.test.ts:unicode.ts:16",
+    "input": {
+      "grammar": "typescript",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "unicode.ts",
+      "source": "const label = \"héllo 😀\"; import request from \"request\"; request.get(label);\n"
+    }
+  },
+  {
+    "id": "inline:tsx:usage-js.test.ts:view.tsx:0",
+    "input": {
+      "grammar": "tsx",
+      "names": [
+        "javascript",
+        "typescript"
+      ],
+      "path": "view.tsx",
+      "source": "import request from \"request\";\nexport const View = (): JSX.Element => <div onClick={() => request.post(url as string)} />;\n"
+    }
+  }
+]

@@ -128,6 +128,8 @@ pub fn record_check(check: &Value, env: Option<&Value>, now: Option<&Value>) -> 
 /// parseEntry(line: string): UsageEntry | undefined
 /// ```
 pub fn parse_entry(line: &str) -> CoreResult<Option<Value>> {
+    // shortcut: baseline JSON.parse preserves lone UTF-16 surrogates in purl/ruleIds; the
+    // shared Rust JS parser maps them to U+FFFD because Rust strings are scalar values.
     let Ok(Value::Object(mut value)) = js_parse(line) else {
         return Ok(None);
     };
@@ -236,7 +238,7 @@ pub fn summarize_usage(file: &str) -> CoreResult<Value> {
             .count
             .partial_cmp(&left.1.count)
             .unwrap_or(std::cmp::Ordering::Equal)
-            .then_with(|| velella_ebb::validate::js::locale_compare(&left.0, &right.0))
+            .then_with(|| crate::port::collation::locale_compare(&left.0, &right.0))
     });
     let blocked_values: Vec<Value> = blocked_rows
         .into_iter()
@@ -420,5 +422,20 @@ mod tests {
             render_usage_text(&summary).unwrap(),
             "Offing usage from /tmp/usage.jsonl\nChecks: 3 (2026-10-01T00:00:00.000Z to 2026-10-02T00:00:00.000Z)\n  blocked (affected): 2\n  version-dependent:  1\n  not-affected:       0\n  no-data:            0\n\nBlocked packages:\n  pkg:npm/x x2 (high): npm.a, npm.b\n\nSkipped 1 unreadable line."
         );
+    }
+
+    #[test]
+    fn documents_lone_surrogates_and_orders_non_ascii_purls() {
+        let parsed = parse_entry(
+            r#"{"at":"2026-10-01T00:00:00.000Z","purl":"pkg:npm/\ud800","status":"affected","ruleIds":["r\ud800"]}"#,
+        )
+        .unwrap()
+        .unwrap();
+        assert_eq!(parsed["purl"], "pkg:npm/\u{FFFD}");
+        assert_eq!(parsed["ruleIds"][0], "r\u{FFFD}");
+
+        let mut purls = ["pkg:npm/z", "pkg:npm/ä", "pkg:npm/a", "pkg:npm/é"];
+        purls.sort_by(|left, right| crate::port::collation::locale_compare(left, right));
+        assert_eq!(purls, ["pkg:npm/a", "pkg:npm/ä", "pkg:npm/é", "pkg:npm/z"]);
     }
 }

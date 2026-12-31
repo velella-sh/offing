@@ -916,6 +916,10 @@ mod tests {
             npm_workspace_patterns(None, Some(pnpm), None),
             ["packages/*", "!packages/b"]
         );
+        assert_eq!(
+            npm_workspace_patterns(None, Some("packages: [some\n  workspace/*]\n"), None),
+            ["some workspace/*"]
+        );
         let lerna = r#"{"packages":["packages/*"]}"#;
         assert_eq!(
             npm_workspace_patterns(None, None, Some(lerna)),

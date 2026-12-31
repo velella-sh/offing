@@ -1,7 +1,7 @@
 //! Port of `src/engine/resolve.ts`.
 
+use crate::port::collation::locale_compare;
 use serde_json::Value;
-use velella_ebb::validate::js::locale_compare;
 
 use crate::port::forecast_version::public_finding;
 use crate::port::required::{CoreResult, js_number};

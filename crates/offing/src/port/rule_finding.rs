@@ -1,12 +1,12 @@
 //! Port of `src/rule-finding.ts`.
 
+use crate::port::collation::locale_compare;
 use crate::port::required::{CoreResult, JsError};
 use crate::types::{
     DetectorFinding, DetectorFindingSupport, Effort, EvidenceSource, MigrationGuidance, Severity,
     SourceLocation, SourceUsage,
 };
 use serde_json::Value;
-use velella_ebb::validate::js::locale_compare;
 
 fn string_field(rule: &Value, key: &str) -> CoreResult<String> {
     rule.get(key)
@@ -129,7 +129,6 @@ pub fn compare_by_location(left: &Value, right: &Value) -> CoreResult<f64> {
 }
 
 /// Sorts findings by location, then id.
-// shortcut: locale_compare in velella_ebb orders ASCII only, not full ICU collation; revisit if non-ASCII ids need exact baseline order.
 pub fn sort_findings(findings: &mut [DetectorFinding]) -> CoreResult<()> {
     findings.sort_by(|left, right| {
         left.location

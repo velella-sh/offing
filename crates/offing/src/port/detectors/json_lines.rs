@@ -241,6 +241,8 @@ impl JsonReader {
                     }
                 }
             }
+            // shortcut: baseline JSON.parse keeps a lone UTF-16 surrogate, which Rust `String`
+            // cannot hold; this parser maps it to U+FFFD until strings represent lone surrogates.
             return Ok('\u{FFFD}'.to_string());
         }
         if (0xDC00..=0xDFFF).contains(&code) {
@@ -727,6 +729,23 @@ mod tests {
         assert_eq!(
             a.pointer("/value/value").and_then(Value::as_str),
             Some("é\n\"")
+        );
+    }
+
+    #[test]
+    fn documents_the_lone_surrogate_replacement() {
+        let node = read_json_lines("{\"a\":\"\\ud800\",\"b\":\"\\udc00x\"}", &comments(false))
+            .unwrap()
+            .unwrap();
+        let a = member(Some(&node), "a").unwrap().unwrap();
+        let b = member(Some(&node), "b").unwrap().unwrap();
+        assert_eq!(
+            a.pointer("/value/value").and_then(Value::as_str),
+            Some("\u{FFFD}")
+        );
+        assert_eq!(
+            b.pointer("/value/value").and_then(Value::as_str),
+            Some("\u{FFFD}x")
         );
     }
 }

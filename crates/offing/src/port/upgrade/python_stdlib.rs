@@ -142,15 +142,15 @@ fn issues_from(rules: &[Value], analyses: &[SourceUsageAnalysis]) -> CoreResult<
     Ok(issues)
 }
 
-pub type SourceUsageBoundary =
-    dyn Fn(&str, &[SourceUsageContract]) -> CoreResult<Vec<SourceUsageAnalysis>>;
+pub type SourceUsageBoundary<'a> =
+    dyn Fn(&str, &[SourceUsageContract]) -> CoreResult<Vec<SourceUsageAnalysis>> + 'a;
 
 /// Runs the analyzer against an injected source-usage boundary answer. Tests use this until
 /// Source Usage (Wave 2) is wired in.
-pub fn analyze_with(
+pub fn analyze_with<'a>(
     root: &Value,
     target: &Value,
-    analyze_source_usage: &SourceUsageBoundary,
+    analyze_source_usage: &SourceUsageBoundary<'a>,
 ) -> CoreResult<Vec<Value>> {
     let root = root_text(root)?;
     let rules = matching_rules(target)?;
@@ -216,5 +216,39 @@ mod tests {
         assert!(applies_to_target(&rule, &json!({"version": "3.13"})).unwrap());
         assert!(!applies_to_target(&rule, &json!({"version": "3.12"})).unwrap());
         assert!(!applies_to_target(&json!({"vers": "bad"}), &json!({"version": "3.13"})).unwrap());
+    }
+
+    #[test]
+    fn keeps_the_source_usage_boundary_injectable() {
+        let analyses = json!([{
+            "contractId": "python.symbol.datetime.utcnow",
+            "usages": [{
+                "kind": "symbol",
+                "language": "python",
+                "symbol": "datetime.datetime.utcnow",
+                "location": {"path": "app.py", "line": 2},
+                "excerpt": "value = datetime.utcnow()"
+            }],
+            "impact": {"usageCount": 1, "affectedFiles": 1, "level": "none"}
+        }]);
+        let issues = analyze_with(
+            &json!("/repo"),
+            &json!({"version": "3.12"}),
+            &|root, contracts| {
+                assert_eq!(root, "/repo");
+                assert!(
+                    contracts
+                        .iter()
+                        .any(|contract| contract.id == "python.symbol.datetime.utcnow")
+                );
+                Ok(vec![serde_json::from_value(analyses[0].clone()).unwrap()])
+            },
+        )
+        .unwrap();
+        assert_eq!(issues.len(), 1);
+        assert_eq!(issues[0]["analyzer"], "python-stdlib");
+        assert_eq!(issues[0]["path"], "app.py");
+        let error = analyze(&json!("/repo"), &json!({"version": "3.12"})).unwrap_err();
+        assert!(error.message.contains("deferred until Wave 2"));
     }
 }

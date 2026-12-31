@@ -55,6 +55,15 @@ async function runRaw(input, importOriginal) {
     }
     case "paths.relative": {
       const { relativePosix } = await load("paths");
+      if (typeof input.cwd === "string") {
+        const original = process.cwd;
+        process.cwd = () => input.cwd;
+        try {
+          return relativePosix(input.root, input.target);
+        } finally {
+          process.cwd = original;
+        }
+      }
       return relativePosix(input.root, input.target);
     }
     case "jsonLines.read": {
@@ -123,7 +132,15 @@ async function runRaw(input, importOriginal) {
       const value = input.mode === "rule" ? input.value : reviveFunctions(input.value);
       if (input.mode === "rule") return mod.isDeprecationRule(value);
       if (input.mode === "assert") return mod.assertDetectorCompatible(value);
-      return mod.defineDetector(value);
+      const defined = mod.defineDetector(value);
+      if (input.mode === "define") {
+        return {
+          apiVersion: defined.apiVersion,
+          id: defined.id,
+          scan: typeof defined.scan,
+        };
+      }
+      return defined;
     }
     case "cachePaths": {
       const mod = await load("cache-paths");
@@ -299,24 +316,32 @@ async function runRaw(input, importOriginal) {
     }
     case "define": {
       const { defineCodemod } = await load("fix/kit/define");
-      const definition = {
-        ...input.definition,
-        plan(result, refuse) {
-          if (input.plan === "filtered") {
-            return { root: result.root, findings: result.findings };
-          }
-          if (input.plan === "empty") return [];
-          throw new Error("unsupported plan fixture");
-        },
+      const runDefinition = async (entry) => {
+        const definition = {
+          ...entry.definition,
+          plan(result, refuse) {
+            if (entry.plan === "filtered") {
+              return { root: result.root, findings: result.findings };
+            }
+            if (entry.plan === "empty") return [];
+            throw new Error("unsupported plan fixture");
+          },
+        };
+        const fixer = defineCodemod(definition);
+        if (entry.mode === "covers") return fixer.covers?.(entry.finding);
+        const refusals = [];
+        const result = await fixer.plan(
+          { root: entry.root ?? "", findings: entry.findings ?? [] },
+          (finding, reason) => refusals.push({ ruleId: finding.ruleId, reason }),
+        );
+        return { result, refusals };
       };
-      const fixer = defineCodemod(definition);
-      if (input.mode === "covers") return fixer.covers?.(input.finding);
-      const refusals = [];
-      const result = await fixer.plan(
-        { root: input.root ?? "", findings: input.findings ?? [] },
-        (finding, reason) => refusals.push({ ruleId: finding.ruleId, reason }),
-      );
-      return { result, refusals };
+      if (input.mode === "independent") {
+        const results = [];
+        for (const entry of input.definitions ?? []) results.push(await runDefinition(entry));
+        return results;
+      }
+      return runDefinition(input);
     }
     case "pythonStdlib": {
       const fs = await import("node:fs/promises");

@@ -167,5 +167,22 @@
   {"id":"cache-empty-xdg","input":{"op":"cachePaths","mode":"cache","env":{"XDG_CACHE_HOME":""},"platform":"linux","home":"/home/me"}},
   {"id":"cache-empty-local","input":{"op":"cachePaths","mode":"cache","env":{"LOCALAPPDATA":""},"platform":"win32","home":"C:\\\\Users\\\\me"}},
   {"id":"mise-bom","input":{"op":"mise.parse","text":"﻿[tools]\nnode = \"20\"\n"}},
-  {"id":"github-actions-yaml-surrogate","input":{"op":"githubActions","mode":"runners","text":"jobs:\n  build:\n    runs-on: \"\\uD83D\\uDE00\"\n"}}
+  {"id":"github-actions-yaml-surrogate","input":{"op":"githubActions","mode":"runners","text":"jobs:\n  build:\n    runs-on: \"\\uD83D\\uDE00\"\n"}},
+  {"id":"mise-date-time","input":{"op":"mise.parse","text":"published = 1979-05-27 07:32:00\n[tools]\nnode = \"20\"\n"}},
+  {"id":"mise-duplicate-tools","input":{"op":"mise.parse","text":"[tools]\nnode = \"20\"\n[tools]\npython = \"3.12\"\n"}},
+  {"id":"workspaces-pnpm-multiline-plain","input":{"op":"workspaces","mode":"npmPatterns","pnpm":"packages: [some\n  workspace/*]\n"}},
+  {"id":"paths-relative-root-cwd","input":{"op":"paths.relative","root":"/","target":"./src","cwd":"/work"}},
+  {"id":"paths-relative-absolute-cwd","input":{"op":"paths.relative","root":"/","target":"/work/src","cwd":"/work"}},
+  {"id":"rule-finding-sort-non-ascii","input":{"op":"ruleFinding","mode":"sort","findings":[{"id":"a_b","location":{"path":"a"}},{"id":"a:b","location":{"path":"a"}},{"id":"a-ä","location":{"path":"a"}},{"id":"a_z","location":{"path":"a"}},{"id":"a-Ä","location":{"path":"a"}},{"id":"aé","location":{"path":"a"}},{"id":"npm.ä","location":{"path":"a"}},{"id":"npm.a","location":{"path":"a"}},{"id":"npm.z","location":{"path":"a"}},{"id":"😀","location":{"path":"a"}},{"id":"1","location":{"path":"a"}}]}},
+  {"id":"sdk-define-callable","input":{"op":"sdk","mode":"define","value":{"apiVersion":"offing.detector.v1","id":"valid-detector","scan":{"$function":true}}}},
+  {"id":"define-plan-first-rule-priority","input":{"op":"define","plan":"filtered","definition":{"id":"x","rules":[{"id":"npm.*","replacement":"first","reason":"First rule."},{"id":"npm.x","replacement":"second","reason":"Second rule."}]},"root":"/r","findings":[{"ruleId":"npm.x","replacement":"second"}]}},
+  {"id":"define-plan-refusal-order","input":{"op":"define","plan":"empty","definition":{"id":"x","rules":[{"id":"npm.*","replacement":"next","reason":"Use next."}]},"root":"/r","findings":[{"ruleId":"npm.b","replacement":"old"},{"ruleId":"npm.a","replacement":"old"}]}},
+  {"id":"define-independent-fixers","input":{"op":"define","mode":"independent","definitions":[{"definition":{"id":"first","rules":[{"id":"npm.first","replacement":"next","reason":"Now next."}]},"plan":"filtered","root":"/first","findings":[{"ruleId":"npm.first","replacement":"old"}]},{"definition":{"id":"second","rules":["python.second"]},"plan":"empty","root":"/second","findings":[{"ruleId":"python.second"}]}]}},
+  {"id":"version-ceiling-prerelease-or","input":{"op":"versionCeiling","mode":"ceiling","rules":[{"id":"a","vers":"vers:npm/>=0.0.1"},{"id":"b","vers":"vers:npm/>=1.0.0"}],"constraint":"0.1.0-beta2 || >=1","segment":0,"step":1}},
+  {"id":"version-ceiling-wildcard-eq","input":{"op":"versionCeiling","mode":"ceiling","rules":[{"id":"a","vers":"vers:semver/>=3.8.0"},{"id":"b","vers":"vers:semver/>=3.9.0"},{"id":"c","vers":"vers:semver/>=3.10.0"}],"constraint":"<=3.9","segment":1,"step":1}},
+  {"id":"version-ceiling-pessimistic","input":{"op":"versionCeiling","mode":"ceiling","rules":[{"id":"a","vers":"vers:semver/>=3.8.0"},{"id":"b","vers":"vers:semver/>=3.9.0"}],"constraint":"~=3.9.0","segment":1,"step":1}},
+  {"id":"version-ceiling-two-clauses","input":{"op":"versionCeiling","mode":"ceiling","rules":[{"id":"a","vers":"vers:semver/>=1.8.0"},{"id":"b","vers":"vers:semver/>=1.9.0"},{"id":"c","vers":"vers:semver/>=1.10.0"}],"constraint":"1.9.8 1.8.0","segment":1,"step":1}},
+  {"id":"version-containing-wildcard-eq","input":{"op":"versionCeiling","mode":"containing","rules":[{"id":"r","vers":"vers:semver/==3.9.*"}],"exact":"3.9.4"}},
+  {"id":"version-containing-upper-short","input":{"op":"versionCeiling","mode":"containing","rules":[{"id":"r","vers":"vers:semver/<=3.9"}],"exact":"3.9.18"}},
+  {"id":"version-containing-prerelease-range","input":{"op":"versionCeiling","mode":"containing","rules":[{"id":"r","vers":"vers:npm/>=0.77.0-0|<0.85.0-0"}],"exact":"0.80.0"}}
 ]
