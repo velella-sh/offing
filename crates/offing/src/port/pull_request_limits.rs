@@ -1,6 +1,8 @@
 //! Port of `src/pull-request-limits.ts`.
 
-use crate::port::offing_error::{PortError, PortResult, js_non_finite_text, js_number_to_string};
+use crate::port::offing_error::{
+    PortError, PortResult, js_lossy_text, js_non_finite_text, js_number_to_string,
+};
 use chrono::{DateTime, Datelike, NaiveDate, Timelike, Weekday};
 use flate2::read::GzDecoder;
 use regex::Regex;
@@ -19,10 +21,10 @@ pub struct LimitError {
 
 impl LimitError {
     pub fn message(&self, file_path: &str) -> String {
-        format!(
+        js_lossy_text(&format!(
             "Invalid {} in {}: expected {}.",
             self.key, file_path, self.expected
-        )
+        ))
     }
 }
 
@@ -711,7 +713,7 @@ fn timezone_error_label(value: &Value) -> String {
         return label.to_string();
     }
     match value {
-        Value::String(text) => text.clone(),
+        Value::String(text) => js_lossy_text(text),
         Value::Number(number) => number
             .as_f64()
             .map(js_number_to_string)
@@ -753,20 +755,20 @@ pub fn clock(window: &Value, now_ms: f64) -> PortResult<Map<String, Value>> {
     let epoch_seconds = (now_ms / 1000.0).floor() as i64;
     let offset = zone_offset(&zone, epoch_seconds).ok_or_else(|| PortError {
         name: "RangeError".into(),
-        message: format!(
+        message: js_lossy_text(&format!(
             "Invalid time zone specified: {}",
             window
                 .get("timezone")
                 .filter(|value| !value.is_null())
                 .map(timezone_error_label)
                 .unwrap_or_else(|| zone.clone())
-        ),
+        )),
         code: None,
     })?;
     let local = DateTime::from_timestamp(epoch_seconds + offset, 0)
         .ok_or_else(|| PortError {
             name: "RangeError".into(),
-            message: format!("Invalid time zone specified: {zone}"),
+            message: js_lossy_text(&format!("Invalid time zone specified: {zone}")),
             code: None,
         })?
         .naive_utc();

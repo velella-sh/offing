@@ -5,6 +5,15 @@ export async function run(input, importOriginal) {
     const args = input.filePath === undefined ? [input.raw] : [input.raw, input.filePath];
     return validateConfig(...args);
   }
+  if (op === "validateConfigText") {
+    const { validateConfig } = await importOriginal("config.js");
+    const args = input.filePath === undefined ? [JSON.parse(input.text)] : [JSON.parse(input.text), input.filePath];
+    return JSON.stringify(validateConfig(...args));
+  }
+  if (op === "checkedResultText") {
+    const { checkedResult } = await importOriginal("agent-drivers/result.js");
+    return JSON.stringify(checkedResult(JSON.parse(input.text)));
+  }
   if (op === "patternSource") {
     const { patternToRegExp } = await importOriginal("config.js");
     return patternToRegExp(input.pattern).source;

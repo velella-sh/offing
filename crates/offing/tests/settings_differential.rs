@@ -89,6 +89,19 @@ fn run_config(input: &Value) -> Outcome {
                     .map(normalize),
             )
         }
+        Some("validateConfigText") => {
+            let text = input.get("text").and_then(Value::as_str).unwrap_or("");
+            let file_path = input.get("filePath").and_then(Value::as_str);
+            match offing_error::js_json_parse(text) {
+                Ok(raw) => match config::validate_config(&raw, file_path) {
+                    Ok(value) => value_outcome(Value::String(mcp::limit::serialized_compact_js(
+                        &offing_error::JsValue::from_json(&value),
+                    ))),
+                    Err(error) => error_outcome(error),
+                },
+                Err(error) => error_outcome(error),
+            }
+        }
         Some("patternSource") => value_outcome(Value::String(config::pattern_to_regexp_source(
             input.get("pattern").and_then(Value::as_str).unwrap_or(""),
         ))),
@@ -232,6 +245,18 @@ fn run_misc(input: &Value) -> Outcome {
         "secrets" => run_secrets(input),
         "pullWindow" => run_pull_window(input),
         "pullOpening" => run_pull_opening(input),
+        "checkedResultText" => {
+            let text = input.get("text").and_then(Value::as_str).unwrap_or("");
+            match offing_error::js_json_parse(text) {
+                Ok(value) => match agent_drivers::result::checked_result(&value) {
+                    Ok(value) => value_outcome(Value::String(mcp::limit::serialized_compact_js(
+                        &offing_error::JsValue::from_json(&value),
+                    ))),
+                    Err(error) => error_outcome(error),
+                },
+                Err(error) => error_outcome(error),
+            }
+        }
         "parsePullRequests" => {
             let value = input.get("value").cloned().unwrap_or(Value::Null);
             match pull_request_limits::parse_pull_request_limits(&value) {
@@ -857,12 +882,15 @@ fn run_mcp(input: &Value) -> Outcome {
 fn settings_adapter(input: &Value) -> Result<Outcome, String> {
     let op = input.get("op").and_then(Value::as_str).unwrap_or("");
     let outcome = match op {
-        "validateConfig" | "patternSource" | "matchesIgnore" | "applyIgnore" => run_config(input),
+        "validateConfig" | "validateConfigText" | "patternSource" | "matchesIgnore"
+        | "applyIgnore" => run_config(input),
         "kube" | "riskScore" | "isPulledIn" | "parseAgentAuthors" | "matchesAgent"
         | "renderAgentSection" | "agentInstructions" | "offingError" | "errorTables"
         | "configAction" | "autopilotConfig" | "autopilotScope" | "secrets" | "pullWindow"
         | "pullOpening" | "parsePullRequests" | "i18n" | "catalogDigest" | "whyRed"
-        | "initHooksPure" | "agentResult" | "resolvePointer" | "json" => run_misc(input),
+        | "initHooksPure" | "agentResult" | "checkedResultText" | "resolvePointer" | "json" => {
+            run_misc(input)
+        }
         "mcp" => run_mcp(input),
         _ => return Err(format!("unexpected settings adapter op {op:?}")),
     };

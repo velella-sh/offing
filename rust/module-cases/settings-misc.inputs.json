@@ -3212,5 +3212,52 @@
       },
       "now": "2050-07-04T08:00:00Z"
     }
+  },
+  {
+    "id": "pointer-proto-chain-null",
+    "input": {
+      "op": "resolvePointer",
+      "document": {},
+      "pointer": "/__proto__/__proto__",
+      "json": true
+    }
+  },
+  {
+    "id": "pointer-proto-chain-undef",
+    "input": {
+      "op": "resolvePointer",
+      "document": {},
+      "pointer": "/__proto__/__proto__/__proto__",
+      "json": true
+    }
+  },
+  {
+    "id": "pointer-array-proto-chain-object",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "a": []
+      },
+      "pointer": "/a/__proto__/__proto__",
+      "json": true
+    }
+  },
+  {
+    "id": "pointer-array-proto-chain-undef",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "a": []
+      },
+      "pointer": "/a/__proto__/__proto__/__proto__",
+      "json": true
+    }
+  },
+  {
+    "id": "agent-lone-result-text",
+    "input": {
+      "op": "checkedResultText",
+      "text": "{\"schemaVersion\":\"offing.agent-run.v1\",\"status\":\"completed\",\"summary\":\"x\",\"filesTouched\":[\"a\\ud83d\"],\"turns\":1,\"usage\":{\"inputTokens\":null,\"outputTokens\":null,\"costUsd\":null},\"driver\":{\"name\":\"x\",\"version\":null}}"
+    }
   }
 ]

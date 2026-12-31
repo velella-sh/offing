@@ -772,37 +772,47 @@ fn non_finite_key() -> &'static str {
     KEY.get_or_init(|| format!("\u{0}offing:non-finite:{}", random_token()))
 }
 
-/// Process-random escape for a lone UTF-16 surrogate kept inside a Rust string.
+/// Process-random escape for a lone UTF-16 surrogate kept inside a Rust string. Its characters
+/// are valid path/config text so ordinary validation sees one non-ASCII token, not separators.
 fn surrogate_prefix() -> &'static str {
     static PREFIX: OnceLock<String> = OnceLock::new();
-    PREFIX.get_or_init(|| format!("\u{0}offing:surrogate:{}:", random_token()))
+    PREFIX.get_or_init(|| format!("\u{E000}offing-surrogate-{}u", random_token()))
 }
 
 fn surrogate_marker(unit: u16) -> String {
     format!("{}{:04x};", surrogate_prefix(), unit)
 }
 
-fn decode_surrogate_markers(text: &str) -> Vec<u16> {
-    if !text.contains('\u{0}') {
+fn marker_end(text: &str, at: usize, prefix: &str) -> Option<(u16, usize)> {
+    if !text[at..].starts_with(prefix) {
+        return None;
+    }
+    let hex_at = at + prefix.len();
+    let bytes = text.as_bytes();
+    if hex_at + 5 > bytes.len()
+        || !bytes[hex_at..hex_at + 4].iter().all(u8::is_ascii_hexdigit)
+        || bytes[hex_at + 4] != b';'
+    {
+        return None;
+    }
+    let hex = std::str::from_utf8(&bytes[hex_at..hex_at + 4]).ok()?;
+    let unit = u16::from_str_radix(hex, 16).ok()?;
+    Some((unit, hex_at + 5))
+}
+
+/// The UTF-16 code units of a Settings string, including decoded lone surrogates.
+pub fn js_text_units(text: &str) -> Vec<u16> {
+    let prefix = surrogate_prefix();
+    if !text.contains('\u{E000}') {
         return text.encode_utf16().collect();
     }
-    let prefix = surrogate_prefix().as_bytes();
-    let bytes = text.as_bytes();
     let mut units = Vec::new();
     let mut at = 0usize;
-    while at < bytes.len() {
-        if bytes[at..].starts_with(prefix) {
-            let hex_at = at + prefix.len();
-            if hex_at + 5 <= bytes.len()
-                && bytes[hex_at..hex_at + 4].iter().all(u8::is_ascii_hexdigit)
-                && bytes[hex_at + 4] == b';'
-                && let Ok(hex) = std::str::from_utf8(&bytes[hex_at..hex_at + 4])
-                && let Ok(unit) = u16::from_str_radix(hex, 16)
-            {
-                units.push(unit);
-                at = hex_at + 5;
-                continue;
-            }
+    while at < text.len() {
+        if let Some((unit, next)) = marker_end(text, at, prefix) {
+            units.push(unit);
+            at = next;
+            continue;
         }
         let Some(character) = text[at..].chars().next() else {
             break;
@@ -812,6 +822,33 @@ fn decode_surrogate_markers(text: &str) -> Vec<u16> {
         at += character.len_utf8();
     }
     units
+}
+
+/// Text with lone-surrogate markers replaced by U+FFFD, for Rust error strings.
+pub fn js_lossy_text(text: &str) -> String {
+    let prefix = surrogate_prefix();
+    if !text.contains('\u{E000}') {
+        return text.to_string();
+    }
+    let mut output = String::new();
+    let mut at = 0usize;
+    while at < text.len() {
+        if let Some((_, next)) = marker_end(text, at, prefix) {
+            output.push('\u{FFFD}');
+            at = next;
+            continue;
+        }
+        let Some(character) = text[at..].chars().next() else {
+            break;
+        };
+        output.push(character);
+        at += character.len_utf8();
+    }
+    output
+}
+
+fn decode_surrogate_markers(text: &str) -> Vec<u16> {
+    js_text_units(text)
 }
 
 pub fn js_non_finite_text(value: &Value) -> Option<&str> {
@@ -1065,20 +1102,18 @@ impl<'a> JsonParser<'a> {
                                 let mut paired = false;
                                 if self.rest().starts_with("\\u") {
                                     let after = &self.rest()[2..];
-                                    if after.len() >= 4 {
-                                        let tail = &after[..4];
-                                        if tail.chars().all(|value| value.is_ascii_hexdigit())
-                                            && let Ok(low) = u32::from_str_radix(tail, 16)
-                                            && (0xDC00..=0xDFFF).contains(&low)
-                                        {
-                                            self.pos += 6;
-                                            let combined =
-                                                0x10000 + ((code - 0xD800) << 10) + (low - 0xDC00);
-                                            output.push(
-                                                char::from_u32(combined).unwrap_or('\u{FFFD}'),
-                                            );
-                                            paired = true;
-                                        }
+                                    let bytes = after.as_bytes();
+                                    if bytes.len() >= 4
+                                        && bytes[..4].iter().all(u8::is_ascii_hexdigit)
+                                        && let Ok(tail) = std::str::from_utf8(&bytes[..4])
+                                        && let Ok(low) = u32::from_str_radix(tail, 16)
+                                        && (0xDC00..=0xDFFF).contains(&low)
+                                    {
+                                        self.pos += 6;
+                                        let combined =
+                                            0x10000 + ((code - 0xD800) << 10) + (low - 0xDC00);
+                                        output.push(char::from_u32(combined).unwrap_or('\u{FFFD}'));
+                                        paired = true;
                                     }
                                 }
                                 if !paired {

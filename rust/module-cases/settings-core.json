@@ -3021,6 +3021,28 @@
         "name": "TypeError",
         "message": "Cannot convert object to primitive value"
       }
+    },
+    {
+      "id": "config-lone-ignore-text",
+      "input": {
+        "op": "validateConfigText",
+        "text": "{\"ignore\":\"\\ud83d\"}"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "{\"ignore\":[\"\\ud83d\"]}"
+      }
+    },
+    {
+      "id": "config-lone-autopilot-text",
+      "input": {
+        "op": "validateConfigText",
+        "text": "{\"autopilot\":{\"allowedPaths\":[\"a\\ud83d\"],\"tests\":[[\"node\",\"a\\ud83d\"]]}}"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "{\"autopilot\":{\"driver\":\"replay\",\"budget\":{\"run\":{\"wallTimeMs\":300000,\"turns\":3,\"tokens\":30000,\"costCents\":100},\"turn\":{\"wallTimeMs\":120000,\"turns\":1,\"tokens\":10000,\"costCents\":50}},\"allowedPaths\":[\"a\\ud83d\"],\"deniedPaths\":[],\"tests\":[[\"node\",\"a\\ud83d\"]],\"secretEnv\":[]}}"
+      }
     }
   ]
 }

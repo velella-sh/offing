@@ -272,45 +272,96 @@ fn canonical_index(key: &str) -> Option<usize> {
     usize::try_from(value).ok()
 }
 
-/// The node a JSON Pointer names, following JavaScript property lookup on JSON values.
-pub fn resolve_pointer_js(document: &JsValue, pointer: &str) -> PortResult<Option<JsValue>> {
-    let mut node = document.clone();
-    for part in pointer.split('/').filter(|part| !part.is_empty()) {
-        let decoded = decode_uri_component(part)?;
-        let key = decoded.replace("~1", "/").replace("~0", "~");
-        let next = match &node {
-            JsValue::Object(object) => object
-                .get(&key)
-                .cloned()
-                .or_else(|| (key == "__proto__").then(|| JsValue::Object(JsObject::new()))),
-            JsValue::Array(items) => {
-                if key == "length" {
-                    Some(JsValue::Number(items.len() as f64))
-                } else if key == "__proto__" {
-                    Some(JsValue::Array(Vec::new()))
-                } else {
-                    canonical_index(&key).and_then(|index| items.get(index).cloned())
-                }
+#[derive(Clone)]
+enum PointerNode {
+    Value(JsValue),
+    ObjectPrototype,
+    ArrayPrototype,
+    StringPrototype,
+    NumberPrototype,
+    BooleanPrototype,
+}
+
+impl PointerNode {
+    fn property(&self, key: &str) -> Option<Self> {
+        match self {
+            Self::ObjectPrototype => (key == "__proto__").then_some(Self::Value(JsValue::Null)),
+            Self::ArrayPrototype => match key {
+                "__proto__" => Some(Self::ObjectPrototype),
+                "length" => Some(Self::Value(JsValue::Number(0.0))),
+                _ => None,
+            },
+            Self::StringPrototype => match key {
+                "__proto__" => Some(Self::ObjectPrototype),
+                "length" => Some(Self::Value(JsValue::Number(0.0))),
+                _ => None,
+            },
+            Self::NumberPrototype | Self::BooleanPrototype => {
+                (key == "__proto__").then_some(Self::ObjectPrototype)
             }
-            JsValue::String(text) => {
-                if key == "length" {
-                    Some(JsValue::Number(text.len_utf16() as f64))
-                } else if let Some(index) = canonical_index(&key) {
-                    text.units()
-                        .get(index)
-                        .map(|unit| JsValue::String(JsString::from_units(vec![*unit])))
+            Self::Value(JsValue::Object(object)) => {
+                if let Some(value) = object.get(key) {
+                    Some(Self::Value(value.clone()))
+                } else if key == "__proto__" {
+                    Some(Self::ObjectPrototype)
                 } else {
                     None
                 }
             }
-            _ => None,
-        };
-        match next {
-            Some(value) => node = value,
+            Self::Value(JsValue::Array(items)) => {
+                if key == "length" {
+                    Some(Self::Value(JsValue::Number(items.len() as f64)))
+                } else if key == "__proto__" {
+                    Some(Self::ArrayPrototype)
+                } else {
+                    canonical_index(key)
+                        .and_then(|index| items.get(index).cloned())
+                        .map(Self::Value)
+                }
+            }
+            Self::Value(JsValue::String(text)) => {
+                if key == "length" {
+                    Some(Self::Value(JsValue::Number(text.len_utf16() as f64)))
+                } else if key == "__proto__" {
+                    Some(Self::StringPrototype)
+                } else {
+                    canonical_index(key)
+                        .and_then(|index| text.units().get(index))
+                        .map(|unit| Self::Value(JsValue::String(JsString::from_units(vec![*unit]))))
+                }
+            }
+            Self::Value(JsValue::Number(_)) => {
+                (key == "__proto__").then_some(Self::NumberPrototype)
+            }
+            Self::Value(JsValue::Bool(_)) => (key == "__proto__").then_some(Self::BooleanPrototype),
+            Self::Value(JsValue::Null) => None,
+        }
+    }
+
+    fn into_value(self) -> JsValue {
+        match self {
+            Self::Value(value) => value,
+            Self::ObjectPrototype => JsValue::Object(JsObject::new()),
+            Self::ArrayPrototype => JsValue::Array(Vec::new()),
+            Self::StringPrototype => JsValue::String(JsString::from_text("")),
+            Self::NumberPrototype => JsValue::Number(0.0),
+            Self::BooleanPrototype => JsValue::Bool(false),
+        }
+    }
+}
+
+/// The node a JSON Pointer names, following JavaScript property lookup on JSON values.
+pub fn resolve_pointer_js(document: &JsValue, pointer: &str) -> PortResult<Option<JsValue>> {
+    let mut node = PointerNode::Value(document.clone());
+    for part in pointer.split('/').filter(|part| !part.is_empty()) {
+        let decoded = decode_uri_component(part)?;
+        let key = decoded.replace("~1", "/").replace("~0", "~");
+        match node.property(&key) {
+            Some(next) => node = next,
             None => return Ok(None),
         }
     }
-    Ok(Some(node))
+    Ok(Some(node.into_value()))
 }
 
 pub fn resolve_pointer(document: &Value, pointer: &str) -> PortResult<Option<JsValue>> {

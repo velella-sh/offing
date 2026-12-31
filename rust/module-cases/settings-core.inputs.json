@@ -198,5 +198,19 @@
         }
       }
     }
+  },
+  {
+    "id": "config-lone-ignore-text",
+    "input": {
+      "op": "validateConfigText",
+      "text": "{\"ignore\":\"\\ud83d\"}"
+    }
+  },
+  {
+    "id": "config-lone-autopilot-text",
+    "input": {
+      "op": "validateConfigText",
+      "text": "{\"autopilot\":{\"allowedPaths\":[\"a\\ud83d\"],\"tests\":[[\"node\",\"a\\ud83d\"]]}}"
+    }
   }
 ]

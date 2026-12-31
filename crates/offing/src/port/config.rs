@@ -3,8 +3,8 @@
 use crate::port::config_action::parse_action_key;
 use crate::port::kube_release::parse_kube_version;
 use crate::port::offing_error::{
-    PortError, PortResult, js_join, js_json_parse, js_non_finite_text, js_resolve, js_trim,
-    js_truthy, node_fs_error,
+    PortError, PortResult, js_join, js_json_parse, js_lossy_text, js_non_finite_text, js_resolve,
+    js_text_units, js_trim, js_truthy, node_fs_error,
 };
 use crate::port::pull_request_limits::parse_pull_request_limits;
 use crate::types::{PolicyException, PolicyRule};
@@ -46,7 +46,8 @@ const SEVERITY_VALUES: [&str; 5] = ["info", "low", "medium", "high", "critical"]
 const PREDICTION_CONFIDENCE_VALUES: [&str; 3] = ["low", "medium", "high"];
 
 pub fn config_error_new(message: impl Into<String>) -> PortError {
-    PortError::named("ConfigError", "invalid-config", message)
+    let message = message.into();
+    PortError::named("ConfigError", "invalid-config", js_lossy_text(&message))
 }
 
 fn config_error<T>(message: impl Into<String>) -> PortResult<T> {
@@ -1007,7 +1008,7 @@ fn mapped_unit(unit: u16) -> char {
 }
 
 fn mapped_units(text: &str) -> String {
-    text.encode_utf16().map(mapped_unit).collect()
+    js_text_units(text).into_iter().map(mapped_unit).collect()
 }
 
 fn pattern_to_encoded_regexp(pattern: &str) -> String {
@@ -1015,16 +1016,32 @@ fn pattern_to_encoded_regexp(pattern: &str) -> String {
         .into_iter()
         .map(mapped_unit)
         .collect();
-    let slash = mapped_unit(u16::from(b'/'));
-    let directory = pattern.ends_with('/');
-    let body = if directory {
-        &pattern[..pattern.len() - 1]
+    let slash_unit = u16::from(b'/');
+    let slash = mapped_unit(slash_unit);
+    let star_unit = u16::from(b'*');
+    let question_unit = u16::from(b'?');
+    let units = js_text_units(pattern);
+    let directory = units.last() == Some(&slash_unit);
+    let body: &[u16] = if directory {
+        &units[..units.len() - 1]
     } else {
-        pattern
+        &units
     };
-    let anchored = body.starts_with('/') || body.contains('/');
-    let trimmed = body.strip_prefix('/').unwrap_or(body);
-    let segments: Vec<&str> = trimmed.split('/').collect();
+    let anchored = body.first() == Some(&slash_unit) || body.contains(&slash_unit);
+    let trimmed: &[u16] = if body.first() == Some(&slash_unit) {
+        &body[1..]
+    } else {
+        body
+    };
+    let mut segments: Vec<&[u16]> = Vec::new();
+    let mut start = 0usize;
+    for (index, unit) in trimmed.iter().enumerate() {
+        if *unit == slash_unit {
+            segments.push(&trimmed[start..index]);
+            start = index + 1;
+        }
+    }
+    segments.push(&trimmed[start..]);
     let not_line = format!("[^{line_terminators}]");
     let not_slash = format!("[^{slash}]");
     let any_path = format!("(?:{not_line}*{slash})?");
@@ -1034,7 +1051,7 @@ fn pattern_to_encoded_regexp(pattern: &str) -> String {
     }
     for (index, segment) in segments.iter().enumerate() {
         let last = index == segments.len() - 1;
-        if *segment == "**" {
+        if segment.len() == 2 && segment[0] == star_unit && segment[1] == star_unit {
             if last {
                 source.push_str(&format!("{not_line}*"));
             } else {
@@ -1042,11 +1059,13 @@ fn pattern_to_encoded_regexp(pattern: &str) -> String {
             }
             continue;
         }
-        for character in segment.chars() {
-            match character {
-                '*' => source.push_str(&format!("{not_slash}*")),
-                '?' => source.push_str(&not_slash),
-                other => source.push_str(&mapped_units(&other.to_string())),
+        for unit in *segment {
+            if *unit == star_unit {
+                source.push_str(&format!("{not_slash}*"));
+            } else if *unit == question_unit {
+                source.push_str(&not_slash);
+            } else {
+                source.push(mapped_unit(*unit));
             }
         }
         if !last {
@@ -1055,10 +1074,11 @@ fn pattern_to_encoded_regexp(pattern: &str) -> String {
     }
     let covers = if directory {
         format!("{slash}{not_line}*")
-    } else if segments
-        .last()
-        .is_some_and(|segment| segment.contains('*') || segment.contains('?'))
-    {
+    } else if segments.last().is_some_and(|segment| {
+        segment
+            .iter()
+            .any(|unit| *unit == star_unit || *unit == question_unit)
+    }) {
         String::new()
     } else {
         format!("(?:{slash}{not_line}*)?")

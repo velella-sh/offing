@@ -98,7 +98,7 @@ fn value_text(value: &Value) -> String {
         return label.to_string();
     }
     match value {
-        Value::String(text) => text.clone(),
+        Value::String(text) => crate::port::offing_error::js_lossy_text(text),
         Value::Number(number) => number
             .as_f64()
             .map(js_number_to_string)

@@ -1194,3 +1194,63 @@ fn json_parse_preserves_lone_surrogates_for_serialization() {
         .unwrap();
     assert_eq!(mcp::limit::serialized_js(&proto), "{}");
 }
+
+#[test]
+fn json_lone_surrogates_survive_validation_and_messages() {
+    let parsed = offing_error::js_json_parse(
+        "{\"autopilot\":{\"allowedPaths\":[\"a\\ud83d\"],\"tests\":[[\"node\",\"a\\ud83d\"]]}}",
+    )
+    .unwrap();
+    let validated = root_config::validate_config(&parsed, None).unwrap();
+    let text = mcp::limit::serialized(&validated);
+    assert!(text.contains("a\\ud83d"), "{text}");
+    assert!(!text.contains('\u{E000}'), "{text}");
+    let lone = offing_error::js_json_parse("\"a\\ud83db\"").unwrap();
+    let lone_text = lone.as_str().unwrap();
+    assert!(root_config::matches_ignore_pattern(
+        &["a?b".into()],
+        lone_text
+    ));
+    assert!(!root_config::matches_ignore_pattern(
+        &["a?b".into()],
+        "a😀b"
+    ));
+    let result_text = "{\"schemaVersion\":\"offing.agent-run.v1\",\"status\":\"completed\",\"summary\":\"x\",\"filesTouched\":[\"a\\ud83d\"],\"turns\":1,\"usage\":{\"inputTokens\":null,\"outputTokens\":null,\"costUsd\":null},\"driver\":{\"name\":\"x\",\"version\":null}}";
+    let result = offing_error::js_json_parse(result_text).unwrap();
+    assert!(offing::port::agent_drivers::result::checked_result(&result).is_ok());
+    let fail_on = offing_error::js_json_parse("{\"failOn\":\"\\ud83d\"}").unwrap();
+    let error = root_config::validate_config(&fail_on, None).unwrap_err();
+    assert_eq!(
+        error.message,
+        "Invalid severity for fail-on in .offing.json: \"\u{FFFD}\" (expected none, info, low, medium, high, critical)."
+    );
+    assert!(!error.message.contains('\u{E000}'));
+    let invalid = "{\"a\":\"\\ud83d\\u\u{0800}\u{0800}\"}";
+    let error = offing_error::js_json_parse(invalid).unwrap_err();
+    assert_eq!(error.name, "SyntaxError");
+    for (document, pointer, expected) in [
+        (json!({}), "/__proto__/__proto__", Some("null")),
+        (json!({}), "/__proto__/__proto__/__proto__", None),
+        (json!({"a": []}), "/a/__proto__/__proto__", Some("{}")),
+        (
+            json!({"a": []}),
+            "/a/__proto__/__proto__/__proto__",
+            Some("null"),
+        ),
+        (
+            json!({"a": []}),
+            "/a/__proto__/__proto__/__proto__/__proto__",
+            None,
+        ),
+    ] {
+        let value = JsValue::from_json(&document);
+        let found = mcp::limit::resolve_pointer_js(&value, pointer).unwrap();
+        match (expected, found) {
+            (Some(expected), Some(value)) => {
+                assert_eq!(mcp::limit::serialized_js(&value), expected, "{pointer}");
+            }
+            (None, None) => {}
+            other => panic!("unexpected {pointer}: {other:?}"),
+        }
+    }
+}
