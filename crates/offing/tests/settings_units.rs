@@ -634,6 +634,9 @@ fn review_regressions_match_the_recorded_baseline() {
     assert!(!pull_request_limits::known_zone("posixrules"));
     assert!(pull_request_limits::known_zone("SystemV/EST5"));
     assert!(pull_request_limits::known_zone("Canada/East-Saskatchewan"));
+    assert!(pull_request_limits::known_zone("asia/kamchatka"));
+    assert!(pull_request_limits::known_zone("ASIA/KAMCHATKA"));
+    assert!(pull_request_limits::known_zone("canada/east-saskatchewan"));
     let invalid_window = json!({ "days": [], "timezone": "Mars/Base" });
     let error = pull_request_limits::window_refusal(Some(&invalid_window), 0.0).unwrap_err();
     assert_eq!(error.name, "RangeError");
@@ -819,7 +822,7 @@ fn pull_request_zones_cover_offsets_and_future_tzif_rules() {
     for zone in ["+05:30", "+0530", "+05", "-05", "-05:30", "−05:30"] {
         assert!(pull_request_limits::known_zone(zone), "{zone}");
     }
-    for zone in ["+24:00", "+5", "Z", "Mars/Base"] {
+    for zone in ["+24:00", "+5", "+1€", "Z", "Mars/Base", "Asia/Kamchatka"] {
         assert!(!pull_request_limits::known_zone(zone), "{zone}");
     }
     assert!(

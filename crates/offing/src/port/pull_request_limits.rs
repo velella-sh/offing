@@ -51,7 +51,7 @@ struct EmbeddedZones {
 
 impl EmbeddedZones {
     fn get(&self, name: &str) -> Option<Vec<u8>> {
-        let (start, end) = *self.index.get(&name.to_lowercase())?;
+        let (start, end) = *self.index.get(&name.to_ascii_lowercase())?;
         self.payload.get(start..end).map(<[u8]>::to_vec)
     }
 }
@@ -78,7 +78,7 @@ fn embedded_zones() -> &'static EmbeddedZones {
                 if name_end > payload.len() {
                     break;
                 }
-                let name = String::from_utf8_lossy(&payload[at + 2..name_end]).to_lowercase();
+                let name = String::from_utf8_lossy(&payload[at + 2..name_end]).to_ascii_lowercase();
                 let Some(data_start) = name_end.checked_add(4).filter(|end| *end <= payload.len())
                 else {
                     break;
@@ -115,7 +115,7 @@ fn canonical_zone_alias(lower: &str) -> Option<&'static str> {
 /// daylight rules (last Sunday in April to October from 1902, with the 1974/1975 exceptions),
 /// not the current tzdata backward zones.
 fn systemv_legacy_offset(zone: &str) -> Option<(i64, i64)> {
-    let lower = zone.to_lowercase();
+    let lower = zone.to_ascii_lowercase();
     let (standard, daylight) = match lower.as_str() {
         "systemv/est5" => (-5 * 3600, -5 * 3600),
         "systemv/cst6" => (-6 * 3600, -6 * 3600),
@@ -185,7 +185,7 @@ fn find_zone_file(zone: &str) -> Option<Vec<u8>> {
     {
         return None;
     }
-    let lower = zone.to_lowercase();
+    let lower = zone.to_ascii_lowercase();
     if matches!(lower.as_str(), "factory" | "posixrules" | "localtime") {
         return None;
     }
@@ -590,18 +590,23 @@ fn parse_clock_digits(text: &str) -> Option<u32> {
 }
 
 fn fixed_zone_offset(zone: &str) -> Option<i64> {
-    let normalized = zone.replace('\u{2212}', "-");
-    let bytes = normalized.as_bytes();
-    if bytes.len() < 3 || !matches!(bytes[0], b'+' | b'-') {
+    let (sign, rest) = if let Some(rest) = zone.strip_prefix('+') {
+        (1, rest)
+    } else if let Some(rest) = zone.strip_prefix('-') {
+        (-1, rest)
+    } else {
+        let rest = zone.strip_prefix('\u{2212}')?;
+        (-1, rest)
+    };
+    let bytes = rest.as_bytes();
+    if !bytes.is_ascii() {
         return None;
     }
-    let sign = if bytes[0] == b'-' { -1 } else { 1 };
-    let rest = &normalized[1..];
-    let (hours_text, minutes_text) = if rest.len() == 2 {
+    let (hours_text, minutes_text) = if bytes.len() == 2 {
         (rest, "0")
-    } else if rest.len() == 4 {
+    } else if bytes.len() == 4 {
         (&rest[..2], &rest[2..])
-    } else if rest.len() == 5 && rest.as_bytes()[2] == b':' {
+    } else if bytes.len() == 5 && bytes[2] == b':' {
         (&rest[..2], &rest[3..])
     } else {
         return None;

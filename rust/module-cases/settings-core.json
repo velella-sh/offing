@@ -3043,6 +3043,159 @@
         "kind": "value",
         "value": "{\"autopilot\":{\"driver\":\"replay\",\"budget\":{\"run\":{\"wallTimeMs\":300000,\"turns\":3,\"tokens\":30000,\"costCents\":100},\"turn\":{\"wallTimeMs\":120000,\"turns\":1,\"tokens\":10000,\"costCents\":50}},\"allowedPaths\":[\"a\\ud83d\"],\"deniedPaths\":[],\"tests\":[[\"node\",\"a\\ud83d\"]],\"secretEnv\":[]}}"
       }
+    },
+    {
+      "id": "config-pull-zone-invalid-offset",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "pullRequests": {
+            "window": {
+              "timezone": "+1€"
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid window.timezone in .offing.json: expected an IANA time zone such as Europe/Berlin.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-pull-zone-offset-minus",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "pullRequests": {
+            "window": {
+              "timezone": "−05:30"
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "pullRequests": {
+            "window": {
+              "timezone": "−05:30"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "config-pull-zone-offset-0530",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "pullRequests": {
+            "window": {
+              "timezone": "+0530"
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "pullRequests": {
+            "window": {
+              "timezone": "+0530"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "config-pull-zone-kelvin",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "pullRequests": {
+            "window": {
+              "timezone": "Asia/Kamchatka"
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid window.timezone in .offing.json: expected an IANA time zone such as Europe/Berlin.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-pull-zone-kamchatka",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "pullRequests": {
+            "window": {
+              "timezone": "Asia/Kamchatka"
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "pullRequests": {
+            "window": {
+              "timezone": "Asia/Kamchatka"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "config-pull-zone-kamchatka-lower",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "pullRequests": {
+            "window": {
+              "timezone": "asia/kamchatka"
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "pullRequests": {
+            "window": {
+              "timezone": "asia/kamchatka"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "config-pull-zone-alias-upper",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "pullRequests": {
+            "window": {
+              "timezone": "CANADA/EAST-SASKATCHEWAN"
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "pullRequests": {
+            "window": {
+              "timezone": "CANADA/EAST-SASKATCHEWAN"
+            }
+          }
+        }
+      }
     }
   ]
 }
