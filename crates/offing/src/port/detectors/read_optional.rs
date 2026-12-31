@@ -17,7 +17,18 @@ fn os_error_code(error: &std::io::Error) -> Option<&'static str> {
     }
 }
 
-#[cfg(not(unix))]
+#[cfg(windows)]
+fn os_error_code(error: &std::io::Error) -> Option<&'static str> {
+    match error.raw_os_error()? {
+        2 | 3 | 123 => Some("ENOENT"),
+        5 => Some("EACCES"),
+        1 => Some("EISDIR"),
+        32 => Some("EBUSY"),
+        _ => None,
+    }
+}
+
+#[cfg(not(any(unix, windows)))]
 fn os_error_code(_error: &std::io::Error) -> Option<&'static str> {
     None
 }

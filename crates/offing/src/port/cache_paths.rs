@@ -120,6 +120,7 @@ mod tests {
 
     #[test]
     fn cache_directory_defaults_match_platforms() {
+        let separator = std::path::MAIN_SEPARATOR;
         assert_eq!(
             default_cache_directory(
                 Some(&json!({"OFFING_DATA_DIR": "/custom"})),
@@ -132,7 +133,7 @@ mod tests {
         assert_eq!(
             default_cache_directory(Some(&json!({})), Some(&json!("darwin")), Some("/Users/me"))
                 .unwrap(),
-            "/Users/me/Library/Caches/offing"
+            format!("/Users/me{separator}Library{separator}Caches{separator}offing")
         );
         assert_eq!(
             default_cache_directory(
@@ -141,9 +142,8 @@ mod tests {
                 Some("/home/me")
             )
             .unwrap(),
-            "/xdg/offing"
+            format!("/xdg{separator}offing")
         );
-        let separator = std::path::MAIN_SEPARATOR;
         assert_eq!(
             default_cache_directory(
                 Some(&json!({"LOCALAPPDATA": "C:\\Users\\me\\AppData\\Local"})),
@@ -176,12 +176,16 @@ mod tests {
 
     #[test]
     fn manifest_paths_hash_the_root() {
+        let separator = std::path::MAIN_SEPARATOR;
         let file = scan_manifest_file("/cache", "/repo").unwrap();
-        assert!(file.starts_with("/cache/scans/"));
+        assert!(file.starts_with(&format!("/cache{separator}scans{separator}")));
         assert!(file.ends_with(".json"));
         assert_eq!(
             detector_manifest_file("/cache", "/repo", "npm").unwrap(),
-            format!("/cache/manifests/{}/npm.json", root_hash("/repo").unwrap())
+            format!(
+                "/cache{separator}manifests{separator}{}{separator}npm.json",
+                root_hash("/repo").unwrap()
+            )
         );
     }
 }
