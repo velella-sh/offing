@@ -43,35 +43,57 @@ static LATIN: LazyLock<HashMap<char, (char, u32)>> = LazyLock::new(|| {
 fn compatibility_decomposition(character: char) -> Option<(Vec<char>, Vec<Vec<u32>>)> {
     if ('\u{FF01}'..='\u{FF5E}').contains(&character) {
         let ascii = char::from_u32(character as u32 - 0xFEE0)?;
-        return Some((vec![ascii], vec![vec![30]]));
+        return Some((vec![ascii], vec![vec![0]]));
     }
     if character == '\u{3000}' {
-        return Some((vec![' '], vec![vec![30]]));
+        return Some((vec![' '], vec![vec![0]]));
     }
     let lowercase = character.to_lowercase().next().unwrap_or(character);
     match lowercase {
-        '¹' => Some((vec!['1'], vec![vec![30]])),
-        '²' => Some((vec!['2'], vec![vec![30]])),
-        '³' => Some((vec!['3'], vec![vec![30]])),
-        '⁰' => Some((vec!['0'], vec![vec![30]])),
+        '¹' => Some((vec!['1'], vec![vec![0]])),
+        '²' => Some((vec!['2'], vec![vec![0]])),
+        '³' => Some((vec!['3'], vec![vec![0]])),
+        '⁰' => Some((vec!['0'], vec![vec![0]])),
         '⁴'..='⁹' => Some((
             vec![char::from(b'0' + (lowercase as u32 - 0x2074 + 4) as u8)],
-            vec![vec![30]],
+            vec![vec![0]],
         )),
         '₀'..='₉' => Some((
             vec![char::from(b'0' + (lowercase as u32 - 0x2080) as u8)],
-            vec![vec![30]],
+            vec![vec![0]],
         )),
-        'æ' => Some((vec!['a', 'e'], vec![vec![], vec![30]])),
-        'œ' => Some((vec!['o', 'e'], vec![vec![], vec![30]])),
-        'ß' => Some((vec!['s', 's'], vec![vec![], vec![30]])),
-        'ﬀ' => Some((vec!['f', 'f'], vec![vec![], vec![30]])),
-        'ﬁ' => Some((vec!['f', 'i'], vec![vec![], vec![30]])),
-        'ﬂ' => Some((vec!['f', 'l'], vec![vec![], vec![30]])),
-        'ﬃ' => Some((vec!['f', 'f', 'i'], vec![vec![], vec![], vec![30]])),
-        'ﬄ' => Some((vec!['f', 'f', 'l'], vec![vec![], vec![], vec![30]])),
-        'ﬅ' | 'ﬆ' => Some((vec!['s', 't'], vec![vec![], vec![30]])),
-        'ĳ' => Some((vec!['i', 'j'], vec![vec![], vec![30]])),
+        '⓪' => Some((vec!['0'], vec![vec![0]])),
+        '①'..='⑨' => Some((
+            vec![char::from(b'1' + (lowercase as u32 - 0x2460) as u8)],
+            vec![vec![0]],
+        )),
+        '⑩'..='⑳' => {
+            let value = lowercase as u32 - 0x2460 + 1;
+            let bases = value.to_string().chars().collect::<Vec<_>>();
+            let mut marks = vec![Vec::new(); bases.len()];
+            if let Some(last) = marks.last_mut() {
+                last.push(0);
+            }
+            Some((bases, marks))
+        }
+        '\u{0660}'..='\u{0669}' => Some((
+            vec![char::from(b'0' + (lowercase as u32 - 0x0660) as u8)],
+            vec![vec![]],
+        )),
+        '\u{06F0}'..='\u{06F9}' => Some((
+            vec![char::from(b'0' + (lowercase as u32 - 0x06F0) as u8)],
+            vec![vec![]],
+        )),
+        'æ' => Some((vec!['a', 'e'], vec![vec![], vec![0]])),
+        'œ' => Some((vec!['o', 'e'], vec![vec![], vec![0]])),
+        'ß' => Some((vec!['s', 's'], vec![vec![], vec![0]])),
+        'ﬀ' => Some((vec!['f', 'f'], vec![vec![], vec![0]])),
+        'ﬁ' => Some((vec!['f', 'i'], vec![vec![], vec![0]])),
+        'ﬂ' => Some((vec!['f', 'l'], vec![vec![], vec![0]])),
+        'ﬃ' => Some((vec!['f', 'f', 'i'], vec![vec![], vec![], vec![0]])),
+        'ﬄ' => Some((vec!['f', 'f', 'l'], vec![vec![], vec![], vec![0]])),
+        'ﬅ' | 'ﬆ' => Some((vec!['s', 't'], vec![vec![], vec![0]])),
+        'ĳ' => Some((vec!['i', 'j'], vec![vec![], vec![0]])),
         'ø' => Some((vec!['o'], vec![vec![18]])),
         'ł' => Some((vec!['l'], vec![vec![27]])),
         'đ' => Some((vec!['d'], vec![vec![27]])),

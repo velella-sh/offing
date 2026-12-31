@@ -5030,6 +5030,160 @@
           "́a"
         ]
       }
+    },
+    {
+      "id": "rule-finding-sort-accent-fullwidth",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "é",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "ｅ",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "e",
+            "location": {
+              "path": "a"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "e",
+          "ｅ",
+          "é"
+        ]
+      }
+    },
+    {
+      "id": "rule-finding-sort-combining-superscript",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "2́",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "²",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "2",
+            "location": {
+              "path": "a"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "2",
+          "²",
+          "2́"
+        ]
+      }
+    },
+    {
+      "id": "rule-finding-sort-circled-digit",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "①",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "1",
+            "location": {
+              "path": "a"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "1",
+          "①"
+        ]
+      }
+    },
+    {
+      "id": "rule-finding-sort-arabic-indic",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "١",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "1",
+            "location": {
+              "path": "a"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "١",
+          "1"
+        ]
+      }
+    },
+    {
+      "id": "rule-finding-sort-arabic-indic-reverse",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "1",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "١",
+            "location": {
+              "path": "a"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "1",
+          "١"
+        ]
+      }
     }
   ]
 }

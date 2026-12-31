@@ -221,6 +221,11 @@ mod tests {
         assert_eq!(sorted(&["a:b", "a_b"]), ["a_b", "a:b"]);
         assert_eq!(sorted(&["z", "²"]), ["²", "z"]);
         assert_eq!(sorted(&["g", "ｆ"]), ["ｆ", "g"]);
+        assert_eq!(sorted(&["é", "ｅ", "e"]), ["e", "ｅ", "é"]);
+        assert_eq!(sorted(&["2\u{0301}", "²", "2"]), ["2", "²", "2\u{0301}"]);
+        assert_eq!(sorted(&["①", "1"]), ["1", "①"]);
+        assert_eq!(sorted(&["١", "1"]), ["١", "1"]);
+        assert_eq!(sorted(&["1", "١"]), ["1", "١"]);
         assert_eq!(
             sorted(&["a\u{0327}\u{0301}", "a\u{0301}\u{0327}"]),
             ["a\u{0327}\u{0301}", "a\u{0301}\u{0327}"]
