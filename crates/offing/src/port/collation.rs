@@ -6,8 +6,9 @@ use std::sync::LazyLock;
 
 const COLLATION: &str = "_-,;:!?.'\"()[]{}@*/\\&#%`^+<=>|~$0123456789abcdefghijklmnopqrstuvwxyz";
 
-// shortcut: no ICU collation dependency; precomposed Latin, case, and common symbols are ranked,
-// other scripts fall back to lowercase code-point order until a real collator is added.
+// shortcut: no ICU collation dependency; precomposed Latin, compatibility ligatures, combining
+// marks, case, and common symbols are ranked; other scripts order by lowercase code point until a
+// real collator is added.
 const LATIN_TABLE: &str = concat!(
     "À:a:2,Á:a:1,Â:a:4,Ã:a:14,Ä:a:8,Å:a:6,Ç:c:19,È:e:2,É:e:1,Ê:e:4,Ë:e:8,Ì:i:2,Í:i:1,Î:i:4,Ï:i:8,Ñ:n:14,Ò:o:2,Ó:o:1",
     ",Ô:o:4,Õ:o:14,Ö:o:8,Ù:u:2,Ú:u:1,Û:u:4,Ü:u:8,Ý:y:1,à:a:2,á:a:1,â:a:4,ã:a:14,ä:a:8,å:a:6,ç:c:19,è:e:2,é:e:1,ê:e:",
@@ -39,21 +40,28 @@ static LATIN: LazyLock<HashMap<char, (char, u32)>> = LazyLock::new(|| {
         .collect()
 });
 
-fn special_latin(character: char) -> Option<(Vec<char>, Vec<u32>)> {
+fn special_latin(character: char) -> Option<(Vec<char>, Vec<Vec<u32>>)> {
     let lowercase = character.to_lowercase().next().unwrap_or(character);
     match lowercase {
-        'æ' => Some((vec!['a', 'e'], vec![0, 30])),
-        'œ' => Some((vec!['o', 'e'], vec![0, 30])),
-        'ß' => Some((vec!['s', 's'], vec![0, 30])),
-        'ø' => Some((vec!['o'], vec![18])),
-        'ł' => Some((vec!['l'], vec![27])),
-        'đ' => Some((vec!['d'], vec![27])),
-        'ð' => Some((vec!['d'], vec![28])),
-        'ı' => Some((vec!['i'], vec![27])),
-        'ŋ' => Some((vec!['n'], vec![27])),
-        'ŧ' => Some((vec!['t'], vec![27])),
-        'ħ' => Some((vec!['h'], vec![27])),
-        'ə' => Some((vec!['e'], vec![27])),
+        'æ' => Some((vec!['a', 'e'], vec![vec![], vec![30]])),
+        'œ' => Some((vec!['o', 'e'], vec![vec![], vec![30]])),
+        'ß' => Some((vec!['s', 's'], vec![vec![], vec![30]])),
+        'ﬀ' => Some((vec!['f', 'f'], vec![vec![], vec![30]])),
+        'ﬁ' => Some((vec!['f', 'i'], vec![vec![], vec![30]])),
+        'ﬂ' => Some((vec!['f', 'l'], vec![vec![], vec![30]])),
+        'ﬃ' => Some((vec!['f', 'f', 'i'], vec![vec![], vec![], vec![30]])),
+        'ﬄ' => Some((vec!['f', 'f', 'l'], vec![vec![], vec![], vec![30]])),
+        'ﬅ' | 'ﬆ' => Some((vec!['s', 't'], vec![vec![], vec![30]])),
+        'ĳ' => Some((vec!['i', 'j'], vec![vec![], vec![30]])),
+        'ø' => Some((vec!['o'], vec![vec![18]])),
+        'ł' => Some((vec!['l'], vec![vec![27]])),
+        'đ' => Some((vec!['d'], vec![vec![27]])),
+        'ð' => Some((vec!['d'], vec![vec![28]])),
+        'ı' => Some((vec!['i'], vec![vec![27]])),
+        'ŋ' => Some((vec!['n'], vec![vec![27]])),
+        'ŧ' => Some((vec!['t'], vec![vec![27]])),
+        'ħ' => Some((vec!['h'], vec![vec![27]])),
+        'ə' => Some((vec!['e'], vec![vec![27]])),
         _ => None,
     }
 }
@@ -109,8 +117,14 @@ fn combining_rank(character: char) -> Option<u32> {
 
 struct CollationKey {
     primary: Vec<u32>,
-    secondary: Vec<u32>,
+    secondary: Vec<Vec<u32>>,
     tertiary: Vec<u32>,
+}
+
+fn push_collation_unit(key: &mut CollationKey, primary: u32, secondary: Vec<u32>, tertiary: u32) {
+    key.primary.push(primary);
+    key.secondary.push(secondary);
+    key.tertiary.push(tertiary);
 }
 
 fn collation_key(text: &str) -> CollationKey {
@@ -122,36 +136,27 @@ fn collation_key(text: &str) -> CollationKey {
     for character in text.chars() {
         if let Some(rank) = combining_rank(character) {
             if let Some(last) = key.secondary.last_mut() {
-                *last = rank;
+                last.push(rank);
             }
             continue;
         }
         let upper = u32::from(character.is_uppercase());
-        if let Some((bases, ranks)) = special_latin(character) {
-            for (base, rank) in bases.into_iter().zip(ranks) {
-                let primary = ascii_weight(base).unwrap_or(0);
-                key.primary.push(primary);
-                key.secondary.push(rank);
-                key.tertiary.push(upper);
+        if let Some((bases, marks)) = special_latin(character) {
+            for (base, secondary) in bases.into_iter().zip(marks) {
+                push_collation_unit(&mut key, ascii_weight(base).unwrap_or(0), secondary, upper);
             }
             continue;
         }
         if let Some((base, rank)) = LATIN.get(&character).copied() {
-            key.primary.push(ascii_weight(base).unwrap_or(0));
-            key.secondary.push(rank);
-            key.tertiary.push(upper);
+            push_collation_unit(&mut key, ascii_weight(base).unwrap_or(0), vec![rank], upper);
             continue;
         }
         if let Some(weight) = ascii_weight(character) {
-            key.primary.push(weight);
-            key.secondary.push(0);
-            key.tertiary.push(upper);
+            push_collation_unit(&mut key, weight, Vec::new(), upper);
             continue;
         }
         if let Some(weight) = symbol_weight(character) {
-            key.primary.push(weight);
-            key.secondary.push(character as u32);
-            key.tertiary.push(0);
+            push_collation_unit(&mut key, weight, vec![character as u32], 0);
             continue;
         }
         let lower = character.to_lowercase().next().unwrap_or(character);
@@ -160,9 +165,7 @@ fn collation_key(text: &str) -> CollationKey {
         } else {
             300_000 + character as u32
         };
-        key.primary.push(primary);
-        key.secondary.push(0);
-        key.tertiary.push(upper);
+        push_collation_unit(&mut key, primary, Vec::new(), upper);
     }
     key
 }
@@ -210,5 +213,26 @@ mod tests {
             ["~", "😀", "$", "1", "A"]
         );
         assert_eq!(sorted(&["α", "Α", "а", "А"]), ["α", "Α", "а", "А"]);
+    }
+
+    #[test]
+    fn matches_baseline_ligature_and_combining_mark_order() {
+        assert_eq!(sorted(&["z", "ﬁ"]), ["ﬁ", "z"]);
+        assert_eq!(
+            sorted(&["z", "g", "fj", "ﬁ", "fi", "f"]),
+            ["f", "fi", "ﬁ", "fj", "g", "z"]
+        );
+        assert_eq!(
+            sorted(&["a\u{0308}\u{0301}", "a\u{0301}"]),
+            ["a\u{0301}", "a\u{0308}\u{0301}"]
+        );
+        assert_eq!(
+            sorted(&["a\u{0308}", "a\u{0308}\u{0301}"]),
+            ["a\u{0308}", "a\u{0308}\u{0301}"]
+        );
+        assert_eq!(
+            sorted(&["a\u{0301}b", "ab\u{0301}"]),
+            ["ab\u{0301}", "a\u{0301}b"]
+        );
     }
 }

@@ -199,22 +199,126 @@ pub fn mise_declarations(
     Ok(declarations)
 }
 
+fn is_digits(bytes: &[u8]) -> bool {
+    !bytes.is_empty() && bytes.iter().all(u8::is_ascii_digit)
+}
+
+fn parse_two_digits(bytes: &[u8]) -> Option<u32> {
+    if bytes.len() != 2 || !is_digits(bytes) {
+        return None;
+    }
+    Some(u32::from(bytes[0] - b'0') * 10 + u32::from(bytes[1] - b'0'))
+}
+
 fn looks_like_toml_date(token: &str) -> bool {
     let bytes = token.as_bytes();
     bytes.len() == 10
-        && bytes[0..4].iter().all(u8::is_ascii_digit)
+        && is_digits(&bytes[0..4])
         && bytes[4] == b'-'
-        && bytes[5..7].iter().all(u8::is_ascii_digit)
+        && is_digits(&bytes[5..7])
         && bytes[7] == b'-'
-        && bytes[8..10].iter().all(u8::is_ascii_digit)
+        && is_digits(&bytes[8..10])
 }
 
-fn looks_like_toml_time(token: &str) -> bool {
+fn valid_toml_date(token: &str) -> bool {
+    if !looks_like_toml_date(token) {
+        return false;
+    }
     let bytes = token.as_bytes();
-    bytes.len() >= 5
-        && bytes[0..2].iter().all(u8::is_ascii_digit)
-        && bytes[2] == b':'
-        && bytes[3..5].iter().all(u8::is_ascii_digit)
+    let year = std::str::from_utf8(&bytes[0..4])
+        .ok()
+        .and_then(|text| text.parse::<u32>().ok());
+    let month = parse_two_digits(&bytes[5..7]);
+    let day = parse_two_digits(&bytes[8..10]);
+    let (Some(year), Some(month), Some(day)) = (year, month, day) else {
+        return false;
+    };
+    if !(1..=12).contains(&month) || day == 0 {
+        return false;
+    }
+    let leap = (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
+    let max_day = match month {
+        2 if leap => 29,
+        2 => 28,
+        4 | 6 | 9 | 11 => 30,
+        _ => 31,
+    };
+    day <= max_day
+}
+
+fn valid_toml_time(token: &str) -> bool {
+    let bytes = token.as_bytes();
+    if bytes.is_empty() {
+        return false;
+    }
+    let (main, offset) = if bytes.last().is_some_and(|byte| matches!(byte, b'Z' | b'z')) {
+        (&bytes[..bytes.len() - 1], Some(&bytes[bytes.len() - 1..]))
+    } else if let Some(index) = bytes
+        .iter()
+        .enumerate()
+        .skip(1)
+        .find_map(|(index, byte)| matches!(byte, b'+' | b'-').then_some(index))
+    {
+        (&bytes[..index], Some(&bytes[index..]))
+    } else {
+        (bytes, None)
+    };
+    let main = if let Some(dot) = main.iter().position(|byte| *byte == b'.') {
+        let fraction = &main[dot + 1..];
+        if fraction.is_empty() || !is_digits(fraction) {
+            return false;
+        }
+        &main[..dot]
+    } else {
+        main
+    };
+    let parts: Vec<&[u8]> = main.split(|byte| *byte == b':').collect();
+    if !(parts.len() == 2 || parts.len() == 3) {
+        return false;
+    }
+    let Some(hour) = parse_two_digits(parts[0]) else {
+        return false;
+    };
+    let Some(minute) = parse_two_digits(parts[1]) else {
+        return false;
+    };
+    if hour > 23 || minute > 59 {
+        return false;
+    }
+    if let Some(seconds_part) = parts.get(2) {
+        let Some(seconds) = parse_two_digits(seconds_part) else {
+            return false;
+        };
+        if seconds > 60 {
+            return false;
+        }
+    }
+    if let Some(offset) = offset {
+        if offset.len() == 1 && matches!(offset[0], b'Z' | b'z') {
+            return true;
+        }
+        if offset.len() != 6 || !matches!(offset[0], b'+' | b'-') || offset[3] != b':' {
+            return false;
+        }
+        let Some(offset_hour) = parse_two_digits(&offset[1..3]) else {
+            return false;
+        };
+        let Some(offset_minute) = parse_two_digits(&offset[4..6]) else {
+            return false;
+        };
+        if offset_hour > 23 || offset_minute > 59 {
+            return false;
+        }
+    }
+    true
+}
+
+fn valid_toml_datetime(token: &str) -> bool {
+    let bytes = token.as_bytes();
+    if bytes.len() > 10 && matches!(bytes[10], b'T' | b't') {
+        return valid_toml_date(&token[..10]) && valid_toml_time(&token[11..]);
+    }
+    false
 }
 
 // ---------------------------------------------------------------------------
@@ -326,7 +430,9 @@ impl TomlParser {
                     return Err(());
                 }
                 self.consume_line_end()?;
-                if !array && !defined_tables.insert(path.clone()) {
+                if array {
+                    defined_tables.retain(|defined| !defined.starts_with(&path));
+                } else if !defined_tables.insert(path.clone()) {
                     return Err(());
                 }
                 define_table(&mut root, &path, array)?;
@@ -548,6 +654,9 @@ impl TomlParser {
         }
         let token: String = self.chars[start..self.position].iter().collect();
         if looks_like_toml_date(&token) {
+            if !valid_toml_date(&token) {
+                return Err(());
+            }
             let after_date = self.position;
             self.skip_spaces();
             if self
@@ -562,11 +671,22 @@ impl TomlParser {
                     self.position += 1;
                 }
                 let time: String = self.chars[time_start..self.position].iter().collect();
-                if looks_like_toml_time(&time) {
+                if valid_toml_time(&time) {
                     return Ok(Value::Null);
                 }
+                return Err(());
             }
             self.position = after_date;
+        } else if valid_toml_datetime(&token) {
+            return Ok(Value::Null);
+        } else if token.contains(':') || token.contains(['T', 't']) {
+            let starts_with_digit = token.as_bytes().first().is_some_and(u8::is_ascii_digit);
+            if starts_with_digit {
+                if token.contains(':') && !token.contains(['T', 't']) && valid_toml_time(&token) {
+                    return Ok(Value::Null);
+                }
+                return Err(());
+            }
         }
         match token.as_str() {
             "true" => Ok(Value::Bool(true)),
@@ -815,6 +935,28 @@ mod tests {
         );
         assert!(
             parse_mise_pins("[tools]\nnode = \"20\"\n[tools]\npython = \"3.12\"\n")
+                .unwrap()
+                .is_empty()
+        );
+        assert_eq!(
+            parse_mise_pins(
+                "[tools]\nnode = \"20\"\n[[tasks]]\n[tasks.options]\nflag = true\n[[tasks]]\n[tasks.options]\nflag = false\n"
+            )
+            .unwrap(),
+            vec![json!({
+                "tool": "node",
+                "purl": "pkg:generic/nodejs",
+                "value": "20",
+                "line": 2,
+            })]
+        );
+        assert!(
+            parse_mise_pins("published = 1979-05-27 07:32oops\n[tools]\nnode = \"20\"\n")
+                .unwrap()
+                .is_empty()
+        );
+        assert!(
+            parse_mise_pins("published = 1979-13-27\n[tools]\nnode = \"20\"\n")
                 .unwrap()
                 .is_empty()
         );

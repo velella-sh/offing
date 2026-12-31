@@ -255,7 +255,7 @@ fn resolve_windows(path: &str, cwd: &str) -> String {
     } else {
         tail
     };
-    let parts = normalize_windows_tail(&combined, true);
+    let parts = normalize_windows_tail(&combined, !cwd_absolute);
     let joined = parts.join("\\");
     if cwd_absolute {
         format!("{cwd_device}\\{joined}")
@@ -500,6 +500,19 @@ mod tests {
         );
         assert_eq!(relative_path_with_cwd("C:\\", "C:\\src", true, cwd), "src");
         assert_eq!(
+            relative_path_with_cwd("C:\\", "..\\..\\src", true, cwd),
+            "src"
+        );
+        assert_eq!(
+            relative_path_with_cwd(
+                "\\\\server\\share\\",
+                "..\\..\\src",
+                true,
+                "\\\\server\\share\\work"
+            ),
+            "src"
+        );
+        assert_eq!(
             relative_path_with_cwd("C:\\repo", ".\\src", true, cwd),
             "..\\work\\src"
         );
@@ -539,6 +552,10 @@ mod tests {
         assert_eq!(
             relative_posix("\\\\server\\share\\a", "\\\\server\\share\\b\\c").unwrap(),
             "../b/c"
+        );
+        assert_eq!(
+            relative_posix_with_cwd("C:\\", "..\\..\\src", "C:\\work").unwrap(),
+            "src"
         );
     }
 }

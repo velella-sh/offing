@@ -426,6 +426,7 @@ mod tests {
 
     #[test]
     fn documents_lone_surrogates_and_orders_non_ascii_purls() {
+        // v0.1.9 JSON.parse preserves "pkg:npm/\ud800" and "r\ud800" in the usage summary.
         let parsed = parse_entry(
             r#"{"at":"2026-10-01T00:00:00.000Z","purl":"pkg:npm/\ud800","status":"affected","ruleIds":["r\ud800"]}"#,
         )

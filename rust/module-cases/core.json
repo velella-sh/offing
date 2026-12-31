@@ -4691,6 +4691,154 @@
           "vers": "vers:npm/>=0.77.0-0|<0.85.0-0"
         }
       }
+    },
+    {
+      "id": "mise-array-table-scope",
+      "input": {
+        "op": "mise.parse",
+        "text": "[tools]\nnode = \"20\"\n[[tasks]]\n[tasks.options]\nflag = true\n[[tasks]]\n[tasks.options]\nflag = false\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "tool": "node",
+            "purl": "pkg:generic/nodejs",
+            "value": "20",
+            "line": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "mise-invalid-time",
+      "input": {
+        "op": "mise.parse",
+        "text": "published = 1979-05-27 07:32oops\n[tools]\nnode = \"20\"\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "rule-finding-sort-unicode-extra",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "a_b",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "a:b",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "a-ä",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "a_z",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "a-Ä",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "aé",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "npm.ä",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "npm.a",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "npm.z",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "😀",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "1",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "ﬁ",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "z",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "ä́",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "á",
+            "location": {
+              "path": "a"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "😀",
+          "1",
+          "á",
+          "ä́",
+          "a_b",
+          "a_z",
+          "a-ä",
+          "a-Ä",
+          "a:b",
+          "aé",
+          "ﬁ",
+          "npm.a",
+          "npm.ä",
+          "npm.z",
+          "z"
+        ]
+      }
     }
   ]
 }

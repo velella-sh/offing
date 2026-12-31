@@ -184,5 +184,8 @@
   {"id":"version-ceiling-two-clauses","input":{"op":"versionCeiling","mode":"ceiling","rules":[{"id":"a","vers":"vers:semver/>=1.8.0"},{"id":"b","vers":"vers:semver/>=1.9.0"},{"id":"c","vers":"vers:semver/>=1.10.0"}],"constraint":"1.9.8 1.8.0","segment":1,"step":1}},
   {"id":"version-containing-wildcard-eq","input":{"op":"versionCeiling","mode":"containing","rules":[{"id":"r","vers":"vers:semver/==3.9.*"}],"exact":"3.9.4"}},
   {"id":"version-containing-upper-short","input":{"op":"versionCeiling","mode":"containing","rules":[{"id":"r","vers":"vers:semver/<=3.9"}],"exact":"3.9.18"}},
-  {"id":"version-containing-prerelease-range","input":{"op":"versionCeiling","mode":"containing","rules":[{"id":"r","vers":"vers:npm/>=0.77.0-0|<0.85.0-0"}],"exact":"0.80.0"}}
+  {"id":"version-containing-prerelease-range","input":{"op":"versionCeiling","mode":"containing","rules":[{"id":"r","vers":"vers:npm/>=0.77.0-0|<0.85.0-0"}],"exact":"0.80.0"}},
+  {"id":"mise-array-table-scope","input":{"op":"mise.parse","text":"[tools]\nnode = \"20\"\n[[tasks]]\n[tasks.options]\nflag = true\n[[tasks]]\n[tasks.options]\nflag = false\n"}},
+  {"id":"mise-invalid-time","input":{"op":"mise.parse","text":"published = 1979-05-27 07:32oops\n[tools]\nnode = \"20\"\n"}},
+  {"id":"rule-finding-sort-unicode-extra","input":{"op":"ruleFinding","mode":"sort","findings":[{"id":"a_b","location":{"path":"a"}},{"id":"a:b","location":{"path":"a"}},{"id":"a-ä","location":{"path":"a"}},{"id":"a_z","location":{"path":"a"}},{"id":"a-Ä","location":{"path":"a"}},{"id":"aé","location":{"path":"a"}},{"id":"npm.ä","location":{"path":"a"}},{"id":"npm.a","location":{"path":"a"}},{"id":"npm.z","location":{"path":"a"}},{"id":"😀","location":{"path":"a"}},{"id":"1","location":{"path":"a"}},{"id":"ﬁ","location":{"path":"a"}},{"id":"z","location":{"path":"a"}},{"id":"ä́","location":{"path":"a"}},{"id":"á","location":{"path":"a"}}]}}
 ]

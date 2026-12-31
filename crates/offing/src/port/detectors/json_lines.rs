@@ -734,6 +734,7 @@ mod tests {
 
     #[test]
     fn documents_the_lone_surrogate_replacement() {
+        // v0.1.9 JSON.parse preserves "\ud800" and "\udc00x"; Rust `String` cannot represent them.
         let node = read_json_lines("{\"a\":\"\\ud800\",\"b\":\"\\udc00x\"}", &comments(false))
             .unwrap()
             .unwrap();
