@@ -1,4 +1,4 @@
-use offing::port::{agent_drivers, config, init_hooks, init_personal, offing_error, why_red};
+use offing::port::{agent_drivers, config, init_hooks, init_personal, mcp, offing_error, why_red};
 use serde_json::{Value, json};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -788,6 +788,17 @@ fn config_load_preserves_nonfinite_values_and_literal_marker_objects() {
             path.display()
         )
     );
+
+    fs::write(&path, "{\"ignore\":\"\\ud83d\"}").unwrap();
+    let loaded = config::load_config(Some(&root.string())).unwrap().unwrap();
+    let serialized = mcp::limit::serialized(&loaded);
+    assert!(serialized.contains("\\ud83d"), "{serialized}");
+    assert!(!serialized.contains('\u{FFFD}'), "{serialized}");
+
+    fs::write(&path, "{\"failOn\":{\"toString\":1}}").unwrap();
+    let error = config::load_config(Some(&root.string())).unwrap_err();
+    assert_eq!(error.name, "TypeError");
+    assert_eq!(error.message, "Cannot convert object to primitive value");
 
     let parsed = offing_error::js_json_parse("{\"failOn\":1e400}").unwrap();
     assert_eq!(

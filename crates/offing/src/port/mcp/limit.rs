@@ -71,8 +71,7 @@ fn write_js_string(text: &JsString, output: &mut String) {
 }
 
 fn write_js_str(text: &str, output: &mut String) {
-    let units: Vec<u16> = text.encode_utf16().collect();
-    write_js_string_units(&units, output);
+    write_js_string(&JsString::from_text(text), output);
 }
 
 fn write_js_value(value: &JsValue, depth: usize, pretty: bool, output: &mut String) {
@@ -280,10 +279,15 @@ pub fn resolve_pointer_js(document: &JsValue, pointer: &str) -> PortResult<Optio
         let decoded = decode_uri_component(part)?;
         let key = decoded.replace("~1", "/").replace("~0", "~");
         let next = match &node {
-            JsValue::Object(object) => object.get(&key).cloned(),
+            JsValue::Object(object) => object
+                .get(&key)
+                .cloned()
+                .or_else(|| (key == "__proto__").then(|| JsValue::Object(JsObject::new()))),
             JsValue::Array(items) => {
                 if key == "length" {
                     Some(JsValue::Number(items.len() as f64))
+                } else if key == "__proto__" {
+                    Some(JsValue::Array(Vec::new()))
                 } else {
                     canonical_index(&key).and_then(|index| items.get(index).cloned())
                 }
@@ -388,10 +392,13 @@ fn ranking_of(arena: &Arena, original: &[usize], element_schema: Option<&Value>)
             return -1;
         };
         let value = arena.to_js_value_at(value_id);
-        levels
-            .iter()
-            .position(|level| *level == value)
-            .map_or(-1, |index| index as i64)
+        let mut found = -1i64;
+        for (index, level) in levels.iter().enumerate() {
+            if *level == value {
+                found = index as i64;
+            }
+        }
+        found
     };
     let mut indices: Vec<usize> = (0..original.len()).collect();
     indices.sort_by(|left, right| {

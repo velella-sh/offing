@@ -869,6 +869,20 @@ fn pull_request_zones_cover_offsets_and_future_tzif_rules() {
         ("Asia/Tehran", "1979-05-25T20:30:00Z", "sat", "01:00"),
         ("Iran", "1979-05-25T20:30:00Z", "sat", "01:00"),
         ("Asia/Tehran", "2026-11-14T12:00:00Z", "sat", "15:30"),
+        ("SystemV/EST5", "1900-01-15T12:00:00Z", "mon", "07:00"),
+        ("SystemV/EST5EDT", "1900-01-15T12:00:00Z", "mon", "07:00"),
+        ("SystemV/EST5EDT", "2026-04-15T12:00:00Z", "wed", "07:00"),
+        ("SystemV/EST5EDT", "2026-07-15T12:00:00Z", "wed", "08:00"),
+        ("SystemV/YST9YDT", "1970-01-01T00:00:00Z", "wed", "15:00"),
+        ("SystemV/AST4ADT", "2026-07-15T12:00:00Z", "wed", "09:00"),
+        ("SystemV/CST6CDT", "2026-07-15T12:00:00Z", "wed", "07:00"),
+        ("SystemV/MST7MDT", "2026-07-15T12:00:00Z", "wed", "06:00"),
+        ("SystemV/PST8PDT", "2026-07-15T12:00:00Z", "wed", "05:00"),
+        ("SystemV/EST5", "2050-07-04T08:00:00Z", "mon", "03:00"),
+        ("SystemV/EST5EDT", "1974-01-07T12:00:00Z", "mon", "08:00"),
+        ("SystemV/EST5EDT", "1974-11-20T12:00:00Z", "wed", "08:00"),
+        ("SystemV/EST5EDT", "1974-11-25T12:00:00Z", "mon", "07:00"),
+        ("SystemV/EST5EDT", "1975-02-24T12:00:00Z", "mon", "08:00"),
     ];
     for (zone, now, day, time) in cases {
         let window = json!({ "days": [], "timezone": zone });
@@ -1116,4 +1130,67 @@ fn json_nonfinite_representation_is_unforgeable() {
     );
     let values = offing_error::js_json_parse("{\"n\":1e400}").unwrap();
     assert_eq!(i18n::t("n={n}", Some(&values)), "n=Infinity");
+}
+
+#[test]
+fn mcp_limit_uses_last_duplicate_severity_rank() {
+    let schema = json!({
+        "type": "object",
+        "properties": {
+            "status": { "type": "string" },
+            "replacement": { "type": "string" },
+            "findings": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "severity": { "enum": ["low", "high", "low"] }
+                    }
+                }
+            },
+            "more": { "type": "object" }
+        }
+    });
+    let mut answer = answer_js(json!({
+        "status": "affected",
+        "replacement": "r".repeat(6000),
+        "findings": [{ "severity": "low" }, { "severity": "high" }]
+    }));
+    mcp::limit::limit_tool_answer(&mut answer, &schema, "hint").unwrap();
+    let value = Value::Object(js_object_to_value(&answer));
+    let kept = value["findings"].as_array().unwrap();
+    assert_eq!(kept.len(), 1);
+    assert_eq!(kept[0]["severity"], "low");
+}
+
+#[test]
+fn json_parse_preserves_lone_surrogates_for_serialization() {
+    assert_eq!(
+        mcp::limit::serialized(&offing_error::js_json_parse("\"\\ud83d\"").unwrap()),
+        "\"\\ud83d\""
+    );
+    assert_eq!(
+        mcp::limit::serialized(&offing_error::js_json_parse("\"\\ude00\"").unwrap()),
+        "\"\\ude00\""
+    );
+    assert_eq!(
+        mcp::limit::serialized(&offing_error::js_json_parse("\"😀\"").unwrap()),
+        "\"😀\""
+    );
+    let parsed = offing_error::js_json_parse("{\"ignore\":\"\\ud83d\"}").unwrap();
+    let validated = root_config::validate_config(&parsed, None).unwrap();
+    assert_eq!(
+        mcp::limit::serialized(&validated),
+        "{\n  \"ignore\": [\n    \"\\ud83d\"\n  ]\n}"
+    );
+    let invalid = offing_error::js_json_parse("{\"failOn\":{\"toString\":1}}").unwrap();
+    let error = root_config::validate_config(&invalid, None).unwrap_err();
+    assert_eq!(error.name, "TypeError");
+    assert_eq!(error.message, "Cannot convert object to primitive value");
+    let document = JsValue::from_json(&json!({}));
+    let proto = mcp::limit::resolve_pointer_js(&document, "/__proto__")
+        .unwrap()
+        .unwrap();
+    assert_eq!(mcp::limit::serialized_js(&proto), "{}");
 }

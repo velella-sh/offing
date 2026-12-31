@@ -3069,5 +3069,148 @@
       },
       "now": "1979-05-25T20:30:00Z"
     }
+  },
+  {
+    "id": "json-surrogate-lone-serialized",
+    "input": {
+      "op": "json",
+      "call": "serialized",
+      "text": "\"\\ud83d\""
+    }
+  },
+  {
+    "id": "json-surrogate-low-serialized",
+    "input": {
+      "op": "json",
+      "call": "serialized",
+      "text": "\"\\ude00\""
+    }
+  },
+  {
+    "id": "json-surrogate-pair-serialized",
+    "input": {
+      "op": "json",
+      "call": "serialized",
+      "text": "\"\\ud83d\\ude00\""
+    }
+  },
+  {
+    "id": "pointer-proto-json",
+    "input": {
+      "op": "resolvePointer",
+      "document": {},
+      "pointer": "/__proto__",
+      "json": true
+    }
+  },
+  {
+    "id": "pointer-array-proto-json",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "a": []
+      },
+      "pointer": "/a/__proto__",
+      "json": true
+    }
+  },
+  {
+    "id": "pull-window-2026-systemv-est5edt",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "SystemV/EST5EDT"
+      },
+      "now": "2026-04-15T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2026-systemv-est5edt-summer",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "SystemV/EST5EDT"
+      },
+      "now": "2026-07-15T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2026-systemv-cst6cdt",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "SystemV/CST6CDT"
+      },
+      "now": "2026-07-15T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2026-systemv-mst7mdt",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "SystemV/MST7MDT"
+      },
+      "now": "2026-07-15T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2026-systemv-pst8pdt",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "SystemV/PST8PDT"
+      },
+      "now": "2026-07-15T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2026-systemv-ast4adt",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "SystemV/AST4ADT"
+      },
+      "now": "2026-07-15T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-1970-systemv-yst9ydt",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "SystemV/YST9YDT"
+      },
+      "now": "1970-01-01T00:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-1900-systemv-est5",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "SystemV/EST5"
+      },
+      "now": "1900-01-15T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-systemv-cst6",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "SystemV/CST6"
+      },
+      "now": "2050-07-04T08:00:00Z"
+    }
   }
 ]

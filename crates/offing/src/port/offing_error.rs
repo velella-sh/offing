@@ -131,7 +131,7 @@ pub struct JsString {
 impl JsString {
     pub fn from_text(text: &str) -> Self {
         Self {
-            units: text.encode_utf16().collect(),
+            units: decode_surrogate_markers(text),
         }
     }
 
@@ -758,20 +758,60 @@ fn json_unexpected_token(text: &str, byte: usize, character: char) -> PortError 
     ))
 }
 
+fn random_token() -> String {
+    let mut first = RandomState::new().build_hasher();
+    first.write_u8(0);
+    let mut second = RandomState::new().build_hasher();
+    second.write_u8(1);
+    format!("{:016x}{:016x}", first.finish(), second.finish())
+}
+
 /// Process-random marker key, so ordinary JSON cannot forge a non-finite number.
 fn non_finite_key() -> &'static str {
     static KEY: OnceLock<String> = OnceLock::new();
-    KEY.get_or_init(|| {
-        let mut first = RandomState::new().build_hasher();
-        first.write_u8(0);
-        let mut second = RandomState::new().build_hasher();
-        second.write_u8(1);
-        format!(
-            "\u{0}offing:non-finite:{:016x}{:016x}",
-            first.finish(),
-            second.finish()
-        )
-    })
+    KEY.get_or_init(|| format!("\u{0}offing:non-finite:{}", random_token()))
+}
+
+/// Process-random escape for a lone UTF-16 surrogate kept inside a Rust string.
+fn surrogate_prefix() -> &'static str {
+    static PREFIX: OnceLock<String> = OnceLock::new();
+    PREFIX.get_or_init(|| format!("\u{0}offing:surrogate:{}:", random_token()))
+}
+
+fn surrogate_marker(unit: u16) -> String {
+    format!("{}{:04x};", surrogate_prefix(), unit)
+}
+
+fn decode_surrogate_markers(text: &str) -> Vec<u16> {
+    if !text.contains('\u{0}') {
+        return text.encode_utf16().collect();
+    }
+    let prefix = surrogate_prefix().as_bytes();
+    let bytes = text.as_bytes();
+    let mut units = Vec::new();
+    let mut at = 0usize;
+    while at < bytes.len() {
+        if bytes[at..].starts_with(prefix) {
+            let hex_at = at + prefix.len();
+            if hex_at + 5 <= bytes.len()
+                && bytes[hex_at..hex_at + 4].iter().all(u8::is_ascii_hexdigit)
+                && bytes[hex_at + 4] == b';'
+                && let Ok(hex) = std::str::from_utf8(&bytes[hex_at..hex_at + 4])
+                && let Ok(unit) = u16::from_str_radix(hex, 16)
+            {
+                units.push(unit);
+                at = hex_at + 5;
+                continue;
+            }
+        }
+        let Some(character) = text[at..].chars().next() else {
+            break;
+        };
+        let mut buffer = [0u16; 2];
+        units.extend_from_slice(character.encode_utf16(&mut buffer));
+        at += character.len_utf8();
+    }
+    units
 }
 
 pub fn js_non_finite_text(value: &Value) -> Option<&str> {
@@ -1042,10 +1082,10 @@ impl<'a> JsonParser<'a> {
                                     }
                                 }
                                 if !paired {
-                                    output.push('\u{FFFD}');
+                                    output.push_str(&surrogate_marker(code as u16));
                                 }
                             } else if (0xDC00..=0xDFFF).contains(&code) {
-                                output.push('\u{FFFD}');
+                                output.push_str(&surrogate_marker(code as u16));
                             } else {
                                 output.push(char::from_u32(code).unwrap_or('\u{FFFD}'));
                             }

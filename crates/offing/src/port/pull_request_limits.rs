@@ -103,22 +103,73 @@ fn embedded_zones() -> &'static EmbeddedZones {
 
 fn canonical_zone_alias(lower: &str) -> Option<&'static str> {
     Some(match lower {
-        "systemv/est5" => "EST",
-        "systemv/cst6" => "Etc/GMT+6",
-        "systemv/mst7" => "Etc/GMT+7",
-        "systemv/pst8" => "Etc/GMT+8",
-        "systemv/ast4" => "Etc/GMT+4",
-        "systemv/hst10" => "Etc/GMT+10",
-        "systemv/yst9" => "Etc/GMT+9",
-        "systemv/ast4adt" => "America/Halifax",
-        "systemv/cst6cdt" => "CST6CDT",
-        "systemv/est5edt" => "EST5EDT",
-        "systemv/mst7mdt" => "MST7MDT",
-        "systemv/pst8pdt" => "PST8PDT",
-        "systemv/yst9ydt" => "America/Anchorage",
         "canada/east-saskatchewan" => "America/Regina",
         "us/pacific-new" => "America/Los_Angeles",
         _ => return None,
+    })
+}
+
+/// ICU keeps the Unix System V compatibility names with their own fixed offsets and legacy US
+/// daylight rules (last Sunday in April to October from 1902, with the 1974/1975 exceptions),
+/// not the current tzdata backward zones.
+fn systemv_legacy_offset(zone: &str) -> Option<(i64, i64)> {
+    let lower = zone.to_lowercase();
+    let (standard, daylight) = match lower.as_str() {
+        "systemv/est5" => (-5 * 3600, -5 * 3600),
+        "systemv/cst6" => (-6 * 3600, -6 * 3600),
+        "systemv/mst7" => (-7 * 3600, -7 * 3600),
+        "systemv/pst8" => (-8 * 3600, -8 * 3600),
+        "systemv/ast4" => (-4 * 3600, -4 * 3600),
+        "systemv/hst10" => (-10 * 3600, -10 * 3600),
+        "systemv/yst9" => (-9 * 3600, -9 * 3600),
+        "systemv/est5edt" => (-5 * 3600, -4 * 3600),
+        "systemv/cst6cdt" => (-6 * 3600, -5 * 3600),
+        "systemv/mst7mdt" => (-7 * 3600, -6 * 3600),
+        "systemv/pst8pdt" => (-8 * 3600, -7 * 3600),
+        "systemv/ast4adt" => (-4 * 3600, -3 * 3600),
+        "systemv/yst9ydt" => (-9 * 3600, -8 * 3600),
+        _ => return None,
+    };
+    Some((standard, daylight))
+}
+
+fn last_sunday(year: i32, month: u32) -> Option<NaiveDate> {
+    let last_day = days_in_month(year, month);
+    let mut date = NaiveDate::from_ymd_opt(year, month, last_day)?;
+    while date.weekday() != Weekday::Sun {
+        date = date.pred_opt()?;
+    }
+    Some(date)
+}
+
+fn first_sunday(year: i32, month: u32) -> Option<NaiveDate> {
+    let first = NaiveDate::from_ymd_opt(year, month, 1)?;
+    let offset = (7 - first.weekday().num_days_from_sunday()) % 7;
+    NaiveDate::from_ymd_opt(year, month, 1 + offset)
+}
+
+fn systemv_offset(zone: &str, epoch_seconds: i64) -> Option<i64> {
+    let (standard, daylight) = systemv_legacy_offset(zone)?;
+    if standard == daylight {
+        return Some(standard);
+    }
+    let local = DateTime::from_timestamp(epoch_seconds.checked_add(standard)?, 0)?.year();
+    if local < 1902 {
+        return Some(standard);
+    }
+    let (start_day, end_day) = match local {
+        1974 => (first_sunday(1974, 1)?, last_sunday(1974, 11)?),
+        1975 => (last_sunday(1975, 2)?, last_sunday(1975, 10)?),
+        _ => (last_sunday(local, 4)?, last_sunday(local, 10)?),
+    };
+    let start_local = start_day.and_hms_opt(2, 0, 0)?.and_utc().timestamp();
+    let end_local = end_day.and_hms_opt(2, 0, 0)?.and_utc().timestamp();
+    let start_utc = start_local.checked_sub(standard)?;
+    let end_utc = end_local.checked_sub(daylight)?;
+    Some(if epoch_seconds >= start_utc && epoch_seconds < end_utc {
+        daylight
+    } else {
+        standard
     })
 }
 
@@ -565,12 +616,18 @@ fn zone_offset(zone: &str, epoch_seconds: i64) -> Option<i64> {
     if let Some(offset) = fixed_zone_offset(zone) {
         return Some(offset);
     }
+    if let Some(offset) = systemv_offset(zone, epoch_seconds) {
+        return Some(offset);
+    }
     let bytes = find_zone_file(zone)?;
     tzif_offset(&bytes, epoch_seconds)
 }
 
 pub fn known_zone(zone: &str) -> bool {
     if fixed_zone_offset(zone).is_some() {
+        return true;
+    }
+    if systemv_legacy_offset(zone).is_some() {
         return true;
     }
     find_zone_file(zone).is_some()

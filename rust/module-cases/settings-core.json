@@ -3005,6 +3005,22 @@
         "message": "Invalid severity for fail-on in .offing.json: \"[object Object]\" (expected none, info, low, medium, high, critical).",
         "code": "invalid-config"
       }
+    },
+    {
+      "id": "config-failon-toString",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "failOn": {
+            "toString": 1
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "Cannot convert object to primitive value"
+      }
     }
   ]
 }

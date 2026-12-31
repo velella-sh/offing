@@ -93,3 +93,6 @@ gzip bytes. Its SHA-256 hashes are:
 
 Rust parses the bundled TZif files and their POSIX footers; no per-zone override
 table is used, so canonical names and IANA aliases follow the same Node 24 tzdata.
+The Unix System V compatibility names accepted by ICU (`SystemV/*`) are handled
+separately with ICU's fixed offsets and legacy US daylight rules, matched against
+the Node 24 oracle.

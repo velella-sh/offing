@@ -187,5 +187,16 @@
         }
       }
     }
+  },
+  {
+    "id": "config-failon-toString",
+    "input": {
+      "op": "validateConfig",
+      "raw": {
+        "failOn": {
+          "toString": 1
+        }
+      }
+    }
   }
 ]

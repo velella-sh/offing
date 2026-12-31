@@ -632,35 +632,48 @@ pub fn parse_fail_on(raw: &Value, file_path: &str) -> PortResult<Option<Value>> 
         .as_str()
         .is_some_and(|text| text == "none" || SEVERITY_VALUES.contains(&text));
     if !valid {
+        let rendered = js_string_value(raw)?;
         return config_error(format!(
-            "Invalid severity for fail-on in {file_path}: \"{}\" (expected none, info, low, medium, high, critical).",
-            js_string_value(raw)
+            "Invalid severity for fail-on in {file_path}: \"{rendered}\" (expected none, info, low, medium, high, critical)."
         ));
     }
     Ok(Some(raw.clone()))
 }
 
-fn js_string_value(value: &Value) -> String {
+fn js_string_value(value: &Value) -> PortResult<String> {
     if let Some(label) = js_non_finite_text(value) {
-        return label.to_string();
+        return Ok(label.to_string());
     }
     match value {
-        Value::String(text) => text.clone(),
-        Value::Null => "null".into(),
-        Value::Bool(value) => value.to_string(),
-        Value::Number(number) => number
+        Value::String(text) => Ok(text.clone()),
+        Value::Null => Ok("null".into()),
+        Value::Bool(value) => Ok(value.to_string()),
+        Value::Number(number) => Ok(number
             .as_f64()
             .map(crate::port::offing_error::js_number_to_string)
-            .unwrap_or_else(|| number.to_string()),
-        Value::Array(items) => items
-            .iter()
-            .map(|item| match item {
-                Value::Null => String::new(),
-                other => js_string_value(other),
-            })
-            .collect::<Vec<_>>()
-            .join(","),
-        Value::Object(_) => "[object Object]".into(),
+            .unwrap_or_else(|| number.to_string())),
+        Value::Array(items) => {
+            let mut rendered = String::new();
+            for (index, item) in items.iter().enumerate() {
+                if index > 0 {
+                    rendered.push(',');
+                }
+                if !item.is_null() {
+                    rendered.push_str(&js_string_value(item)?);
+                }
+            }
+            Ok(rendered)
+        }
+        Value::Object(object) => {
+            if object.contains_key("toString") {
+                return Err(PortError {
+                    name: "TypeError".into(),
+                    message: "Cannot convert object to primitive value".into(),
+                    code: None,
+                });
+            }
+            Ok("[object Object]".into())
+        }
     }
 }
 
