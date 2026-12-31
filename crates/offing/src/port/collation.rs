@@ -6,9 +6,9 @@ use std::sync::LazyLock;
 
 const COLLATION: &str = "_-,;:!?.'\"()[]{}@*/\\&#%`^+<=>|~$0123456789abcdefghijklmnopqrstuvwxyz";
 
-// shortcut: no ICU collation dependency; precomposed Latin, compatibility ligatures, combining
-// marks, case, and common symbols are ranked; other scripts order by lowercase code point until a
-// real collator is added.
+// shortcut: no ICU collation dependency; precomposed Latin, compatibility ligatures and width
+// forms, canonical combining marks, case, and common symbols are ranked; other scripts order by
+// lowercase code point until a real collator is added.
 const LATIN_TABLE: &str = concat!(
     "À:a:2,Á:a:1,Â:a:4,Ã:a:14,Ä:a:8,Å:a:6,Ç:c:19,È:e:2,É:e:1,Ê:e:4,Ë:e:8,Ì:i:2,Í:i:1,Î:i:4,Ï:i:8,Ñ:n:14,Ò:o:2,Ó:o:1",
     ",Ô:o:4,Õ:o:14,Ö:o:8,Ù:u:2,Ú:u:1,Û:u:4,Ü:u:8,Ý:y:1,à:a:2,á:a:1,â:a:4,ã:a:14,ä:a:8,å:a:6,ç:c:19,è:e:2,é:e:1,ê:e:",
@@ -40,9 +40,28 @@ static LATIN: LazyLock<HashMap<char, (char, u32)>> = LazyLock::new(|| {
         .collect()
 });
 
-fn special_latin(character: char) -> Option<(Vec<char>, Vec<Vec<u32>>)> {
+fn compatibility_decomposition(character: char) -> Option<(Vec<char>, Vec<Vec<u32>>)> {
+    if ('\u{FF01}'..='\u{FF5E}').contains(&character) {
+        let ascii = char::from_u32(character as u32 - 0xFEE0)?;
+        return Some((vec![ascii], vec![vec![30]]));
+    }
+    if character == '\u{3000}' {
+        return Some((vec![' '], vec![vec![30]]));
+    }
     let lowercase = character.to_lowercase().next().unwrap_or(character);
     match lowercase {
+        '¹' => Some((vec!['1'], vec![vec![30]])),
+        '²' => Some((vec!['2'], vec![vec![30]])),
+        '³' => Some((vec!['3'], vec![vec![30]])),
+        '⁰' => Some((vec!['0'], vec![vec![30]])),
+        '⁴'..='⁹' => Some((
+            vec![char::from(b'0' + (lowercase as u32 - 0x2074 + 4) as u8)],
+            vec![vec![30]],
+        )),
+        '₀'..='₉' => Some((
+            vec![char::from(b'0' + (lowercase as u32 - 0x2080) as u8)],
+            vec![vec![30]],
+        )),
         'æ' => Some((vec!['a', 'e'], vec![vec![], vec![30]])),
         'œ' => Some((vec!['o', 'e'], vec![vec![], vec![30]])),
         'ß' => Some((vec!['s', 's'], vec![vec![], vec![30]])),
@@ -92,27 +111,44 @@ fn symbol_weight(character: char) -> Option<u32> {
     Some(1_000 + tilde * 10 + 5)
 }
 
-fn combining_rank(character: char) -> Option<u32> {
+fn combining_info(character: char) -> Option<(u8, u32)> {
     match character {
-        '\u{0301}' => Some(1),
-        '\u{0300}' => Some(2),
-        '\u{0306}' => Some(3),
-        '\u{0302}' => Some(4),
-        '\u{030c}' => Some(5),
-        '\u{030a}' => Some(6),
-        '\u{0308}' => Some(8),
-        '\u{030b}' => Some(13),
-        '\u{0303}' => Some(14),
-        '\u{0307}' => Some(16),
-        '\u{0327}' => Some(19),
-        '\u{0328}' => Some(20),
-        '\u{0304}' => Some(22),
-        '\u{030f}' => Some(23),
-        '\u{0311}' => Some(24),
-        '\u{031b}' => Some(25),
-        '\u{0326}' => Some(26),
+        '\u{0301}' => Some((230, 1)),
+        '\u{0300}' => Some((230, 2)),
+        '\u{0306}' => Some((230, 3)),
+        '\u{0302}' => Some((230, 4)),
+        '\u{030c}' => Some((230, 5)),
+        '\u{030a}' => Some((230, 6)),
+        '\u{0308}' => Some((230, 8)),
+        '\u{030b}' => Some((230, 13)),
+        '\u{0303}' => Some((230, 14)),
+        '\u{0307}' => Some((230, 16)),
+        '\u{0327}' => Some((202, 19)),
+        '\u{0328}' => Some((202, 20)),
+        '\u{0304}' => Some((230, 22)),
+        '\u{030f}' => Some((230, 23)),
+        '\u{0311}' => Some((230, 24)),
+        '\u{031b}' => Some((216, 25)),
+        '\u{0326}' => Some((202, 26)),
         _ => None,
     }
+}
+
+fn combining_class_for_rank(rank: u32) -> u8 {
+    match rank {
+        19 | 20 | 26 => 202,
+        25 => 216,
+        _ => 230,
+    }
+}
+
+fn insert_combining_rank(marks: &mut Vec<u32>, rank: u32) {
+    let class = combining_class_for_rank(rank);
+    let mut index = marks.len();
+    while index > 0 && combining_class_for_rank(marks[index - 1]) > class {
+        index -= 1;
+    }
+    marks.insert(index, rank);
 }
 
 struct CollationKey {
@@ -127,36 +163,67 @@ fn push_collation_unit(key: &mut CollationKey, primary: u32, secondary: Vec<u32>
     key.tertiary.push(tertiary);
 }
 
+fn push_marks_unit(
+    key: &mut CollationKey,
+    primary: u32,
+    marks: &[u32],
+    tertiary: u32,
+    pending: &mut Vec<u32>,
+) {
+    let mut secondary = std::mem::take(pending);
+    for &mark in marks {
+        insert_combining_rank(&mut secondary, mark);
+    }
+    push_collation_unit(key, primary, secondary, tertiary);
+}
+
 fn collation_key(text: &str) -> CollationKey {
     let mut key = CollationKey {
         primary: Vec::new(),
         secondary: Vec::new(),
         tertiary: Vec::new(),
     };
+    let mut pending_marks = Vec::new();
     for character in text.chars() {
-        if let Some(rank) = combining_rank(character) {
+        if let Some((_, rank)) = combining_info(character) {
             if let Some(last) = key.secondary.last_mut() {
-                last.push(rank);
+                insert_combining_rank(last, rank);
+            } else {
+                insert_combining_rank(&mut pending_marks, rank);
             }
             continue;
         }
         let upper = u32::from(character.is_uppercase());
-        if let Some((bases, marks)) = special_latin(character) {
-            for (base, secondary) in bases.into_iter().zip(marks) {
-                push_collation_unit(&mut key, ascii_weight(base).unwrap_or(0), secondary, upper);
+        if let Some((bases, marks)) = compatibility_decomposition(character) {
+            for (base, mark_list) in bases.into_iter().zip(marks) {
+                push_marks_unit(
+                    &mut key,
+                    ascii_weight(base).unwrap_or(0),
+                    &mark_list,
+                    upper,
+                    &mut pending_marks,
+                );
             }
             continue;
         }
         if let Some((base, rank)) = LATIN.get(&character).copied() {
-            push_collation_unit(&mut key, ascii_weight(base).unwrap_or(0), vec![rank], upper);
+            push_marks_unit(
+                &mut key,
+                ascii_weight(base).unwrap_or(0),
+                &[rank],
+                upper,
+                &mut pending_marks,
+            );
             continue;
         }
         if let Some(weight) = ascii_weight(character) {
-            push_collation_unit(&mut key, weight, Vec::new(), upper);
+            push_marks_unit(&mut key, weight, &[], upper, &mut pending_marks);
             continue;
         }
         if let Some(weight) = symbol_weight(character) {
-            push_collation_unit(&mut key, weight, vec![character as u32], 0);
+            let mut secondary = std::mem::take(&mut pending_marks);
+            secondary.push(character as u32);
+            push_collation_unit(&mut key, weight, secondary, 0);
             continue;
         }
         let lower = character.to_lowercase().next().unwrap_or(character);
@@ -165,7 +232,10 @@ fn collation_key(text: &str) -> CollationKey {
         } else {
             300_000 + character as u32
         };
-        push_collation_unit(&mut key, primary, Vec::new(), upper);
+        push_marks_unit(&mut key, primary, &[], upper, &mut pending_marks);
+    }
+    if !pending_marks.is_empty() {
+        push_collation_unit(&mut key, 0, pending_marks, 0);
     }
     key
 }

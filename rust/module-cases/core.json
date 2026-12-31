@@ -4839,6 +4839,197 @@
           "z"
         ]
       }
+    },
+    {
+      "id": "mise-date-rollover",
+      "input": {
+        "op": "mise.parse",
+        "text": "published = 1979-02-29\n[tools]\nnode = \"20\"\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "tool": "node",
+            "purl": "pkg:generic/nodejs",
+            "value": "20",
+            "line": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "mise-time-offset-only",
+      "input": {
+        "op": "mise.parse",
+        "text": "published = 07:32:00Z\n[tools]\nnode = \"20\"\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "mise-time-fraction-without-seconds",
+      "input": {
+        "op": "mise.parse",
+        "text": "published = 07:32.5\n[tools]\nnode = \"20\"\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "mise-array-table-to-table",
+      "input": {
+        "op": "mise.parse",
+        "text": "[tools]\nnode = \"20\"\n[[tasks]]\n[tasks]\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "rule-finding-sort-superscript",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "²",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "z",
+            "location": {
+              "path": "a"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "²",
+          "z"
+        ]
+      }
+    },
+    {
+      "id": "rule-finding-sort-fullwidth",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "ｆ",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "g",
+            "location": {
+              "path": "a"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "ｆ",
+          "g"
+        ]
+      }
+    },
+    {
+      "id": "rule-finding-sort-combining-class-order",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "á̧",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "á̧",
+            "location": {
+              "path": "a"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "á̧",
+          "á̧"
+        ]
+      }
+    },
+    {
+      "id": "rule-finding-sort-combining-class-order-reverse",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "á̧",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "á̧",
+            "location": {
+              "path": "a"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "á̧",
+          "á̧"
+        ]
+      }
+    },
+    {
+      "id": "rule-finding-sort-leading-combining",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "́a",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "a",
+            "location": {
+              "path": "a"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "a",
+          "́a"
+        ]
+      }
     }
   ]
 }

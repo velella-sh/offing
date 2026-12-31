@@ -213,8 +213,22 @@ mod tests {
             packages: None,
             affected_packages: None,
         };
-        let mut findings = vec![finding("a_b"), finding("a:b")];
-        sort_findings(&mut findings).unwrap();
-        assert_eq!(findings[0].id, "a_b");
+        let sorted = |ids: &[&str]| {
+            let mut findings = ids.iter().map(|id| finding(id)).collect::<Vec<_>>();
+            sort_findings(&mut findings).unwrap();
+            findings.into_iter().map(|item| item.id).collect::<Vec<_>>()
+        };
+        assert_eq!(sorted(&["a:b", "a_b"]), ["a_b", "a:b"]);
+        assert_eq!(sorted(&["z", "²"]), ["²", "z"]);
+        assert_eq!(sorted(&["g", "ｆ"]), ["ｆ", "g"]);
+        assert_eq!(
+            sorted(&["a\u{0327}\u{0301}", "a\u{0301}\u{0327}"]),
+            ["a\u{0327}\u{0301}", "a\u{0301}\u{0327}"]
+        );
+        assert_eq!(
+            sorted(&["a\u{0301}\u{0327}", "a\u{0327}\u{0301}"]),
+            ["a\u{0301}\u{0327}", "a\u{0327}\u{0301}"]
+        );
+        assert_eq!(sorted(&["\u{0301}a", "a"]), ["a", "\u{0301}a"]);
     }
 }
