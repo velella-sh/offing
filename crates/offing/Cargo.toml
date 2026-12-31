@@ -1,0 +1,25 @@
+[package]
+name = "offing"
+version = "0.1.9"
+edition = "2024"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "offing"
+path = "src/main.rs"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
+fancy-regex = "0.17"
+flate2 = "1"
+indexmap = { version = "2", features = ["serde"] }
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+sha2 = "0.10"
+sigstore-verify = { version = "0.18", default-features = false, features = ["aws-lc-rs"] }
+ureq = "3"
+velella-ebb = { version = "=0.4.0-alpha.2", default-features = false }
