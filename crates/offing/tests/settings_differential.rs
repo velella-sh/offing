@@ -543,8 +543,9 @@ fn run_pull_window(input: &Value) -> Outcome {
         return Outcome::Undefined;
     };
     match pull_request_limits::window_refusal(window, now) {
-        Some(refusal) => value_outcome(json!({ "refusal": refusal })),
-        None => Outcome::Undefined,
+        Ok(Some(refusal)) => value_outcome(json!({ "refusal": refusal })),
+        Ok(None) => Outcome::Undefined,
+        Err(error) => error_outcome(error),
     }
 }
 

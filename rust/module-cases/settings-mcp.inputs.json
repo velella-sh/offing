@@ -3779,5 +3779,48 @@
       "text": "hello﻿",
       "limit": 5
     }
+  },
+  {
+    "id": "mcp-serialized-pua",
+    "input": {
+      "op": "mcp",
+      "call": "serialized",
+      "value": ""
+    }
+  },
+  {
+    "id": "mcp-serialized-tie-number",
+    "input": {
+      "op": "mcp",
+      "call": "serialized",
+      "value": 165608339453512.62
+    }
+  },
+  {
+    "id": "clip-negative-fraction",
+    "input": {
+      "op": "mcp",
+      "call": "clipText",
+      "text": "hello",
+      "limit": -0.5
+    }
+  },
+  {
+    "id": "clip-negative-fraction-two",
+    "input": {
+      "op": "mcp",
+      "call": "clipText",
+      "text": "hello",
+      "limit": -2.5
+    }
+  },
+  {
+    "id": "clip-negative-three",
+    "input": {
+      "op": "mcp",
+      "call": "clipText",
+      "text": "hello",
+      "limit": -3
+    }
   }
 ]

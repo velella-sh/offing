@@ -3966,6 +3966,114 @@
       "expected": {
         "kind": "undefined"
       }
+    },
+    {
+      "id": "parse-pull-zone-factory",
+      "input": {
+        "op": "parsePullRequests",
+        "value": {
+          "window": {
+            "timezone": "Factory"
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "Error",
+        "message": "Invalid window.timezone in x: expected an IANA time zone such as Europe/Berlin."
+      }
+    },
+    {
+      "id": "parse-pull-zone-systemv",
+      "input": {
+        "op": "parsePullRequests",
+        "value": {
+          "window": {
+            "timezone": "SystemV/EST5"
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "window": {
+            "timezone": "SystemV/EST5"
+          }
+        }
+      }
+    },
+    {
+      "id": "parse-pull-zone-canada-east",
+      "input": {
+        "op": "parsePullRequests",
+        "value": {
+          "window": {
+            "timezone": "Canada/East-Saskatchewan"
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "window": {
+            "timezone": "Canada/East-Saskatchewan"
+          }
+        }
+      }
+    },
+    {
+      "id": "pull-window-invalid-zone",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "timezone": "Mars/Base"
+        },
+        "now": "2026-07-06T08:00:00Z"
+      },
+      "expected": {
+        "kind": "error",
+        "name": "RangeError",
+        "message": "Invalid time zone specified: Mars/Base"
+      }
+    },
+    {
+      "id": "pull-window-alias-systemv",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "09:00",
+          "end": "17:00",
+          "timezone": "SystemV/EST5"
+        },
+        "now": "2026-07-06T15:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-alias-canada",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "09:00",
+          "end": "17:00",
+          "timezone": "Canada/East-Saskatchewan"
+        },
+        "now": "2026-07-06T15:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
     }
   ]
 }

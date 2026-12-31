@@ -94,6 +94,9 @@ fn placeholder_pattern() -> &'static Regex {
 }
 
 fn value_text(value: &Value) -> String {
+    if let Some(label) = crate::port::offing_error::js_non_finite_text(value) {
+        return label.to_string();
+    }
     match value {
         Value::String(text) => text.clone(),
         Value::Number(number) => number

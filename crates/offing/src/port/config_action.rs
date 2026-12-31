@@ -1,6 +1,6 @@
 //! Port of `src/config-action.ts`.
 
-use crate::port::offing_error::{js_number_to_string, js_trim};
+use crate::port::offing_error::{js_non_finite_text, js_number_to_string, js_trim};
 use serde_json::{Map, Value};
 
 pub enum Kind {
@@ -96,7 +96,10 @@ fn expected_for(kind: &Kind) -> String {
 
 /// Validates the `action` object of .offing.json and returns each setting as a string.
 pub fn parse_action_settings(value: &Value) -> Result<Map<String, Value>, String> {
-    let Some(settings) = value.as_object() else {
+    let Some(settings) = value
+        .as_object()
+        .filter(|_| js_non_finite_text(value).is_none())
+    else {
         return Err("expected an object.".into());
     };
     let mut output = Map::new();

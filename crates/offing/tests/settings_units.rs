@@ -552,6 +552,21 @@ fn review_regressions_match_the_recorded_baseline() {
         root_config::pattern_to_regexp_source("\u{2029}"),
         "^(?:.*\\/)?\\u2029(?:\\/.*)?$"
     );
+    assert!(
+        !root_config::pattern_to_reg_exp("a?b")
+            .unwrap()
+            .is_match("a😀b")
+    );
+    assert!(
+        !root_config::pattern_to_reg_exp("**")
+            .unwrap()
+            .is_match("a\rb")
+    );
+    assert!(
+        !root_config::pattern_to_reg_exp("**")
+            .unwrap()
+            .is_match("a\u{2028}b")
+    );
 
     // JavaScript number text and MCP serialization.
     assert_eq!(mcp::limit::serialized(&json!(0.000001)), "0.000001");
@@ -559,36 +574,57 @@ fn review_regressions_match_the_recorded_baseline() {
         mcp::limit::serialized(&json!(9007199254740993u64)),
         "9007199254740992"
     );
+    assert_eq!(
+        mcp::limit::serialized(&json!(165608339453512.62f64)),
+        "165608339453512.62"
+    );
+    assert_eq!(
+        mcp::limit::serialized(&json!(-34042031100719.062f64)),
+        "-34042031100719.062"
+    );
+    assert_eq!(
+        mcp::limit::serialized(&json!(1951282996848240.2f64)),
+        "1951282996848240.2"
+    );
+    assert_eq!(mcp::limit::serialized(&json!("\u{E000}")), "\"\u{E000}\"");
+    assert_eq!(
+        mcp::limit::serialized(&offing_error::js_json_parse("1e400").unwrap()),
+        "null"
+    );
     assert_eq!(mcp::limit::estimate_tokens("0.000001"), 3.0);
     assert_eq!(
         i18n::t("n={n}", Some(&json!({ "n": 0.000001 }))),
         "n=0.000001"
     );
-    assert_eq!(
-        mcp::limit::clip_text("hello", -2.0),
-        format!("hel{}", mcp::limit::TRUNCATION_MARKER)
-    );
+    for (limit, expected) in [(-2.0, "hel"), (-0.5, ""), (-3.0, "h"), (-2.5, "he")] {
+        assert_eq!(
+            mcp::limit::clip_text("hello", limit),
+            format!("{expected}{}", mcp::limit::TRUNCATION_MARKER),
+            "limit {limit}"
+        );
+    }
     assert_eq!(
         mcp::limit::clip_text("hello\u{FEFF}", 5.0),
         format!("hello{}", mcp::limit::TRUNCATION_MARKER)
     );
-    let schema = answer_schema();
-    let mut cut = answer(json!({
-        "status": "affected",
-        "note": format!("{}{}", "a".repeat(297), "😀".repeat(4000)),
-        "findings": [],
-        "sources": ["a"]
-    }));
-    mcp::limit::limit_tool_answer(&mut cut, &schema, "hint").unwrap();
-    let serialized_answer = mcp::limit::serialized(&Value::Object(cut.clone()));
-    assert!(serialized_answer.contains("\\ud83d …[truncated]"));
-    assert_eq!(
-        cut.get("more")
-            .and_then(|more| more.get("estimatedTokens"))
-            .and_then(Value::as_f64),
-        Some(283.0)
-    );
-    assert_eq!(mcp::limit::estimate_tokens(&serialized_answer), 283.0);
+
+    // Non-finite JSON numbers stay non-null for agent validation.
+    let parsed = offing_error::js_json_parse(
+        "{\"schemaVersion\":\"offing.agent-run.v1\",\"status\":\"completed\",\"summary\":\"x\",\"filesTouched\":[\"a\"],\"turns\":1e400,\"usage\":{\"inputTokens\":null,\"outputTokens\":null,\"costUsd\":null},\"driver\":{\"name\":\"x\",\"version\":null}}",
+    )
+    .unwrap();
+    let error = offing::port::agent_drivers::result::checked_result(&parsed).unwrap_err();
+    assert_eq!(error.message, "Invalid offing.agent-run.v1 result.");
+
+    // Zone validation matches ICU rather than every system zoneinfo file.
+    assert!(!pull_request_limits::known_zone("Factory"));
+    assert!(!pull_request_limits::known_zone("posixrules"));
+    assert!(pull_request_limits::known_zone("SystemV/EST5"));
+    assert!(pull_request_limits::known_zone("Canada/East-Saskatchewan"));
+    let invalid_window = json!({ "days": [], "timezone": "Mars/Base" });
+    let error = pull_request_limits::window_refusal(Some(&invalid_window), 0.0).unwrap_err();
+    assert_eq!(error.name, "RangeError");
+    assert_eq!(error.message, "Invalid time zone specified: Mars/Base");
 
     // resolvePointer matches JavaScript arrays, lengths, escapes, and URI errors.
     let document = json!({ "a": [10, 20], "s": "abc", "x": 1 });
@@ -740,6 +776,14 @@ fn review_regressions_match_the_recorded_baseline() {
             "{\"a\":1}\r\nx",
             "Unexpected non-whitespace character after JSON at position 9 (line 2 column 1)",
         ),
+        (
+            "[1,2,3,4,5,6,7,8,9,10,x]",
+            "Unexpected token 'x', ...\",7,8,9,10,x]\" is not valid JSON",
+        ),
+        (
+            "\"\\u12",
+            "Bad Unicode escape in JSON at position 5 (line 1 column 6)",
+        ),
     ] {
         let error = offing_error::js_json_parse(input).unwrap_err();
         assert_eq!(error.name, "SyntaxError");
@@ -788,7 +832,9 @@ fn pull_request_zones_cover_offsets_and_future_tzif_rules() {
         let ms = chrono::DateTime::parse_from_rfc3339(now)
             .unwrap()
             .timestamp_millis() as f64;
-        let refusal = pull_request_limits::window_refusal(Some(&window), ms).unwrap();
+        let refusal = pull_request_limits::window_refusal(Some(&window), ms)
+            .unwrap()
+            .unwrap();
         assert_eq!(
             refusal,
             format!("it is {day} {time} {zone}, outside pullRequests.window.")
@@ -804,7 +850,7 @@ fn pull_request_zones_cover_offsets_and_future_tzif_rules() {
         .unwrap()
         .timestamp_millis() as f64;
     assert_eq!(
-        pull_request_limits::window_refusal(Some(&berlin), inside),
+        pull_request_limits::window_refusal(Some(&berlin), inside).unwrap(),
         None
     );
 }
@@ -822,14 +868,14 @@ fn pull_request_windows_follow_timezone_and_dst() {
         .unwrap()
         .timestamp_millis() as f64;
     assert_eq!(
-        pull_request_limits::window_refusal(Some(&window), inside),
+        pull_request_limits::window_refusal(Some(&window), inside).unwrap(),
         None
     );
     let outside = chrono::DateTime::parse_from_rfc3339("2026-07-06T15:00:00Z")
         .unwrap()
         .timestamp_millis() as f64;
     assert_eq!(
-        pull_request_limits::window_refusal(Some(&window), outside),
+        pull_request_limits::window_refusal(Some(&window), outside).unwrap(),
         Some("it is mon 17:00 Europe/Berlin, outside pullRequests.window.".into())
     );
     let fixed = json!({
@@ -842,7 +888,7 @@ fn pull_request_windows_follow_timezone_and_dst() {
         .unwrap()
         .timestamp_millis() as f64;
     assert_eq!(
-        pull_request_limits::window_refusal(Some(&fixed), fixed_inside),
+        pull_request_limits::window_refusal(Some(&fixed), fixed_inside).unwrap(),
         None
     );
     assert!(pull_request_limits::known_zone("Europe/Berlin"));

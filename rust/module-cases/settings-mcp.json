@@ -4987,6 +4987,69 @@
         "kind": "value",
         "value": "hello …[truncated]"
       }
+    },
+    {
+      "id": "mcp-serialized-pua",
+      "input": {
+        "op": "mcp",
+        "call": "serialized",
+        "value": ""
+      },
+      "expected": {
+        "kind": "value",
+        "value": "\"\""
+      }
+    },
+    {
+      "id": "mcp-serialized-tie-number",
+      "input": {
+        "op": "mcp",
+        "call": "serialized",
+        "value": 165608339453512.62
+      },
+      "expected": {
+        "kind": "value",
+        "value": "165608339453512.62"
+      }
+    },
+    {
+      "id": "clip-negative-fraction",
+      "input": {
+        "op": "mcp",
+        "call": "clipText",
+        "text": "hello",
+        "limit": -0.5
+      },
+      "expected": {
+        "kind": "value",
+        "value": " …[truncated]"
+      }
+    },
+    {
+      "id": "clip-negative-fraction-two",
+      "input": {
+        "op": "mcp",
+        "call": "clipText",
+        "text": "hello",
+        "limit": -2.5
+      },
+      "expected": {
+        "kind": "value",
+        "value": "he …[truncated]"
+      }
+    },
+    {
+      "id": "clip-negative-three",
+      "input": {
+        "op": "mcp",
+        "call": "clipText",
+        "text": "hello",
+        "limit": -3
+      },
+      "expected": {
+        "kind": "value",
+        "value": "h …[truncated]"
+      }
     }
   ]
 }

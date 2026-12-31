@@ -1,6 +1,8 @@
 //! Port of `src/agent-drivers/result.ts`.
 
-use crate::port::offing_error::{PortError, PortResult, js_json_parse, js_trim, node_fs_error};
+use crate::port::offing_error::{
+    PortError, PortResult, js_json_parse, js_non_finite_text, js_trim, node_fs_error,
+};
 use serde_json::Value;
 use std::collections::HashSet;
 use std::fs::OpenOptions;
@@ -36,11 +38,13 @@ const O_NOFOLLOW: i32 = 0o400000;
 const O_NONBLOCK: i32 = 0o4000;
 
 pub fn is_record(value: &Value) -> bool {
-    value.is_object()
+    record(value).is_some()
 }
 
 pub fn record(value: &Value) -> Option<&serde_json::Map<String, Value>> {
-    value.as_object()
+    value
+        .as_object()
+        .filter(|_| js_non_finite_text(value).is_none())
 }
 
 pub fn number_or_null(value: &Value, integer: bool) -> Option<f64> {

@@ -223,7 +223,7 @@ pub fn node_fs_error(error: &std::io::Error, action: &str, path: &str) -> PortEr
             Some(code) if code == E_LOOP => ("ELOOP", "too many symbolic links encountered"),
             Some(20) => ("ENOTDIR", "not a directory"),
             Some(21) => ("EISDIR", "illegal operation on a directory"),
-            Some(code) if code == E_NAMETOOLONG => ("ENAMETOOLONG", "file name too long"),
+            Some(code) if code == E_NAMETOOLONG => ("ENAMETOOLONG", "name too long"),
             Some(24) => ("EMFILE", "too many open files"),
             Some(23) => ("ENFILE", "too many open files in system"),
             _ => ("EIO", "i/o error"),
@@ -299,6 +299,58 @@ pub fn js_number_value(value: f64) -> Value {
     }
 }
 
+fn rounded_shortest_digits(absolute: f64, digits: &str, exponent: i32) -> Option<String> {
+    let precise = format!("{absolute:.50e}");
+    let (mantissa, precise_exponent) = precise.split_once('e')?;
+    let precise_exponent: i32 = precise_exponent.parse().ok()?;
+    if precise_exponent != exponent {
+        return None;
+    }
+    let exact_digits: String = mantissa
+        .chars()
+        .filter(|character| *character != '.')
+        .collect();
+    let length = digits.len();
+    if length == 0 || length > 18 || exact_digits.len() < length + 1 {
+        return None;
+    }
+    let prefix = &exact_digits[..length];
+    let tail = &exact_digits[length..];
+    let mut round_up = match tail.as_bytes().first().copied()? {
+        b'0'..=b'4' => false,
+        b'6'..=b'9' => true,
+        b'5' => {
+            tail.bytes().skip(1).any(|byte| byte != b'0')
+                || (prefix.as_bytes()[length - 1] - b'0') % 2 == 1
+        }
+        _ => false,
+    };
+    let mut corrected: Vec<u8> = prefix.as_bytes().to_vec();
+    if round_up {
+        let mut index = length;
+        loop {
+            if index == 0 {
+                return None;
+            }
+            index -= 1;
+            if corrected[index] == b'9' {
+                corrected[index] = b'0';
+            } else {
+                corrected[index] += 1;
+                round_up = false;
+                break;
+            }
+        }
+        if round_up {
+            return None;
+        }
+    }
+    if corrected[0] == b'0' {
+        return None;
+    }
+    String::from_utf8(corrected).ok()
+}
+
 pub fn js_number_to_string(value: f64) -> String {
     if value.is_nan() {
         return "NaN".into();
@@ -320,10 +372,15 @@ pub fn js_number_to_string(value: f64) -> String {
         .unwrap_or((scientific.as_str(), "0"));
     let exponent: i32 = exponent_text.parse().unwrap_or(0);
     let mantissa = mantissa.trim_end_matches('0').trim_end_matches('.');
-    let digits: String = mantissa
+    let mut digits: String = mantissa
         .chars()
         .filter(|character| *character != '.')
         .collect();
+    if let Some(corrected) = rounded_shortest_digits(absolute, &digits, exponent)
+        && corrected.len() == digits.len()
+    {
+        digits = corrected;
+    }
     let mut output = String::new();
     if (1e-6..1e21).contains(&absolute) {
         if exponent >= 0 {
@@ -408,17 +465,41 @@ fn json_at(base: &str, text: &str, byte: usize) -> PortError {
     ))
 }
 
-fn json_unexpected_token(text: &str, character: char) -> PortError {
-    let length = text.encode_utf16().count();
+fn json_unexpected_token(text: &str, byte: usize, character: char) -> PortError {
+    let units: Vec<u16> = text.encode_utf16().collect();
+    let length = units.len();
     let snippet = if length <= 20 {
-        format!("\"{text}\"")
+        format!("\"{}\"", String::from_utf16_lossy(&units))
     } else {
-        let units: Vec<u16> = text.encode_utf16().take(10).collect();
-        format!("\"{}\"...", String::from_utf16_lossy(&units))
+        let position = text[..byte].encode_utf16().count();
+        let start = position.saturating_sub(10);
+        let end = (position + 10).min(length);
+        format!(
+            "{}\"{}\"{}",
+            if start > 0 { "..." } else { "" },
+            String::from_utf16_lossy(&units[start..end]),
+            if end < length { "..." } else { "" }
+        )
     };
     json_syntax_error(format!(
         "Unexpected token '{character}', {snippet} is not valid JSON"
     ))
+}
+
+const JS_NON_FINITE_KEY: &str = "\u{0}offing:non-finite";
+
+pub fn js_non_finite_text(value: &Value) -> Option<&str> {
+    let object = value.as_object()?;
+    if object.len() != 1 {
+        return None;
+    }
+    object.get(JS_NON_FINITE_KEY)?.as_str()
+}
+
+pub fn js_non_finite_value(label: &str) -> Value {
+    let mut object = Map::new();
+    object.insert(JS_NON_FINITE_KEY.into(), Value::String(label.to_string()));
+    Value::Object(object)
 }
 
 fn json_unexpected_end() -> PortError {
@@ -487,7 +568,7 @@ impl<'a> JsonParser<'a> {
             'f' => self.parse_literal("false", Value::Bool(false)),
             'n' => self.parse_literal("null", Value::Null),
             '-' | '0'..='9' => self.parse_number(),
-            other => Err(json_unexpected_token(self.text, other)),
+            other => Err(json_unexpected_token(self.text, self.pos, other)),
         }
     }
 
@@ -505,7 +586,7 @@ impl<'a> JsonParser<'a> {
                     if character == '"' {
                         return Err(json_at("Unexpected string in JSON", self.text, self.pos));
                     }
-                    return Err(json_unexpected_token(self.text, character));
+                    return Err(json_unexpected_token(self.text, self.pos, character));
                 }
             }
         }
@@ -578,8 +659,12 @@ impl<'a> JsonParser<'a> {
             .unwrap_or(f64::NAN);
         if number.is_finite() {
             Ok(js_number_value(number))
+        } else if number.is_nan() {
+            Ok(js_non_finite_value("NaN"))
+        } else if number.is_sign_negative() {
+            Ok(js_non_finite_value("-Infinity"))
         } else {
-            Ok(Value::Null)
+            Ok(js_non_finite_value("Infinity"))
         }
     }
 
@@ -587,14 +672,11 @@ impl<'a> JsonParser<'a> {
         let mut value = 0u32;
         for _ in 0..4 {
             match self.peek() {
-                None => return Err(json_unexpected_end()),
                 Some(character) if character.is_ascii_hexdigit() => {
                     value = value * 16 + character.to_digit(16).unwrap_or(0);
                     self.bump();
                 }
-                Some(_) => {
-                    return Err(json_at("Bad Unicode escape in JSON", self.text, self.pos));
-                }
+                _ => return Err(json_at("Bad Unicode escape in JSON", self.text, self.pos)),
             }
         }
         Ok(value)

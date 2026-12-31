@@ -1,6 +1,8 @@
 //! Port of `src/mcp/limit.ts`.
 
-use crate::port::offing_error::{PortError, PortResult, js_number_to_string, js_trim_end};
+use crate::port::offing_error::{
+    PortError, PortResult, js_non_finite_text, js_number_to_string, js_trim_end,
+};
 use serde_json::{Map, Number, Value};
 
 pub const MAX_TOOL_TOKENS: f64 = 2000.0;
@@ -16,32 +18,7 @@ fn js_len(text: &str) -> usize {
 }
 
 fn utf16_text(units: &[u16]) -> String {
-    // JS strings may hold a lone UTF-16 surrogate after a cut. Rust strings cannot, so keep it in a
-    // private-use slot that `escape_string` writes back as the same `\udxxx` JSON escape.
-    let mut output = String::new();
-    let mut index = 0usize;
-    while index < units.len() {
-        let unit = units[index];
-        if (0xD800..=0xDBFF).contains(&unit)
-            && let Some(&low) = units.get(index + 1)
-            && (0xDC00..=0xDFFF).contains(&low)
-        {
-            let combined = 0x10000 + ((u32::from(unit) - 0xD800) << 10) + (u32::from(low) - 0xDC00);
-            output.push(char::from_u32(combined).unwrap_or('\u{FFFD}'));
-            index += 2;
-            continue;
-        }
-        if (0xD800..=0xDFFF).contains(&unit) {
-            let slot = 0xE000 + (u32::from(unit) - 0xD800);
-            if let Some(character) = char::from_u32(slot) {
-                output.push(character);
-            }
-        } else if let Some(character) = char::from_u32(u32::from(unit)) {
-            output.push(character);
-        }
-        index += 1;
-    }
-    output
+    String::from_utf16_lossy(units)
 }
 
 pub fn estimate_tokens(text: &str) -> f64 {
@@ -63,10 +40,6 @@ fn escape_string(text: &str) -> String {
             character if (character as u32) < 0x20 => {
                 output.push_str(&format!("\\u{:04x}", character as u32));
             }
-            character if ('\u{E000}'..='\u{E7FF}').contains(&character) => {
-                let unit = 0xD800 + (character as u32 - 0xE000);
-                output.push_str(&format!("\\u{unit:04x}"));
-            }
             character => output.push(character),
         }
     }
@@ -82,6 +55,10 @@ fn number_text(number: &Number) -> String {
 }
 
 fn write_value(value: &Value, depth: usize, pretty: bool, output: &mut String) {
+    if js_non_finite_text(value).is_some() {
+        output.push_str("null");
+        return;
+    }
     match value {
         Value::Null => output.push_str("null"),
         Value::Bool(value) => output.push_str(if *value { "true" } else { "false" }),
@@ -151,6 +128,25 @@ fn serialized_compact(value: &Value) -> String {
     output
 }
 
+fn js_integer(value: f64) -> f64 {
+    if value.is_nan() {
+        0.0
+    } else if value.is_infinite() {
+        value
+    } else {
+        value.trunc()
+    }
+}
+
+fn js_slice_end(length: usize, end: f64) -> usize {
+    let end = js_integer(end);
+    if end < 0.0 {
+        (length as f64 + end).max(0.0).min(length as f64) as usize
+    } else {
+        end.min(length as f64) as usize
+    }
+}
+
 pub fn clip_text(text: &str, limit: f64) -> String {
     let base = text.strip_suffix(TRUNCATION_MARKER).unwrap_or(text);
     let base_units: Vec<u16> = base.encode_utf16().collect();
@@ -158,16 +154,7 @@ pub fn clip_text(text: &str, limit: f64) -> String {
     if base_length <= limit {
         return text.to_string();
     }
-    let end = if limit.is_nan() {
-        0
-    } else if limit < 0.0 {
-        let start = (base_units.len() as i64).saturating_add(limit.trunc() as i64);
-        start.max(0) as usize
-    } else if limit >= base_length {
-        base_units.len()
-    } else {
-        limit.trunc() as usize
-    };
+    let end = js_slice_end(base_units.len(), limit);
     let head_units = &base_units[..end];
     let head = utf16_text(head_units);
     let head_units_str: Vec<u16> = head.encode_utf16().collect();
@@ -183,7 +170,8 @@ pub fn clip_text(text: &str, limit: f64) -> String {
         (None, None) => -1,
     };
     let sliced = if (break_at as f64) > limit / 2.0 {
-        utf16_text(&head_units_str[..break_at.max(0) as usize])
+        let end = js_slice_end(head_units_str.len(), break_at as f64);
+        utf16_text(&head_units_str[..end])
     } else {
         head
     };

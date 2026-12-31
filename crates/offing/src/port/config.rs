@@ -3,7 +3,8 @@
 use crate::port::config_action::parse_action_key;
 use crate::port::kube_release::parse_kube_version;
 use crate::port::offing_error::{
-    PortError, PortResult, js_join, js_json_parse, js_resolve, js_trim, js_truthy, node_fs_error,
+    PortError, PortResult, js_join, js_json_parse, js_non_finite_text, js_resolve, js_trim,
+    js_truthy, node_fs_error,
 };
 use crate::port::pull_request_limits::parse_pull_request_limits;
 use crate::types::{PolicyException, PolicyRule};
@@ -91,7 +92,10 @@ fn is_iso_date(value: &str) -> bool {
 /// Validates raw configuration data, ensuring no unknown keys exist and all fields conform to types.
 pub fn validate_config(raw: &Value, file_path: Option<&str>) -> PortResult<Value> {
     let file_path = file_path.unwrap_or(CONFIG_FILE_NAME);
-    let Some(record) = raw.as_object() else {
+    let Some(record) = raw
+        .as_object()
+        .filter(|_| js_non_finite_text(raw).is_none())
+    else {
         return config_error(format!(
             "Invalid configuration in {file_path}: expected a JSON object."
         ));
@@ -279,7 +283,10 @@ fn append_kube_setting(
 }
 
 pub fn support_declaration(item: &Value, file_path: &str) -> PortResult<Value> {
-    let Some(entry) = item.as_object() else {
+    let Some(entry) = item
+        .as_object()
+        .filter(|_| js_non_finite_text(item).is_none())
+    else {
         return config_error(format!(
             "Invalid support in {file_path}: expected an object."
         ));
@@ -432,7 +439,10 @@ pub fn policy_object(
     keys: &[&str],
     location: &str,
 ) -> PortResult<Map<String, Value>> {
-    let Some(object) = value.as_object() else {
+    let Some(object) = value
+        .as_object()
+        .filter(|_| js_non_finite_text(value).is_none())
+    else {
         return config_error(format!("Invalid policy at {location}: expected an object."));
     };
     if let Some(unknown) = object.keys().find(|key| !keys.contains(&key.as_str())) {
@@ -631,6 +641,9 @@ pub fn parse_fail_on(raw: &Value, file_path: &str) -> PortResult<Option<Value>> 
 }
 
 fn js_string_value(value: &Value) -> String {
+    if let Some(label) = js_non_finite_text(value) {
+        return label.to_string();
+    }
     match value {
         Value::String(text) => text.clone(),
         Value::Null => "null".into(),
@@ -957,8 +970,21 @@ pub fn pattern_to_regexp_source(pattern: &str) -> String {
     output
 }
 
-pub fn pattern_to_reg_exp(pattern: &str) -> Result<Regex, regex::Error> {
-    Regex::new(&pattern_to_regexp_raw(pattern))
+/// A compiled ignore pattern over JavaScript UTF-16 code units.
+pub struct IgnorePattern {
+    regex: Regex,
+}
+
+impl IgnorePattern {
+    pub fn is_match(&self, text: &str) -> bool {
+        self.regex.is_match(&mapped_units(text))
+    }
+}
+
+pub fn pattern_to_reg_exp(pattern: &str) -> Result<IgnorePattern, regex::Error> {
+    Ok(IgnorePattern {
+        regex: Regex::new(&pattern_to_encoded_regexp(pattern))?,
+    })
 }
 
 const MAPPED_UNIT_BASE: u32 = 0x10000;
@@ -1027,14 +1053,6 @@ fn pattern_to_encoded_regexp(pattern: &str) -> String {
     format!("^{source}{covers}$")
 }
 
-fn matches_pattern(pattern: &str, normalized: &str) -> bool {
-    let source = pattern_to_encoded_regexp(pattern);
-    let Ok(regex) = Regex::new(&source) else {
-        return false;
-    };
-    regex.is_match(&mapped_units(normalized))
-}
-
 pub fn matches_ignore_pattern(patterns: &[String], file_path: &str) -> bool {
     let clean: Vec<&str> = patterns
         .iter()
@@ -1045,9 +1063,11 @@ pub fn matches_ignore_pattern(patterns: &[String], file_path: &str) -> bool {
         return false;
     }
     let normalized = normalize_ignored_path(file_path);
-    clean
-        .iter()
-        .any(|pattern| matches_pattern(pattern, &normalized))
+    clean.iter().any(|pattern| {
+        pattern_to_reg_exp(pattern)
+            .map(|regex| regex.is_match(&normalized))
+            .unwrap_or(false)
+    })
 }
 
 fn normalize_ignored_path(path: &str) -> String {

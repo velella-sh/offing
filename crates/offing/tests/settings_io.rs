@@ -682,6 +682,29 @@ fn agent_result_read_json_refuses_links_directories_and_oversized_files() {
     let parsed = agent_drivers::result::read_json_file(&lossy.to_string_lossy(), 100.0).unwrap();
     assert_eq!(parsed, json!({ "value": "a\u{FFFD}b" }));
 
+    let overflow = root.join("overflow.json");
+    fs::write(
+        &overflow,
+        "{\"schemaVersion\":\"offing.agent-run.v1\",\"status\":\"completed\",\"summary\":\"x\",\"filesTouched\":[\"a\"],\"turns\":1e400,\"usage\":{\"inputTokens\":null,\"outputTokens\":null,\"costUsd\":null},\"driver\":{\"name\":\"x\",\"version\":null}}",
+    )
+    .unwrap();
+    let parsed =
+        agent_drivers::result::read_json_file(&overflow.to_string_lossy(), 1000.0).unwrap();
+    let error = agent_drivers::result::checked_result(&parsed).unwrap_err();
+    assert_eq!(error.message, "Invalid offing.agent-run.v1 result.");
+
+    let long_name = "a".repeat(300);
+    let long_path = root.join(&long_name);
+    let error =
+        agent_drivers::result::read_json_file(&long_path.to_string_lossy(), 100.0).unwrap_err();
+    assert_eq!(
+        error.message,
+        format!(
+            "ENAMETOOLONG: name too long, open '{}'",
+            long_path.display()
+        )
+    );
+
     #[cfg(unix)]
     {
         let target = root.join("target.json");

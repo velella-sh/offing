@@ -51,6 +51,26 @@ fn zone_dirs() -> Vec<String> {
     dirs
 }
 
+fn canonical_zone_alias(lower: &str) -> Option<&'static str> {
+    Some(match lower {
+        "systemv/est5" => "EST",
+        "systemv/cst6" => "Etc/GMT+6",
+        "systemv/mst7" => "Etc/GMT+7",
+        "systemv/pst8" => "Etc/GMT+8",
+        "systemv/ast4" => "Etc/GMT+4",
+        "systemv/hst10" => "Etc/GMT+10",
+        "systemv/yst9" => "Etc/GMT+9",
+        "systemv/ast4adt" => "America/Halifax",
+        "systemv/cst6cdt" => "CST6CDT",
+        "systemv/est5edt" => "EST5EDT",
+        "systemv/mst7mdt" => "MST7MDT",
+        "systemv/pst8pdt" => "PST8PDT",
+        "systemv/yst9ydt" => "America/Anchorage",
+        "canada/east-saskatchewan" => "America/Regina",
+        _ => return None,
+    })
+}
+
 fn find_zone_file(zone: &str) -> Option<Vec<u8>> {
     if zone.is_empty()
         || zone.starts_with('/')
@@ -61,6 +81,11 @@ fn find_zone_file(zone: &str) -> Option<Vec<u8>> {
     {
         return None;
     }
+    let lower = zone.to_lowercase();
+    if matches!(lower.as_str(), "factory" | "posixrules" | "localtime") {
+        return None;
+    }
+    let zone = canonical_zone_alias(&lower).unwrap_or(zone);
     for dir in zone_dirs() {
         let exact = std::path::Path::new(&dir).join(zone);
         if let Ok(bytes) = std::fs::read(&exact)
@@ -709,25 +734,37 @@ fn weekday_name(day: Weekday) -> &'static str {
 }
 
 /// The weekday and `HH:MM` in a window's time zone at the given epoch milliseconds.
-pub fn clock(window: &Value, now_ms: f64) -> Option<Map<String, Value>> {
+pub fn clock(window: &Value, now_ms: f64) -> PortResult<Map<String, Value>> {
     let zone = window
         .get("timezone")
         .and_then(Value::as_str)
         .unwrap_or("UTC");
     let epoch_seconds = (now_ms / 1000.0).floor() as i64;
-    let offset = zone_offset(zone, epoch_seconds)?;
-    let local = DateTime::from_timestamp(epoch_seconds + offset, 0)?.naive_utc();
+    let offset = zone_offset(zone, epoch_seconds).ok_or_else(|| PortError {
+        name: "RangeError".into(),
+        message: format!("Invalid time zone specified: {zone}"),
+        code: None,
+    })?;
+    let local = DateTime::from_timestamp(epoch_seconds + offset, 0)
+        .ok_or_else(|| PortError {
+            name: "RangeError".into(),
+            message: format!("Invalid time zone specified: {zone}"),
+            code: None,
+        })?
+        .naive_utc();
     let day = weekday_name(local.weekday());
     let time = format!("{:02}:{:02}", local.hour(), local.minute());
     let mut result = Map::new();
     result.insert("day".into(), Value::String(day.into()));
     result.insert("time".into(), Value::String(time));
-    Some(result)
+    Ok(result)
 }
 
 /// Why `now` is outside the window, or `None` inside it.
-pub fn window_refusal(window: Option<&Value>, now_ms: f64) -> Option<String> {
-    let window = window?;
+pub fn window_refusal(window: Option<&Value>, now_ms: f64) -> PortResult<Option<String>> {
+    let Some(window) = window else {
+        return Ok(None);
+    };
     let clock = clock(window, now_ms)?;
     let day = clock.get("day").and_then(Value::as_str).unwrap_or("");
     let time = clock.get("time").and_then(Value::as_str).unwrap_or("");
@@ -743,15 +780,15 @@ pub fn window_refusal(window: Option<&Value>, now_ms: f64) -> Option<String> {
     let end = window.get("end").and_then(Value::as_str).unwrap_or("24:00");
     let open = allowed && time >= start && time < end;
     if open {
-        return None;
+        return Ok(None);
     }
-    Some(format!(
+    Ok(Some(format!(
         "it is {day} {time} {}, outside pullRequests.window.",
         window
             .get("timezone")
             .and_then(Value::as_str)
             .unwrap_or("UTC")
-    ))
+    )))
 }
 
 fn is_week_day(value: &Value) -> bool {
@@ -805,7 +842,7 @@ pub fn opening_refusal<F>(
 where
     F: FnMut(&str) -> PortResult<Value>,
 {
-    let closed = window_refusal(limits.and_then(|value| value.get("window")), now_ms);
+    let closed = window_refusal(limits.and_then(|value| value.get("window")), now_ms)?;
     if closed.is_some() {
         return Ok(closed);
     }
@@ -838,7 +875,10 @@ fn check_object<'a>(
     keys: &[&str],
     at: &str,
 ) -> Result<&'a Map<String, Value>, LimitError> {
-    let Some(object) = value.as_object() else {
+    let Some(object) = value
+        .as_object()
+        .filter(|_| crate::port::offing_error::js_non_finite_text(value).is_none())
+    else {
         return Err(limit_error(at, "an object"));
     };
     if let Some(unknown) = object.keys().find(|key| !keys.contains(&key.as_str())) {
