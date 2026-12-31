@@ -13,6 +13,7 @@ use crate::port::cache_paths::{
 use crate::port::node_file_system::NodeFileSystem;
 use crate::port::paths::to_posix_path;
 use crate::port::required::{CoreResult, JsError, js_string};
+use crate::port::source_files::MemoryFileSystem;
 use crate::types::ScanFileSystem;
 
 fn process_env() -> Value {
@@ -122,17 +123,26 @@ pub struct ScanCache {
     memory_entries: HashMap<String, Value>,
     memory_manifests: HashMap<String, Value>,
     memory_scan_manifests: HashMap<String, Value>,
-    file_system: NodeFileSystem,
+    file_system: Box<dyn ScanFileSystem>,
 }
 
 impl ScanCache {
     pub fn new(directory: String) -> Self {
+        Self::with_file_system(directory, None)
+    }
+
+    fn with_file_system(directory: String, file_system: Option<&Value>) -> Self {
+        let file_system: Box<dyn ScanFileSystem> =
+            match file_system.and_then(MemoryFileSystem::from_value) {
+                Some(memory) => Box::new(memory),
+                None => Box::new(NodeFileSystem),
+            };
         Self {
             directory,
             memory_entries: HashMap::new(),
             memory_manifests: HashMap::new(),
             memory_scan_manifests: HashMap::new(),
-            file_system: NodeFileSystem,
+            file_system,
         }
     }
 
@@ -317,18 +327,23 @@ fn active_directory() -> CoreResult<String> {
 /// ```typescript
 /// new(directory: string = defaultScanCacheDirectory(), fileSystem: ScanFileSystem = nodeFileSystem)
 /// ```
-pub fn scan_cache_new(directory: Option<&str>, _file_system: Option<&Value>) -> CoreResult<Value> {
+pub fn scan_cache_new(directory: Option<&str>, file_system: Option<&Value>) -> CoreResult<Value> {
     let directory = match directory {
         Some(directory) => directory.to_owned(),
         None => default_directory()?,
     };
-    let cache = ScanCache::new(directory.clone());
+    let cache = ScanCache::with_file_system(directory.clone(), file_system);
     let result = Value::Object(Map::from_iter([
         ("directory".into(), Value::String(directory)),
         ("memoryEntries".into(), Value::Object(Map::new())),
         ("memoryManifests".into(), Value::Object(Map::new())),
         ("memoryScanManifests".into(), Value::Object(Map::new())),
-        ("fileSystem".into(), Value::Object(Map::new())),
+        (
+            "fileSystem".into(),
+            file_system
+                .cloned()
+                .unwrap_or_else(|| Value::Object(Map::new())),
+        ),
     ]));
     ACTIVE.with(|cell| {
         *cell.borrow_mut() = Some(cache);
@@ -453,5 +468,24 @@ mod tests {
         cache.invalidate(&entry).unwrap();
         assert_eq!(cache.get(&entry).unwrap(), None);
         let _ = std::fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn reads_entries_from_an_injected_file_system() {
+        let entry = json!({
+            "filePath": "index.js",
+            "fileHash": compute_file_hash(&json!("hi")).unwrap(),
+            "detectorId": "d",
+            "detectorVersion": "1",
+            "dataVersion": "2",
+            "findings": [],
+            "unclassified": []
+        });
+        let key = compute_cache_key(&entry).unwrap();
+        let path = format!("memory-cache/entries/{key}.json");
+        let files = json!({ path: serde_json::to_string(&entry).unwrap() });
+        scan_cache_new(Some("memory-cache"), Some(&json!({"files": files}))).unwrap();
+        assert_eq!(scan_cache_get(&entry).unwrap(), Some(entry));
+        scan_cache_clear().unwrap();
     }
 }

@@ -225,6 +225,7 @@ fn triple(chars: &[char], index: usize, character: char) -> bool {
 }
 
 fn toml_statements(text: &str) -> Result<Vec<String>, ()> {
+    let text = text.strip_prefix('\u{feff}').unwrap_or(text);
     let chars: Vec<char> = text.chars().collect();
     let mut statements = Vec::new();
     let mut current = String::new();
@@ -560,18 +561,6 @@ fn parse_toml_string_array(value: &str) -> Result<Vec<String>, ()> {
     Ok(result)
 }
 
-fn strip_toml_key_quotes(key: &str) -> String {
-    let trimmed = key.trim();
-    if trimmed.len() >= 2
-        && ((trimmed.starts_with('"') && trimmed.ends_with('"'))
-            || (trimmed.starts_with('\'') && trimmed.ends_with('\'')))
-    {
-        trimmed[1..trimmed.len() - 1].to_owned()
-    } else {
-        trimmed.to_owned()
-    }
-}
-
 fn parse_python_patterns(pyproject: &str) -> PythonPatterns {
     let Ok(statements) = toml_statements(pyproject) else {
         return PythonPatterns::default();
@@ -612,8 +601,15 @@ fn parse_python_patterns(pyproject: &str) -> PythonPatterns {
         if key.is_empty() || value.is_empty() {
             return PythonPatterns::default();
         }
-        if table.len() == 3 && table[0] == "tool" && table[1] == "uv" && table[2] == "workspace" {
-            let name = strip_toml_key_quotes(key);
+        let Ok(key_parts) = parse_toml_header(key) else {
+            return PythonPatterns::default();
+        };
+        let mut full = table.clone();
+        full.extend(key_parts);
+        let Some(name) = full.last().cloned() else {
+            return PythonPatterns::default();
+        };
+        if full.len() == 4 && full[0] == "tool" && full[1] == "uv" && full[2] == "workspace" {
             if name == "members" {
                 let Ok(items) = parse_toml_string_array(value) else {
                     return PythonPatterns::default();
@@ -929,6 +925,34 @@ mod tests {
         assert!(npm_workspace_patterns(None, Some("packages: [unclosed"), None).is_empty());
         assert!(
             npm_workspace_patterns(Some(r#"{"workspaces":"packages/*"}"#), None, None).is_empty()
+        );
+    }
+
+    #[test]
+    fn reads_python_patterns_from_bom_and_dotted_keys() {
+        let bom = "\u{feff}[tool.uv.workspace]\nmembers = [\"libs/*\"]\n";
+        assert_eq!(
+            parse_python_patterns(bom),
+            PythonPatterns {
+                include: vec!["libs/*".into()],
+                exclude: vec![]
+            }
+        );
+        let dotted = "[tool]\nuv.workspace.members = [\"libs/*\"]\n";
+        assert_eq!(
+            parse_python_patterns(dotted),
+            PythonPatterns {
+                include: vec!["libs/*".into()],
+                exclude: vec![]
+            }
+        );
+        let root_dotted = "tool.uv.workspace.members = [\"libs/*\"]\n";
+        assert_eq!(
+            parse_python_patterns(root_dotted),
+            PythonPatterns {
+                include: vec!["libs/*".into()],
+                exclude: vec![]
+            }
         );
     }
 

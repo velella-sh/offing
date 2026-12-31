@@ -556,7 +556,7 @@ fn adapter(input: &Value) -> Result<Outcome, String> {
                     .into_iter()
                     .flatten()
                     .filter_map(Value::as_str)
-                    .map(|value| value.to_lowercase())
+                    .map(str::to_owned)
                     .collect();
                 value_outcome(detectors::github_actions_runners::runner_labels(
                     text(input, "text")?,
@@ -679,6 +679,220 @@ fn adapter(input: &Value) -> Result<Outcome, String> {
                 value_outcome(json!({"result": cached, "version": version}))
             }
         }
+        "ruleFinding" => {
+            if mode == "sort" {
+                let mut findings = Vec::new();
+                for value in input
+                    .get("findings")
+                    .and_then(Value::as_array)
+                    .into_iter()
+                    .flatten()
+                {
+                    let finding = finding_from_json(value)?;
+                    findings.push(
+                        serde_json::from_value::<offing::types::DetectorFinding>(
+                            serde_json::to_value(finding).map_err(|error| error.to_string())?,
+                        )
+                        .map_err(|error| error.to_string())?,
+                    );
+                }
+                if let Err(error) = rule_finding::sort_findings(&mut findings) {
+                    return error_outcome(error);
+                }
+                value_outcome(
+                    findings
+                        .into_iter()
+                        .map(|finding| finding.id)
+                        .collect::<Vec<_>>(),
+                )
+            } else {
+                result_value(rule_finding::rule_finding(
+                    input.get("rule").unwrap_or(&Value::Null),
+                    text(input, "path")?,
+                    number(input, "line")?,
+                    text(input, "summary")?,
+                ))
+            }
+        }
+        "define" => {
+            let mut definition = input
+                .get("definition")
+                .cloned()
+                .unwrap_or_else(|| json!({}));
+            if let Some(object) = definition.as_object_mut() {
+                let plan = match input.get("plan").and_then(Value::as_str) {
+                    Some("filtered") => json!({"useFilteredResult": true}),
+                    Some("empty") => json!([]),
+                    _ => Value::Null,
+                };
+                object.insert("plan".to_owned(), plan);
+            }
+            let fixer = match fix::kit::define::define_codemod(&definition) {
+                Ok(value) => value,
+                Err(error) => return error_outcome(error),
+            };
+            if mode == "covers" {
+                result_value(fix::kit::define::define_codemod_covers_for(
+                    &fixer,
+                    input.get("finding").unwrap_or(&Value::Null),
+                ))
+            } else {
+                let result = json!({
+                    "root": input.get("root").cloned().unwrap_or_else(|| json!("")),
+                    "findings": input.get("findings").cloned().unwrap_or_else(|| json!([])),
+                });
+                if let Err(error) = fix::kit::define::define_codemod_take_refusals() {
+                    return error_outcome(error);
+                }
+                let plan = match fix::kit::define::define_codemod_plan_for(
+                    &fixer,
+                    &result,
+                    &Value::Null,
+                ) {
+                    Ok(value) => value,
+                    Err(error) => return error_outcome(error),
+                };
+                let refusals = match fix::kit::define::define_codemod_take_refusals() {
+                    Ok(value) => value,
+                    Err(error) => return error_outcome(error),
+                };
+                let refusals: Vec<Value> = refusals
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .map(|entry| {
+                        json!({
+                            "ruleId": entry.pointer("/finding/ruleId").cloned().unwrap_or(Value::Null),
+                            "reason": entry.get("reason").cloned().unwrap_or(Value::Null),
+                        })
+                    })
+                    .collect();
+                value_outcome(json!({"result": plan, "refusals": refusals}))
+            }
+        }
+        "pythonStdlib" => {
+            let analyses = input
+                .get("analyses")
+                .and_then(Value::as_array)
+                .cloned()
+                .unwrap_or_default();
+            match upgrade::python_stdlib::analyze_with_recorded(
+                "app.py",
+                text(input, "version")?,
+                &analyses,
+            ) {
+                Ok(issues) => value_outcome(issues),
+                Err(error) => error_outcome(error),
+            }
+        }
+        "lifecycleEvent" => match mode {
+            "support" => result_value(lifecycle_event::is_support_phase_milestone(
+                input.get("event").unwrap_or(&Value::Null),
+            )),
+            "impact" => result_value(lifecycle_event::is_component_impact_rule(
+                input.get("rule").unwrap_or(&Value::Null),
+            )),
+            _ => result_value(lifecycle_event::report_lifecycle_event(
+                input.get("event").unwrap_or(&Value::Null),
+            )),
+        },
+        "treeSitterHelpers" => match mode {
+            "grammar" => {
+                let language: offing::types::SourceLanguage =
+                    serde_json::from_value(input.get("language").cloned().unwrap_or(Value::Null))
+                        .map_err(|error| error.to_string())?;
+                result_option(usage::tree_sitter::grammar_for(
+                    &language,
+                    text(input, "path")?,
+                ))
+            }
+            "locate" => {
+                let locate = match usage::tree_sitter::line_locator(text(input, "source")?) {
+                    Ok(locate) => locate,
+                    Err(error) => return error_outcome(error),
+                };
+                let (line, column) = locate(number(input, "offset")?);
+                value_outcome(json!({"line": line, "column": column}))
+            }
+            _ => {
+                let lines: Vec<String> = input
+                    .get("lines")
+                    .and_then(Value::as_array)
+                    .into_iter()
+                    .flatten()
+                    .filter_map(Value::as_str)
+                    .map(str::to_owned)
+                    .collect();
+                result_value(usage::tree_sitter::line_excerpt(
+                    &lines,
+                    number(input, "line")?,
+                ))
+            }
+        },
+        "scanCache" => {
+            let directory = input
+                .get("directory")
+                .and_then(Value::as_str)
+                .unwrap_or("cache");
+            let files = input.get("files").cloned().unwrap_or_else(|| json!({}));
+            scan_cache::scan_cache_new(Some(directory), Some(&json!({"files": files})))
+                .map_err(|error| error.message)?;
+            let mut entry = input.get("entry").cloned().unwrap_or_else(|| json!({}));
+            let outcome = (|| -> CoreResult<Option<Value>> {
+                match mode {
+                    "get" => scan_cache::scan_cache_get(&entry),
+                    "get-miss" => {
+                        if let Some(object) = entry.as_object_mut() {
+                            object.insert("fileHash".to_owned(), json!("b".repeat(64)));
+                        }
+                        scan_cache::scan_cache_get(&entry)
+                    }
+                    "set-get" => {
+                        scan_cache::scan_cache_set(&entry)?;
+                        scan_cache::scan_cache_get(&entry)
+                    }
+                    "invalidate" => {
+                        scan_cache::scan_cache_set(&entry)?;
+                        scan_cache::scan_cache_invalidate(&entry)?;
+                        scan_cache::scan_cache_get(&entry)
+                    }
+                    _ => Err(offing::port::required::JsError::type_error(
+                        "unsupported scan cache fixture",
+                    )),
+                }
+            })();
+            match outcome {
+                Ok(value) => option_outcome(value),
+                Err(error) => error_outcome(error),
+            }
+        }
+        "sourceFiles" => {
+            let files = input.get("files").cloned().unwrap_or_else(|| json!({}));
+            if mode == "has" {
+                let language: offing::types::SourceLanguage =
+                    serde_json::from_value(input.get("language").cloned().unwrap_or(Value::Null))
+                        .map_err(|error| error.to_string())?;
+                result_value(source_files::has_source_files(
+                    text(input, "root")?,
+                    &language,
+                    Some(&files),
+                ))
+            } else {
+                let wanted = json!({
+                    "include": input.get("include").cloned().unwrap_or_else(|| json!([])),
+                    "stopAtFirst": input.get("stopAtFirst").and_then(Value::as_bool).unwrap_or(false),
+                });
+                result_value(source_files::source_files(
+                    text(input, "root")?,
+                    &wanted,
+                    Some(&files),
+                ))
+            }
+        }
+        "runtimeSchedule" => result_value(runtime_lines::runtime_schedule(
+            input.get("key").unwrap_or(&Value::Null),
+            text(input, "asOf")?,
+        )),
         other => Err(format!("unhandled core recording op {other}")),
     }
 }

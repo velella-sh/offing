@@ -1,6 +1,13 @@
 //! Port of `src/fix/kit/define.ts`.
+//!
+//! The TypeScript function wraps a JavaScript `plan(result, refuse)` callback. That callback cannot
+//! be carried through the JSON boundary, so this port stores each definition under an explicit
+//! handle returned by `define_codemod`; `define_codemod_plan_with_refuse` accepts a Rust callback
+//! for `refuse`, and a definition's `plan` is a JSON descriptor (an array of patches or the
+//! `useFilteredResult` marker) until the Rust codemod packages supply real plan functions.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
+use std::collections::HashMap;
 
 use serde_json::{Map, Value};
 
@@ -12,7 +19,7 @@ struct Rule {
     id: String,
     detector: Option<Value>,
     replacement: Option<Value>,
-    _reason: Option<Value>,
+    reason: Option<Value>,
 }
 
 #[derive(Clone, Debug)]
@@ -24,8 +31,13 @@ struct Definition {
 }
 
 thread_local! {
-    static LAST_DEFINITION: RefCell<Option<Definition>> = const { RefCell::new(None) };
+    static DEFINITIONS: RefCell<HashMap<u64, Definition>> = RefCell::new(HashMap::new());
+    static NEXT_HANDLE: Cell<u64> = const { Cell::new(1) };
+    static LAST_HANDLE: Cell<Option<u64>> = const { Cell::new(None) };
+    static LAST_REFUSALS: RefCell<Vec<Value>> = const { RefCell::new(Vec::new()) };
 }
+
+const DEFAULT_REFUSAL: &str = "The rule no longer names the replacement this codemod expects.";
 
 fn parse_definition(value: &Value) -> CoreResult<Definition> {
     if value.is_null() {
@@ -46,7 +58,7 @@ fn parse_definition(value: &Value) -> CoreResult<Definition> {
                     id: text.clone(),
                     detector: None,
                     replacement: None,
-                    _reason: None,
+                    reason: None,
                 }),
                 Value::Object(map) => {
                     let id = map
@@ -58,7 +70,7 @@ fn parse_definition(value: &Value) -> CoreResult<Definition> {
                         id,
                         detector: map.get("detector").cloned(),
                         replacement: map.get("replacement").cloned(),
-                        _reason: map.get("reason").cloned(),
+                        reason: map.get("reason").cloned(),
                     });
                 }
                 _ => {}
@@ -83,10 +95,13 @@ fn parse_definition(value: &Value) -> CoreResult<Definition> {
 }
 
 fn rule_matches_fields(rule: &Rule, rule_id: Option<&str>, detector: Option<&str>) -> bool {
-    if let Some(required) = &rule.detector
-        && required.as_str() != detector
-    {
-        return false;
+    if let Some(required) = &rule.detector {
+        let Some(required) = required.as_str() else {
+            return false;
+        };
+        if Some(required) != detector {
+            return false;
+        }
     }
     let Some(rule_id) = rule_id else {
         return false;
@@ -116,28 +131,52 @@ pub fn matches(finding: &Finding, rule: &Value) -> CoreResult<bool> {
 }
 
 /// Dispatches only declared rules and refuses a finding when its rule no longer names the expected replacement.
+// shortcut: a JavaScript plan(result, refuse) callback cannot be serialized, so only JSON
+// descriptors and the Rust closure entry points run plans; the codemod packages supply real plans.
 pub fn define_codemod(definition: &Value) -> CoreResult<Value> {
     let parsed = parse_definition(definition)?;
-    let id = parsed.id.clone();
-    LAST_DEFINITION.with(|cell| {
-        *cell.borrow_mut() = Some(parsed);
+    let handle = NEXT_HANDLE.with(|counter| {
+        let value = counter.get();
+        counter.set(value + 1);
+        value
     });
-    Ok(Value::Object(Map::from_iter([(
-        "id".into(),
-        Value::String(id),
-    )])))
+    let id = parsed.id.clone();
+    DEFINITIONS.with(|map| {
+        map.borrow_mut().insert(handle, parsed);
+    });
+    LAST_HANDLE.with(|cell| cell.set(Some(handle)));
+    Ok(Value::Object(Map::from_iter([
+        ("id".into(), Value::String(id)),
+        ("handle".into(), Value::from(handle)),
+    ])))
+}
+
+fn handle_of(fixer: &Value) -> Option<u64> {
+    fixer
+        .get("handle")
+        .and_then(Value::as_u64)
+        .or_else(|| fixer.as_u64())
+}
+
+fn definition_for(fixer: Option<&Value>) -> Option<Definition> {
+    let handle = match fixer {
+        Some(value) if !value.is_null() => handle_of(value)?,
+        _ => LAST_HANDLE.with(Cell::get)?,
+    };
+    DEFINITIONS.with(|map| map.borrow().get(&handle).cloned())
 }
 
 /// ```typescript
 /// covers(finding)
 /// ```
 pub fn define_codemod_covers(finding: &Value) -> CoreResult<Value> {
-    let definition = LAST_DEFINITION.with(|cell| cell.borrow().clone());
-    let Some(definition) = definition else {
-        return Err(JsError::type_error(
-            "(intermediate value) is not a function",
-        ));
-    };
+    define_codemod_covers_for(&Value::Null, finding)
+}
+
+/// `covers(finding)` for one definition handle returned by `define_codemod`.
+pub fn define_codemod_covers_for(fixer: &Value, finding: &Value) -> CoreResult<Value> {
+    let definition = definition_for(Some(fixer))
+        .ok_or_else(|| JsError::type_error("(intermediate value) is not a function"))?;
     let rule_id = finding.get("ruleId").and_then(Value::as_str);
     let detector = finding.get("detector").and_then(Value::as_str);
     let allowed = definition
@@ -152,14 +191,11 @@ pub fn define_codemod_covers(finding: &Value) -> CoreResult<Value> {
     Ok(Value::Bool(covered))
 }
 
-/// ```typescript
-/// plan(result, refuse)
-/// ```
-pub fn define_codemod_plan(result: &Value, _refuse: &Value) -> CoreResult<Value> {
-    let definition = LAST_DEFINITION.with(|cell| cell.borrow().clone());
-    let definition = definition.ok_or_else(|| {
-        JsError::type_error("Cannot read properties of undefined (reading 'findings')")
-    })?;
+fn filtered_plan_result(
+    definition: &Definition,
+    result: &Value,
+    mut refuse: impl FnMut(&Value, &str),
+) -> Value {
     let findings = result
         .get("findings")
         .and_then(Value::as_array)
@@ -176,35 +212,97 @@ pub fn define_codemod_plan(result: &Value, _refuse: &Value) -> CoreResult<Value>
         else {
             continue;
         };
-        let expected_replacement = rule.replacement.as_ref();
-        let replacement_matches = match expected_replacement {
+        let replacement_matches = match rule.replacement.as_ref() {
             None => true,
             Some(expected) => finding.get("replacement") == Some(expected),
         };
         if replacement_matches {
             kept.push(finding);
+        } else {
+            let reason = rule
+                .reason
+                .as_ref()
+                .and_then(Value::as_str)
+                .unwrap_or(DEFAULT_REFUSAL);
+            refuse(&finding, reason);
         }
     }
-    let filtered = match result.clone() {
+    match result.clone() {
         Value::Object(mut map) => {
             map.insert("findings".into(), Value::Array(kept));
             Value::Object(map)
         }
-        other => other,
-    };
-    match definition.plan {
-        Some(Value::Null) | None => Err(JsError::type_error("definition.plan is not a function")),
-        Some(plan) => {
-            // The wrapper's filtered result is carried on the definition plan when provided.
-            if plan.is_object()
-                && plan.get("useFilteredResult").and_then(Value::as_bool) == Some(true)
-            {
-                Ok(filtered)
-            } else {
-                Ok(plan)
-            }
-        }
+        _ => Value::Object(Map::from_iter([("findings".into(), Value::Array(kept))])),
     }
+}
+
+fn run_plan(
+    definition: &Definition,
+    result: &Value,
+    refuse: &mut dyn FnMut(&Value, &str),
+) -> CoreResult<Value> {
+    let filtered = filtered_plan_result(definition, result, refuse);
+    match &definition.plan {
+        Some(Value::Array(patches)) => Ok(Value::Array(patches.clone())),
+        Some(Value::Object(object))
+            if object.get("useFilteredResult").and_then(Value::as_bool) == Some(true) =>
+        {
+            Ok(filtered)
+        }
+        Some(Value::Object(object)) if object.get("plan").is_some() && object.len() == 1 => {
+            Ok(object.get("plan").cloned().unwrap_or(Value::Null))
+        }
+        _ => Err(JsError::type_error("definition.plan is not a function")),
+    }
+}
+
+/// ```typescript
+/// plan(result, refuse)
+/// ```
+///
+/// `refuse` is retained as a JSON argument for signature compatibility; callers that need the
+/// callback semantics use `define_codemod_plan_with_refuse` or read the collected refusals with
+/// `define_codemod_take_refusals`.
+pub fn define_codemod_plan(result: &Value, refuse: &Value) -> CoreResult<Value> {
+    define_codemod_plan_for(&Value::Null, result, refuse)
+}
+
+pub fn define_codemod_plan_for(
+    fixer: &Value,
+    result: &Value,
+    _refuse: &Value,
+) -> CoreResult<Value> {
+    let definition = definition_for(Some(fixer)).ok_or_else(|| {
+        JsError::type_error("Cannot read properties of undefined (reading 'findings')")
+    })?;
+    run_plan(&definition, result, &mut |finding, reason| {
+        LAST_REFUSALS.with(|refusals| {
+            refusals.borrow_mut().push(serde_json::json!({
+                "finding": finding,
+                "reason": reason,
+            }));
+        });
+    })
+}
+
+/// `plan(result, refuse)` with a real Rust refusal callback.
+pub fn define_codemod_plan_with_refuse(
+    fixer: &Value,
+    result: &Value,
+    refuse: &mut dyn FnMut(&Value, &str),
+) -> CoreResult<Value> {
+    let definition = definition_for(Some(fixer)).ok_or_else(|| {
+        JsError::type_error("Cannot read properties of undefined (reading 'findings')")
+    })?;
+    run_plan(&definition, result, refuse)
+}
+
+/// Refusals collected by the JSON `define_codemod_plan` entry point since the last call.
+pub fn define_codemod_take_refusals() -> CoreResult<Value> {
+    LAST_REFUSALS.with(|refusals| {
+        let collected = std::mem::take(&mut *refusals.borrow_mut());
+        Ok(Value::Array(collected))
+    })
 }
 
 #[cfg(test)]
@@ -228,16 +326,73 @@ mod tests {
             )
             .unwrap()
         );
-        define_codemod(&json!({"id": "x", "rules": ["npm.package.*"]})).unwrap();
+        let fixer = define_codemod(&json!({
+            "id": "x",
+            "rules": [{"id": "npm.package.*", "replacement": "next"}],
+            "plan": {"useFilteredResult": true}
+        }))
+        .unwrap();
         assert_eq!(
-            define_codemod_covers(&json!({"ruleId": "npm.package.x"})).unwrap(),
+            define_codemod_covers_for(&fixer, &json!({"ruleId": "npm.package.x"})).unwrap(),
             Value::Bool(true)
         );
-        // The replacement guard drops a finding whose replacement changed.
-        let filtered = define_codemod_plan(
+        let _ = define_codemod_take_refusals().unwrap();
+        let filtered = define_codemod_plan_for(
+            &fixer,
             &json!({"root": "/r", "findings": [{"ruleId": "npm.package.x", "replacement": "changed"}]}),
             &Value::Null,
+        )
+        .unwrap();
+        assert_eq!(filtered["findings"], json!([]));
+        let refusals = define_codemod_take_refusals().unwrap();
+        assert_eq!(refusals.as_array().unwrap().len(), 1);
+        assert_eq!(
+            refusals[0]["reason"],
+            "The rule no longer names the replacement this codemod expects."
         );
-        assert!(filtered.is_err());
+    }
+
+    #[test]
+    fn definitions_keep_independent_handles_and_refuse_with_reason() {
+        let first = define_codemod(&json!({
+            "id": "first",
+            "rules": [{"id": "npm.first", "replacement": "next", "reason": "Now next."}],
+            "plan": {"useFilteredResult": true}
+        }))
+        .unwrap();
+        let second = define_codemod(&json!({
+            "id": "second",
+            "rules": ["python.second"],
+            "plan": {"useFilteredResult": true}
+        }))
+        .unwrap();
+        assert!(first != second);
+        assert_eq!(
+            define_codemod_covers_for(&first, &json!({"ruleId": "npm.first"})).unwrap(),
+            Value::Bool(true)
+        );
+        assert_eq!(
+            define_codemod_covers_for(&second, &json!({"ruleId": "npm.first"})).unwrap(),
+            Value::Bool(false)
+        );
+        let mut refused = Vec::new();
+        let mut callback = |finding: &Value, reason: &str| {
+            refused.push((finding["ruleId"].clone(), reason.to_owned()));
+        };
+        let result = define_codemod_plan_with_refuse(
+            &first,
+            &json!({"findings": [{"ruleId": "npm.first", "replacement": "old"}]}),
+            &mut callback,
+        )
+        .unwrap();
+        assert_eq!(result["findings"], json!([]));
+        assert_eq!(refused, vec![(json!("npm.first"), "Now next.".to_owned())]);
+        let missing = define_codemod(&json!({"id": "missing", "rules": ["npm.first"]})).unwrap();
+        assert_eq!(
+            define_codemod_plan_for(&missing, &json!({"findings": []}), &Value::Null)
+                .unwrap_err()
+                .message,
+            "definition.plan is not a function"
+        );
     }
 }

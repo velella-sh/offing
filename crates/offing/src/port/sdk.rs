@@ -39,29 +39,54 @@ pub fn is_non_empty_string(value: &Value) -> CoreResult<bool> {
     Ok(value.as_str().is_some_and(|text| !js_trim(text).is_empty()))
 }
 
+fn non_empty_string(value: &Value) -> bool {
+    value.as_str().is_some_and(|text| !js_trim(text).is_empty())
+}
+
 fn is_migration_guidance(value: &Value) -> bool {
     let Some(object) = value.as_object() else {
         return false;
     };
-    let steps = object.get("steps").and_then(Value::as_array);
-    let verification = object.get("verification").and_then(Value::as_array);
-    let steps_valid = steps.is_some_and(|steps| {
-        steps.iter().all(|step| {
-            step.as_object().is_some_and(|step| {
-                step.get("title").and_then(Value::as_str).is_some()
-                    && step.get("instructions").and_then(Value::as_str).is_some()
-            })
-        })
-    });
-    let verify_valid = verification.is_some_and(|verification| {
-        verification.iter().all(|item| {
-            item.as_object().is_some_and(|item| {
-                item.get("command").and_then(Value::as_str).is_some()
-                    && item.get("purpose").and_then(Value::as_str).is_some()
-            })
-        })
-    });
-    steps_valid && verify_valid
+    let constraints_valid = object
+        .get("constraints")
+        .and_then(Value::as_array)
+        .is_some_and(|constraints| {
+            !constraints.is_empty() && constraints.iter().all(non_empty_string)
+        });
+    let Some(steps) = object.get("steps").and_then(Value::as_array) else {
+        return false;
+    };
+    if steps.is_empty() {
+        return false;
+    }
+    let verification_valid = object
+        .get("verification")
+        .and_then(Value::as_array)
+        .is_some_and(|verification| {
+            !verification.is_empty()
+                && verification.iter().all(|item| {
+                    item.as_object().is_some_and(|item| {
+                        non_empty_string(item.get("command").unwrap_or(&Value::Null))
+                            && non_empty_string(item.get("purpose").unwrap_or(&Value::Null))
+                    })
+                })
+        });
+    if !constraints_valid || !verification_valid {
+        return false;
+    }
+    let mut ids = std::collections::HashSet::new();
+    steps.iter().all(|step| {
+        let Some(step) = step.as_object() else {
+            return false;
+        };
+        let id = step.get("id").unwrap_or(&Value::Null);
+        let targets = step.get("targets").and_then(Value::as_str);
+        non_empty_string(id)
+            && non_empty_string(step.get("title").unwrap_or(&Value::Null))
+            && non_empty_string(step.get("instructions").unwrap_or(&Value::Null))
+            && matches!(targets, Some("declaration" | "usages" | "all"))
+            && ids.insert(id.as_str().unwrap_or("").to_owned())
+    })
 }
 
 fn severity_value(value: &Value) -> bool {
@@ -161,10 +186,18 @@ pub fn assert_detector_compatible(value: &Value) -> CoreResult<()> {
             "Detector id must contain lowercase letters, numbers, and single hyphens.",
         ));
     }
-    if !object.get("scan").is_some_and(|scan| !scan.is_null()) {
+    if !is_function_value(object.get("scan")) {
         return Err(compat_error("Detector scan must be a function."));
     }
     Ok(())
+}
+
+/// JSON boundary stand-in for a JavaScript function: {"$function": true}. The replay adapter
+/// revives that marker to a real function before calling the baseline, so both sides see a callable.
+fn is_function_value(value: Option<&Value>) -> bool {
+    value.and_then(Value::as_object).is_some_and(|object| {
+        object.len() == 1 && object.get("$function") == Some(&Value::Bool(true))
+    })
 }
 
 fn compat_error(message: impl Into<String>) -> JsError {
@@ -212,5 +245,51 @@ mod tests {
         assert!(is_deprecation_rule(&rule).unwrap());
         assert!(!is_deprecation_rule(&json!({})).unwrap());
         assert_eq!(DETECTOR_LIMITS.maximum_file_bytes, 1_000_000.0);
+        let migration = json!({
+            "constraints": ["Keep behavior."],
+            "steps": [{
+                "id": "one", "title": "One", "instructions": "Do it.", "targets": "declaration"
+            }],
+            "verification": [{"command": "npm test", "purpose": "Check."}]
+        });
+        let with_migration = json!({
+            "id": "npm.foo", "ecosystem": "npm", "title": "Foo", "summary": "Bar",
+            "severity": "high", "sources": [{"title": "S", "url": "https://x"}],
+            "migration": migration
+        });
+        assert!(is_deprecation_rule(&with_migration).unwrap());
+        let mut empty_steps = with_migration.clone();
+        empty_steps["migration"]["steps"] = json!([]);
+        assert!(!is_deprecation_rule(&empty_steps).unwrap());
+        let mut empty_verification = with_migration;
+        empty_verification["migration"]["verification"] = json!([]);
+        assert!(!is_deprecation_rule(&empty_verification).unwrap());
+    }
+
+    #[test]
+    fn accepts_only_function_markers_for_scan() {
+        let base = json!({
+            "apiVersion": DETECTOR_API_VERSION,
+            "id": "valid-detector"
+        });
+        assert_eq!(
+            assert_detector_compatible(&base).unwrap_err().message,
+            "Detector scan must be a function."
+        );
+        let mut wrong = base.clone();
+        wrong["scan"] = json!("not-a-function");
+        assert_eq!(
+            assert_detector_compatible(&wrong).unwrap_err().message,
+            "Detector scan must be a function."
+        );
+        let mut zero = base.clone();
+        zero["scan"] = json!(0);
+        assert_eq!(
+            assert_detector_compatible(&zero).unwrap_err().message,
+            "Detector scan must be a function."
+        );
+        let mut callable = base;
+        callable["scan"] = json!({"$function": true});
+        assert!(assert_detector_compatible(&callable).is_ok());
     }
 }

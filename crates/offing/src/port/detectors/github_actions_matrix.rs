@@ -286,6 +286,28 @@ fn rest_is_empty_or_comment(rest: &str) -> bool {
     trimmed.is_empty() || trimmed.starts_with('#')
 }
 
+fn fold_quoted_newline(text: &str, index: &mut usize, value: &mut String) {
+    while value.ends_with([' ', '\t']) {
+        value.pop();
+    }
+    let bytes = text.as_bytes();
+    let mut breaks = 0usize;
+    while *index < bytes.len() && bytes[*index] == b'\n' {
+        *index += 1;
+        breaks += 1;
+        while *index < bytes.len() && (bytes[*index] == b' ' || bytes[*index] == b'\t') {
+            *index += 1;
+        }
+    }
+    if breaks == 1 {
+        value.push(' ');
+    } else {
+        for _ in 1..breaks {
+            value.push('\n');
+        }
+    }
+}
+
 fn parse_double_quoted(text: &str, start: usize) -> Result<(String, usize), ()> {
     let bytes = text.as_bytes();
     if bytes.get(start) != Some(&b'"') {
@@ -298,10 +320,20 @@ fn parse_double_quoted(text: &str, start: usize) -> Result<(String, usize), ()> 
         if character == '"' {
             return Ok((value, index + 1));
         }
+        if character == '\n' {
+            fold_quoted_newline(text, &mut index, &mut value);
+            continue;
+        }
         if character == '\\' {
             index += 1;
             let escaped = text[index..].chars().next().ok_or(())?;
             index += escaped.len_utf8();
+            if escaped == '\n' {
+                while index < text.len() && matches!(text.as_bytes()[index], b' ' | b'\t') {
+                    index += 1;
+                }
+                continue;
+            }
             match escaped {
                 'n' => value.push('\n'),
                 'r' => value.push('\r'),
@@ -351,6 +383,10 @@ fn parse_single_quoted(text: &str, start: usize) -> Result<(String, usize), ()> 
             }
             return Ok((value, index + 1));
         }
+        if character == '\n' {
+            fold_quoted_newline(text, &mut index, &mut value);
+            continue;
+        }
         value.push(character);
         index += character.len_utf8();
     }
@@ -365,6 +401,83 @@ fn parse_quoted_scalar(text: &str, start: usize) -> Result<(String, usize), ()> 
     }
 }
 
+fn quoted_scalar_closed(text: &str, quote: char) -> bool {
+    let mut chars = text.chars().peekable();
+    if chars.next() != Some(quote) {
+        return false;
+    }
+    while let Some(character) = chars.next() {
+        if quote == '"' {
+            if character == '\\' {
+                chars.next();
+            } else if character == '"' {
+                return true;
+            }
+        } else if character == '\'' {
+            if chars.peek() == Some(&'\'') {
+                chars.next();
+            } else {
+                return true;
+            }
+        }
+    }
+    false
+}
+
+fn flow_complete(text: &str) -> Result<bool, ()> {
+    let mut quote: Option<char> = None;
+    let mut depth = 0i32;
+    let mut previous_whitespace = true;
+    let mut chars = text.chars().peekable();
+    while let Some(character) = chars.next() {
+        if let Some(active) = quote {
+            if active == '"' {
+                if character == '\\' {
+                    chars.next();
+                } else if character == '"' {
+                    quote = None;
+                }
+            } else if character == '\'' {
+                if chars.peek() == Some(&'\'') {
+                    chars.next();
+                } else {
+                    quote = None;
+                }
+            }
+            previous_whitespace = js_whitespace(character);
+            continue;
+        }
+        match character {
+            '"' | '\'' => {
+                quote = Some(character);
+                previous_whitespace = false;
+            }
+            '#' if previous_whitespace => {
+                while let Some(next) = chars.peek().copied() {
+                    if next == '\n' {
+                        break;
+                    }
+                    chars.next();
+                }
+                previous_whitespace = false;
+            }
+            '[' | '{' => {
+                depth += 1;
+                previous_whitespace = false;
+            }
+            ']' | '}' => {
+                depth -= 1;
+                if depth < 0 {
+                    return Err(());
+                }
+                previous_whitespace = false;
+            }
+            '\n' => previous_whitespace = true,
+            _ => previous_whitespace = js_whitespace(character),
+        }
+    }
+    Ok(quote.is_none() && depth == 0)
+}
 fn parse_yaml_number(text: &str) -> Option<(serde_json::Number, bool)> {
     let bytes = text.as_bytes();
     let mut index = 0;
@@ -589,9 +702,10 @@ impl Parser {
         }
         let content = &line.text[indent..];
         if content.starts_with('[') || content.starts_with('{') {
-            let node = self.parse_flow_on_line(&line, indent)?;
+            let line_index = self.pos;
+            let line = self.line_ref(line_index);
             self.pos += 1;
-            return Ok(node);
+            return self.parse_inline_value(&line.text, line.line_no, line.start, indent, indent);
         }
         if content.starts_with('|') || content.starts_with('>') {
             self.pos += 1;
@@ -879,33 +993,9 @@ impl Parser {
         let node = if rest.starts_with('|') || rest.starts_with('>') {
             self.parse_block_scalar(line_no, line_start + col, parent_indent, rest)?
         } else if rest.starts_with('[') || rest.starts_with('{') {
-            self.parse_flow_on_line(
-                &YamlLineRef {
-                    text: text.to_owned(),
-                    start: line_start,
-                    line_no,
-                },
-                col,
-            )?
+            self.parse_flow_multiline(text, line_no, line_start, col)?
         } else if rest.starts_with('"') || rest.starts_with('\'') {
-            let (value, end_col) = parse_quoted_scalar(text, col)?;
-            let after = skip_spaces(text, end_col);
-            let tail = &text[after..];
-            if !(tail.is_empty() || tail.trim_start_matches(js_whitespace).starts_with('#')) {
-                return Err(());
-            }
-            let scalar_type = if rest.starts_with('"') {
-                ScalarType::QuoteDouble
-            } else {
-                ScalarType::QuoteSingle
-            };
-            scalar_node(
-                ScalarValue::String(value),
-                None,
-                scalar_type,
-                line_no,
-                line_start + col,
-            )
+            self.parse_quoted_multiline(text, line_no, line_start, col)?
         } else {
             let plain = strip_plain_comment(rest);
             let trimmed = plain.trim_end_matches(js_whitespace);
@@ -1073,12 +1163,85 @@ impl Parser {
         ))
     }
 
-    fn parse_flow_on_line(&mut self, line: &YamlLineRef, col: usize) -> Result<Node, ()> {
+    fn parse_quoted_multiline(
+        &mut self,
+        text: &str,
+        line_no: usize,
+        line_start: usize,
+        col: usize,
+    ) -> Result<Node, ()> {
+        let quote = text[col..].chars().next().ok_or(())?;
+        let mut combined = text[col..].to_owned();
+        loop {
+            match parse_quoted_scalar(&combined, 0) {
+                Ok((value, end)) => {
+                    let after = skip_spaces(&combined, end);
+                    let tail = &combined[after..];
+                    if !(tail.is_empty() || tail.trim_start_matches(js_whitespace).starts_with('#'))
+                    {
+                        return Err(());
+                    }
+                    let scalar_type = if quote == '"' {
+                        ScalarType::QuoteDouble
+                    } else {
+                        ScalarType::QuoteSingle
+                    };
+                    return Ok(scalar_node(
+                        ScalarValue::String(value),
+                        None,
+                        scalar_type,
+                        line_no,
+                        line_start + col,
+                    ));
+                }
+                Err(()) => {
+                    if quoted_scalar_closed(&combined, quote) {
+                        return Err(());
+                    }
+                    if self.pos >= self.lines.len() {
+                        return Err(());
+                    }
+                    let next = self.line_ref(self.pos);
+                    combined.push('\n');
+                    combined.push_str(&next.text);
+                    self.pos += 1;
+                }
+            }
+        }
+    }
+
+    fn parse_flow_multiline(
+        &mut self,
+        text: &str,
+        line_no: usize,
+        line_start: usize,
+        col: usize,
+    ) -> Result<Node, ()> {
+        let mut combined = text[col..].to_owned();
+        let mut line_starts = vec![0usize];
+        let mut line_numbers = vec![line_no];
+        let mut doc_starts = vec![line_start + col];
+        loop {
+            if flow_complete(&combined)? {
+                break;
+            }
+            if self.pos >= self.lines.len() {
+                return Err(());
+            }
+            let next = self.line_ref(self.pos);
+            line_starts.push(combined.len() + 1);
+            line_numbers.push(next.line_no);
+            doc_starts.push(next.start);
+            combined.push('\n');
+            combined.push_str(&next.text);
+            self.pos += 1;
+        }
         let mut flow = Flow {
-            text: line.text.clone(),
-            pos: col,
-            line_no: line.line_no,
-            line_start: line.start,
+            text: combined,
+            pos: 0,
+            line_starts,
+            line_numbers,
+            doc_starts,
             anchors: &mut self.anchors,
         };
         let node = flow.parse_value()?;
@@ -1095,17 +1258,41 @@ impl Parser {
 struct Flow<'a> {
     text: String,
     pos: usize,
-    line_no: usize,
-    line_start: usize,
+    line_starts: Vec<usize>,
+    line_numbers: Vec<usize>,
+    doc_starts: Vec<usize>,
     anchors: &'a mut HashMap<String, Node>,
 }
 
 impl Flow<'_> {
+    fn position(&self, pos: usize) -> (usize, usize) {
+        let index = match self.line_starts.binary_search(&pos) {
+            Ok(index) => index,
+            Err(index) => index.saturating_sub(1),
+        };
+        let line = self.line_numbers[index];
+        let offset = self.doc_starts[index] + (pos - self.line_starts[index]);
+        (line, offset)
+    }
+
     fn skip_ws(&mut self) {
-        while self.pos < self.text.len() {
-            let character = self.text[self.pos..].chars().next().unwrap();
-            if js_whitespace(character) {
-                self.pos += character.len_utf8();
+        loop {
+            while self.pos < self.text.len() {
+                let character = self.text[self.pos..].chars().next().unwrap();
+                if js_whitespace(character) {
+                    self.pos += character.len_utf8();
+                } else {
+                    break;
+                }
+            }
+            if self.text[self.pos..].starts_with('#') {
+                while self.pos < self.text.len() {
+                    let character = self.text[self.pos..].chars().next().unwrap();
+                    if character == '\n' {
+                        break;
+                    }
+                    self.pos += character.len_utf8();
+                }
             } else {
                 break;
             }
@@ -1150,10 +1337,11 @@ impl Flow<'_> {
                 return Err(());
             }
             let name = self.text[self.pos + 1..end].to_owned();
+            let (line, offset) = self.position(self.pos);
             let node = Node {
                 kind: NodeKind::Alias(name),
-                line: self.line_no,
-                offset: self.line_start + self.pos,
+                line,
+                offset,
             };
             self.pos = end;
             return Ok(node);
@@ -1170,32 +1358,34 @@ impl Flow<'_> {
                 } else {
                     ScalarType::QuoteSingle
                 };
+                let (line, offset) = self.position(start);
                 Ok(scalar_node(
                     ScalarValue::String(value),
                     None,
                     scalar_type,
-                    self.line_no,
-                    self.line_start + start,
+                    line,
+                    offset,
                 ))
             }
             _ => {
                 let start = self.pos;
+                let mut previous_whitespace = false;
                 while self.pos < self.text.len() {
                     let current = self.text[self.pos..].chars().next().ok_or(())?;
-                    if matches!(current, ',' | ']' | '}') {
+                    if matches!(current, ',' | ']' | '}' | '\n')
+                        || (current == '#' && previous_whitespace)
+                    {
                         break;
                     }
+                    previous_whitespace = js_whitespace(current);
                     self.pos += current.len_utf8();
                 }
                 let raw = self.text[start..self.pos].trim_matches(js_whitespace);
                 if raw.is_empty() {
                     return Err(());
                 }
-                Ok(plain_scalar_node(
-                    raw,
-                    self.line_no,
-                    self.line_start + start,
-                ))
+                let (line, offset) = self.position(start);
+                Ok(plain_scalar_node(raw, line, offset))
             }
         }
     }
@@ -1231,10 +1421,11 @@ impl Flow<'_> {
             }
             return Err(());
         }
+        let (line, offset) = self.position(start);
         Ok(Node {
             kind: NodeKind::Seq(items),
-            line: self.line_no,
-            offset: self.line_start + start,
+            line,
+            offset,
         })
     }
 
@@ -1262,7 +1453,8 @@ impl Flow<'_> {
             self.skip_ws();
             let next = self.text[self.pos..].chars().next().ok_or(())?;
             let value = if next == ',' || next == '}' {
-                null_node(self.line_no, self.line_start + self.pos)
+                let (line, offset) = self.position(self.pos);
+                null_node(line, offset)
             } else {
                 self.parse_value()?
             };
@@ -1285,10 +1477,11 @@ impl Flow<'_> {
             }
             return Err(());
         }
+        let (line, offset) = self.position(start);
         Ok(Node {
             kind: NodeKind::Map(entries),
-            line: self.line_no,
-            offset: self.line_start + start,
+            line,
+            offset,
         })
     }
 
@@ -1307,12 +1500,13 @@ impl Flow<'_> {
             } else {
                 ScalarType::QuoteSingle
             };
+            let (line, offset) = self.position(start);
             return Ok(scalar_node(
                 ScalarValue::String(value),
                 None,
                 scalar_type,
-                self.line_no,
-                self.line_start + start,
+                line,
+                offset,
             ));
         }
         while self.pos < self.text.len() {
@@ -1326,14 +1520,10 @@ impl Flow<'_> {
         if raw.is_empty() {
             return Err(());
         }
-        Ok(plain_scalar_node(
-            raw,
-            self.line_no,
-            self.line_start + start,
-        ))
+        let (line, offset) = self.position(start);
+        Ok(plain_scalar_node(raw, line, offset))
     }
 }
-
 pub fn parse_document(contents: &str) -> Option<Document> {
     let stripped = contents.strip_prefix('\u{feff}').unwrap_or(contents);
     if stripped

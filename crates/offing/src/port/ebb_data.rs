@@ -161,17 +161,21 @@ pub fn get_active_data() -> CoreResult<CoreActiveData> {
     Ok(CoreActiveData { info, loader })
 }
 
-/// Reads one data file from the active source. Registry v2 documents are validated and their runtime
-/// identities mapped exactly as the baseline does.
-pub fn load_data_file(path: &str) -> CoreResult<Value> {
-    let value = if let Some(replay) = replay_loader()? {
+fn read_active_file_raw(path: &str) -> CoreResult<Value> {
+    if let Some(replay) = replay_loader()? {
         let loader: &dyn DataLoader = replay.as_ref();
-        read_with_loader(loader, path)?
+        read_with_loader(loader, path)
     } else {
         let active = crate_active_data()?;
         let loader: &dyn DataLoader = &active;
-        read_with_loader(loader, path)?
-    };
+        read_with_loader(loader, path)
+    }
+}
+
+/// Reads one data file from the active source. Registry v2 documents are validated and their runtime
+/// identities mapped exactly as the baseline does.
+pub fn load_data_file(path: &str) -> CoreResult<Value> {
+    let value = read_active_file_raw(path)?;
     let is_registry_v2 = value
         .as_object()
         .and_then(|object| object.get("schemaVersion"))
@@ -255,12 +259,88 @@ fn unix_millis(time: SystemTime) -> i64 {
     }
 }
 
+fn parse_js_int(value: &str) -> Option<i64> {
+    let trimmed = value
+        .trim_start_matches(|character: char| character.is_whitespace() || character == '\u{feff}');
+    let mut chars = trimmed.chars().peekable();
+    let mut sign = 1i64;
+    match chars.peek() {
+        Some('+') => {
+            chars.next();
+        }
+        Some('-') => {
+            sign = -1;
+            chars.next();
+        }
+        _ => {}
+    }
+    let mut digits = String::new();
+    while let Some(character) = chars.peek() {
+        if character.is_ascii_digit() {
+            digits.push(*character);
+            chars.next();
+        } else {
+            break;
+        }
+    }
+    if digits.is_empty() {
+        return None;
+    }
+    digits.parse::<i64>().ok().map(|number| sign * number)
+}
+
 fn configured_threshold() -> i64 {
     std::env::var("EBB_DATA_MAX_AGE_DAYS")
         .ok()
-        .and_then(|value| value.trim().parse::<i64>().ok())
+        .filter(|value| !value.is_empty())
+        .and_then(|value| parse_js_int(&value))
         .filter(|days| *days >= 0)
         .unwrap_or(STALE_AFTER_DAYS)
+}
+
+fn version_directory_name(name: &str) -> bool {
+    let bytes = name.as_bytes();
+    bytes.len() >= 10
+        && bytes[0..4].iter().all(u8::is_ascii_digit)
+        && bytes[4] == b'.'
+        && bytes[5..7].iter().all(u8::is_ascii_digit)
+        && bytes[7] == b'.'
+        && bytes[8..10].iter().all(u8::is_ascii_digit)
+}
+
+fn replay_rollback(cache: &str, source: &str, version: &str) -> (bool, Value) {
+    let data_dir = std::path::Path::new(cache).join("data");
+    let previous = data_dir.join("previous.json");
+    if previous.exists() {
+        let Ok(raw) = std::fs::read_to_string(&previous) else {
+            return (false, Value::Null);
+        };
+        let Ok(Value::Object(parsed)) = serde_json::from_str::<Value>(&raw) else {
+            return (false, Value::Null);
+        };
+        return match parsed.get("version").and_then(Value::as_str) {
+            Some(previous_version) if !previous_version.is_empty() => {
+                (true, Value::String(previous_version.to_owned()))
+            }
+            _ => (false, Value::Null),
+        };
+    }
+    let Ok(entries) = std::fs::read_dir(&data_dir) else {
+        return (false, Value::Null);
+    };
+    let mut versions: Vec<String> = entries
+        .filter_map(Result::ok)
+        .filter(|entry| entry.file_type().is_ok_and(|kind| kind.is_dir()))
+        .filter_map(|entry| entry.file_name().to_str().map(str::to_owned))
+        .filter(|name| version_directory_name(name))
+        .filter(|name| source != "cache" || name != version)
+        .collect();
+    if versions.is_empty() {
+        return (false, Value::Null);
+    }
+    versions.sort();
+    let latest = versions.pop().unwrap_or_default();
+    (true, Value::String(latest))
 }
 
 fn replay_status(data: &ReplayData, now: Option<&Value>) -> CoreResult<Value> {
@@ -273,6 +353,8 @@ fn replay_status(data: &ReplayData, now: Option<&Value>) -> CoreResult<Value> {
     let age_days = ((unix_millis(now) - since).div_euclid(86_400_000)).max(0);
     let stale_after_days = configured_threshold();
     let stale = age_days > stale_after_days;
+    let (has_rollback, rollback_version) =
+        replay_rollback(&cache, &data.info.source, &data.info.version);
     let mut warnings = Vec::new();
     if stale {
         warnings.push(format!(
@@ -294,8 +376,8 @@ fn replay_status(data: &ReplayData, now: Option<&Value>) -> CoreResult<Value> {
         "cacheDirectory": cache,
         "origin": "package",
         "cachePath": cache,
-        "hasRollback": false,
-        "rollbackVersion": Value::Null,
+        "hasRollback": has_rollback,
+        "rollbackVersion": rollback_version,
         "warnings": warnings,
     }))
 }
@@ -315,7 +397,7 @@ pub fn get_data_status(now: Option<&Value>) -> CoreResult<Value> {
 pub fn bundled_rules() -> CoreResult<Vec<Value>> {
     let mut rules = Vec::new();
     for name in ["github-actions", "nodejs", "npm", "python"] {
-        let registry = load_data_file(&format!("registry/{name}.json"))?;
+        let registry = read_active_file_raw(&format!("registry/{name}.json"))?;
         validate_registry_v2(&registry).map_err(|error| JsError::error(error.message))?;
         if let Some(items) = registry.get("rules").and_then(Value::as_array) {
             rules.extend(items.iter().cloned());
@@ -619,6 +701,8 @@ pub fn lookup_product(name: &str, version: Option<&str>) -> CoreResult<Value> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::port::node_file_system::NodeFileSystem;
+    use crate::types::ScanFileSystem;
     use serde_json::json;
 
     #[test]
@@ -656,6 +740,16 @@ mod tests {
                 .iter()
                 .any(|rule| rule["id"] == "npm.package.request.deprecated")
         );
+        let eol20 = rules
+            .iter()
+            .find(|rule| rule["id"] == "nodejs.runtime.eol-20")
+            .unwrap();
+        assert_eq!(eol20["purl"], "pkg:github/nodejs/node");
+        let py39 = rules
+            .iter()
+            .find(|rule| rule["id"] == "python.runtime.eol-3.9-and-older")
+            .unwrap();
+        assert_eq!(py39["purl"], "pkg:github/python/cpython");
         let lookup = lookup_product("request", Some("2.88.2")).unwrap();
         assert_eq!(lookup["product"]["purl"], "pkg:npm/request");
         assert_eq!(lookup["status"], "deprecated");
@@ -663,6 +757,51 @@ mod tests {
             lookup["findings"][0]["ruleId"],
             "npm.package.request.deprecated"
         );
+    }
+
+    #[test]
+    fn parses_javascript_integer_prefixes_for_the_freshness_threshold() {
+        assert_eq!(parse_js_int("45days"), Some(45));
+        assert_eq!(parse_js_int(" -12x"), Some(-12));
+        assert_eq!(parse_js_int("+7"), Some(7));
+        assert_eq!(parse_js_int("days"), None);
+        assert_eq!(parse_js_int(""), None);
+    }
+
+    #[test]
+    fn reports_rollback_data_from_the_cache() {
+        let root = NodeFileSystem
+            .make_temporary_directory("offing-ebb-rollback-")
+            .unwrap();
+        let data = std::path::Path::new(&root).join("data");
+        std::fs::create_dir_all(&data).unwrap();
+        std::fs::write(data.join("previous.json"), "{\"version\":\"0.3.3\"}").unwrap();
+        assert_eq!(
+            replay_rollback(&root, "bundled", "0.3.4"),
+            (true, json!("0.3.3"))
+        );
+        std::fs::write(data.join("previous.json"), "not json").unwrap();
+        assert_eq!(
+            replay_rollback(&root, "bundled", "0.3.4"),
+            (false, Value::Null)
+        );
+        std::fs::remove_dir_all(&root).unwrap();
+        let root = NodeFileSystem
+            .make_temporary_directory("offing-ebb-rollback-dirs-")
+            .unwrap();
+        let data = std::path::Path::new(&root).join("data");
+        std::fs::create_dir_all(data.join("2026.01.01")).unwrap();
+        std::fs::create_dir_all(data.join("2026.02.01")).unwrap();
+        std::fs::create_dir_all(data.join("notes")).unwrap();
+        assert_eq!(
+            replay_rollback(&root, "bundled", "2026.02.01"),
+            (true, json!("2026.02.01"))
+        );
+        assert_eq!(
+            replay_rollback(&root, "cache", "2026.02.01"),
+            (true, json!("2026.01.01"))
+        );
+        std::fs::remove_dir_all(&root).unwrap();
     }
 
     #[test]

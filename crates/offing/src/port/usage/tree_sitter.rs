@@ -98,34 +98,26 @@ pub fn line_locator(source: &str) -> CoreResult<LineLocator> {
         }
     }
     Ok(Box::new(move |offset: f64| {
-        let offset = if offset.is_finite() && offset > 0.0 {
-            offset.floor() as usize
-        } else {
-            0
-        };
         let mut low = 0usize;
         let mut high = starts.len() - 1;
         while low < high {
             let middle = (low + high).div_ceil(2);
-            if starts[middle] <= offset {
+            if starts[middle] as f64 <= offset {
                 low = middle;
             } else {
                 high = middle - 1;
             }
         }
-        (
-            (low + 1) as f64,
-            (offset.saturating_sub(starts[low]) + 1) as f64,
-        )
+        ((low + 1) as f64, offset - starts[low] as f64 + 1.0)
     }))
 }
 
 /// The trimmed text of a one-based line of a source the caller already split into lines.
 pub fn line_excerpt(lines: &[String], line: f64) -> CoreResult<String> {
-    if !line.is_finite() || line < 1.0 {
+    if !line.is_finite() || line.fract() != 0.0 || line < 1.0 || line - 1.0 >= lines.len() as f64 {
         return Err(JsError::error("missing the source line"));
     }
-    let index = line as usize - 1;
+    let index = (line - 1.0) as usize;
     let text = required(lines.get(index).cloned(), "the source line")?;
     Ok(crate::port::required::js_trim(&text).to_owned())
 }
@@ -157,6 +149,8 @@ mod tests {
         assert_eq!(locate(11.0), (3.0, 1.0));
         assert_eq!(locate(12.0), (4.0, 1.0));
         assert_eq!(locate(14.0), (4.0, 3.0));
+        assert_eq!(locate(-1.0), (1.0, 0.0));
+        assert_eq!(locate(1.5), (1.0, 2.5));
     }
 
     #[test]
@@ -171,6 +165,12 @@ mod tests {
         assert_eq!(line_excerpt(&lines, 4.0).unwrap(), "gamma");
         assert!(
             line_excerpt(&lines, 5.0)
+                .unwrap_err()
+                .message
+                .contains("missing the source line")
+        );
+        assert!(
+            line_excerpt(&lines, 1.5)
                 .unwrap_err()
                 .message
                 .contains("missing the source line")

@@ -250,12 +250,12 @@ fn entries_with_fs(
     Ok(output)
 }
 
-struct MemoryFileSystem {
+pub(crate) struct MemoryFileSystem {
     files: IndexMap<String, String>,
 }
 
 impl MemoryFileSystem {
-    fn from_value(value: &Value) -> Option<Self> {
+    pub(crate) fn from_value(value: &Value) -> Option<Self> {
         let map = match value {
             Value::Object(map) if map.len() == 1 && map.contains_key("files") => {
                 map.get("files")?.as_object()?

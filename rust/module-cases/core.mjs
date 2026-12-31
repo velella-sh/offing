@@ -1,3 +1,20 @@
+function reviveFunctions(value) {
+  if (
+    value &&
+    typeof value === "object" &&
+    !Array.isArray(value) &&
+    Object.keys(value).length === 1 &&
+    value.$function === true
+  ) {
+    return () => [];
+  }
+  if (Array.isArray(value)) return value.map(reviveFunctions);
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, reviveFunctions(item)]));
+  }
+  return value;
+}
+
 function clean(value) {
   if (value === undefined) return undefined;
   if (Array.isArray(value)) return value.map((item) => (item === undefined ? null : clean(item)));
@@ -99,9 +116,10 @@ async function runRaw(input, importOriginal) {
     }
     case "sdk": {
       const mod = await load("sdk");
-      if (input.mode === "rule") return mod.isDeprecationRule(input.value);
-      if (input.mode === "assert") return mod.assertDetectorCompatible(input.value);
-      return mod.defineDetector(input.value);
+      const value = input.mode === "rule" ? input.value : reviveFunctions(input.value);
+      if (input.mode === "rule") return mod.isDeprecationRule(value);
+      if (input.mode === "assert") return mod.assertDetectorCompatible(value);
+      return mod.defineDetector(value);
     }
     case "cachePaths": {
       const mod = await load("cache-paths");
@@ -255,6 +273,144 @@ async function runRaw(input, importOriginal) {
       const isPublic = input.public === true;
       const result = isPublic ? mod.publicFinding(cached) : cached;
       return { result, version: mod.forecastVersion(isPublic ? result : finding) ?? undefined };
+    }
+    case "ruleFinding": {
+      const mod = await load("rule-finding");
+      if (input.mode === "sort") {
+        const findings = input.findings.map((finding) => ({
+          id: finding.id,
+          ruleId: finding.ruleId ?? "rule",
+          title: "Title",
+          summary: "Summary",
+          severity: "high",
+          location: finding.location,
+          sources: [],
+        }));
+        mod.sortFindings(findings);
+        return findings.map((finding) => finding.id);
+      }
+      return mod.ruleFinding(input.rule, input.path, input.line, input.summary);
+    }
+    case "define": {
+      const { defineCodemod } = await load("fix/kit/define");
+      const definition = {
+        ...input.definition,
+        plan(result, refuse) {
+          if (input.plan === "filtered") {
+            return { root: result.root, findings: result.findings };
+          }
+          if (input.plan === "empty") return [];
+          throw new Error("unsupported plan fixture");
+        },
+      };
+      const fixer = defineCodemod(definition);
+      if (input.mode === "covers") return fixer.covers?.(input.finding);
+      const refusals = [];
+      const result = await fixer.plan(
+        { root: input.root ?? "", findings: input.findings ?? [] },
+        (finding, reason) => refusals.push({ ruleId: finding.ruleId, reason }),
+      );
+      return { result, refusals };
+    }
+    case "pythonStdlib": {
+      const fs = await import("node:fs/promises");
+      const os = await import("node:os");
+      const path = await import("node:path");
+      const { pythonStdlibAnalyzer } = await load("upgrade/python-stdlib");
+      const root = await fs.mkdtemp(path.join(os.tmpdir(), "offing-core-py-"));
+      try {
+        await fs.writeFile(path.join(root, "app.py"), input.text);
+        if (input.mode === "applies") return pythonStdlibAnalyzer.applies(root);
+        return await pythonStdlibAnalyzer.analyze(root, { version: input.version });
+      } finally {
+        await fs.rm(root, { recursive: true, force: true });
+      }
+    }
+    case "lifecycleEvent": {
+      const mod = await load("lifecycle-event");
+      if (input.mode === "support") return mod.isSupportPhaseMilestone(input.event);
+      if (input.mode === "impact") return mod.isComponentImpactRule(input.rule);
+      return mod.reportLifecycleEvent(input.event);
+    }
+    case "treeSitterHelpers": {
+      const mod = await load("usage/tree-sitter");
+      if (input.mode === "grammar") return mod.grammarFor(input.language, input.path) ?? undefined;
+      if (input.mode === "locate") {
+        const locate = mod.lineLocator(input.source);
+        const point = locate(input.offset);
+        return { line: point.line, column: point.column };
+      }
+      return mod.lineExcerpt(input.lines, input.line);
+    }
+    case "scanCache": {
+      const mod = await load("scan-cache");
+      const files = { ...(input.files ?? {}) };
+      const fileSystem = {
+        async readText(path) {
+          if (Object.hasOwn(files, path)) return files[path];
+          const error = new Error("ENOENT");
+          error.code = "ENOENT";
+          throw error;
+        },
+        async writeTextAtomically(path, content) {
+          files[path] = content;
+        },
+        async remove(path) {
+          delete files[path];
+        },
+      };
+      const cache = new mod.ScanCache(input.directory ?? "cache", fileSystem);
+      if (input.mode === "get") return (await cache.get(input.entry)) ?? undefined;
+      if (input.mode === "get-miss") {
+        const other = { ...input.entry, fileHash: "b".repeat(64) };
+        return (await cache.get(other)) ?? undefined;
+      }
+      if (input.mode === "set-get") {
+        await cache.set(input.entry);
+        return (await cache.get(input.entry)) ?? undefined;
+      }
+      if (input.mode === "invalidate") {
+        await cache.set(input.entry);
+        await cache.invalidate(input.entry);
+        return (await cache.get(input.entry)) ?? undefined;
+      }
+      throw new Error("unsupported scan cache fixture");
+    }
+    case "sourceFiles": {
+      const mod = await load("source-files");
+      const files = input.files ?? {};
+      const children = (dir) => {
+        const prefix = dir.endsWith("/") ? dir : `${dir}/`;
+        const found = new Map();
+        for (const key of Object.keys(files)) {
+          if (!key.startsWith(prefix)) continue;
+          const rest = key.slice(prefix.length);
+          const slash = rest.indexOf("/");
+          if (slash < 0) found.set(rest, false);
+          else found.set(rest.slice(0, slash), true);
+        }
+        return [...found].map(([name, isDirectory]) => ({
+          name,
+          parentPath: dir,
+          path: `${dir}/${name}`,
+          isDirectory: () => isDirectory,
+          isFile: () => !isDirectory,
+        }));
+      };
+      const fileSystem = {
+        async readDirectory(dir) {
+          return children(dir);
+        },
+        async size(path) {
+          return new TextEncoder().encode(files[path] ?? "").length;
+        },
+      };
+      if (input.mode === "has") return mod.hasSourceFiles(input.root, input.language, fileSystem);
+      const wanted = {
+        include: (language) => input.include.includes(language),
+        stopAtFirst: input.stopAtFirst === true,
+      };
+      return mod.sourceFiles(input.root, wanted, fileSystem);
     }
     case "runtimeSchedule": {
       const { runtimeSchedule } = await load("runtime-lines");
