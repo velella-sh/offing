@@ -40,3 +40,53 @@ Port the unit tests of these instead.
 | `hook session-start` with a stack, `usage --session` with a session | need that cache or memory |
 | `proof verify` and `attest check` of a signed bundle, `release-gate --attestation` | need a valid proof or signature |
 | `scan --interactive` in a terminal | needs a terminal |
+
+## Rust scaffold
+
+The workspace has an `offing` library and a placeholder `offing` executable. [PLAN.md](PLAN.md) assigns
+the baseline modules to packages. For each TypeScript file, its Rust module is under
+`crates/offing/src/port/` with snake_case path components. The stubs carry TypeScript signatures and
+return `Unimplemented`. Shared contracts are in `crates/offing/src/types.rs`. Package-local shapes
+can start as JSON values and be refined by the owner. The seed script is a one-time tool and refuses
+to overwrite a module.
+
+## Ebb data for replay builds
+
+The normal build uses the crates.io `velella-ebb` dependency pinned at `0.4.0-alpha.2`. Replay data
+comes from the npm `@velella/ebb` package pinned at `0.3.4` by the v0.1.9 lockfile. Use Node.js 24.
+
+```bash
+npm ci
+node rust/record.mjs build
+node rust/prepare-ebb-replay.mjs rust/.original/ebb-replay.json
+OFFING_REPLAY_EBB_DATA="$PWD/rust/.original/ebb-replay.json" cargo test --locked
+OFFING_REPLAY_EBB_DATA="$PWD/rust/.original/ebb-replay.json" cargo build --release --locked
+```
+
+The preparation script uses the baseline's bundled loader, bypassing its downloaded-data cache.
+It extracts decoded data and bundled metadata to a local file. Cargo embeds that file only while
+`OFFING_REPLAY_EBB_DATA` is set. Keep the environment variable unset for normal and release builds.
+The owner of the data access module will wire `offing::replay_data::embedded()` into the data
+access path before the application replay gate. Exercise the opt-in loader test in the meantime.
+
+## Module recordings
+
+Package tests can run against the TypeScript definition before the rest of the Rust program is
+available. Build the v0.1.9 oracle as above and provide a JSON input array with a unique `id` and an
+`input` for each case. Export `run(input, importOriginal)` from a trusted local JavaScript adapter.
+Call the target TypeScript export through `await importOriginal("relative/source-file.js")`.
+Inject fixture time, filesystem or host responses at module boundaries through the adapter inputs.
+
+```bash
+node rust/record-module.mjs rust/module-cases/scaffold.mjs \
+  rust/module-cases/scaffold.inputs.json /tmp/offing-scaffold-recording.json
+cargo test --locked --test differential
+```
+
+The writer creates a new file to avoid overwriting a checked-in recording by accident. Review a new
+recording before replacing an older one. The Rust package test calls `offing::differential::replay`
+with that file and a closure that invokes the Rust module directly. Return an `Outcome` for a JSON
+answer, JavaScript `undefined`, or an error with name, message and optional code. The comparison
+checks array order and JSON values. Return a string for comparisons where the actual bytes matter,
+such as reports and patches. Treat an adapter or unwired-stub failure as an adapter error so it cannot
+match a recorded product error. The scaffold fixture exercises the protocol and the pinned module import.

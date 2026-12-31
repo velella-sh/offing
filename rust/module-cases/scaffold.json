@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "baseline": "52da4272b3bb7ca75d0ce2c981af70c2c40c07d2",
+  "cases": [
+    {
+      "id": "pinned-module",
+      "input": "version",
+      "expected": {
+        "kind": "value",
+        "value": "0.1.9"
+      }
+    },
+    {
+      "id": "undefined",
+      "input": "undefined",
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "thrown-error",
+      "input": "invalid",
+      "expected": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "unknown harness smoke operation",
+        "code": "SMOKE_INPUT"
+      }
+    }
+  ]
+}

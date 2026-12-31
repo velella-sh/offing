@@ -1,0 +1,5 @@
+[
+  { "id": "pinned-module", "input": "version" },
+  { "id": "undefined", "input": "undefined" },
+  { "id": "thrown-error", "input": "invalid" }
+]

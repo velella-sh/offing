@@ -45,3 +45,5 @@ rust/.original/
 rust/.stage/
 !rust/app-cases/**
 rust/app-cases/replay-report.md
+
+/target/
