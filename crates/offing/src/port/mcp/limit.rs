@@ -1,9 +1,9 @@
 //! Port of `src/mcp/limit.ts`.
 
 use crate::port::offing_error::{
-    PortError, PortResult, js_non_finite_text, js_number_to_string, js_trim_end,
+    JsObject, JsString, JsValue, PortError, PortResult, js_number_to_string,
 };
-use serde_json::{Map, Number, Value};
+use serde_json::Value;
 
 pub const MAX_TOOL_TOKENS: f64 = 2000.0;
 const CHARS_PER_TOKEN: f64 = 3.0;
@@ -17,54 +17,77 @@ fn js_len(text: &str) -> usize {
     text.encode_utf16().count()
 }
 
-fn utf16_text(units: &[u16]) -> String {
-    String::from_utf16_lossy(units)
-}
-
 pub fn estimate_tokens(text: &str) -> f64 {
     (js_len(text) as f64 / CHARS_PER_TOKEN).ceil()
 }
 
-fn escape_string(text: &str) -> String {
-    let mut output = String::with_capacity(text.len() + 2);
+fn write_hex_escape(unit: u16, output: &mut String) {
+    use std::fmt::Write;
+    let _ = write!(output, "\\u{unit:04x}");
+}
+
+fn write_js_string_units(units: &[u16], output: &mut String) {
     output.push('"');
-    for character in text.chars() {
-        match character {
-            '"' => output.push_str("\\\""),
-            '\\' => output.push_str("\\\\"),
-            '\u{0008}' => output.push_str("\\b"),
-            '\u{000c}' => output.push_str("\\f"),
-            '\n' => output.push_str("\\n"),
-            '\r' => output.push_str("\\r"),
-            '\t' => output.push_str("\\t"),
-            character if (character as u32) < 0x20 => {
-                output.push_str(&format!("\\u{:04x}", character as u32));
+    let mut index = 0;
+    while index < units.len() {
+        let unit = units[index];
+        match unit {
+            0x22 => output.push_str("\\\""),
+            0x5C => output.push_str("\\\\"),
+            0x08 => output.push_str("\\b"),
+            0x09 => output.push_str("\\t"),
+            0x0A => output.push_str("\\n"),
+            0x0C => output.push_str("\\f"),
+            0x0D => output.push_str("\\r"),
+            0x00..=0x1F => write_hex_escape(unit, output),
+            0xD800..=0xDBFF => {
+                if let Some(&low) = units.get(index + 1)
+                    && (0xDC00..=0xDFFF).contains(&low)
+                {
+                    let scalar =
+                        0x10000 + ((u32::from(unit) - 0xD800) << 10) + (u32::from(low) - 0xDC00);
+                    if let Some(character) = char::from_u32(scalar) {
+                        output.push(character);
+                        index += 2;
+                        continue;
+                    }
+                }
+                write_hex_escape(unit, output);
             }
-            character => output.push(character),
+            0xDC00..=0xDFFF => write_hex_escape(unit, output),
+            _ => {
+                if let Some(character) = char::from_u32(u32::from(unit)) {
+                    output.push(character);
+                }
+            }
         }
+        index += 1;
     }
     output.push('"');
-    output
 }
 
-fn number_text(number: &Number) -> String {
-    number
-        .as_f64()
-        .map(js_number_to_string)
-        .unwrap_or_else(|| number.to_string())
+fn write_js_string(text: &JsString, output: &mut String) {
+    write_js_string_units(text.units(), output);
 }
 
-fn write_value(value: &Value, depth: usize, pretty: bool, output: &mut String) {
-    if js_non_finite_text(value).is_some() {
-        output.push_str("null");
-        return;
-    }
+fn write_js_str(text: &str, output: &mut String) {
+    let units: Vec<u16> = text.encode_utf16().collect();
+    write_js_string_units(&units, output);
+}
+
+fn write_js_value(value: &JsValue, depth: usize, pretty: bool, output: &mut String) {
     match value {
-        Value::Null => output.push_str("null"),
-        Value::Bool(value) => output.push_str(if *value { "true" } else { "false" }),
-        Value::Number(number) => output.push_str(&number_text(number)),
-        Value::String(text) => output.push_str(&escape_string(text)),
-        Value::Array(items) => {
+        JsValue::Null => output.push_str("null"),
+        JsValue::Bool(value) => output.push_str(if *value { "true" } else { "false" }),
+        JsValue::Number(number) => {
+            if number.is_finite() {
+                output.push_str(&js_number_to_string(*number));
+            } else {
+                output.push_str("null");
+            }
+        }
+        JsValue::String(text) => write_js_string(text, output),
+        JsValue::Array(items) => {
             if items.is_empty() {
                 output.push_str("[]");
                 return;
@@ -78,7 +101,7 @@ fn write_value(value: &Value, depth: usize, pretty: bool, output: &mut String) {
                     output.push('\n');
                     output.push_str(&"  ".repeat(depth + 1));
                 }
-                write_value(item, depth + 1, pretty, output);
+                write_js_value(item, depth + 1, pretty, output);
             }
             if pretty {
                 output.push('\n');
@@ -86,7 +109,7 @@ fn write_value(value: &Value, depth: usize, pretty: bool, output: &mut String) {
             }
             output.push(']');
         }
-        Value::Object(object) => {
+        JsValue::Object(object) => {
             if object.is_empty() {
                 output.push_str("{}");
                 return;
@@ -100,12 +123,12 @@ fn write_value(value: &Value, depth: usize, pretty: bool, output: &mut String) {
                     output.push('\n');
                     output.push_str(&"  ".repeat(depth + 1));
                 }
-                output.push_str(&escape_string(key));
+                write_js_str(key, output);
                 output.push(':');
                 if pretty {
                     output.push(' ');
                 }
-                write_value(item, depth + 1, pretty, output);
+                write_js_value(item, depth + 1, pretty, output);
             }
             if pretty {
                 output.push('\n');
@@ -116,15 +139,19 @@ fn write_value(value: &Value, depth: usize, pretty: bool, output: &mut String) {
     }
 }
 
-pub fn serialized(value: &Value) -> String {
+pub fn serialized_js(value: &JsValue) -> String {
     let mut output = String::new();
-    write_value(value, 0, true, &mut output);
+    write_js_value(value, 0, true, &mut output);
     output
 }
 
-fn serialized_compact(value: &Value) -> String {
+pub fn serialized(value: &Value) -> String {
+    serialized_js(&JsValue::from_json(value))
+}
+
+pub fn serialized_compact_js(value: &JsValue) -> String {
     let mut output = String::new();
-    write_value(value, 0, false, &mut output);
+    write_js_value(value, 0, false, &mut output);
     output
 }
 
@@ -147,35 +174,40 @@ fn js_slice_end(length: usize, end: f64) -> usize {
     }
 }
 
-pub fn clip_text(text: &str, limit: f64) -> String {
-    let base = text.strip_suffix(TRUNCATION_MARKER).unwrap_or(text);
-    let base_units: Vec<u16> = base.encode_utf16().collect();
-    let base_length = base_units.len() as f64;
-    if base_length <= limit {
-        return text.to_string();
+pub fn clip_js_string(text: &JsString, limit: f64) -> JsString {
+    let marker: Vec<u16> = TRUNCATION_MARKER.encode_utf16().collect();
+    let units = text.units();
+    let base = if units.ends_with(&marker) {
+        &units[..units.len() - marker.len()]
+    } else {
+        units
+    };
+    if (base.len() as f64) <= limit {
+        return text.clone();
     }
-    let end = js_slice_end(base_units.len(), limit);
-    let head_units = &base_units[..end];
-    let head = utf16_text(head_units);
-    let head_units_str: Vec<u16> = head.encode_utf16().collect();
-    let newline = head_units_str
-        .iter()
-        .rposition(|unit| *unit == u16::from(b'\n'));
-    let space = head_units_str
-        .iter()
-        .rposition(|unit| *unit == u16::from(b' '));
+    let end = js_slice_end(base.len(), limit);
+    let head = &base[..end];
+    let newline = head.iter().rposition(|unit| *unit == u16::from(b'\n'));
+    let space = head.iter().rposition(|unit| *unit == u16::from(b' '));
     let break_at: i64 = match (newline, space) {
         (Some(position), _) => position as i64,
         (None, Some(position)) => position as i64,
         (None, None) => -1,
     };
     let sliced = if (break_at as f64) > limit / 2.0 {
-        let end = js_slice_end(head_units_str.len(), break_at as f64);
-        utf16_text(&head_units_str[..end])
+        let end = js_slice_end(head.len(), break_at as f64);
+        &head[..end]
     } else {
         head
     };
-    format!("{}{}", js_trim_end(&sliced), TRUNCATION_MARKER)
+    let trimmed = JsString::from_units(sliced.to_vec()).trim_end();
+    let mut output = trimmed.units().to_vec();
+    output.extend_from_slice(&marker);
+    JsString::from_units(output)
+}
+
+pub fn clip_text(text: &str, limit: f64) -> JsString {
+    clip_js_string(&JsString::from_text(text), limit)
 }
 
 pub fn is_object(value: &Value) -> bool {
@@ -242,28 +274,27 @@ fn canonical_index(key: &str) -> Option<usize> {
 }
 
 /// The node a JSON Pointer names, following JavaScript property lookup on JSON values.
-pub fn resolve_pointer(document: &Value, pointer: &str) -> PortResult<Option<Value>> {
+pub fn resolve_pointer_js(document: &JsValue, pointer: &str) -> PortResult<Option<JsValue>> {
     let mut node = document.clone();
     for part in pointer.split('/').filter(|part| !part.is_empty()) {
         let decoded = decode_uri_component(part)?;
         let key = decoded.replace("~1", "/").replace("~0", "~");
         let next = match &node {
-            Value::Object(object) => object.get(&key).cloned(),
-            Value::Array(items) => {
+            JsValue::Object(object) => object.get(&key).cloned(),
+            JsValue::Array(items) => {
                 if key == "length" {
-                    Some(Value::Number(Number::from(items.len())))
+                    Some(JsValue::Number(items.len() as f64))
                 } else {
                     canonical_index(&key).and_then(|index| items.get(index).cloned())
                 }
             }
-            Value::String(text) => {
+            JsValue::String(text) => {
                 if key == "length" {
-                    Some(Value::Number(Number::from(text.encode_utf16().count())))
+                    Some(JsValue::Number(text.len_utf16() as f64))
                 } else if let Some(index) = canonical_index(&key) {
-                    let units: Vec<u16> = text.encode_utf16().collect();
-                    units
+                    text.units()
                         .get(index)
-                        .map(|unit| Value::String(String::from_utf16_lossy(&[*unit])))
+                        .map(|unit| JsValue::String(JsString::from_units(vec![*unit])))
                 } else {
                     None
                 }
@@ -278,6 +309,10 @@ pub fn resolve_pointer(document: &Value, pointer: &str) -> PortResult<Option<Val
     Ok(Some(node))
 }
 
+pub fn resolve_pointer(document: &Value, pointer: &str) -> PortResult<Option<JsValue>> {
+    resolve_pointer_js(&JsValue::from_json(document), pointer)
+}
+
 /// The deferred `resolvePointer` seam from `src/mcp/output-schema.ts`.
 pub trait OutputSchemaBoundary {
     fn resolve_pointer(&self, document: &Value, pointer: &str) -> PortResult<Option<Value>>;
@@ -287,7 +322,7 @@ pub struct JsPointerResolver;
 
 impl OutputSchemaBoundary for JsPointerResolver {
     fn resolve_pointer(&self, document: &Value, pointer: &str) -> PortResult<Option<Value>> {
-        resolve_pointer(document, pointer)
+        Ok(resolve_pointer(document, pointer)?.and_then(|value| value.to_json_value()))
     }
 }
 
@@ -337,7 +372,10 @@ fn severity_levels(element_schema: Option<&Value>) -> Vec<Value> {
 }
 
 fn ranking_of(arena: &Arena, original: &[usize], element_schema: Option<&Value>) -> Vec<usize> {
-    let levels = severity_levels(element_schema);
+    let levels: Vec<JsValue> = severity_levels(element_schema)
+        .iter()
+        .map(JsValue::from_json)
+        .collect();
     let rank = |id: usize| -> i64 {
         let Some(Node::Object(pairs)) = arena.nodes.get(id) else {
             return -1;
@@ -349,14 +387,11 @@ fn ranking_of(arena: &Arena, original: &[usize], element_schema: Option<&Value>)
         else {
             return -1;
         };
-        let value = arena.to_value_at(value_id);
-        let mut found = -1i64;
-        for (index, level) in levels.iter().enumerate() {
-            if *level == value {
-                found = index as i64;
-            }
-        }
-        found
+        let value = arena.to_js_value_at(value_id);
+        levels
+            .iter()
+            .position(|level| *level == value)
+            .map_or(-1, |index| index as i64)
     };
     let mut indices: Vec<usize> = (0..original.len()).collect();
     indices.sort_by(|left, right| {
@@ -371,8 +406,8 @@ fn ranking_of(arena: &Arena, original: &[usize], element_schema: Option<&Value>)
 enum Node {
     Null,
     Bool(bool),
-    Number(Number),
-    String(String),
+    Number(f64),
+    String(JsString),
     Array(Vec<usize>),
     Object(Vec<(String, usize)>),
 }
@@ -382,31 +417,27 @@ struct Arena {
 }
 
 impl Arena {
-    fn new(value: &Value) -> (Self, usize) {
+    fn new_js(value: &JsValue) -> (Self, usize) {
         let mut arena = Arena { nodes: Vec::new() };
-        let root = arena.add(value);
+        let root = arena.add_js(value);
         (arena, root)
     }
 
-    fn add(&mut self, value: &Value) -> usize {
+    fn add_js(&mut self, value: &JsValue) -> usize {
         let node = match value {
-            Value::Null => Node::Null,
-            Value::Bool(value) => Node::Bool(*value),
-            Value::Number(number) => Node::Number(number.clone()),
-            Value::String(text) => Node::String(text.clone()),
-            Value::Array(items) => {
-                let children: Vec<usize> = items.iter().map(|item| self.add(item)).collect();
+            JsValue::Null => Node::Null,
+            JsValue::Bool(value) => Node::Bool(*value),
+            JsValue::Number(number) => Node::Number(*number),
+            JsValue::String(text) => Node::String(text.clone()),
+            JsValue::Array(items) => {
+                let children: Vec<usize> = items.iter().map(|item| self.add_js(item)).collect();
                 Node::Array(children)
             }
-            Value::Object(object) => {
+            JsValue::Object(object) => {
                 let mut pairs = Vec::new();
-                let entries: Vec<(String, Value)> = object
-                    .iter()
-                    .map(|(key, value)| (key.clone(), value.clone()))
-                    .collect();
-                for (key, value) in entries {
-                    let child = self.add(&value);
-                    pairs.push((key, child));
+                for (key, value) in object {
+                    let child = self.add_js(value);
+                    pairs.push((key.clone(), child));
                 }
                 Node::Object(pairs)
             }
@@ -415,31 +446,33 @@ impl Arena {
         self.nodes.len() - 1
     }
 
-    fn to_value_at(&self, id: usize) -> Value {
+    fn to_js_value_at(&self, id: usize) -> JsValue {
         match &self.nodes[id] {
-            Node::Null => Value::Null,
-            Node::Bool(value) => Value::Bool(*value),
-            Node::Number(number) => Value::Number(number.clone()),
-            Node::String(text) => Value::String(text.clone()),
-            Node::Array(items) => {
-                Value::Array(items.iter().map(|item| self.to_value_at(*item)).collect())
-            }
-            Node::Object(pairs) => {
-                let mut object = Map::new();
-                for (key, value) in pairs {
-                    object.insert(key.clone(), self.to_value_at(*value));
-                }
-                Value::Object(object)
-            }
+            Node::Null => JsValue::Null,
+            Node::Bool(value) => JsValue::Bool(*value),
+            Node::Number(number) => JsValue::Number(*number),
+            Node::String(text) => JsValue::String(text.clone()),
+            Node::Array(items) => JsValue::Array(
+                items
+                    .iter()
+                    .map(|item| self.to_js_value_at(*item))
+                    .collect(),
+            ),
+            Node::Object(pairs) => JsValue::Object(
+                pairs
+                    .iter()
+                    .map(|(key, value)| (key.clone(), self.to_js_value_at(*value)))
+                    .collect(),
+            ),
         }
     }
 
     fn serialized_compact_at(&self, id: usize) -> String {
-        serialized_compact(&self.to_value_at(id))
+        serialized_compact_js(&self.to_js_value_at(id))
     }
 
-    fn set_root_property(&mut self, root: usize, key: &str, value: Value) {
-        let value_id = self.add(&value);
+    fn set_root_property(&mut self, root: usize, key: &str, value: JsValue) {
+        let value_id = self.add_js(&value);
         if let Node::Object(pairs) = &mut self.nodes[root] {
             if let Some((_, existing)) = pairs.iter_mut().find(|(name, _)| name == key) {
                 *existing = value_id;
@@ -456,8 +489,8 @@ fn clip_strings(arena: &mut Arena, id: usize, limit: f64, path: &str, clipped: &
             let at = format!("{path}[]");
             for child in children {
                 if let Node::String(text) = arena.nodes[child].clone() {
-                    if (js_len(&text) as f64) > limit {
-                        arena.nodes[child] = Node::String(clip_text(&text, limit));
+                    if (text.len_utf16() as f64) > limit {
+                        arena.nodes[child] = Node::String(clip_js_string(&text, limit));
                         clipped_add(clipped, &at);
                     }
                 } else {
@@ -473,8 +506,9 @@ fn clip_strings(arena: &mut Arena, id: usize, limit: f64, path: &str, clipped: &
                     format!("{path}.{key}")
                 };
                 if let Node::String(text) = arena.nodes[value].clone() {
-                    if (js_len(&text) as f64) > limit && !PROTECTED_KEYS.contains(&key.as_str()) {
-                        arena.nodes[value] = Node::String(clip_text(&text, limit));
+                    if (text.len_utf16() as f64) > limit && !PROTECTED_KEYS.contains(&key.as_str())
+                    {
+                        arena.nodes[value] = Node::String(clip_js_string(&text, limit));
                         clipped_add(clipped, &at);
                     }
                 } else {
@@ -736,7 +770,7 @@ struct State {
     clipped: Vec<String>,
 }
 
-fn omissions(slots: &[Slot]) -> Vec<Value> {
+fn omissions(slots: &[Slot]) -> Vec<JsValue> {
     let mut totals: Vec<(String, usize, usize)> = Vec::new();
     for (index, slot) in slots.iter().enumerate() {
         let entry = match totals.iter_mut().find(|(pat, _, _)| *pat == slot.pattern) {
@@ -755,50 +789,53 @@ fn omissions(slots: &[Slot]) -> Vec<Value> {
         .into_iter()
         .filter(|(_, shown, total)| shown < total)
         .map(|(path, shown, total)| {
-            let mut object = Map::new();
-            object.insert("path".into(), Value::String(path));
-            object.insert("shown".into(), Value::Number(Number::from(shown)));
-            object.insert("total".into(), Value::Number(Number::from(total)));
-            Value::Object(object)
+            let mut object = JsObject::new();
+            object.insert("path".into(), JsValue::String(JsString::from_string(path)));
+            object.insert("shown".into(), JsValue::Number(shown as f64));
+            object.insert("total".into(), JsValue::Number(total as f64));
+            JsValue::Object(object)
         })
         .collect()
 }
 
 fn write_more(state: &mut State, estimated_tokens: f64) {
-    let mut more = Map::new();
-    more.insert("truncated".into(), Value::Bool(true));
-    more.insert("hint".into(), Value::String(state.hint.clone()));
-    more.insert("omitted".into(), Value::Array(omissions(&state.slots)));
+    let mut more = JsObject::new();
+    more.insert("truncated".into(), JsValue::Bool(true));
+    more.insert(
+        "hint".into(),
+        JsValue::String(JsString::from_string(state.hint.clone())),
+    );
+    more.insert("omitted".into(), JsValue::Array(omissions(&state.slots)));
     if !state.clipped.is_empty() {
         more.insert(
             "clipped".into(),
-            Value::Array(
+            JsValue::Array(
                 state
                     .clipped
                     .iter()
-                    .map(|path| Value::String(path.clone()))
+                    .map(|path| JsValue::String(JsString::from_string(path.clone())))
                     .collect(),
             ),
         );
     }
     more.insert(
         "estimatedTokens".into(),
-        Value::Number(Number::from(estimated_tokens as i64)),
+        JsValue::Number(estimated_tokens as i64 as f64),
     );
     state
         .arena
-        .set_root_property(state.root, "more", Value::Object(more));
+        .set_root_property(state.root, "more", JsValue::Object(more));
 }
 
 fn fits(state: &mut State) -> bool {
     write_more(state, 9999.0);
-    estimate_tokens(&serialized(&state.arena.to_value_at(state.root))) <= MAX_TOOL_TOKENS
+    estimate_tokens(&serialized_js(&state.arena.to_js_value_at(state.root))) <= MAX_TOOL_TOKENS
 }
 
 fn measure(state: &mut State) {
     let mut tokens = 9999.0;
     for _ in 0..3 {
-        let measured = estimate_tokens(&serialized(&state.arena.to_value_at(state.root)));
+        let measured = estimate_tokens(&serialized_js(&state.arena.to_js_value_at(state.root)));
         if measured == tokens {
             return;
         }
@@ -854,14 +891,14 @@ fn restore_whole_lists(state: &mut State) {
 /// Keeps one tool answer under `MAX_TOOL_TOKENS` by cutting arrays and long texts in place.
 pub fn limit_tool_answer_with_boundary(
     boundary: &dyn OutputSchemaBoundary,
-    answer: &mut Map<String, Value>,
+    answer: &mut JsObject,
     schema: &Value,
     hint: &str,
 ) -> PortResult<()> {
-    if estimate_tokens(&serialized(&Value::Object(answer.clone()))) <= MAX_TOOL_TOKENS {
+    if estimate_tokens(&serialized_js(&JsValue::Object(answer.clone()))) <= MAX_TOOL_TOKENS {
         return Ok(());
     }
-    let (mut arena, root) = Arena::new(&Value::Object(answer.clone()));
+    let (mut arena, root) = Arena::new_js(&JsValue::Object(answer.clone()));
     let mut clipped = Vec::new();
     clip_strings(&mut arena, root, LONG_STRING_CHARS, "", &mut clipped);
     let mut slots = collect_slots(&arena, schema, root, boundary)?;
@@ -892,16 +929,12 @@ pub fn limit_tool_answer_with_boundary(
         limit /= 2.0;
     }
     measure(&mut state);
-    if let Value::Object(object) = state.arena.to_value_at(state.root) {
+    if let JsValue::Object(object) = state.arena.to_js_value_at(state.root) {
         *answer = object;
     }
     Ok(())
 }
 
-pub fn limit_tool_answer(
-    answer: &mut Map<String, Value>,
-    schema: &Value,
-    hint: &str,
-) -> PortResult<()> {
+pub fn limit_tool_answer(answer: &mut JsObject, schema: &Value, hint: &str) -> PortResult<()> {
     limit_tool_answer_with_boundary(&JsPointerResolver, answer, schema, hint)
 }

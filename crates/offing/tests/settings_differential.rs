@@ -255,9 +255,48 @@ fn run_misc(input: &Value) -> Outcome {
         "resolvePointer" => {
             let document = input.get("document").cloned().unwrap_or(Value::Null);
             let pointer = input.get("pointer").and_then(Value::as_str).unwrap_or("");
+            let json = input.get("json").and_then(Value::as_bool).unwrap_or(false);
             match mcp::limit::resolve_pointer(&document, pointer) {
-                Ok(Some(value)) => value_outcome(value),
+                Ok(Some(value)) if json => {
+                    value_outcome(Value::String(mcp::limit::serialized_js(&value)))
+                }
+                Ok(Some(value)) => match value.to_json_value() {
+                    Some(value) => value_outcome(value),
+                    None => Outcome::Error {
+                        name: "AdapterError".into(),
+                        message: "use json mode for lone surrogates".into(),
+                        code: None,
+                    },
+                },
                 Ok(None) => Outcome::Undefined,
+                Err(error) => error_outcome(error),
+            }
+        }
+        "json" => {
+            let text = input.get("text").and_then(Value::as_str).unwrap_or("");
+            match offing_error::js_json_parse(text) {
+                Ok(value) => match input.get("call").and_then(Value::as_str) {
+                    Some("typeof") => {
+                        let value = offing_error::JsValue::from_json(&value);
+                        let kind = match value {
+                            offing_error::JsValue::Null
+                            | offing_error::JsValue::Array(_)
+                            | offing_error::JsValue::Object(_) => "object",
+                            offing_error::JsValue::Bool(_) => "boolean",
+                            offing_error::JsValue::Number(_) => "number",
+                            offing_error::JsValue::String(_) => "string",
+                        };
+                        value_outcome(Value::String(kind.into()))
+                    }
+                    Some("serialized") => {
+                        value_outcome(Value::String(mcp::limit::serialized_compact_js(
+                            &offing_error::JsValue::from_json(&value),
+                        )))
+                    }
+                    _ => Outcome::Value {
+                        value: json!("unknown json call"),
+                    },
+                },
                 Err(error) => error_outcome(error),
             }
         }
@@ -745,18 +784,37 @@ fn run_mcp(input: &Value) -> Outcome {
         Some("serialized") => value_outcome(Value::String(mcp::limit::serialized(
             input.get("value").unwrap_or(&Value::Null),
         ))),
-        Some("clipText") => value_outcome(Value::String(mcp::limit::clip_text(
-            input.get("text").and_then(Value::as_str).unwrap_or(""),
-            input.get("limit").and_then(Value::as_f64).unwrap_or(0.0),
-        ))),
-        Some("limitToolAnswer") => {
+        Some("clipText") => {
+            let clipped = mcp::limit::clip_text(
+                input.get("text").and_then(Value::as_str).unwrap_or(""),
+                input.get("limit").and_then(Value::as_f64).unwrap_or(0.0),
+            );
+            value_outcome(Value::String(
+                clipped
+                    .to_rust_string()
+                    .unwrap_or_else(|| String::from_utf16_lossy(clipped.units())),
+            ))
+        }
+        Some("clipTextJson") => {
+            let clipped = mcp::limit::clip_text(
+                input.get("text").and_then(Value::as_str).unwrap_or(""),
+                input.get("limit").and_then(Value::as_f64).unwrap_or(0.0),
+            );
+            value_outcome(Value::String(mcp::limit::serialized_js(
+                &offing_error::JsValue::String(clipped),
+            )))
+        }
+        Some("limitToolAnswer") | Some("limitToolAnswerJson") => {
+            let json_mode =
+                input.get("call").and_then(Value::as_str) == Some("limitToolAnswerJson");
             let Some(answer) = input.get("answer").cloned() else {
                 return Outcome::Value {
                     value: json!("missing answer"),
                 };
             };
+            let answer = offing_error::JsValue::from_json(&answer);
             let mut answer = match answer {
-                Value::Object(map) => map,
+                offing_error::JsValue::Object(map) => map,
                 _ => {
                     return Outcome::Value {
                         value: json!("answer not object"),
@@ -768,7 +826,21 @@ fn run_mcp(input: &Value) -> Outcome {
                 input.get("schema").unwrap_or(&Value::Null),
                 input.get("hint").and_then(Value::as_str).unwrap_or(""),
             ) {
-                Ok(()) => value_outcome(Value::Object(answer)),
+                Ok(()) => {
+                    let value = offing_error::JsValue::Object(answer);
+                    if json_mode {
+                        value_outcome(Value::String(mcp::limit::serialized_js(&value)))
+                    } else {
+                        match value.to_json_value() {
+                            Some(value) => value_outcome(value),
+                            None => Outcome::Error {
+                                name: "AdapterError".into(),
+                                message: "use limitToolAnswerJson for lone surrogates".into(),
+                                code: None,
+                            },
+                        }
+                    }
+                }
                 Err(error) => error_outcome(error),
             }
         }
@@ -790,7 +862,7 @@ fn settings_adapter(input: &Value) -> Result<Outcome, String> {
         | "renderAgentSection" | "agentInstructions" | "offingError" | "errorTables"
         | "configAction" | "autopilotConfig" | "autopilotScope" | "secrets" | "pullWindow"
         | "pullOpening" | "parsePullRequests" | "i18n" | "catalogDigest" | "whyRed"
-        | "initHooksPure" | "agentResult" | "resolvePointer" => run_misc(input),
+        | "initHooksPure" | "agentResult" | "resolvePointer" | "json" => run_misc(input),
         "mcp" => run_mcp(input),
         _ => return Err(format!("unexpected settings adapter op {op:?}")),
     };

@@ -1,8 +1,13 @@
 //! Port of `src/offing-error.ts`.
 
+use indexmap::IndexMap;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
+use std::collections::hash_map::RandomState;
+use std::fmt;
+use std::hash::{BuildHasher, Hasher};
 use std::path::{Component, Path, PathBuf};
+use std::sync::OnceLock;
 
 pub const EXIT_CODES: [(&str, i64); 5] = [
     ("policy", 1),
@@ -116,6 +121,273 @@ impl std::fmt::Display for PortError {
 impl std::error::Error for PortError {}
 
 pub type PortResult<T> = Result<T, PortError>;
+
+/// A JavaScript string as UTF-16 code units, so lone surrogates survive slicing and JSON output.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct JsString {
+    units: Vec<u16>,
+}
+
+impl JsString {
+    pub fn from_text(text: &str) -> Self {
+        Self {
+            units: text.encode_utf16().collect(),
+        }
+    }
+
+    pub fn from_string(text: String) -> Self {
+        Self::from_text(&text)
+    }
+
+    pub fn from_units(units: Vec<u16>) -> Self {
+        Self { units }
+    }
+
+    pub fn units(&self) -> &[u16] {
+        &self.units
+    }
+
+    pub fn len_utf16(&self) -> usize {
+        self.units.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.units.is_empty()
+    }
+
+    pub fn to_rust_string(&self) -> Option<String> {
+        String::from_utf16(&self.units).ok()
+    }
+
+    pub fn trim_end(&self) -> Self {
+        let mut end = self.units.len();
+        while end > 0
+            && char::from_u32(u32::from(self.units[end - 1])).is_some_and(js_is_whitespace)
+        {
+            end -= 1;
+        }
+        Self::from_units(self.units[..end].to_vec())
+    }
+}
+
+impl From<&str> for JsString {
+    fn from(value: &str) -> Self {
+        Self::from_text(value)
+    }
+}
+
+impl From<String> for JsString {
+    fn from(value: String) -> Self {
+        Self::from_string(value)
+    }
+}
+
+impl PartialEq<str> for JsString {
+    fn eq(&self, other: &str) -> bool {
+        self.units.iter().copied().eq(other.encode_utf16())
+    }
+}
+
+impl PartialEq<&str> for JsString {
+    fn eq(&self, other: &&str) -> bool {
+        self == *other
+    }
+}
+
+impl PartialEq<String> for JsString {
+    fn eq(&self, other: &String) -> bool {
+        self == other.as_str()
+    }
+}
+
+impl fmt::Display for JsString {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter.write_str(&String::from_utf16_lossy(&self.units))
+    }
+}
+
+pub type JsObject = IndexMap<String, JsValue>;
+
+/// A JavaScript/JSON value that can also represent non-finite numbers and lone UTF-16 surrogates.
+#[derive(Clone, Debug, PartialEq)]
+pub enum JsValue {
+    Null,
+    Bool(bool),
+    Number(f64),
+    String(JsString),
+    Array(Vec<JsValue>),
+    Object(JsObject),
+}
+
+impl JsValue {
+    pub fn from_json(value: &Value) -> Self {
+        if let Some(label) = js_non_finite_text(value) {
+            return Self::Number(js_non_finite_number(label));
+        }
+        match value {
+            Value::Null => Self::Null,
+            Value::Bool(value) => Self::Bool(*value),
+            Value::Number(number) => Self::Number(number.as_f64().unwrap_or(f64::NAN)),
+            Value::String(text) => Self::String(JsString::from_text(text)),
+            Value::Array(items) => Self::Array(items.iter().map(Self::from_json).collect()),
+            Value::Object(object) => Self::Object(
+                object
+                    .iter()
+                    .map(|(key, value)| (key.clone(), Self::from_json(value)))
+                    .collect(),
+            ),
+        }
+    }
+
+    pub fn to_json_value(&self) -> Option<Value> {
+        match self {
+            Self::Null => Some(Value::Null),
+            Self::Bool(value) => Some(Value::Bool(*value)),
+            Self::Number(number) if number.is_finite() => Some(js_number_value(*number)),
+            Self::Number(_) => None,
+            Self::String(text) => text.to_rust_string().map(Value::String),
+            Self::Array(items) => items
+                .iter()
+                .map(Self::to_json_value)
+                .collect::<Option<Vec<_>>>()
+                .map(Value::Array),
+            Self::Object(object) => object
+                .iter()
+                .map(|(key, value)| Some((key.clone(), value.to_json_value()?)))
+                .collect::<Option<Map<String, Value>>>()
+                .map(Value::Object),
+        }
+    }
+
+    pub fn as_object(&self) -> Option<&JsObject> {
+        if let Self::Object(object) = self {
+            Some(object)
+        } else {
+            None
+        }
+    }
+
+    pub fn as_object_mut(&mut self) -> Option<&mut JsObject> {
+        if let Self::Object(object) = self {
+            Some(object)
+        } else {
+            None
+        }
+    }
+
+    pub fn as_array(&self) -> Option<&Vec<JsValue>> {
+        if let Self::Array(items) = self {
+            Some(items)
+        } else {
+            None
+        }
+    }
+
+    pub fn as_array_mut(&mut self) -> Option<&mut Vec<JsValue>> {
+        if let Self::Array(items) = self {
+            Some(items)
+        } else {
+            None
+        }
+    }
+
+    pub fn as_string(&self) -> Option<String> {
+        if let Self::String(text) = self {
+            text.to_rust_string()
+        } else {
+            None
+        }
+    }
+
+    pub fn as_f64(&self) -> Option<f64> {
+        if let Self::Number(number) = self {
+            Some(*number)
+        } else {
+            None
+        }
+    }
+
+    pub fn as_bool(&self) -> Option<bool> {
+        if let Self::Bool(value) = self {
+            Some(*value)
+        } else {
+            None
+        }
+    }
+
+    pub fn is_null(&self) -> bool {
+        matches!(self, Self::Null)
+    }
+
+    pub fn is_string(&self) -> bool {
+        matches!(self, Self::String(_))
+    }
+
+    pub fn is_boolean(&self) -> bool {
+        matches!(self, Self::Bool(_))
+    }
+
+    pub fn is_array(&self) -> bool {
+        matches!(self, Self::Array(_))
+    }
+
+    pub fn is_object(&self) -> bool {
+        matches!(self, Self::Object(_))
+    }
+
+    pub fn get(&self, key: &str) -> Option<&JsValue> {
+        match self {
+            Self::Object(object) => object.get(key),
+            _ => None,
+        }
+    }
+
+    pub fn truthy(&self) -> bool {
+        match self {
+            Self::Null => false,
+            Self::Bool(value) => *value,
+            Self::Number(number) => *number != 0.0 && !number.is_nan(),
+            Self::String(text) => !text.is_empty(),
+            Self::Array(_) | Self::Object(_) => true,
+        }
+    }
+}
+
+impl From<&str> for JsValue {
+    fn from(value: &str) -> Self {
+        Self::String(JsString::from_text(value))
+    }
+}
+
+impl From<String> for JsValue {
+    fn from(value: String) -> Self {
+        Self::String(JsString::from_string(value))
+    }
+}
+
+impl From<bool> for JsValue {
+    fn from(value: bool) -> Self {
+        Self::Bool(value)
+    }
+}
+
+impl From<f64> for JsValue {
+    fn from(value: f64) -> Self {
+        Self::Number(value)
+    }
+}
+
+impl From<JsObject> for JsValue {
+    fn from(value: JsObject) -> Self {
+        Self::Object(value)
+    }
+}
+
+impl From<Vec<JsValue>> for JsValue {
+    fn from(value: Vec<JsValue>) -> Self {
+        Self::Array(value)
+    }
+}
 
 pub fn severity_text(severity: &crate::types::Severity) -> String {
     serde_json::to_value(severity)
@@ -486,19 +758,41 @@ fn json_unexpected_token(text: &str, byte: usize, character: char) -> PortError 
     ))
 }
 
-const JS_NON_FINITE_KEY: &str = "\u{0}offing:non-finite";
+/// Process-random marker key, so ordinary JSON cannot forge a non-finite number.
+fn non_finite_key() -> &'static str {
+    static KEY: OnceLock<String> = OnceLock::new();
+    KEY.get_or_init(|| {
+        let mut first = RandomState::new().build_hasher();
+        first.write_u8(0);
+        let mut second = RandomState::new().build_hasher();
+        second.write_u8(1);
+        format!(
+            "\u{0}offing:non-finite:{:016x}{:016x}",
+            first.finish(),
+            second.finish()
+        )
+    })
+}
 
 pub fn js_non_finite_text(value: &Value) -> Option<&str> {
     let object = value.as_object()?;
     if object.len() != 1 {
         return None;
     }
-    object.get(JS_NON_FINITE_KEY)?.as_str()
+    object.get(non_finite_key())?.as_str()
+}
+
+pub fn js_non_finite_number(label: &str) -> f64 {
+    match label {
+        "Infinity" => f64::INFINITY,
+        "-Infinity" => f64::NEG_INFINITY,
+        _ => f64::NAN,
+    }
 }
 
 pub fn js_non_finite_value(label: &str) -> Value {
     let mut object = Map::new();
-    object.insert(JS_NON_FINITE_KEY.into(), Value::String(label.to_string()));
+    object.insert(non_finite_key().into(), Value::String(label.to_string()));
     Value::Object(object)
 }
 

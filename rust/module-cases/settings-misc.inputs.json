@@ -2780,5 +2780,294 @@
       },
       "now": "2026-07-06T08:00:00Z"
     }
+  },
+  {
+    "id": "json-nonfinite-marker-type",
+    "input": {
+      "op": "json",
+      "call": "typeof",
+      "text": "{\"\\u0000offing:non-finite\":\"Infinity\"}"
+    }
+  },
+  {
+    "id": "json-nonfinite-marker-serialized",
+    "input": {
+      "op": "json",
+      "call": "serialized",
+      "text": "{\"\\u0000offing:non-finite\":\"Infinity\"}"
+    }
+  },
+  {
+    "id": "json-nonfinite-infinity-type",
+    "input": {
+      "op": "json",
+      "call": "typeof",
+      "text": "1e400"
+    }
+  },
+  {
+    "id": "json-nonfinite-infinity-serialized",
+    "input": {
+      "op": "json",
+      "call": "serialized",
+      "text": "{\"a\":1e400,\"b\":-1e400}"
+    }
+  },
+  {
+    "id": "json-nonfinite-infinity-number",
+    "input": {
+      "op": "json",
+      "call": "serialized",
+      "text": "1e400"
+    }
+  },
+  {
+    "id": "pointer-surrogate-high",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "s": "😀x"
+      },
+      "pointer": "/s/0",
+      "json": true
+    }
+  },
+  {
+    "id": "pointer-surrogate-low",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "s": "😀x"
+      },
+      "pointer": "/s/1",
+      "json": true
+    }
+  },
+  {
+    "id": "pointer-surrogate-tail",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "s": "😀x"
+      },
+      "pointer": "/s/2",
+      "json": true
+    }
+  },
+  {
+    "id": "pointer-surrogate-length",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "s": "😀x"
+      },
+      "pointer": "/s/length",
+      "json": true
+    }
+  },
+  {
+    "id": "pointer-surrogate-nested",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "a": [
+          "😀x"
+        ]
+      },
+      "pointer": "/a/0/1",
+      "json": true
+    }
+  },
+  {
+    "id": "pull-window-2026-vancouver-boundary",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "sat"
+        ],
+        "start": "04:00",
+        "end": "05:00",
+        "timezone": "America/Vancouver"
+      },
+      "now": "2026-11-14T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2026-canada-pacific-boundary",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "sat"
+        ],
+        "start": "04:00",
+        "end": "05:00",
+        "timezone": "Canada/Pacific"
+      },
+      "now": "2026-11-14T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2026-vancouver-open",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "sat"
+        ],
+        "start": "05:00",
+        "end": "06:00",
+        "timezone": "America/Vancouver"
+      },
+      "now": "2026-11-14T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2026-canada-pacific-open",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "sat"
+        ],
+        "start": "05:00",
+        "end": "06:00",
+        "timezone": "Canada/Pacific"
+      },
+      "now": "2026-11-14T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-yellowknife",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "America/Yellowknife"
+      },
+      "now": "2050-01-03T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-canada-mountain",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "Canada/Mountain"
+      },
+      "now": "2050-07-04T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-rainy-river",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "America/Rainy_River"
+      },
+      "now": "2050-07-04T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-canada-central",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "Canada/Central"
+      },
+      "now": "2050-07-04T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-vancouver",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "America/Vancouver"
+      },
+      "now": "2050-01-03T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-canada-pacific",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "Canada/Pacific"
+      },
+      "now": "2050-07-04T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2027-cuba",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "Cuba"
+      },
+      "now": "2027-01-01T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-cuba",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "Cuba"
+      },
+      "now": "2050-07-04T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-havana",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "America/Havana"
+      },
+      "now": "2050-01-03T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-1992-bogota",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "America/Bogota"
+      },
+      "now": "1992-05-02T05:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-1979-tehran",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "Asia/Tehran"
+      },
+      "now": "1979-05-25T20:30:00Z"
+    }
+  },
+  {
+    "id": "pull-window-1979-iran",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "Iran"
+      },
+      "now": "1979-05-25T20:30:00Z"
+    }
   }
 ]

@@ -170,6 +170,12 @@ export async function run(input, importOriginal) {
     if (input.call === "estimateTokens") return mod.estimateTokens(input.text);
     if (input.call === "serialized") return mod.serialized(input.value);
     if (input.call === "clipText") return mod.clipText(input.text, input.limit);
+    if (input.call === "clipTextJson") return JSON.stringify(mod.clipText(input.text, input.limit));
+    if (input.call === "limitToolAnswerJson") {
+      const answer = structuredClone(input.answer);
+      mod.limitToolAnswer(answer, input.schema, input.hint);
+      return mod.serialized(answer);
+    }
     if (input.call === "limitToolAnswer") {
       const answer = structuredClone(input.answer);
       mod.limitToolAnswer(answer, input.schema, input.hint);
@@ -201,7 +207,15 @@ export async function run(input, importOriginal) {
   }
   if (op === "resolvePointer") {
     const { resolvePointer } = await importOriginal("mcp/output-schema.js");
-    return resolvePointer(input.document, input.pointer);
+    const result = resolvePointer(input.document, input.pointer);
+    if (input.json) return result === undefined ? undefined : JSON.stringify(result);
+    return result;
+  }
+  if (op === "json") {
+    const value = JSON.parse(input.text);
+    if (input.call === "typeof") return typeof value;
+    if (input.call === "serialized") return JSON.stringify(value);
+    throw new Error("unknown json call");
   }
   if (op === "boundaryGithubRequest") {
     const { githubRequest } = await importOriginal("action-fix-pr.js");

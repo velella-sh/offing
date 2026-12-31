@@ -1,4 +1,4 @@
-use offing::port::{agent_drivers, config, init_hooks, init_personal, why_red};
+use offing::port::{agent_drivers, config, init_hooks, init_personal, offing_error, why_red};
 use serde_json::{Value, json};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -736,4 +736,62 @@ fn agent_result_read_json_refuses_links_directories_and_oversized_files() {
             agent_drivers::result::read_json_file(&fifo.to_string_lossy(), 100.0).unwrap_err();
         assert_eq!(error.message, "Expected a bounded regular JSON file.");
     }
+}
+
+#[test]
+fn config_load_preserves_nonfinite_values_and_literal_marker_objects() {
+    let root = TempDir::new("config-nonfinite");
+    let path = root.join(".offing.json");
+
+    fs::write(&path, "{\"\\u0000offing:non-finite\":\"Infinity\"}").unwrap();
+    let error = config::load_config(Some(&root.string())).unwrap_err();
+    assert_eq!(error.name, "ConfigError");
+    assert_eq!(error.code.as_deref(), Some("invalid-config"));
+    assert_eq!(
+        error.message,
+        format!(
+            "Unknown key in {}: \"\u{0}offing:non-finite\" (allowed keys: fail-on, ignore, data-version, baseline, policy, extends, autopilot, autoMerge, cooldown, pullRequests, kubeVersion, selfHostedLabels, support, action).",
+            path.display()
+        )
+    );
+
+    fs::write(&path, "{\"failOn\":1e400}").unwrap();
+    let error = config::load_config(Some(&root.string())).unwrap_err();
+    assert_eq!(
+        error.message,
+        format!(
+            "Invalid severity for fail-on in {}: \"Infinity\" (expected none, info, low, medium, high, critical).",
+            path.display()
+        )
+    );
+
+    fs::write(
+        &path,
+        "{\"failOn\":{\"\\u0000offing:non-finite\":\"Infinity\"}}",
+    )
+    .unwrap();
+    let error = config::load_config(Some(&root.string())).unwrap_err();
+    assert_eq!(
+        error.message,
+        format!(
+            "Invalid severity for fail-on in {}: \"[object Object]\" (expected none, info, low, medium, high, critical).",
+            path.display()
+        )
+    );
+
+    fs::write(&path, "1e400").unwrap();
+    let error = config::load_config(Some(&root.string())).unwrap_err();
+    assert_eq!(
+        error.message,
+        format!(
+            "Invalid configuration in {}: expected a JSON object.",
+            path.display()
+        )
+    );
+
+    let parsed = offing_error::js_json_parse("{\"failOn\":1e400}").unwrap();
+    assert_eq!(
+        config::validate_config(&parsed, None).unwrap_err().message,
+        "Invalid severity for fail-on in .offing.json: \"Infinity\" (expected none, info, low, medium, high, critical)."
+    );
 }

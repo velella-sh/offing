@@ -2973,6 +2973,38 @@
         "kind": "value",
         "value": false
       }
+    },
+    {
+      "id": "config-nonfinite-marker-object",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "\u0000offing:non-finite": "Infinity"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Unknown key in .offing.json: \"\u0000offing:non-finite\" (allowed keys: fail-on, ignore, data-version, baseline, policy, extends, autopilot, autoMerge, cooldown, pullRequests, kubeVersion, selfHostedLabels, support, action).",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-nonfinite-marker-failon",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "failOn": {
+            "\u0000offing:non-finite": "Infinity"
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid severity for fail-on in .offing.json: \"[object Object]\" (expected none, info, low, medium, high, critical).",
+        "code": "invalid-config"
+      }
     }
   ]
 }

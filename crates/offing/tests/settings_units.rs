@@ -1,5 +1,5 @@
 use offing::port::autopilot::limits::{config, secrets};
-use offing::port::offing_error::{PortError, classify_error, failure_class_of};
+use offing::port::offing_error::{JsObject, JsValue, PortError, classify_error, failure_class_of};
 use offing::port::{
     config as root_config, config_action, i18n, mcp, offing_error, pull_request_limits, why_red,
 };
@@ -10,6 +10,26 @@ fn answer(value: Value) -> Map<String, Value> {
         Value::Object(map) => map,
         _ => panic!("answer must be an object"),
     }
+}
+
+fn answer_js(value: Value) -> JsObject {
+    match JsValue::from_json(&value) {
+        JsValue::Object(map) => map,
+        _ => panic!("answer must be an object"),
+    }
+}
+
+fn js_object_to_value(answer: &JsObject) -> Map<String, Value> {
+    match JsValue::Object(answer.clone()).to_json_value() {
+        Some(Value::Object(map)) => map,
+        _ => panic!("answer must be a JSON object"),
+    }
+}
+
+fn limit_value(answer: &mut Map<String, Value>, schema: &Value, hint: &str) {
+    let mut js = answer_js(Value::Object(answer.clone()));
+    mcp::limit::limit_tool_answer(&mut js, schema, hint).unwrap();
+    *answer = js_object_to_value(&js);
 }
 
 fn answer_schema() -> Value {
@@ -76,8 +96,7 @@ fn mcp_limit_leaves_a_small_answer_unchanged_and_cuts_a_large_one() {
     }));
     let before = mcp::limit::serialized(&Value::Object(small.clone()));
     let mut cut = small;
-    mcp::limit::limit_tool_answer(&mut cut, &schema, "Run the CLI for the complete answer.")
-        .unwrap();
+    limit_value(&mut cut, &schema, "Run the CLI for the complete answer.");
     assert_eq!(mcp::limit::serialized(&Value::Object(cut.clone())), before);
     assert!(!cut.contains_key("more"));
 
@@ -86,8 +105,7 @@ fn mcp_limit_leaves_a_small_answer_unchanged_and_cuts_a_large_one() {
         "findings": many_findings(300),
         "sources": ["https://example.com/a"]
     }));
-    mcp::limit::limit_tool_answer(&mut cut, &schema, "Run the CLI for the complete answer.")
-        .unwrap();
+    limit_value(&mut cut, &schema, "Run the CLI for the complete answer.");
     let more = cut.get("more").unwrap();
     assert_eq!(more.get("truncated"), Some(&Value::Bool(true)));
     assert_eq!(
@@ -142,8 +160,7 @@ fn mcp_limit_keeps_most_severe_elements_in_original_order() {
         "findings": findings,
         "sources": ["https://example.com/a"]
     }));
-    mcp::limit::limit_tool_answer(&mut cut, &schema, "Run the CLI for the complete answer.")
-        .unwrap();
+    limit_value(&mut cut, &schema, "Run the CLI for the complete answer.");
     let kept = cut.get("findings").and_then(Value::as_array).unwrap();
     assert!(kept.len() >= 2 && kept.len() < order.len());
     let rank = |severity: &str| match severity {
@@ -197,8 +214,7 @@ fn mcp_limit_shows_the_first_element_cut_and_protects_fixed_fields() {
         "findings": findings,
         "sources": ["https://example.com/a"]
     }));
-    mcp::limit::limit_tool_answer(&mut cut, &schema, "Run the CLI for the complete answer.")
-        .unwrap();
+    limit_value(&mut cut, &schema, "Run the CLI for the complete answer.");
     let kept = cut.get("findings").and_then(Value::as_array).unwrap();
     assert_eq!(kept[0].get("id").and_then(Value::as_str), Some("rule.huge"));
     let first_steps = kept[0]
@@ -234,8 +250,7 @@ fn mcp_limit_shows_the_first_element_cut_and_protects_fixed_fields() {
         "findings": [],
         "sources": ["https://example.com/a"]
     }));
-    mcp::limit::limit_tool_answer(&mut cut, &schema, "Run the CLI for the complete answer.")
-        .unwrap();
+    limit_value(&mut cut, &schema, "Run the CLI for the complete answer.");
     assert_eq!(
         cut.get("status").and_then(Value::as_str),
         Some("version-dependent")
@@ -260,8 +275,7 @@ fn mcp_limit_shows_the_first_element_cut_and_protects_fixed_fields() {
         "findings": [],
         "sources": ["a"]
     }));
-    mcp::limit::limit_tool_answer(&mut cut, &schema, "Run the CLI for the complete answer.")
-        .unwrap();
+    limit_value(&mut cut, &schema, "Run the CLI for the complete answer.");
     assert_eq!(
         cut.get("replacement").and_then(Value::as_str).map(str::len),
         Some(12_000)
@@ -288,8 +302,7 @@ fn mcp_limit_restores_short_lists_and_is_deterministic() {
         "sources": (0..150).map(|index| format!("https://example.com/source-{index}")).collect::<Vec<_>>(),
         "constraints": constraints
     }));
-    mcp::limit::limit_tool_answer(&mut cut, &schema, "Run the CLI for the complete answer.")
-        .unwrap();
+    limit_value(&mut cut, &schema, "Run the CLI for the complete answer.");
     assert_eq!(
         cut.get("constraints").cloned(),
         Some(json!(
@@ -313,10 +326,8 @@ fn mcp_limit_restores_short_lists_and_is_deterministic() {
     }));
     let mut first = original.clone();
     let mut second = original;
-    mcp::limit::limit_tool_answer(&mut first, &schema, "Run the CLI for the complete answer.")
-        .unwrap();
-    mcp::limit::limit_tool_answer(&mut second, &schema, "Run the CLI for the complete answer.")
-        .unwrap();
+    limit_value(&mut first, &schema, "Run the CLI for the complete answer.");
+    limit_value(&mut second, &schema, "Run the CLI for the complete answer.");
     assert_eq!(first, second);
 
     assert_eq!(mcp::limit::clip_text("short", 10.0), "short");
@@ -325,9 +336,9 @@ fn mcp_limit_restores_short_lists_and_is_deterministic() {
         once,
         format!("first line\nsecond line{}", mcp::limit::TRUNCATION_MARKER)
     );
-    assert_eq!(mcp::limit::clip_text(&once, 30.0), once);
+    assert_eq!(mcp::limit::clip_js_string(&once, 30.0), once);
     assert_eq!(
-        mcp::limit::clip_text(&once, 18.0),
+        mcp::limit::clip_js_string(&once, 18.0),
         format!("first line{}", mcp::limit::TRUNCATION_MARKER)
     );
 }
@@ -352,7 +363,8 @@ fn mcp_limit_uses_the_injected_output_schema_boundary() {
                     code: None,
                 });
             }
-            mcp::limit::resolve_pointer(document, pointer)
+            Ok(mcp::limit::resolve_pointer(document, pointer)?
+                .and_then(|value| value.to_json_value()))
         }
     }
     let calls = std::cell::RefCell::new(Vec::new());
@@ -376,7 +388,7 @@ fn mcp_limit_uses_the_injected_output_schema_boundary() {
             }
         }
     });
-    let mut cut = answer(json!({
+    let mut cut = answer_js(json!({
         "status": "affected",
         "findings": many_findings(300),
         "sources": ["a"]
@@ -391,6 +403,7 @@ fn mcp_limit_uses_the_injected_output_schema_boundary() {
         "hint",
     )
     .unwrap();
+    let cut = js_object_to_value(&cut);
     assert!(
         calls
             .borrow()
@@ -399,7 +412,7 @@ fn mcp_limit_uses_the_injected_output_schema_boundary() {
     );
     assert!(cut.get("more").is_some());
 
-    let mut untouched = answer(json!({
+    let mut untouched = answer_js(json!({
         "status": "affected",
         "findings": many_findings(300),
         "sources": ["a"]
@@ -638,15 +651,15 @@ fn review_regressions_match_the_recorded_baseline() {
     );
     assert_eq!(
         mcp::limit::resolve_pointer(&document, "/a/1").unwrap(),
-        Some(json!(20))
+        Some(JsValue::from_json(&json!(20)))
     );
     assert_eq!(
         mcp::limit::resolve_pointer(&document, "/a/length").unwrap(),
-        Some(json!(2))
+        Some(JsValue::from_json(&json!(2)))
     );
     assert_eq!(
         mcp::limit::resolve_pointer(&document, "/s/1").unwrap(),
-        Some(json!("b"))
+        Some(JsValue::from_json(&json!("b")))
     );
     let bad = mcp::limit::resolve_pointer(&document, "/x%ZZ").unwrap_err();
     assert_eq!(bad.name, "URIError");
@@ -823,9 +836,39 @@ fn pull_request_zones_cover_offsets_and_future_tzif_rules() {
         ("Pacific/Chatham", "2050-07-03T12:00:00Z", "mon", "00:45"),
         ("Asia/Kolkata", "2050-07-04T08:00:00Z", "mon", "13:30"),
         ("UTC", "2100-01-01T00:00:00Z", "fri", "00:00"),
-        ("America/Edmonton", "2050-01-03T08:00:00Z", "mon", "01:00"),
-        ("Africa/Casablanca", "2050-07-04T08:00:00Z", "mon", "09:00"),
+        ("America/Edmonton", "2050-01-03T08:00:00Z", "mon", "02:00"),
+        ("America/Edmonton", "2050-07-04T08:00:00Z", "mon", "02:00"),
+        (
+            "America/Yellowknife",
+            "2050-01-03T08:00:00Z",
+            "mon",
+            "02:00",
+        ),
+        ("Canada/Mountain", "2050-07-04T08:00:00Z", "mon", "02:00"),
+        ("America/Winnipeg", "2050-07-04T08:00:00Z", "mon", "03:00"),
+        (
+            "America/Rainy_River",
+            "2050-07-04T08:00:00Z",
+            "mon",
+            "03:00",
+        ),
+        ("Canada/Central", "2050-07-04T08:00:00Z", "mon", "03:00"),
+        ("America/Vancouver", "2026-11-14T12:00:00Z", "sat", "05:00"),
+        ("Canada/Pacific", "2026-11-14T12:00:00Z", "sat", "05:00"),
+        ("America/Vancouver", "2050-01-03T08:00:00Z", "mon", "01:00"),
+        ("Canada/Pacific", "2050-07-04T08:00:00Z", "mon", "01:00"),
+        ("Africa/Casablanca", "2050-07-04T08:00:00Z", "mon", "08:00"),
+        ("Africa/Casablanca", "2050-05-16T08:00:00Z", "mon", "08:00"),
         ("America/Havana", "2026-12-15T12:00:00Z", "tue", "07:00"),
+        ("America/Havana", "2050-01-03T08:00:00Z", "mon", "03:00"),
+        ("America/Havana", "2050-07-04T08:00:00Z", "mon", "04:00"),
+        ("Cuba", "2027-01-01T12:00:00Z", "fri", "07:00"),
+        ("Cuba", "2050-07-04T08:00:00Z", "mon", "04:00"),
+        ("America/Bogota", "1992-05-02T05:00:00Z", "sat", "01:00"),
+        ("America/Bogota", "2026-11-14T12:00:00Z", "sat", "07:00"),
+        ("Asia/Tehran", "1979-05-25T20:30:00Z", "sat", "01:00"),
+        ("Iran", "1979-05-25T20:30:00Z", "sat", "01:00"),
+        ("Asia/Tehran", "2026-11-14T12:00:00Z", "sat", "15:30"),
     ];
     for (zone, now, day, time) in cases {
         let window = json!({ "days": [], "timezone": zone });
@@ -853,6 +896,37 @@ fn pull_request_zones_cover_offsets_and_future_tzif_rules() {
         pull_request_limits::window_refusal(Some(&berlin), inside).unwrap(),
         None
     );
+}
+
+#[test]
+fn pull_request_window_matches_canonical_and_alias_zones_at_the_boundary() {
+    let now = chrono::DateTime::parse_from_rfc3339("2026-11-14T12:00:00Z")
+        .unwrap()
+        .timestamp_millis() as f64;
+    for zone in ["America/Vancouver", "Canada/Pacific"] {
+        let window = json!({
+            "days": ["sat"],
+            "start": "04:00",
+            "end": "05:00",
+            "timezone": zone
+        });
+        assert_eq!(
+            pull_request_limits::window_refusal(Some(&window), now).unwrap(),
+            Some(format!(
+                "it is sat 05:00 {zone}, outside pullRequests.window."
+            ))
+        );
+        let open = json!({
+            "days": ["sat"],
+            "start": "05:00",
+            "end": "06:00",
+            "timezone": zone
+        });
+        assert_eq!(
+            pull_request_limits::window_refusal(Some(&open), now).unwrap(),
+            None
+        );
+    }
 }
 
 #[test]
@@ -961,4 +1035,85 @@ fn error_classification_maps_known_and_unknown_errors() {
     let classified = classify_error(&plain);
     assert_eq!(classified.code, "internal");
     assert_eq!(classified.kind, "internal");
+}
+
+#[test]
+fn mcp_limit_preserves_lone_surrogates_and_charges_their_json_escape() {
+    let clipped = mcp::limit::clip_text("😀x", 1.0);
+    assert_eq!(clipped.units()[0], 0xD83D);
+    assert_eq!(
+        mcp::limit::serialized_js(&JsValue::String(clipped)),
+        "\"\\ud83d …[truncated]\""
+    );
+    let document = JsValue::from_json(&json!({ "s": "😀x" }));
+    let high = mcp::limit::resolve_pointer_js(&document, "/s/0")
+        .unwrap()
+        .unwrap();
+    assert_eq!(mcp::limit::serialized_js(&high), "\"\\ud83d\"");
+    let low = mcp::limit::resolve_pointer_js(&document, "/s/1")
+        .unwrap()
+        .unwrap();
+    assert_eq!(mcp::limit::serialized_js(&low), "\"\\ude00\"");
+
+    let schema = json!({
+        "type": "object",
+        "properties": {
+            "status": { "type": "string" },
+            "replacement": { "type": "string" },
+            "note": { "type": "string" },
+            "findings": { "type": "array", "items": { "type": "string" } },
+            "sources": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+            "more": { "type": "object" }
+        }
+    });
+    let note = format!("{}😀{}", "a".repeat(36), "x".repeat(1000));
+    let mut answer = answer_js(json!({
+        "status": "no-data",
+        "replacement": "r".repeat(5700),
+        "note": note,
+        "sources": ["a"],
+        "findings": []
+    }));
+    mcp::limit::limit_tool_answer(&mut answer, &schema, "Run the CLI for the complete answer.")
+        .unwrap();
+    let output = mcp::limit::serialized_js(&JsValue::Object(answer));
+    assert!(output.contains("\\ud83d"));
+    assert!(output.contains("\"estimatedTokens\": 2013"));
+    assert_eq!(mcp::limit::estimate_tokens(&output), 2013.0);
+    assert!(mcp::limit::estimate_tokens(&output) > mcp::limit::MAX_TOOL_TOKENS);
+}
+
+#[test]
+fn json_nonfinite_representation_is_unforgeable() {
+    let literal = json!({ "\u{0}offing:non-finite": "Infinity" });
+    assert_eq!(offing_error::js_non_finite_text(&literal), None);
+    assert_eq!(
+        mcp::limit::serialized_compact_js(&JsValue::from_json(&literal)),
+        "{\"\\u0000offing:non-finite\":\"Infinity\"}"
+    );
+    let parsed =
+        offing_error::js_json_parse("{\"\\u0000offing:non-finite\":\"Infinity\"}").unwrap();
+    assert_eq!(offing_error::js_non_finite_text(&parsed), None);
+    assert_eq!(
+        mcp::limit::serialized_compact_js(&JsValue::from_json(&parsed)),
+        "{\"\\u0000offing:non-finite\":\"Infinity\"}"
+    );
+    let infinity = offing_error::js_json_parse("1e400").unwrap();
+    assert_eq!(
+        offing_error::js_non_finite_text(&infinity),
+        Some("Infinity")
+    );
+    assert_eq!(mcp::limit::serialized(&infinity), "null");
+    assert_eq!(
+        mcp::limit::serialized_compact_js(&JsValue::from_json(&infinity)),
+        "null"
+    );
+    let pair = offing_error::js_json_parse("{\"a\":1e400,\"b\":-1e400}").unwrap();
+    assert_eq!(offing_error::js_non_finite_text(&pair), None);
+    assert_eq!(
+        mcp::limit::serialized_compact_js(&JsValue::from_json(&pair)),
+        "{\"a\":null,\"b\":null}"
+    );
+    let values = offing_error::js_json_parse("{\"n\":1e400}").unwrap();
+    assert_eq!(i18n::t("n={n}", Some(&values)), "n=Infinity");
 }

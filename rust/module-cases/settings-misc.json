@@ -3907,7 +3907,10 @@
         "now": "2050-01-03T08:00:00Z"
       },
       "expected": {
-        "kind": "undefined"
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 02:00 America/Edmonton, outside pullRequests.window."
+        }
       }
     },
     {
@@ -3925,7 +3928,10 @@
         "now": "2050-07-04T08:00:00Z"
       },
       "expected": {
-        "kind": "undefined"
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 08:00 Africa/Casablanca, outside pullRequests.window."
+        }
       }
     },
     {
@@ -4366,6 +4372,425 @@
       },
       "expected": {
         "kind": "undefined"
+      }
+    },
+    {
+      "id": "json-nonfinite-marker-type",
+      "input": {
+        "op": "json",
+        "call": "typeof",
+        "text": "{\"\\u0000offing:non-finite\":\"Infinity\"}"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "object"
+      }
+    },
+    {
+      "id": "json-nonfinite-marker-serialized",
+      "input": {
+        "op": "json",
+        "call": "serialized",
+        "text": "{\"\\u0000offing:non-finite\":\"Infinity\"}"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "{\"\\u0000offing:non-finite\":\"Infinity\"}"
+      }
+    },
+    {
+      "id": "json-nonfinite-infinity-type",
+      "input": {
+        "op": "json",
+        "call": "typeof",
+        "text": "1e400"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "number"
+      }
+    },
+    {
+      "id": "json-nonfinite-infinity-serialized",
+      "input": {
+        "op": "json",
+        "call": "serialized",
+        "text": "{\"a\":1e400,\"b\":-1e400}"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "{\"a\":null,\"b\":null}"
+      }
+    },
+    {
+      "id": "json-nonfinite-infinity-number",
+      "input": {
+        "op": "json",
+        "call": "serialized",
+        "text": "1e400"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "null"
+      }
+    },
+    {
+      "id": "pointer-surrogate-high",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "s": "😀x"
+        },
+        "pointer": "/s/0",
+        "json": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": "\"\\ud83d\""
+      }
+    },
+    {
+      "id": "pointer-surrogate-low",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "s": "😀x"
+        },
+        "pointer": "/s/1",
+        "json": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": "\"\\ude00\""
+      }
+    },
+    {
+      "id": "pointer-surrogate-tail",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "s": "😀x"
+        },
+        "pointer": "/s/2",
+        "json": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": "\"x\""
+      }
+    },
+    {
+      "id": "pointer-surrogate-length",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "s": "😀x"
+        },
+        "pointer": "/s/length",
+        "json": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": "3"
+      }
+    },
+    {
+      "id": "pointer-surrogate-nested",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "a": [
+            "😀x"
+          ]
+        },
+        "pointer": "/a/0/1",
+        "json": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": "\"\\ude00\""
+      }
+    },
+    {
+      "id": "pull-window-2026-vancouver-boundary",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "sat"
+          ],
+          "start": "04:00",
+          "end": "05:00",
+          "timezone": "America/Vancouver"
+        },
+        "now": "2026-11-14T12:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is sat 05:00 America/Vancouver, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2026-canada-pacific-boundary",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "sat"
+          ],
+          "start": "04:00",
+          "end": "05:00",
+          "timezone": "Canada/Pacific"
+        },
+        "now": "2026-11-14T12:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is sat 05:00 Canada/Pacific, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2026-vancouver-open",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "sat"
+          ],
+          "start": "05:00",
+          "end": "06:00",
+          "timezone": "America/Vancouver"
+        },
+        "now": "2026-11-14T12:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-2026-canada-pacific-open",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "sat"
+          ],
+          "start": "05:00",
+          "end": "06:00",
+          "timezone": "Canada/Pacific"
+        },
+        "now": "2026-11-14T12:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-2050-yellowknife",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "America/Yellowknife"
+        },
+        "now": "2050-01-03T08:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 02:00 America/Yellowknife, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2050-canada-mountain",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "Canada/Mountain"
+        },
+        "now": "2050-07-04T08:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 02:00 Canada/Mountain, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2050-rainy-river",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "America/Rainy_River"
+        },
+        "now": "2050-07-04T08:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 03:00 America/Rainy_River, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2050-canada-central",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "Canada/Central"
+        },
+        "now": "2050-07-04T08:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 03:00 Canada/Central, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2050-vancouver",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "America/Vancouver"
+        },
+        "now": "2050-01-03T08:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 01:00 America/Vancouver, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2050-canada-pacific",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "Canada/Pacific"
+        },
+        "now": "2050-07-04T08:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 01:00 Canada/Pacific, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2027-cuba",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "Cuba"
+        },
+        "now": "2027-01-01T12:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is fri 07:00 Cuba, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2050-cuba",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "Cuba"
+        },
+        "now": "2050-07-04T08:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 04:00 Cuba, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2050-havana",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "America/Havana"
+        },
+        "now": "2050-01-03T08:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 03:00 America/Havana, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-1992-bogota",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "America/Bogota"
+        },
+        "now": "1992-05-02T05:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is sat 01:00 America/Bogota, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-1979-tehran",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "Asia/Tehran"
+        },
+        "now": "1979-05-25T20:30:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is sat 01:00 Asia/Tehran, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-1979-iran",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "Iran"
+        },
+        "now": "1979-05-25T20:30:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is sat 01:00 Iran, outside pullRequests.window."
+        }
       }
     }
   ]

@@ -167,5 +167,25 @@
   { "id": "config-matches-unicode-question", "input": { "op": "matchesIgnore", "patterns": ["a?b"], "path": "a😀b" } },
   { "id": "config-matches-unicode-two", "input": { "op": "matchesIgnore", "patterns": ["a??b"], "path": "a😀b" } },
   { "id": "config-matches-newline-star", "input": { "op": "matchesIgnore", "patterns": ["a*b"], "path": "a\nb" } },
-  { "id": "config-matches-globstar-newline", "input": { "op": "matchesIgnore", "patterns": ["**"], "path": "a\nb" } }
+  { "id": "config-matches-globstar-newline", "input": { "op": "matchesIgnore", "patterns": ["**"], "path": "a\nb" } },
+  {
+    "id": "config-nonfinite-marker-object",
+    "input": {
+      "op": "validateConfig",
+      "raw": {
+        "\u0000offing:non-finite": "Infinity"
+      }
+    }
+  },
+  {
+    "id": "config-nonfinite-marker-failon",
+    "input": {
+      "op": "validateConfig",
+      "raw": {
+        "failOn": {
+          "\u0000offing:non-finite": "Infinity"
+        }
+      }
+    }
+  }
 ]

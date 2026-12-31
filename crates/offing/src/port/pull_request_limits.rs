@@ -36,8 +36,10 @@ fn end_time_pattern() -> &'static Regex {
     PATTERN.get_or_init(|| Regex::new(r"^(?:(?:[01][0-9]|2[0-3]):[0-5][0-9]|24:00)$").unwrap())
 }
 
-// Bundled TZif snapshot (2026f-rearguard) so validation and offsets do not depend on host
-// zoneinfo files. Baseline Node ICU 2026a rules for changed zones are applied in zone_offset.
+// Bundled IANA tzdata 2026e (the release bundled by the Node 24.24.0 / ICU 78.3 oracle), compiled
+// with `zic -d out africa antarctica asia australasia europe northamerica southamerica etcetera
+// factory backward`, excluding Factory, packed as OFFZ entries and gzip-compressed. This avoids
+// host zoneinfo dependence and matches the Node 24 oracle without per-zone overrides.
 const TZDATA_GZ: &[u8] = include_bytes!("tzdata.bin.gz");
 
 struct EmbeddedZones {
@@ -559,171 +561,7 @@ fn fixed_zone_offset(zone: &str) -> Option<i64> {
     Some(sign as i64 * (i64::from(hours) * 3600 + i64::from(minutes) * 60))
 }
 
-// The baseline TypeScript runs on Node's bundled ICU tzdata. These zones changed in later system
-// tzdata releases, so keep their post-2025 rules pinned to the recorded Node 78.2 (2026a) behavior.
-const BASELINE_TZDATA_START: i64 = 1_767_225_600;
-const MOROCCO_BASELINE_OFFSETS: [(i64, i64); 128] = [
-    (1771120800, 0),
-    (1774144800, 3600),
-    (1801965600, 0),
-    (1804989600, 3600),
-    (1832205600, 0),
-    (1835834400, 3600),
-    (1863050400, 0),
-    (1866074400, 3600),
-    (1893290400, 0),
-    (1896919200, 3600),
-    (1924135200, 0),
-    (1927159200, 3600),
-    (1954980000, 0),
-    (1958004000, 3600),
-    (1985220000, 0),
-    (1988848800, 3600),
-    (2016064800, 0),
-    (2019088800, 3600),
-    (2046304800, 0),
-    (2049933600, 3600),
-    (2077149600, 0),
-    (2080778400, 3600),
-    (2107994400, 0),
-    (2111018400, 3600),
-    (2138234400, 0),
-    (2141863200, 3600),
-    (2169079200, 0),
-    (2172103200, 3600),
-    (2199924000, 0),
-    (2202948000, 3600),
-    (2230164000, 0),
-    (2233792800, 3600),
-    (2261008800, 0),
-    (2264032800, 3600),
-    (2291248800, 0),
-    (2294877600, 3600),
-    (2322093600, 0),
-    (2325722400, 3600),
-    (2352938400, 0),
-    (2355962400, 3600),
-    (2383178400, 0),
-    (2386807200, 3600),
-    (2414023200, 0),
-    (2417047200, 3600),
-    (2444868000, 0),
-    (2447892000, 3600),
-    (2475108000, 0),
-    (2478736800, 3600),
-    (2505952800, 0),
-    (2508976800, 3600),
-    (2536192800, 0),
-    (2539821600, 3600),
-    (2567037600, 0),
-    (2570666400, 3600),
-    (2597882400, 0),
-    (2600906400, 3600),
-    (2628122400, 0),
-    (2631751200, 3600),
-    (2658967200, 0),
-    (2661991200, 3600),
-    (2689812000, 0),
-    (2692836000, 3600),
-    (2720052000, 0),
-    (2723680800, 3600),
-    (2750896800, 0),
-    (2753920800, 3600),
-    (2781136800, 0),
-    (2784765600, 3600),
-    (2811981600, 0),
-    (2815610400, 3600),
-    (2842826400, 0),
-    (2845850400, 3600),
-    (2873066400, 0),
-    (2876695200, 3600),
-    (2903911200, 0),
-    (2906935200, 3600),
-    (2934756000, 0),
-    (2937780000, 3600),
-    (2964996000, 0),
-    (2968624800, 3600),
-    (2995840800, 0),
-    (2998864800, 3600),
-    (3026080800, 0),
-    (3029709600, 3600),
-    (3056925600, 0),
-    (3060554400, 3600),
-    (3087770400, 0),
-    (3090794400, 3600),
-    (3118010400, 0),
-    (3121639200, 3600),
-    (3148855200, 0),
-    (3151879200, 3600),
-    (3179700000, 0),
-    (3182724000, 3600),
-    (3209940000, 0),
-    (3213568800, 3600),
-    (3240784800, 0),
-    (3243808800, 3600),
-    (3271024800, 0),
-    (3274653600, 3600),
-    (3301869600, 0),
-    (3305498400, 3600),
-    (3332714400, 0),
-    (3335738400, 3600),
-    (3362954400, 0),
-    (3366583200, 3600),
-    (3393799200, 0),
-    (3396823200, 3600),
-    (3424644000, 0),
-    (3427668000, 3600),
-    (3454884000, 0),
-    (3458512800, 3600),
-    (3485728800, 0),
-    (3488752800, 3600),
-    (3515968800, 0),
-    (3519597600, 3600),
-    (3546813600, 0),
-    (3549837600, 3600),
-    (3577658400, 0),
-    (3580682400, 3600),
-    (3607898400, 0),
-    (3611527200, 3600),
-    (3638743200, 0),
-    (3641767200, 3600),
-    (3669588000, 0),
-    (3672612000, 3600),
-    (3699828000, 0),
-    (3703456800, 3600),
-];
-
-fn baseline_override_offset(zone: &str, epoch_seconds: i64) -> Option<i64> {
-    if epoch_seconds < BASELINE_TZDATA_START {
-        return None;
-    }
-    let lower = zone.to_lowercase();
-    if matches!(lower.as_str(), "africa/casablanca" | "africa/el_aaiun") {
-        let mut offset = 3600;
-        for (at, value) in MOROCCO_BASELINE_OFFSETS {
-            if at <= epoch_seconds {
-                offset = value;
-            } else {
-                break;
-            }
-        }
-        return Some(offset);
-    }
-    let posix = match lower.as_str() {
-        "america/edmonton" | "america/inuvik" => "MST7MDT,M3.2.0,M11.1.0",
-        "america/vancouver" => "PST8PDT,M3.2.0,M11.1.0",
-        "america/winnipeg" => "CST6CDT,M3.2.0,M11.1.0",
-        "america/havana" => "CST5CDT,M3.2.0/0,M11.1.0/1",
-        _ => return None,
-    };
-    let parsed = parse_posix_zone(posix)?;
-    posix_offset(&parsed, epoch_seconds)
-}
-
 fn zone_offset(zone: &str, epoch_seconds: i64) -> Option<i64> {
-    if let Some(offset) = baseline_override_offset(zone, epoch_seconds) {
-        return Some(offset);
-    }
     if let Some(offset) = fixed_zone_offset(zone) {
         return Some(offset);
     }
