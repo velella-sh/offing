@@ -3,11 +3,13 @@
 //! The TypeScript function wraps a JavaScript `plan(result, refuse)` callback. That callback cannot
 //! be carried through the JSON boundary, so this port stores each definition under an explicit
 //! handle returned by `define_codemod`; `define_codemod_plan_with_refuse` accepts a Rust callback
-//! for `refuse`, and a definition's `plan` is a JSON descriptor (an array of patches or the
-//! `useFilteredResult` marker) until the Rust codemod packages supply real plan functions.
+//! for `refuse`, and a definition's `plan` is a JSON descriptor (an array of patches or
+//! `{"useFilteredResult": true}`) until the Rust codemod packages supply real plan functions.
 
-use std::cell::{Cell, RefCell};
+use std::cell::RefCell;
 use std::collections::HashMap;
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{LazyLock, Mutex};
 
 use serde_json::{Map, Value};
 
@@ -30,10 +32,12 @@ struct Definition {
     plan: Option<Value>,
 }
 
+static DEFINITIONS: LazyLock<Mutex<HashMap<u64, Definition>>> =
+    LazyLock::new(|| Mutex::new(HashMap::new()));
+static NEXT_HANDLE: AtomicU64 = AtomicU64::new(1);
+static LAST_HANDLE: AtomicU64 = AtomicU64::new(0);
+
 thread_local! {
-    static DEFINITIONS: RefCell<HashMap<u64, Definition>> = RefCell::new(HashMap::new());
-    static NEXT_HANDLE: Cell<u64> = const { Cell::new(1) };
-    static LAST_HANDLE: Cell<Option<u64>> = const { Cell::new(None) };
     static LAST_REFUSALS: RefCell<Vec<Value>> = const { RefCell::new(Vec::new()) };
 }
 
@@ -42,42 +46,63 @@ const DEFAULT_REFUSAL: &str = "The rule no longer names the replacement this cod
 fn parse_definition(value: &Value) -> CoreResult<Definition> {
     if value.is_null() {
         return Err(JsError::type_error(
-            "Cannot read properties of null (reading 'id')",
+            "Cannot read properties of null (reading 'rules')",
         ));
     }
-    let id = value
+    let Some(object) = value.as_object() else {
+        return Err(JsError::type_error(
+            "Cannot read properties of undefined (reading 'map')",
+        ));
+    };
+    let items = match object.get("rules") {
+        None => {
+            return Err(JsError::type_error(
+                "Cannot read properties of undefined (reading 'map')",
+            ));
+        }
+        Some(Value::Null) => {
+            return Err(JsError::type_error(
+                "Cannot read properties of null (reading 'map')",
+            ));
+        }
+        Some(Value::Array(items)) => items,
+        Some(_) => {
+            return Err(JsError::type_error(
+                "definition.rules.map is not a function",
+            ));
+        }
+    };
+    let id = object
         .get("id")
         .and_then(Value::as_str)
         .unwrap_or("")
         .to_owned();
     let mut rules = Vec::new();
-    if let Some(items) = value.get("rules").and_then(Value::as_array) {
-        for item in items {
-            match item {
-                Value::String(text) => rules.push(Rule {
-                    id: text.clone(),
-                    detector: None,
-                    replacement: None,
-                    reason: None,
-                }),
-                Value::Object(map) => {
-                    let id = map
-                        .get("id")
-                        .and_then(Value::as_str)
-                        .unwrap_or("")
-                        .to_owned();
-                    rules.push(Rule {
-                        id,
-                        detector: map.get("detector").cloned(),
-                        replacement: map.get("replacement").cloned(),
-                        reason: map.get("reason").cloned(),
-                    });
-                }
-                _ => {}
+    for item in items {
+        match item {
+            Value::String(text) => rules.push(Rule {
+                id: text.clone(),
+                detector: None,
+                replacement: None,
+                reason: None,
+            }),
+            Value::Object(map) => {
+                let id = map
+                    .get("id")
+                    .and_then(Value::as_str)
+                    .unwrap_or("")
+                    .to_owned();
+                rules.push(Rule {
+                    id,
+                    detector: map.get("detector").cloned(),
+                    replacement: map.get("replacement").cloned(),
+                    reason: map.get("reason").cloned(),
+                });
             }
+            _ => {}
         }
     }
-    let automates = match value.get("automates") {
+    let automates = match object.get("automates") {
         Some(Value::Array(items)) => Some(
             items
                 .iter()
@@ -90,10 +115,9 @@ fn parse_definition(value: &Value) -> CoreResult<Definition> {
         id,
         rules,
         automates,
-        plan: value.get("plan").cloned(),
+        plan: object.get("plan").cloned(),
     })
 }
-
 fn rule_matches_fields(rule: &Rule, rule_id: Option<&str>, detector: Option<&str>) -> bool {
     if let Some(required) = &rule.detector {
         let Some(required) = required.as_str() else {
@@ -135,16 +159,13 @@ pub fn matches(finding: &Finding, rule: &Value) -> CoreResult<bool> {
 // descriptors and the Rust closure entry points run plans; the codemod packages supply real plans.
 pub fn define_codemod(definition: &Value) -> CoreResult<Value> {
     let parsed = parse_definition(definition)?;
-    let handle = NEXT_HANDLE.with(|counter| {
-        let value = counter.get();
-        counter.set(value + 1);
-        value
-    });
+    let handle = NEXT_HANDLE.fetch_add(1, Ordering::Relaxed);
     let id = parsed.id.clone();
-    DEFINITIONS.with(|map| {
-        map.borrow_mut().insert(handle, parsed);
-    });
-    LAST_HANDLE.with(|cell| cell.set(Some(handle)));
+    DEFINITIONS
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+        .insert(handle, parsed);
+    LAST_HANDLE.store(handle, Ordering::Relaxed);
     Ok(Value::Object(Map::from_iter([
         ("id".into(), Value::String(id)),
         ("handle".into(), Value::from(handle)),
@@ -161,9 +182,15 @@ fn handle_of(fixer: &Value) -> Option<u64> {
 fn definition_for(fixer: Option<&Value>) -> Option<Definition> {
     let handle = match fixer {
         Some(value) if !value.is_null() => handle_of(value)?,
-        _ => LAST_HANDLE.with(Cell::get)?,
+        _ => {
+            let handle = LAST_HANDLE.load(Ordering::Relaxed);
+            if handle == 0 {
+                return None;
+            }
+            handle
+        }
     };
-    DEFINITIONS.with(|map| map.borrow().get(&handle).cloned())
+    DEFINITIONS.lock().ok()?.get(&handle).cloned()
 }
 
 /// ```typescript
@@ -195,12 +222,30 @@ fn filtered_plan_result(
     definition: &Definition,
     result: &Value,
     mut refuse: impl FnMut(&Value, &str),
-) -> Value {
-    let findings = result
-        .get("findings")
-        .and_then(Value::as_array)
-        .cloned()
-        .unwrap_or_default();
+) -> CoreResult<Value> {
+    if result.is_null() {
+        return Err(JsError::type_error(
+            "Cannot read properties of null (reading 'findings')",
+        ));
+    }
+    let findings = match result.get("findings") {
+        None => {
+            return Err(JsError::type_error(
+                "Cannot read properties of undefined (reading 'filter')",
+            ));
+        }
+        Some(Value::Null) => {
+            return Err(JsError::type_error(
+                "Cannot read properties of null (reading 'filter')",
+            ));
+        }
+        Some(Value::Array(items)) => items.clone(),
+        Some(_) => {
+            return Err(JsError::type_error(
+                "result.findings.filter is not a function",
+            ));
+        }
+    };
     let mut kept = Vec::new();
     for finding in findings {
         let rule_id = finding.get("ruleId").and_then(Value::as_str);
@@ -227,13 +272,13 @@ fn filtered_plan_result(
             refuse(&finding, reason);
         }
     }
-    match result.clone() {
+    Ok(match result.clone() {
         Value::Object(mut map) => {
             map.insert("findings".into(), Value::Array(kept));
             Value::Object(map)
         }
         _ => Value::Object(Map::from_iter([("findings".into(), Value::Array(kept))])),
-    }
+    })
 }
 
 fn run_plan(
@@ -241,16 +286,13 @@ fn run_plan(
     result: &Value,
     refuse: &mut dyn FnMut(&Value, &str),
 ) -> CoreResult<Value> {
-    let filtered = filtered_plan_result(definition, result, refuse);
+    let filtered = filtered_plan_result(definition, result, refuse)?;
     match &definition.plan {
         Some(Value::Array(patches)) => Ok(Value::Array(patches.clone())),
         Some(Value::Object(object))
             if object.get("useFilteredResult").and_then(Value::as_bool) == Some(true) =>
         {
             Ok(filtered)
-        }
-        Some(Value::Object(object)) if object.get("plan").is_some() && object.len() == 1 => {
-            Ok(object.get("plan").cloned().unwrap_or(Value::Null))
         }
         _ => Err(JsError::type_error("definition.plan is not a function")),
     }
@@ -349,6 +391,49 @@ mod tests {
         assert_eq!(
             refusals[0]["reason"],
             "The rule no longer names the replacement this codemod expects."
+        );
+    }
+
+    #[test]
+    fn reports_baseline_shape_errors_and_survives_moving_threads() {
+        assert_eq!(
+            define_codemod(&Value::Null).unwrap_err().message,
+            "Cannot read properties of null (reading 'rules')"
+        );
+        assert_eq!(
+            define_codemod(&json!({"id": "x"})).unwrap_err().message,
+            "Cannot read properties of undefined (reading 'map')"
+        );
+        assert_eq!(
+            define_codemod(&json!({"id": "x", "rules": 3}))
+                .unwrap_err()
+                .message,
+            "definition.rules.map is not a function"
+        );
+        let fixer = define_codemod(&json!({
+            "id": "threaded",
+            "rules": ["npm.x"],
+            "plan": {"useFilteredResult": true}
+        }))
+        .unwrap();
+        let handle = fixer.clone();
+        let covered = std::thread::spawn(move || {
+            define_codemod_covers_for(&handle, &json!({"ruleId": "npm.x"})).unwrap()
+        })
+        .join()
+        .unwrap();
+        assert_eq!(covered, Value::Bool(true));
+        let error = define_codemod_plan_for(&fixer, &json!({}), &Value::Null).unwrap_err();
+        assert_eq!(
+            error.message,
+            "Cannot read properties of undefined (reading 'filter')"
+        );
+        assert_eq!(
+            define_codemod(&json!({"id": "x", "rules": ["npm.x"]}))
+                .and_then(|handle| define_codemod_plan_for(&handle, &Value::Null, &Value::Null))
+                .unwrap_err()
+                .message,
+            "Cannot read properties of null (reading 'findings')"
         );
     }
 

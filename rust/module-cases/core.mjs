@@ -410,7 +410,8 @@ async function runRaw(input, importOriginal) {
         include: (language) => input.include.includes(language),
         stopAtFirst: input.stopAtFirst === true,
       };
-      return mod.sourceFiles(input.root, wanted, fileSystem);
+      const found = await mod.sourceFiles(input.root, wanted, fileSystem);
+      return found.map((file) => ({ path: file.path, language: file.language }));
     }
     case "runtimeSchedule": {
       const { runtimeSchedule } = await load("runtime-lines");

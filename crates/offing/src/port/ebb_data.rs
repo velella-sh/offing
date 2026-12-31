@@ -186,22 +186,19 @@ pub fn load_data_file(path: &str) -> CoreResult<Value> {
     }
     validate_registry_v2(&value).map_err(|error| JsError::error(error.message))?;
     let mut result = value;
-    let mut changed = false;
     if let Some(rules) = result.get_mut("rules").and_then(Value::as_array_mut) {
         for rule in rules {
             let Some(purl) = rule.get("purl").and_then(Value::as_str).map(str::to_owned) else {
                 continue;
             };
             let identity = detector_identity(&purl)?;
-            if identity != purl {
-                if let Some(object) = rule.as_object_mut() {
-                    object.insert("purl".to_owned(), Value::String(identity));
-                }
-                changed = true;
+            if identity != purl
+                && let Some(object) = rule.as_object_mut()
+            {
+                object.insert("purl".to_owned(), Value::String(identity));
             }
         }
     }
-    let _ = changed;
     Ok(result)
 }
 

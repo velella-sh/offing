@@ -1,5 +1,6 @@
 //! Port of `src/source-files.ts`.
 
+use std::cell::RefCell;
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 
@@ -251,7 +252,26 @@ fn entries_with_fs(
 }
 
 pub(crate) struct MemoryFileSystem {
-    files: IndexMap<String, String>,
+    files: RefCell<IndexMap<String, String>>,
+}
+
+fn normalize_memory_path(path: &str) -> String {
+    let mut normalized = path.replace('\\', "/");
+    if normalized.len() >= 2 {
+        let bytes = normalized.as_bytes();
+        if bytes[0].is_ascii_alphabetic() && bytes[1] == b':' {
+            normalized = normalized[2..].to_owned();
+        }
+    }
+    if normalized.len() > 1 {
+        let trimmed = normalized.trim_end_matches('/');
+        normalized = if trimmed.is_empty() {
+            "/".to_owned()
+        } else {
+            trimmed.to_owned()
+        };
+    }
+    normalized
 }
 
 impl MemoryFileSystem {
@@ -266,24 +286,37 @@ impl MemoryFileSystem {
         let mut files = IndexMap::new();
         for (key, item) in map {
             let text = item.as_str()?;
-            files.insert(key.clone(), text.to_owned());
+            files.insert(normalize_memory_path(key), text.to_owned());
         }
-        Some(Self { files })
+        Some(Self {
+            files: RefCell::new(files),
+        })
+    }
+
+    fn lookup(&self, path: &str) -> Option<String> {
+        let key = normalize_memory_path(path);
+        self.files.borrow().get(&key).cloned()
     }
 }
 
 impl ScanFileSystem for MemoryFileSystem {
     fn read_directory(&self, path: &str) -> std::io::Result<Vec<DirectoryEntry>> {
-        let prefix = if path.ends_with('/') {
-            path.to_owned()
+        let directory = normalize_memory_path(path);
+        let prefix = if directory == "/" {
+            "/".to_owned()
+        } else if directory.is_empty() {
+            String::new()
         } else {
-            format!("{path}/")
+            format!("{directory}/")
         };
         let mut children: IndexMap<String, bool> = IndexMap::new();
-        for file in self.files.keys() {
+        for file in self.files.borrow().keys() {
             let Some(rest) = file.strip_prefix(&prefix) else {
                 continue;
             };
+            if rest.is_empty() {
+                continue;
+            }
             match rest.split_once('/') {
                 Some((name, _)) => {
                     children.entry(name.to_owned()).or_insert(true);
@@ -304,51 +337,56 @@ impl ScanFileSystem for MemoryFileSystem {
     }
 
     fn read_bytes(&self, path: &str) -> std::io::Result<Vec<u8>> {
-        self.files
-            .get(path)
-            .map(|text| text.as_bytes().to_vec())
+        self.lookup(path)
+            .map(|text| text.into_bytes())
             .ok_or_else(|| std::io::Error::from(std::io::ErrorKind::NotFound))
     }
 
     fn read_text(&self, path: &str) -> std::io::Result<String> {
-        Ok(self.files.get(path).cloned().unwrap_or_default())
+        self.lookup(path)
+            .ok_or_else(|| std::io::Error::from(std::io::ErrorKind::NotFound))
     }
 
     fn size(&self, path: &str) -> std::io::Result<u64> {
-        Ok(self.files.get(path).map_or(0, |text| text.len() as u64))
+        self.lookup(path)
+            .map(|text| text.len() as u64)
+            .ok_or_else(|| std::io::Error::from(std::io::ErrorKind::NotFound))
     }
 
     fn stat(&self, path: &str) -> std::io::Result<FileStat> {
-        Ok(FileStat {
-            size: self.files.get(path).map_or(0, |text| text.len() as u64),
-            mtime_ms: 0.0,
-        })
+        self.lookup(path)
+            .map(|text| FileStat {
+                size: text.len() as u64,
+                mtime_ms: 0.0,
+            })
+            .ok_or_else(|| std::io::Error::from(std::io::ErrorKind::NotFound))
     }
 
     fn exists(&self, path: &str) -> std::io::Result<bool> {
-        Ok(self.files.contains_key(path))
+        Ok(self
+            .files
+            .borrow()
+            .contains_key(&normalize_memory_path(path)))
     }
 
     fn real_path(&self, path: &str) -> std::io::Result<String> {
         Ok(path.to_owned())
     }
 
-    fn write_text(&self, _path: &str, _content: &str) -> std::io::Result<()> {
-        Err(std::io::Error::new(
-            std::io::ErrorKind::Unsupported,
-            "not supported by the in-memory file system",
-        ))
+    fn write_text(&self, path: &str, content: &str) -> std::io::Result<()> {
+        self.files
+            .borrow_mut()
+            .insert(normalize_memory_path(path), content.to_owned());
+        Ok(())
     }
 
-    fn write_text_atomically(&self, _path: &str, _content: &str) -> std::io::Result<()> {
-        self.write_text(_path, _content)
+    fn write_text_atomically(&self, path: &str, content: &str) -> std::io::Result<()> {
+        self.write_text(path, content)
     }
 
-    fn copy(&self, _from: &str, _to: &str) -> std::io::Result<()> {
-        Err(std::io::Error::new(
-            std::io::ErrorKind::Unsupported,
-            "not supported by the in-memory file system",
-        ))
+    fn copy(&self, from: &str, to: &str) -> std::io::Result<()> {
+        let content = self.read_text(from)?;
+        self.write_text(to, &content)
     }
 
     fn make_temporary_directory(&self, _prefix: &str) -> std::io::Result<String> {
@@ -358,14 +396,22 @@ impl ScanFileSystem for MemoryFileSystem {
         ))
     }
 
-    fn remove(&self, _path: &str) -> std::io::Result<()> {
-        Err(std::io::Error::new(
-            std::io::ErrorKind::Unsupported,
-            "not supported by the in-memory file system",
-        ))
+    fn remove(&self, path: &str) -> std::io::Result<()> {
+        let key = normalize_memory_path(path);
+        let mut files = self.files.borrow_mut();
+        files.shift_remove(&key);
+        let prefix = format!("{key}/");
+        let nested: Vec<String> = files
+            .keys()
+            .filter(|candidate| candidate.starts_with(&prefix))
+            .cloned()
+            .collect();
+        for candidate in nested {
+            files.shift_remove(&candidate);
+        }
+        Ok(())
     }
 }
-
 fn with_file_system<T>(
     file_system: Option<&Value>,
     run: impl FnOnce(&dyn ScanFileSystem) -> CoreResult<T>,
@@ -439,5 +485,18 @@ mod tests {
         assert_eq!(found.len(), 1);
         assert_eq!(found[0]["path"], "src/a.py");
         assert_eq!(found[0]["language"], "python");
+        let memory = MemoryFileSystem::from_value(&fs).unwrap();
+        assert_eq!(
+            memory.read_text("C:\\repo\\src\\a.py").unwrap(),
+            "import x\n"
+        );
+        assert_eq!(
+            memory.read_text("/repo/missing.py").unwrap_err().kind(),
+            std::io::ErrorKind::NotFound
+        );
+        memory.write_text("/repo/src/b.py", "b").unwrap();
+        assert_eq!(memory.read_text("/repo/src/b.py").unwrap(), "b");
+        memory.remove("/repo/src").unwrap();
+        assert!(!memory.exists("/repo/src/b.py").unwrap());
     }
 }

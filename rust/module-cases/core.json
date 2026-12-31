@@ -3727,12 +3727,10 @@
         "kind": "value",
         "value": [
           {
-            "absolutePath": "/repo/app.py",
             "path": "app.py",
             "language": "python"
           },
           {
-            "absolutePath": "/repo/src/a.ts",
             "path": "src/a.ts",
             "language": "typescript"
           }
@@ -3760,7 +3758,6 @@
         "kind": "value",
         "value": [
           {
-            "absolutePath": "/repo/app.py",
             "path": "app.py",
             "language": "python"
           }

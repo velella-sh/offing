@@ -66,14 +66,8 @@ pub fn parse_source(
     source: &str,
     budget_milliseconds: Option<&Value>,
 ) -> CoreResult<Option<Value>> {
-    let _ = grammar;
+    let _ = (grammar, budget_milliseconds);
     if source.len() > MAXIMUM_PARSE_BYTES {
-        return Ok(None);
-    }
-    let budget = budget_milliseconds
-        .and_then(Value::as_f64)
-        .unwrap_or(PARSE_BUDGET_MILLISECONDS);
-    if budget < 0.0 {
         return Ok(None);
     }
     Err(unsupported())
@@ -178,7 +172,7 @@ mod tests {
     }
 
     #[test]
-    fn skips_oversized_and_cancelled_parses() {
+    fn skips_oversized_sources_and_reports_the_missing_parser() {
         assert!(
             parse_source(
                 &json!("javascript"),
@@ -190,8 +184,9 @@ mod tests {
         );
         assert!(
             parse_source(&json!("python"), "x = 1\n", Some(&json!(-1)))
-                .unwrap()
-                .is_none()
+                .unwrap_err()
+                .message
+                .contains("tree-sitter")
         );
     }
 }

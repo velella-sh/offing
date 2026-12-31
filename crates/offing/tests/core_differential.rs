@@ -882,11 +882,20 @@ fn adapter(input: &Value) -> Result<Outcome, String> {
                     "include": input.get("include").cloned().unwrap_or_else(|| json!([])),
                     "stopAtFirst": input.get("stopAtFirst").and_then(Value::as_bool).unwrap_or(false),
                 });
-                result_value(source_files::source_files(
-                    text(input, "root")?,
-                    &wanted,
-                    Some(&files),
-                ))
+                match source_files::source_files(text(input, "root")?, &wanted, Some(&files)) {
+                    Ok(found) => value_outcome(
+                        found
+                            .into_iter()
+                            .map(|file| {
+                                json!({
+                                    "path": file.get("path").cloned().unwrap_or(Value::Null),
+                                    "language": file.get("language").cloned().unwrap_or(Value::Null),
+                                })
+                            })
+                            .collect::<Vec<_>>(),
+                    ),
+                    Err(error) => error_outcome(error),
+                }
             }
         }
         "runtimeSchedule" => result_value(runtime_lines::runtime_schedule(

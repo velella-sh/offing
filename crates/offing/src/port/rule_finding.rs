@@ -129,6 +129,7 @@ pub fn compare_by_location(left: &Value, right: &Value) -> CoreResult<f64> {
 }
 
 /// Sorts findings by location, then id.
+// shortcut: locale_compare in velella_ebb orders ASCII only, not full ICU collation; revisit if non-ASCII ids need exact baseline order.
 pub fn sort_findings(findings: &mut [DetectorFinding]) -> CoreResult<()> {
     findings.sort_by(|left, right| {
         left.location
