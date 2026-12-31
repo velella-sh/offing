@@ -2098,5 +2098,389 @@
       },
       "pointer": "/"
     }
+  },
+  {
+    "id": "action-key-list-string",
+    "input": {
+      "op": "configAction",
+      "value": {
+        "fix-pr-labels": "bug",
+        "agent-authors": "bot,human"
+      }
+    }
+  },
+  {
+    "id": "autopilot-direct-undefined",
+    "input": {
+      "op": "autopilotConfig"
+    }
+  },
+  {
+    "id": "secrets-nonascii-boundaries",
+    "input": {
+      "op": "secrets",
+      "call": "childEnvironments",
+      "source": {},
+      "driver": "replay",
+      "secretEnv": [],
+      "probes": [
+        "éAKIAIOSFODNN7EXAMPLE",
+        "AKIAIOSFODNN7EXAMPLEé",
+        "éghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "éAIzaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "éxoxb-aaaaaaaaaaaa",
+        "ordinary"
+      ]
+    }
+  },
+  {
+    "id": "pull-window-offset-0530",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": "09:00",
+        "end": "17:00",
+        "timezone": "+0530"
+      },
+      "now": "2026-07-06T04:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-offset-05",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": "09:00",
+        "end": "17:00",
+        "timezone": "+05"
+      },
+      "now": "2026-07-06T04:30:00Z"
+    }
+  },
+  {
+    "id": "pull-window-offset-minus",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": "09:00",
+        "end": "17:00",
+        "timezone": "−05:30"
+      },
+      "now": "2026-07-06T15:00:00Z"
+    }
+  },
+  {
+    "id": "parse-pull-offset-0530",
+    "input": {
+      "op": "parsePullRequests",
+      "value": {
+        "window": {
+          "timezone": "+0530"
+        }
+      }
+    }
+  },
+  {
+    "id": "parse-pull-offset-05",
+    "input": {
+      "op": "parsePullRequests",
+      "value": {
+        "window": {
+          "timezone": "+05"
+        }
+      }
+    }
+  },
+  {
+    "id": "parse-pull-offset-unicode",
+    "input": {
+      "op": "parsePullRequests",
+      "value": {
+        "window": {
+          "timezone": "−05:30"
+        }
+      }
+    }
+  },
+  {
+    "id": "pull-window-2050-berlin",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": "09:30",
+        "end": "17:00",
+        "timezone": "Europe/Berlin"
+      },
+      "now": "2050-07-04T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-berlin-winter",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": "09:30",
+        "end": "17:00",
+        "timezone": "Europe/Berlin"
+      },
+      "now": "2050-01-03T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-sydney",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "sat"
+        ],
+        "start": "22:00",
+        "end": "23:30",
+        "timezone": "Australia/Sydney"
+      },
+      "now": "2050-01-01T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-newyork",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": "04:00",
+        "end": "05:00",
+        "timezone": "America/New_York"
+      },
+      "now": "2050-07-04T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-chatham",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": "00:45",
+        "end": "01:00",
+        "timezone": "Pacific/Chatham"
+      },
+      "now": "2050-07-03T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2100-utc",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "fri"
+        ],
+        "start": "00:00",
+        "end": "00:01",
+        "timezone": "UTC"
+      },
+      "now": "2100-01-01T00:00:00Z"
+    }
+  },
+  {
+    "id": "resolve-pointer-array-leading-zero",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "a": [
+          10,
+          20
+        ]
+      },
+      "pointer": "/a/01"
+    }
+  },
+  {
+    "id": "resolve-pointer-array-plus",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "a": [
+          10,
+          20
+        ]
+      },
+      "pointer": "/a/+1"
+    }
+  },
+  {
+    "id": "resolve-pointer-array-decimal",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "a": [
+          10,
+          20
+        ]
+      },
+      "pointer": "/a/1.0"
+    }
+  },
+  {
+    "id": "resolve-pointer-array-length",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "a": [
+          10,
+          20
+        ]
+      },
+      "pointer": "/a/length"
+    }
+  },
+  {
+    "id": "resolve-pointer-string-index",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "s": "abc"
+      },
+      "pointer": "/s/1"
+    }
+  },
+  {
+    "id": "resolve-pointer-string-length",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "s": "abc"
+      },
+      "pointer": "/s/length"
+    }
+  },
+  {
+    "id": "resolve-pointer-malformed-percent",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "x": 1
+      },
+      "pointer": "/x%ZZ"
+    }
+  },
+  {
+    "id": "resolve-pointer-malformed-unicode",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "x": 1
+      },
+      "pointer": "/%aé"
+    }
+  },
+  {
+    "id": "resolve-pointer-malformed-utf8",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "x": 1
+      },
+      "pointer": "/%E0%A4"
+    }
+  },
+  {
+    "id": "why-red-empty-declared",
+    "input": {
+      "op": "whyRed",
+      "call": "whyRedText",
+      "causes": [
+        {
+          "subject": "actions/upload-artifact v3",
+          "evidence": {
+            "file": "run.log",
+            "position": "line 1",
+            "text": "x"
+          },
+          "declaredAt": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "pull-window-2050-edmonton",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": "01:00",
+        "end": "02:00",
+        "timezone": "America/Edmonton"
+      },
+      "now": "2050-01-03T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-casablanca",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": "09:00",
+        "end": "10:00",
+        "timezone": "Africa/Casablanca"
+      },
+      "now": "2050-07-04T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-casablanca-ramadan",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": "09:00",
+        "end": "10:00",
+        "timezone": "Africa/Casablanca"
+      },
+      "now": "2050-05-16T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2026-havana",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "tue"
+        ],
+        "start": "07:00",
+        "end": "08:00",
+        "timezone": "America/Havana"
+      },
+      "now": "2026-12-15T12:00:00Z"
+    }
   }
 ]

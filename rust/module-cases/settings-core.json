@@ -2769,6 +2769,210 @@
           "diagnostics": []
         }
       }
+    },
+    {
+      "id": "config-action-list-string",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "action": {
+            "fix-pr-labels": "bug",
+            "agent-authors": "bot,human"
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "action": {
+            "fix-pr-labels": "bug",
+            "agent-authors": "bot,human"
+          }
+        }
+      }
+    },
+    {
+      "id": "config-ignore-bom",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "ignore": "﻿"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid ignore path in .offing.json: cannot be empty.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-dataversion-bom",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "dataVersion": "﻿"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid data-version in .offing.json: expected non-empty string.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-labels-bom",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "selfHostedLabels": [
+            "﻿"
+          ]
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid selfHostedLabels in .offing.json: expected an array of non-empty runner labels.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-ignore-array-bom",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "ignore": [
+            "﻿"
+          ]
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid ignore in .offing.json: expected array of non-empty strings.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-path-bom",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "allowedPaths": [
+              "﻿"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.allowedPaths. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-pattern-source-newline",
+      "input": {
+        "op": "patternSource",
+        "pattern": "a\nb"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "^(?:.*\\/)?a\\nb(?:\\/.*)?$"
+      }
+    },
+    {
+      "id": "config-pattern-source-cr",
+      "input": {
+        "op": "patternSource",
+        "pattern": "a\rb"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "^(?:.*\\/)?a\\rb(?:\\/.*)?$"
+      }
+    },
+    {
+      "id": "config-pattern-source-u2028",
+      "input": {
+        "op": "patternSource",
+        "pattern": "a b"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "^(?:.*\\/)?a\\u2028b(?:\\/.*)?$"
+      }
+    },
+    {
+      "id": "config-pattern-source-u2029",
+      "input": {
+        "op": "patternSource",
+        "pattern": "a b"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "^(?:.*\\/)?a\\u2029b(?:\\/.*)?$"
+      }
+    },
+    {
+      "id": "config-matches-unicode-question",
+      "input": {
+        "op": "matchesIgnore",
+        "patterns": [
+          "a?b"
+        ],
+        "path": "a😀b"
+      },
+      "expected": {
+        "kind": "value",
+        "value": false
+      }
+    },
+    {
+      "id": "config-matches-unicode-two",
+      "input": {
+        "op": "matchesIgnore",
+        "patterns": [
+          "a??b"
+        ],
+        "path": "a😀b"
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "config-matches-newline-star",
+      "input": {
+        "op": "matchesIgnore",
+        "patterns": [
+          "a*b"
+        ],
+        "path": "a\nb"
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "config-matches-globstar-newline",
+      "input": {
+        "op": "matchesIgnore",
+        "patterns": [
+          "**"
+        ],
+        "path": "a\nb"
+      },
+      "expected": {
+        "kind": "value",
+        "value": false
+      }
     }
   ]
 }

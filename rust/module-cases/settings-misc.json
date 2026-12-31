@@ -3418,6 +3418,554 @@
           "a": 1
         }
       }
+    },
+    {
+      "id": "action-key-list-string",
+      "input": {
+        "op": "configAction",
+        "value": {
+          "fix-pr-labels": "bug",
+          "agent-authors": "bot,human"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "action": {
+            "fix-pr-labels": "bug",
+            "agent-authors": "bot,human"
+          }
+        }
+      }
+    },
+    {
+      "id": "autopilot-direct-undefined",
+      "input": {
+        "op": "autopilotConfig"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "driver": "replay",
+          "budget": {
+            "run": {
+              "wallTimeMs": 300000,
+              "turns": 3,
+              "tokens": 30000,
+              "costCents": 100
+            },
+            "turn": {
+              "wallTimeMs": 120000,
+              "turns": 1,
+              "tokens": 10000,
+              "costCents": 50
+            }
+          },
+          "deniedPaths": [],
+          "tests": [],
+          "secretEnv": []
+        }
+      }
+    },
+    {
+      "id": "secrets-nonascii-boundaries",
+      "input": {
+        "op": "secrets",
+        "call": "childEnvironments",
+        "source": {},
+        "driver": "replay",
+        "secretEnv": [],
+        "probes": [
+          "éAKIAIOSFODNN7EXAMPLE",
+          "AKIAIOSFODNN7EXAMPLEé",
+          "éghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "éAIzaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "éxoxb-aaaaaaaaaaaa",
+          "ordinary"
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "agent": {},
+          "tests": {},
+          "containsSecret": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          "redact": [
+            "é[REDACTED]",
+            "[REDACTED]é",
+            "é[REDACTED]",
+            "é[REDACTED]",
+            "é[REDACTED]",
+            "ordinary"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pull-window-offset-0530",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "09:00",
+          "end": "17:00",
+          "timezone": "+0530"
+        },
+        "now": "2026-07-06T04:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-offset-05",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "09:00",
+          "end": "17:00",
+          "timezone": "+05"
+        },
+        "now": "2026-07-06T04:30:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-offset-minus",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "09:00",
+          "end": "17:00",
+          "timezone": "−05:30"
+        },
+        "now": "2026-07-06T15:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "parse-pull-offset-0530",
+      "input": {
+        "op": "parsePullRequests",
+        "value": {
+          "window": {
+            "timezone": "+0530"
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "window": {
+            "timezone": "+0530"
+          }
+        }
+      }
+    },
+    {
+      "id": "parse-pull-offset-05",
+      "input": {
+        "op": "parsePullRequests",
+        "value": {
+          "window": {
+            "timezone": "+05"
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "window": {
+            "timezone": "+05"
+          }
+        }
+      }
+    },
+    {
+      "id": "parse-pull-offset-unicode",
+      "input": {
+        "op": "parsePullRequests",
+        "value": {
+          "window": {
+            "timezone": "−05:30"
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "window": {
+            "timezone": "−05:30"
+          }
+        }
+      }
+    },
+    {
+      "id": "pull-window-2050-berlin",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "09:30",
+          "end": "17:00",
+          "timezone": "Europe/Berlin"
+        },
+        "now": "2050-07-04T08:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-2050-berlin-winter",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "09:30",
+          "end": "17:00",
+          "timezone": "Europe/Berlin"
+        },
+        "now": "2050-01-03T08:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 09:00 Europe/Berlin, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2050-sydney",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "sat"
+          ],
+          "start": "22:00",
+          "end": "23:30",
+          "timezone": "Australia/Sydney"
+        },
+        "now": "2050-01-01T12:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-2050-newyork",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "04:00",
+          "end": "05:00",
+          "timezone": "America/New_York"
+        },
+        "now": "2050-07-04T08:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-2050-chatham",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "00:45",
+          "end": "01:00",
+          "timezone": "Pacific/Chatham"
+        },
+        "now": "2050-07-03T12:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-2100-utc",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "fri"
+          ],
+          "start": "00:00",
+          "end": "00:01",
+          "timezone": "UTC"
+        },
+        "now": "2100-01-01T00:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "resolve-pointer-array-leading-zero",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "a": [
+            10,
+            20
+          ]
+        },
+        "pointer": "/a/01"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "resolve-pointer-array-plus",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "a": [
+            10,
+            20
+          ]
+        },
+        "pointer": "/a/+1"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "resolve-pointer-array-decimal",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "a": [
+            10,
+            20
+          ]
+        },
+        "pointer": "/a/1.0"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "resolve-pointer-array-length",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "a": [
+            10,
+            20
+          ]
+        },
+        "pointer": "/a/length"
+      },
+      "expected": {
+        "kind": "value",
+        "value": 2
+      }
+    },
+    {
+      "id": "resolve-pointer-string-index",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "s": "abc"
+        },
+        "pointer": "/s/1"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "b"
+      }
+    },
+    {
+      "id": "resolve-pointer-string-length",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "s": "abc"
+        },
+        "pointer": "/s/length"
+      },
+      "expected": {
+        "kind": "value",
+        "value": 3
+      }
+    },
+    {
+      "id": "resolve-pointer-malformed-percent",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "x": 1
+        },
+        "pointer": "/x%ZZ"
+      },
+      "expected": {
+        "kind": "error",
+        "name": "URIError",
+        "message": "URI malformed"
+      }
+    },
+    {
+      "id": "resolve-pointer-malformed-unicode",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "x": 1
+        },
+        "pointer": "/%aé"
+      },
+      "expected": {
+        "kind": "error",
+        "name": "URIError",
+        "message": "URI malformed"
+      }
+    },
+    {
+      "id": "resolve-pointer-malformed-utf8",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "x": 1
+        },
+        "pointer": "/%E0%A4"
+      },
+      "expected": {
+        "kind": "error",
+        "name": "URIError",
+        "message": "URI malformed"
+      }
+    },
+    {
+      "id": "why-red-empty-declared",
+      "input": {
+        "op": "whyRed",
+        "call": "whyRedText",
+        "causes": [
+          {
+            "subject": "actions/upload-artifact v3",
+            "evidence": {
+              "file": "run.log",
+              "position": "line 1",
+              "text": "x"
+            },
+            "declaredAt": [
+              ""
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": "Why red: end of life. GitHub removed actions/upload-artifact v3.\n  Evidence: run.log line 1: x\n  Declared at: no matching finding in this checkout"
+      }
+    },
+    {
+      "id": "pull-window-2050-edmonton",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "01:00",
+          "end": "02:00",
+          "timezone": "America/Edmonton"
+        },
+        "now": "2050-01-03T08:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-2050-casablanca",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "09:00",
+          "end": "10:00",
+          "timezone": "Africa/Casablanca"
+        },
+        "now": "2050-07-04T08:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-2050-casablanca-ramadan",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "09:00",
+          "end": "10:00",
+          "timezone": "Africa/Casablanca"
+        },
+        "now": "2050-05-16T08:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 08:00 Africa/Casablanca, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2026-havana",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "tue"
+          ],
+          "start": "07:00",
+          "end": "08:00",
+          "timezone": "America/Havana"
+        },
+        "now": "2026-12-15T12:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
     }
   ]
 }

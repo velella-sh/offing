@@ -2,7 +2,9 @@
 
 use crate::port::agent_instructions::{agent_file_error, render_diff};
 use crate::port::init_hooks::{HookBlock, with_hook_block};
-use crate::port::offing_error::{PortError, PortResult, js_join, js_resolve, severity_text};
+use crate::port::offing_error::{
+    PortError, PortResult, js_join, js_resolve, js_trim, severity_text,
+};
 use crate::types::Severity;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -81,7 +83,7 @@ fn global_hooks_path(env: &Value) -> Option<String> {
     if !output.status.success() {
         return None;
     }
-    let text = String::from_utf8_lossy(&output.stdout).trim().to_string();
+    let text = js_trim(&String::from_utf8_lossy(&output.stdout)).to_string();
     if text.is_empty() { None } else { Some(text) }
 }
 
@@ -221,7 +223,7 @@ pub fn write_personal(
         .output()
         .map_err(|error| PortError::plain(format!("Command failed: git config: {error}")))?;
     if !output.status.success() {
-        let stderr = String::from_utf8_lossy(&output.stderr).trim().to_string();
+        let stderr = js_trim(&String::from_utf8_lossy(&output.stderr)).to_string();
         return Err(PortError::plain(format!(
             "Command failed: git config --global core.hooksPath {}\n{stderr}",
             paths.hooks_directory

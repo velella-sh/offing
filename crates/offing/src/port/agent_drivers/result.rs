@@ -1,10 +1,39 @@
 //! Port of `src/agent-drivers/result.ts`.
 
-use crate::port::offing_error::{PortError, PortResult, node_fs_error};
+use crate::port::offing_error::{PortError, PortResult, js_json_parse, js_trim, node_fs_error};
 use serde_json::Value;
 use std::collections::HashSet;
-use std::fs::File;
+use std::fs::OpenOptions;
 use std::io::Read;
+
+#[cfg(all(
+    unix,
+    any(
+        target_os = "macos",
+        target_os = "ios",
+        target_os = "freebsd",
+        target_os = "openbsd",
+        target_os = "netbsd",
+        target_os = "dragonfly"
+    )
+))]
+const O_NOFOLLOW: i32 = 0x0100;
+#[cfg(all(
+    unix,
+    any(
+        target_os = "macos",
+        target_os = "ios",
+        target_os = "freebsd",
+        target_os = "openbsd",
+        target_os = "netbsd",
+        target_os = "dragonfly"
+    )
+))]
+const O_NONBLOCK: i32 = 0x0004;
+#[cfg(all(unix, any(target_os = "linux", target_os = "android")))]
+const O_NOFOLLOW: i32 = 0o400000;
+#[cfg(all(unix, any(target_os = "linux", target_os = "android")))]
+const O_NONBLOCK: i32 = 0o4000;
 
 pub fn is_record(value: &Value) -> bool {
     value.is_object()
@@ -75,10 +104,10 @@ fn valid_driver(value: &Value) -> bool {
     }
     let name = driver.get("name").and_then(Value::as_str);
     let version = driver.get("version");
-    name.is_some_and(|name| !name.trim().is_empty())
+    name.is_some_and(|name| !js_trim(name).is_empty())
         && match version {
             Some(Value::Null) => true,
-            Some(Value::String(version)) => !version.trim().is_empty(),
+            Some(Value::String(version)) => !js_trim(version).is_empty(),
             _ => false,
         }
 }
@@ -169,33 +198,26 @@ pub fn checked_result(value: &Value) -> PortResult<Value> {
 }
 
 pub fn read_json_file(path: &str, limit: f64) -> PortResult<Value> {
-    let metadata = std::fs::symlink_metadata(path);
-    match &metadata {
-        Ok(info) if info.file_type().is_symlink() => {
-            return Err(PortError {
-                name: "Error".into(),
-                message: format!("ELOOP: too many symbolic links encountered, open '{path}'"),
-                code: Some("ELOOP".into()),
-            });
-        }
-        Ok(_) => {}
-        Err(error) => return Err(node_fs_error(error, "open", path)),
+    let mut options = OpenOptions::new();
+    options.read(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        options.custom_flags(O_NOFOLLOW | O_NONBLOCK);
     }
-    let mut file = File::open(path).map_err(|error| node_fs_error(&error, "open", path))?;
+    let mut file = options
+        .open(path)
+        .map_err(|error| node_fs_error(&error, "open", path))?;
     let info = file
         .metadata()
         .map_err(|error| node_fs_error(&error, "fstat", path))?;
     if !info.is_file() || info.len() as f64 > limit {
         return Err(PortError::plain("Expected a bounded regular JSON file."));
     }
-    let mut buffer = Vec::with_capacity(info.len() as usize);
-    file.read_to_end(&mut buffer)
+    let mut buffer = vec![0u8; info.len() as usize];
+    let bytes_read = file
+        .read(&mut buffer)
         .map_err(|error| node_fs_error(&error, "read", path))?;
-    let text = String::from_utf8(buffer)
-        .map_err(|_| PortError::plain("Expected a bounded regular JSON file."))?;
-    serde_json::from_str(&text).map_err(|error| PortError {
-        name: "SyntaxError".into(),
-        message: error.to_string(),
-        code: None,
-    })
+    let text = String::from_utf8_lossy(&buffer[..bytes_read]);
+    js_json_parse(&text)
 }

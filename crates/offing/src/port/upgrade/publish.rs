@@ -1,7 +1,7 @@
 //! Port of `src/upgrade/publish.ts`.
 
 use crate::port::offing_error::{
-    PortError, PortResult, js_join, js_number_value, js_truthy, node_fs_error,
+    PortError, PortResult, js_join, js_number_value, js_trim, js_truthy, node_fs_error,
 };
 use serde_json::{Map, Value};
 
@@ -108,7 +108,7 @@ pub fn quoted(text: &str) -> String {
             in_run = false;
         }
     }
-    format!("`{}`", replaced.trim())
+    format!("`{}`", js_trim(&replaced))
 }
 
 fn render_section(title: &str, items: &[String]) -> Vec<String> {
@@ -200,7 +200,7 @@ pub fn publishable_base(
             "--untracked-files=all".into(),
         ],
     )?;
-    if !status.trim().is_empty() {
+    if !js_trim(&status).is_empty() {
         return Err(PortError::offing(
             "invalid-argument",
             "The pull request needs a clean working tree.",
@@ -216,10 +216,7 @@ pub fn publishable_base(
         ],
     )?;
     let remote_head = remote.split('\t').next().unwrap_or("").to_string();
-    let head = boundary
-        .git(&root, &["rev-parse".into(), "HEAD".into()])?
-        .trim()
-        .to_string();
+    let head = js_trim(&boundary.git(&root, &["rev-parse".into(), "HEAD".into()])?).to_string();
     if remote_head != head {
         return Err(PortError::offing(
             "invalid-argument",
@@ -242,18 +239,13 @@ where
 {
     let root = field_string(target, "root");
     let identity = target.get("identity").and_then(Value::as_object);
-    let head = boundary
-        .git(
-            &root,
-            &["rev-parse".into(), "--abbrev-ref".into(), "HEAD".into()],
-        )?
-        .trim()
-        .to_string();
+    let head = js_trim(&boundary.git(
+        &root,
+        &["rev-parse".into(), "--abbrev-ref".into(), "HEAD".into()],
+    )?)
+    .to_string();
     let original = if head == "HEAD" {
-        boundary
-            .git(&root, &["rev-parse".into(), "HEAD".into()])?
-            .trim()
-            .to_string()
+        js_trim(&boundary.git(&root, &["rev-parse".into(), "HEAD".into()])?).to_string()
     } else {
         head
     };

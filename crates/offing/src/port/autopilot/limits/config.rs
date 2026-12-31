@@ -1,6 +1,6 @@
 //! Port of `src/autopilot/limits/config.ts`.
 
-use crate::port::offing_error::{PortError, PortResult};
+use crate::port::offing_error::{PortError, PortResult, js_is_whitespace};
 use regex::Regex;
 use serde_json::{Map, Value, json};
 use std::sync::OnceLock;
@@ -16,13 +16,12 @@ fn env_pattern() -> &'static Regex {
     PATTERN.get_or_init(|| Regex::new(r"^[A-Za-z_][A-Za-z0-9_]*$").unwrap())
 }
 
-fn non_whitespace_pattern() -> &'static Regex {
-    static PATTERN: OnceLock<Regex> = OnceLock::new();
-    PATTERN.get_or_init(|| Regex::new(r"\S").unwrap())
+fn has_non_whitespace(text: &str) -> bool {
+    !text.chars().all(js_is_whitespace)
 }
 
 pub fn is_autopilot_path(path: &str) -> bool {
-    if !non_whitespace_pattern().is_match(path) {
+    if !has_non_whitespace(path) {
         return false;
     }
     if path.contains([':', '\\']) {
@@ -128,7 +127,7 @@ fn test_commands(value: Option<&Value>) -> PortResult<Vec<Value>> {
             let Some(text) = entry.as_str() else {
                 return Err(invalid("autopilot.tests"));
             };
-            if !non_whitespace_pattern().is_match(text) || text.contains('\0') {
+            if !has_non_whitespace(text) || text.contains('\0') {
                 return Err(invalid("autopilot.tests"));
             }
             arguments.push(Value::String(text.to_string()));
@@ -141,9 +140,9 @@ fn test_commands(value: Option<&Value>) -> PortResult<Vec<Value>> {
     Ok(output)
 }
 
-pub fn parse_autopilot_config(value: &Value) -> PortResult<Value> {
+pub fn parse_autopilot_config(value: Option<&Value>) -> PortResult<Value> {
     let fields = section(
-        Some(value),
+        value,
         &[
             "driver",
             "budget",

@@ -3,7 +3,7 @@
 use crate::port::agent_instructions::{agent_file_error, render_diff};
 use crate::port::i18n;
 use crate::port::offing_error::{
-    PortError, PortResult, js_join, js_resolve, js_truthy, severity_text,
+    PortError, PortResult, js_join, js_resolve, js_trim, js_truthy, severity_text,
 };
 use crate::types::Severity;
 use serde::{Deserialize, Serialize};
@@ -53,7 +53,7 @@ pub fn hook_block(gate: &Severity, chain: bool) -> String {
 
 pub fn with_hook_block(existing: Option<&str>, gate: &Severity, chain: bool) -> HookBlock {
     let block = hook_block(gate, chain);
-    let existing = existing.filter(|text| !text.trim().is_empty());
+    let existing = existing.filter(|text| !js_trim(text).is_empty());
     let Some(existing) = existing else {
         return HookBlock {
             text: format!("#!/bin/sh\n\n{block}\n"),
@@ -127,7 +127,7 @@ fn git_path(root: &str) -> Option<String> {
     if !output.status.success() {
         return None;
     }
-    let text = String::from_utf8_lossy(&output.stdout).trim().to_string();
+    let text = js_trim(&String::from_utf8_lossy(&output.stdout)).to_string();
     Some(js_resolve(&[root, &text]))
 }
 

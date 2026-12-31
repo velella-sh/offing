@@ -221,8 +221,12 @@ fn run_misc(input: &Value) -> Outcome {
             }
         }
         "autopilotConfig" => {
-            let value = input.get("value").cloned().unwrap_or(Value::Null);
-            result_outcome(autopilot::limits::config::parse_autopilot_config(&value))
+            let value = input.get("value").filter(|value| {
+                !value
+                    .as_object()
+                    .is_some_and(|object| object.get("__undefined").is_some_and(Value::is_boolean))
+            });
+            result_outcome(autopilot::limits::config::parse_autopilot_config(value))
         }
         "autopilotScope" => run_autopilot_scope(input),
         "secrets" => run_secrets(input),
@@ -252,8 +256,9 @@ fn run_misc(input: &Value) -> Outcome {
             let document = input.get("document").cloned().unwrap_or(Value::Null);
             let pointer = input.get("pointer").and_then(Value::as_str).unwrap_or("");
             match mcp::limit::resolve_pointer(&document, pointer) {
-                Some(value) => value_outcome(value.clone()),
-                None => Outcome::Undefined,
+                Ok(Some(value)) => value_outcome(value),
+                Ok(None) => Outcome::Undefined,
+                Err(error) => error_outcome(error),
             }
         }
         _ => Outcome::Value {
@@ -397,7 +402,7 @@ fn run_error_tables() -> Outcome {
 
 fn run_autopilot_scope(input: &Value) -> Outcome {
     let config_value = input.get("config").cloned().unwrap_or(Value::Null);
-    let config = match autopilot::limits::config::parse_autopilot_config(&config_value) {
+    let config = match autopilot::limits::config::parse_autopilot_config(Some(&config_value)) {
         Ok(config) => config,
         Err(error) => return error_outcome(error),
     };
@@ -757,12 +762,14 @@ fn run_mcp(input: &Value) -> Outcome {
                     };
                 }
             };
-            mcp::limit::limit_tool_answer(
+            match mcp::limit::limit_tool_answer(
                 &mut answer,
                 input.get("schema").unwrap_or(&Value::Null),
                 input.get("hint").and_then(Value::as_str).unwrap_or(""),
-            );
-            value_outcome(Value::Object(answer))
+            ) {
+                Ok(()) => value_outcome(Value::Object(answer)),
+                Err(error) => error_outcome(error),
+            }
         }
         Some("constants") => value_outcome(json!({
             "max": mcp::limit::MAX_TOOL_TOKENS,

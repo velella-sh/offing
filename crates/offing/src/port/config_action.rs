@@ -1,6 +1,6 @@
 //! Port of `src/config-action.ts`.
 
-use crate::port::offing_error::js_number_to_string;
+use crate::port::offing_error::{js_number_to_string, js_trim};
 use serde_json::{Map, Value};
 
 pub enum Kind {
@@ -45,7 +45,7 @@ fn kind_for(name: &str) -> Option<&'static Kind> {
 }
 
 pub fn text(value: &Value) -> bool {
-    value.as_str().is_some_and(|text| !text.trim().is_empty())
+    value.as_str().is_some_and(|text| !js_trim(text).is_empty())
 }
 
 pub fn read(kind: &Kind, value: &Value) -> Option<String> {
@@ -59,17 +59,19 @@ pub fn read(kind: &Kind, value: &Value) -> Option<String> {
             Some(js_number_to_string(number))
         }
         Kind::List => {
-            let items = value.as_array()?;
-            if !items.iter().all(text) {
-                return None;
+            if let Some(items) = value.as_array() {
+                if !items.iter().all(text) {
+                    return None;
+                }
+                return Some(
+                    items
+                        .iter()
+                        .map(|item| item.as_str().unwrap_or(""))
+                        .collect::<Vec<_>>()
+                        .join(","),
+                );
             }
-            Some(
-                items
-                    .iter()
-                    .map(|item| item.as_str().unwrap_or(""))
-                    .collect::<Vec<_>>()
-                    .join(","),
-            )
+            text(value).then(|| value.as_str().unwrap_or("").to_string())
         }
         Kind::Text => text(value).then(|| value.as_str().unwrap_or("").to_string()),
         Kind::OneOf(options) => {

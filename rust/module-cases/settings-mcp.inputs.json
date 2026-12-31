@@ -3737,5 +3737,47 @@
         ]
       }
     }
+  },
+  {
+    "id": "mcp-serialized-float-small",
+    "input": {
+      "op": "mcp",
+      "call": "serialized",
+      "value": 0.000001
+    }
+  },
+  {
+    "id": "mcp-serialized-large-int",
+    "input": {
+      "op": "mcp",
+      "call": "serialized",
+      "value": 9007199254740992
+    }
+  },
+  {
+    "id": "mcp-float-text-tokens",
+    "input": {
+      "op": "mcp",
+      "call": "estimateTokens",
+      "text": "0.000001"
+    }
+  },
+  {
+    "id": "clip-negative",
+    "input": {
+      "op": "mcp",
+      "call": "clipText",
+      "text": "hello",
+      "limit": -2
+    }
+  },
+  {
+    "id": "clip-bom-end",
+    "input": {
+      "op": "mcp",
+      "call": "clipText",
+      "text": "hello﻿",
+      "limit": 5
+    }
   }
 ]

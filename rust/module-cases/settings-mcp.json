@@ -4925,6 +4925,68 @@
           }
         }
       }
+    },
+    {
+      "id": "mcp-serialized-float-small",
+      "input": {
+        "op": "mcp",
+        "call": "serialized",
+        "value": 0.000001
+      },
+      "expected": {
+        "kind": "value",
+        "value": "0.000001"
+      }
+    },
+    {
+      "id": "mcp-serialized-large-int",
+      "input": {
+        "op": "mcp",
+        "call": "serialized",
+        "value": 9007199254740992
+      },
+      "expected": {
+        "kind": "value",
+        "value": "9007199254740992"
+      }
+    },
+    {
+      "id": "mcp-float-text-tokens",
+      "input": {
+        "op": "mcp",
+        "call": "estimateTokens",
+        "text": "0.000001"
+      },
+      "expected": {
+        "kind": "value",
+        "value": 3
+      }
+    },
+    {
+      "id": "clip-negative",
+      "input": {
+        "op": "mcp",
+        "call": "clipText",
+        "text": "hello",
+        "limit": -2
+      },
+      "expected": {
+        "kind": "value",
+        "value": "hel …[truncated]"
+      }
+    },
+    {
+      "id": "clip-bom-end",
+      "input": {
+        "op": "mcp",
+        "call": "clipText",
+        "text": "hello﻿",
+        "limit": 5
+      },
+      "expected": {
+        "kind": "value",
+        "value": "hello …[truncated]"
+      }
     }
   ]
 }

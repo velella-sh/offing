@@ -1,5 +1,6 @@
 //! Port of `src/kube-release.ts`.
 
+use crate::port::offing_error::js_trim;
 use regex::Regex;
 use std::sync::OnceLock;
 
@@ -14,7 +15,7 @@ fn version_pattern() -> &'static Regex {
 }
 
 pub fn parse_kube_version(value: &str) -> Option<Release> {
-    let captures = version_pattern().captures(value.trim())?;
+    let captures = version_pattern().captures(js_trim(value))?;
     let major = captures.get(1)?.as_str().parse().ok()?;
     let minor = captures.get(2)?.as_str().parse().ok()?;
     Some((major, minor))

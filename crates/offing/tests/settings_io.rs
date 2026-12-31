@@ -578,11 +578,32 @@ fn config_load_reports_invalid_json_and_validation_errors() {
     let error = config::load_config(Some(&root.string())).unwrap_err();
     assert_eq!(error.name, "ConfigError");
     assert_eq!(error.code.as_deref(), Some("invalid-config"));
-    assert!(
-        error
-            .message
-            .starts_with(&format!("Invalid JSON in {}:", path.display()))
+    assert_eq!(
+        error.message,
+        format!(
+            "Invalid JSON in {}: Expected property name or '}}' in JSON at position 1 (line 1 column 2)",
+            path.display()
+        )
     );
+
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        fs::write(&path, "{}").unwrap();
+        fs::set_permissions(&path, fs::Permissions::from_mode(0o000)).unwrap();
+        if let Err(error) = config::load_config(Some(&root.string())) {
+            assert_eq!(error.name, "ConfigError");
+            assert_eq!(
+                error.message,
+                format!(
+                    "Cannot read config file at {}: EACCES: permission denied, open '{}'",
+                    path.display(),
+                    path.display()
+                )
+            );
+        }
+        fs::set_permissions(&path, fs::Permissions::from_mode(0o644)).unwrap();
+    }
 
     fs::write(&path, json!({ "unknownSetting": "foo" }).to_string()).unwrap();
     let error = config::load_config(Some(&root.string())).unwrap_err();
@@ -656,6 +677,11 @@ fn agent_result_read_json_refuses_links_directories_and_oversized_files() {
         agent_drivers::result::read_json_file(&invalid.to_string_lossy(), 100.0).unwrap_err();
     assert_eq!(error.name, "SyntaxError");
 
+    let lossy = root.join("lossy.json");
+    fs::write(&lossy, b"{\"value\":\"a\xffb\"}").unwrap();
+    let parsed = agent_drivers::result::read_json_file(&lossy.to_string_lossy(), 100.0).unwrap();
+    assert_eq!(parsed, json!({ "value": "a\u{FFFD}b" }));
+
     #[cfg(unix)]
     {
         let target = root.join("target.json");
@@ -666,6 +692,19 @@ fn agent_result_read_json_refuses_links_directories_and_oversized_files() {
             agent_drivers::result::read_json_file(&link.to_string_lossy(), 100.0).unwrap_err();
         assert_eq!(error.name, "Error");
         assert_eq!(error.code.as_deref(), Some("ELOOP"));
-        assert!(error.message.contains("ELOOP"));
+        assert_eq!(
+            error.message,
+            format!(
+                "ELOOP: too many symbolic links encountered, open '{}'",
+                link.display()
+            )
+        );
+
+        let fifo = root.join("fifo.json");
+        let status = Command::new("mkfifo").arg(&fifo).status().unwrap();
+        assert!(status.success());
+        let error =
+            agent_drivers::result::read_json_file(&fifo.to_string_lossy(), 100.0).unwrap_err();
+        assert_eq!(error.message, "Expected a bounded regular JSON file.");
     }
 }

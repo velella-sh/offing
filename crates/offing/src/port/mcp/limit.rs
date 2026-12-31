@@ -1,6 +1,6 @@
 //! Port of `src/mcp/limit.ts`.
 
-use crate::port::offing_error::js_number_to_string;
+use crate::port::offing_error::{PortError, PortResult, js_number_to_string, js_trim_end};
 use serde_json::{Map, Number, Value};
 
 pub const MAX_TOOL_TOKENS: f64 = 2000.0;
@@ -16,7 +16,32 @@ fn js_len(text: &str) -> usize {
 }
 
 fn utf16_text(units: &[u16]) -> String {
-    String::from_utf16_lossy(units)
+    // JS strings may hold a lone UTF-16 surrogate after a cut. Rust strings cannot, so keep it in a
+    // private-use slot that `escape_string` writes back as the same `\udxxx` JSON escape.
+    let mut output = String::new();
+    let mut index = 0usize;
+    while index < units.len() {
+        let unit = units[index];
+        if (0xD800..=0xDBFF).contains(&unit)
+            && let Some(&low) = units.get(index + 1)
+            && (0xDC00..=0xDFFF).contains(&low)
+        {
+            let combined = 0x10000 + ((u32::from(unit) - 0xD800) << 10) + (u32::from(low) - 0xDC00);
+            output.push(char::from_u32(combined).unwrap_or('\u{FFFD}'));
+            index += 2;
+            continue;
+        }
+        if (0xD800..=0xDFFF).contains(&unit) {
+            let slot = 0xE000 + (u32::from(unit) - 0xD800);
+            if let Some(character) = char::from_u32(slot) {
+                output.push(character);
+            }
+        } else if let Some(character) = char::from_u32(u32::from(unit)) {
+            output.push(character);
+        }
+        index += 1;
+    }
+    output
 }
 
 pub fn estimate_tokens(text: &str) -> f64 {
@@ -38,6 +63,10 @@ fn escape_string(text: &str) -> String {
             character if (character as u32) < 0x20 => {
                 output.push_str(&format!("\\u{:04x}", character as u32));
             }
+            character if ('\u{E000}'..='\u{E7FF}').contains(&character) => {
+                let unit = 0xD800 + (character as u32 - 0xE000);
+                output.push_str(&format!("\\u{unit:04x}"));
+            }
             character => output.push(character),
         }
     }
@@ -46,13 +75,10 @@ fn escape_string(text: &str) -> String {
 }
 
 fn number_text(number: &Number) -> String {
-    if number.is_i64() || number.is_u64() {
-        number.to_string()
-    } else if let Some(value) = number.as_f64() {
-        js_number_to_string(value)
-    } else {
-        number.to_string()
-    }
+    number
+        .as_f64()
+        .map(js_number_to_string)
+        .unwrap_or_else(|| number.to_string())
 }
 
 fn write_value(value: &Value, depth: usize, pretty: bool, output: &mut String) {
@@ -128,13 +154,19 @@ fn serialized_compact(value: &Value) -> String {
 pub fn clip_text(text: &str, limit: f64) -> String {
     let base = text.strip_suffix(TRUNCATION_MARKER).unwrap_or(text);
     let base_units: Vec<u16> = base.encode_utf16().collect();
-    if (base_units.len() as f64) <= limit {
+    let base_length = base_units.len() as f64;
+    if base_length <= limit {
         return text.to_string();
     }
-    let end = if limit < 0.0 {
+    let end = if limit.is_nan() {
         0
+    } else if limit < 0.0 {
+        let start = (base_units.len() as i64).saturating_add(limit.trunc() as i64);
+        start.max(0) as usize
+    } else if limit >= base_length {
+        base_units.len()
     } else {
-        (limit.trunc() as usize).min(base_units.len())
+        limit.trunc() as usize
     };
     let head_units = &base_units[..end];
     let head = utf16_text(head_units);
@@ -155,7 +187,7 @@ pub fn clip_text(text: &str, limit: f64) -> String {
     } else {
         head
     };
-    format!("{}{}", sliced.trim_end(), TRUNCATION_MARKER)
+    format!("{}{}", js_trim_end(&sliced), TRUNCATION_MARKER)
 }
 
 pub fn is_object(value: &Value) -> bool {
@@ -172,62 +204,133 @@ fn clipped_add(clipped: &mut Vec<String>, path: &str) {
     }
 }
 
-fn decode_uri_component(text: &str) -> String {
-    let bytes = text.as_bytes();
-    let mut output = Vec::with_capacity(bytes.len());
-    let mut index = 0;
-    while index < bytes.len() {
-        if bytes[index] == b'%'
-            && index + 2 < bytes.len()
-            && let Ok(byte) = u8::from_str_radix(&text[index + 1..index + 3], 16)
-        {
-            output.push(byte);
-            index += 3;
-            continue;
+fn uri_error() -> PortError {
+    PortError {
+        name: "URIError".into(),
+        message: "URI malformed".into(),
+        code: None,
+    }
+}
+
+fn decode_uri_component(text: &str) -> PortResult<String> {
+    let mut bytes = Vec::new();
+    let mut characters = text.chars();
+    while let Some(character) = characters.next() {
+        if character == '%' {
+            let high = characters.next();
+            let low = characters.next();
+            let hex = |value: Option<char>| -> Option<u8> {
+                let value = value?;
+                if !value.is_ascii_hexdigit() {
+                    return None;
+                }
+                value.to_digit(16).map(|digit| digit as u8)
+            };
+            let (Some(high), Some(low)) = (hex(high), hex(low)) else {
+                return Err(uri_error());
+            };
+            bytes.push(high * 16 + low);
+        } else {
+            let mut buffer = [0u8; 4];
+            bytes.extend_from_slice(character.encode_utf8(&mut buffer).as_bytes());
         }
-        output.push(bytes[index]);
-        index += 1;
     }
-    String::from_utf8_lossy(&output).into_owned()
+    String::from_utf8(bytes).map_err(|_| uri_error())
 }
 
-pub fn resolve_pointer<'a>(document: &'a Value, pointer: &str) -> Option<&'a Value> {
-    let mut node = document;
+fn canonical_index(key: &str) -> Option<usize> {
+    let bytes = key.as_bytes();
+    if bytes.is_empty() || !bytes.iter().all(u8::is_ascii_digit) {
+        return None;
+    }
+    if bytes.len() > 1 && bytes[0] == b'0' {
+        return None;
+    }
+    let value: u64 = key.parse().ok()?;
+    if value > 4_294_967_294 {
+        return None;
+    }
+    usize::try_from(value).ok()
+}
+
+/// The node a JSON Pointer names, following JavaScript property lookup on JSON values.
+pub fn resolve_pointer(document: &Value, pointer: &str) -> PortResult<Option<Value>> {
+    let mut node = document.clone();
     for part in pointer.split('/').filter(|part| !part.is_empty()) {
-        let key = decode_uri_component(part)
-            .replace("~1", "/")
-            .replace("~0", "~");
-        node = match node {
-            Value::Object(object) => object.get(&key)?,
-            Value::Array(items) => items.get(key.parse::<usize>().ok()?)?,
-            _ => return None,
+        let decoded = decode_uri_component(part)?;
+        let key = decoded.replace("~1", "/").replace("~0", "~");
+        let next = match &node {
+            Value::Object(object) => object.get(&key).cloned(),
+            Value::Array(items) => {
+                if key == "length" {
+                    Some(Value::Number(Number::from(items.len())))
+                } else {
+                    canonical_index(&key).and_then(|index| items.get(index).cloned())
+                }
+            }
+            Value::String(text) => {
+                if key == "length" {
+                    Some(Value::Number(Number::from(text.encode_utf16().count())))
+                } else if let Some(index) = canonical_index(&key) {
+                    let units: Vec<u16> = text.encode_utf16().collect();
+                    units
+                        .get(index)
+                        .map(|unit| Value::String(String::from_utf16_lossy(&[*unit])))
+                } else {
+                    None
+                }
+            }
+            _ => None,
         };
+        match next {
+            Some(value) => node = value,
+            None => return Ok(None),
+        }
     }
-    Some(node)
+    Ok(Some(node))
 }
 
-fn local_schema(schema: Option<&Value>, document: &Value) -> Option<Value> {
-    let schema = schema?;
+/// The deferred `resolvePointer` seam from `src/mcp/output-schema.ts`.
+pub trait OutputSchemaBoundary {
+    fn resolve_pointer(&self, document: &Value, pointer: &str) -> PortResult<Option<Value>>;
+}
+
+pub struct JsPointerResolver;
+
+impl OutputSchemaBoundary for JsPointerResolver {
+    fn resolve_pointer(&self, document: &Value, pointer: &str) -> PortResult<Option<Value>> {
+        resolve_pointer(document, pointer)
+    }
+}
+
+fn local_schema(
+    boundary: &dyn OutputSchemaBoundary,
+    schema: Option<&Value>,
+    document: &Value,
+) -> PortResult<Option<Value>> {
+    let Some(schema) = schema else {
+        return Ok(None);
+    };
     let Some(object) = schema.as_object() else {
-        return Some(schema.clone());
+        return Ok(Some(schema.clone()));
     };
     let Some(reference) = object.get("$ref").and_then(Value::as_str) else {
-        return Some(schema.clone());
+        return Ok(Some(schema.clone()));
     };
     if !reference.starts_with("#/") {
-        return Some(schema.clone());
+        return Ok(Some(schema.clone()));
     }
-    let target = resolve_pointer(document, &reference[1..]);
+    let target = boundary.resolve_pointer(document, &reference[1..])?;
     let Some(Value::Object(target)) = target else {
-        return Some(schema.clone());
+        return Ok(Some(schema.clone()));
     };
-    let mut result = target.clone();
+    let mut result = target;
     for (key, value) in object {
         if key != "$ref" {
             result.insert(key.clone(), value.clone());
         }
     }
-    Some(Value::Object(result))
+    Ok(Some(Value::Object(result)))
 }
 
 fn severity_levels(element_schema: Option<&Value>) -> Vec<Value> {
@@ -417,6 +520,7 @@ impl Slot {
 struct SlotWalker<'a> {
     arena: &'a Arena,
     document: &'a Value,
+    boundary: &'a dyn OutputSchemaBoundary,
     slots: Vec<Slot>,
 }
 
@@ -428,12 +532,12 @@ impl SlotWalker<'_> {
         path: &str,
         above: Option<usize>,
         index: usize,
-    ) {
-        let Some(resolved) = local_schema(at, self.document) else {
-            return;
+    ) -> PortResult<()> {
+        let Some(resolved) = local_schema(self.boundary, at, self.document)? else {
+            return Ok(());
         };
         let Some(resolved_object) = resolved.as_object() else {
-            return;
+            return Ok(());
         };
         enum Shape {
             Array(Vec<usize>),
@@ -448,7 +552,7 @@ impl SlotWalker<'_> {
         match shape {
             Shape::Array(children) => {
                 if resolved_object.get("type").and_then(Value::as_str) != Some("array") {
-                    return;
+                    return Ok(());
                 }
                 let original = children;
                 let ranking = ranking_of(self.arena, &original, resolved_object.get("items"));
@@ -480,7 +584,7 @@ impl SlotWalker<'_> {
                         &child_path,
                         Some(slot_index),
                         position,
-                    );
+                    )?;
                 }
             }
             Shape::Object(pairs) => {
@@ -492,22 +596,29 @@ impl SlotWalker<'_> {
                     } else {
                         format!("{path}.{key}")
                     };
-                    self.visit(value, child_at, &child_path, above, index);
+                    self.visit(value, child_at, &child_path, above, index)?;
                 }
             }
             Shape::Other => {}
         }
+        Ok(())
     }
 }
 
-fn collect_slots(arena: &Arena, document: &Value, node: usize) -> Vec<Slot> {
+fn collect_slots(
+    arena: &Arena,
+    document: &Value,
+    node: usize,
+    boundary: &dyn OutputSchemaBoundary,
+) -> PortResult<Vec<Slot>> {
     let mut walker = SlotWalker {
         arena,
         document,
+        boundary,
         slots: Vec::new(),
     };
-    walker.visit(node, Some(document), "", None, 0);
-    walker.slots
+    walker.visit(node, Some(document), "", None, 0)?;
+    Ok(walker.slots)
 }
 
 fn sync(arena: &mut Arena, slot: &Slot) {
@@ -753,14 +864,19 @@ fn restore_whole_lists(state: &mut State) {
 }
 
 /// Keeps one tool answer under `MAX_TOOL_TOKENS` by cutting arrays and long texts in place.
-pub fn limit_tool_answer(answer: &mut Map<String, Value>, schema: &Value, hint: &str) {
+pub fn limit_tool_answer_with_boundary(
+    boundary: &dyn OutputSchemaBoundary,
+    answer: &mut Map<String, Value>,
+    schema: &Value,
+    hint: &str,
+) -> PortResult<()> {
     if estimate_tokens(&serialized(&Value::Object(answer.clone()))) <= MAX_TOOL_TOKENS {
-        return;
+        return Ok(());
     }
     let (mut arena, root) = Arena::new(&Value::Object(answer.clone()));
     let mut clipped = Vec::new();
     clip_strings(&mut arena, root, LONG_STRING_CHARS, "", &mut clipped);
-    let mut slots = collect_slots(&arena, schema, root);
+    let mut slots = collect_slots(&arena, schema, root, boundary)?;
     for slot in &mut slots {
         slot.kept = fewest(slot);
     }
@@ -791,4 +907,13 @@ pub fn limit_tool_answer(answer: &mut Map<String, Value>, schema: &Value, hint: 
     if let Value::Object(object) = state.arena.to_value_at(state.root) {
         *answer = object;
     }
+    Ok(())
+}
+
+pub fn limit_tool_answer(
+    answer: &mut Map<String, Value>,
+    schema: &Value,
+    hint: &str,
+) -> PortResult<()> {
+    limit_tool_answer_with_boundary(&JsPointerResolver, answer, schema, hint)
 }

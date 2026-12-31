@@ -1,6 +1,8 @@
 //! Port of `src/why-red.ts`.
 
-use crate::port::offing_error::{PortError, PortResult, js_number_to_string};
+use crate::port::offing_error::{
+    PortError, PortResult, js_is_whitespace, js_number_to_string, js_trim, js_trim_start,
+};
 use crate::types::Finding;
 use regex::Regex;
 use serde::{Deserialize, Serialize};
@@ -72,6 +74,24 @@ fn pattern_configuration() -> &'static Regex {
     })
 }
 
+fn has_error_marker(text: &str) -> bool {
+    let mut offset = 0usize;
+    while let Some(found) = text[offset..].find("::error") {
+        let byte = offset + found;
+        let before_ok = byte == 0
+            || text[..byte]
+                .chars()
+                .next_back()
+                .is_some_and(js_is_whitespace);
+        let after = &text[byte + "::error".len()..];
+        if before_ok && (after.starts_with(' ') || after.starts_with(':')) {
+            return true;
+        }
+        offset = byte + 1;
+    }
+    false
+}
+
 fn control_ansi_pattern() -> &'static Regex {
     static PATTERN: OnceLock<Regex> = OnceLock::new();
     PATTERN.get_or_init(|| Regex::new(r"\p{Cc}\[[0-9;]*m").unwrap())
@@ -80,11 +100,6 @@ fn control_ansi_pattern() -> &'static Regex {
 fn control_pattern() -> &'static Regex {
     static PATTERN: OnceLock<Regex> = OnceLock::new();
     PATTERN.get_or_init(|| Regex::new(r"\p{Cc}+").unwrap())
-}
-
-fn error_marker_pattern() -> &'static Regex {
-    static PATTERN: OnceLock<Regex> = OnceLock::new();
-    PATTERN.get_or_init(|| Regex::new(r"(?:^|\s)::error[ :]").unwrap())
 }
 
 pub fn slug(value: &str) -> String {
@@ -107,7 +122,7 @@ fn js_slice(text: &str, limit: usize) -> String {
 }
 
 fn annotation_messages(contents: &str) -> Option<Vec<Message>> {
-    if !contents.trim_start().starts_with('[') {
+    if !js_trim_start(contents).starts_with('[') {
         return None;
     }
     let parsed: Value = serde_json::from_str(contents).ok()?;
@@ -153,7 +168,7 @@ fn split_lines(contents: &str) -> Vec<&str> {
 fn error_lines(contents: &str) -> Vec<Message> {
     let mut messages = Vec::new();
     for (index, text) in split_lines(contents).into_iter().enumerate() {
-        let is_error = text.contains("##[error]") || error_marker_pattern().is_match(text);
+        let is_error = text.contains("##[error]") || has_error_marker(text);
         if is_error && !text.contains("\u{001b}[36;1m") {
             messages.push(Message {
                 position: format!("line {}", index + 1),
@@ -170,7 +185,7 @@ fn quoted(text: &str) -> String {
     let removed = without_controls.replacen("##[error]", "", 1);
     let spaced = removed.replace("##[", "## [");
     let no_fences = spaced.replace("```", "");
-    let trimmed = no_fences.trim();
+    let trimmed = js_trim(&no_fences);
     js_slice(trimmed, MAXIMUM_EVIDENCE)
 }
 
@@ -335,10 +350,11 @@ pub fn why_red_text(causes: &[RedCause]) -> String {
     causes
         .iter()
         .map(|cause| {
-            let declared = if cause.declared_at.is_empty() {
+            let joined = cause.declared_at.join(", ");
+            let declared = if joined.is_empty() {
                 "no matching finding in this checkout".into()
             } else {
-                cause.declared_at.join(", ")
+                joined
             };
             [
                 format!("Why red: end of life. GitHub removed {}.", cause.subject),

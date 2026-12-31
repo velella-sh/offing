@@ -153,5 +153,19 @@
     "schemaVersion": "offing.scan.v1", "root": "/repo", "scannedAt": "2026-10-28T00:00:00Z",
     "findings": [{ "id": "f", "ruleId": "r", "detector": "d", "title": "t", "summary": "s", "severity": "low", "confidence": "exact", "location": { "path": "a" }, "sources": [] }],
     "diagnostics": []
-  } } }
+  } } },
+  { "id": "config-action-list-string", "input": { "op": "validateConfig", "raw": { "action": { "fix-pr-labels": "bug", "agent-authors": "bot,human" } } } },
+  { "id": "config-ignore-bom", "input": { "op": "validateConfig", "raw": { "ignore": "﻿" } } },
+  { "id": "config-dataversion-bom", "input": { "op": "validateConfig", "raw": { "dataVersion": "﻿" } } },
+  { "id": "config-labels-bom", "input": { "op": "validateConfig", "raw": { "selfHostedLabels": ["﻿"] } } },
+  { "id": "config-ignore-array-bom", "input": { "op": "validateConfig", "raw": { "ignore": ["﻿"] } } },
+  { "id": "config-autopilot-path-bom", "input": { "op": "validateConfig", "raw": { "autopilot": { "allowedPaths": ["﻿"] } } } },
+  { "id": "config-pattern-source-newline", "input": { "op": "patternSource", "pattern": "a\nb" } },
+  { "id": "config-pattern-source-cr", "input": { "op": "patternSource", "pattern": "a\rb" } },
+  { "id": "config-pattern-source-u2028", "input": { "op": "patternSource", "pattern": "a b" } },
+  { "id": "config-pattern-source-u2029", "input": { "op": "patternSource", "pattern": "a b" } },
+  { "id": "config-matches-unicode-question", "input": { "op": "matchesIgnore", "patterns": ["a?b"], "path": "a😀b" } },
+  { "id": "config-matches-unicode-two", "input": { "op": "matchesIgnore", "patterns": ["a??b"], "path": "a😀b" } },
+  { "id": "config-matches-newline-star", "input": { "op": "matchesIgnore", "patterns": ["a*b"], "path": "a\nb" } },
+  { "id": "config-matches-globstar-newline", "input": { "op": "matchesIgnore", "patterns": ["**"], "path": "a\nb" } }
 ]

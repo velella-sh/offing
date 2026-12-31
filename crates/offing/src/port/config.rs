@@ -2,7 +2,9 @@
 
 use crate::port::config_action::parse_action_key;
 use crate::port::kube_release::parse_kube_version;
-use crate::port::offing_error::{PortError, PortResult, js_join, js_resolve, js_truthy};
+use crate::port::offing_error::{
+    PortError, PortResult, js_join, js_json_parse, js_resolve, js_trim, js_truthy, node_fs_error,
+};
 use crate::port::pull_request_limits::parse_pull_request_limits;
 use crate::types::{PolicyException, PolicyRule};
 use regex::Regex;
@@ -247,7 +249,7 @@ fn append_autopilot(
     let Some(value) = value else {
         return Ok(());
     };
-    match crate::port::autopilot::limits::config::parse_autopilot_config(value) {
+    match crate::port::autopilot::limits::config::parse_autopilot_config(Some(value)) {
         Ok(parsed) => {
             output.insert("autopilot".into(), parsed);
             Ok(())
@@ -290,12 +292,12 @@ pub fn support_declaration(item: &Value, file_path: &str) -> PortResult<Value> {
                 SUPPORT_KEYS.join(", ")
             ));
         }
-        let Some(text) = text.as_str().filter(|text| !text.trim().is_empty()) else {
+        let Some(text) = text.as_str().filter(|text| !js_trim(text).is_empty()) else {
             return config_error(format!(
                 "Invalid support in {file_path}: \"{key}\" must be a non-empty string."
             ));
         };
-        fields.insert(key.clone(), text.trim().to_lowercase());
+        fields.insert(key.clone(), js_trim(text).to_lowercase());
     }
     let Some(provider) = fields.get("provider") else {
         return config_error(format!(
@@ -347,7 +349,7 @@ fn append_support(
 }
 
 pub fn nonblank(value: &Value) -> bool {
-    value.as_str().is_some_and(|text| !text.trim().is_empty())
+    value.as_str().is_some_and(|text| !js_trim(text).is_empty())
 }
 
 pub fn parse_self_hosted_labels(
@@ -369,7 +371,7 @@ pub fn parse_self_hosted_labels(
     }
     let labels = items
         .iter()
-        .map(|item| Value::String(item.as_str().unwrap_or("").trim().to_string()))
+        .map(|item| Value::String(js_trim(item.as_str().unwrap_or("")).to_string()))
         .collect();
     Ok(Some(Value::Array(labels)))
 }
@@ -411,7 +413,7 @@ pub fn parse_fleet_parent(value: Option<&Value>, file_path: &str) -> PortResult<
             "Invalid extends in {file_path}: expected a policy path or pinned remote reference."
         ));
     }
-    Ok(Some(value.as_str().unwrap_or("").trim().to_string()))
+    Ok(Some(js_trim(value.as_str().unwrap_or("")).to_string()))
 }
 
 fn append_fleet_parent(
@@ -658,12 +660,12 @@ pub fn parse_data_version(raw: &Value, file_path: &str) -> PortResult<Option<Str
             "Invalid data-version in {file_path}: expected non-empty string."
         ));
     };
-    if text.trim().is_empty() {
+    if js_trim(text).is_empty() {
         return config_error(format!(
             "Invalid data-version in {file_path}: expected non-empty string."
         ));
     }
-    Ok(Some(text.trim().to_string()))
+    Ok(Some(js_trim(text).to_string()))
 }
 
 #[derive(Clone, Copy)]
@@ -726,24 +728,24 @@ pub fn parse_path_list(
         return Ok(None);
     };
     if let Some(text) = raw.as_str() {
-        if text.trim().is_empty() {
+        if js_trim(text).is_empty() {
             return config_error(problems.empty_path(file_path));
         }
-        return Ok(Some(vec![text.trim().to_string()]));
+        return Ok(Some(vec![js_trim(text).to_string()]));
     }
     let Some(items) = raw.as_array() else {
         return config_error(problems.bad_shape(file_path));
     };
     if items
         .iter()
-        .any(|item| item.as_str().is_none_or(|text| text.trim().is_empty()))
+        .any(|item| item.as_str().is_none_or(|text| js_trim(text).is_empty()))
     {
         return config_error(problems.bad_item(file_path));
     }
     Ok(Some(
         items
             .iter()
-            .map(|item| item.as_str().unwrap_or("").trim().to_string())
+            .map(|item| js_trim(item.as_str().unwrap_or("")).to_string())
             .collect(),
     ))
 }
@@ -830,13 +832,21 @@ pub fn load_config(target_path: Option<&str>) -> PortResult<Option<Value>> {
     let text = match std::fs::read(&config_path) {
         Ok(bytes) => String::from_utf8_lossy(&bytes).into_owned(),
         Err(error) => {
-            return config_error(format!("Cannot read config file at {config_path}: {error}"));
+            let action = if error.kind() == std::io::ErrorKind::IsADirectory {
+                "read"
+            } else {
+                "open"
+            };
+            return config_error(format!(
+                "Cannot read config file at {config_path}: {}",
+                node_fs_error(&error, action, &config_path).message
+            ));
         }
     };
-    let parsed: Value = match serde_json::from_str(&text) {
+    let parsed: Value = match js_json_parse(&text) {
         Ok(value) => value,
         Err(error) => {
-            return config_error(format!("Invalid JSON in {config_path}: {error}"));
+            return config_error(format!("Invalid JSON in {config_path}: {}", error.message));
         }
     };
     let validated = validate_config(&parsed, Some(&config_path))?;
@@ -928,7 +938,13 @@ pub fn pattern_to_regexp_source(pattern: &str) -> String {
         if character == '/' && !in_class {
             output.push('\\');
         }
-        output.push(character);
+        match character {
+            '\n' => output.push_str("\\n"),
+            '\r' => output.push_str("\\r"),
+            '\u{2028}' => output.push_str("\\u2028"),
+            '\u{2029}' => output.push_str("\\u2029"),
+            other => output.push(other),
+        }
         if !escaped {
             if character == '[' && !in_class {
                 in_class = true;
@@ -945,21 +961,93 @@ pub fn pattern_to_reg_exp(pattern: &str) -> Result<Regex, regex::Error> {
     Regex::new(&pattern_to_regexp_raw(pattern))
 }
 
+const MAPPED_UNIT_BASE: u32 = 0x10000;
+
+fn mapped_unit(unit: u16) -> char {
+    char::from_u32(MAPPED_UNIT_BASE + unit as u32).unwrap_or('\u{FFFD}')
+}
+
+fn mapped_units(text: &str) -> String {
+    text.encode_utf16().map(mapped_unit).collect()
+}
+
+fn pattern_to_encoded_regexp(pattern: &str) -> String {
+    let line_terminators: String = [10u16, 13, 0x2028, 0x2029]
+        .into_iter()
+        .map(mapped_unit)
+        .collect();
+    let slash = mapped_unit(u16::from(b'/'));
+    let directory = pattern.ends_with('/');
+    let body = if directory {
+        &pattern[..pattern.len() - 1]
+    } else {
+        pattern
+    };
+    let anchored = body.starts_with('/') || body.contains('/');
+    let trimmed = body.strip_prefix('/').unwrap_or(body);
+    let segments: Vec<&str> = trimmed.split('/').collect();
+    let not_line = format!("[^{line_terminators}]");
+    let not_slash = format!("[^{slash}]");
+    let any_path = format!("(?:{not_line}*{slash})?");
+    let mut source = String::new();
+    if !anchored {
+        source.push_str(&any_path);
+    }
+    for (index, segment) in segments.iter().enumerate() {
+        let last = index == segments.len() - 1;
+        if *segment == "**" {
+            if last {
+                source.push_str(&format!("{not_line}*"));
+            } else {
+                source.push_str(&any_path);
+            }
+            continue;
+        }
+        for character in segment.chars() {
+            match character {
+                '*' => source.push_str(&format!("{not_slash}*")),
+                '?' => source.push_str(&not_slash),
+                other => source.push_str(&mapped_units(&other.to_string())),
+            }
+        }
+        if !last {
+            source.push(slash);
+        }
+    }
+    let covers = if directory {
+        format!("{slash}{not_line}*")
+    } else if segments
+        .last()
+        .is_some_and(|segment| segment.contains('*') || segment.contains('?'))
+    {
+        String::new()
+    } else {
+        format!("(?:{slash}{not_line}*)?")
+    };
+    format!("^{source}{covers}$")
+}
+
+fn matches_pattern(pattern: &str, normalized: &str) -> bool {
+    let source = pattern_to_encoded_regexp(pattern);
+    let Ok(regex) = Regex::new(&source) else {
+        return false;
+    };
+    regex.is_match(&mapped_units(normalized))
+}
+
 pub fn matches_ignore_pattern(patterns: &[String], file_path: &str) -> bool {
     let clean: Vec<&str> = patterns
         .iter()
         .map(String::as_str)
-        .filter(|pattern| !pattern.trim().is_empty())
+        .filter(|pattern| !js_trim(pattern).is_empty())
         .collect();
     if clean.is_empty() {
         return false;
     }
     let normalized = normalize_ignored_path(file_path);
-    clean.iter().any(|pattern| {
-        pattern_to_reg_exp(pattern)
-            .map(|regex| regex.is_match(&normalized))
-            .unwrap_or(false)
-    })
+    clean
+        .iter()
+        .any(|pattern| matches_pattern(pattern, &normalized))
 }
 
 fn normalize_ignored_path(path: &str) -> String {
@@ -980,7 +1068,7 @@ pub fn apply_ignore(
 ) -> crate::types::ScanResult {
     let clean: Vec<String> = patterns
         .iter()
-        .filter(|pattern| !pattern.trim().is_empty())
+        .filter(|pattern| !js_trim(pattern).is_empty())
         .cloned()
         .collect();
     if clean.is_empty() {

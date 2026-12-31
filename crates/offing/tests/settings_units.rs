@@ -1,6 +1,8 @@
 use offing::port::autopilot::limits::{config, secrets};
 use offing::port::offing_error::{PortError, classify_error, failure_class_of};
-use offing::port::{i18n, mcp, pull_request_limits};
+use offing::port::{
+    config as root_config, config_action, i18n, mcp, offing_error, pull_request_limits, why_red,
+};
 use serde_json::{Map, Value, json};
 
 fn answer(value: Value) -> Map<String, Value> {
@@ -74,7 +76,8 @@ fn mcp_limit_leaves_a_small_answer_unchanged_and_cuts_a_large_one() {
     }));
     let before = mcp::limit::serialized(&Value::Object(small.clone()));
     let mut cut = small;
-    mcp::limit::limit_tool_answer(&mut cut, &schema, "Run the CLI for the complete answer.");
+    mcp::limit::limit_tool_answer(&mut cut, &schema, "Run the CLI for the complete answer.")
+        .unwrap();
     assert_eq!(mcp::limit::serialized(&Value::Object(cut.clone())), before);
     assert!(!cut.contains_key("more"));
 
@@ -83,7 +86,8 @@ fn mcp_limit_leaves_a_small_answer_unchanged_and_cuts_a_large_one() {
         "findings": many_findings(300),
         "sources": ["https://example.com/a"]
     }));
-    mcp::limit::limit_tool_answer(&mut cut, &schema, "Run the CLI for the complete answer.");
+    mcp::limit::limit_tool_answer(&mut cut, &schema, "Run the CLI for the complete answer.")
+        .unwrap();
     let more = cut.get("more").unwrap();
     assert_eq!(more.get("truncated"), Some(&Value::Bool(true)));
     assert_eq!(
@@ -138,7 +142,8 @@ fn mcp_limit_keeps_most_severe_elements_in_original_order() {
         "findings": findings,
         "sources": ["https://example.com/a"]
     }));
-    mcp::limit::limit_tool_answer(&mut cut, &schema, "Run the CLI for the complete answer.");
+    mcp::limit::limit_tool_answer(&mut cut, &schema, "Run the CLI for the complete answer.")
+        .unwrap();
     let kept = cut.get("findings").and_then(Value::as_array).unwrap();
     assert!(kept.len() >= 2 && kept.len() < order.len());
     let rank = |severity: &str| match severity {
@@ -192,7 +197,8 @@ fn mcp_limit_shows_the_first_element_cut_and_protects_fixed_fields() {
         "findings": findings,
         "sources": ["https://example.com/a"]
     }));
-    mcp::limit::limit_tool_answer(&mut cut, &schema, "Run the CLI for the complete answer.");
+    mcp::limit::limit_tool_answer(&mut cut, &schema, "Run the CLI for the complete answer.")
+        .unwrap();
     let kept = cut.get("findings").and_then(Value::as_array).unwrap();
     assert_eq!(kept[0].get("id").and_then(Value::as_str), Some("rule.huge"));
     let first_steps = kept[0]
@@ -228,7 +234,8 @@ fn mcp_limit_shows_the_first_element_cut_and_protects_fixed_fields() {
         "findings": [],
         "sources": ["https://example.com/a"]
     }));
-    mcp::limit::limit_tool_answer(&mut cut, &schema, "Run the CLI for the complete answer.");
+    mcp::limit::limit_tool_answer(&mut cut, &schema, "Run the CLI for the complete answer.")
+        .unwrap();
     assert_eq!(
         cut.get("status").and_then(Value::as_str),
         Some("version-dependent")
@@ -253,7 +260,8 @@ fn mcp_limit_shows_the_first_element_cut_and_protects_fixed_fields() {
         "findings": [],
         "sources": ["a"]
     }));
-    mcp::limit::limit_tool_answer(&mut cut, &schema, "Run the CLI for the complete answer.");
+    mcp::limit::limit_tool_answer(&mut cut, &schema, "Run the CLI for the complete answer.")
+        .unwrap();
     assert_eq!(
         cut.get("replacement").and_then(Value::as_str).map(str::len),
         Some(12_000)
@@ -280,7 +288,8 @@ fn mcp_limit_restores_short_lists_and_is_deterministic() {
         "sources": (0..150).map(|index| format!("https://example.com/source-{index}")).collect::<Vec<_>>(),
         "constraints": constraints
     }));
-    mcp::limit::limit_tool_answer(&mut cut, &schema, "Run the CLI for the complete answer.");
+    mcp::limit::limit_tool_answer(&mut cut, &schema, "Run the CLI for the complete answer.")
+        .unwrap();
     assert_eq!(
         cut.get("constraints").cloned(),
         Some(json!(
@@ -304,8 +313,10 @@ fn mcp_limit_restores_short_lists_and_is_deterministic() {
     }));
     let mut first = original.clone();
     let mut second = original;
-    mcp::limit::limit_tool_answer(&mut first, &schema, "Run the CLI for the complete answer.");
-    mcp::limit::limit_tool_answer(&mut second, &schema, "Run the CLI for the complete answer.");
+    mcp::limit::limit_tool_answer(&mut first, &schema, "Run the CLI for the complete answer.")
+        .unwrap();
+    mcp::limit::limit_tool_answer(&mut second, &schema, "Run the CLI for the complete answer.")
+        .unwrap();
     assert_eq!(first, second);
 
     assert_eq!(mcp::limit::clip_text("short", 10.0), "short");
@@ -319,6 +330,93 @@ fn mcp_limit_restores_short_lists_and_is_deterministic() {
         mcp::limit::clip_text(&once, 18.0),
         format!("first line{}", mcp::limit::TRUNCATION_MARKER)
     );
+}
+
+#[test]
+fn mcp_limit_uses_the_injected_output_schema_boundary() {
+    struct CountingBoundary<'a> {
+        calls: &'a std::cell::RefCell<Vec<String>>,
+        fail: bool,
+    }
+    impl mcp::limit::OutputSchemaBoundary for CountingBoundary<'_> {
+        fn resolve_pointer(
+            &self,
+            document: &Value,
+            pointer: &str,
+        ) -> Result<Option<Value>, PortError> {
+            self.calls.borrow_mut().push(pointer.to_string());
+            if self.fail {
+                return Err(PortError {
+                    name: "URIError".into(),
+                    message: "URI malformed".into(),
+                    code: None,
+                });
+            }
+            mcp::limit::resolve_pointer(document, pointer)
+        }
+    }
+    let calls = std::cell::RefCell::new(Vec::new());
+    let schema = json!({
+        "type": "object",
+        "properties": {
+            "findings": { "$ref": "#/$defs/findings" },
+            "sources": { "type": "array", "items": { "type": "string" } }
+        },
+        "$defs": {
+            "findings": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": { "type": "string" },
+                        "severity": { "enum": ["info", "low", "medium", "high", "critical"] },
+                        "steps": { "type": "array", "items": { "type": "string" } }
+                    }
+                }
+            }
+        }
+    });
+    let mut cut = answer(json!({
+        "status": "affected",
+        "findings": many_findings(300),
+        "sources": ["a"]
+    }));
+    mcp::limit::limit_tool_answer_with_boundary(
+        &CountingBoundary {
+            calls: &calls,
+            fail: false,
+        },
+        &mut cut,
+        &schema,
+        "hint",
+    )
+    .unwrap();
+    assert!(
+        calls
+            .borrow()
+            .iter()
+            .any(|pointer| pointer == "/$defs/findings")
+    );
+    assert!(cut.get("more").is_some());
+
+    let mut untouched = answer(json!({
+        "status": "affected",
+        "findings": many_findings(300),
+        "sources": ["a"]
+    }));
+    let before = untouched.clone();
+    let error = mcp::limit::limit_tool_answer_with_boundary(
+        &CountingBoundary {
+            calls: &calls,
+            fail: true,
+        },
+        &mut untouched,
+        &schema,
+        "hint",
+    )
+    .unwrap_err();
+    assert_eq!(error.name, "URIError");
+    assert_eq!(untouched, before);
 }
 
 #[test]
@@ -373,6 +471,342 @@ fn secrets_redact_synthetic_values_and_private_keys() {
     ] {
         assert!(!config::is_autopilot_path(invalid), "{invalid}");
     }
+}
+
+#[test]
+fn review_regressions_match_the_recorded_baseline() {
+    // Secrets next to non-ASCII letters still match ASCII JavaScript word boundaries.
+    let env = secrets::child_environments(&json!({}), "replay", &[]);
+    let token = "AKIAIOSFODNN7EXAMPLE";
+    for text in [
+        format!("é{token}"),
+        format!("{token}é"),
+        format!("éghp_{}", "x".repeat(36)),
+        format!("éAIza{}", "a".repeat(35)),
+        format!("éxoxb-{}", "a".repeat(12)),
+    ] {
+        assert!(env.contains_secret(&text), "{text}");
+        assert!(env.redact(&text).contains("[REDACTED]"), "{text}");
+    }
+    assert_eq!(env.redact(&format!("é{token}")), "é[REDACTED]");
+
+    // Action list settings accept one non-blank string as the baseline does.
+    let parsed = config_action::parse_action_key(Some(&json!({
+        "fix-pr-labels": "bug",
+        "agent-authors": "bot,human"
+    })))
+    .unwrap();
+    assert_eq!(
+        serde_json::Value::Object(parsed),
+        json!({ "action": { "fix-pr-labels": "bug", "agent-authors": "bot,human" } })
+    );
+
+    // Autopilot's absent value defaults; explicit null is still invalid.
+    let default = config::parse_autopilot_config(None).unwrap();
+    assert_eq!(
+        default.get("driver").and_then(Value::as_str),
+        Some("replay")
+    );
+    let null = config::parse_autopilot_config(Some(&Value::Null)).unwrap_err();
+    assert!(null.message.contains("Invalid autopilot configuration"));
+
+    // JS whitespace includes U+FEFF.
+    for raw in [
+        json!({ "ignore": "\u{FEFF}" }),
+        json!({ "dataVersion": "\u{FEFF}" }),
+        json!({ "selfHostedLabels": ["\u{FEFF}"] }),
+        json!({ "ignore": ["\u{FEFF}"] }),
+    ] {
+        let error = root_config::validate_config(&raw, None).unwrap_err();
+        assert_eq!(error.name, "ConfigError");
+    }
+    assert!(!config::is_autopilot_path("\u{FEFF}"));
+    assert!(config::is_autopilot_path("a\u{FEFF}"));
+
+    // Ignore patterns match JavaScript UTF-16 units and dot line terminators.
+    assert!(!root_config::matches_ignore_pattern(
+        &["a?b".into()],
+        "a😀b"
+    ));
+    assert!(root_config::matches_ignore_pattern(
+        &["a??b".into()],
+        "a😀b"
+    ));
+    assert!(root_config::matches_ignore_pattern(&["a?b".into()], "a\nb"));
+    assert!(root_config::matches_ignore_pattern(&["a*b".into()], "a\nb"));
+    assert!(root_config::matches_ignore_pattern(&["*".into()], "a\nb"));
+    assert!(!root_config::matches_ignore_pattern(&["**".into()], "a\nb"));
+    assert_eq!(
+        root_config::pattern_to_regexp_source("\n"),
+        "^(?:.*\\/)?\\n(?:\\/.*)?$"
+    );
+    assert_eq!(
+        root_config::pattern_to_regexp_source("\r"),
+        "^(?:.*\\/)?\\r(?:\\/.*)?$"
+    );
+    assert_eq!(
+        root_config::pattern_to_regexp_source("\u{2028}"),
+        "^(?:.*\\/)?\\u2028(?:\\/.*)?$"
+    );
+    assert_eq!(
+        root_config::pattern_to_regexp_source("\u{2029}"),
+        "^(?:.*\\/)?\\u2029(?:\\/.*)?$"
+    );
+
+    // JavaScript number text and MCP serialization.
+    assert_eq!(mcp::limit::serialized(&json!(0.000001)), "0.000001");
+    assert_eq!(
+        mcp::limit::serialized(&json!(9007199254740993u64)),
+        "9007199254740992"
+    );
+    assert_eq!(mcp::limit::estimate_tokens("0.000001"), 3.0);
+    assert_eq!(
+        i18n::t("n={n}", Some(&json!({ "n": 0.000001 }))),
+        "n=0.000001"
+    );
+    assert_eq!(
+        mcp::limit::clip_text("hello", -2.0),
+        format!("hel{}", mcp::limit::TRUNCATION_MARKER)
+    );
+    assert_eq!(
+        mcp::limit::clip_text("hello\u{FEFF}", 5.0),
+        format!("hello{}", mcp::limit::TRUNCATION_MARKER)
+    );
+    let schema = answer_schema();
+    let mut cut = answer(json!({
+        "status": "affected",
+        "note": format!("{}{}", "a".repeat(297), "😀".repeat(4000)),
+        "findings": [],
+        "sources": ["a"]
+    }));
+    mcp::limit::limit_tool_answer(&mut cut, &schema, "hint").unwrap();
+    let serialized_answer = mcp::limit::serialized(&Value::Object(cut.clone()));
+    assert!(serialized_answer.contains("\\ud83d …[truncated]"));
+    assert_eq!(
+        cut.get("more")
+            .and_then(|more| more.get("estimatedTokens"))
+            .and_then(Value::as_f64),
+        Some(283.0)
+    );
+    assert_eq!(mcp::limit::estimate_tokens(&serialized_answer), 283.0);
+
+    // resolvePointer matches JavaScript arrays, lengths, escapes, and URI errors.
+    let document = json!({ "a": [10, 20], "s": "abc", "x": 1 });
+    assert_eq!(
+        mcp::limit::resolve_pointer(&document, "/a/01").unwrap(),
+        None
+    );
+    assert_eq!(
+        mcp::limit::resolve_pointer(&document, "/a/+1").unwrap(),
+        None
+    );
+    assert_eq!(
+        mcp::limit::resolve_pointer(&document, "/a/1").unwrap(),
+        Some(json!(20))
+    );
+    assert_eq!(
+        mcp::limit::resolve_pointer(&document, "/a/length").unwrap(),
+        Some(json!(2))
+    );
+    assert_eq!(
+        mcp::limit::resolve_pointer(&document, "/s/1").unwrap(),
+        Some(json!("b"))
+    );
+    let bad = mcp::limit::resolve_pointer(&document, "/x%ZZ").unwrap_err();
+    assert_eq!(bad.name, "URIError");
+    assert_eq!(bad.message, "URI malformed");
+    let bad = mcp::limit::resolve_pointer(&document, "/%aé").unwrap_err();
+    assert_eq!(bad.name, "URIError");
+    let bad = mcp::limit::resolve_pointer(&document, "/%E0%A4").unwrap_err();
+    assert_eq!(bad.name, "URIError");
+
+    // whyRedText falls back when the only declared location string is empty.
+    let causes = vec![why_red::RedCause {
+        subject: "actions/upload-artifact v3".into(),
+        evidence: why_red::RedCauseEvidence {
+            file: "run.log".into(),
+            position: "line 1".into(),
+            text: "x".into(),
+        },
+        declared_at: vec![String::new()],
+    }];
+    assert!(
+        why_red::why_red_text(&causes)
+            .contains("Declared at: no matching finding in this checkout")
+    );
+
+    // V8's JSON.parse error messages.
+    for (input, expected) in [
+        ("", "Unexpected end of JSON input"),
+        (
+            "{",
+            "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+        ),
+        (
+            "{\"a\":1,}",
+            "Expected double-quoted property name in JSON at position 7 (line 1 column 8)",
+        ),
+        ("[1,]", "Unexpected token ']', \"[1,]\" is not valid JSON"),
+        (
+            "{\"a\":}",
+            "Unexpected token '}', \"{\"a\":}\" is not valid JSON",
+        ),
+        (
+            "{\"a\" 1}",
+            "Expected ':' after property name in JSON at position 5 (line 1 column 6)",
+        ),
+        (
+            "{\"a\":1 \"b\":2}",
+            "Expected ',' or '}' after property value in JSON at position 7 (line 1 column 8)",
+        ),
+        (
+            "{\"a\":1} extra",
+            "Unexpected non-whitespace character after JSON at position 8 (line 1 column 9)",
+        ),
+        (
+            "{\"a\":1}{}",
+            "Unexpected non-whitespace character after JSON at position 7 (line 1 column 8)",
+        ),
+        ("nul", "Unexpected end of JSON input"),
+        ("True", "Unexpected token 'T', \"True\" is not valid JSON"),
+        (
+            "\"abc",
+            "Unterminated string in JSON at position 4 (line 1 column 5)",
+        ),
+        (
+            "\"\\q\"",
+            "Bad escaped character in JSON at position 2 (line 1 column 3)",
+        ),
+        (
+            "\"\\u12\"",
+            "Bad Unicode escape in JSON at position 5 (line 1 column 6)",
+        ),
+        (
+            "\"a\nb\"",
+            "Bad control character in string literal in JSON at position 2 (line 1 column 3)",
+        ),
+        (
+            "123abc",
+            "Unexpected non-whitespace character after JSON at position 3 (line 1 column 4)",
+        ),
+        (
+            "01",
+            "Unexpected number in JSON at position 1 (line 1 column 2)",
+        ),
+        (
+            "1.",
+            "Unterminated fractional number in JSON at position 2 (line 1 column 3)",
+        ),
+        (
+            "1e",
+            "Exponent part is missing a number in JSON at position 2 (line 1 column 3)",
+        ),
+        (
+            "-",
+            "No number after minus sign in JSON at position 1 (line 1 column 2)",
+        ),
+        ("+1", "Unexpected token '+', \"+1\" is not valid JSON"),
+        (".5", "Unexpected token '.', \".5\" is not valid JSON"),
+        (
+            "[1 2]",
+            "Expected ',' or ']' after array element in JSON at position 3 (line 1 column 4)",
+        ),
+        ("[,]", "Unexpected token ',', \"[,]\" is not valid JSON"),
+        (
+            "{\"a\":1",
+            "Expected ',' or '}' after property value in JSON at position 6 (line 1 column 7)",
+        ),
+        (
+            "[1",
+            "Expected ',' or ']' after array element in JSON at position 2 (line 1 column 3)",
+        ),
+        (
+            "{\"a\":1,",
+            "Expected double-quoted property name in JSON at position 7 (line 1 column 8)",
+        ),
+        ("[1,", "Unexpected end of JSON input"),
+        ("NaN", "\"NaN\" is not valid JSON"),
+        ("Infinity", "\"Infinity\" is not valid JSON"),
+        ("undefined", "\"undefined\" is not valid JSON"),
+        (
+            "tru1",
+            "Unexpected number in JSON at position 3 (line 1 column 4)",
+        ),
+        (
+            "tru\"",
+            "Unexpected string in JSON at position 3 (line 1 column 4)",
+        ),
+        (
+            "{\"a\":1}\r\nx",
+            "Unexpected non-whitespace character after JSON at position 9 (line 2 column 1)",
+        ),
+    ] {
+        let error = offing_error::js_json_parse(input).unwrap_err();
+        assert_eq!(error.name, "SyntaxError");
+        assert_eq!(error.message, expected, "input {input:?}");
+    }
+    let long = format!("x{}", "a".repeat(100));
+    let error = offing_error::js_json_parse(&long).unwrap_err();
+    assert_eq!(
+        error.message,
+        "Unexpected token 'x', \"xaaaaaaaaa\"... is not valid JSON"
+    );
+    assert_eq!(
+        offing_error::js_json_parse("{\"a\":1,\"a\":2,\"b\":3}").unwrap(),
+        json!({ "a": 2, "b": 3 })
+    );
+}
+
+#[test]
+fn pull_request_zones_cover_offsets_and_future_tzif_rules() {
+    for zone in ["+05:30", "+0530", "+05", "-05", "-05:30", "−05:30"] {
+        assert!(pull_request_limits::known_zone(zone), "{zone}");
+    }
+    for zone in ["+24:00", "+5", "Z", "Mars/Base"] {
+        assert!(!pull_request_limits::known_zone(zone), "{zone}");
+    }
+    assert!(
+        pull_request_limits::parse_pull_request_limits(&json!({
+            "window": { "timezone": "+0530" }
+        }))
+        .is_ok()
+    );
+    let cases = [
+        ("Europe/Berlin", "2050-07-04T08:00:00Z", "mon", "10:00"),
+        ("Europe/Berlin", "2050-01-03T08:00:00Z", "mon", "09:00"),
+        ("America/New_York", "2050-07-04T08:00:00Z", "mon", "04:00"),
+        ("Australia/Sydney", "2050-01-01T12:00:00Z", "sat", "23:00"),
+        ("Pacific/Chatham", "2050-07-03T12:00:00Z", "mon", "00:45"),
+        ("Asia/Kolkata", "2050-07-04T08:00:00Z", "mon", "13:30"),
+        ("UTC", "2100-01-01T00:00:00Z", "fri", "00:00"),
+        ("America/Edmonton", "2050-01-03T08:00:00Z", "mon", "01:00"),
+        ("Africa/Casablanca", "2050-07-04T08:00:00Z", "mon", "09:00"),
+        ("America/Havana", "2026-12-15T12:00:00Z", "tue", "07:00"),
+    ];
+    for (zone, now, day, time) in cases {
+        let window = json!({ "days": [], "timezone": zone });
+        let ms = chrono::DateTime::parse_from_rfc3339(now)
+            .unwrap()
+            .timestamp_millis() as f64;
+        let refusal = pull_request_limits::window_refusal(Some(&window), ms).unwrap();
+        assert_eq!(
+            refusal,
+            format!("it is {day} {time} {zone}, outside pullRequests.window.")
+        );
+    }
+    let berlin = json!({
+        "days": ["mon"],
+        "start": "09:30",
+        "end": "17:00",
+        "timezone": "Europe/Berlin"
+    });
+    let inside = chrono::DateTime::parse_from_rfc3339("2050-07-04T08:00:00Z")
+        .unwrap()
+        .timestamp_millis() as f64;
+    assert_eq!(
+        pull_request_limits::window_refusal(Some(&berlin), inside),
+        None
+    );
 }
 
 #[test]

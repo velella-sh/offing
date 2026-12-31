@@ -1,6 +1,6 @@
 //! Port of `src/agent-pr.ts`.
 
-use crate::port::offing_error::js_number_to_string;
+use crate::port::offing_error::{js_number_to_string, js_trim};
 use crate::types::Finding;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
@@ -42,20 +42,19 @@ pub fn cell(text: &str) -> String {
             other => result.push(other),
         }
     }
-    result.trim().to_string()
+    js_trim(&result).to_string()
 }
 
 pub fn normalize_login(login: &str) -> String {
-    login
-        .trim()
+    js_trim(login)
         .strip_prefix('@')
-        .unwrap_or(login.trim())
+        .unwrap_or(js_trim(login))
         .to_lowercase()
 }
 
 /// Parses the `agent-authors` input: comma-separated logins, `none`, or the known bots when empty.
 pub fn parse_agent_authors(value: Option<&str>) -> BTreeSet<String> {
-    let input = value.unwrap_or("").trim();
+    let input = js_trim(value.unwrap_or(""));
     if input.is_empty() {
         return DEFAULT_AGENT_AUTHORS
             .iter()
