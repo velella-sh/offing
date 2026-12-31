@@ -170,3 +170,7 @@ otherwise. Records are numbered in the order they were written; this page groups
 | [0149](0149-incompatible-version-combinations.md) | Report incompatible version combinations in scan | Add informational `incompatibilities` to `offing.scan.v1`, decided by the Ebb compatibility tables. |
 | [0150](0150-os-package-claims.md) | Judge OS packages with Ebb's distribution claims | Packages with their own lifecycle are reported with their own date. |
 | [0151](0151-support-declaration.md) | Declare purchased support in .offing.json | `support` entries with an active entitlement move deadlines, and the finding names them. |
+| [0152](0152-rust-yaml-fix-edits.md) | Preserve YAML fix bytes with source edits | Apply validated byte ranges to the original buffer and retain template-aware checks. |
+| [0153](0153-rust-native-tree-sitter.md) | Use native tree-sitter with UTF-16 output positions | Native queries match the vendored frontend after converting byte offsets. |
+| [0154](0154-rust-static-dispatch.md) | Replace computed imports with built-in dispatch | Use static registries and retain driver conformance and fixer replanning. |
+| [0155](0155-rust-parser-compatibility.md) | Define compatibility at the parser entry points | Preserve npm version semantics, configure JSON dialects and edit original TOML bytes. |
