@@ -923,7 +923,7 @@
       },
       "expected": {
         "kind": "value",
-        "value": "C:\\Users\\me\\AppData\\Local/offing/Cache"
+        "value": "C:/Users/me/AppData/Local/offing/Cache"
       }
     },
     {
@@ -4124,6 +4124,74 @@
           ],
           "recommended": "3.14"
         }
+      }
+    },
+    {
+      "id": "cache-empty-xdg",
+      "input": {
+        "op": "cachePaths",
+        "mode": "cache",
+        "env": {
+          "XDG_CACHE_HOME": ""
+        },
+        "platform": "linux",
+        "home": "/home/me"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "offing"
+      }
+    },
+    {
+      "id": "cache-empty-local",
+      "input": {
+        "op": "cachePaths",
+        "mode": "cache",
+        "env": {
+          "LOCALAPPDATA": ""
+        },
+        "platform": "win32",
+        "home": "C:\\\\Users\\\\me"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "offing/Cache"
+      }
+    },
+    {
+      "id": "mise-bom",
+      "input": {
+        "op": "mise.parse",
+        "text": "﻿[tools]\nnode = \"20\"\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "tool": "node",
+            "purl": "pkg:generic/nodejs",
+            "value": "20",
+            "line": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "github-actions-yaml-surrogate",
+      "input": {
+        "op": "githubActions",
+        "mode": "runners",
+        "text": "jobs:\n  build:\n    runs-on: \"\\uD83D\\uDE00\"\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "value": "😀",
+            "line": 3,
+            "expression": false
+          }
+        ]
       }
     }
   ]

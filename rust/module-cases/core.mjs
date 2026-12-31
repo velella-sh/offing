@@ -15,6 +15,10 @@ function reviveFunctions(value) {
   return value;
 }
 
+function pathText(value) {
+  return typeof value === "string" ? value.replaceAll("\\", "/") : value;
+}
+
 function clean(value) {
   if (value === undefined) return undefined;
   if (Array.isArray(value)) return value.map((item) => (item === undefined ? null : clean(item)));
@@ -123,10 +127,12 @@ async function runRaw(input, importOriginal) {
     }
     case "cachePaths": {
       const mod = await load("cache-paths");
-      if (input.mode === "cache") return mod.defaultCacheDirectory(input.env ?? {}, input.platform, input.home);
-      if (input.mode === "scan") return mod.defaultScanCacheDirectory(input.env ?? {});
-      if (input.mode === "scanFile") return mod.scanManifestFile(input.directory, input.root);
-      return mod.detectorManifestFile(input.directory, input.root, input.detectorId);
+      let result;
+      if (input.mode === "cache") result = mod.defaultCacheDirectory(input.env ?? {}, input.platform, input.home);
+      else if (input.mode === "scan") result = mod.defaultScanCacheDirectory(input.env ?? {});
+      else if (input.mode === "scanFile") result = mod.scanManifestFile(input.directory, input.root);
+      else result = mod.detectorManifestFile(input.directory, input.root, input.detectorId);
+      return pathText(result);
     }
     case "dataText": {
       const mod = await load("data-text");

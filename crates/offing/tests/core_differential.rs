@@ -32,6 +32,18 @@ fn normalize(value: Value) -> Value {
     }
 }
 
+fn normalize_path_outcome(outcome: Outcome) -> Outcome {
+    match outcome {
+        Outcome::Value { value } => Outcome::Value {
+            value: match value {
+                Value::String(text) => Value::String(text.replace('\\', "/")),
+                other => other,
+            },
+        },
+        other => other,
+    }
+}
+
 fn error_outcome(error: JsError) -> Result<Outcome, String> {
     Ok(Outcome::Error {
         name: error.name,
@@ -290,23 +302,28 @@ fn adapter(input: &Value) -> Result<Outcome, String> {
                 input.get("value").unwrap_or(&Value::Null),
             )),
         },
-        "cachePaths" => match mode {
-            "cache" => result_value(cache_paths::default_cache_directory(
-                input.get("env"),
-                input.get("platform"),
-                input.get("home").and_then(Value::as_str),
-            )),
-            "scan" => result_value(cache_paths::default_scan_cache_directory(input.get("env"))),
-            "scanFile" => result_value(cache_paths::scan_manifest_file(
-                text(input, "directory")?,
-                text(input, "root")?,
-            )),
-            _ => result_value(cache_paths::detector_manifest_file(
-                text(input, "directory")?,
-                text(input, "root")?,
-                text(input, "detectorId")?,
-            )),
-        },
+        "cachePaths" => {
+            let outcome = match mode {
+                "cache" => result_value(cache_paths::default_cache_directory(
+                    input.get("env"),
+                    input.get("platform"),
+                    input.get("home").and_then(Value::as_str),
+                ))?,
+                "scan" => {
+                    result_value(cache_paths::default_scan_cache_directory(input.get("env")))?
+                }
+                "scanFile" => result_value(cache_paths::scan_manifest_file(
+                    text(input, "directory")?,
+                    text(input, "root")?,
+                ))?,
+                _ => result_value(cache_paths::detector_manifest_file(
+                    text(input, "directory")?,
+                    text(input, "root")?,
+                    text(input, "detectorId")?,
+                ))?,
+            };
+            Ok(normalize_path_outcome(outcome))
+        }
         "baseline" => match mode {
             "issues" => result_value(baseline::suppression_issues(
                 input.get("entry").unwrap_or(&Value::Null),

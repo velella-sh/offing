@@ -352,9 +352,22 @@ fn parse_double_quoted(text: &str, start: usize) -> Result<(String, usize), ()> 
                         _ => 8,
                     };
                     let hex = text.get(index..index + length).ok_or(())?;
-                    let code = u32::from_str_radix(hex, 16).map_err(|_| ())?;
-                    value.push(char::from_u32(code).ok_or(())?);
+                    let mut code = u32::from_str_radix(hex, 16).map_err(|_| ())?;
                     index += length;
+                    if escaped == 'u' && (0xD800..=0xDBFF).contains(&code) {
+                        let low_hex = text
+                            .get(index..index + 2)
+                            .filter(|prefix| *prefix == "\\u")
+                            .and_then(|_| text.get(index + 2..index + 6));
+                        if let Some(low_hex) = low_hex
+                            && let Ok(low) = u32::from_str_radix(low_hex, 16)
+                            && (0xDC00..=0xDFFF).contains(&low)
+                        {
+                            code = 0x10000 + ((code - 0xD800) << 10) + (low - 0xDC00);
+                            index += 6;
+                        }
+                    }
+                    value.push(char::from_u32(code).unwrap_or('\u{fffd}'));
                 }
                 other => value.push(other),
             }

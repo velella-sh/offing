@@ -76,7 +76,7 @@ fn normalize_path(path: &str, windows: bool) -> (bool, String, Vec<String>) {
 
 fn parts_equal(left: &str, right: &str, windows: bool) -> bool {
     if windows {
-        left.eq_ignore_ascii_case(right)
+        left.to_lowercase() == right.to_lowercase()
     } else {
         left == right
     }
@@ -157,5 +157,6 @@ mod tests {
             relative_path_with("c:\\Repo", "C:\\repo\\src\\a.ts", true),
             "src\\a.ts"
         );
+        assert_eq!(relative_path_with("C:\\Ü", "C:\\ü\\x", true), "x");
     }
 }

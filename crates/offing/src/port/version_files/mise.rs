@@ -212,6 +212,7 @@ type TomlResult<T> = Result<T, ()>;
 
 impl TomlParser {
     fn new(text: &str) -> Self {
+        let text = text.strip_prefix('\u{feff}').unwrap_or(text);
         Self {
             chars: text.chars().collect(),
             position: 0,

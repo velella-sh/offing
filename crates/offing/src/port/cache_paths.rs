@@ -8,16 +8,20 @@ fn env_value<'a>(env: Option<&'a Value>, key: &str) -> Option<&'a str> {
     env.and_then(|value| value.get(key)).and_then(Value::as_str)
 }
 
-fn join_path(left: &str, right: &str) -> String {
+fn join_path_with(left: &str, right: &str, separator: char) -> String {
     if left.is_empty() {
         right.to_owned()
     } else if right.is_empty() {
         left.to_owned()
-    } else if left.ends_with('/') {
+    } else if left.ends_with('/') || left.ends_with('\\') {
         format!("{left}{right}")
     } else {
-        format!("{left}/{right}")
+        format!("{left}{separator}{right}")
     }
+}
+
+fn join_path(left: &str, right: &str) -> String {
+    join_path_with(left, right, std::path::MAIN_SEPARATOR)
 }
 
 fn default_home() -> String {
@@ -52,13 +56,11 @@ pub fn default_cache_directory(
         join_path(&join_path(&join_path(&home, "Library"), "Caches"), "offing")
     } else if platform == "win32" {
         let local = env_value(env, "LOCALAPPDATA")
-            .filter(|value| !value.is_empty())
             .map(str::to_owned)
             .unwrap_or_else(|| join_path(&join_path(&home, "AppData"), "Local"));
         join_path(&join_path(&local, "offing"), "Cache")
     } else {
         let base = env_value(env, "XDG_CACHE_HOME")
-            .filter(|value| !value.is_empty())
             .map(str::to_owned)
             .unwrap_or_else(|| join_path(&home, ".cache"));
         join_path(&base, "offing")
@@ -141,6 +143,7 @@ mod tests {
             .unwrap(),
             "/xdg/offing"
         );
+        let separator = std::path::MAIN_SEPARATOR;
         assert_eq!(
             default_cache_directory(
                 Some(&json!({"LOCALAPPDATA": "C:\\Users\\me\\AppData\\Local"})),
@@ -148,8 +151,27 @@ mod tests {
                 Some("C:\\Users\\me")
             )
             .unwrap(),
-            "C:\\Users\\me\\AppData\\Local/offing/Cache"
+            format!("C:\\Users\\me\\AppData\\Local{separator}offing{separator}Cache")
         );
+        assert_eq!(
+            default_cache_directory(
+                Some(&json!({"XDG_CACHE_HOME": ""})),
+                Some(&json!("linux")),
+                Some("/home/me")
+            )
+            .unwrap(),
+            "offing"
+        );
+        assert_eq!(
+            default_cache_directory(
+                Some(&json!({"LOCALAPPDATA": ""})),
+                Some(&json!("win32")),
+                Some("C:\\Users\\me")
+            )
+            .unwrap(),
+            format!("offing{separator}Cache")
+        );
+        assert_eq!(join_path_with("C:\\a", "b", '\\'), "C:\\a\\b");
     }
 
     #[test]

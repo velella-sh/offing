@@ -163,5 +163,9 @@
   {"id":"source-files-stop-at-first","input":{"op":"sourceFiles","root":"/repo","files":{"/repo/app.py":"print(1)\n","/repo/README.md":"readme\n","/repo/node_modules/dep/index.js":"export {};\n","/repo/src/a.ts":"export const a = 1;\n"},"include":["typescript","python"],"stopAtFirst":true}},
   {"id":"source-files-has-language","input":{"op":"sourceFiles","mode":"has","root":"/repo","files":{"/repo/app.py":"print(1)\n","/repo/README.md":"readme\n","/repo/node_modules/dep/index.js":"export {};\n","/repo/src/a.ts":"export const a = 1;\n"},"language":"ruby"}},
   {"id":"runtime-schedule-node","input":{"op":"runtimeSchedule","key":"node","asOf":"2026-01-01"}},
-  {"id":"runtime-schedule-python","input":{"op":"runtimeSchedule","key":"python","asOf":"2026-01-01"}}
+  {"id":"runtime-schedule-python","input":{"op":"runtimeSchedule","key":"python","asOf":"2026-01-01"}},
+  {"id":"cache-empty-xdg","input":{"op":"cachePaths","mode":"cache","env":{"XDG_CACHE_HOME":""},"platform":"linux","home":"/home/me"}},
+  {"id":"cache-empty-local","input":{"op":"cachePaths","mode":"cache","env":{"LOCALAPPDATA":""},"platform":"win32","home":"C:\\\\Users\\\\me"}},
+  {"id":"mise-bom","input":{"op":"mise.parse","text":"﻿[tools]\nnode = \"20\"\n"}},
+  {"id":"github-actions-yaml-surrogate","input":{"op":"githubActions","mode":"runners","text":"jobs:\n  build:\n    runs-on: \"\\uD83D\\uDE00\"\n"}}
 ]
