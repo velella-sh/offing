@@ -2,8 +2,11 @@
 
 use crate::port::offing_error::{PortError, PortResult, js_non_finite_text, js_number_to_string};
 use chrono::{DateTime, Datelike, NaiveDate, Timelike, Weekday};
+use flate2::read::GzDecoder;
 use regex::Regex;
 use serde_json::{Map, Value};
+use std::collections::BTreeMap;
+use std::io::Read;
 use std::sync::OnceLock;
 
 pub const WEEK_DAYS: [&str; 7] = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
@@ -33,22 +36,67 @@ fn end_time_pattern() -> &'static Regex {
     PATTERN.get_or_init(|| Regex::new(r"^(?:(?:[01][0-9]|2[0-3]):[0-5][0-9]|24:00)$").unwrap())
 }
 
-fn zone_dirs() -> Vec<String> {
-    let mut dirs = Vec::new();
-    if let Ok(value) = std::env::var("TZDIR")
-        && !value.is_empty()
-    {
-        dirs.push(value);
+// Bundled TZif snapshot (2026f-rearguard) so validation and offsets do not depend on host
+// zoneinfo files. Baseline Node ICU 2026a rules for changed zones are applied in zone_offset.
+const TZDATA_GZ: &[u8] = include_bytes!("tzdata.bin.gz");
+
+struct EmbeddedZones {
+    payload: Vec<u8>,
+    index: BTreeMap<String, (usize, usize)>,
+}
+
+impl EmbeddedZones {
+    fn get(&self, name: &str) -> Option<Vec<u8>> {
+        let (start, end) = *self.index.get(&name.to_lowercase())?;
+        self.payload.get(start..end).map(<[u8]>::to_vec)
     }
-    for dir in [
-        "/usr/share/zoneinfo",
-        "/usr/lib/zoneinfo",
-        "/usr/share/lib/zoneinfo",
-        "/var/db/timezone/zoneinfo",
-    ] {
-        dirs.push(dir.to_string());
-    }
-    dirs
+}
+
+fn embedded_zones() -> &'static EmbeddedZones {
+    static ZONES: OnceLock<EmbeddedZones> = OnceLock::new();
+    ZONES.get_or_init(|| {
+        let mut decoder = GzDecoder::new(TZDATA_GZ);
+        let mut payload = Vec::new();
+        let _ = decoder.read_to_end(&mut payload);
+        let mut index = BTreeMap::new();
+        if payload.len() >= 9 && payload.starts_with(b"OFFZ") && payload[4] == 1 {
+            let count =
+                u32::from_be_bytes([payload[5], payload[6], payload[7], payload[8]]) as usize;
+            let mut at = 9usize;
+            for _ in 0..count {
+                let Some(name_end) = at
+                    .checked_add(2)
+                    .and_then(|next| payload.get(at..next))
+                    .map(|bytes| at + 2 + u16::from_be_bytes([bytes[0], bytes[1]]) as usize)
+                else {
+                    break;
+                };
+                if name_end > payload.len() {
+                    break;
+                }
+                let name = String::from_utf8_lossy(&payload[at + 2..name_end]).to_lowercase();
+                let Some(data_start) = name_end.checked_add(4).filter(|end| *end <= payload.len())
+                else {
+                    break;
+                };
+                let length = u32::from_be_bytes([
+                    payload[name_end],
+                    payload[name_end + 1],
+                    payload[name_end + 2],
+                    payload[name_end + 3],
+                ]) as usize;
+                let Some(data_end) = data_start
+                    .checked_add(length)
+                    .filter(|end| *end <= payload.len())
+                else {
+                    break;
+                };
+                index.insert(name, (data_start, data_end));
+                at = data_end;
+            }
+        }
+        EmbeddedZones { payload, index }
+    })
 }
 
 fn canonical_zone_alias(lower: &str) -> Option<&'static str> {
@@ -86,40 +134,8 @@ fn find_zone_file(zone: &str) -> Option<Vec<u8>> {
     if matches!(lower.as_str(), "factory" | "posixrules" | "localtime") {
         return None;
     }
-    let zone = canonical_zone_alias(&lower).unwrap_or(zone);
-    for dir in zone_dirs() {
-        let exact = std::path::Path::new(&dir).join(zone);
-        if let Ok(bytes) = std::fs::read(&exact)
-            && bytes.starts_with(b"TZif")
-        {
-            return Some(bytes);
-        }
-        // Node's Intl resolves zone names case-insensitively.
-        let mut current = std::path::PathBuf::from(&dir);
-        let mut found = true;
-        for part in zone.split('/') {
-            let Ok(entries) = std::fs::read_dir(&current) else {
-                found = false;
-                break;
-            };
-            let lower = part.to_lowercase();
-            let Some(entry) = entries
-                .flatten()
-                .find(|entry| entry.file_name().to_string_lossy().to_lowercase() == lower)
-            else {
-                found = false;
-                break;
-            };
-            current = entry.path();
-        }
-        if found
-            && let Ok(bytes) = std::fs::read(&current)
-            && bytes.starts_with(b"TZif")
-        {
-            return Some(bytes);
-        }
-    }
-    None
+    let name = canonical_zone_alias(&lower).unwrap_or(zone);
+    embedded_zones().get(name)
 }
 
 fn be_u32(bytes: &[u8], at: usize) -> Option<u32> {
