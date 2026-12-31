@@ -1,0 +1,3741 @@
+[
+  {
+    "id": "mcp-tokens-ascii",
+    "input": {
+      "op": "mcp",
+      "call": "estimateTokens",
+      "text": "abcdef"
+    }
+  },
+  {
+    "id": "mcp-tokens-unicode",
+    "input": {
+      "op": "mcp",
+      "call": "estimateTokens",
+      "text": "😀😀"
+    }
+  },
+  {
+    "id": "mcp-serialized",
+    "input": {
+      "op": "mcp",
+      "call": "serialized",
+      "value": {
+        "b": "x\n\"\\",
+        "a": [
+          1,
+          true,
+          null,
+          "é"
+        ],
+        "c": {}
+      }
+    }
+  },
+  {
+    "id": "mcp-constants",
+    "input": {
+      "op": "mcp",
+      "call": "constants"
+    }
+  },
+  {
+    "id": "clip-short",
+    "input": {
+      "op": "mcp",
+      "call": "clipText",
+      "text": "short",
+      "limit": 10
+    }
+  },
+  {
+    "id": "clip-lines",
+    "input": {
+      "op": "mcp",
+      "call": "clipText",
+      "text": "first line\nsecond line\nthird line",
+      "limit": 30
+    }
+  },
+  {
+    "id": "clip-words",
+    "input": {
+      "op": "mcp",
+      "call": "clipText",
+      "text": "one two three four five",
+      "limit": 12
+    }
+  },
+  {
+    "id": "clip-long",
+    "input": {
+      "op": "mcp",
+      "call": "clipText",
+      "text": "abcdefghijklmnopqrstuvwxyz",
+      "limit": 10
+    }
+  },
+  {
+    "id": "clip-again",
+    "input": {
+      "op": "mcp",
+      "call": "clipText",
+      "text": "first line\nsecond line …[truncated]",
+      "limit": 30
+    }
+  },
+  {
+    "id": "clip-again-short",
+    "input": {
+      "op": "mcp",
+      "call": "clipText",
+      "text": "first line\nsecond line …[truncated]",
+      "limit": 18
+    }
+  },
+  {
+    "id": "mcp-inside",
+    "input": {
+      "op": "mcp",
+      "call": "limitToolAnswer",
+      "hint": "Run the CLI for the complete answer.",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "findings",
+          "sources"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "replacement": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "severity",
+                "steps"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "info",
+                    "low",
+                    "medium",
+                    "high",
+                    "critical"
+                  ]
+                },
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "usages": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "constraints": {
+            "type": "array",
+            "minItems": 8,
+            "items": {
+              "type": "string"
+            }
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "more": {
+            "type": "object"
+          }
+        }
+      },
+      "answer": {
+        "status": "affected",
+        "findings": [
+          {
+            "id": "rule.0000:src/file0.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0000:src/file0.ts: rewrite the call and its tests",
+              "step 1 of rule.0000:src/file0.ts: rewrite the call and its tests",
+              "step 2 of rule.0000:src/file0.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0001:src/file1.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0001:src/file1.ts: rewrite the call and its tests",
+              "step 1 of rule.0001:src/file1.ts: rewrite the call and its tests",
+              "step 2 of rule.0001:src/file1.ts: rewrite the call and its tests"
+            ]
+          }
+        ],
+        "sources": [
+          "https://example.com/a"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mcp-huge",
+    "input": {
+      "op": "mcp",
+      "call": "limitToolAnswer",
+      "hint": "Run the CLI for the complete answer.",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "findings",
+          "sources"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "replacement": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "severity",
+                "steps"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "info",
+                    "low",
+                    "medium",
+                    "high",
+                    "critical"
+                  ]
+                },
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "usages": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "constraints": {
+            "type": "array",
+            "minItems": 8,
+            "items": {
+              "type": "string"
+            }
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "more": {
+            "type": "object"
+          }
+        }
+      },
+      "answer": {
+        "status": "affected",
+        "findings": [
+          {
+            "id": "rule.0000:src/file0.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0000:src/file0.ts: rewrite the call and its tests",
+              "step 1 of rule.0000:src/file0.ts: rewrite the call and its tests",
+              "step 2 of rule.0000:src/file0.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0001:src/file1.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0001:src/file1.ts: rewrite the call and its tests",
+              "step 1 of rule.0001:src/file1.ts: rewrite the call and its tests",
+              "step 2 of rule.0001:src/file1.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0002:src/file2.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0002:src/file2.ts: rewrite the call and its tests",
+              "step 1 of rule.0002:src/file2.ts: rewrite the call and its tests",
+              "step 2 of rule.0002:src/file2.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0003:src/file3.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0003:src/file3.ts: rewrite the call and its tests",
+              "step 1 of rule.0003:src/file3.ts: rewrite the call and its tests",
+              "step 2 of rule.0003:src/file3.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0004:src/file4.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0004:src/file4.ts: rewrite the call and its tests",
+              "step 1 of rule.0004:src/file4.ts: rewrite the call and its tests",
+              "step 2 of rule.0004:src/file4.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0005:src/file5.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0005:src/file5.ts: rewrite the call and its tests",
+              "step 1 of rule.0005:src/file5.ts: rewrite the call and its tests",
+              "step 2 of rule.0005:src/file5.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0006:src/file6.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0006:src/file6.ts: rewrite the call and its tests",
+              "step 1 of rule.0006:src/file6.ts: rewrite the call and its tests",
+              "step 2 of rule.0006:src/file6.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0007:src/file7.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0007:src/file7.ts: rewrite the call and its tests",
+              "step 1 of rule.0007:src/file7.ts: rewrite the call and its tests",
+              "step 2 of rule.0007:src/file7.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0008:src/file8.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0008:src/file8.ts: rewrite the call and its tests",
+              "step 1 of rule.0008:src/file8.ts: rewrite the call and its tests",
+              "step 2 of rule.0008:src/file8.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0009:src/file9.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0009:src/file9.ts: rewrite the call and its tests",
+              "step 1 of rule.0009:src/file9.ts: rewrite the call and its tests",
+              "step 2 of rule.0009:src/file9.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0010:src/file10.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0010:src/file10.ts: rewrite the call and its tests",
+              "step 1 of rule.0010:src/file10.ts: rewrite the call and its tests",
+              "step 2 of rule.0010:src/file10.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0011:src/file11.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0011:src/file11.ts: rewrite the call and its tests",
+              "step 1 of rule.0011:src/file11.ts: rewrite the call and its tests",
+              "step 2 of rule.0011:src/file11.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0012:src/file12.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0012:src/file12.ts: rewrite the call and its tests",
+              "step 1 of rule.0012:src/file12.ts: rewrite the call and its tests",
+              "step 2 of rule.0012:src/file12.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0013:src/file13.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0013:src/file13.ts: rewrite the call and its tests",
+              "step 1 of rule.0013:src/file13.ts: rewrite the call and its tests",
+              "step 2 of rule.0013:src/file13.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0014:src/file14.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0014:src/file14.ts: rewrite the call and its tests",
+              "step 1 of rule.0014:src/file14.ts: rewrite the call and its tests",
+              "step 2 of rule.0014:src/file14.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0015:src/file15.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0015:src/file15.ts: rewrite the call and its tests",
+              "step 1 of rule.0015:src/file15.ts: rewrite the call and its tests",
+              "step 2 of rule.0015:src/file15.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0016:src/file16.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0016:src/file16.ts: rewrite the call and its tests",
+              "step 1 of rule.0016:src/file16.ts: rewrite the call and its tests",
+              "step 2 of rule.0016:src/file16.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0017:src/file17.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0017:src/file17.ts: rewrite the call and its tests",
+              "step 1 of rule.0017:src/file17.ts: rewrite the call and its tests",
+              "step 2 of rule.0017:src/file17.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0018:src/file18.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0018:src/file18.ts: rewrite the call and its tests",
+              "step 1 of rule.0018:src/file18.ts: rewrite the call and its tests",
+              "step 2 of rule.0018:src/file18.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0019:src/file19.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0019:src/file19.ts: rewrite the call and its tests",
+              "step 1 of rule.0019:src/file19.ts: rewrite the call and its tests",
+              "step 2 of rule.0019:src/file19.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0020:src/file20.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0020:src/file20.ts: rewrite the call and its tests",
+              "step 1 of rule.0020:src/file20.ts: rewrite the call and its tests",
+              "step 2 of rule.0020:src/file20.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0021:src/file21.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0021:src/file21.ts: rewrite the call and its tests",
+              "step 1 of rule.0021:src/file21.ts: rewrite the call and its tests",
+              "step 2 of rule.0021:src/file21.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0022:src/file22.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0022:src/file22.ts: rewrite the call and its tests",
+              "step 1 of rule.0022:src/file22.ts: rewrite the call and its tests",
+              "step 2 of rule.0022:src/file22.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0023:src/file23.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0023:src/file23.ts: rewrite the call and its tests",
+              "step 1 of rule.0023:src/file23.ts: rewrite the call and its tests",
+              "step 2 of rule.0023:src/file23.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0024:src/file24.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0024:src/file24.ts: rewrite the call and its tests",
+              "step 1 of rule.0024:src/file24.ts: rewrite the call and its tests",
+              "step 2 of rule.0024:src/file24.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0025:src/file25.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0025:src/file25.ts: rewrite the call and its tests",
+              "step 1 of rule.0025:src/file25.ts: rewrite the call and its tests",
+              "step 2 of rule.0025:src/file25.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0026:src/file26.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0026:src/file26.ts: rewrite the call and its tests",
+              "step 1 of rule.0026:src/file26.ts: rewrite the call and its tests",
+              "step 2 of rule.0026:src/file26.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0027:src/file27.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0027:src/file27.ts: rewrite the call and its tests",
+              "step 1 of rule.0027:src/file27.ts: rewrite the call and its tests",
+              "step 2 of rule.0027:src/file27.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0028:src/file28.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0028:src/file28.ts: rewrite the call and its tests",
+              "step 1 of rule.0028:src/file28.ts: rewrite the call and its tests",
+              "step 2 of rule.0028:src/file28.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0029:src/file29.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0029:src/file29.ts: rewrite the call and its tests",
+              "step 1 of rule.0029:src/file29.ts: rewrite the call and its tests",
+              "step 2 of rule.0029:src/file29.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0030:src/file30.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0030:src/file30.ts: rewrite the call and its tests",
+              "step 1 of rule.0030:src/file30.ts: rewrite the call and its tests",
+              "step 2 of rule.0030:src/file30.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0031:src/file31.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0031:src/file31.ts: rewrite the call and its tests",
+              "step 1 of rule.0031:src/file31.ts: rewrite the call and its tests",
+              "step 2 of rule.0031:src/file31.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0032:src/file32.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0032:src/file32.ts: rewrite the call and its tests",
+              "step 1 of rule.0032:src/file32.ts: rewrite the call and its tests",
+              "step 2 of rule.0032:src/file32.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0033:src/file33.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0033:src/file33.ts: rewrite the call and its tests",
+              "step 1 of rule.0033:src/file33.ts: rewrite the call and its tests",
+              "step 2 of rule.0033:src/file33.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0034:src/file34.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0034:src/file34.ts: rewrite the call and its tests",
+              "step 1 of rule.0034:src/file34.ts: rewrite the call and its tests",
+              "step 2 of rule.0034:src/file34.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0035:src/file35.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0035:src/file35.ts: rewrite the call and its tests",
+              "step 1 of rule.0035:src/file35.ts: rewrite the call and its tests",
+              "step 2 of rule.0035:src/file35.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0036:src/file36.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0036:src/file36.ts: rewrite the call and its tests",
+              "step 1 of rule.0036:src/file36.ts: rewrite the call and its tests",
+              "step 2 of rule.0036:src/file36.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0037:src/file37.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0037:src/file37.ts: rewrite the call and its tests",
+              "step 1 of rule.0037:src/file37.ts: rewrite the call and its tests",
+              "step 2 of rule.0037:src/file37.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0038:src/file38.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0038:src/file38.ts: rewrite the call and its tests",
+              "step 1 of rule.0038:src/file38.ts: rewrite the call and its tests",
+              "step 2 of rule.0038:src/file38.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0039:src/file39.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0039:src/file39.ts: rewrite the call and its tests",
+              "step 1 of rule.0039:src/file39.ts: rewrite the call and its tests",
+              "step 2 of rule.0039:src/file39.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0040:src/file40.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0040:src/file40.ts: rewrite the call and its tests",
+              "step 1 of rule.0040:src/file40.ts: rewrite the call and its tests",
+              "step 2 of rule.0040:src/file40.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0041:src/file41.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0041:src/file41.ts: rewrite the call and its tests",
+              "step 1 of rule.0041:src/file41.ts: rewrite the call and its tests",
+              "step 2 of rule.0041:src/file41.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0042:src/file42.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0042:src/file42.ts: rewrite the call and its tests",
+              "step 1 of rule.0042:src/file42.ts: rewrite the call and its tests",
+              "step 2 of rule.0042:src/file42.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0043:src/file43.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0043:src/file43.ts: rewrite the call and its tests",
+              "step 1 of rule.0043:src/file43.ts: rewrite the call and its tests",
+              "step 2 of rule.0043:src/file43.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0044:src/file44.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0044:src/file44.ts: rewrite the call and its tests",
+              "step 1 of rule.0044:src/file44.ts: rewrite the call and its tests",
+              "step 2 of rule.0044:src/file44.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0045:src/file45.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0045:src/file45.ts: rewrite the call and its tests",
+              "step 1 of rule.0045:src/file45.ts: rewrite the call and its tests",
+              "step 2 of rule.0045:src/file45.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0046:src/file46.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0046:src/file46.ts: rewrite the call and its tests",
+              "step 1 of rule.0046:src/file46.ts: rewrite the call and its tests",
+              "step 2 of rule.0046:src/file46.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0047:src/file47.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0047:src/file47.ts: rewrite the call and its tests",
+              "step 1 of rule.0047:src/file47.ts: rewrite the call and its tests",
+              "step 2 of rule.0047:src/file47.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0048:src/file48.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0048:src/file48.ts: rewrite the call and its tests",
+              "step 1 of rule.0048:src/file48.ts: rewrite the call and its tests",
+              "step 2 of rule.0048:src/file48.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0049:src/file49.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0049:src/file49.ts: rewrite the call and its tests",
+              "step 1 of rule.0049:src/file49.ts: rewrite the call and its tests",
+              "step 2 of rule.0049:src/file49.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0050:src/file50.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0050:src/file50.ts: rewrite the call and its tests",
+              "step 1 of rule.0050:src/file50.ts: rewrite the call and its tests",
+              "step 2 of rule.0050:src/file50.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0051:src/file51.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0051:src/file51.ts: rewrite the call and its tests",
+              "step 1 of rule.0051:src/file51.ts: rewrite the call and its tests",
+              "step 2 of rule.0051:src/file51.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0052:src/file52.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0052:src/file52.ts: rewrite the call and its tests",
+              "step 1 of rule.0052:src/file52.ts: rewrite the call and its tests",
+              "step 2 of rule.0052:src/file52.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0053:src/file53.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0053:src/file53.ts: rewrite the call and its tests",
+              "step 1 of rule.0053:src/file53.ts: rewrite the call and its tests",
+              "step 2 of rule.0053:src/file53.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0054:src/file54.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0054:src/file54.ts: rewrite the call and its tests",
+              "step 1 of rule.0054:src/file54.ts: rewrite the call and its tests",
+              "step 2 of rule.0054:src/file54.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0055:src/file55.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0055:src/file55.ts: rewrite the call and its tests",
+              "step 1 of rule.0055:src/file55.ts: rewrite the call and its tests",
+              "step 2 of rule.0055:src/file55.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0056:src/file56.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0056:src/file56.ts: rewrite the call and its tests",
+              "step 1 of rule.0056:src/file56.ts: rewrite the call and its tests",
+              "step 2 of rule.0056:src/file56.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0057:src/file57.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0057:src/file57.ts: rewrite the call and its tests",
+              "step 1 of rule.0057:src/file57.ts: rewrite the call and its tests",
+              "step 2 of rule.0057:src/file57.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0058:src/file58.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0058:src/file58.ts: rewrite the call and its tests",
+              "step 1 of rule.0058:src/file58.ts: rewrite the call and its tests",
+              "step 2 of rule.0058:src/file58.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0059:src/file59.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0059:src/file59.ts: rewrite the call and its tests",
+              "step 1 of rule.0059:src/file59.ts: rewrite the call and its tests",
+              "step 2 of rule.0059:src/file59.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0060:src/file60.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0060:src/file60.ts: rewrite the call and its tests",
+              "step 1 of rule.0060:src/file60.ts: rewrite the call and its tests",
+              "step 2 of rule.0060:src/file60.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0061:src/file61.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0061:src/file61.ts: rewrite the call and its tests",
+              "step 1 of rule.0061:src/file61.ts: rewrite the call and its tests",
+              "step 2 of rule.0061:src/file61.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0062:src/file62.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0062:src/file62.ts: rewrite the call and its tests",
+              "step 1 of rule.0062:src/file62.ts: rewrite the call and its tests",
+              "step 2 of rule.0062:src/file62.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0063:src/file63.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0063:src/file63.ts: rewrite the call and its tests",
+              "step 1 of rule.0063:src/file63.ts: rewrite the call and its tests",
+              "step 2 of rule.0063:src/file63.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0064:src/file64.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0064:src/file64.ts: rewrite the call and its tests",
+              "step 1 of rule.0064:src/file64.ts: rewrite the call and its tests",
+              "step 2 of rule.0064:src/file64.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0065:src/file65.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0065:src/file65.ts: rewrite the call and its tests",
+              "step 1 of rule.0065:src/file65.ts: rewrite the call and its tests",
+              "step 2 of rule.0065:src/file65.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0066:src/file66.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0066:src/file66.ts: rewrite the call and its tests",
+              "step 1 of rule.0066:src/file66.ts: rewrite the call and its tests",
+              "step 2 of rule.0066:src/file66.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0067:src/file67.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0067:src/file67.ts: rewrite the call and its tests",
+              "step 1 of rule.0067:src/file67.ts: rewrite the call and its tests",
+              "step 2 of rule.0067:src/file67.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0068:src/file68.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0068:src/file68.ts: rewrite the call and its tests",
+              "step 1 of rule.0068:src/file68.ts: rewrite the call and its tests",
+              "step 2 of rule.0068:src/file68.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0069:src/file69.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0069:src/file69.ts: rewrite the call and its tests",
+              "step 1 of rule.0069:src/file69.ts: rewrite the call and its tests",
+              "step 2 of rule.0069:src/file69.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0070:src/file70.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0070:src/file70.ts: rewrite the call and its tests",
+              "step 1 of rule.0070:src/file70.ts: rewrite the call and its tests",
+              "step 2 of rule.0070:src/file70.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0071:src/file71.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0071:src/file71.ts: rewrite the call and its tests",
+              "step 1 of rule.0071:src/file71.ts: rewrite the call and its tests",
+              "step 2 of rule.0071:src/file71.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0072:src/file72.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0072:src/file72.ts: rewrite the call and its tests",
+              "step 1 of rule.0072:src/file72.ts: rewrite the call and its tests",
+              "step 2 of rule.0072:src/file72.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0073:src/file73.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0073:src/file73.ts: rewrite the call and its tests",
+              "step 1 of rule.0073:src/file73.ts: rewrite the call and its tests",
+              "step 2 of rule.0073:src/file73.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0074:src/file74.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0074:src/file74.ts: rewrite the call and its tests",
+              "step 1 of rule.0074:src/file74.ts: rewrite the call and its tests",
+              "step 2 of rule.0074:src/file74.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0075:src/file75.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0075:src/file75.ts: rewrite the call and its tests",
+              "step 1 of rule.0075:src/file75.ts: rewrite the call and its tests",
+              "step 2 of rule.0075:src/file75.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0076:src/file76.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0076:src/file76.ts: rewrite the call and its tests",
+              "step 1 of rule.0076:src/file76.ts: rewrite the call and its tests",
+              "step 2 of rule.0076:src/file76.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0077:src/file77.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0077:src/file77.ts: rewrite the call and its tests",
+              "step 1 of rule.0077:src/file77.ts: rewrite the call and its tests",
+              "step 2 of rule.0077:src/file77.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0078:src/file78.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0078:src/file78.ts: rewrite the call and its tests",
+              "step 1 of rule.0078:src/file78.ts: rewrite the call and its tests",
+              "step 2 of rule.0078:src/file78.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0079:src/file79.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0079:src/file79.ts: rewrite the call and its tests",
+              "step 1 of rule.0079:src/file79.ts: rewrite the call and its tests",
+              "step 2 of rule.0079:src/file79.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0080:src/file80.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0080:src/file80.ts: rewrite the call and its tests",
+              "step 1 of rule.0080:src/file80.ts: rewrite the call and its tests",
+              "step 2 of rule.0080:src/file80.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0081:src/file81.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0081:src/file81.ts: rewrite the call and its tests",
+              "step 1 of rule.0081:src/file81.ts: rewrite the call and its tests",
+              "step 2 of rule.0081:src/file81.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0082:src/file82.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0082:src/file82.ts: rewrite the call and its tests",
+              "step 1 of rule.0082:src/file82.ts: rewrite the call and its tests",
+              "step 2 of rule.0082:src/file82.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0083:src/file83.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0083:src/file83.ts: rewrite the call and its tests",
+              "step 1 of rule.0083:src/file83.ts: rewrite the call and its tests",
+              "step 2 of rule.0083:src/file83.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0084:src/file84.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0084:src/file84.ts: rewrite the call and its tests",
+              "step 1 of rule.0084:src/file84.ts: rewrite the call and its tests",
+              "step 2 of rule.0084:src/file84.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0085:src/file85.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0085:src/file85.ts: rewrite the call and its tests",
+              "step 1 of rule.0085:src/file85.ts: rewrite the call and its tests",
+              "step 2 of rule.0085:src/file85.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0086:src/file86.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0086:src/file86.ts: rewrite the call and its tests",
+              "step 1 of rule.0086:src/file86.ts: rewrite the call and its tests",
+              "step 2 of rule.0086:src/file86.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0087:src/file87.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0087:src/file87.ts: rewrite the call and its tests",
+              "step 1 of rule.0087:src/file87.ts: rewrite the call and its tests",
+              "step 2 of rule.0087:src/file87.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0088:src/file88.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0088:src/file88.ts: rewrite the call and its tests",
+              "step 1 of rule.0088:src/file88.ts: rewrite the call and its tests",
+              "step 2 of rule.0088:src/file88.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0089:src/file89.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0089:src/file89.ts: rewrite the call and its tests",
+              "step 1 of rule.0089:src/file89.ts: rewrite the call and its tests",
+              "step 2 of rule.0089:src/file89.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0090:src/file90.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0090:src/file90.ts: rewrite the call and its tests",
+              "step 1 of rule.0090:src/file90.ts: rewrite the call and its tests",
+              "step 2 of rule.0090:src/file90.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0091:src/file91.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0091:src/file91.ts: rewrite the call and its tests",
+              "step 1 of rule.0091:src/file91.ts: rewrite the call and its tests",
+              "step 2 of rule.0091:src/file91.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0092:src/file92.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0092:src/file92.ts: rewrite the call and its tests",
+              "step 1 of rule.0092:src/file92.ts: rewrite the call and its tests",
+              "step 2 of rule.0092:src/file92.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0093:src/file93.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0093:src/file93.ts: rewrite the call and its tests",
+              "step 1 of rule.0093:src/file93.ts: rewrite the call and its tests",
+              "step 2 of rule.0093:src/file93.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0094:src/file94.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0094:src/file94.ts: rewrite the call and its tests",
+              "step 1 of rule.0094:src/file94.ts: rewrite the call and its tests",
+              "step 2 of rule.0094:src/file94.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0095:src/file95.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0095:src/file95.ts: rewrite the call and its tests",
+              "step 1 of rule.0095:src/file95.ts: rewrite the call and its tests",
+              "step 2 of rule.0095:src/file95.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0096:src/file96.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0096:src/file96.ts: rewrite the call and its tests",
+              "step 1 of rule.0096:src/file96.ts: rewrite the call and its tests",
+              "step 2 of rule.0096:src/file96.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0097:src/file97.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0097:src/file97.ts: rewrite the call and its tests",
+              "step 1 of rule.0097:src/file97.ts: rewrite the call and its tests",
+              "step 2 of rule.0097:src/file97.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0098:src/file98.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0098:src/file98.ts: rewrite the call and its tests",
+              "step 1 of rule.0098:src/file98.ts: rewrite the call and its tests",
+              "step 2 of rule.0098:src/file98.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0099:src/file99.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0099:src/file99.ts: rewrite the call and its tests",
+              "step 1 of rule.0099:src/file99.ts: rewrite the call and its tests",
+              "step 2 of rule.0099:src/file99.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0100:src/file100.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0100:src/file100.ts: rewrite the call and its tests",
+              "step 1 of rule.0100:src/file100.ts: rewrite the call and its tests",
+              "step 2 of rule.0100:src/file100.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0101:src/file101.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0101:src/file101.ts: rewrite the call and its tests",
+              "step 1 of rule.0101:src/file101.ts: rewrite the call and its tests",
+              "step 2 of rule.0101:src/file101.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0102:src/file102.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0102:src/file102.ts: rewrite the call and its tests",
+              "step 1 of rule.0102:src/file102.ts: rewrite the call and its tests",
+              "step 2 of rule.0102:src/file102.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0103:src/file103.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0103:src/file103.ts: rewrite the call and its tests",
+              "step 1 of rule.0103:src/file103.ts: rewrite the call and its tests",
+              "step 2 of rule.0103:src/file103.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0104:src/file104.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0104:src/file104.ts: rewrite the call and its tests",
+              "step 1 of rule.0104:src/file104.ts: rewrite the call and its tests",
+              "step 2 of rule.0104:src/file104.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0105:src/file105.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0105:src/file105.ts: rewrite the call and its tests",
+              "step 1 of rule.0105:src/file105.ts: rewrite the call and its tests",
+              "step 2 of rule.0105:src/file105.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0106:src/file106.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0106:src/file106.ts: rewrite the call and its tests",
+              "step 1 of rule.0106:src/file106.ts: rewrite the call and its tests",
+              "step 2 of rule.0106:src/file106.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0107:src/file107.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0107:src/file107.ts: rewrite the call and its tests",
+              "step 1 of rule.0107:src/file107.ts: rewrite the call and its tests",
+              "step 2 of rule.0107:src/file107.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0108:src/file108.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0108:src/file108.ts: rewrite the call and its tests",
+              "step 1 of rule.0108:src/file108.ts: rewrite the call and its tests",
+              "step 2 of rule.0108:src/file108.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0109:src/file109.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0109:src/file109.ts: rewrite the call and its tests",
+              "step 1 of rule.0109:src/file109.ts: rewrite the call and its tests",
+              "step 2 of rule.0109:src/file109.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0110:src/file110.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0110:src/file110.ts: rewrite the call and its tests",
+              "step 1 of rule.0110:src/file110.ts: rewrite the call and its tests",
+              "step 2 of rule.0110:src/file110.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0111:src/file111.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0111:src/file111.ts: rewrite the call and its tests",
+              "step 1 of rule.0111:src/file111.ts: rewrite the call and its tests",
+              "step 2 of rule.0111:src/file111.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0112:src/file112.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0112:src/file112.ts: rewrite the call and its tests",
+              "step 1 of rule.0112:src/file112.ts: rewrite the call and its tests",
+              "step 2 of rule.0112:src/file112.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0113:src/file113.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0113:src/file113.ts: rewrite the call and its tests",
+              "step 1 of rule.0113:src/file113.ts: rewrite the call and its tests",
+              "step 2 of rule.0113:src/file113.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0114:src/file114.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0114:src/file114.ts: rewrite the call and its tests",
+              "step 1 of rule.0114:src/file114.ts: rewrite the call and its tests",
+              "step 2 of rule.0114:src/file114.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0115:src/file115.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0115:src/file115.ts: rewrite the call and its tests",
+              "step 1 of rule.0115:src/file115.ts: rewrite the call and its tests",
+              "step 2 of rule.0115:src/file115.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0116:src/file116.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0116:src/file116.ts: rewrite the call and its tests",
+              "step 1 of rule.0116:src/file116.ts: rewrite the call and its tests",
+              "step 2 of rule.0116:src/file116.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0117:src/file117.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0117:src/file117.ts: rewrite the call and its tests",
+              "step 1 of rule.0117:src/file117.ts: rewrite the call and its tests",
+              "step 2 of rule.0117:src/file117.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0118:src/file118.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0118:src/file118.ts: rewrite the call and its tests",
+              "step 1 of rule.0118:src/file118.ts: rewrite the call and its tests",
+              "step 2 of rule.0118:src/file118.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0119:src/file119.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0119:src/file119.ts: rewrite the call and its tests",
+              "step 1 of rule.0119:src/file119.ts: rewrite the call and its tests",
+              "step 2 of rule.0119:src/file119.ts: rewrite the call and its tests"
+            ]
+          }
+        ],
+        "sources": [
+          "https://example.com/a"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mcp-severity",
+    "input": {
+      "op": "mcp",
+      "call": "limitToolAnswer",
+      "hint": "Run the CLI for the complete answer.",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "findings",
+          "sources"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "replacement": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "severity",
+                "steps"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "info",
+                    "low",
+                    "medium",
+                    "high",
+                    "critical"
+                  ]
+                },
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "usages": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "constraints": {
+            "type": "array",
+            "minItems": 8,
+            "items": {
+              "type": "string"
+            }
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "more": {
+            "type": "object"
+          }
+        }
+      },
+      "answer": {
+        "status": "affected",
+        "findings": [
+          {
+            "id": "rule.0",
+            "severity": "low",
+            "steps": [
+              "step 0 of rule.0: rewrite the call and its tests",
+              "step 1 of rule.0: rewrite the call and its tests",
+              "step 2 of rule.0: rewrite the call and its tests",
+              "step 3 of rule.0: rewrite the call and its tests",
+              "step 4 of rule.0: rewrite the call and its tests",
+              "step 5 of rule.0: rewrite the call and its tests",
+              "step 6 of rule.0: rewrite the call and its tests",
+              "step 7 of rule.0: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.1",
+            "severity": "critical",
+            "steps": [
+              "step 0 of rule.1: rewrite the call and its tests",
+              "step 1 of rule.1: rewrite the call and its tests",
+              "step 2 of rule.1: rewrite the call and its tests",
+              "step 3 of rule.1: rewrite the call and its tests",
+              "step 4 of rule.1: rewrite the call and its tests",
+              "step 5 of rule.1: rewrite the call and its tests",
+              "step 6 of rule.1: rewrite the call and its tests",
+              "step 7 of rule.1: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.2",
+            "severity": "info",
+            "steps": [
+              "step 0 of rule.2: rewrite the call and its tests",
+              "step 1 of rule.2: rewrite the call and its tests",
+              "step 2 of rule.2: rewrite the call and its tests",
+              "step 3 of rule.2: rewrite the call and its tests",
+              "step 4 of rule.2: rewrite the call and its tests",
+              "step 5 of rule.2: rewrite the call and its tests",
+              "step 6 of rule.2: rewrite the call and its tests",
+              "step 7 of rule.2: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.3",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.3: rewrite the call and its tests",
+              "step 1 of rule.3: rewrite the call and its tests",
+              "step 2 of rule.3: rewrite the call and its tests",
+              "step 3 of rule.3: rewrite the call and its tests",
+              "step 4 of rule.3: rewrite the call and its tests",
+              "step 5 of rule.3: rewrite the call and its tests",
+              "step 6 of rule.3: rewrite the call and its tests",
+              "step 7 of rule.3: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.4",
+            "severity": "medium",
+            "steps": [
+              "step 0 of rule.4: rewrite the call and its tests",
+              "step 1 of rule.4: rewrite the call and its tests",
+              "step 2 of rule.4: rewrite the call and its tests",
+              "step 3 of rule.4: rewrite the call and its tests",
+              "step 4 of rule.4: rewrite the call and its tests",
+              "step 5 of rule.4: rewrite the call and its tests",
+              "step 6 of rule.4: rewrite the call and its tests",
+              "step 7 of rule.4: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.5",
+            "severity": "info",
+            "steps": [
+              "step 0 of rule.5: rewrite the call and its tests",
+              "step 1 of rule.5: rewrite the call and its tests",
+              "step 2 of rule.5: rewrite the call and its tests",
+              "step 3 of rule.5: rewrite the call and its tests",
+              "step 4 of rule.5: rewrite the call and its tests",
+              "step 5 of rule.5: rewrite the call and its tests",
+              "step 6 of rule.5: rewrite the call and its tests",
+              "step 7 of rule.5: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.6",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.6: rewrite the call and its tests",
+              "step 1 of rule.6: rewrite the call and its tests",
+              "step 2 of rule.6: rewrite the call and its tests",
+              "step 3 of rule.6: rewrite the call and its tests",
+              "step 4 of rule.6: rewrite the call and its tests",
+              "step 5 of rule.6: rewrite the call and its tests",
+              "step 6 of rule.6: rewrite the call and its tests",
+              "step 7 of rule.6: rewrite the call and its tests"
+            ]
+          }
+        ],
+        "sources": [
+          "https://example.com/a"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mcp-first-huge",
+    "input": {
+      "op": "mcp",
+      "call": "limitToolAnswer",
+      "hint": "Run the CLI for the complete answer.",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "findings",
+          "sources"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "replacement": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "severity",
+                "steps"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "info",
+                    "low",
+                    "medium",
+                    "high",
+                    "critical"
+                  ]
+                },
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "usages": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "constraints": {
+            "type": "array",
+            "minItems": 8,
+            "items": {
+              "type": "string"
+            }
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "more": {
+            "type": "object"
+          }
+        }
+      },
+      "answer": {
+        "status": "affected",
+        "findings": [
+          {
+            "id": "rule.huge",
+            "severity": "critical",
+            "steps": [
+              "step 0 of rule.huge: rewrite the call and its tests",
+              "step 1 of rule.huge: rewrite the call and its tests",
+              "step 2 of rule.huge: rewrite the call and its tests",
+              "step 3 of rule.huge: rewrite the call and its tests",
+              "step 4 of rule.huge: rewrite the call and its tests",
+              "step 5 of rule.huge: rewrite the call and its tests",
+              "step 6 of rule.huge: rewrite the call and its tests",
+              "step 7 of rule.huge: rewrite the call and its tests",
+              "step 8 of rule.huge: rewrite the call and its tests",
+              "step 9 of rule.huge: rewrite the call and its tests",
+              "step 10 of rule.huge: rewrite the call and its tests",
+              "step 11 of rule.huge: rewrite the call and its tests",
+              "step 12 of rule.huge: rewrite the call and its tests",
+              "step 13 of rule.huge: rewrite the call and its tests",
+              "step 14 of rule.huge: rewrite the call and its tests",
+              "step 15 of rule.huge: rewrite the call and its tests",
+              "step 16 of rule.huge: rewrite the call and its tests",
+              "step 17 of rule.huge: rewrite the call and its tests",
+              "step 18 of rule.huge: rewrite the call and its tests",
+              "step 19 of rule.huge: rewrite the call and its tests",
+              "step 20 of rule.huge: rewrite the call and its tests",
+              "step 21 of rule.huge: rewrite the call and its tests",
+              "step 22 of rule.huge: rewrite the call and its tests",
+              "step 23 of rule.huge: rewrite the call and its tests",
+              "step 24 of rule.huge: rewrite the call and its tests",
+              "step 25 of rule.huge: rewrite the call and its tests",
+              "step 26 of rule.huge: rewrite the call and its tests",
+              "step 27 of rule.huge: rewrite the call and its tests",
+              "step 28 of rule.huge: rewrite the call and its tests",
+              "step 29 of rule.huge: rewrite the call and its tests",
+              "step 30 of rule.huge: rewrite the call and its tests",
+              "step 31 of rule.huge: rewrite the call and its tests",
+              "step 32 of rule.huge: rewrite the call and its tests",
+              "step 33 of rule.huge: rewrite the call and its tests",
+              "step 34 of rule.huge: rewrite the call and its tests",
+              "step 35 of rule.huge: rewrite the call and its tests",
+              "step 36 of rule.huge: rewrite the call and its tests",
+              "step 37 of rule.huge: rewrite the call and its tests",
+              "step 38 of rule.huge: rewrite the call and its tests",
+              "step 39 of rule.huge: rewrite the call and its tests",
+              "step 40 of rule.huge: rewrite the call and its tests",
+              "step 41 of rule.huge: rewrite the call and its tests",
+              "step 42 of rule.huge: rewrite the call and its tests",
+              "step 43 of rule.huge: rewrite the call and its tests",
+              "step 44 of rule.huge: rewrite the call and its tests",
+              "step 45 of rule.huge: rewrite the call and its tests",
+              "step 46 of rule.huge: rewrite the call and its tests",
+              "step 47 of rule.huge: rewrite the call and its tests",
+              "step 48 of rule.huge: rewrite the call and its tests",
+              "step 49 of rule.huge: rewrite the call and its tests",
+              "step 50 of rule.huge: rewrite the call and its tests",
+              "step 51 of rule.huge: rewrite the call and its tests",
+              "step 52 of rule.huge: rewrite the call and its tests",
+              "step 53 of rule.huge: rewrite the call and its tests",
+              "step 54 of rule.huge: rewrite the call and its tests",
+              "step 55 of rule.huge: rewrite the call and its tests",
+              "step 56 of rule.huge: rewrite the call and its tests",
+              "step 57 of rule.huge: rewrite the call and its tests",
+              "step 58 of rule.huge: rewrite the call and its tests",
+              "step 59 of rule.huge: rewrite the call and its tests",
+              "step 60 of rule.huge: rewrite the call and its tests",
+              "step 61 of rule.huge: rewrite the call and its tests",
+              "step 62 of rule.huge: rewrite the call and its tests",
+              "step 63 of rule.huge: rewrite the call and its tests",
+              "step 64 of rule.huge: rewrite the call and its tests",
+              "step 65 of rule.huge: rewrite the call and its tests",
+              "step 66 of rule.huge: rewrite the call and its tests",
+              "step 67 of rule.huge: rewrite the call and its tests",
+              "step 68 of rule.huge: rewrite the call and its tests",
+              "step 69 of rule.huge: rewrite the call and its tests",
+              "step 70 of rule.huge: rewrite the call and its tests",
+              "step 71 of rule.huge: rewrite the call and its tests",
+              "step 72 of rule.huge: rewrite the call and its tests",
+              "step 73 of rule.huge: rewrite the call and its tests",
+              "step 74 of rule.huge: rewrite the call and its tests",
+              "step 75 of rule.huge: rewrite the call and its tests",
+              "step 76 of rule.huge: rewrite the call and its tests",
+              "step 77 of rule.huge: rewrite the call and its tests",
+              "step 78 of rule.huge: rewrite the call and its tests",
+              "step 79 of rule.huge: rewrite the call and its tests",
+              "step 80 of rule.huge: rewrite the call and its tests",
+              "step 81 of rule.huge: rewrite the call and its tests",
+              "step 82 of rule.huge: rewrite the call and its tests",
+              "step 83 of rule.huge: rewrite the call and its tests",
+              "step 84 of rule.huge: rewrite the call and its tests",
+              "step 85 of rule.huge: rewrite the call and its tests",
+              "step 86 of rule.huge: rewrite the call and its tests",
+              "step 87 of rule.huge: rewrite the call and its tests",
+              "step 88 of rule.huge: rewrite the call and its tests",
+              "step 89 of rule.huge: rewrite the call and its tests",
+              "step 90 of rule.huge: rewrite the call and its tests",
+              "step 91 of rule.huge: rewrite the call and its tests",
+              "step 92 of rule.huge: rewrite the call and its tests",
+              "step 93 of rule.huge: rewrite the call and its tests",
+              "step 94 of rule.huge: rewrite the call and its tests",
+              "step 95 of rule.huge: rewrite the call and its tests",
+              "step 96 of rule.huge: rewrite the call and its tests",
+              "step 97 of rule.huge: rewrite the call and its tests",
+              "step 98 of rule.huge: rewrite the call and its tests",
+              "step 99 of rule.huge: rewrite the call and its tests",
+              "step 100 of rule.huge: rewrite the call and its tests",
+              "step 101 of rule.huge: rewrite the call and its tests",
+              "step 102 of rule.huge: rewrite the call and its tests",
+              "step 103 of rule.huge: rewrite the call and its tests",
+              "step 104 of rule.huge: rewrite the call and its tests",
+              "step 105 of rule.huge: rewrite the call and its tests",
+              "step 106 of rule.huge: rewrite the call and its tests",
+              "step 107 of rule.huge: rewrite the call and its tests",
+              "step 108 of rule.huge: rewrite the call and its tests",
+              "step 109 of rule.huge: rewrite the call and its tests",
+              "step 110 of rule.huge: rewrite the call and its tests",
+              "step 111 of rule.huge: rewrite the call and its tests",
+              "step 112 of rule.huge: rewrite the call and its tests",
+              "step 113 of rule.huge: rewrite the call and its tests",
+              "step 114 of rule.huge: rewrite the call and its tests",
+              "step 115 of rule.huge: rewrite the call and its tests",
+              "step 116 of rule.huge: rewrite the call and its tests",
+              "step 117 of rule.huge: rewrite the call and its tests",
+              "step 118 of rule.huge: rewrite the call and its tests",
+              "step 119 of rule.huge: rewrite the call and its tests",
+              "step 120 of rule.huge: rewrite the call and its tests",
+              "step 121 of rule.huge: rewrite the call and its tests",
+              "step 122 of rule.huge: rewrite the call and its tests",
+              "step 123 of rule.huge: rewrite the call and its tests",
+              "step 124 of rule.huge: rewrite the call and its tests",
+              "step 125 of rule.huge: rewrite the call and its tests",
+              "step 126 of rule.huge: rewrite the call and its tests",
+              "step 127 of rule.huge: rewrite the call and its tests",
+              "step 128 of rule.huge: rewrite the call and its tests",
+              "step 129 of rule.huge: rewrite the call and its tests",
+              "step 130 of rule.huge: rewrite the call and its tests",
+              "step 131 of rule.huge: rewrite the call and its tests",
+              "step 132 of rule.huge: rewrite the call and its tests",
+              "step 133 of rule.huge: rewrite the call and its tests",
+              "step 134 of rule.huge: rewrite the call and its tests",
+              "step 135 of rule.huge: rewrite the call and its tests",
+              "step 136 of rule.huge: rewrite the call and its tests",
+              "step 137 of rule.huge: rewrite the call and its tests",
+              "step 138 of rule.huge: rewrite the call and its tests",
+              "step 139 of rule.huge: rewrite the call and its tests",
+              "step 140 of rule.huge: rewrite the call and its tests",
+              "step 141 of rule.huge: rewrite the call and its tests",
+              "step 142 of rule.huge: rewrite the call and its tests",
+              "step 143 of rule.huge: rewrite the call and its tests",
+              "step 144 of rule.huge: rewrite the call and its tests",
+              "step 145 of rule.huge: rewrite the call and its tests",
+              "step 146 of rule.huge: rewrite the call and its tests",
+              "step 147 of rule.huge: rewrite the call and its tests",
+              "step 148 of rule.huge: rewrite the call and its tests",
+              "step 149 of rule.huge: rewrite the call and its tests",
+              "step 150 of rule.huge: rewrite the call and its tests",
+              "step 151 of rule.huge: rewrite the call and its tests",
+              "step 152 of rule.huge: rewrite the call and its tests",
+              "step 153 of rule.huge: rewrite the call and its tests",
+              "step 154 of rule.huge: rewrite the call and its tests",
+              "step 155 of rule.huge: rewrite the call and its tests",
+              "step 156 of rule.huge: rewrite the call and its tests",
+              "step 157 of rule.huge: rewrite the call and its tests",
+              "step 158 of rule.huge: rewrite the call and its tests",
+              "step 159 of rule.huge: rewrite the call and its tests",
+              "step 160 of rule.huge: rewrite the call and its tests",
+              "step 161 of rule.huge: rewrite the call and its tests",
+              "step 162 of rule.huge: rewrite the call and its tests",
+              "step 163 of rule.huge: rewrite the call and its tests",
+              "step 164 of rule.huge: rewrite the call and its tests",
+              "step 165 of rule.huge: rewrite the call and its tests",
+              "step 166 of rule.huge: rewrite the call and its tests",
+              "step 167 of rule.huge: rewrite the call and its tests",
+              "step 168 of rule.huge: rewrite the call and its tests",
+              "step 169 of rule.huge: rewrite the call and its tests",
+              "step 170 of rule.huge: rewrite the call and its tests",
+              "step 171 of rule.huge: rewrite the call and its tests",
+              "step 172 of rule.huge: rewrite the call and its tests",
+              "step 173 of rule.huge: rewrite the call and its tests",
+              "step 174 of rule.huge: rewrite the call and its tests",
+              "step 175 of rule.huge: rewrite the call and its tests",
+              "step 176 of rule.huge: rewrite the call and its tests",
+              "step 177 of rule.huge: rewrite the call and its tests",
+              "step 178 of rule.huge: rewrite the call and its tests",
+              "step 179 of rule.huge: rewrite the call and its tests",
+              "step 180 of rule.huge: rewrite the call and its tests",
+              "step 181 of rule.huge: rewrite the call and its tests",
+              "step 182 of rule.huge: rewrite the call and its tests",
+              "step 183 of rule.huge: rewrite the call and its tests",
+              "step 184 of rule.huge: rewrite the call and its tests",
+              "step 185 of rule.huge: rewrite the call and its tests",
+              "step 186 of rule.huge: rewrite the call and its tests",
+              "step 187 of rule.huge: rewrite the call and its tests",
+              "step 188 of rule.huge: rewrite the call and its tests",
+              "step 189 of rule.huge: rewrite the call and its tests",
+              "step 190 of rule.huge: rewrite the call and its tests",
+              "step 191 of rule.huge: rewrite the call and its tests",
+              "step 192 of rule.huge: rewrite the call and its tests",
+              "step 193 of rule.huge: rewrite the call and its tests",
+              "step 194 of rule.huge: rewrite the call and its tests",
+              "step 195 of rule.huge: rewrite the call and its tests",
+              "step 196 of rule.huge: rewrite the call and its tests",
+              "step 197 of rule.huge: rewrite the call and its tests",
+              "step 198 of rule.huge: rewrite the call and its tests",
+              "step 199 of rule.huge: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0000:src/file0.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0000:src/file0.ts: rewrite the call and its tests",
+              "step 1 of rule.0000:src/file0.ts: rewrite the call and its tests",
+              "step 2 of rule.0000:src/file0.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0001:src/file1.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0001:src/file1.ts: rewrite the call and its tests",
+              "step 1 of rule.0001:src/file1.ts: rewrite the call and its tests",
+              "step 2 of rule.0001:src/file1.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0002:src/file2.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0002:src/file2.ts: rewrite the call and its tests",
+              "step 1 of rule.0002:src/file2.ts: rewrite the call and its tests",
+              "step 2 of rule.0002:src/file2.ts: rewrite the call and its tests"
+            ]
+          }
+        ],
+        "sources": [
+          "https://example.com/a"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mcp-wrapper",
+    "input": {
+      "op": "mcp",
+      "call": "limitToolAnswer",
+      "hint": "Run the CLI for the complete answer.",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "findings",
+          "sources"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "replacement": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "severity",
+                "steps"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "info",
+                    "low",
+                    "medium",
+                    "high",
+                    "critical"
+                  ]
+                },
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "usages": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "constraints": {
+            "type": "array",
+            "minItems": 8,
+            "items": {
+              "type": "string"
+            }
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "more": {
+            "type": "object"
+          }
+        }
+      },
+      "answer": {
+        "status": "affected",
+        "findings": [
+          {
+            "id": "rule.wrapper",
+            "severity": "critical",
+            "steps": [
+              "step 0 of rule.wrapper: rewrite the call and its tests",
+              "step 1 of rule.wrapper: rewrite the call and its tests",
+              "step 2 of rule.wrapper: rewrite the call and its tests",
+              "step 3 of rule.wrapper: rewrite the call and its tests",
+              "step 4 of rule.wrapper: rewrite the call and its tests",
+              "step 5 of rule.wrapper: rewrite the call and its tests",
+              "step 6 of rule.wrapper: rewrite the call and its tests",
+              "step 7 of rule.wrapper: rewrite the call and its tests",
+              "step 8 of rule.wrapper: rewrite the call and its tests",
+              "step 9 of rule.wrapper: rewrite the call and its tests",
+              "step 10 of rule.wrapper: rewrite the call and its tests",
+              "step 11 of rule.wrapper: rewrite the call and its tests",
+              "step 12 of rule.wrapper: rewrite the call and its tests",
+              "step 13 of rule.wrapper: rewrite the call and its tests",
+              "step 14 of rule.wrapper: rewrite the call and its tests",
+              "step 15 of rule.wrapper: rewrite the call and its tests",
+              "step 16 of rule.wrapper: rewrite the call and its tests",
+              "step 17 of rule.wrapper: rewrite the call and its tests",
+              "step 18 of rule.wrapper: rewrite the call and its tests",
+              "step 19 of rule.wrapper: rewrite the call and its tests",
+              "step 20 of rule.wrapper: rewrite the call and its tests",
+              "step 21 of rule.wrapper: rewrite the call and its tests",
+              "step 22 of rule.wrapper: rewrite the call and its tests",
+              "step 23 of rule.wrapper: rewrite the call and its tests",
+              "step 24 of rule.wrapper: rewrite the call and its tests",
+              "step 25 of rule.wrapper: rewrite the call and its tests",
+              "step 26 of rule.wrapper: rewrite the call and its tests",
+              "step 27 of rule.wrapper: rewrite the call and its tests",
+              "step 28 of rule.wrapper: rewrite the call and its tests",
+              "step 29 of rule.wrapper: rewrite the call and its tests",
+              "step 30 of rule.wrapper: rewrite the call and its tests",
+              "step 31 of rule.wrapper: rewrite the call and its tests",
+              "step 32 of rule.wrapper: rewrite the call and its tests",
+              "step 33 of rule.wrapper: rewrite the call and its tests",
+              "step 34 of rule.wrapper: rewrite the call and its tests",
+              "step 35 of rule.wrapper: rewrite the call and its tests",
+              "step 36 of rule.wrapper: rewrite the call and its tests",
+              "step 37 of rule.wrapper: rewrite the call and its tests",
+              "step 38 of rule.wrapper: rewrite the call and its tests",
+              "step 39 of rule.wrapper: rewrite the call and its tests",
+              "step 40 of rule.wrapper: rewrite the call and its tests",
+              "step 41 of rule.wrapper: rewrite the call and its tests",
+              "step 42 of rule.wrapper: rewrite the call and its tests",
+              "step 43 of rule.wrapper: rewrite the call and its tests",
+              "step 44 of rule.wrapper: rewrite the call and its tests",
+              "step 45 of rule.wrapper: rewrite the call and its tests",
+              "step 46 of rule.wrapper: rewrite the call and its tests",
+              "step 47 of rule.wrapper: rewrite the call and its tests",
+              "step 48 of rule.wrapper: rewrite the call and its tests",
+              "step 49 of rule.wrapper: rewrite the call and its tests",
+              "step 50 of rule.wrapper: rewrite the call and its tests",
+              "step 51 of rule.wrapper: rewrite the call and its tests",
+              "step 52 of rule.wrapper: rewrite the call and its tests",
+              "step 53 of rule.wrapper: rewrite the call and its tests",
+              "step 54 of rule.wrapper: rewrite the call and its tests",
+              "step 55 of rule.wrapper: rewrite the call and its tests",
+              "step 56 of rule.wrapper: rewrite the call and its tests",
+              "step 57 of rule.wrapper: rewrite the call and its tests",
+              "step 58 of rule.wrapper: rewrite the call and its tests",
+              "step 59 of rule.wrapper: rewrite the call and its tests",
+              "step 60 of rule.wrapper: rewrite the call and its tests",
+              "step 61 of rule.wrapper: rewrite the call and its tests",
+              "step 62 of rule.wrapper: rewrite the call and its tests",
+              "step 63 of rule.wrapper: rewrite the call and its tests",
+              "step 64 of rule.wrapper: rewrite the call and its tests",
+              "step 65 of rule.wrapper: rewrite the call and its tests",
+              "step 66 of rule.wrapper: rewrite the call and its tests",
+              "step 67 of rule.wrapper: rewrite the call and its tests",
+              "step 68 of rule.wrapper: rewrite the call and its tests",
+              "step 69 of rule.wrapper: rewrite the call and its tests",
+              "step 70 of rule.wrapper: rewrite the call and its tests",
+              "step 71 of rule.wrapper: rewrite the call and its tests",
+              "step 72 of rule.wrapper: rewrite the call and its tests",
+              "step 73 of rule.wrapper: rewrite the call and its tests",
+              "step 74 of rule.wrapper: rewrite the call and its tests",
+              "step 75 of rule.wrapper: rewrite the call and its tests",
+              "step 76 of rule.wrapper: rewrite the call and its tests",
+              "step 77 of rule.wrapper: rewrite the call and its tests",
+              "step 78 of rule.wrapper: rewrite the call and its tests",
+              "step 79 of rule.wrapper: rewrite the call and its tests"
+            ]
+          }
+        ],
+        "sources": [
+          "a"
+        ],
+        "files": [
+          "src/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/file-0.ts",
+          "src/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/file-1.ts",
+          "src/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/file-2.ts",
+          "src/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/file-3.ts",
+          "src/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/file-4.ts",
+          "src/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/file-5.ts",
+          "src/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/file-6.ts",
+          "src/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/file-7.ts",
+          "src/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/file-8.ts",
+          "src/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/file-9.ts",
+          "src/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/file-10.ts",
+          "src/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/file-11.ts",
+          "src/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/file-12.ts",
+          "src/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/file-13.ts",
+          "src/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/file-14.ts",
+          "src/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/file-15.ts",
+          "src/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/file-16.ts",
+          "src/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/file-17.ts",
+          "src/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/file-18.ts",
+          "src/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/file-19.ts",
+          "src/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/file-20.ts",
+          "src/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/file-21.ts",
+          "src/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/file-22.ts",
+          "src/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/file-23.ts",
+          "src/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/file-24.ts"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mcp-note",
+    "input": {
+      "op": "mcp",
+      "call": "limitToolAnswer",
+      "hint": "Run the CLI for the complete answer.",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "findings",
+          "sources"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "replacement": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "severity",
+                "steps"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "info",
+                    "low",
+                    "medium",
+                    "high",
+                    "critical"
+                  ]
+                },
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "usages": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "constraints": {
+            "type": "array",
+            "minItems": 8,
+            "items": {
+              "type": "string"
+            }
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "more": {
+            "type": "object"
+          }
+        }
+      },
+      "answer": {
+        "status": "version-dependent",
+        "replacement": "Use the maintained client instead.",
+        "note": "Line 0 of the note is long enough to use the budget.\nLine 1 of the note is long enough to use the budget.\nLine 2 of the note is long enough to use the budget.\nLine 3 of the note is long enough to use the budget.\nLine 4 of the note is long enough to use the budget.\nLine 5 of the note is long enough to use the budget.\nLine 6 of the note is long enough to use the budget.\nLine 7 of the note is long enough to use the budget.\nLine 8 of the note is long enough to use the budget.\nLine 9 of the note is long enough to use the budget.\nLine 10 of the note is long enough to use the budget.\nLine 11 of the note is long enough to use the budget.\nLine 12 of the note is long enough to use the budget.\nLine 13 of the note is long enough to use the budget.\nLine 14 of the note is long enough to use the budget.\nLine 15 of the note is long enough to use the budget.\nLine 16 of the note is long enough to use the budget.\nLine 17 of the note is long enough to use the budget.\nLine 18 of the note is long enough to use the budget.\nLine 19 of the note is long enough to use the budget.\nLine 20 of the note is long enough to use the budget.\nLine 21 of the note is long enough to use the budget.\nLine 22 of the note is long enough to use the budget.\nLine 23 of the note is long enough to use the budget.\nLine 24 of the note is long enough to use the budget.\nLine 25 of the note is long enough to use the budget.\nLine 26 of the note is long enough to use the budget.\nLine 27 of the note is long enough to use the budget.\nLine 28 of the note is long enough to use the budget.\nLine 29 of the note is long enough to use the budget.\nLine 30 of the note is long enough to use the budget.\nLine 31 of the note is long enough to use the budget.\nLine 32 of the note is long enough to use the budget.\nLine 33 of the note is long enough to use the budget.\nLine 34 of the note is long enough to use the budget.\nLine 35 of the note is long enough to use the budget.\nLine 36 of the note is long enough to use the budget.\nLine 37 of the note is long enough to use the budget.\nLine 38 of the note is long enough to use the budget.\nLine 39 of the note is long enough to use the budget.\nLine 40 of the note is long enough to use the budget.\nLine 41 of the note is long enough to use the budget.\nLine 42 of the note is long enough to use the budget.\nLine 43 of the note is long enough to use the budget.\nLine 44 of the note is long enough to use the budget.\nLine 45 of the note is long enough to use the budget.\nLine 46 of the note is long enough to use the budget.\nLine 47 of the note is long enough to use the budget.\nLine 48 of the note is long enough to use the budget.\nLine 49 of the note is long enough to use the budget.\nLine 50 of the note is long enough to use the budget.\nLine 51 of the note is long enough to use the budget.\nLine 52 of the note is long enough to use the budget.\nLine 53 of the note is long enough to use the budget.\nLine 54 of the note is long enough to use the budget.\nLine 55 of the note is long enough to use the budget.\nLine 56 of the note is long enough to use the budget.\nLine 57 of the note is long enough to use the budget.\nLine 58 of the note is long enough to use the budget.\nLine 59 of the note is long enough to use the budget.\nLine 60 of the note is long enough to use the budget.\nLine 61 of the note is long enough to use the budget.\nLine 62 of the note is long enough to use the budget.\nLine 63 of the note is long enough to use the budget.\nLine 64 of the note is long enough to use the budget.\nLine 65 of the note is long enough to use the budget.\nLine 66 of the note is long enough to use the budget.\nLine 67 of the note is long enough to use the budget.\nLine 68 of the note is long enough to use the budget.\nLine 69 of the note is long enough to use the budget.\nLine 70 of the note is long enough to use the budget.\nLine 71 of the note is long enough to use the budget.\nLine 72 of the note is long enough to use the budget.\nLine 73 of the note is long enough to use the budget.\nLine 74 of the note is long enough to use the budget.\nLine 75 of the note is long enough to use the budget.\nLine 76 of the note is long enough to use the budget.\nLine 77 of the note is long enough to use the budget.\nLine 78 of the note is long enough to use the budget.\nLine 79 of the note is long enough to use the budget.\nLine 80 of the note is long enough to use the budget.\nLine 81 of the note is long enough to use the budget.\nLine 82 of the note is long enough to use the budget.\nLine 83 of the note is long enough to use the budget.\nLine 84 of the note is long enough to use the budget.\nLine 85 of the note is long enough to use the budget.\nLine 86 of the note is long enough to use the budget.\nLine 87 of the note is long enough to use the budget.\nLine 88 of the note is long enough to use the budget.\nLine 89 of the note is long enough to use the budget.\nLine 90 of the note is long enough to use the budget.\nLine 91 of the note is long enough to use the budget.\nLine 92 of the note is long enough to use the budget.\nLine 93 of the note is long enough to use the budget.\nLine 94 of the note is long enough to use the budget.\nLine 95 of the note is long enough to use the budget.\nLine 96 of the note is long enough to use the budget.\nLine 97 of the note is long enough to use the budget.\nLine 98 of the note is long enough to use the budget.\nLine 99 of the note is long enough to use the budget.",
+        "findings": [],
+        "sources": [
+          "https://example.com/a"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mcp-replacement",
+    "input": {
+      "op": "mcp",
+      "call": "limitToolAnswer",
+      "hint": "Run the CLI for the complete answer.",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "findings",
+          "sources"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "replacement": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "severity",
+                "steps"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "info",
+                    "low",
+                    "medium",
+                    "high",
+                    "critical"
+                  ]
+                },
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "usages": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "constraints": {
+            "type": "array",
+            "minItems": 8,
+            "items": {
+              "type": "string"
+            }
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "more": {
+            "type": "object"
+          }
+        }
+      },
+      "answer": {
+        "status": "affected",
+        "replacement": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "findings": [],
+        "sources": [
+          "a"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mcp-constraints",
+    "input": {
+      "op": "mcp",
+      "call": "limitToolAnswer",
+      "hint": "Run the CLI for the complete answer.",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "findings",
+          "sources"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "replacement": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "severity",
+                "steps"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "info",
+                    "low",
+                    "medium",
+                    "high",
+                    "critical"
+                  ]
+                },
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "usages": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "constraints": {
+            "type": "array",
+            "minItems": 8,
+            "items": {
+              "type": "string"
+            }
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "more": {
+            "type": "object"
+          }
+        }
+      },
+      "answer": {
+        "status": "affected",
+        "findings": [
+          {
+            "id": "rule.0000:src/file0.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0000:src/file0.ts: rewrite the call and its tests",
+              "step 1 of rule.0000:src/file0.ts: rewrite the call and its tests",
+              "step 2 of rule.0000:src/file0.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0001:src/file1.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0001:src/file1.ts: rewrite the call and its tests",
+              "step 1 of rule.0001:src/file1.ts: rewrite the call and its tests",
+              "step 2 of rule.0001:src/file1.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0002:src/file2.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0002:src/file2.ts: rewrite the call and its tests",
+              "step 1 of rule.0002:src/file2.ts: rewrite the call and its tests",
+              "step 2 of rule.0002:src/file2.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0003:src/file3.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0003:src/file3.ts: rewrite the call and its tests",
+              "step 1 of rule.0003:src/file3.ts: rewrite the call and its tests",
+              "step 2 of rule.0003:src/file3.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0004:src/file4.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0004:src/file4.ts: rewrite the call and its tests",
+              "step 1 of rule.0004:src/file4.ts: rewrite the call and its tests",
+              "step 2 of rule.0004:src/file4.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0005:src/file5.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0005:src/file5.ts: rewrite the call and its tests",
+              "step 1 of rule.0005:src/file5.ts: rewrite the call and its tests",
+              "step 2 of rule.0005:src/file5.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0006:src/file6.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0006:src/file6.ts: rewrite the call and its tests",
+              "step 1 of rule.0006:src/file6.ts: rewrite the call and its tests",
+              "step 2 of rule.0006:src/file6.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0007:src/file7.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0007:src/file7.ts: rewrite the call and its tests",
+              "step 1 of rule.0007:src/file7.ts: rewrite the call and its tests",
+              "step 2 of rule.0007:src/file7.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0008:src/file8.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0008:src/file8.ts: rewrite the call and its tests",
+              "step 1 of rule.0008:src/file8.ts: rewrite the call and its tests",
+              "step 2 of rule.0008:src/file8.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0009:src/file9.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0009:src/file9.ts: rewrite the call and its tests",
+              "step 1 of rule.0009:src/file9.ts: rewrite the call and its tests",
+              "step 2 of rule.0009:src/file9.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0010:src/file10.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0010:src/file10.ts: rewrite the call and its tests",
+              "step 1 of rule.0010:src/file10.ts: rewrite the call and its tests",
+              "step 2 of rule.0010:src/file10.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0011:src/file11.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0011:src/file11.ts: rewrite the call and its tests",
+              "step 1 of rule.0011:src/file11.ts: rewrite the call and its tests",
+              "step 2 of rule.0011:src/file11.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0012:src/file12.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0012:src/file12.ts: rewrite the call and its tests",
+              "step 1 of rule.0012:src/file12.ts: rewrite the call and its tests",
+              "step 2 of rule.0012:src/file12.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0013:src/file13.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0013:src/file13.ts: rewrite the call and its tests",
+              "step 1 of rule.0013:src/file13.ts: rewrite the call and its tests",
+              "step 2 of rule.0013:src/file13.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0014:src/file14.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0014:src/file14.ts: rewrite the call and its tests",
+              "step 1 of rule.0014:src/file14.ts: rewrite the call and its tests",
+              "step 2 of rule.0014:src/file14.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0015:src/file15.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0015:src/file15.ts: rewrite the call and its tests",
+              "step 1 of rule.0015:src/file15.ts: rewrite the call and its tests",
+              "step 2 of rule.0015:src/file15.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0016:src/file16.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0016:src/file16.ts: rewrite the call and its tests",
+              "step 1 of rule.0016:src/file16.ts: rewrite the call and its tests",
+              "step 2 of rule.0016:src/file16.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0017:src/file17.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0017:src/file17.ts: rewrite the call and its tests",
+              "step 1 of rule.0017:src/file17.ts: rewrite the call and its tests",
+              "step 2 of rule.0017:src/file17.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0018:src/file18.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0018:src/file18.ts: rewrite the call and its tests",
+              "step 1 of rule.0018:src/file18.ts: rewrite the call and its tests",
+              "step 2 of rule.0018:src/file18.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0019:src/file19.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0019:src/file19.ts: rewrite the call and its tests",
+              "step 1 of rule.0019:src/file19.ts: rewrite the call and its tests",
+              "step 2 of rule.0019:src/file19.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0020:src/file20.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0020:src/file20.ts: rewrite the call and its tests",
+              "step 1 of rule.0020:src/file20.ts: rewrite the call and its tests",
+              "step 2 of rule.0020:src/file20.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0021:src/file21.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0021:src/file21.ts: rewrite the call and its tests",
+              "step 1 of rule.0021:src/file21.ts: rewrite the call and its tests",
+              "step 2 of rule.0021:src/file21.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0022:src/file22.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0022:src/file22.ts: rewrite the call and its tests",
+              "step 1 of rule.0022:src/file22.ts: rewrite the call and its tests",
+              "step 2 of rule.0022:src/file22.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0023:src/file23.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0023:src/file23.ts: rewrite the call and its tests",
+              "step 1 of rule.0023:src/file23.ts: rewrite the call and its tests",
+              "step 2 of rule.0023:src/file23.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0024:src/file24.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0024:src/file24.ts: rewrite the call and its tests",
+              "step 1 of rule.0024:src/file24.ts: rewrite the call and its tests",
+              "step 2 of rule.0024:src/file24.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0025:src/file25.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0025:src/file25.ts: rewrite the call and its tests",
+              "step 1 of rule.0025:src/file25.ts: rewrite the call and its tests",
+              "step 2 of rule.0025:src/file25.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0026:src/file26.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0026:src/file26.ts: rewrite the call and its tests",
+              "step 1 of rule.0026:src/file26.ts: rewrite the call and its tests",
+              "step 2 of rule.0026:src/file26.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0027:src/file27.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0027:src/file27.ts: rewrite the call and its tests",
+              "step 1 of rule.0027:src/file27.ts: rewrite the call and its tests",
+              "step 2 of rule.0027:src/file27.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0028:src/file28.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0028:src/file28.ts: rewrite the call and its tests",
+              "step 1 of rule.0028:src/file28.ts: rewrite the call and its tests",
+              "step 2 of rule.0028:src/file28.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0029:src/file29.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0029:src/file29.ts: rewrite the call and its tests",
+              "step 1 of rule.0029:src/file29.ts: rewrite the call and its tests",
+              "step 2 of rule.0029:src/file29.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0030:src/file30.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0030:src/file30.ts: rewrite the call and its tests",
+              "step 1 of rule.0030:src/file30.ts: rewrite the call and its tests",
+              "step 2 of rule.0030:src/file30.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0031:src/file31.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0031:src/file31.ts: rewrite the call and its tests",
+              "step 1 of rule.0031:src/file31.ts: rewrite the call and its tests",
+              "step 2 of rule.0031:src/file31.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0032:src/file32.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0032:src/file32.ts: rewrite the call and its tests",
+              "step 1 of rule.0032:src/file32.ts: rewrite the call and its tests",
+              "step 2 of rule.0032:src/file32.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0033:src/file33.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0033:src/file33.ts: rewrite the call and its tests",
+              "step 1 of rule.0033:src/file33.ts: rewrite the call and its tests",
+              "step 2 of rule.0033:src/file33.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0034:src/file34.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0034:src/file34.ts: rewrite the call and its tests",
+              "step 1 of rule.0034:src/file34.ts: rewrite the call and its tests",
+              "step 2 of rule.0034:src/file34.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0035:src/file35.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0035:src/file35.ts: rewrite the call and its tests",
+              "step 1 of rule.0035:src/file35.ts: rewrite the call and its tests",
+              "step 2 of rule.0035:src/file35.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0036:src/file36.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0036:src/file36.ts: rewrite the call and its tests",
+              "step 1 of rule.0036:src/file36.ts: rewrite the call and its tests",
+              "step 2 of rule.0036:src/file36.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0037:src/file37.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0037:src/file37.ts: rewrite the call and its tests",
+              "step 1 of rule.0037:src/file37.ts: rewrite the call and its tests",
+              "step 2 of rule.0037:src/file37.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0038:src/file38.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0038:src/file38.ts: rewrite the call and its tests",
+              "step 1 of rule.0038:src/file38.ts: rewrite the call and its tests",
+              "step 2 of rule.0038:src/file38.ts: rewrite the call and its tests"
+            ]
+          },
+          {
+            "id": "rule.0039:src/file39.ts",
+            "severity": "high",
+            "steps": [
+              "step 0 of rule.0039:src/file39.ts: rewrite the call and its tests",
+              "step 1 of rule.0039:src/file39.ts: rewrite the call and its tests",
+              "step 2 of rule.0039:src/file39.ts: rewrite the call and its tests"
+            ]
+          }
+        ],
+        "sources": [
+          "https://example.com/source-0",
+          "https://example.com/source-1",
+          "https://example.com/source-2",
+          "https://example.com/source-3",
+          "https://example.com/source-4",
+          "https://example.com/source-5",
+          "https://example.com/source-6",
+          "https://example.com/source-7",
+          "https://example.com/source-8",
+          "https://example.com/source-9",
+          "https://example.com/source-10",
+          "https://example.com/source-11",
+          "https://example.com/source-12",
+          "https://example.com/source-13",
+          "https://example.com/source-14",
+          "https://example.com/source-15",
+          "https://example.com/source-16",
+          "https://example.com/source-17",
+          "https://example.com/source-18",
+          "https://example.com/source-19",
+          "https://example.com/source-20",
+          "https://example.com/source-21",
+          "https://example.com/source-22",
+          "https://example.com/source-23",
+          "https://example.com/source-24",
+          "https://example.com/source-25",
+          "https://example.com/source-26",
+          "https://example.com/source-27",
+          "https://example.com/source-28",
+          "https://example.com/source-29",
+          "https://example.com/source-30",
+          "https://example.com/source-31",
+          "https://example.com/source-32",
+          "https://example.com/source-33",
+          "https://example.com/source-34",
+          "https://example.com/source-35",
+          "https://example.com/source-36",
+          "https://example.com/source-37",
+          "https://example.com/source-38",
+          "https://example.com/source-39",
+          "https://example.com/source-40",
+          "https://example.com/source-41",
+          "https://example.com/source-42",
+          "https://example.com/source-43",
+          "https://example.com/source-44",
+          "https://example.com/source-45",
+          "https://example.com/source-46",
+          "https://example.com/source-47",
+          "https://example.com/source-48",
+          "https://example.com/source-49"
+        ],
+        "constraints": [
+          "constraint 0",
+          "constraint 1",
+          "constraint 2",
+          "constraint 3",
+          "constraint 4",
+          "constraint 5",
+          "constraint 6",
+          "constraint 7"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mcp-fixed-long",
+    "input": {
+      "op": "mcp",
+      "call": "limitToolAnswer",
+      "hint": "Run the CLI for the complete answer.",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "findings",
+          "sources"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "replacement": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "severity",
+                "steps"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "info",
+                    "low",
+                    "medium",
+                    "high",
+                    "critical"
+                  ]
+                },
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "usages": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "constraints": {
+            "type": "array",
+            "minItems": 8,
+            "items": {
+              "type": "string"
+            }
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "more": {
+            "type": "object"
+          }
+        }
+      },
+      "answer": {
+        "status": "no-data",
+        "note": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+        "detail": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "findings": [],
+        "sources": [
+          "one source detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail "
+        ],
+        "constraints": [
+          "constraint 0 detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail ",
+          "constraint 1 detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail ",
+          "constraint 2 detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail ",
+          "constraint 3 detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail ",
+          "constraint 4 detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail ",
+          "constraint 5 detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail ",
+          "constraint 6 detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail ",
+          "constraint 7 detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail detail "
+        ]
+      }
+    }
+  },
+  {
+    "id": "mcp-ref",
+    "input": {
+      "op": "mcp",
+      "call": "limitToolAnswer",
+      "hint": "hint",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/finding"
+            }
+          },
+          "more": {
+            "type": "object"
+          }
+        },
+        "$defs": {
+          "finding": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "severity": {
+                "enum": [
+                  "low",
+                  "high"
+                ]
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "answer": {
+        "status": "affected",
+        "findings": [
+          {
+            "id": "f0",
+            "severity": "low",
+            "steps": [
+              "step 0 of f0",
+              "step 1 of f0",
+              "step 2 of f0"
+            ]
+          },
+          {
+            "id": "f1",
+            "severity": "high",
+            "steps": [
+              "step 0 of f1",
+              "step 1 of f1",
+              "step 2 of f1"
+            ]
+          },
+          {
+            "id": "f2",
+            "severity": "low",
+            "steps": [
+              "step 0 of f2",
+              "step 1 of f2",
+              "step 2 of f2"
+            ]
+          },
+          {
+            "id": "f3",
+            "severity": "high",
+            "steps": [
+              "step 0 of f3",
+              "step 1 of f3",
+              "step 2 of f3"
+            ]
+          },
+          {
+            "id": "f4",
+            "severity": "low",
+            "steps": [
+              "step 0 of f4",
+              "step 1 of f4",
+              "step 2 of f4"
+            ]
+          },
+          {
+            "id": "f5",
+            "severity": "high",
+            "steps": [
+              "step 0 of f5",
+              "step 1 of f5",
+              "step 2 of f5"
+            ]
+          },
+          {
+            "id": "f6",
+            "severity": "low",
+            "steps": [
+              "step 0 of f6",
+              "step 1 of f6",
+              "step 2 of f6"
+            ]
+          },
+          {
+            "id": "f7",
+            "severity": "high",
+            "steps": [
+              "step 0 of f7",
+              "step 1 of f7",
+              "step 2 of f7"
+            ]
+          },
+          {
+            "id": "f8",
+            "severity": "low",
+            "steps": [
+              "step 0 of f8",
+              "step 1 of f8",
+              "step 2 of f8"
+            ]
+          },
+          {
+            "id": "f9",
+            "severity": "high",
+            "steps": [
+              "step 0 of f9",
+              "step 1 of f9",
+              "step 2 of f9"
+            ]
+          },
+          {
+            "id": "f10",
+            "severity": "low",
+            "steps": [
+              "step 0 of f10",
+              "step 1 of f10",
+              "step 2 of f10"
+            ]
+          },
+          {
+            "id": "f11",
+            "severity": "high",
+            "steps": [
+              "step 0 of f11",
+              "step 1 of f11",
+              "step 2 of f11"
+            ]
+          },
+          {
+            "id": "f12",
+            "severity": "low",
+            "steps": [
+              "step 0 of f12",
+              "step 1 of f12",
+              "step 2 of f12"
+            ]
+          },
+          {
+            "id": "f13",
+            "severity": "high",
+            "steps": [
+              "step 0 of f13",
+              "step 1 of f13",
+              "step 2 of f13"
+            ]
+          },
+          {
+            "id": "f14",
+            "severity": "low",
+            "steps": [
+              "step 0 of f14",
+              "step 1 of f14",
+              "step 2 of f14"
+            ]
+          },
+          {
+            "id": "f15",
+            "severity": "high",
+            "steps": [
+              "step 0 of f15",
+              "step 1 of f15",
+              "step 2 of f15"
+            ]
+          },
+          {
+            "id": "f16",
+            "severity": "low",
+            "steps": [
+              "step 0 of f16",
+              "step 1 of f16",
+              "step 2 of f16"
+            ]
+          },
+          {
+            "id": "f17",
+            "severity": "high",
+            "steps": [
+              "step 0 of f17",
+              "step 1 of f17",
+              "step 2 of f17"
+            ]
+          },
+          {
+            "id": "f18",
+            "severity": "low",
+            "steps": [
+              "step 0 of f18",
+              "step 1 of f18",
+              "step 2 of f18"
+            ]
+          },
+          {
+            "id": "f19",
+            "severity": "high",
+            "steps": [
+              "step 0 of f19",
+              "step 1 of f19",
+              "step 2 of f19"
+            ]
+          },
+          {
+            "id": "f20",
+            "severity": "low",
+            "steps": [
+              "step 0 of f20",
+              "step 1 of f20",
+              "step 2 of f20"
+            ]
+          },
+          {
+            "id": "f21",
+            "severity": "high",
+            "steps": [
+              "step 0 of f21",
+              "step 1 of f21",
+              "step 2 of f21"
+            ]
+          },
+          {
+            "id": "f22",
+            "severity": "low",
+            "steps": [
+              "step 0 of f22",
+              "step 1 of f22",
+              "step 2 of f22"
+            ]
+          },
+          {
+            "id": "f23",
+            "severity": "high",
+            "steps": [
+              "step 0 of f23",
+              "step 1 of f23",
+              "step 2 of f23"
+            ]
+          },
+          {
+            "id": "f24",
+            "severity": "low",
+            "steps": [
+              "step 0 of f24",
+              "step 1 of f24",
+              "step 2 of f24"
+            ]
+          },
+          {
+            "id": "f25",
+            "severity": "high",
+            "steps": [
+              "step 0 of f25",
+              "step 1 of f25",
+              "step 2 of f25"
+            ]
+          },
+          {
+            "id": "f26",
+            "severity": "low",
+            "steps": [
+              "step 0 of f26",
+              "step 1 of f26",
+              "step 2 of f26"
+            ]
+          },
+          {
+            "id": "f27",
+            "severity": "high",
+            "steps": [
+              "step 0 of f27",
+              "step 1 of f27",
+              "step 2 of f27"
+            ]
+          },
+          {
+            "id": "f28",
+            "severity": "low",
+            "steps": [
+              "step 0 of f28",
+              "step 1 of f28",
+              "step 2 of f28"
+            ]
+          },
+          {
+            "id": "f29",
+            "severity": "high",
+            "steps": [
+              "step 0 of f29",
+              "step 1 of f29",
+              "step 2 of f29"
+            ]
+          },
+          {
+            "id": "f30",
+            "severity": "low",
+            "steps": [
+              "step 0 of f30",
+              "step 1 of f30",
+              "step 2 of f30"
+            ]
+          },
+          {
+            "id": "f31",
+            "severity": "high",
+            "steps": [
+              "step 0 of f31",
+              "step 1 of f31",
+              "step 2 of f31"
+            ]
+          },
+          {
+            "id": "f32",
+            "severity": "low",
+            "steps": [
+              "step 0 of f32",
+              "step 1 of f32",
+              "step 2 of f32"
+            ]
+          },
+          {
+            "id": "f33",
+            "severity": "high",
+            "steps": [
+              "step 0 of f33",
+              "step 1 of f33",
+              "step 2 of f33"
+            ]
+          },
+          {
+            "id": "f34",
+            "severity": "low",
+            "steps": [
+              "step 0 of f34",
+              "step 1 of f34",
+              "step 2 of f34"
+            ]
+          },
+          {
+            "id": "f35",
+            "severity": "high",
+            "steps": [
+              "step 0 of f35",
+              "step 1 of f35",
+              "step 2 of f35"
+            ]
+          },
+          {
+            "id": "f36",
+            "severity": "low",
+            "steps": [
+              "step 0 of f36",
+              "step 1 of f36",
+              "step 2 of f36"
+            ]
+          },
+          {
+            "id": "f37",
+            "severity": "high",
+            "steps": [
+              "step 0 of f37",
+              "step 1 of f37",
+              "step 2 of f37"
+            ]
+          },
+          {
+            "id": "f38",
+            "severity": "low",
+            "steps": [
+              "step 0 of f38",
+              "step 1 of f38",
+              "step 2 of f38"
+            ]
+          },
+          {
+            "id": "f39",
+            "severity": "high",
+            "steps": [
+              "step 0 of f39",
+              "step 1 of f39",
+              "step 2 of f39"
+            ]
+          },
+          {
+            "id": "f40",
+            "severity": "low",
+            "steps": [
+              "step 0 of f40",
+              "step 1 of f40",
+              "step 2 of f40"
+            ]
+          },
+          {
+            "id": "f41",
+            "severity": "high",
+            "steps": [
+              "step 0 of f41",
+              "step 1 of f41",
+              "step 2 of f41"
+            ]
+          },
+          {
+            "id": "f42",
+            "severity": "low",
+            "steps": [
+              "step 0 of f42",
+              "step 1 of f42",
+              "step 2 of f42"
+            ]
+          },
+          {
+            "id": "f43",
+            "severity": "high",
+            "steps": [
+              "step 0 of f43",
+              "step 1 of f43",
+              "step 2 of f43"
+            ]
+          },
+          {
+            "id": "f44",
+            "severity": "low",
+            "steps": [
+              "step 0 of f44",
+              "step 1 of f44",
+              "step 2 of f44"
+            ]
+          },
+          {
+            "id": "f45",
+            "severity": "high",
+            "steps": [
+              "step 0 of f45",
+              "step 1 of f45",
+              "step 2 of f45"
+            ]
+          },
+          {
+            "id": "f46",
+            "severity": "low",
+            "steps": [
+              "step 0 of f46",
+              "step 1 of f46",
+              "step 2 of f46"
+            ]
+          },
+          {
+            "id": "f47",
+            "severity": "high",
+            "steps": [
+              "step 0 of f47",
+              "step 1 of f47",
+              "step 2 of f47"
+            ]
+          },
+          {
+            "id": "f48",
+            "severity": "low",
+            "steps": [
+              "step 0 of f48",
+              "step 1 of f48",
+              "step 2 of f48"
+            ]
+          },
+          {
+            "id": "f49",
+            "severity": "high",
+            "steps": [
+              "step 0 of f49",
+              "step 1 of f49",
+              "step 2 of f49"
+            ]
+          },
+          {
+            "id": "f50",
+            "severity": "low",
+            "steps": [
+              "step 0 of f50",
+              "step 1 of f50",
+              "step 2 of f50"
+            ]
+          },
+          {
+            "id": "f51",
+            "severity": "high",
+            "steps": [
+              "step 0 of f51",
+              "step 1 of f51",
+              "step 2 of f51"
+            ]
+          },
+          {
+            "id": "f52",
+            "severity": "low",
+            "steps": [
+              "step 0 of f52",
+              "step 1 of f52",
+              "step 2 of f52"
+            ]
+          },
+          {
+            "id": "f53",
+            "severity": "high",
+            "steps": [
+              "step 0 of f53",
+              "step 1 of f53",
+              "step 2 of f53"
+            ]
+          },
+          {
+            "id": "f54",
+            "severity": "low",
+            "steps": [
+              "step 0 of f54",
+              "step 1 of f54",
+              "step 2 of f54"
+            ]
+          },
+          {
+            "id": "f55",
+            "severity": "high",
+            "steps": [
+              "step 0 of f55",
+              "step 1 of f55",
+              "step 2 of f55"
+            ]
+          },
+          {
+            "id": "f56",
+            "severity": "low",
+            "steps": [
+              "step 0 of f56",
+              "step 1 of f56",
+              "step 2 of f56"
+            ]
+          },
+          {
+            "id": "f57",
+            "severity": "high",
+            "steps": [
+              "step 0 of f57",
+              "step 1 of f57",
+              "step 2 of f57"
+            ]
+          },
+          {
+            "id": "f58",
+            "severity": "low",
+            "steps": [
+              "step 0 of f58",
+              "step 1 of f58",
+              "step 2 of f58"
+            ]
+          },
+          {
+            "id": "f59",
+            "severity": "high",
+            "steps": [
+              "step 0 of f59",
+              "step 1 of f59",
+              "step 2 of f59"
+            ]
+          },
+          {
+            "id": "f60",
+            "severity": "low",
+            "steps": [
+              "step 0 of f60",
+              "step 1 of f60",
+              "step 2 of f60"
+            ]
+          },
+          {
+            "id": "f61",
+            "severity": "high",
+            "steps": [
+              "step 0 of f61",
+              "step 1 of f61",
+              "step 2 of f61"
+            ]
+          },
+          {
+            "id": "f62",
+            "severity": "low",
+            "steps": [
+              "step 0 of f62",
+              "step 1 of f62",
+              "step 2 of f62"
+            ]
+          },
+          {
+            "id": "f63",
+            "severity": "high",
+            "steps": [
+              "step 0 of f63",
+              "step 1 of f63",
+              "step 2 of f63"
+            ]
+          },
+          {
+            "id": "f64",
+            "severity": "low",
+            "steps": [
+              "step 0 of f64",
+              "step 1 of f64",
+              "step 2 of f64"
+            ]
+          },
+          {
+            "id": "f65",
+            "severity": "high",
+            "steps": [
+              "step 0 of f65",
+              "step 1 of f65",
+              "step 2 of f65"
+            ]
+          },
+          {
+            "id": "f66",
+            "severity": "low",
+            "steps": [
+              "step 0 of f66",
+              "step 1 of f66",
+              "step 2 of f66"
+            ]
+          },
+          {
+            "id": "f67",
+            "severity": "high",
+            "steps": [
+              "step 0 of f67",
+              "step 1 of f67",
+              "step 2 of f67"
+            ]
+          },
+          {
+            "id": "f68",
+            "severity": "low",
+            "steps": [
+              "step 0 of f68",
+              "step 1 of f68",
+              "step 2 of f68"
+            ]
+          },
+          {
+            "id": "f69",
+            "severity": "high",
+            "steps": [
+              "step 0 of f69",
+              "step 1 of f69",
+              "step 2 of f69"
+            ]
+          },
+          {
+            "id": "f70",
+            "severity": "low",
+            "steps": [
+              "step 0 of f70",
+              "step 1 of f70",
+              "step 2 of f70"
+            ]
+          },
+          {
+            "id": "f71",
+            "severity": "high",
+            "steps": [
+              "step 0 of f71",
+              "step 1 of f71",
+              "step 2 of f71"
+            ]
+          },
+          {
+            "id": "f72",
+            "severity": "low",
+            "steps": [
+              "step 0 of f72",
+              "step 1 of f72",
+              "step 2 of f72"
+            ]
+          },
+          {
+            "id": "f73",
+            "severity": "high",
+            "steps": [
+              "step 0 of f73",
+              "step 1 of f73",
+              "step 2 of f73"
+            ]
+          },
+          {
+            "id": "f74",
+            "severity": "low",
+            "steps": [
+              "step 0 of f74",
+              "step 1 of f74",
+              "step 2 of f74"
+            ]
+          },
+          {
+            "id": "f75",
+            "severity": "high",
+            "steps": [
+              "step 0 of f75",
+              "step 1 of f75",
+              "step 2 of f75"
+            ]
+          },
+          {
+            "id": "f76",
+            "severity": "low",
+            "steps": [
+              "step 0 of f76",
+              "step 1 of f76",
+              "step 2 of f76"
+            ]
+          },
+          {
+            "id": "f77",
+            "severity": "high",
+            "steps": [
+              "step 0 of f77",
+              "step 1 of f77",
+              "step 2 of f77"
+            ]
+          },
+          {
+            "id": "f78",
+            "severity": "low",
+            "steps": [
+              "step 0 of f78",
+              "step 1 of f78",
+              "step 2 of f78"
+            ]
+          },
+          {
+            "id": "f79",
+            "severity": "high",
+            "steps": [
+              "step 0 of f79",
+              "step 1 of f79",
+              "step 2 of f79"
+            ]
+          }
+        ]
+      }
+    }
+  }
+]

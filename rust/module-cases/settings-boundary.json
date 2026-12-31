@@ -1,0 +1,325 @@
+{
+  "schema": 1,
+  "baseline": "52da4272b3bb7ca75d0ce2c981af70c2c40c07d2",
+  "cases": [
+    {
+      "id": "boundary-github-repo",
+      "input": {
+        "op": "boundaryGithubRequest",
+        "response": {
+          "default_branch": "main",
+          "full_name": "o/r"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/repos/o/r"
+            }
+          ],
+          "result": {
+            "default_branch": "main",
+            "full_name": "o/r"
+          }
+        }
+      }
+    },
+    {
+      "id": "boundary-github-default-url",
+      "input": {
+        "op": "boundaryGithubRequest",
+        "removeApiUrl": true,
+        "response": {
+          "default_branch": "main"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/repos/o/r"
+            }
+          ],
+          "result": {
+            "default_branch": "main"
+          }
+        }
+      }
+    },
+    {
+      "id": "boundary-github-body",
+      "input": {
+        "op": "boundaryGithubRequest",
+        "method": "POST",
+        "path": "/repos/o/r/pulls",
+        "body": {
+          "title": "t",
+          "head": "b",
+          "base": "main",
+          "body": "x"
+        },
+        "response": {
+          "number": 3,
+          "html_url": "https://github.test/o/r/pull/3"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "requests": [
+            {
+              "method": "POST",
+              "path": "/repos/o/r/pulls"
+            }
+          ],
+          "result": {
+            "number": 3,
+            "html_url": "https://github.test/o/r/pull/3"
+          }
+        }
+      }
+    },
+    {
+      "id": "boundary-find-empty",
+      "input": {
+        "op": "boundaryFindPullRequest",
+        "branch": "offing/upgrade/x",
+        "pulls": []
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/repos/o/r/pulls?state=all&head=o%3Aoffing%2Fupgrade%2Fx&sort=created&direction=desc&per_page=100"
+            }
+          ],
+          "pull": null
+        }
+      }
+    },
+    {
+      "id": "boundary-find-open",
+      "input": {
+        "op": "boundaryFindPullRequest",
+        "branch": "offing/upgrade/x",
+        "pulls": [
+          {
+            "number": 5,
+            "state": "open",
+            "head": {
+              "ref": "offing/upgrade/x",
+              "repo": {
+                "full_name": "o/r"
+              }
+            },
+            "html_url": "u",
+            "merged_at": null,
+            "node_id": "n"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/repos/o/r/pulls?state=all&head=o%3Aoffing%2Fupgrade%2Fx&sort=created&direction=desc&per_page=100"
+            }
+          ],
+          "pull": {
+            "number": 5,
+            "state": "open",
+            "head": {
+              "ref": "offing/upgrade/x",
+              "repo": {
+                "full_name": "o/r"
+              }
+            },
+            "html_url": "u",
+            "merged_at": null,
+            "node_id": "n"
+          }
+        }
+      }
+    },
+    {
+      "id": "boundary-upsert-opened",
+      "input": {
+        "op": "boundaryUpsert",
+        "branch": "offing/upgrade/x",
+        "body": "body",
+        "title": "title",
+        "existing": null,
+        "response": {
+          "number": 3,
+          "html_url": "https://github.test/o/r/pull/3"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "requests": [
+            {
+              "method": "POST",
+              "path": "/repos/o/r/pulls",
+              "body": {
+                "title": "title",
+                "head": "offing/upgrade/x",
+                "base": "main",
+                "body": "body"
+              }
+            }
+          ],
+          "outcome": {
+            "status": "opened",
+            "fixes": 0,
+            "number": 3,
+            "url": "https://github.test/o/r/pull/3"
+          }
+        }
+      }
+    },
+    {
+      "id": "boundary-upsert-updated",
+      "input": {
+        "op": "boundaryUpsert",
+        "branch": "offing/upgrade/x",
+        "body": "body",
+        "title": "title",
+        "existing": {
+          "number": 5,
+          "state": "open",
+          "head": {
+            "ref": "offing/upgrade/x",
+            "repo": {
+              "full_name": "o/r"
+            }
+          },
+          "html_url": "u",
+          "merged_at": null,
+          "node_id": "n"
+        },
+        "response": {}
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "requests": [
+            {
+              "method": "PATCH",
+              "path": "/repos/o/r/pulls/5",
+              "body": {
+                "title": "title",
+                "body": "body"
+              }
+            }
+          ],
+          "outcome": {
+            "status": "updated",
+            "fixes": 0,
+            "number": 5,
+            "nodeId": "n",
+            "url": "u"
+          }
+        }
+      }
+    },
+    {
+      "id": "boundary-limit-open",
+      "input": {
+        "op": "boundaryLimitRefusal",
+        "existing": {
+          "state": "open",
+          "number": 5
+        },
+        "config": {},
+        "pulls": []
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "requests": [],
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "boundary-limit-cap",
+      "input": {
+        "op": "boundaryLimitRefusal",
+        "existing": null,
+        "config": {
+          "pullRequests": {
+            "maxOpen": 1
+          }
+        },
+        "pulls": [
+          {
+            "number": 1,
+            "head": {
+              "ref": "offing/other",
+              "repo": {
+                "full_name": "o/r"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/repos/o/r/pulls?state=open&per_page=100&page=1"
+            }
+          ],
+          "reason": "1 Offing pull requests are open and pullRequests.maxOpen is 1."
+        }
+      }
+    },
+    {
+      "id": "boundary-limit-fork",
+      "input": {
+        "op": "boundaryLimitRefusal",
+        "existing": null,
+        "config": {
+          "pullRequests": {
+            "maxOpen": 1
+          }
+        },
+        "pulls": [
+          {
+            "number": 2,
+            "head": {
+              "ref": "offing/other",
+              "repo": {
+                "full_name": "fork/r"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/repos/o/r/pulls?state=open&per_page=100&page=1"
+            }
+          ],
+          "reason": null
+        }
+      }
+    }
+  ]
+}

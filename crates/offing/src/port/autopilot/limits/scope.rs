@@ -1,82 +1,134 @@
-//! Scaffold for `src/autopilot/limits/scope.ts`.
+//! Port of `src/autopilot/limits/scope.ts`.
 
-const SOURCE: &str = "src/autopilot/limits/scope.ts";
+use crate::port::autopilot::limits::config::is_autopilot_path;
+use crate::types::FilePatch;
+use regex::Regex;
+use serde_json::Value;
+use std::collections::BTreeSet;
+use std::sync::OnceLock;
 
-/// ```typescript
-/// canonical(path: string): string
-/// ```
-pub fn canonical(_path_1: &str) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "canonical")
+fn lockfile_pattern() -> &'static Regex {
+    static PATTERN: OnceLock<Regex> = OnceLock::new();
+    PATTERN.get_or_init(|| {
+        Regex::new(
+            r"(?:^bun\.lockb$|^go(?:\.work)?\.sum$|^npm-shrinkwrap\.json$|(?:\.|-)lock(?:\.json|\.ya?ml|\.hcl)?$|\.lockfile$)",
+        )
+        .unwrap()
+    })
 }
 
-/// ```typescript
-/// callback_13_10(part)
-/// ```
-pub fn canonical_callback_13_10(
-    _part_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_13_10")
+fn git_temp_pattern() -> &'static Regex {
+    static PATTERN: OnceLock<Regex> = OnceLock::new();
+    PATTERN.get_or_init(|| Regex::new(r"^\.?git~[0-9]+$").unwrap())
 }
 
-/// ```typescript
-/// protectedPath(path: string): boolean
-/// ```
-pub fn protected_path(_path_1: &str) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "protectedPath")
+fn key_pattern() -> &'static Regex {
+    static PATTERN: OnceLock<Regex> = OnceLock::new();
+    PATTERN.get_or_init(|| {
+        Regex::new(
+            r"(?:^id_(?:rsa|dsa|ecdsa|ed25519)(?:_sk)?$|\.(?:pem|key|ppk|p12|pfx|keystore|jks)$)",
+        )
+        .unwrap()
+    })
 }
 
-/// ```typescript
-/// callback_23_16(part)
-/// ```
-pub fn protected_path_callback_23_16(
-    _part_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_23_16")
+fn trailing_dot_space_pattern() -> &'static Regex {
+    static PATTERN: OnceLock<Regex> = OnceLock::new();
+    PATTERN.get_or_init(|| Regex::new(r"[ .]+$").unwrap())
 }
 
-/// ```typescript
-/// createPathScope(config: Pick<AutopilotConfig, "allowedPaths" | "deniedPaths">, packets: readonly Pick<MigrationPacket, "affectedFiles">[], testFiles: readonly string[])
-/// ```
-pub fn create_path_scope(
-    _config_1: &serde_json::Value,
-    _packets_2: &[serde_json::Value],
-    _test_files_3: &[String],
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "createPathScope")
+fn dot_slash_pattern() -> &'static Regex {
+    static PATTERN: OnceLock<Regex> = OnceLock::new();
+    PATTERN.get_or_init(|| Regex::new(r"[ .](?:/|$)").unwrap())
 }
 
-/// ```typescript
-/// callback_35_70(packet)
-/// ```
-pub fn create_path_scope_callback_35_70(
-    _packet_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_35_70")
+pub fn canonical(path: &str) -> String {
+    path.to_lowercase()
+        .split('/')
+        .map(|part| trailing_dot_space_pattern().replace(part, "").into_owned())
+        .collect::<Vec<_>>()
+        .join("/")
 }
 
-/// ```typescript
-/// callback_37_10(path: string): boolean
-/// ```
-pub fn create_path_scope_callback_37_10(_path_1: &str) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "callback_37_10")
+fn protected_path(path: &str) -> bool {
+    let parts: Vec<&str> = path.split('/').collect();
+    let name = parts.last().copied().unwrap_or("");
+    path == ".github/workflows"
+        || path.starts_with(".github/workflows/")
+        || parts.iter().any(|part| {
+            part.starts_with(".env") || *part == ".git" || git_temp_pattern().is_match(part)
+        })
+        || key_pattern().is_match(name)
+        || name == ".offing.json"
+        || lockfile_pattern().is_match(name)
 }
 
-/// ```typescript
-/// permitsCodemodPatches(patches: readonly FilePatch[], permits: (path: string) => boolean, containsSecret: (text: string) => boolean): boolean
-/// ```
-pub fn permits_codemod_patches(
-    _patches_1: &[crate::types::FilePatch],
-    _permits_2: &serde_json::Value,
-    _contains_secret_3: &serde_json::Value,
-) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "permitsCodemodPatches")
+#[derive(Clone, Debug)]
+pub struct PathScope {
+    allowed: BTreeSet<String>,
+    denied: BTreeSet<String>,
 }
 
-/// ```typescript
-/// callback_50_24({ path, diff })
-/// ```
-pub fn permits_codemod_patches_callback_50_24(
-    _binding_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_50_24")
+impl PathScope {
+    pub fn permits(&self, path: &str) -> bool {
+        if !self.allowed.contains(path)
+            || !is_autopilot_path(path)
+            || dot_slash_pattern().is_match(path)
+        {
+            return false;
+        }
+        let candidate = canonical(path);
+        !self.denied.contains(&candidate) && !protected_path(&candidate)
+    }
+}
+
+pub fn create_path_scope(config: &Value, packets: &[Value], test_files: &[String]) -> PathScope {
+    let mut allowed = BTreeSet::new();
+    match config.get("allowedPaths") {
+        Some(Value::Array(values)) => {
+            for value in values {
+                if let Some(path) = value.as_str() {
+                    allowed.insert(path.to_string());
+                }
+            }
+        }
+        Some(Value::Null) | None => {
+            for packet in packets {
+                if let Some(files) = packet.get("affectedFiles").and_then(Value::as_array) {
+                    for file in files {
+                        if let Some(path) = file.as_str() {
+                            allowed.insert(path.to_string());
+                        }
+                    }
+                }
+            }
+            for file in test_files {
+                allowed.insert(file.clone());
+            }
+        }
+        Some(_) => {}
+    }
+    let denied = config
+        .get("deniedPaths")
+        .and_then(Value::as_array)
+        .map(|values| {
+            values
+                .iter()
+                .filter_map(Value::as_str)
+                .map(canonical)
+                .collect()
+        })
+        .unwrap_or_default();
+    PathScope { allowed, denied }
+}
+
+/// Codemods are allowed only when every patch stays within scope and is free of secrets.
+pub fn permits_codemod_patches<P, S>(patches: &[FilePatch], permits: P, contains_secret: S) -> bool
+where
+    P: Fn(&str) -> bool,
+    S: Fn(&str) -> bool,
+{
+    patches.iter().all(|patch| {
+        permits(&patch.path) && !contains_secret(&patch.path) && !contains_secret(&patch.diff)
+    })
 }

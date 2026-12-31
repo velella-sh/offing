@@ -1,0 +1,352 @@
+{
+  "Node.js {version} satisfies {required}.": [
+    "Node.js {version} 满足 {required}。",
+    "Node.js {version} は {required} を満たしています。",
+    "Node.js {version} cumple {required}.",
+    "O Node.js {version} atende a {required}.",
+    "Node.js {version} با {required} سازگار است."
+  ],
+  "The current runtime can execute this Offing installation.": [
+    "当前运行时可以执行此 Offing 安装。",
+    "現在のランタイムでこの Offing を実行できます。",
+    "El entorno actual puede ejecutar esta instalación de Offing.",
+    "O runtime atual consegue executar esta instalação do Offing.",
+    "محیط اجرای فعلی می‌تواند این نصب Offing را اجرا کند."
+  ],
+  "Node.js {version} does not satisfy {required}.": [
+    "Node.js {version} 不满足 {required}。",
+    "Node.js {version} は {required} を満たしていません。",
+    "Node.js {version} no cumple {required}.",
+    "O Node.js {version} não atende a {required}.",
+    "Node.js {version} با {required} سازگار نیست."
+  ],
+  "Offing cannot reliably run on this Node.js version.": [
+    "Offing 无法在此 Node.js 版本上可靠运行。",
+    "この Node.js バージョンでは Offing を安定して実行できません。",
+    "Offing no puede ejecutarse de forma fiable en esta versión de Node.js.",
+    "O Offing não roda de forma confiável nesta versão do Node.js.",
+    "Offing روی این نسخه‌ی Node.js قابل اتکا اجرا نمی‌شود."
+  ],
+  "Install a Node.js release matching {required}, then run offing doctor again.": [
+    "安装符合 {required} 的 Node.js 版本，然后再次运行 offing doctor。",
+    "{required} に合う Node.js をインストールしてから、もう一度 offing doctor を実行してください。",
+    "Instala una versión de Node.js que cumpla {required} y vuelve a ejecutar offing doctor.",
+    "Instale uma versão do Node.js compatível com {required} e execute offing doctor novamente.",
+    "نسخه‌ای از Node.js سازگار با {required} نصب کنید و دوباره offing doctor را اجرا کنید."
+  ],
+  "The Offing package and CLI entry point are present.": [
+    "Offing 软件包和 CLI 入口均存在。",
+    "Offing パッケージと CLI エントリポイントがあります。",
+    "El paquete Offing y el punto de entrada de la CLI están presentes.",
+    "O pacote Offing e o ponto de entrada da CLI estão presentes.",
+    "بسته‌ی Offing و نقطه‌ی ورود CLI موجودند."
+  ],
+  "CLI entry: {path}": [
+    "CLI 入口：{path}",
+    "CLI エントリ: {path}",
+    "Entrada de la CLI: {path}",
+    "Entrada da CLI: {path}",
+    "ورودی CLI: {path}"
+  ],
+  "The Offing package metadata or CLI entry point is incomplete.": [
+    "Offing 软件包元数据或 CLI 入口不完整。",
+    "Offing パッケージのメタデータまたは CLI エントリポイントが不完全です。",
+    "Los metadatos del paquete Offing o el punto de entrada de la CLI están incompletos.",
+    "Os metadados do pacote Offing ou o ponto de entrada da CLI estão incompletos.",
+    "فراداده‌ی بسته‌ی Offing یا نقطه‌ی ورود CLI ناقص است."
+  ],
+  "Expected package @velella/offing with an offing executable.": [
+    "应为带有 offing 可执行文件的 @velella/offing 软件包。",
+    "offing 実行ファイルを持つ @velella/offing パッケージが必要です。",
+    "Se esperaba el paquete @velella/offing con un ejecutable offing.",
+    "Esperava-se o pacote @velella/offing com um executável offing.",
+    "بسته‌ی @velella/offing با فایل اجرایی offing انتظار می‌رفت."
+  ],
+  "Reinstall offing from npm or rebuild the source checkout.": [
+    "从 npm 重新安装 offing，或重新构建源码检出。",
+    "npm から offing を再インストールするか、ソースのチェックアウトを再ビルドしてください。",
+    "Reinstala offing desde npm o vuelve a compilar el código fuente.",
+    "Reinstale o offing pelo npm ou recompile o código-fonte.",
+    "offing را دوباره از npm نصب کنید یا نسخه‌ی سورس را دوباره بسازید."
+  ],
+  "The local MCP stdio server is available.": [
+    "本地 MCP stdio 服务器可用。",
+    "ローカル MCP stdio サーバーを利用できます。",
+    "El servidor MCP local por stdio está disponible.",
+    "O servidor MCP local por stdio está disponível.",
+    "سرور محلی MCP روی stdio در دسترس است."
+  ],
+  "MCP entry: {path}; no network listener or credentials are required.": [
+    "MCP 入口：{path}；不需要网络监听或凭据。",
+    "MCP エントリ: {path}。ネットワーク待受や認証情報は不要です。",
+    "Entrada MCP: {path}; no se necesita escuchar en la red ni credenciales.",
+    "Entrada MCP: {path}; não é preciso escutar na rede nem credenciais.",
+    "ورودی MCP: {path}؛ به شنونده‌ی شبکه یا اعتبارنامه نیازی نیست."
+  ],
+  "The local MCP stdio server entry point is unavailable.": [
+    "本地 MCP stdio 服务器入口不可用。",
+    "ローカル MCP stdio サーバーのエントリポイントを利用できません。",
+    "El punto de entrada del servidor MCP local no está disponible.",
+    "O ponto de entrada do servidor MCP local não está disponível.",
+    "نقطه‌ی ورود سرور محلی MCP در دسترس نیست."
+  ],
+  "Missing built entry: {path}": [
+    "缺少构建后的入口：{path}",
+    "ビルド済みエントリがありません: {path}",
+    "Falta la entrada compilada: {path}",
+    "Falta a entrada compilada: {path}",
+    "ورودی ساخته‌شده وجود ندارد: {path}"
+  ],
+  "The offing CLI entry (which serves `offing mcp`) is not declared.": [
+    "未声明 offing CLI 入口（它提供 `offing mcp`）。",
+    "offing CLI エントリ（`offing mcp` を提供）が宣言されていません。",
+    "La entrada de la CLI offing (que sirve `offing mcp`) no está declarada.",
+    "A entrada da CLI offing (que serve `offing mcp`) não está declarada.",
+    "ورودی CLI offing (که `offing mcp` را اجرا می‌کند) اعلام نشده است."
+  ],
+  "Reinstall the package or run npm run build in an Offing source checkout.": [
+    "重新安装软件包，或在 Offing 源码检出中运行 npm run build。",
+    "パッケージを再インストールするか、Offing のソースで npm run build を実行してください。",
+    "Reinstala el paquete o ejecuta npm run build en el código fuente de Offing.",
+    "Reinstale o pacote ou execute npm run build no código-fonte do Offing.",
+    "بسته را دوباره نصب کنید یا در سورس Offing دستور npm run build را اجرا کنید."
+  ],
+  "The portable Offing Agent Skill is available.": [
+    "可移植的 Offing Agent Skill 可用。",
+    "ポータブルな Offing Agent Skill を利用できます。",
+    "La Agent Skill portátil de Offing está disponible.",
+    "A Agent Skill portátil do Offing está disponível.",
+    "Agent Skill قابل حمل Offing در دسترس است."
+  ],
+  "The skill has valid frontmatter and can be copied or linked into a compatible host.": [
+    "该 skill 的 frontmatter 有效，可复制或链接到兼容的宿主。",
+    "skill の frontmatter は有効で、対応ホストにコピーまたはリンクできます。",
+    "La skill tiene un frontmatter válido y puede copiarse o enlazarse en un host compatible.",
+    "A skill tem frontmatter válido e pode ser copiada ou vinculada a um host compatível.",
+    "frontmatter این skill معتبر است و می‌توان آن را در میزبان سازگار کپی یا پیوند کرد."
+  ],
+  "The portable Offing Agent Skill is missing or invalid.": [
+    "可移植的 Offing Agent Skill 缺失或无效。",
+    "ポータブルな Offing Agent Skill がないか、無効です。",
+    "La Agent Skill portátil de Offing falta o no es válida.",
+    "A Agent Skill portátil do Offing está ausente ou é inválida.",
+    "Agent Skill قابل حمل Offing وجود ندارد یا نامعتبر است."
+  ],
+  "Expected skills/offing/SKILL.md with Offing frontmatter.": [
+    "应为带 Offing frontmatter 的 skills/offing/SKILL.md。",
+    "Offing の frontmatter を持つ skills/offing/SKILL.md が必要です。",
+    "Se esperaba skills/offing/SKILL.md con el frontmatter de Offing.",
+    "Esperava-se skills/offing/SKILL.md com o frontmatter do Offing.",
+    "فایل skills/offing/SKILL.md با frontmatter مربوط به Offing انتظار می‌رفت."
+  ],
+  "Reinstall the package or restore the packaged skills/offing directory.": [
+    "重新安装软件包，或恢复打包的 skills/offing 目录。",
+    "パッケージを再インストールするか、同梱の skills/offing ディレクトリを復元してください。",
+    "Reinstala el paquete o restaura el directorio skills/offing incluido.",
+    "Reinstale o pacote ou restaure o diretório skills/offing incluído.",
+    "بسته را دوباره نصب کنید یا پوشه‌ی skills/offing همراه بسته را بازیابی کنید."
+  ],
+  "Plugin prerequisites are incomplete.": [
+    "插件前置条件不完整。",
+    "プラグインの前提条件が不足しています。",
+    "Los requisitos del plugin están incompletos.",
+    "Os pré-requisitos do plugin estão incompletos.",
+    "پیش‌نیازهای افزونه کامل نیست."
+  ],
+  "Offing plugins require both the local MCP server and portable Agent Skill.": [
+    "Offing 插件需要本地 MCP 服务器和可移植的 Agent Skill。",
+    "Offing プラグインにはローカル MCP サーバーとポータブル Agent Skill の両方が必要です。",
+    "Los plugins de Offing requieren el servidor MCP local y la Agent Skill portátil.",
+    "Os plugins do Offing exigem o servidor MCP local e a Agent Skill portátil.",
+    "افزونه‌های Offing هم به سرور محلی MCP و هم به Agent Skill قابل حمل نیاز دارند."
+  ],
+  "Repair the failed MCP and Skill checks before configuring a host plugin.": [
+    "在配置宿主插件之前，先修复失败的 MCP 和 Skill 检查。",
+    "ホストプラグインを設定する前に、失敗した MCP と Skill のチェックを直してください。",
+    "Corrige las comprobaciones de MCP y Skill antes de configurar un plugin de host.",
+    "Corrija as verificações de MCP e Skill antes de configurar um plugin de host.",
+    "پیش از تنظیم افزونه‌ی میزبان، بررسی‌های ناموفق MCP و Skill را رفع کنید."
+  ],
+  "Shared plugin prerequisites are ready; host-specific plugins remain experimental.": [
+    "共享的插件前置条件已就绪；特定宿主的插件仍为实验性。",
+    "共通のプラグイン前提条件は整っています。ホスト固有のプラグインはまだ実験段階です。",
+    "Los requisitos comunes del plugin están listos; los plugins por host siguen siendo experimentales.",
+    "Os pré-requisitos comuns do plugin estão prontos; plugins específicos de host continuam experimentais.",
+    "پیش‌نیازهای مشترک افزونه آماده است؛ افزونه‌های ویژه‌ی هر میزبان هنوز آزمایشی‌اند."
+  ],
+  "The MCP server and portable skill are available, but no stable host plugin is bundled yet.": [
+    "MCP 服务器和可移植 skill 可用，但尚未附带稳定的宿主插件。",
+    "MCP サーバーとポータブル skill は利用できますが、安定版のホストプラグインはまだ同梱されていません。",
+    "El servidor MCP y la skill portátil están disponibles, pero aún no se incluye un plugin de host estable.",
+    "O servidor MCP e a skill portátil estão disponíveis, mas ainda não há um plugin de host estável.",
+    "سرور MCP و skill قابل حمل در دسترس‌اند، اما هنوز افزونه‌ی پایداری برای میزبان‌ها همراه نیست."
+  ],
+  "Use the CLI, MCP server, or portable skill until a host-specific plugin is published.": [
+    "在特定宿主插件发布之前，请使用 CLI、MCP 服务器或可移植 skill。",
+    "ホスト固有のプラグインが公開されるまでは、CLI、MCP サーバー、ポータブル skill を使ってください。",
+    "Usa la CLI, el servidor MCP o la skill portátil hasta que se publique un plugin específico.",
+    "Use a CLI, o servidor MCP ou a skill portátil até que um plugin específico seja publicado.",
+    "تا انتشار افزونه‌ی ویژه‌ی میزبان، از CLI، سرور MCP یا skill قابل حمل استفاده کنید."
+  ],
+  "Local execution detected; no CI workspace variables are required.": [
+    "检测到本地运行；不需要 CI 工作区变量。",
+    "ローカル実行を検出しました。CI のワークスペース変数は不要です。",
+    "Se detectó ejecución local; no se necesitan variables de CI.",
+    "Execução local detectada; não são necessárias variáveis de CI.",
+    "اجرای محلی تشخیص داده شد؛ به متغیرهای workspace در CI نیازی نیست."
+  ],
+  "Use offing doctor inside CI to validate runner-specific variables.": [
+    "在 CI 中运行 offing doctor 以验证运行器专属变量。",
+    "CI 内で offing doctor を実行して、ランナー固有の変数を確認してください。",
+    "Usa offing doctor dentro de CI para validar las variables del runner.",
+    "Use offing doctor dentro do CI para validar as variáveis do runner.",
+    "برای بررسی متغیرهای ویژه‌ی runner، offing doctor را داخل CI اجرا کنید."
+  ],
+  "{ci} workspace is available.": [
+    "{ci} 工作区可用。",
+    "{ci} のワークスペースを利用できます。",
+    "El espacio de trabajo de {ci} está disponible.",
+    "O workspace do {ci} está disponível.",
+    "workspace مربوط به {ci} در دسترس است."
+  ],
+  "{variable} points to an accessible directory.": [
+    "{variable} 指向可访问的目录。",
+    "{variable} はアクセス可能なディレクトリを指しています。",
+    "{variable} apunta a un directorio accesible.",
+    "{variable} aponta para um diretório acessível.",
+    "{variable} به پوشه‌ای در دسترس اشاره می‌کند."
+  ],
+  "{ci} workspace is unavailable.": [
+    "{ci} 工作区不可用。",
+    "{ci} のワークスペースを利用できません。",
+    "El espacio de trabajo de {ci} no está disponible.",
+    "O workspace do {ci} não está disponível.",
+    "workspace مربوط به {ci} در دسترس نیست."
+  ],
+  "{variable} is missing or does not point to an accessible directory.": [
+    "{variable} 缺失或未指向可访问的目录。",
+    "{variable} が未設定か、アクセス可能なディレクトリを指していません。",
+    "{variable} falta o no apunta a un directorio accesible.",
+    "{variable} está ausente ou não aponta para um diretório acessível.",
+    "{variable} تنظیم نشده یا به پوشه‌ای در دسترس اشاره نمی‌کند."
+  ],
+  "Run Offing after checkout and ensure {variable} points to the checked-out repository.": [
+    "在 checkout 之后运行 Offing，并确保 {variable} 指向检出的仓库。",
+    "checkout の後に Offing を実行し、{variable} がチェックアウトしたリポジトリを指すようにしてください。",
+    "Ejecuta Offing después del checkout y asegúrate de que {variable} apunte al repositorio.",
+    "Execute o Offing depois do checkout e garanta que {variable} aponte para o repositório.",
+    "Offing را پس از checkout اجرا کنید و مطمئن شوید {variable} به مخزن دریافت‌شده اشاره می‌کند."
+  ],
+  "{label} is supported.": [
+    "{label} 受支持。",
+    "{label} はサポート対象です。",
+    "{label} tiene soporte.",
+    "{label} tem suporte.",
+    "{label} پشتیبانی می‌شود."
+  ],
+  "No end-of-life or end-of-support rule covers this release line.": [
+    "没有任何终止生命周期或终止支持规则涵盖此发布线。",
+    "このリリース系列に該当する EOL やサポート終了のルールはありません。",
+    "Ninguna regla de fin de vida o de soporte cubre esta línea de versiones.",
+    "Nenhuma regra de fim de vida ou de suporte cobre esta linha de versões.",
+    "هیچ قانون پایان عمر یا پایان پشتیبانی این خط انتشار را پوشش نمی‌دهد."
+  ],
+  "Matched rule {rule}.": [
+    "匹配规则 {rule}。",
+    "一致したルール: {rule}。",
+    "Regla coincidente: {rule}.",
+    "Regra correspondente: {rule}.",
+    "قانون منطبق: {rule}."
+  ],
+  "Replacement: {replacement}.": [
+    "替代方案：{replacement}。",
+    "代替: {replacement}。",
+    "Sustituto: {replacement}.",
+    "Substituto: {replacement}.",
+    "جایگزین: {replacement}."
+  ],
+  "Offing configuration {file}": [
+    "Offing 配置 {file}",
+    "Offing の設定 {file}",
+    "Configuración de Offing {file}",
+    "Configuração do Offing {file}",
+    "پیکربندی Offing در {file}"
+  ],
+  "The config matches the Offing schema.": [
+    "配置符合 Offing schema。",
+    "設定は Offing のスキーマに適合しています。",
+    "La configuración cumple el esquema de Offing.",
+    "A configuração segue o schema do Offing.",
+    "پیکربندی با schema مربوط به Offing سازگار است."
+  ],
+  "Apply the suggested changes, then run offing config validate.": [
+    "应用建议的修改，然后运行 offing config validate。",
+    "提案された変更を適用してから、offing config validate を実行してください。",
+    "Aplica los cambios sugeridos y ejecuta offing config validate.",
+    "Aplique as mudanças sugeridas e execute offing config validate.",
+    "تغییرات پیشنهادی را اعمال و سپس offing config validate را اجرا کنید."
+  ],
+  "Offing doctor": [
+    "Offing 诊断",
+    "Offing 診断",
+    "Diagnóstico de Offing",
+    "Diagnóstico do Offing",
+    "بررسی سلامت Offing"
+  ],
+  "Environment: {kind} on {platform}": [
+    "环境：{platform} 上的 {kind}",
+    "環境: {platform} 上の {kind}",
+    "Entorno: {kind} en {platform}",
+    "Ambiente: {kind} em {platform}",
+    "محیط: {kind} روی {platform}"
+  ],
+  "Status: {status}": [
+    "状态：{status}",
+    "状態: {status}",
+    "Estado: {status}",
+    "Status: {status}",
+    "وضعیت: {status}"
+  ],
+  "Test and build plan (no project commands were run)": [
+    "测试与构建计划（未运行任何项目命令）",
+    "テストとビルドの計画（プロジェクトのコマンドは実行していません）",
+    "Plan de pruebas y compilación (no se ejecutó ningún comando del proyecto)",
+    "Plano de testes e build (nenhum comando do projeto foi executado)",
+    "برنامه‌ی تست و ساخت (هیچ دستور پروژه اجرا نشد)"
+  ],
+  "Privacy: no repository data was uploaded and no configuration was changed.": [
+    "隐私：未上传任何仓库数据，未更改任何配置。",
+    "プライバシー: リポジトリのデータは送信せず、設定も変更していません。",
+    "Privacidad: no se subieron datos del repositorio ni se cambió la configuración.",
+    "Privacidade: nenhum dado do repositório foi enviado e nenhuma configuração foi alterada.",
+    "حریم خصوصی: هیچ داده‌ای از مخزن ارسال و هیچ پیکربندی‌ای تغییر داده نشد."
+  ],
+  "{label} reaches end of support.": [
+    "{label} 即将结束支持。",
+    "{label} はまもなくサポートが終了します。",
+    "{label} dejará de tener soporte.",
+    "{label} vai perder o suporte.",
+    "پشتیبانی {label} رو به پایان است."
+  ],
+  "{label} reaches end of support on {date}.": [
+    "{label} 将于 {date} 结束支持。",
+    "{label} は {date} にサポートが終了します。",
+    "{label} dejará de tener soporte el {date}.",
+    "{label} vai perder o suporte em {date}.",
+    "پشتیبانی {label} در {date} پایان می‌یابد."
+  ],
+  "{label} is out of support.": [
+    "{label} 已不再受支持。",
+    "{label} はサポートが終了しています。",
+    "{label} ya no tiene soporte.",
+    "{label} está sem suporte.",
+    "{label} دیگر پشتیبانی نمی‌شود."
+  ],
+  "{label} is out of support since {date}.": [
+    "{label} 自 {date} 起不再受支持。",
+    "{label} は {date} からサポートが終了しています。",
+    "{label} no tiene soporte desde el {date}.",
+    "{label} está sem suporte desde {date}.",
+    "{label} از {date} دیگر پشتیبانی نمی‌شود."
+  ]
+}

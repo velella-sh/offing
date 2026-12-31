@@ -1,0 +1,2774 @@
+{
+  "schema": 1,
+  "baseline": "52da4272b3bb7ca75d0ce2c981af70c2c40c07d2",
+  "cases": [
+    {
+      "id": "config-empty",
+      "input": {
+        "op": "validateConfig",
+        "raw": {}
+      },
+      "expected": {
+        "kind": "value",
+        "value": {}
+      }
+    },
+    {
+      "id": "config-camel",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "failOn": "high",
+          "ignore": [
+            "vendor/**"
+          ],
+          "dataVersion": "2026.10.01",
+          "baseline": "baseline.json"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "failOn": "high",
+          "dataVersion": "2026.10.01",
+          "ignore": [
+            "vendor/**"
+          ],
+          "baseline": [
+            "baseline.json"
+          ]
+        }
+      }
+    },
+    {
+      "id": "config-kebab",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "fail-on": "medium",
+          "ignore-paths": [
+            "fixtures/**"
+          ],
+          "data-version": "2026.10.15",
+          "baseline-files": [
+            "baseline.json"
+          ]
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "failOn": "medium",
+          "dataVersion": "2026.10.15",
+          "ignore": [
+            "fixtures/**"
+          ],
+          "baseline": [
+            "baseline.json"
+          ]
+        }
+      }
+    },
+    {
+      "id": "config-unknown",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "unknownOption": true
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Unknown key in .offing.json: \"unknownOption\" (allowed keys: fail-on, ignore, data-version, baseline, policy, extends, autopilot, autoMerge, cooldown, pullRequests, kubeVersion, selfHostedLabels, support, action).",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-string",
+      "input": {
+        "op": "validateConfig",
+        "raw": "string"
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid configuration in .offing.json: expected a JSON object.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-null",
+      "input": {
+        "op": "validateConfig",
+        "raw": null
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid configuration in .offing.json: expected a JSON object.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-array",
+      "input": {
+        "op": "validateConfig",
+        "raw": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid configuration in .offing.json: expected a JSON object.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-failon-fallback",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "failOn": null,
+          "fail-on": "high"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "failOn": "high"
+        }
+      }
+    },
+    {
+      "id": "config-failon-late-invalid",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "failOn": "high",
+          "fail-on": "invalid"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid severity for fail-on in .offing.json: \"invalid\" (expected none, info, low, medium, high, critical).",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-failon-bad",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "failOn": 3
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid severity for fail-on in .offing.json: \"3\" (expected none, info, low, medium, high, critical).",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-failon-path",
+      "input": {
+        "op": "validateConfig",
+        "filePath": "/tmp/x.json",
+        "raw": {
+          "failOn": "bogus"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid severity for fail-on in /tmp/x.json: \"bogus\" (expected none, info, low, medium, high, critical).",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-ignore-trim",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "ignore": " dist "
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "ignore": [
+            "dist"
+          ]
+        }
+      }
+    },
+    {
+      "id": "config-ignore-baditem",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "ignore": [
+            "ok",
+            " "
+          ]
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid ignore in .offing.json: expected array of non-empty strings.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-ignore-shape",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "ignore": 3
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid ignore in .offing.json: expected string or array of strings.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-ignore-empty",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "ignore": "  "
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid ignore path in .offing.json: cannot be empty.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-baseline-shape",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "baseline": 3
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid baseline in .offing.json: expected file path or array of file paths.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-baseline-item",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "baselineFiles": [
+            "ok",
+            1
+          ]
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid baseline in .offing.json: expected array of non-empty file paths.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-baseline-empty",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "baseline": ""
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid baseline path in .offing.json: cannot be empty.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-dataversion-empty",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "dataVersion": ""
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid data-version in .offing.json: expected non-empty string.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-dataversion-trim",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "dataVersion": " 2026.01.01 "
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "dataVersion": "2026.01.01"
+        }
+      }
+    },
+    {
+      "id": "config-automerge",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autoMerge": [
+            "runtime-pins",
+            " npm "
+          ]
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "autoMerge": [
+            "runtime-pins",
+            "npm"
+          ]
+        }
+      }
+    },
+    {
+      "id": "config-automerge-string",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autoMerge": "runtime-pins"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "autoMerge": [
+            "runtime-pins"
+          ]
+        }
+      }
+    },
+    {
+      "id": "config-automerge-null",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autoMerge": null
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autoMerge in .offing.json: expected a fixer id or an array of fixer ids.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-automerge-empty",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autoMerge": " "
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autoMerge in .offing.json: a fixer id cannot be empty.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-cooldown",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "cooldown": 3650
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "cooldown": 3650
+        }
+      }
+    },
+    {
+      "id": "config-cooldown-zero",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "cooldown": 0
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "cooldown": 0
+        }
+      }
+    },
+    {
+      "id": "config-cooldown-too-large",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "cooldown": 3651
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid cooldown in .offing.json: expected a whole number of days from 0 to 3650.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-cooldown-fraction",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "cooldown": 1.5
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid cooldown in .offing.json: expected a whole number of days from 0 to 3650.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-cooldown-null",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "cooldown": null
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid cooldown in .offing.json: expected a whole number of days from 0 to 3650.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-kube",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "kubeVersion": "v1.25.3-rc.1"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "kubeVersion": "v1.25.3-rc.1"
+        }
+      }
+    },
+    {
+      "id": "config-kube-bad",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "kubeVersion": ">=1.29"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid kubeVersion in .offing.json: expected a Kubernetes version such as \"1.29\".",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-kube-null",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "kubeVersion": null
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid kubeVersion in .offing.json: expected a Kubernetes version such as \"1.29\".",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-labels",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "selfHostedLabels": [
+            " gpu-box "
+          ]
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "selfHostedLabels": [
+            "gpu-box"
+          ]
+        }
+      }
+    },
+    {
+      "id": "config-labels-empty",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "selfHostedLabels": []
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "selfHostedLabels": []
+        }
+      }
+    },
+    {
+      "id": "config-labels-bad",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "selfHostedLabels": [
+            "gpu-box",
+            ""
+          ]
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid selfHostedLabels in .offing.json: expected an array of non-empty runner labels.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-labels-shape",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "selfHostedLabels": "gpu-box"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid selfHostedLabels in .offing.json: expected an array of non-empty runner labels.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-extends",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "extends": " policy.yml "
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "extends": "policy.yml"
+        }
+      }
+    },
+    {
+      "id": "config-extends-bad",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "extends": "  "
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid extends in .offing.json: expected a policy path or pinned remote reference.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-schema",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "$schema": "x",
+          "schemaVersion": "offing.config.v1"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "$schema": "x",
+          "schemaVersion": "offing.config.v1"
+        }
+      }
+    },
+    {
+      "id": "config-schema-bad",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "$schema": 1
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid $schema in .offing.json: expected a string.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-schema-version-bad",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "schemaVersion": "wrong"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid schemaVersion in .offing.json: expected \"offing.config.v1\".",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-schema-version-null",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "schemaVersion": null
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid schemaVersion in .offing.json: expected \"offing.config.v1\".",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-support",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "support": [
+            {
+              "provider": " Ubuntu-Pro ",
+              "entitlement": "ACTIVE",
+              "plan": "Pro",
+              "distribution": "Focal",
+              "release": "20.04"
+            },
+            {
+              "provider": "rhel",
+              "entitlement": "unknown"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "support": [
+            {
+              "provider": "ubuntu-pro",
+              "entitlement": "active",
+              "plan": "pro",
+              "distribution": "focal",
+              "release": "20.04"
+            },
+            {
+              "provider": "rhel",
+              "entitlement": "unknown"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "config-support-shape",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "support": {}
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid support in .offing.json: expected an array of support declarations.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-support-item",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "support": [
+            null
+          ]
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid support in .offing.json: expected an object.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-support-unknown",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "support": [
+            {
+              "provider": "x",
+              "entitlement": "active",
+              "extra": "y"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid support in .offing.json: unknown field \"extra\" (allowed: provider, plan, distribution, release, entitlement).",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-support-blank",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "support": [
+            {
+              "provider": "x",
+              "entitlement": "active",
+              "plan": " "
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid support in .offing.json: \"plan\" must be a non-empty string.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-support-provider",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "support": [
+            {
+              "entitlement": "active"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid support in .offing.json: \"provider\" is required, such as \"ubuntu-pro\".",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-support-entitlement",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "support": [
+            {
+              "provider": "x",
+              "entitlement": "maybe"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid support in .offing.json: \"entitlement\" must be \"active\", \"inactive\" or \"unknown\".",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-support-empty",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "support": []
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "support": []
+        }
+      }
+    },
+    {
+      "id": "config-pull",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "pullRequests": {
+            "window": {
+              "days": [
+                "mon",
+                "wed"
+              ],
+              "start": "09:00",
+              "end": "17:00",
+              "timezone": "Europe/Berlin"
+            },
+            "maxOpen": 2,
+            "groupBy": "ecosystem"
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "pullRequests": {
+            "window": {
+              "days": [
+                "mon",
+                "wed"
+              ],
+              "start": "09:00",
+              "end": "17:00",
+              "timezone": "Europe/Berlin"
+            },
+            "maxOpen": 2,
+            "groupBy": "ecosystem"
+          }
+        }
+      }
+    },
+    {
+      "id": "config-pull-empty-window",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "pullRequests": {
+            "window": {}
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "pullRequests": {
+            "window": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "config-pull-window-bad-key",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "pullRequests": {
+            "window": {
+              "days": [
+                "mon"
+              ],
+              "max": 1
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid window.max in .offing.json: expected only days, start, end, timezone.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-pull-unknown",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "pullRequests": {
+            "max": 1
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid pullRequests.max in .offing.json: expected only window, maxOpen, groupBy.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-pull-days-empty",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "pullRequests": {
+            "window": {
+              "days": []
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid window.days in .offing.json: expected a list of mon, tue, wed, thu, fri, sat, sun.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-pull-start",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "pullRequests": {
+            "window": {
+              "start": "9:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid window.start in .offing.json: expected a 24-hour HH:MM time.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-pull-end",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "pullRequests": {
+            "window": {
+              "end": "24:01"
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid window.end in .offing.json: expected a 24-hour HH:MM time.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-pull-order",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "pullRequests": {
+            "window": {
+              "start": "17:00",
+              "end": "09:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid window.end in .offing.json: expected a time after window.start.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-pull-zone",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "pullRequests": {
+            "window": {
+              "timezone": "Mars/Base"
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid window.timezone in .offing.json: expected an IANA time zone such as Europe/Berlin.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-pull-max",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "pullRequests": {
+            "maxOpen": 0
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid maxOpen in .offing.json: expected a whole number of at least 1.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-pull-max-fraction",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "pullRequests": {
+            "maxOpen": 1.5
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid maxOpen in .offing.json: expected a whole number of at least 1.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-pull-group",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "pullRequests": {
+            "groupBy": "file"
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid groupBy in .offing.json: expected all or ecosystem.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-pull-shape",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "pullRequests": []
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid pullRequests in .offing.json: expected an object.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-action",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "action": {
+            "show-all": true,
+            "fail-within": 0,
+            "fix-pr-labels": [
+              "a",
+              "b"
+            ],
+            "on-expired": "fail"
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "action": {
+            "show-all": "true",
+            "fail-within": "0",
+            "fix-pr-labels": "a,b",
+            "on-expired": "fail"
+          }
+        }
+      }
+    },
+    {
+      "id": "config-action-empty",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "action": {}
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "action": {}
+        }
+      }
+    },
+    {
+      "id": "config-action-shape",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "action": []
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid action in .offing.json: expected an object.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-action-unknown",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "action": {
+            "fix-pr": true
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid action in .offing.json: unknown setting \"fix-pr\".",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-action-proto",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "action": {
+            "toString": true
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid action in .offing.json: unknown setting \"toString\".",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-action-bool",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "action": {
+            "show-all": "true"
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid action in .offing.json: \"show-all\" needs true or false.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-action-count",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "action": {
+            "fail-within": -1
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid action in .offing.json: \"fail-within\" needs a whole number.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-action-enum",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "action": {
+            "on-expired": "never"
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid action in .offing.json: \"on-expired\" needs one of resurface, fail.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-action-list",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "action": {
+            "agent-authors": [
+              1
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid action in .offing.json: \"agent-authors\" needs text or a list of text.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-action-list-empty",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "action": {
+            "fix-pr-labels": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "action": {
+            "fix-pr-labels": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "config-action-text",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "action": {
+            "agent-key-secret": " x "
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "action": {
+            "agent-key-secret": " x "
+          }
+        }
+      }
+    },
+    {
+      "id": "config-policy",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "policy": {
+            "rules": [
+              {
+                "id": "r1",
+                "days-left": 30
+              },
+              {
+                "id": "r2",
+                "after-eol": true,
+                "severity": "high",
+                "ecosystem": "npm",
+                "path": "src/**",
+                "minimum-prediction-confidence": "medium"
+              }
+            ],
+            "exceptions": [
+              {
+                "path": "x",
+                "reason": "wait",
+                "expires": "2027-01-01",
+                "owner": "me"
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "policy": {
+            "rules": [
+              {
+                "id": "r1",
+                "days-left": 30
+              },
+              {
+                "id": "r2",
+                "after-eol": true,
+                "severity": "high",
+                "ecosystem": "npm",
+                "path": "src/**",
+                "minimum-prediction-confidence": "medium"
+              }
+            ],
+            "exceptions": [
+              {
+                "path": "x",
+                "reason": "wait",
+                "expires": "2027-01-01",
+                "owner": "me"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "config-policy-shape",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "policy": []
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid policy at .offing.json: expected an object.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-policy-unknown",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "policy": {
+            "rules": [
+              {
+                "id": "r",
+                "days-left": 3
+              }
+            ],
+            "extra": 1
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Unknown policy key \"extra\" at .offing.json.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-policy-empty-rules",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "policy": {
+            "rules": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid policy rules in .offing.json: expected a nonempty array.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-policy-rules-shape",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "policy": {
+            "rules": {}
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid policy rules in .offing.json: expected a nonempty array.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-policy-exceptions-shape",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "policy": {
+            "rules": [
+              {
+                "id": "r",
+                "days-left": 3
+              }
+            ],
+            "exceptions": null
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid policy exceptions in .offing.json: expected an array.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-policy-id",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "policy": {
+            "rules": [
+              {
+                "id": "-bad",
+                "days-left": 3
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid policy rule id at .offing.json policy.rules[0]: use letters, digits, underscores or hyphens.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-policy-only-id",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "policy": {
+            "rules": [
+              {
+                "id": "r"
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid policy rule at .offing.json policy.rules[0]: at least one valid condition is required.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-policy-days",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "policy": {
+            "rules": [
+              {
+                "id": "r",
+                "days-left": 3651
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid policy days-left at .offing.json policy.rules[0]: use a whole number from 0 to 3650.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-policy-days-fraction",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "policy": {
+            "rules": [
+              {
+                "id": "r",
+                "days-left": 1.5
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid policy days-left at .offing.json policy.rules[0]: use a whole number from 0 to 3650.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-policy-after",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "policy": {
+            "rules": [
+              {
+                "id": "r",
+                "after-eol": "yes"
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid policy after-eol at .offing.json policy.rules[0]: expected a boolean.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-policy-severity",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "policy": {
+            "rules": [
+              {
+                "id": "r",
+                "days-left": 3,
+                "severity": "fatal"
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid policy severity at .offing.json policy.rules[0].",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-policy-confidence",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "policy": {
+            "rules": [
+              {
+                "id": "r",
+                "days-left": 3,
+                "minimum-prediction-confidence": "certain"
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid policy minimum-prediction-confidence at .offing.json policy.rules[0]: use low, medium, or high.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-policy-rule-key",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "policy": {
+            "rules": [
+              {
+                "id": "r",
+                "days-left": 3,
+                "extra": 1
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Unknown policy key \"extra\" at .offing.json policy.rules[0].",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-policy-exception-scope",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "policy": {
+            "rules": [
+              {
+                "id": "r",
+                "days-left": 3
+              }
+            ],
+            "exceptions": [
+              {
+                "reason": "wait",
+                "expires": "2027-01-01"
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid policy exception at .offing.json policy.exceptions[0]: a path or ecosystem is required.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-policy-exception-owner",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "policy": {
+            "rules": [
+              {
+                "id": "r",
+                "days-left": 3
+              }
+            ],
+            "exceptions": [
+              {
+                "path": "x",
+                "owner": " ",
+                "reason": "wait",
+                "expires": "2027-01-01"
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid policy exception owner at .offing.json policy.exceptions[0].",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-policy-exception-expiry",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "policy": {
+            "rules": [
+              {
+                "id": "r",
+                "days-left": 3
+              }
+            ],
+            "exceptions": [
+              {
+                "path": "x",
+                "reason": "wait",
+                "expires": "2027-02-30"
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid policy exception at .offing.json policy.exceptions[0]: a reason and expiry date (YYYY-MM-DD) are required.",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-policy-exception-key",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "policy": {
+            "rules": [
+              {
+                "id": "r",
+                "days-left": 3
+              }
+            ],
+            "exceptions": [
+              {
+                "path": "x",
+                "reason": "wait",
+                "expires": "2027-01-01",
+                "extra": 1
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Unknown policy key \"extra\" at .offing.json policy.exceptions[0].",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-default",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {}
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "autopilot": {
+            "driver": "replay",
+            "budget": {
+              "run": {
+                "wallTimeMs": 300000,
+                "turns": 3,
+                "tokens": 30000,
+                "costCents": 100
+              },
+              "turn": {
+                "wallTimeMs": 120000,
+                "turns": 1,
+                "tokens": 10000,
+                "costCents": 50
+              }
+            },
+            "deniedPaths": [],
+            "tests": [],
+            "secretEnv": []
+          }
+        }
+      }
+    },
+    {
+      "id": "config-autopilot-overrides",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "driver": "replay",
+            "budget": {
+              "run": {
+                "wallTimeMs": 10,
+                "turns": 8,
+                "costCents": 0
+              },
+              "turn": {
+                "tokens": 900,
+                "costCents": 0
+              }
+            },
+            "allowedPaths": [
+              "project with spaces/tests.good.js"
+            ],
+            "deniedPaths": [
+              "private.txt"
+            ],
+            "tests": [
+              [
+                "node",
+                "--test",
+                "test.js"
+              ]
+            ],
+            "testRuntime": "container",
+            "secretEnv": [
+              "MY_SECRET",
+              "A_KEY_2"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "autopilot": {
+            "driver": "replay",
+            "budget": {
+              "run": {
+                "wallTimeMs": 10,
+                "turns": 8,
+                "tokens": 30000,
+                "costCents": 0
+              },
+              "turn": {
+                "wallTimeMs": 120000,
+                "turns": 1,
+                "tokens": 900,
+                "costCents": 0
+              }
+            },
+            "allowedPaths": [
+              "project with spaces/tests.good.js"
+            ],
+            "deniedPaths": [
+              "private.txt"
+            ],
+            "tests": [
+              [
+                "node",
+                "--test",
+                "test.js"
+              ]
+            ],
+            "testRuntime": "container",
+            "secretEnv": [
+              "MY_SECRET",
+              "A_KEY_2"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "config-autopilot-null",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": null
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-array",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": []
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-unknown",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "enabled": true
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-driver",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "driver": "bogus-driver"
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.driver. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-runtime",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "testRuntime": "host"
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.testRuntime. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-budget-shape",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "budget": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.budget. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-budget-unknown",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "budget": {
+              "total": {}
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.budget. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-run-shape",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "budget": {
+              "run": false
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.budget.run. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-turn-key",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "budget": {
+              "turn": {
+                "sessions": 1
+              }
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.budget.turn. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-wall-zero",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "budget": {
+              "run": {
+                "wallTimeMs": 0
+              }
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.budget.run.wallTimeMs. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-wall-large",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "budget": {
+              "run": {
+                "wallTimeMs": 2147483648
+              }
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.budget.run.wallTimeMs. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-turns-fraction",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "budget": {
+              "turn": {
+                "turns": 1.5
+              }
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.budget.turn.turns. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-cost-negative",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "budget": {
+              "run": {
+                "costCents": -1
+              }
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.budget.run.costCents. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-tokens-string",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "budget": {
+              "turn": {
+                "tokens": "1"
+              }
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.budget.turn.tokens. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-path-dot",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "allowedPaths": [
+              "a/./b"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.allowedPaths. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-path-absolute",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "allowedPaths": [
+              "/absolute"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.allowedPaths. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-path-backslash",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "allowedPaths": [
+              "name\\other"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.allowedPaths. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-path-newline",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "allowedPaths": [
+              "name\nother"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.allowedPaths. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-path-double",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "allowedPaths": [
+              "a//b"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.allowedPaths. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-denied-null",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "deniedPaths": null
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.deniedPaths. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-denied-shape",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "deniedPaths": "private.txt"
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.deniedPaths. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-denied-blank",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "deniedPaths": [
+              " "
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.deniedPaths. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-tests-null",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "tests": null
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.tests. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-tests-string",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "tests": [
+              "npm test"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.tests. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-tests-empty-command",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "tests": [
+              []
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.tests. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-tests-blank",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "tests": [
+              [
+                "\t"
+              ]
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.tests. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-tests-nul",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "tests": [
+              [
+                "npm",
+                "a\u0000b"
+              ]
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.tests. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-secret-bad",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "secretEnv": [
+              "#KEY"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.secretEnv. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-secret-newline",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "secretEnv": [
+              "CLOUD_TOKEN\n"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.secretEnv. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-autopilot-secret-bool",
+      "input": {
+        "op": "validateConfig",
+        "raw": {
+          "autopilot": {
+            "secretEnv": [
+              true
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "ConfigError",
+        "message": "Invalid autopilot configuration at autopilot.secretEnv. File: .offing.json",
+        "code": "invalid-config"
+      }
+    },
+    {
+      "id": "config-pattern-source",
+      "input": {
+        "op": "patternSource",
+        "pattern": "tests/**"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "^tests\\/.*$"
+      }
+    },
+    {
+      "id": "config-pattern-source-dir",
+      "input": {
+        "op": "patternSource",
+        "pattern": "vendor/"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "^(?:.*\\/)?vendor\\/.*$"
+      }
+    },
+    {
+      "id": "config-pattern-source-star",
+      "input": {
+        "op": "patternSource",
+        "pattern": "*.min.js"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "^(?:.*\\/)?[^/]*\\.min\\.js$"
+      }
+    },
+    {
+      "id": "config-pattern-source-anchor",
+      "input": {
+        "op": "patternSource",
+        "pattern": "/src/**/x?.ts"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "^src\\/(?:.*\\/)?x[^/]\\.ts$"
+      }
+    },
+    {
+      "id": "config-pattern-source-globstar",
+      "input": {
+        "op": "patternSource",
+        "pattern": "**/node_modules/**"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "^(?:.*\\/)?node_modules\\/.*$"
+      }
+    },
+    {
+      "id": "config-matches",
+      "input": {
+        "op": "matchesIgnore",
+        "patterns": [
+          "legacy/**",
+          "temp/",
+          " *.tmp "
+        ],
+        "path": "legacy/bad.js"
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "config-matches-temp",
+      "input": {
+        "op": "matchesIgnore",
+        "patterns": [
+          "legacy/**",
+          "temp/"
+        ],
+        "path": "temp/scratch.js"
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "config-matches-no",
+      "input": {
+        "op": "matchesIgnore",
+        "patterns": [
+          "legacy/**"
+        ],
+        "path": "src/good.js"
+      },
+      "expected": {
+        "kind": "value",
+        "value": false
+      }
+    },
+    {
+      "id": "config-matches-slash",
+      "input": {
+        "op": "matchesIgnore",
+        "patterns": [
+          "src/x.ts"
+        ],
+        "path": "/src/x.ts"
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "config-matches-backslash",
+      "input": {
+        "op": "matchesIgnore",
+        "patterns": [
+          "src/x.ts"
+        ],
+        "path": ".\\src\\x.ts"
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "config-matches-temp-slash",
+      "input": {
+        "op": "matchesIgnore",
+        "patterns": [
+          "temp"
+        ],
+        "path": "temp/a/b"
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "config-apply-ignore",
+      "input": {
+        "op": "applyIgnore",
+        "patterns": [
+          "legacy/**"
+        ],
+        "result": {
+          "schemaVersion": "offing.scan.v1",
+          "root": "/repo",
+          "scannedAt": "2026-10-28T00:00:00Z",
+          "findings": [
+            {
+              "id": "finding-1",
+              "ruleId": "dummy-rule",
+              "detector": "test",
+              "title": "Dummy",
+              "summary": "A dummy finding",
+              "severity": "high",
+              "confidence": "exact",
+              "location": {
+                "path": "legacy/bad.js",
+                "line": 1
+              },
+              "sources": []
+            },
+            {
+              "id": "finding-2",
+              "ruleId": "dummy-rule",
+              "detector": "test",
+              "title": "Dummy",
+              "summary": "A dummy finding",
+              "severity": "high",
+              "confidence": "exact",
+              "location": {
+                "path": "src/good.js",
+                "line": 1
+              },
+              "sources": []
+            }
+          ],
+          "diagnostics": [],
+          "coverage": {
+            "ecosystems": [
+              "npm"
+            ],
+            "filesRead": [
+              "legacy/bad.js",
+              "src/good.js"
+            ],
+            "unsupportedFiles": [
+              "legacy/unknown.txt"
+            ]
+          },
+          "incompatibilities": [
+            {
+              "domain": "javascript",
+              "subject": {
+                "purl": "pkg:npm/a",
+                "version": "1.0.0",
+                "location": {
+                  "path": "legacy/a.js"
+                }
+              },
+              "requires": {
+                "purl": "pkg:npm/b",
+                "version": "2.0.0",
+                "location": {
+                  "path": "src/b.js"
+                }
+              },
+              "constraint": "x",
+              "source": {
+                "url": "https://example.com",
+                "title": "Example"
+              }
+            },
+            {
+              "domain": "python",
+              "subject": {
+                "purl": "pkg:pypi/a",
+                "version": "1.0.0",
+                "location": {
+                  "path": "src/a.py"
+                }
+              },
+              "requires": {
+                "purl": "pkg:pypi/b",
+                "version": "2.0.0",
+                "location": {
+                  "path": "legacy/b.py"
+                }
+              },
+              "constraint": "y",
+              "source": {
+                "url": "https://example.com",
+                "title": "Example"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "schemaVersion": "offing.scan.v1",
+          "root": "/repo",
+          "scannedAt": "2026-10-28T00:00:00Z",
+          "findings": [
+            {
+              "id": "finding-2",
+              "ruleId": "dummy-rule",
+              "detector": "test",
+              "title": "Dummy",
+              "summary": "A dummy finding",
+              "severity": "high",
+              "confidence": "exact",
+              "location": {
+                "path": "src/good.js",
+                "line": 1
+              },
+              "sources": []
+            }
+          ],
+          "diagnostics": [],
+          "coverage": {
+            "ecosystems": [
+              "npm"
+            ],
+            "filesRead": [
+              "src/good.js"
+            ],
+            "unsupportedFiles": []
+          },
+          "incompatibilities": []
+        }
+      }
+    },
+    {
+      "id": "config-apply-ignore-empty",
+      "input": {
+        "op": "applyIgnore",
+        "patterns": [
+          " "
+        ],
+        "result": {
+          "schemaVersion": "offing.scan.v1",
+          "root": "/repo",
+          "scannedAt": "2026-10-28T00:00:00Z",
+          "findings": [
+            {
+              "id": "f",
+              "ruleId": "r",
+              "detector": "d",
+              "title": "t",
+              "summary": "s",
+              "severity": "low",
+              "confidence": "exact",
+              "location": {
+                "path": "a"
+              },
+              "sources": []
+            }
+          ],
+          "diagnostics": []
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "schemaVersion": "offing.scan.v1",
+          "root": "/repo",
+          "scannedAt": "2026-10-28T00:00:00Z",
+          "findings": [
+            {
+              "id": "f",
+              "ruleId": "r",
+              "detector": "d",
+              "title": "t",
+              "summary": "s",
+              "severity": "low",
+              "confidence": "exact",
+              "location": {
+                "path": "a"
+              },
+              "sources": []
+            }
+          ],
+          "diagnostics": []
+        }
+      }
+    }
+  ]
+}

@@ -1,118 +1,201 @@
-//! Scaffold for `src/agent-drivers/result.ts`.
+//! Port of `src/agent-drivers/result.ts`.
 
-const SOURCE: &str = "src/agent-drivers/result.ts";
+use crate::port::offing_error::{PortError, PortResult, node_fs_error};
+use serde_json::Value;
+use std::collections::HashSet;
+use std::fs::File;
+use std::io::Read;
 
-/// ```typescript
-/// isRecord(value: unknown): value is Record<string, unknown>
-/// ```
-pub fn is_record(_value_1: &serde_json::Value) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "isRecord")
+pub fn is_record(value: &Value) -> bool {
+    value.is_object()
 }
 
-/// ```typescript
-/// record(value: unknown): Record<string, unknown> | undefined
-/// ```
-pub fn record(_value_1: &serde_json::Value) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "record")
+pub fn record(value: &Value) -> Option<&serde_json::Map<String, Value>> {
+    value.as_object()
 }
 
-/// ```typescript
-/// numberOrNull(value: unknown, integer = true): number | null
-/// ```
-pub fn number_or_null(
-    _value_1: &serde_json::Value,
-    _integer_2: Option<&serde_json::Value>,
-) -> crate::StubResult<Option<f64>> {
-    crate::stub(SOURCE, "numberOrNull")
+pub fn number_or_null(value: &Value, integer: bool) -> Option<f64> {
+    let number = value.as_f64()?;
+    if !number.is_finite() || number < 0.0 {
+        return None;
+    }
+    if integer && (number.fract() != 0.0 || number.abs() > 9_007_199_254_740_991.0) {
+        return None;
+    }
+    Some(number)
 }
 
-/// ```typescript
-/// nullableMetric(value: unknown, integer = true): boolean
-/// ```
-pub fn nullable_metric(
-    _value_1: &serde_json::Value,
-    _integer_2: Option<&serde_json::Value>,
-) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "nullableMetric")
+pub fn nullable_metric(value: &Value, integer: bool) -> bool {
+    value.is_null() || number_or_null(value, integer).is_some()
 }
 
-/// ```typescript
-/// status(value: unknown): boolean
-/// ```
-pub fn status(_value_1: &serde_json::Value) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "status")
+pub fn status(value: &Value) -> bool {
+    matches!(
+        value.as_str(),
+        Some("completed" | "failed" | "blocked" | "timed-out")
+    )
 }
 
-/// ```typescript
-/// exactKeys(value: Record<string, unknown>, keys: readonly string[]): boolean
-/// ```
-pub fn exact_keys(_value_1: &serde_json::Value, _keys_2: &[String]) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "exactKeys")
+pub fn exact_keys(value: &serde_json::Map<String, Value>, keys: &[String]) -> bool {
+    value.len() == keys.len() && keys.iter().all(|key| value.contains_key(key))
 }
 
-/// ```typescript
-/// callback_28_66(key)
-/// ```
-pub fn exact_keys_callback_28_66(
-    _key_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_28_66")
+fn valid_usage(value: &Value) -> bool {
+    let Some(usage) = record(value) else {
+        return false;
+    };
+    let keys = ["inputTokens", "outputTokens", "costUsd"];
+    exact_keys(
+        usage,
+        &keys
+            .iter()
+            .map(|key| (*key).to_string())
+            .collect::<Vec<_>>(),
+    ) && nullable_metric(usage.get("inputTokens").unwrap_or(&Value::Null), true)
+        && nullable_metric(usage.get("outputTokens").unwrap_or(&Value::Null), true)
+        && nullable_metric(usage.get("costUsd").unwrap_or(&Value::Null), false)
+        && usage.contains_key("inputTokens")
+        && usage.contains_key("outputTokens")
+        && usage.contains_key("costUsd")
 }
 
-/// ```typescript
-/// validUsage(value: unknown): boolean
-/// ```
-pub fn valid_usage(_value_1: &serde_json::Value) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "validUsage")
+fn valid_driver(value: &Value) -> bool {
+    let Some(driver) = record(value) else {
+        return false;
+    };
+    let keys = ["name", "version"];
+    if !exact_keys(
+        driver,
+        &keys
+            .iter()
+            .map(|key| (*key).to_string())
+            .collect::<Vec<_>>(),
+    ) {
+        return false;
+    }
+    let name = driver.get("name").and_then(Value::as_str);
+    let version = driver.get("version");
+    name.is_some_and(|name| !name.trim().is_empty())
+        && match version {
+            Some(Value::Null) => true,
+            Some(Value::String(version)) => !version.trim().is_empty(),
+            _ => false,
+        }
 }
 
-/// ```typescript
-/// validDriver(value: unknown): boolean
-/// ```
-pub fn valid_driver(_value_1: &serde_json::Value) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "validDriver")
+pub fn valid_path(value: &Value) -> bool {
+    let Some(value) = value.as_str() else {
+        return false;
+    };
+    if value.contains(['\\', ':', '\0']) {
+        return false;
+    }
+    value.split('/').all(|part| {
+        !part.is_empty() && part != "." && part != ".." && part.to_lowercase() != ".git"
+    })
 }
 
-/// ```typescript
-/// validPath(value: unknown): value is string
-/// ```
-pub fn valid_path(_value_1: &serde_json::Value) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "validPath")
+pub fn valid_paths(value: &Value) -> bool {
+    let Some(items) = value.as_array() else {
+        return false;
+    };
+    if !items.iter().all(valid_path) {
+        return false;
+    }
+    let mut seen = HashSet::new();
+    items
+        .iter()
+        .all(|item| seen.insert(item.as_str().unwrap_or("").to_string()))
 }
 
-/// ```typescript
-/// callback_57_28(part)
-/// ```
-pub fn valid_path_callback_57_28(
-    _part_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_57_28")
+fn valid_usage_keys_present(usage: &serde_json::Map<String, Value>) -> bool {
+    ["inputTokens", "outputTokens", "costUsd"]
+        .iter()
+        .all(|key| usage.contains_key(*key))
 }
 
-/// ```typescript
-/// validPaths(value: unknown): value is string[]
-/// ```
-pub fn valid_paths(_value_1: &serde_json::Value) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "validPaths")
+fn is_agent_result(value: &Value) -> bool {
+    let Some(result) = record(value) else {
+        return false;
+    };
+    let keys = [
+        "schemaVersion",
+        "status",
+        "summary",
+        "filesTouched",
+        "turns",
+        "usage",
+        "driver",
+    ];
+    if !exact_keys(
+        result,
+        &keys
+            .iter()
+            .map(|key| (*key).to_string())
+            .collect::<Vec<_>>(),
+    ) {
+        return false;
+    }
+    if result.get("schemaVersion").and_then(Value::as_str) != Some("offing.agent-run.v1") {
+        return false;
+    }
+    if !status(result.get("status").unwrap_or(&Value::Null)) {
+        return false;
+    }
+    if !result.get("summary").is_some_and(Value::is_string) {
+        return false;
+    }
+    if !result.get("filesTouched").is_some_and(valid_paths) {
+        return false;
+    }
+    if !nullable_metric(result.get("turns").unwrap_or(&Value::Null), true) {
+        return false;
+    }
+    if !result.get("usage").is_some_and(valid_usage) {
+        return false;
+    }
+    if !result.get("driver").is_some_and(valid_driver) {
+        return false;
+    }
+    let usage = result.get("usage").and_then(record).unwrap();
+    valid_usage_keys_present(usage)
 }
 
-/// ```typescript
-/// isAgentResult(value: unknown): value is AgentResult
-/// ```
-pub fn is_agent_result(_value_1: &serde_json::Value) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "isAgentResult")
+pub fn checked_result(value: &Value) -> PortResult<Value> {
+    if !is_agent_result(value) {
+        return Err(PortError::plain("Invalid offing.agent-run.v1 result."));
+    }
+    Ok(value.clone())
 }
 
-/// ```typescript
-/// checkedResult(value: unknown): AgentResult
-/// ```
-pub fn checked_result(_value_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "checkedResult")
-}
-
-/// ```typescript
-/// readJsonFile(path: string, limit: number): Promise<unknown>
-/// ```
-pub fn read_json_file(_path_1: &str, _limit_2: f64) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "readJsonFile")
+pub fn read_json_file(path: &str, limit: f64) -> PortResult<Value> {
+    let metadata = std::fs::symlink_metadata(path);
+    match &metadata {
+        Ok(info) if info.file_type().is_symlink() => {
+            return Err(PortError {
+                name: "Error".into(),
+                message: format!("ELOOP: too many symbolic links encountered, open '{path}'"),
+                code: Some("ELOOP".into()),
+            });
+        }
+        Ok(_) => {}
+        Err(error) => return Err(node_fs_error(error, "open", path)),
+    }
+    let mut file = File::open(path).map_err(|error| node_fs_error(&error, "open", path))?;
+    let info = file
+        .metadata()
+        .map_err(|error| node_fs_error(&error, "fstat", path))?;
+    if !info.is_file() || info.len() as f64 > limit {
+        return Err(PortError::plain("Expected a bounded regular JSON file."));
+    }
+    let mut buffer = Vec::with_capacity(info.len() as usize);
+    file.read_to_end(&mut buffer)
+        .map_err(|error| node_fs_error(&error, "read", path))?;
+    let text = String::from_utf8(buffer)
+        .map_err(|_| PortError::plain("Expected a bounded regular JSON file."))?;
+    serde_json::from_str(&text).map_err(|error| PortError {
+        name: "SyntaxError".into(),
+        message: error.to_string(),
+        code: None,
+    })
 }
