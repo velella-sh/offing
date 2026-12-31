@@ -4163,6 +4163,210 @@
           "refusal": "it is mon 08:00 UTC, outside pullRequests.window."
         }
       }
+    },
+    {
+      "id": "pull-window-timezone-object",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "timezone": {}
+        },
+        "now": "2026-07-06T08:00:00Z"
+      },
+      "expected": {
+        "kind": "error",
+        "name": "RangeError",
+        "message": "Invalid time zone specified: #<Object>"
+      }
+    },
+    {
+      "id": "pull-window-timezone-object-tostring",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "timezone": {
+            "toString": "x"
+          }
+        },
+        "now": "2026-07-06T08:00:00Z"
+      },
+      "expected": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "Cannot convert object to primitive value"
+      }
+    },
+    {
+      "id": "pull-window-timezone-array-valid",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "timezone": [
+            "UTC"
+          ]
+        },
+        "now": "2026-07-06T08:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-timezone-array-invalid",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "timezone": [
+            "Mars/Base"
+          ]
+        },
+        "now": "2026-07-06T08:00:00Z"
+      },
+      "expected": {
+        "kind": "error",
+        "name": "RangeError",
+        "message": "Invalid time zone specified: [object Array]"
+      }
+    },
+    {
+      "id": "pull-window-start-array",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": []
+        },
+        "now": "2026-07-06T08:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-start-array-zero",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": [
+            "0"
+          ]
+        },
+        "now": "2026-07-06T08:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-end-object",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "end": {}
+        },
+        "now": "2026-07-06T08:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-end-array-z",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "end": [
+            "z"
+          ]
+        },
+        "now": "2026-07-06T08:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-start-object-tostring",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": {
+            "toString": "x"
+          }
+        },
+        "now": "2026-07-06T08:00:00Z"
+      },
+      "expected": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "Cannot convert object to primitive value"
+      }
+    },
+    {
+      "id": "pull-window-start-object-valueof",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": {
+            "valueOf": "x"
+          }
+        },
+        "now": "2026-07-06T08:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 08:00 UTC, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-end-array-number",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "end": [
+            1,
+            2
+          ]
+        },
+        "now": "2026-07-06T08:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
     }
   ]
 }

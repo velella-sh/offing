@@ -1,6 +1,6 @@
 //! Port of `src/pull-request-limits.ts`.
 
-use crate::port::offing_error::{PortError, PortResult};
+use crate::port::offing_error::{PortError, PortResult, js_non_finite_text, js_number_to_string};
 use chrono::{DateTime, Datelike, NaiveDate, Timelike, Weekday};
 use regex::Regex;
 use serde_json::{Map, Value};
@@ -734,40 +734,122 @@ fn weekday_name(day: Weekday) -> &'static str {
     }
 }
 
-fn invalid_timezone_value(value: &Value) -> String {
+fn js_type_error() -> PortError {
+    PortError {
+        name: "TypeError".into(),
+        message: "Cannot convert object to primitive value".into(),
+        code: None,
+    }
+}
+
+enum JsPrimitive {
+    String(String),
+    Number(f64),
+    Bool(bool),
+    Null,
+}
+
+fn js_to_primitive(value: &Value) -> PortResult<JsPrimitive> {
+    if let Some(label) = js_non_finite_text(value) {
+        return Ok(JsPrimitive::Number(match label {
+            "Infinity" => f64::INFINITY,
+            "-Infinity" => f64::NEG_INFINITY,
+            _ => f64::NAN,
+        }));
+    }
+    match value {
+        Value::String(text) => Ok(JsPrimitive::String(text.clone())),
+        Value::Number(number) => Ok(JsPrimitive::Number(number.as_f64().unwrap_or(f64::NAN))),
+        Value::Bool(value) => Ok(JsPrimitive::Bool(*value)),
+        Value::Null => Ok(JsPrimitive::Null),
+        Value::Array(items) => {
+            let mut joined = String::new();
+            for (index, item) in items.iter().enumerate() {
+                if index > 0 {
+                    joined.push(',');
+                }
+                if !item.is_null() {
+                    joined.push_str(&js_to_string(item)?);
+                }
+            }
+            Ok(JsPrimitive::String(joined))
+        }
+        Value::Object(object) => {
+            if object.contains_key("toString") {
+                return Err(js_type_error());
+            }
+            Ok(JsPrimitive::String("[object Object]".into()))
+        }
+    }
+}
+
+fn js_to_string(value: &Value) -> PortResult<String> {
+    if let Some(label) = js_non_finite_text(value) {
+        return Ok(label.to_string());
+    }
+    match js_to_primitive(value)? {
+        JsPrimitive::String(text) => Ok(text),
+        JsPrimitive::Number(number) => Ok(js_number_to_string(number)),
+        JsPrimitive::Bool(value) => Ok(value.to_string()),
+        JsPrimitive::Null => Ok("null".into()),
+    }
+}
+
+fn timezone_error_label(value: &Value) -> String {
+    if let Some(label) = js_non_finite_text(value) {
+        return label.to_string();
+    }
     match value {
         Value::String(text) => text.clone(),
         Value::Number(number) => number
             .as_f64()
-            .map(crate::port::offing_error::js_number_to_string)
+            .map(js_number_to_string)
             .unwrap_or_else(|| number.to_string()),
         Value::Bool(value) => value.to_string(),
         Value::Array(_) => "[object Array]".into(),
-        Value::Object(_) => "[object Object]".into(),
+        Value::Object(_) => "#<Object>".into(),
         Value::Null => "null".into(),
+    }
+}
+
+fn window_timezone(window: &Value) -> PortResult<String> {
+    match window.get("timezone").filter(|value| !value.is_null()) {
+        None => Ok("UTC".to_string()),
+        Some(value) => js_to_string(value),
+    }
+}
+
+fn compare_time(time: &str, other: &str, greater_or_equal: bool) -> bool {
+    let left: Vec<u16> = time.encode_utf16().collect();
+    let right: Vec<u16> = other.encode_utf16().collect();
+    if greater_or_equal {
+        left >= right
+    } else {
+        left < right
+    }
+}
+
+fn compare_time_with_value(time: &str, value: &Value, greater_or_equal: bool) -> PortResult<bool> {
+    match js_to_primitive(value)? {
+        JsPrimitive::String(text) => Ok(compare_time(time, &text, greater_or_equal)),
+        JsPrimitive::Number(_) | JsPrimitive::Bool(_) | JsPrimitive::Null => Ok(false),
     }
 }
 
 /// The weekday and `HH:MM` in a window's time zone at the given epoch milliseconds.
 pub fn clock(window: &Value, now_ms: f64) -> PortResult<Map<String, Value>> {
-    let zone = match window.get("timezone").filter(|value| !value.is_null()) {
-        None => "UTC".to_string(),
-        Some(Value::String(text)) => text.clone(),
-        Some(other) => {
-            return Err(PortError {
-                name: "RangeError".into(),
-                message: format!(
-                    "Invalid time zone specified: {}",
-                    invalid_timezone_value(other)
-                ),
-                code: None,
-            });
-        }
-    };
+    let zone = window_timezone(window)?;
     let epoch_seconds = (now_ms / 1000.0).floor() as i64;
     let offset = zone_offset(&zone, epoch_seconds).ok_or_else(|| PortError {
         name: "RangeError".into(),
-        message: format!("Invalid time zone specified: {zone}"),
+        message: format!(
+            "Invalid time zone specified: {}",
+            window
+                .get("timezone")
+                .filter(|value| !value.is_null())
+                .map(timezone_error_label)
+                .unwrap_or_else(|| zone.clone())
+        ),
         code: None,
     })?;
     let local = DateTime::from_timestamp(epoch_seconds + offset, 0)
@@ -805,23 +887,17 @@ pub fn window_refusal(window: Option<&Value>, now_ms: f64) -> PortResult<Option<
         }
     };
     let start_ok = match window.get("start").filter(|value| !value.is_null()) {
-        None => time >= "00:00",
-        Some(Value::String(start)) => time >= start.as_str(),
-        Some(_) => false,
+        None => compare_time(time, "00:00", true),
+        Some(start) => compare_time_with_value(time, start, true)?,
     };
     let end_ok = match window.get("end").filter(|value| !value.is_null()) {
-        None => time < "24:00",
-        Some(Value::String(end)) => time < end.as_str(),
-        Some(_) => false,
+        None => compare_time(time, "24:00", false),
+        Some(end) => compare_time_with_value(time, end, false)?,
     };
     if allowed && start_ok && end_ok {
         return Ok(None);
     }
-    let zone = window
-        .get("timezone")
-        .filter(|value| !value.is_null())
-        .and_then(Value::as_str)
-        .unwrap_or("UTC");
+    let zone = window_timezone(window)?;
     Ok(Some(format!(
         "it is {day} {time} {zone}, outside pullRequests.window."
     )))
