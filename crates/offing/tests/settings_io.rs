@@ -281,8 +281,8 @@ fn init_personal_dry_run_decline_write_update_and_refusals() {
         ),
         ("GIT_CONFIG_NOSYSTEM", "1"),
     ]);
-    let hooks = xdg.join("offing/git-hooks");
-    let config_file = xdg.join("offing/config.json");
+    let hooks = xdg.join("offing").join("git-hooks");
+    let config_file = xdg.join("offing").join("config.json");
     let options = init_personal::InitPersonalOptions {
         gate: severity("high"),
         dry_run: true,
@@ -388,7 +388,7 @@ fn init_personal_dry_run_decline_write_update_and_refusals() {
         ),
         ("GIT_CONFIG_NOSYSTEM", "1"),
     ]);
-    let unmanaged_hooks = unmanaged_xdg.join("offing/git-hooks");
+    let unmanaged_hooks = unmanaged_xdg.join("offing").join("git-hooks");
     fs::create_dir_all(&unmanaged_hooks).unwrap();
     fs::write(unmanaged_hooks.join("pre-push"), "#!/bin/sh\necho mine\n").unwrap();
     let error = init_personal::init_personal(
@@ -402,7 +402,7 @@ fn init_personal_dry_run_decline_write_update_and_refusals() {
     .unwrap_err();
     assert_eq!(error.name, "AgentFileError");
     assert!(error.message.contains("not managed by Offing"));
-    assert!(!unmanaged_xdg.join("offing/config.json").exists());
+    assert!(!unmanaged_xdg.join("offing").join("config.json").exists());
 
     let other_home = TempDir::new("personal-other-hooks");
     let other_env = env_with(&[
@@ -534,7 +534,7 @@ fn config_find_and_load_search_upward_and_resolve_baselines() {
         .unwrap();
     let expected = json!({
         "failOn": "high",
-        "baseline": [root.join("baselines/current.json").to_string_lossy()],
+        "baseline": [root.join("baselines").join("current.json").to_string_lossy()],
         "configPath": root.join(".offing.json").to_string_lossy(),
     });
     assert_eq!(loaded, expected);
