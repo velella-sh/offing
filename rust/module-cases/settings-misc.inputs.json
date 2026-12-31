@@ -2558,5 +2558,67 @@
       },
       "now": "2026-07-06T15:00:00Z"
     }
+  },
+  {
+    "id": "parse-pull-zone-us-pacific-new",
+    "input": {
+      "op": "parsePullRequests",
+      "value": {
+        "window": {
+          "timezone": "US/Pacific-New"
+        }
+      }
+    }
+  },
+  {
+    "id": "pull-window-alias-us-pacific-new",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": "00:00",
+        "end": "01:00",
+        "timezone": "US/Pacific-New"
+      },
+      "now": "2026-07-06T07:30:00Z"
+    }
+  },
+  {
+    "id": "pull-window-timezone-number",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "timezone": 5
+      },
+      "now": "2026-07-06T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-days-string",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": "mon"
+      },
+      "now": "2026-07-06T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-end-bool",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "end": true
+      },
+      "now": "2026-07-06T08:00:00Z"
+    }
   }
 ]

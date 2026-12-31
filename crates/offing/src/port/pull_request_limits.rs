@@ -67,6 +67,7 @@ fn canonical_zone_alias(lower: &str) -> Option<&'static str> {
         "systemv/pst8pdt" => "PST8PDT",
         "systemv/yst9ydt" => "America/Anchorage",
         "canada/east-saskatchewan" => "America/Regina",
+        "us/pacific-new" => "America/Los_Angeles",
         _ => return None,
     })
 }
@@ -733,14 +734,38 @@ fn weekday_name(day: Weekday) -> &'static str {
     }
 }
 
+fn invalid_timezone_value(value: &Value) -> String {
+    match value {
+        Value::String(text) => text.clone(),
+        Value::Number(number) => number
+            .as_f64()
+            .map(crate::port::offing_error::js_number_to_string)
+            .unwrap_or_else(|| number.to_string()),
+        Value::Bool(value) => value.to_string(),
+        Value::Array(_) => "[object Array]".into(),
+        Value::Object(_) => "[object Object]".into(),
+        Value::Null => "null".into(),
+    }
+}
+
 /// The weekday and `HH:MM` in a window's time zone at the given epoch milliseconds.
 pub fn clock(window: &Value, now_ms: f64) -> PortResult<Map<String, Value>> {
-    let zone = window
-        .get("timezone")
-        .and_then(Value::as_str)
-        .unwrap_or("UTC");
+    let zone = match window.get("timezone").filter(|value| !value.is_null()) {
+        None => "UTC".to_string(),
+        Some(Value::String(text)) => text.clone(),
+        Some(other) => {
+            return Err(PortError {
+                name: "RangeError".into(),
+                message: format!(
+                    "Invalid time zone specified: {}",
+                    invalid_timezone_value(other)
+                ),
+                code: None,
+            });
+        }
+    };
     let epoch_seconds = (now_ms / 1000.0).floor() as i64;
-    let offset = zone_offset(zone, epoch_seconds).ok_or_else(|| PortError {
+    let offset = zone_offset(&zone, epoch_seconds).ok_or_else(|| PortError {
         name: "RangeError".into(),
         message: format!("Invalid time zone specified: {zone}"),
         code: None,
@@ -768,26 +793,37 @@ pub fn window_refusal(window: Option<&Value>, now_ms: f64) -> PortResult<Option<
     let clock = clock(window, now_ms)?;
     let day = clock.get("day").and_then(Value::as_str).unwrap_or("");
     let time = clock.get("time").and_then(Value::as_str).unwrap_or("");
-    let allowed = window
-        .get("days")
-        .and_then(Value::as_array)
-        .map(|days| days.iter().any(|allowed| allowed.as_str() == Some(day)))
-        .unwrap_or(true);
-    let start = window
-        .get("start")
-        .and_then(Value::as_str)
-        .unwrap_or("00:00");
-    let end = window.get("end").and_then(Value::as_str).unwrap_or("24:00");
-    let open = allowed && time >= start && time < end;
-    if open {
+    let allowed = match window.get("days").filter(|value| !value.is_null()) {
+        None => true,
+        Some(Value::Array(days)) => days.iter().any(|allowed| allowed.as_str() == Some(day)),
+        Some(_) => {
+            return Err(PortError {
+                name: "TypeError".into(),
+                message: "(window.days ?? weekDays).some is not a function".into(),
+                code: None,
+            });
+        }
+    };
+    let start_ok = match window.get("start").filter(|value| !value.is_null()) {
+        None => time >= "00:00",
+        Some(Value::String(start)) => time >= start.as_str(),
+        Some(_) => false,
+    };
+    let end_ok = match window.get("end").filter(|value| !value.is_null()) {
+        None => time < "24:00",
+        Some(Value::String(end)) => time < end.as_str(),
+        Some(_) => false,
+    };
+    if allowed && start_ok && end_ok {
         return Ok(None);
     }
+    let zone = window
+        .get("timezone")
+        .filter(|value| !value.is_null())
+        .and_then(Value::as_str)
+        .unwrap_or("UTC");
     Ok(Some(format!(
-        "it is {day} {time} {}, outside pullRequests.window.",
-        window
-            .get("timezone")
-            .and_then(Value::as_str)
-            .unwrap_or("UTC")
+        "it is {day} {time} {zone}, outside pullRequests.window."
     )))
 }
 
