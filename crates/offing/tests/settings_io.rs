@@ -457,61 +457,64 @@ fn init_personal_hook_chains_to_the_repository_hook() {
         Some(&yes),
     )
     .unwrap();
-    let repo = home.join("repo");
-    let remote = home.join("remote.git");
-    fs::create_dir_all(&repo).unwrap();
-    let mut init_remote = Command::new("git");
-    init_remote.args(["init", "-q", "--bare", remote.to_string_lossy().as_ref()]);
-    command_env(&mut init_remote, &env);
-    assert!(init_remote.status().unwrap().success());
-    let mut init_repo = Command::new("git");
-    init_repo
-        .args(["init", "-q", "-b", "main"])
-        .current_dir(&repo);
-    command_env(&mut init_repo, &env);
-    assert!(init_repo.status().unwrap().success());
-    let marker = home.join("repo-hook-ran");
-    let repo_hook = repo.join(".git/hooks/pre-push");
-    fs::write(
-        &repo_hook,
-        format!("#!/bin/sh\ntouch {}\n", marker.display()),
-    )
-    .unwrap();
     #[cfg(unix)]
     {
-        use std::os::unix::fs::PermissionsExt;
-        fs::set_permissions(&repo_hook, fs::Permissions::from_mode(0o755)).unwrap();
+        let repo = home.join("repo");
+        let remote = home.join("remote.git");
+        fs::create_dir_all(&repo).unwrap();
+        let mut init_remote = Command::new("git");
+        init_remote.args(["init", "-q", "--bare", remote.to_string_lossy().as_ref()]);
+        command_env(&mut init_remote, &env);
+        assert!(init_remote.status().unwrap().success());
+        let mut init_repo = Command::new("git");
+        init_repo
+            .args(["init", "-q", "-b", "main"])
+            .current_dir(&repo);
+        command_env(&mut init_repo, &env);
+        assert!(init_repo.status().unwrap().success());
+        let marker = home.join("repo-hook-ran");
+        let repo_hook = repo.join(".git/hooks/pre-push");
+        fs::write(
+            &repo_hook,
+            format!("#!/bin/sh\ntouch {}\n", marker.display()),
+        )
+        .unwrap();
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            fs::set_permissions(&repo_hook, fs::Permissions::from_mode(0o755)).unwrap();
+        }
+        let mut commit = Command::new("git");
+        commit
+            .args([
+                "-c",
+                "user.name=t",
+                "-c",
+                "user.email=t@t",
+                "commit",
+                "-q",
+                "--allow-empty",
+                "-m",
+                "x",
+            ])
+            .current_dir(&repo);
+        command_env(&mut commit, &env);
+        assert!(commit.status().unwrap().success());
+        let mut push = Command::new("git");
+        push.args(["push", remote.to_string_lossy().as_ref(), "main"])
+            .current_dir(&repo)
+            .env("OFFING_SKIP", "1");
+        command_env(&mut push, &env);
+        push.env("OFFING_SKIP", "1");
+        let output = push.output().unwrap();
+        assert!(
+            output.status.success(),
+            "{}{}",
+            String::from_utf8_lossy(&output.stdout),
+            String::from_utf8_lossy(&output.stderr)
+        );
+        assert!(marker.exists(), "the repository's own pre-push hook ran");
     }
-    let mut commit = Command::new("git");
-    commit
-        .args([
-            "-c",
-            "user.name=t",
-            "-c",
-            "user.email=t@t",
-            "commit",
-            "-q",
-            "--allow-empty",
-            "-m",
-            "x",
-        ])
-        .current_dir(&repo);
-    command_env(&mut commit, &env);
-    assert!(commit.status().unwrap().success());
-    let mut push = Command::new("git");
-    push.args(["push", remote.to_string_lossy().as_ref(), "main"])
-        .current_dir(&repo)
-        .env("OFFING_SKIP", "1");
-    command_env(&mut push, &env);
-    push.env("OFFING_SKIP", "1");
-    let output = push.output().unwrap();
-    assert!(
-        output.status.success(),
-        "{}{}",
-        String::from_utf8_lossy(&output.stdout),
-        String::from_utf8_lossy(&output.stderr)
-    );
-    assert!(marker.exists(), "the repository's own pre-push hook ran");
 }
 
 #[test]
@@ -693,17 +696,20 @@ fn agent_result_read_json_refuses_links_directories_and_oversized_files() {
     let error = agent_drivers::result::checked_result(&parsed).unwrap_err();
     assert_eq!(error.message, "Invalid offing.agent-run.v1 result.");
 
-    let long_name = "a".repeat(300);
-    let long_path = root.join(&long_name);
-    let error =
-        agent_drivers::result::read_json_file(&long_path.to_string_lossy(), 100.0).unwrap_err();
-    assert_eq!(
-        error.message,
-        format!(
-            "ENAMETOOLONG: name too long, open '{}'",
-            long_path.display()
-        )
-    );
+    #[cfg(unix)]
+    {
+        let long_name = "a".repeat(300);
+        let long_path = root.join(&long_name);
+        let error =
+            agent_drivers::result::read_json_file(&long_path.to_string_lossy(), 100.0).unwrap_err();
+        assert_eq!(
+            error.message,
+            format!(
+                "ENAMETOOLONG: name too long, open '{}'",
+                long_path.display()
+            )
+        );
+    }
 
     #[cfg(unix)]
     {

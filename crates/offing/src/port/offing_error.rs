@@ -883,25 +883,38 @@ pub fn js_json_parse(text: &str) -> PortResult<Value> {
 }
 
 fn normalize_path(path: &Path) -> PathBuf {
-    let mut prefix = PathBuf::from("/");
-    let mut parts: Vec<String> = Vec::new();
+    let has_root = path.has_root();
+    let mut prefix = None;
+    let mut parts: Vec<std::ffi::OsString> = Vec::new();
     for component in path.components() {
         match component {
-            Component::RootDir | Component::Prefix(_) => {}
+            Component::Prefix(value) => prefix = Some(value.as_os_str().to_os_string()),
+            Component::RootDir => {}
             Component::CurDir => {}
             Component::ParentDir => {
-                parts.pop();
+                if parts.last().is_some_and(|part| part != "..") {
+                    parts.pop();
+                } else if !has_root && prefix.is_none() {
+                    parts.push("..".into());
+                }
             }
-            Component::Normal(part) => parts.push(part.to_string_lossy().into_owned()),
+            Component::Normal(part) => parts.push(part.to_os_string()),
         }
     }
-    for part in parts {
-        prefix.push(part);
+    let mut result = PathBuf::new();
+    if let Some(prefix) = prefix {
+        result.push(prefix);
     }
-    prefix
+    if has_root {
+        result.push(std::path::MAIN_SEPARATOR.to_string());
+    }
+    for part in parts {
+        result.push(part);
+    }
+    result
 }
 
-/// `path.resolve(parts)` on a POSIX host: relative parts start at the current working directory.
+/// `path.resolve(parts)`: relative parts start at the current working directory.
 pub fn js_resolve(parts: &[&str]) -> String {
     let mut path = std::env::current_dir().unwrap_or_else(|_| PathBuf::from("/"));
     for part in parts {
@@ -922,20 +935,22 @@ pub fn js_join(parts: &[&str]) -> String {
         if part.is_empty() {
             continue;
         }
-        if !combined.is_empty() && !combined.ends_with('/') {
-            combined.push('/');
+        if !combined.is_empty() && !combined.ends_with('/') && !combined.ends_with('\\') {
+            combined.push(std::path::MAIN_SEPARATOR);
         }
         combined.push_str(part);
     }
     if combined.is_empty() {
         return String::new();
     }
-    let absolute = combined.starts_with('/');
+    let absolute = Path::new(&combined).is_absolute();
     let normalized = normalize_path(Path::new(&combined));
     let text = normalized.to_string_lossy().into_owned();
     if absolute {
         text
     } else {
-        text.trim_start_matches('/').to_string()
+        text.trim_start_matches('/')
+            .trim_start_matches('\\')
+            .to_string()
     }
 }

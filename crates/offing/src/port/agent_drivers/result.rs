@@ -202,6 +202,10 @@ pub fn checked_result(value: &Value) -> PortResult<Value> {
 }
 
 pub fn read_json_file(path: &str, limit: f64) -> PortResult<Value> {
+    #[cfg(windows)]
+    if std::fs::metadata(path).is_ok_and(|info| info.is_dir()) {
+        return Err(PortError::plain("Expected a bounded regular JSON file."));
+    }
     let mut options = OpenOptions::new();
     options.read(true);
     #[cfg(unix)]
