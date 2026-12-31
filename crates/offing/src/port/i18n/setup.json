@@ -1,0 +1,499 @@
+{
+  "{path} is a link to a file outside the repository, so it was not changed.": [
+    "{path} 是指向仓库外文件的链接，因此未做修改。",
+    "{path} はリポジトリ外のファイルへのリンクのため、変更していません。",
+    "{path} es un enlace a un archivo fuera del repositorio, así que no se modificó.",
+    "{path} é um link para um arquivo fora do repositório, por isso não foi alterado.",
+    "{path} پیوندی به فایلی بیرون از مخزن است، بنابراین تغییر داده نشد."
+  ],
+  "{path} is not inside a Git repository, so there is no hook to install.": [
+    "{path} 不在 Git 仓库内，因此没有可安装的钩子。",
+    "{path} は Git リポジトリ内にないため、インストールするフックはありません。",
+    "{path} no está dentro de un repositorio Git, así que no hay hook que instalar.",
+    "{path} não está dentro de um repositório Git, então não há hook para instalar.",
+    "{path} داخل مخزن Git نیست، بنابراین hookی برای نصب وجود ندارد."
+  ],
+  "Detected a {stack} site. Offing ships a starter for it; copy it with:": [
+    "检测到 {stack} 站点。Offing 提供了起始模板，可用以下命令复制：",
+    "{stack} のサイトを検出しました。Offing にはスターターがあります。次でコピーできます:",
+    "Se detectó un sitio {stack}. Offing incluye una plantilla inicial; cópiala con:",
+    "Site {stack} detectado. O Offing tem um modelo inicial; copie-o com:",
+    "یک سایت {stack} تشخیص داده شد. Offing برای آن قالب آغازین دارد؛ با این دستور کپی کنید:"
+  ],
+  "Nothing was copied.": [
+    "未复制任何内容。",
+    "何もコピーしていません。",
+    "No se copió nada.",
+    "Nada foi copiado.",
+    "چیزی کپی نشد."
+  ],
+  "CI at {list}": [
+    "{list} 的 CI",
+    "{list} の CI",
+    "CI en {list}",
+    "CI em {list}",
+    "CI در {list}"
+  ],
+  "the Git pre-push hook": [
+    "Git pre-push 钩子",
+    "Git の pre-push フック",
+    "el hook pre-push de Git",
+    "o hook pre-push do Git",
+    "hook پیش از push در Git"
+  ],
+  "the Offing section in {file}": [
+    "{file} 中的 Offing 段落",
+    "{file} の Offing セクション",
+    "la sección de Offing en {file}",
+    "a seção do Offing em {file}",
+    "بخش Offing در {file}"
+  ],
+  "Nothing to write.": [
+    "没有需要写入的内容。",
+    "書き込むものはありません。",
+    "No hay nada que escribir.",
+    "Não há nada a gravar.",
+    "چیزی برای نوشتن نیست."
+  ],
+  "This writes {list}. No network access is used.": [
+    "将写入 {list}。不使用网络。",
+    "書き込み対象: {list}。ネットワークは使いません。",
+    "Esto escribe {list}. No se usa la red.",
+    "Isto grava {list}. Nenhum acesso à rede é usado.",
+    "این موارد نوشته می‌شوند: {list}. از شبکه استفاده نمی‌شود."
+  ],
+  "Usage: {command}": [
+    "用法：{command}",
+    "使い方: {command}",
+    "Uso: {command}",
+    "Uso: {command}",
+    "روش استفاده: {command}"
+  ],
+  "Confirmation needs a terminal; pass --yes to confirm, or --dry-run to preview.": [
+    "确认需要终端；传入 --yes 确认，或用 --dry-run 预览。",
+    "確認には端末が必要です。--yes で確定するか、--dry-run でプレビューしてください。",
+    "La confirmación necesita una terminal; usa --yes para confirmar o --dry-run para previsualizar.",
+    "A confirmação precisa de um terminal; use --yes para confirmar ou --dry-run para visualizar.",
+    "تأیید به ترمینال نیاز دارد؛ برای تأیید --yes و برای پیش‌نمایش --dry-run بدهید."
+  ],
+  "Continue?": [
+    "继续吗？",
+    "続行しますか？",
+    "¿Continuar?",
+    "Continuar?",
+    "ادامه می‌دهید؟"
+  ],
+  "Would create {file}": [
+    "将创建 {file}",
+    "{file} を作成します",
+    "Se crearía {file}",
+    "Criaria {file}",
+    "ساخته می‌شود: {file}"
+  ],
+  "Created {file}": [
+    "已创建 {file}",
+    "{file} を作成しました",
+    "Se creó {file}",
+    "{file} foi criado",
+    "{file} ساخته شد"
+  ],
+  "Would add the Offing section to {file}": [
+    "将把 Offing 段落添加到 {file}",
+    "{file} に Offing セクションを追加します",
+    "Se añadiría la sección de Offing a {file}",
+    "Adicionaria a seção do Offing a {file}",
+    "بخش Offing به {file} افزوده می‌شود"
+  ],
+  "Added the Offing section to {file}": [
+    "已将 Offing 段落添加到 {file}",
+    "{file} に Offing セクションを追加しました",
+    "Se añadió la sección de Offing a {file}",
+    "A seção do Offing foi adicionada a {file}",
+    "بخش Offing به {file} افزوده شد"
+  ],
+  "Would update the Offing section in {file}": [
+    "将更新 {file} 中的 Offing 段落",
+    "{file} の Offing セクションを更新します",
+    "Se actualizaría la sección de Offing en {file}",
+    "Atualizaria a seção do Offing em {file}",
+    "بخش Offing در {file} به‌روز می‌شود"
+  ],
+  "Updated the Offing section in {file}": [
+    "已更新 {file} 中的 Offing 段落",
+    "{file} の Offing セクションを更新しました",
+    "Se actualizó la sección de Offing en {file}",
+    "A seção do Offing em {file} foi atualizada",
+    "بخش Offing در {file} به‌روز شد"
+  ],
+  "{file} already has the current Offing section; nothing to change.": [
+    "{file} 已包含当前的 Offing 段落；无需更改。",
+    "{file} には最新の Offing セクションがあります。変更はありません。",
+    "{file} ya tiene la sección actual de Offing; nada que cambiar.",
+    "{file} já tem a seção atual do Offing; nada a mudar.",
+    "{file} بخش فعلی Offing را دارد؛ تغییری لازم نیست."
+  ],
+  "--file must be AGENTS.md or CLAUDE.md.": [
+    "--file 必须为 AGENTS.md 或 CLAUDE.md。",
+    "--file は AGENTS.md か CLAUDE.md にしてください。",
+    "--file debe ser AGENTS.md o CLAUDE.md.",
+    "--file deve ser AGENTS.md ou CLAUDE.md.",
+    "مقدار --file باید AGENTS.md یا CLAUDE.md باشد."
+  ],
+  "--hooks-for needs a host: {list}.": [
+    "--hooks-for 需要一个宿主：{list}。",
+    "--hooks-for にはホストが必要です: {list}。",
+    "--hooks-for necesita un host: {list}.",
+    "--hooks-for precisa de um host: {list}.",
+    "--hooks-for به یک میزبان نیاز دارد: {list}."
+  ],
+  "--personal cannot be combined with --agents, --hooks, or --hooks-for.": [
+    "--personal 不能与 --agents、--hooks 或 --hooks-for 同用。",
+    "--personal は --agents、--hooks、--hooks-for と併用できません。",
+    "--personal no se puede combinar con --agents, --hooks ni --hooks-for.",
+    "--personal não pode ser combinado com --agents, --hooks ou --hooks-for.",
+    "--personal را نمی‌توان با --agents، --hooks یا --hooks-for ترکیب کرد."
+  ],
+  "--agent-memory can only be combined with --agents.": [
+    "--agent-memory 只能与 --agents 同用。",
+    "--agent-memory は --agents とのみ併用できます。",
+    "--agent-memory solo se puede combinar con --agents.",
+    "--agent-memory só pode ser combinado com --agents.",
+    "--agent-memory فقط با --agents قابل ترکیب است."
+  ],
+  "--clear-agent-memory cannot be combined with another setup option.": [
+    "--clear-agent-memory 不能与其他设置选项同用。",
+    "--clear-agent-memory は他の設定オプションと併用できません。",
+    "--clear-agent-memory no se puede combinar con otra opción de configuración.",
+    "--clear-agent-memory não pode ser combinado com outra opção de configuração.",
+    "--clear-agent-memory را نمی‌توان با گزینه‌ی راه‌اندازی دیگری ترکیب کرد."
+  ],
+  "--list needs --hooks and cannot be combined with another setup option.": [
+    "--list 需要 --hooks，且不能与其他设置选项同用。",
+    "--list には --hooks が必要で、他の設定オプションと併用できません。",
+    "--list necesita --hooks y no se puede combinar con otra opción de configuración.",
+    "--list precisa de --hooks e não pode ser combinado com outra opção.",
+    "--list به --hooks نیاز دارد و با گزینه‌ی راه‌اندازی دیگر ترکیب نمی‌شود."
+  ],
+  "--remove needs --hooks and can be scoped with --hooks-for.": [
+    "--remove 需要 --hooks，可用 --hooks-for 限定范围。",
+    "--remove には --hooks が必要で、--hooks-for で対象を絞れます。",
+    "--remove necesita --hooks y puede limitarse con --hooks-for.",
+    "--remove precisa de --hooks e pode ser limitado com --hooks-for.",
+    "--remove به --hooks نیاز دارد و می‌توان با --hooks-for آن را محدود کرد."
+  ],
+  "--file must be AGENTS.md or CLAUDE.md, and needs --agents or the guided init.": [
+    "--file 必须为 AGENTS.md 或 CLAUDE.md，且需要 --agents 或引导式 init。",
+    "--file は AGENTS.md か CLAUDE.md にし、--agents か対話式 init と併用してください。",
+    "--file debe ser AGENTS.md o CLAUDE.md, y requiere --agents o el init guiado.",
+    "--file deve ser AGENTS.md ou CLAUDE.md e exige --agents ou o init guiado.",
+    "مقدار --file باید AGENTS.md یا CLAUDE.md باشد و به --agents یا init هدایت‌شده نیاز دارد."
+  ],
+  "--fail-on needs the guided init, --hooks or --personal, and a severity ({list}).": [
+    "--fail-on 需要引导式 init、--hooks 或 --personal，以及一个严重级别（{list}）。",
+    "--fail-on には対話式 init、--hooks、--personal のいずれかと重大度（{list}）が必要です。",
+    "--fail-on necesita el init guiado, --hooks o --personal, y una gravedad ({list}).",
+    "--fail-on precisa do init guiado, --hooks ou --personal, e uma severidade ({list}).",
+    "--fail-on به init هدایت‌شده، --hooks یا --personal و یک سطح شدت ({list}) نیاز دارد."
+  ],
+  "Bypass it once with `git push --no-verify` or `OFFING_SKIP=1 git push`.": [
+    "可用 `git push --no-verify` 或 `OFFING_SKIP=1 git push` 跳过一次。",
+    "一度だけ回避するには `git push --no-verify` か `OFFING_SKIP=1 git push` を使います。",
+    "Sáltalo una vez con `git push --no-verify` u `OFFING_SKIP=1 git push`.",
+    "Ignore uma vez com `git push --no-verify` ou `OFFING_SKIP=1 git push`.",
+    "برای رد کردن یک‌باره: `git push --no-verify` یا `OFFING_SKIP=1 git push`."
+  ],
+  "The global Offing config and pre-push hook are already current; nothing to change.": [
+    "全局 Offing 配置和 pre-push 钩子已是最新；无需更改。",
+    "グローバルの Offing 設定と pre-push フックは最新です。変更はありません。",
+    "La configuración global de Offing y el hook pre-push ya están al día; nada que cambiar.",
+    "A configuração global do Offing e o hook pre-push já estão atualizados; nada a mudar.",
+    "پیکربندی سراسری Offing و hook پیش از push به‌روزند؛ تغییری لازم نیست."
+  ],
+  "Nothing was changed.": [
+    "未做任何更改。",
+    "何も変更していません。",
+    "No se cambió nada.",
+    "Nada foi alterado.",
+    "چیزی تغییر نکرد."
+  ],
+  "Would write the global config and pre-push hook in {directory}": [
+    "将在 {directory} 中写入全局配置和 pre-push 钩子",
+    "{directory} にグローバル設定と pre-push フックを書き込みます",
+    "Se escribirían la configuración global y el hook pre-push en {directory}",
+    "Gravaria a configuração global e o hook pre-push em {directory}",
+    "پیکربندی سراسری و hook پیش از push در {directory} نوشته می‌شوند"
+  ],
+  "Wrote {file} and the pre-push hook in {directory}; every repository now blocks a push at {severity} or above.": [
+    "已写入 {file}，并在 {directory} 写入 pre-push 钩子；现在每个仓库都会阻止 {severity} 及以上级别的推送。",
+    "{file} と {directory} の pre-push フックを書き込みました。すべてのリポジトリで {severity} 以上の push をブロックします。",
+    "Se escribió {file} y el hook pre-push en {directory}; ahora todos los repositorios bloquean un push con {severity} o superior.",
+    "{file} e o hook pre-push em {directory} foram gravados; agora todo repositório bloqueia um push em {severity} ou acima.",
+    "{file} و hook پیش از push در {directory} نوشته شدند؛ از این پس همه‌ی مخزن‌ها push با شدت {severity} یا بالاتر را متوقف می‌کنند."
+  ],
+  "{manager} manages the Git hooks here, so Offing did not write one. Add this to {file}": [
+    "此处的 Git 钩子由 {manager} 管理，因此 Offing 未写入。请将以下内容添加到 {file}",
+    "ここの Git フックは {manager} が管理しているため、Offing は書き込みませんでした。次を {file} に追加してください",
+    "Aquí {manager} gestiona los hooks de Git, así que Offing no escribió ninguno. Añade esto a {file}",
+    "Aqui o {manager} gerencia os hooks do Git, então o Offing não gravou nenhum. Adicione isto a {file}",
+    "اینجا {manager} hookهای Git را مدیریت می‌کند، پس Offing چیزی ننوشت. این را به {file} اضافه کنید"
+  ],
+  "{file} already has the current Offing hook; nothing to change.": [
+    "{file} 已包含当前的 Offing 钩子；无需更改。",
+    "{file} には最新の Offing フックがあります。変更はありません。",
+    "{file} ya tiene el hook actual de Offing; nada que cambiar.",
+    "{file} já tem o hook atual do Offing; nada a mudar.",
+    "{file} hook فعلی Offing را دارد؛ تغییری لازم نیست."
+  ],
+  "Would update {file}": [
+    "将更新 {file}",
+    "{file} を更新します",
+    "Se actualizaría {file}",
+    "Atualizaria {file}",
+    "به‌روز می‌شود: {file}"
+  ],
+  "Created {file}; it blocks a push at {severity} or above.": [
+    "已创建 {file}；它会阻止 {severity} 及以上级别的推送。",
+    "{file} を作成しました。{severity} 以上の push をブロックします。",
+    "Se creó {file}; bloquea un push con {severity} o superior.",
+    "{file} foi criado; bloqueia um push em {severity} ou acima.",
+    "{file} ساخته شد؛ push با شدت {severity} یا بالاتر را متوقف می‌کند."
+  ],
+  "Updated {file}; it blocks a push at {severity} or above.": [
+    "已更新 {file}；它会阻止 {severity} 及以上级别的推送。",
+    "{file} を更新しました。{severity} 以上の push をブロックします。",
+    "Se actualizó {file}; bloquea un push con {severity} o superior.",
+    "{file} foi atualizado; bloqueia um push em {severity} ou acima.",
+    "{file} به‌روز شد؛ push با شدت {severity} یا بالاتر را متوقف می‌کند."
+  ],
+  "Skipped {count} unreadable agent memory record(s).": [
+    "跳过了 {count} 条无法读取的代理记忆记录。",
+    "読み取れないエージェントメモリの記録 {count} 件をスキップしました。",
+    "Se omitieron {count} registro(s) de memoria del agente ilegibles.",
+    "{count} registro(s) ilegível(is) de memória do agente ignorado(s).",
+    "{count} رکورد ناخوانای حافظه‌ی عامل نادیده گرفته شد."
+  ],
+  "{file}: no new agent memory suggestion.": [
+    "{file}：没有新的代理记忆建议。",
+    "{file}: 新しいエージェントメモリの提案はありません。",
+    "{file}: no hay ninguna sugerencia nueva de memoria del agente.",
+    "{file}: nenhuma sugestão nova de memória do agente.",
+    "{file}: پیشنهاد تازه‌ای از حافظه‌ی عامل نیست."
+  ],
+  "Agent memory would change {file}": [
+    "代理记忆将更改 {file}",
+    "エージェントメモリが {file} を変更します",
+    "La memoria del agente cambiaría {file}",
+    "A memória do agente alteraria {file}",
+    "حافظه‌ی عامل {file} را تغییر می‌دهد"
+  ],
+  "Updated the agent memory block in {file}.": [
+    "已更新 {file} 中的代理记忆区块。",
+    "{file} のエージェントメモリブロックを更新しました。",
+    "Se actualizó el bloque de memoria del agente en {file}.",
+    "O bloco de memória do agente em {file} foi atualizado.",
+    "بلوک حافظه‌ی عامل در {file} به‌روز شد."
+  ],
+  "No managed Offing agent hooks found.": [
+    "未找到由 Offing 管理的代理钩子。",
+    "Offing が管理するエージェントフックはありません。",
+    "No se encontraron hooks de agente gestionados por Offing.",
+    "Nenhum hook de agente gerenciado pelo Offing foi encontrado.",
+    "هیچ hook عامل تحت مدیریت Offing پیدا نشد."
+  ],
+  "detected": [
+    "已检测到",
+    "検出済み",
+    "detectado",
+    "detectado",
+    "شناسایی شد"
+  ],
+  "not detected": [
+    "未检测到",
+    "未検出",
+    "no detectado",
+    "não detectado",
+    "شناسایی نشد"
+  ],
+  "Agent host {host} was not detected. Run offing init --hooks --list.": [
+    "未检测到代理宿主 {host}。请运行 offing init --hooks --list。",
+    "エージェントホスト {host} が検出されませんでした。offing init --hooks --list を実行してください。",
+    "No se detectó el host de agente {host}. Ejecuta offing init --hooks --list.",
+    "O host de agente {host} não foi detectado. Execute offing init --hooks --list.",
+    "میزبان عامل {host} شناسایی نشد. offing init --hooks --list را اجرا کنید."
+  ],
+  "Confirmation needed: pass --yes to write these changes, or --dry-run to only print them.": [
+    "需要确认：传入 --yes 写入这些更改，或用 --dry-run 仅打印。",
+    "確認が必要です: --yes で変更を書き込むか、--dry-run で表示のみにしてください。",
+    "Se necesita confirmación: usa --yes para escribir los cambios o --dry-run para solo mostrarlos.",
+    "É preciso confirmar: use --yes para gravar as mudanças ou --dry-run para só exibi-las.",
+    "تأیید لازم است: برای نوشتن تغییرات --yes و برای فقط نمایش --dry-run بدهید."
+  ],
+  "Detected: {list}": [
+    "检测到：{list}",
+    "検出: {list}",
+    "Detectado: {list}",
+    "Detectado: {list}",
+    "شناسایی شد: {list}"
+  ],
+  "no CI": [
+    "没有 CI",
+    "CI なし",
+    "sin CI",
+    "sem CI",
+    "بدون CI"
+  ],
+  "no agent hosts": [
+    "没有代理宿主",
+    "エージェントホストなし",
+    "sin hosts de agentes",
+    "sem hosts de agente",
+    "بدون میزبان عامل"
+  ],
+  "Dry run: nothing was written.": [
+    "试运行：未写入任何内容。",
+    "ドライラン: 何も書き込んでいません。",
+    "Simulación: no se escribió nada.",
+    "Simulação: nada foi gravado.",
+    "اجرای آزمایشی: چیزی نوشته نشد."
+  ],
+  "{file} already has the current Offing workflow; nothing to change.": [
+    "{file} 已包含当前的 Offing 工作流；无需更改。",
+    "{file} には最新の Offing ワークフローがあります。変更はありません。",
+    "{file} ya tiene el flujo de trabajo actual de Offing; nada que cambiar.",
+    "{file} já tem o workflow atual do Offing; nada a mudar.",
+    "{file} workflow فعلی Offing را دارد؛ تغییری لازم نیست."
+  ],
+  "Add this Offing template to {file}": [
+    "将此 Offing 模板添加到 {file}",
+    "この Offing テンプレートを {file} に追加してください",
+    "Añade esta plantilla de Offing a {file}",
+    "Adicione este modelo do Offing a {file}",
+    "این قالب Offing را به {file} اضافه کنید"
+  ],
+  "Already current: {file}": [
+    "已是最新：{file}",
+    "最新です: {file}",
+    "Ya al día: {file}",
+    "Já atualizado: {file}",
+    "از قبل به‌روز است: {file}"
+  ],
+  "Skill install (supported hosts):": [
+    "Skill 安装（支持的宿主）：",
+    "Skill のインストール（対応ホスト）:",
+    "Instalación de la Skill (hosts compatibles):",
+    "Instalação da Skill (hosts suportados):",
+    "نصب Skill (میزبان‌های پشتیبانی‌شده):"
+  ],
+  "Apply these changes?": [
+    "应用这些更改吗？",
+    "これらの変更を適用しますか？",
+    "¿Aplicar estos cambios?",
+    "Aplicar estas mudanças?",
+    "این تغییرات اعمال شوند؟"
+  ],
+  "Nothing was written.": [
+    "未写入任何内容。",
+    "何も書き込んでいません。",
+    "No se escribió nada.",
+    "Nada foi gravado.",
+    "چیزی نوشته نشد."
+  ],
+  "Pass --yes to install the Skill, or run the command above.": [
+    "传入 --yes 安装 Skill，或运行上面的命令。",
+    "--yes を付けて Skill をインストールするか、上のコマンドを実行してください。",
+    "Usa --yes para instalar la Skill, o ejecuta el comando de arriba.",
+    "Use --yes para instalar a Skill ou execute o comando acima.",
+    "برای نصب Skill گزینه‌ی --yes بدهید، یا دستور بالا را اجرا کنید."
+  ],
+  "Installed the Skill for {list}.": [
+    "已为 {list} 安装 Skill。",
+    "{list} に Skill をインストールしました。",
+    "Skill instalada para {list}.",
+    "Skill instalada para {list}.",
+    "Skill برای {list} نصب شد."
+  ],
+  "Skill install failed for {list}.": [
+    "{list} 的 Skill 安装失败。",
+    "{list} への Skill のインストールに失敗しました。",
+    "Falló la instalación de la Skill para {list}.",
+    "Falha ao instalar a Skill para {list}.",
+    "نصب Skill برای {list} ناموفق بود."
+  ],
+  "No agent host configuration found (looked for Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, Kilo Code, Windsurf, Cline, and Aider).": [
+    "未找到代理宿主配置（已查找 Claude Code、Codex、Cursor、Gemini CLI、GitHub Copilot、Kilo Code、Windsurf、Cline 和 Aider）。",
+    "エージェントホストの設定が見つかりません（Claude Code、Codex、Cursor、Gemini CLI、GitHub Copilot、Kilo Code、Windsurf、Cline、Aider を確認）。",
+    "No se encontró configuración de ningún host de agente (se buscó Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, Kilo Code, Windsurf, Cline y Aider).",
+    "Nenhuma configuração de host de agente encontrada (procurados Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, Kilo Code, Windsurf, Cline e Aider).",
+    "پیکربندی هیچ میزبان عاملی پیدا نشد (Claude Code، Codex، Cursor، Gemini CLI، GitHub Copilot، Kilo Code، Windsurf، Cline و Aider بررسی شدند)."
+  ],
+  "Run `offing init --agents` to add the section to AGENTS.md or CLAUDE.md.": [
+    "运行 `offing init --agents` 将该段落添加到 AGENTS.md 或 CLAUDE.md。",
+    "`offing init --agents` を実行すると AGENTS.md か CLAUDE.md にセクションを追加できます。",
+    "Ejecuta `offing init --agents` para añadir la sección a AGENTS.md o CLAUDE.md.",
+    "Execute `offing init --agents` para adicionar a seção ao AGENTS.md ou CLAUDE.md.",
+    "برای افزودن این بخش به AGENTS.md یا CLAUDE.md دستور `offing init --agents` را اجرا کنید."
+  ],
+  "Nothing to change.": [
+    "无需更改。",
+    "変更はありません。",
+    "Nada que cambiar.",
+    "Nada a mudar.",
+    "تغییری لازم نیست."
+  ],
+  "Updated {file}.": [
+    "已更新 {file}。",
+    "{file} を更新しました。",
+    "Se actualizó {file}.",
+    "{file} foi atualizado.",
+    "{file} به‌روز شد."
+  ],
+  "Instruction files are already current.": [
+    "指令文件已是最新。",
+    "指示ファイルは最新です。",
+    "Los archivos de instrucciones ya están al día.",
+    "Os arquivos de instruções já estão atualizados.",
+    "فایل‌های دستورالعمل از قبل به‌روزند."
+  ],
+  "{path} is not a directory.": [
+    "{path} 不是目录。",
+    "{path} はディレクトリではありません。",
+    "{path} no es un directorio.",
+    "{path} não é um diretório.",
+    "{path} پوشه نیست."
+  ],
+  "{list}, or {last}": [
+    "{list} 或 {last}",
+    "{list}、または {last}",
+    "{list} o {last}",
+    "{list} ou {last}",
+    "{list} یا {last}"
+  ],
+  "{list} and {last}": [
+    "{list} 和 {last}",
+    "{list} と {last}",
+    "{list} y {last}",
+    "{list} e {last}",
+    "{list} و {last}"
+  ],
+  "{list}, and {last}": [
+    "{list} 和 {last}",
+    "{list}、および {last}",
+    "{list} y {last}",
+    "{list} e {last}",
+    "{list} و {last}"
+  ],
+  "{line}; it scans pull requests and pushes to main.": [
+    "{line}；它会扫描拉取请求和到 main 的推送。",
+    "{line}。プルリクエストと main への push をスキャンします。",
+    "{line}; analiza las pull requests y los push a main.",
+    "{line}; analisa pull requests e pushes para a main.",
+    "{line}؛ pull requestها و push به main را اسکن می‌کند."
+  ],
+  "{line}; it blocks a push at {severity} or above.": [
+    "{line}；它会阻止 {severity} 及以上级别的推送。",
+    "{line}。{severity} 以上の push をブロックします。",
+    "{line}; bloquea un push con {severity} o superior.",
+    "{line}; bloqueia um push em {severity} ou acima.",
+    "{line}؛ push با شدت {severity} یا بالاتر را متوقف می‌کند."
+  ]
+}

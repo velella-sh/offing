@@ -1,0 +1,3263 @@
+[
+  {
+    "id": "kube-basic",
+    "input": {
+      "op": "kube",
+      "value": "1.29"
+    }
+  },
+  {
+    "id": "kube-trim",
+    "input": {
+      "op": "kube",
+      "value": " v1.25.3-rc.1 "
+    }
+  },
+  {
+    "id": "kube-build",
+    "input": {
+      "op": "kube",
+      "value": "1.30+abc.1"
+    }
+  },
+  {
+    "id": "kube-bad",
+    "input": {
+      "op": "kube",
+      "value": ">=1.29"
+    }
+  },
+  {
+    "id": "kube-bad-patch",
+    "input": {
+      "op": "kube",
+      "value": "1.2.1234567"
+    }
+  },
+  {
+    "id": "kube-bad-minor",
+    "input": {
+      "op": "kube",
+      "value": "1.1000"
+    }
+  },
+  {
+    "id": "kube-leading-zero",
+    "input": {
+      "op": "kube",
+      "value": "01.02.03"
+    }
+  },
+  {
+    "id": "domain-risk-full",
+    "input": {
+      "op": "riskScore",
+      "today": "2026-01-01",
+      "finding": {
+        "deadline": "2024-01-01",
+        "usages": [
+          {},
+          {}
+        ],
+        "impact": {
+          "usageCount": 6
+        }
+      }
+    }
+  },
+  {
+    "id": "domain-risk-before",
+    "input": {
+      "op": "riskScore",
+      "today": "2026-01-01",
+      "finding": {
+        "deadline": "2027-01-01"
+      }
+    }
+  },
+  {
+    "id": "domain-risk-invalid-deadline",
+    "input": {
+      "op": "riskScore",
+      "today": "2026-01-01",
+      "finding": {
+        "deadline": "not-date"
+      }
+    }
+  },
+  {
+    "id": "domain-risk-rollover",
+    "input": {
+      "op": "riskScore",
+      "today": "2026-03-02",
+      "finding": {
+        "deadline": "2026-02-30"
+      }
+    }
+  },
+  {
+    "id": "domain-risk-invalid-today",
+    "input": {
+      "op": "riskScore",
+      "today": "2026-13-01",
+      "finding": {}
+    }
+  },
+  {
+    "id": "domain-risk-invalid-today-format",
+    "input": {
+      "op": "riskScore",
+      "today": "2026-1-1",
+      "finding": {}
+    }
+  },
+  {
+    "id": "domain-risk-advisories",
+    "input": {
+      "op": "riskScore",
+      "today": "2026-01-01",
+      "finding": {
+        "deadline": "2026-01-01",
+        "usages": []
+      },
+      "advisories": 7.9
+    }
+  },
+  {
+    "id": "domain-risk-advisories-negative",
+    "input": {
+      "op": "riskScore",
+      "today": "2026-01-01",
+      "finding": {},
+      "advisories": -3
+    }
+  },
+  {
+    "id": "domain-risk-usage-fallback",
+    "input": {
+      "op": "riskScore",
+      "today": "2026-01-01",
+      "finding": {
+        "impact": {},
+        "usages": [
+          {},
+          {},
+          {}
+        ]
+      }
+    }
+  },
+  {
+    "id": "domain-pulled-none",
+    "input": {
+      "op": "isPulledIn",
+      "binding": {}
+    }
+  },
+  {
+    "id": "domain-pulled-yaml",
+    "input": {
+      "op": "isPulledIn",
+      "binding": {
+        "dependencyPath": [
+          ".github/workflows/ci.yml",
+          "./local.yml",
+          "$/x.yml"
+        ]
+      }
+    }
+  },
+  {
+    "id": "domain-pulled-yaml-bad",
+    "input": {
+      "op": "isPulledIn",
+      "binding": {
+        "dependencyPath": [
+          ".github/workflows/ci.yml",
+          "local.yml"
+        ]
+      }
+    }
+  },
+  {
+    "id": "domain-pulled-package",
+    "input": {
+      "op": "isPulledIn",
+      "binding": {
+        "dependencyPath": [
+          "package.json",
+          "a"
+        ]
+      }
+    }
+  },
+  {
+    "id": "domain-pulled-empty",
+    "input": {
+      "op": "isPulledIn",
+      "binding": {
+        "dependencyPath": []
+      }
+    }
+  },
+  {
+    "id": "agent-authors-default",
+    "input": {
+      "op": "parseAgentAuthors"
+    }
+  },
+  {
+    "id": "agent-authors-blank",
+    "input": {
+      "op": "parseAgentAuthors",
+      "value": "  "
+    }
+  },
+  {
+    "id": "agent-authors-custom",
+    "input": {
+      "op": "parseAgentAuthors",
+      "value": "my-agent[bot], @someone, "
+    }
+  },
+  {
+    "id": "agent-authors-none",
+    "input": {
+      "op": "parseAgentAuthors",
+      "value": " None "
+    }
+  },
+  {
+    "id": "agent-matches",
+    "input": {
+      "op": "matchesAgent",
+      "authors": "my-agent[bot], @someone",
+      "login": "@Someone"
+    }
+  },
+  {
+    "id": "agent-matches-default",
+    "input": {
+      "op": "matchesAgent",
+      "login": "@Copilot"
+    }
+  },
+  {
+    "id": "agent-matches-none",
+    "input": {
+      "op": "matchesAgent",
+      "authors": "none",
+      "login": "Copilot"
+    }
+  },
+  {
+    "id": "agent-matches-missing",
+    "input": {
+      "op": "matchesAgent"
+    }
+  },
+  {
+    "id": "agent-section-empty",
+    "input": {
+      "op": "renderAgentSection",
+      "findings": []
+    }
+  },
+  {
+    "id": "agent-section",
+    "input": {
+      "op": "renderAgentSection",
+      "findings": [
+        {
+          "id": "x",
+          "ruleId": "r",
+          "detector": "d",
+          "title": "Deprecated package",
+          "summary": "s",
+          "severity": "medium",
+          "confidence": "exact",
+          "location": {
+            "path": "package.json",
+            "line": 3
+          },
+          "replacement": "left-pad@2",
+          "sources": [
+            {
+              "title": "npm deprecation",
+              "url": "https://example.com/notice"
+            }
+          ]
+        },
+        {
+          "id": "y",
+          "ruleId": "r",
+          "detector": "d",
+          "title": "Removed | API",
+          "summary": "s",
+          "severity": "low",
+          "confidence": "exact",
+          "location": {
+            "path": "src/app.ts"
+          },
+          "sources": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "agent-section-escape",
+    "input": {
+      "op": "renderAgentSection",
+      "attribution": {
+        "signal": "bot-committer",
+        "login": "x"
+      },
+      "findings": [
+        {
+          "id": "x",
+          "ruleId": "r",
+          "detector": "d",
+          "title": "Back\\slash | pipe\nline",
+          "summary": "s",
+          "severity": "medium",
+          "confidence": "exact",
+          "location": {
+            "path": "a|b",
+            "line": 0
+          },
+          "replacement": "a\\b | c",
+          "sources": [
+            {
+              "title": "T|itle",
+              "url": "https://example.com"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "agent-section-many",
+    "input": {
+      "op": "renderAgentSection",
+      "findings": [
+        {
+          "id": "r0",
+          "ruleId": "r",
+          "detector": "d",
+          "title": "F0",
+          "summary": "s",
+          "severity": "low",
+          "confidence": "exact",
+          "location": {
+            "path": "p",
+            "line": 1
+          },
+          "sources": []
+        },
+        {
+          "id": "r1",
+          "ruleId": "r",
+          "detector": "d",
+          "title": "F1",
+          "summary": "s",
+          "severity": "low",
+          "confidence": "exact",
+          "location": {
+            "path": "p",
+            "line": 1
+          },
+          "sources": []
+        },
+        {
+          "id": "r2",
+          "ruleId": "r",
+          "detector": "d",
+          "title": "F2",
+          "summary": "s",
+          "severity": "low",
+          "confidence": "exact",
+          "location": {
+            "path": "p",
+            "line": 1
+          },
+          "sources": []
+        },
+        {
+          "id": "r3",
+          "ruleId": "r",
+          "detector": "d",
+          "title": "F3",
+          "summary": "s",
+          "severity": "low",
+          "confidence": "exact",
+          "location": {
+            "path": "p",
+            "line": 1
+          },
+          "sources": []
+        },
+        {
+          "id": "r4",
+          "ruleId": "r",
+          "detector": "d",
+          "title": "F4",
+          "summary": "s",
+          "severity": "low",
+          "confidence": "exact",
+          "location": {
+            "path": "p",
+            "line": 1
+          },
+          "sources": []
+        },
+        {
+          "id": "r5",
+          "ruleId": "r",
+          "detector": "d",
+          "title": "F5",
+          "summary": "s",
+          "severity": "low",
+          "confidence": "exact",
+          "location": {
+            "path": "p",
+            "line": 1
+          },
+          "sources": []
+        },
+        {
+          "id": "r6",
+          "ruleId": "r",
+          "detector": "d",
+          "title": "F6",
+          "summary": "s",
+          "severity": "low",
+          "confidence": "exact",
+          "location": {
+            "path": "p",
+            "line": 1
+          },
+          "sources": []
+        },
+        {
+          "id": "r7",
+          "ruleId": "r",
+          "detector": "d",
+          "title": "F7",
+          "summary": "s",
+          "severity": "low",
+          "confidence": "exact",
+          "location": {
+            "path": "p",
+            "line": 1
+          },
+          "sources": []
+        },
+        {
+          "id": "r8",
+          "ruleId": "r",
+          "detector": "d",
+          "title": "F8",
+          "summary": "s",
+          "severity": "low",
+          "confidence": "exact",
+          "location": {
+            "path": "p",
+            "line": 1
+          },
+          "sources": []
+        },
+        {
+          "id": "r9",
+          "ruleId": "r",
+          "detector": "d",
+          "title": "F9",
+          "summary": "s",
+          "severity": "low",
+          "confidence": "exact",
+          "location": {
+            "path": "p",
+            "line": 1
+          },
+          "sources": []
+        },
+        {
+          "id": "r10",
+          "ruleId": "r",
+          "detector": "d",
+          "title": "F10",
+          "summary": "s",
+          "severity": "low",
+          "confidence": "exact",
+          "location": {
+            "path": "p",
+            "line": 1
+          },
+          "sources": []
+        },
+        {
+          "id": "r11",
+          "ruleId": "r",
+          "detector": "d",
+          "title": "F11",
+          "summary": "s",
+          "severity": "low",
+          "confidence": "exact",
+          "location": {
+            "path": "p",
+            "line": 1
+          },
+          "sources": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "instructions-constants",
+    "input": {
+      "op": "agentInstructions",
+      "call": "constants"
+    }
+  },
+  {
+    "id": "instructions-created",
+    "input": {
+      "op": "agentInstructions",
+      "call": "withAgentSection"
+    }
+  },
+  {
+    "id": "instructions-empty",
+    "input": {
+      "op": "agentInstructions",
+      "call": "withAgentSection",
+      "existing": ""
+    }
+  },
+  {
+    "id": "instructions-added",
+    "input": {
+      "op": "agentInstructions",
+      "call": "withAgentSection",
+      "existing": "# Project rules\n\nUse tabs.\n"
+    }
+  },
+  {
+    "id": "instructions-added-no-newline",
+    "input": {
+      "op": "agentInstructions",
+      "call": "withAgentSection",
+      "existing": "# Rules\nNo newline at the end"
+    }
+  },
+  {
+    "id": "instructions-unchanged",
+    "input": {
+      "op": "agentInstructions",
+      "call": "withAgentSection",
+      "existing": "# Rules\r\n\r\nText\r\n"
+    }
+  },
+  {
+    "id": "instructions-crlf",
+    "input": {
+      "op": "agentInstructions",
+      "call": "updateSection",
+      "existing": "# Rules\r\n<!-- offing:begin -->\r\nold\r\n<!-- offing:end -->\r\nafter\r\n",
+      "block": "<!-- offing:begin -->\nnew\n<!-- offing:end -->",
+      "begin": "<!-- offing:begin -->",
+      "end": "<!-- offing:end -->"
+    }
+  },
+  {
+    "id": "instructions-damaged-only-begin",
+    "input": {
+      "op": "agentInstructions",
+      "call": "withAgentSection",
+      "existing": "# Rules\n<!-- offing:begin -->\nhalf\n"
+    }
+  },
+  {
+    "id": "instructions-damaged-end-first",
+    "input": {
+      "op": "agentInstructions",
+      "call": "withAgentSection",
+      "existing": "<!-- offing:end -->\n<!-- offing:begin -->\n"
+    }
+  },
+  {
+    "id": "instructions-update-remove",
+    "input": {
+      "op": "agentInstructions",
+      "call": "updateSection",
+      "existing": "a\nBEGIN\nold\nEND\nb\n",
+      "block": "",
+      "begin": "BEGIN",
+      "end": "END"
+    }
+  },
+  {
+    "id": "instructions-diff",
+    "input": {
+      "op": "agentInstructions",
+      "call": "renderDiff",
+      "file": "AGENTS.md",
+      "before": "Top\n<!-- offing:begin -->\nold\n<!-- offing:end -->\nBottom\n",
+      "after": "Top\n<!-- offing:begin -->\nnew1\nnew2\n<!-- offing:end -->\nBottom\n"
+    }
+  },
+  {
+    "id": "instructions-diff-context",
+    "input": {
+      "op": "agentInstructions",
+      "call": "renderDiff",
+      "file": "f",
+      "before": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n",
+      "after": "1\n2\n3\n4\n5\nx\n7\n8\n9\n10\n"
+    }
+  },
+  {
+    "id": "errors-tables",
+    "input": {
+      "op": "errorTables"
+    }
+  },
+  {
+    "id": "errors-config",
+    "input": {
+      "op": "offingError",
+      "kind": "config",
+      "message": "bad"
+    }
+  },
+  {
+    "id": "errors-offing",
+    "input": {
+      "op": "offingError",
+      "kind": "offing",
+      "code": "finding-not-observed",
+      "message": "no such finding"
+    }
+  },
+  {
+    "id": "errors-purl",
+    "input": {
+      "op": "offingError",
+      "kind": "purl"
+    }
+  },
+  {
+    "id": "errors-datapin-malformed",
+    "input": {
+      "op": "offingError",
+      "kind": "dataPin",
+      "malformed": true
+    }
+  },
+  {
+    "id": "errors-datapin-missing",
+    "input": {
+      "op": "offingError",
+      "kind": "dataPin",
+      "malformed": false
+    }
+  },
+  {
+    "id": "errors-ebb-offline",
+    "input": {
+      "op": "offingError",
+      "kind": "ebb",
+      "code": "offline"
+    }
+  },
+  {
+    "id": "errors-ebb-rule",
+    "input": {
+      "op": "offingError",
+      "kind": "ebb",
+      "code": "rule-not-found"
+    }
+  },
+  {
+    "id": "errors-ebb-rate",
+    "input": {
+      "op": "offingError",
+      "kind": "ebb",
+      "code": "rate-limited"
+    }
+  },
+  {
+    "id": "errors-ebb-cache",
+    "input": {
+      "op": "offingError",
+      "kind": "ebb",
+      "code": "cache-read-only"
+    }
+  },
+  {
+    "id": "errors-plain",
+    "input": {
+      "op": "offingError",
+      "kind": "plain"
+    }
+  },
+  {
+    "id": "errors-string",
+    "input": {
+      "op": "offingError",
+      "kind": "string"
+    }
+  },
+  {
+    "id": "action-key-undefined",
+    "input": {
+      "op": "configAction",
+      "value": {
+        "__undefined": true
+      }
+    }
+  },
+  {
+    "id": "action-key-valid",
+    "input": {
+      "op": "configAction",
+      "value": {
+        "show-all": true,
+        "fail-within": 0,
+        "fix-pr-labels": [
+          "a",
+          "b"
+        ],
+        "on-expired": "fail"
+      }
+    }
+  },
+  {
+    "id": "action-key-shape",
+    "input": {
+      "op": "configAction",
+      "value": []
+    }
+  },
+  {
+    "id": "action-key-unknown",
+    "input": {
+      "op": "configAction",
+      "value": {
+        "fix-pr": true
+      }
+    }
+  },
+  {
+    "id": "action-key-bad-bool",
+    "input": {
+      "op": "configAction",
+      "value": {
+        "show-all": "true"
+      }
+    }
+  },
+  {
+    "id": "action-key-bad-count",
+    "input": {
+      "op": "configAction",
+      "value": {
+        "fail-within": -1
+      }
+    }
+  },
+  {
+    "id": "action-key-bad-enum",
+    "input": {
+      "op": "configAction",
+      "value": {
+        "on-expired": "never"
+      }
+    }
+  },
+  {
+    "id": "action-key-bad-list",
+    "input": {
+      "op": "configAction",
+      "value": {
+        "agent-authors": [
+          1
+        ]
+      }
+    }
+  },
+  {
+    "id": "autopilot-direct-default",
+    "input": {
+      "op": "autopilotConfig",
+      "value": {}
+    }
+  },
+  {
+    "id": "autopilot-direct-null",
+    "input": {
+      "op": "autopilotConfig",
+      "value": null
+    }
+  },
+  {
+    "id": "autopilot-direct-budget-empty",
+    "input": {
+      "op": "autopilotConfig",
+      "value": {
+        "budget": {}
+      }
+    }
+  },
+  {
+    "id": "autopilot-direct-overrides",
+    "input": {
+      "op": "autopilotConfig",
+      "value": {
+        "driver": "claude",
+        "budget": {
+          "run": {
+            "wallTimeMs": 10,
+            "turns": 8,
+            "costCents": 0
+          },
+          "turn": {
+            "tokens": 900,
+            "costCents": 0
+          }
+        },
+        "allowedPaths": [
+          "a/b"
+        ],
+        "deniedPaths": [
+          "private.txt"
+        ],
+        "tests": [
+          [
+            "node",
+            "--test",
+            "x"
+          ]
+        ],
+        "testRuntime": "container",
+        "secretEnv": [
+          "MY_SECRET"
+        ]
+      }
+    }
+  },
+  {
+    "id": "scope-defaults",
+    "input": {
+      "op": "autopilotScope",
+      "config": {
+        "deniedPaths": [
+          "src/EXCLUDED.js"
+        ]
+      },
+      "packets": [
+        {
+          "affectedFiles": [
+            "src/file.js",
+            "src/excluded.js",
+            ".git/config",
+            ".git~1/config",
+            ".Github/Workflows/ci.yaml",
+            ".github/workflows",
+            "nested/.ENV.ci",
+            "nested/.env/subpath",
+            "path/id_ed25519",
+            "certificate.pem",
+            "nested/Package-Lock.JSON",
+            ".Offing.json",
+            "packages/go.sum",
+            "demo/../inside",
+            "src/file.js.",
+            "/tmp/example",
+            "unsafe\\path",
+            "dir/.. /bad",
+            "file\nname"
+          ]
+        }
+      ],
+      "testFiles": [
+        "tests/file.test.js"
+      ],
+      "paths": [
+        "src/file.js",
+        "tests/file.test.js",
+        "src/excluded.js",
+        "src/other.js",
+        "tests/other.test.js",
+        ".github/workflows/ci.yml",
+        "src/file.js."
+      ]
+    }
+  },
+  {
+    "id": "scope-empty-allowed",
+    "input": {
+      "op": "autopilotScope",
+      "config": {
+        "allowedPaths": [],
+        "deniedPaths": []
+      },
+      "packets": [
+        {
+          "affectedFiles": [
+            "src/file.js"
+          ]
+        }
+      ],
+      "testFiles": [],
+      "paths": [
+        "src/file.js"
+      ]
+    }
+  },
+  {
+    "id": "scope-patches",
+    "input": {
+      "op": "autopilotScope",
+      "config": {
+        "allowedPaths": [
+          "src/a.js",
+          "src/b.js"
+        ],
+        "deniedPaths": []
+      },
+      "packets": [],
+      "testFiles": [],
+      "paths": [],
+      "patches": [
+        {
+          "path": "src/a.js",
+          "diff": "hello"
+        },
+        {
+          "path": "src/b.js",
+          "diff": "secret"
+        }
+      ],
+      "secrets": [
+        "secret"
+      ]
+    }
+  },
+  {
+    "id": "secrets-child-env",
+    "input": {
+      "op": "secrets",
+      "call": "childEnvironments",
+      "source": {
+        "PATH": "/test/bin",
+        "TZ": "UTC",
+        "LANG": "C",
+        "LC_ALL": "private-locale",
+        "GITHUB_TOKEN": "other-provider",
+        "ANTHROPIC_API_KEY": "agent-only",
+        "OPENAI_API_KEY": "different-key",
+        "PRIVATE_ENV": "value-from-parent-env",
+        "EMPTY_SECRET": "",
+        "UNSPECIFIED": null
+      },
+      "driver": "claude",
+      "secretEnv": [
+        "private_env",
+        "LC_ALL",
+        "EMPTY_SECRET"
+      ],
+      "probes": [
+        "value-from-parent-env agent-only other-provider ordinary"
+      ]
+    }
+  },
+  {
+    "id": "secrets-child-replay",
+    "input": {
+      "op": "secrets",
+      "call": "childEnvironments",
+      "source": {
+        "PATH": "/test/bin",
+        "TZ": "UTC",
+        "LANG": "C",
+        "LC_ALL": "private-locale"
+      },
+      "driver": "replay",
+      "secretEnv": [],
+      "probes": [
+        "ordinary"
+      ]
+    }
+  },
+  {
+    "id": "secrets-child-overlap",
+    "input": {
+      "op": "secrets",
+      "call": "childEnvironments",
+      "source": {
+        "SECRET_A": "abc",
+        "SECRET_B": "bcdef"
+      },
+      "driver": "codex",
+      "secretEnv": [
+        "SECRET_A",
+        "SECRET_B"
+      ],
+      "probes": [
+        "prefix abcdef suffix"
+      ]
+    }
+  },
+  {
+    "id": "pull-window-inside",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": "09:00",
+        "end": "17:00",
+        "timezone": "Europe/Berlin"
+      },
+      "now": "2026-12-21T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-outside",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": "09:00",
+        "end": "17:00",
+        "timezone": "Europe/Berlin"
+      },
+      "now": "2026-12-21T16:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-default-zone",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "tue"
+        ],
+        "start": "09:00",
+        "end": "17:00"
+      },
+      "now": "2026-12-21T10:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-undefined",
+    "input": {
+      "op": "pullWindow",
+      "now": "2026-12-21T10:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-utc-case",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": "09:00",
+        "end": "17:00",
+        "timezone": "utc"
+      },
+      "now": "2026-12-21T09:00:00Z"
+    }
+  },
+  {
+    "id": "pull-opening-fork",
+    "input": {
+      "op": "pullOpening",
+      "limits": {
+        "maxOpen": 1
+      },
+      "repository": "o/r",
+      "now": "2026-12-21T10:00:00Z",
+      "responses": {
+        "/repos/o/r/pulls?state=open&per_page=100&page=1": [
+          {
+            "number": 2,
+            "head": {
+              "ref": "offing/fixes",
+              "repo": {
+                "full_name": "fork/r"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "pull-opening-cap",
+    "input": {
+      "op": "pullOpening",
+      "limits": {
+        "maxOpen": 1
+      },
+      "repository": "o/r",
+      "now": "2026-12-21T10:00:00Z",
+      "responses": {
+        "/repos/o/r/pulls?state=open&per_page=100&page=1": [
+          {
+            "number": 1,
+            "head": {
+              "ref": "offing/other",
+              "repo": {
+                "full_name": "o/r"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "pull-opening-window",
+    "input": {
+      "op": "pullOpening",
+      "limits": {
+        "window": {
+          "days": [
+            "tue"
+          ]
+        }
+      },
+      "repository": "o/r",
+      "now": "2026-12-21T10:00:00Z",
+      "responses": {}
+    }
+  },
+  {
+    "id": "pull-opening-bad-list",
+    "input": {
+      "op": "pullOpening",
+      "limits": {
+        "maxOpen": 1
+      },
+      "repository": "o/r",
+      "now": "2026-12-21T10:00:00Z",
+      "responses": {
+        "/repos/o/r/pulls?state=open&per_page=100&page=1": {}
+      }
+    }
+  },
+  {
+    "id": "pull-parse-valid",
+    "input": {
+      "op": "parsePullRequests",
+      "value": {
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "09:00",
+          "end": "24:00",
+          "timezone": "UTC"
+        },
+        "maxOpen": 2,
+        "groupBy": "all"
+      }
+    }
+  },
+  {
+    "id": "pull-parse-empty",
+    "input": {
+      "op": "parsePullRequests",
+      "value": {}
+    }
+  },
+  {
+    "id": "pull-parse-shape",
+    "input": {
+      "op": "parsePullRequests",
+      "value": []
+    }
+  },
+  {
+    "id": "pull-parse-unknown",
+    "input": {
+      "op": "parsePullRequests",
+      "value": {
+        "max": 1
+      }
+    }
+  },
+  {
+    "id": "pull-parse-window-unknown",
+    "input": {
+      "op": "parsePullRequests",
+      "value": {
+        "window": {
+          "start": "09:00",
+          "extra": 1
+        }
+      }
+    }
+  },
+  {
+    "id": "pull-parse-days",
+    "input": {
+      "op": "parsePullRequests",
+      "value": {
+        "window": {
+          "days": [
+            "mon",
+            "fun"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pull-parse-start",
+    "input": {
+      "op": "parsePullRequests",
+      "value": {
+        "window": {
+          "start": "9:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "pull-parse-end",
+    "input": {
+      "op": "parsePullRequests",
+      "value": {
+        "window": {
+          "end": "25:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "pull-parse-order",
+    "input": {
+      "op": "parsePullRequests",
+      "value": {
+        "window": {
+          "start": "17:00",
+          "end": "09:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "pull-parse-zone",
+    "input": {
+      "op": "parsePullRequests",
+      "value": {
+        "window": {
+          "timezone": "Mars/Base"
+        }
+      }
+    }
+  },
+  {
+    "id": "pull-parse-zone-fixed",
+    "input": {
+      "op": "parsePullRequests",
+      "value": {
+        "window": {
+          "timezone": "+05:30"
+        }
+      }
+    }
+  },
+  {
+    "id": "pull-parse-max",
+    "input": {
+      "op": "parsePullRequests",
+      "value": {
+        "maxOpen": 0
+      }
+    }
+  },
+  {
+    "id": "pull-parse-max-fraction",
+    "input": {
+      "op": "parsePullRequests",
+      "value": {
+        "maxOpen": 1.5
+      }
+    }
+  },
+  {
+    "id": "pull-parse-group",
+    "input": {
+      "op": "parsePullRequests",
+      "value": {
+        "groupBy": "file"
+      }
+    }
+  },
+  {
+    "id": "i18n-t-en",
+    "input": {
+      "op": "i18n",
+      "call": "t",
+      "lang": "en",
+      "message": "Offing scan",
+      "values": {}
+    }
+  },
+  {
+    "id": "i18n-t-es",
+    "input": {
+      "op": "i18n",
+      "call": "t",
+      "lang": "es",
+      "message": "Offing scan"
+    }
+  },
+  {
+    "id": "i18n-t-fallback",
+    "input": {
+      "op": "i18n",
+      "call": "t",
+      "lang": "fr",
+      "message": "Offing scan"
+    }
+  },
+  {
+    "id": "i18n-t-missing-key",
+    "input": {
+      "op": "i18n",
+      "call": "t",
+      "lang": "ja",
+      "message": "not a known message"
+    }
+  },
+  {
+    "id": "i18n-t-placeholder",
+    "input": {
+      "op": "i18n",
+      "call": "t",
+      "lang": "de",
+      "message": "Hello {name} and {other}",
+      "values": {
+        "name": "Ana",
+        "other": 3
+      }
+    }
+  },
+  {
+    "id": "i18n-t-placeholder-missing",
+    "input": {
+      "op": "i18n",
+      "call": "t",
+      "lang": "en",
+      "message": "Hello {name} and {other}",
+      "values": {
+        "name": "Ana",
+        "other": null
+      }
+    }
+  },
+  {
+    "id": "i18n-t-translated-placeholder",
+    "input": {
+      "op": "i18n",
+      "call": "t",
+      "lang": "fa",
+      "message": "Offing scan"
+    }
+  },
+  {
+    "id": "i18n-env",
+    "input": {
+      "op": "i18n",
+      "call": "environmentLanguage",
+      "env": {
+        "LC_ALL": "ja_JP.UTF-8",
+        "LANG": "es_ES"
+      }
+    }
+  },
+  {
+    "id": "i18n-env-lang",
+    "input": {
+      "op": "i18n",
+      "call": "environmentLanguage",
+      "env": {
+        "LANG": "pt_BR.UTF-8"
+      }
+    }
+  },
+  {
+    "id": "i18n-env-unknown",
+    "input": {
+      "op": "i18n",
+      "call": "environmentLanguage",
+      "env": {
+        "LANG": "de_DE"
+      }
+    }
+  },
+  {
+    "id": "i18n-env-empty",
+    "input": {
+      "op": "i18n",
+      "call": "environmentLanguage",
+      "env": {}
+    }
+  },
+  {
+    "id": "i18n-flag",
+    "input": {
+      "op": "i18n",
+      "call": "takeLanguageFlag",
+      "args": [
+        "scan",
+        "--lang",
+        "zh",
+        "."
+      ],
+      "limit": 4
+    }
+  },
+  {
+    "id": "i18n-flag-inline",
+    "input": {
+      "op": "i18n",
+      "call": "takeLanguageFlag",
+      "args": [
+        "scan",
+        "--lang=es",
+        "."
+      ],
+      "limit": 4
+    }
+  },
+  {
+    "id": "i18n-flag-missing-value",
+    "input": {
+      "op": "i18n",
+      "call": "takeLanguageFlag",
+      "args": [
+        "scan",
+        "--lang"
+      ],
+      "limit": 2
+    }
+  },
+  {
+    "id": "i18n-flag-outside-limit",
+    "input": {
+      "op": "i18n",
+      "call": "takeLanguageFlag",
+      "args": [
+        "guard",
+        "npm",
+        "--lang",
+        "x"
+      ],
+      "limit": 1
+    }
+  },
+  {
+    "id": "i18n-translatable",
+    "input": {
+      "op": "i18n",
+      "call": "isTranslatable",
+      "args": [
+        "scan",
+        "--json"
+      ],
+      "known": true
+    }
+  },
+  {
+    "id": "i18n-translatable-format",
+    "input": {
+      "op": "i18n",
+      "call": "isTranslatable",
+      "args": [
+        "scan",
+        "--format",
+        "markdown"
+      ],
+      "known": true
+    }
+  },
+  {
+    "id": "i18n-translatable-text",
+    "input": {
+      "op": "i18n",
+      "call": "isTranslatable",
+      "args": [
+        "scan",
+        "--format",
+        "text"
+      ],
+      "known": true
+    }
+  },
+  {
+    "id": "i18n-translatable-command",
+    "input": {
+      "op": "i18n",
+      "call": "isTranslatable",
+      "args": [
+        "scan"
+      ],
+      "known": true
+    }
+  },
+  {
+    "id": "i18n-translatable-helper",
+    "input": {
+      "op": "i18n",
+      "call": "isTranslatable",
+      "args": [
+        "drivers",
+        "list"
+      ],
+      "known": true
+    }
+  },
+  {
+    "id": "i18n-translatable-help",
+    "input": {
+      "op": "i18n",
+      "call": "isTranslatable",
+      "args": [
+        "drivers",
+        "--help"
+      ],
+      "known": true
+    }
+  },
+  {
+    "id": "i18n-translatable-unknown",
+    "input": {
+      "op": "i18n",
+      "call": "isTranslatable",
+      "args": [
+        "scan"
+      ],
+      "known": false
+    }
+  },
+  {
+    "id": "i18n-languages",
+    "input": {
+      "op": "i18n",
+      "call": "languages"
+    }
+  },
+  {
+    "id": "i18n-digest",
+    "input": {
+      "op": "catalogDigest"
+    }
+  },
+  {
+    "id": "why-red-artifact",
+    "input": {
+      "op": "whyRed",
+      "call": "redCauses",
+      "files": [
+        {
+          "file": "failed.log",
+          "contents": "build\n2026-12-28T00:00:00Z ##[error]This request has been automatically failed because it uses a deprecated version of `actions/upload-artifact: v3`.\n2026-12-28T00:00:00Z ##[error]This request has been automatically failed because it uses a deprecated version of `actions/upload-artifact: v3`.\n"
+        }
+      ],
+      "findings": [
+        {
+          "id": "a",
+          "ruleId": "github-actions.upload-artifact.retired",
+          "detector": "d",
+          "title": "t",
+          "summary": "s",
+          "severity": "high",
+          "confidence": "exact",
+          "location": {
+            "path": ".github/workflows/ci.yml",
+            "line": 14
+          },
+          "sources": []
+        },
+        {
+          "id": "b",
+          "ruleId": "github-actions.upload-artifact.node20",
+          "detector": "d",
+          "title": "t",
+          "summary": "s",
+          "severity": "high",
+          "confidence": "exact",
+          "location": {
+            "path": ".github/workflows/ci.yml",
+            "line": 20
+          },
+          "sources": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "why-red-subjects",
+    "input": {
+      "op": "whyRed",
+      "call": "redCauses",
+      "files": [
+        {
+          "file": "failed.log",
+          "contents": "##[error]The `set-env` command is disabled. Please upgrade to using Environment Files.\n##[error]This is a scheduled Ubuntu 20.04 brownout. Ubuntu 20.04 LTS runner will be removed on 2025-04-15.\n##[error]The configuration 'macos-12-us-default' is not supported"
+        }
+      ],
+      "findings": [
+        {
+          "id": "a",
+          "ruleId": "github-actions.runner.ubuntu-20-04",
+          "detector": "d",
+          "title": "t",
+          "summary": "s",
+          "severity": "high",
+          "confidence": "exact",
+          "location": {
+            "path": ".github/workflows/ci.yml",
+            "line": 3
+          },
+          "sources": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "why-red-warnings",
+    "input": {
+      "op": "whyRed",
+      "call": "redCauses",
+      "files": [
+        {
+          "file": "failed.log",
+          "contents": "##[warning]The `set-env` command is disabled\n\u001b[36;1mecho \"##[error]The `set-env` command is disabled\"\u001b[0m\nThe `set-env` command is disabled\n##[error]Process completed with exit code 1."
+        }
+      ],
+      "findings": []
+    }
+  },
+  {
+    "id": "why-red-annotations",
+    "input": {
+      "op": "whyRed",
+      "call": "redCauses",
+      "files": [
+        {
+          "file": "ann.json",
+          "contents": "[{\"annotation_level\":\"warning\",\"message\":\"This is a scheduled Windows Server 2019 brownout.\"},{\"annotation_level\":\"failure\",\"message\":\"This is a scheduled Windows Server 2019 brownout.\"}]"
+        }
+      ],
+      "findings": []
+    }
+  },
+  {
+    "id": "why-red-bad-json",
+    "input": {
+      "op": "whyRed",
+      "call": "redCauses",
+      "files": [
+        {
+          "file": "x.log",
+          "contents": "[not json"
+        }
+      ],
+      "findings": []
+    }
+  },
+  {
+    "id": "why-red-text-empty",
+    "input": {
+      "op": "whyRed",
+      "call": "whyRedText",
+      "causes": []
+    }
+  },
+  {
+    "id": "why-red-text",
+    "input": {
+      "op": "whyRed",
+      "call": "whyRedText",
+      "causes": [
+        {
+          "subject": "actions/upload-artifact v3",
+          "evidence": {
+            "file": "failed.log",
+            "position": "line 2",
+            "text": "x ## [error] y"
+          },
+          "declaredAt": [
+            ".github/workflows/ci.yml:14"
+          ]
+        },
+        {
+          "subject": "the Ubuntu 20.04 runner",
+          "evidence": {
+            "file": "b.log",
+            "position": "annotation 1",
+            "text": "z"
+          },
+          "declaredAt": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "hooks-block",
+    "input": {
+      "op": "initHooksPure",
+      "call": "hookBlock",
+      "gate": "high",
+      "chain": false
+    }
+  },
+  {
+    "id": "hooks-block-chain",
+    "input": {
+      "op": "initHooksPure",
+      "call": "hookBlock",
+      "gate": "medium",
+      "chain": true
+    }
+  },
+  {
+    "id": "hooks-with-created",
+    "input": {
+      "op": "initHooksPure",
+      "call": "withHookBlock",
+      "gate": "high",
+      "chain": false
+    }
+  },
+  {
+    "id": "hooks-with-blank",
+    "input": {
+      "op": "initHooksPure",
+      "call": "withHookBlock",
+      "existing": "  \n",
+      "gate": "high",
+      "chain": false
+    }
+  },
+  {
+    "id": "hooks-with-added",
+    "input": {
+      "op": "initHooksPure",
+      "call": "withHookBlock",
+      "existing": "#!/bin/sh\necho mine\n",
+      "gate": "high",
+      "chain": false
+    }
+  },
+  {
+    "id": "hooks-with-updated",
+    "input": {
+      "op": "initHooksPure",
+      "call": "withHookBlock",
+      "existing": "#!/bin/sh\necho first\n\n# >>> offing pre-push >>>\nold\n# <<< offing pre-push <<<\necho last\n",
+      "gate": "low",
+      "chain": false
+    }
+  },
+  {
+    "id": "hooks-constants",
+    "input": {
+      "op": "initHooksPure",
+      "call": "constants"
+    }
+  },
+  {
+    "id": "result-record",
+    "input": {
+      "op": "agentResult",
+      "call": "record",
+      "value": {
+        "a": 1
+      }
+    }
+  },
+  {
+    "id": "result-record-array",
+    "input": {
+      "op": "agentResult",
+      "call": "record",
+      "value": []
+    }
+  },
+  {
+    "id": "result-number",
+    "input": {
+      "op": "agentResult",
+      "call": "numberOrNull",
+      "value": 3.5,
+      "integer": true
+    }
+  },
+  {
+    "id": "result-number-fraction",
+    "input": {
+      "op": "agentResult",
+      "call": "numberOrNull",
+      "value": 3.5,
+      "integer": false
+    }
+  },
+  {
+    "id": "result-number-negative",
+    "input": {
+      "op": "agentResult",
+      "call": "numberOrNull",
+      "value": -1,
+      "integer": false
+    }
+  },
+  {
+    "id": "result-number-big",
+    "input": {
+      "op": "agentResult",
+      "call": "numberOrNull",
+      "value": 9007199254740992,
+      "integer": true
+    }
+  },
+  {
+    "id": "result-number-string",
+    "input": {
+      "op": "agentResult",
+      "call": "numberOrNull",
+      "value": "1",
+      "integer": true
+    }
+  },
+  {
+    "id": "result-paths-ok",
+    "input": {
+      "op": "agentResult",
+      "call": "validPaths",
+      "value": [
+        "a/b.txt",
+        "c.txt"
+      ]
+    }
+  },
+  {
+    "id": "result-paths-bad",
+    "input": {
+      "op": "agentResult",
+      "call": "validPaths",
+      "value": [
+        "a/../b.txt"
+      ]
+    }
+  },
+  {
+    "id": "result-paths-dotgit",
+    "input": {
+      "op": "agentResult",
+      "call": "validPaths",
+      "value": [
+        "a/.GIT/config"
+      ]
+    }
+  },
+  {
+    "id": "result-paths-dupe",
+    "input": {
+      "op": "agentResult",
+      "call": "validPaths",
+      "value": [
+        "a",
+        "a"
+      ]
+    }
+  },
+  {
+    "id": "result-paths-colon",
+    "input": {
+      "op": "agentResult",
+      "call": "validPaths",
+      "value": [
+        "c:/x"
+      ]
+    }
+  },
+  {
+    "id": "result-checked-ok",
+    "input": {
+      "op": "agentResult",
+      "call": "checkedResult",
+      "value": {
+        "schemaVersion": "offing.agent-run.v1",
+        "status": "completed",
+        "summary": "ok",
+        "filesTouched": [
+          "a.txt"
+        ],
+        "turns": 2,
+        "usage": {
+          "inputTokens": 1,
+          "outputTokens": null,
+          "costUsd": 0.02
+        },
+        "driver": {
+          "name": "replay",
+          "version": null
+        }
+      }
+    }
+  },
+  {
+    "id": "result-checked-bad-path",
+    "input": {
+      "op": "agentResult",
+      "call": "checkedResult",
+      "value": {
+        "schemaVersion": "offing.agent-run.v1",
+        "status": "completed",
+        "summary": "ok",
+        "filesTouched": [
+          "../x"
+        ],
+        "turns": 2,
+        "usage": {
+          "inputTokens": 1,
+          "outputTokens": null,
+          "costUsd": 0.02
+        },
+        "driver": {
+          "name": "replay",
+          "version": null
+        }
+      }
+    }
+  },
+  {
+    "id": "result-checked-extra-key",
+    "input": {
+      "op": "agentResult",
+      "call": "checkedResult",
+      "value": {
+        "schemaVersion": "offing.agent-run.v1",
+        "status": "completed",
+        "summary": "ok",
+        "filesTouched": [],
+        "turns": 2,
+        "usage": {
+          "inputTokens": 1,
+          "outputTokens": null,
+          "costUsd": 0.02
+        },
+        "driver": {
+          "name": "replay",
+          "version": null
+        },
+        "extra": 1
+      }
+    }
+  },
+  {
+    "id": "result-checked-bad-driver",
+    "input": {
+      "op": "agentResult",
+      "call": "checkedResult",
+      "value": {
+        "schemaVersion": "offing.agent-run.v1",
+        "status": "completed",
+        "summary": "ok",
+        "filesTouched": [],
+        "turns": 2,
+        "usage": {
+          "inputTokens": 1,
+          "outputTokens": null,
+          "costUsd": 0.02
+        },
+        "driver": {
+          "name": " ",
+          "version": null
+        }
+      }
+    }
+  },
+  {
+    "id": "resolve-pointer-nested",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "a/b": {
+          "t": 1
+        },
+        "c~d": {
+          "t": 2
+        }
+      },
+      "pointer": "/properties/data/items/type"
+    }
+  },
+  {
+    "id": "resolve-pointer-escaped",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "a/b": {
+          "t": 1
+        },
+        "c~d": {
+          "t": 2
+        },
+        "sp ace": {
+          "t": 3
+        }
+      },
+      "pointer": "/a~1b/t"
+    }
+  },
+  {
+    "id": "resolve-pointer-tilde",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "a/b": {
+          "t": 1
+        },
+        "c~d": {
+          "t": 2
+        },
+        "sp ace": {
+          "t": 3
+        }
+      },
+      "pointer": "/c~0d/t"
+    }
+  },
+  {
+    "id": "resolve-pointer-percent",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "sp ace": {
+          "t": 3
+        }
+      },
+      "pointer": "/sp%20ace/t"
+    }
+  },
+  {
+    "id": "resolve-pointer-array",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "items": [
+          {
+            "x": 1
+          },
+          {
+            "x": 2
+          }
+        ]
+      },
+      "pointer": "/items/1/x"
+    }
+  },
+  {
+    "id": "resolve-pointer-missing",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "a": 1
+      },
+      "pointer": "/a/b"
+    }
+  },
+  {
+    "id": "resolve-pointer-root",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "a": 1
+      },
+      "pointer": "/"
+    }
+  },
+  {
+    "id": "action-key-list-string",
+    "input": {
+      "op": "configAction",
+      "value": {
+        "fix-pr-labels": "bug",
+        "agent-authors": "bot,human"
+      }
+    }
+  },
+  {
+    "id": "autopilot-direct-undefined",
+    "input": {
+      "op": "autopilotConfig"
+    }
+  },
+  {
+    "id": "secrets-nonascii-boundaries",
+    "input": {
+      "op": "secrets",
+      "call": "childEnvironments",
+      "source": {},
+      "driver": "replay",
+      "secretEnv": [],
+      "probes": [
+        "éAKIAIOSFODNN7EXAMPLE",
+        "AKIAIOSFODNN7EXAMPLEé",
+        "éghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "éAIzaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "éxoxb-aaaaaaaaaaaa",
+        "ordinary"
+      ]
+    }
+  },
+  {
+    "id": "pull-window-offset-0530",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": "09:00",
+        "end": "17:00",
+        "timezone": "+0530"
+      },
+      "now": "2026-07-06T04:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-offset-05",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": "09:00",
+        "end": "17:00",
+        "timezone": "+05"
+      },
+      "now": "2026-07-06T04:30:00Z"
+    }
+  },
+  {
+    "id": "pull-window-offset-minus",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": "09:00",
+        "end": "17:00",
+        "timezone": "−05:30"
+      },
+      "now": "2026-07-06T15:00:00Z"
+    }
+  },
+  {
+    "id": "parse-pull-offset-0530",
+    "input": {
+      "op": "parsePullRequests",
+      "value": {
+        "window": {
+          "timezone": "+0530"
+        }
+      }
+    }
+  },
+  {
+    "id": "parse-pull-offset-05",
+    "input": {
+      "op": "parsePullRequests",
+      "value": {
+        "window": {
+          "timezone": "+05"
+        }
+      }
+    }
+  },
+  {
+    "id": "parse-pull-offset-unicode",
+    "input": {
+      "op": "parsePullRequests",
+      "value": {
+        "window": {
+          "timezone": "−05:30"
+        }
+      }
+    }
+  },
+  {
+    "id": "pull-window-2050-berlin",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": "09:30",
+        "end": "17:00",
+        "timezone": "Europe/Berlin"
+      },
+      "now": "2050-07-04T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-berlin-winter",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": "09:30",
+        "end": "17:00",
+        "timezone": "Europe/Berlin"
+      },
+      "now": "2050-01-03T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-sydney",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "sat"
+        ],
+        "start": "22:00",
+        "end": "23:30",
+        "timezone": "Australia/Sydney"
+      },
+      "now": "2050-01-01T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-newyork",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": "04:00",
+        "end": "05:00",
+        "timezone": "America/New_York"
+      },
+      "now": "2050-07-04T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-chatham",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": "00:45",
+        "end": "01:00",
+        "timezone": "Pacific/Chatham"
+      },
+      "now": "2050-07-03T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2100-utc",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "fri"
+        ],
+        "start": "00:00",
+        "end": "00:01",
+        "timezone": "UTC"
+      },
+      "now": "2100-01-01T00:00:00Z"
+    }
+  },
+  {
+    "id": "resolve-pointer-array-leading-zero",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "a": [
+          10,
+          20
+        ]
+      },
+      "pointer": "/a/01"
+    }
+  },
+  {
+    "id": "resolve-pointer-array-plus",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "a": [
+          10,
+          20
+        ]
+      },
+      "pointer": "/a/+1"
+    }
+  },
+  {
+    "id": "resolve-pointer-array-decimal",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "a": [
+          10,
+          20
+        ]
+      },
+      "pointer": "/a/1.0"
+    }
+  },
+  {
+    "id": "resolve-pointer-array-length",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "a": [
+          10,
+          20
+        ]
+      },
+      "pointer": "/a/length"
+    }
+  },
+  {
+    "id": "resolve-pointer-string-index",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "s": "abc"
+      },
+      "pointer": "/s/1"
+    }
+  },
+  {
+    "id": "resolve-pointer-string-length",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "s": "abc"
+      },
+      "pointer": "/s/length"
+    }
+  },
+  {
+    "id": "resolve-pointer-malformed-percent",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "x": 1
+      },
+      "pointer": "/x%ZZ"
+    }
+  },
+  {
+    "id": "resolve-pointer-malformed-unicode",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "x": 1
+      },
+      "pointer": "/%aé"
+    }
+  },
+  {
+    "id": "resolve-pointer-malformed-utf8",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "x": 1
+      },
+      "pointer": "/%E0%A4"
+    }
+  },
+  {
+    "id": "why-red-empty-declared",
+    "input": {
+      "op": "whyRed",
+      "call": "whyRedText",
+      "causes": [
+        {
+          "subject": "actions/upload-artifact v3",
+          "evidence": {
+            "file": "run.log",
+            "position": "line 1",
+            "text": "x"
+          },
+          "declaredAt": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "pull-window-2050-edmonton",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": "01:00",
+        "end": "02:00",
+        "timezone": "America/Edmonton"
+      },
+      "now": "2050-01-03T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-casablanca",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": "09:00",
+        "end": "10:00",
+        "timezone": "Africa/Casablanca"
+      },
+      "now": "2050-07-04T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-casablanca-ramadan",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": "09:00",
+        "end": "10:00",
+        "timezone": "Africa/Casablanca"
+      },
+      "now": "2050-05-16T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2026-havana",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "tue"
+        ],
+        "start": "07:00",
+        "end": "08:00",
+        "timezone": "America/Havana"
+      },
+      "now": "2026-12-15T12:00:00Z"
+    }
+  },
+  {
+    "id": "parse-pull-zone-factory",
+    "input": {
+      "op": "parsePullRequests",
+      "value": {
+        "window": {
+          "timezone": "Factory"
+        }
+      }
+    }
+  },
+  {
+    "id": "parse-pull-zone-systemv",
+    "input": {
+      "op": "parsePullRequests",
+      "value": {
+        "window": {
+          "timezone": "SystemV/EST5"
+        }
+      }
+    }
+  },
+  {
+    "id": "parse-pull-zone-canada-east",
+    "input": {
+      "op": "parsePullRequests",
+      "value": {
+        "window": {
+          "timezone": "Canada/East-Saskatchewan"
+        }
+      }
+    }
+  },
+  {
+    "id": "pull-window-invalid-zone",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "timezone": "Mars/Base"
+      },
+      "now": "2026-07-06T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-alias-systemv",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": "09:00",
+        "end": "17:00",
+        "timezone": "SystemV/EST5"
+      },
+      "now": "2026-07-06T15:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-alias-canada",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": "09:00",
+        "end": "17:00",
+        "timezone": "Canada/East-Saskatchewan"
+      },
+      "now": "2026-07-06T15:00:00Z"
+    }
+  },
+  {
+    "id": "parse-pull-zone-us-pacific-new",
+    "input": {
+      "op": "parsePullRequests",
+      "value": {
+        "window": {
+          "timezone": "US/Pacific-New"
+        }
+      }
+    }
+  },
+  {
+    "id": "pull-window-alias-us-pacific-new",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": "00:00",
+        "end": "01:00",
+        "timezone": "US/Pacific-New"
+      },
+      "now": "2026-07-06T07:30:00Z"
+    }
+  },
+  {
+    "id": "pull-window-timezone-number",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "timezone": 5
+      },
+      "now": "2026-07-06T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-days-string",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": "mon"
+      },
+      "now": "2026-07-06T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-end-bool",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "end": true
+      },
+      "now": "2026-07-06T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-timezone-object",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "timezone": {}
+      },
+      "now": "2026-07-06T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-timezone-object-tostring",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "timezone": {
+          "toString": "x"
+        }
+      },
+      "now": "2026-07-06T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-timezone-array-valid",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "timezone": [
+          "UTC"
+        ]
+      },
+      "now": "2026-07-06T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-timezone-array-invalid",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "timezone": [
+          "Mars/Base"
+        ]
+      },
+      "now": "2026-07-06T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-start-array",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": []
+      },
+      "now": "2026-07-06T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-start-array-zero",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": [
+          "0"
+        ]
+      },
+      "now": "2026-07-06T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-end-object",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "end": {}
+      },
+      "now": "2026-07-06T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-end-array-z",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "end": [
+          "z"
+        ]
+      },
+      "now": "2026-07-06T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-start-object-tostring",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": {
+          "toString": "x"
+        }
+      },
+      "now": "2026-07-06T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-start-object-valueof",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "start": {
+          "valueOf": "x"
+        }
+      },
+      "now": "2026-07-06T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-end-array-number",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "mon"
+        ],
+        "end": [
+          1,
+          2
+        ]
+      },
+      "now": "2026-07-06T08:00:00Z"
+    }
+  },
+  {
+    "id": "json-nonfinite-marker-type",
+    "input": {
+      "op": "json",
+      "call": "typeof",
+      "text": "{\"\\u0000offing:non-finite\":\"Infinity\"}"
+    }
+  },
+  {
+    "id": "json-nonfinite-marker-serialized",
+    "input": {
+      "op": "json",
+      "call": "serialized",
+      "text": "{\"\\u0000offing:non-finite\":\"Infinity\"}"
+    }
+  },
+  {
+    "id": "json-nonfinite-infinity-type",
+    "input": {
+      "op": "json",
+      "call": "typeof",
+      "text": "1e400"
+    }
+  },
+  {
+    "id": "json-nonfinite-infinity-serialized",
+    "input": {
+      "op": "json",
+      "call": "serialized",
+      "text": "{\"a\":1e400,\"b\":-1e400}"
+    }
+  },
+  {
+    "id": "json-nonfinite-infinity-number",
+    "input": {
+      "op": "json",
+      "call": "serialized",
+      "text": "1e400"
+    }
+  },
+  {
+    "id": "pointer-surrogate-high",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "s": "😀x"
+      },
+      "pointer": "/s/0",
+      "json": true
+    }
+  },
+  {
+    "id": "pointer-surrogate-low",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "s": "😀x"
+      },
+      "pointer": "/s/1",
+      "json": true
+    }
+  },
+  {
+    "id": "pointer-surrogate-tail",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "s": "😀x"
+      },
+      "pointer": "/s/2",
+      "json": true
+    }
+  },
+  {
+    "id": "pointer-surrogate-length",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "s": "😀x"
+      },
+      "pointer": "/s/length",
+      "json": true
+    }
+  },
+  {
+    "id": "pointer-surrogate-nested",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "a": [
+          "😀x"
+        ]
+      },
+      "pointer": "/a/0/1",
+      "json": true
+    }
+  },
+  {
+    "id": "pull-window-2026-vancouver-boundary",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "sat"
+        ],
+        "start": "04:00",
+        "end": "05:00",
+        "timezone": "America/Vancouver"
+      },
+      "now": "2026-11-14T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2026-canada-pacific-boundary",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "sat"
+        ],
+        "start": "04:00",
+        "end": "05:00",
+        "timezone": "Canada/Pacific"
+      },
+      "now": "2026-11-14T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2026-vancouver-open",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "sat"
+        ],
+        "start": "05:00",
+        "end": "06:00",
+        "timezone": "America/Vancouver"
+      },
+      "now": "2026-11-14T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2026-canada-pacific-open",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [
+          "sat"
+        ],
+        "start": "05:00",
+        "end": "06:00",
+        "timezone": "Canada/Pacific"
+      },
+      "now": "2026-11-14T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-yellowknife",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "America/Yellowknife"
+      },
+      "now": "2050-01-03T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-canada-mountain",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "Canada/Mountain"
+      },
+      "now": "2050-07-04T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-rainy-river",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "America/Rainy_River"
+      },
+      "now": "2050-07-04T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-canada-central",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "Canada/Central"
+      },
+      "now": "2050-07-04T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-vancouver",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "America/Vancouver"
+      },
+      "now": "2050-01-03T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-canada-pacific",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "Canada/Pacific"
+      },
+      "now": "2050-07-04T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2027-cuba",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "Cuba"
+      },
+      "now": "2027-01-01T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-cuba",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "Cuba"
+      },
+      "now": "2050-07-04T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-havana",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "America/Havana"
+      },
+      "now": "2050-01-03T08:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-1992-bogota",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "America/Bogota"
+      },
+      "now": "1992-05-02T05:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-1979-tehran",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "Asia/Tehran"
+      },
+      "now": "1979-05-25T20:30:00Z"
+    }
+  },
+  {
+    "id": "pull-window-1979-iran",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "Iran"
+      },
+      "now": "1979-05-25T20:30:00Z"
+    }
+  },
+  {
+    "id": "json-surrogate-lone-serialized",
+    "input": {
+      "op": "json",
+      "call": "serialized",
+      "text": "\"\\ud83d\""
+    }
+  },
+  {
+    "id": "json-surrogate-low-serialized",
+    "input": {
+      "op": "json",
+      "call": "serialized",
+      "text": "\"\\ude00\""
+    }
+  },
+  {
+    "id": "json-surrogate-pair-serialized",
+    "input": {
+      "op": "json",
+      "call": "serialized",
+      "text": "\"\\ud83d\\ude00\""
+    }
+  },
+  {
+    "id": "pointer-proto-json",
+    "input": {
+      "op": "resolvePointer",
+      "document": {},
+      "pointer": "/__proto__",
+      "json": true
+    }
+  },
+  {
+    "id": "pointer-array-proto-json",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "a": []
+      },
+      "pointer": "/a/__proto__",
+      "json": true
+    }
+  },
+  {
+    "id": "pull-window-2026-systemv-est5edt",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "SystemV/EST5EDT"
+      },
+      "now": "2026-04-15T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2026-systemv-est5edt-summer",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "SystemV/EST5EDT"
+      },
+      "now": "2026-07-15T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2026-systemv-cst6cdt",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "SystemV/CST6CDT"
+      },
+      "now": "2026-07-15T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2026-systemv-mst7mdt",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "SystemV/MST7MDT"
+      },
+      "now": "2026-07-15T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2026-systemv-pst8pdt",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "SystemV/PST8PDT"
+      },
+      "now": "2026-07-15T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2026-systemv-ast4adt",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "SystemV/AST4ADT"
+      },
+      "now": "2026-07-15T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-1970-systemv-yst9ydt",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "SystemV/YST9YDT"
+      },
+      "now": "1970-01-01T00:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-1900-systemv-est5",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "SystemV/EST5"
+      },
+      "now": "1900-01-15T12:00:00Z"
+    }
+  },
+  {
+    "id": "pull-window-2050-systemv-cst6",
+    "input": {
+      "op": "pullWindow",
+      "window": {
+        "days": [],
+        "timezone": "SystemV/CST6"
+      },
+      "now": "2050-07-04T08:00:00Z"
+    }
+  },
+  {
+    "id": "pointer-proto-chain-null",
+    "input": {
+      "op": "resolvePointer",
+      "document": {},
+      "pointer": "/__proto__/__proto__",
+      "json": true
+    }
+  },
+  {
+    "id": "pointer-proto-chain-undef",
+    "input": {
+      "op": "resolvePointer",
+      "document": {},
+      "pointer": "/__proto__/__proto__/__proto__",
+      "json": true
+    }
+  },
+  {
+    "id": "pointer-array-proto-chain-object",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "a": []
+      },
+      "pointer": "/a/__proto__/__proto__",
+      "json": true
+    }
+  },
+  {
+    "id": "pointer-array-proto-chain-undef",
+    "input": {
+      "op": "resolvePointer",
+      "document": {
+        "a": []
+      },
+      "pointer": "/a/__proto__/__proto__/__proto__",
+      "json": true
+    }
+  },
+  {
+    "id": "agent-lone-result-text",
+    "input": {
+      "op": "checkedResultText",
+      "text": "{\"schemaVersion\":\"offing.agent-run.v1\",\"status\":\"completed\",\"summary\":\"x\",\"filesTouched\":[\"a\\ud83d\"],\"turns\":1,\"usage\":{\"inputTokens\":null,\"outputTokens\":null,\"costUsd\":null},\"driver\":{\"name\":\"x\",\"version\":null}}"
+    }
+  }
+]

@@ -1,0 +1,5080 @@
+{
+  "schema": 1,
+  "baseline": "52da4272b3bb7ca75d0ce2c981af70c2c40c07d2",
+  "cases": [
+    {
+      "id": "kube-basic",
+      "input": {
+        "op": "kube",
+        "value": "1.29"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          1,
+          29
+        ]
+      }
+    },
+    {
+      "id": "kube-trim",
+      "input": {
+        "op": "kube",
+        "value": " v1.25.3-rc.1 "
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          1,
+          25
+        ]
+      }
+    },
+    {
+      "id": "kube-build",
+      "input": {
+        "op": "kube",
+        "value": "1.30+abc.1"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          1,
+          30
+        ]
+      }
+    },
+    {
+      "id": "kube-bad",
+      "input": {
+        "op": "kube",
+        "value": ">=1.29"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "kube-bad-patch",
+      "input": {
+        "op": "kube",
+        "value": "1.2.1234567"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "kube-bad-minor",
+      "input": {
+        "op": "kube",
+        "value": "1.1000"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "kube-leading-zero",
+      "input": {
+        "op": "kube",
+        "value": "01.02.03"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "domain-risk-full",
+      "input": {
+        "op": "riskScore",
+        "today": "2026-01-01",
+        "finding": {
+          "deadline": "2024-01-01",
+          "usages": [
+            {},
+            {}
+          ],
+          "impact": {
+            "usageCount": 6
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "score": 75,
+          "inputs": {
+            "daysPastEndOfLife": 731,
+            "usageCount": 6,
+            "advisories": 0
+          },
+          "points": {
+            "endOfLife": 50,
+            "usage": 25,
+            "advisories": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "domain-risk-before",
+      "input": {
+        "op": "riskScore",
+        "today": "2026-01-01",
+        "finding": {
+          "deadline": "2027-01-01"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "score": 0,
+          "inputs": {
+            "daysPastEndOfLife": 0,
+            "usageCount": 0,
+            "advisories": 0
+          },
+          "points": {
+            "endOfLife": 0,
+            "usage": 0,
+            "advisories": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "domain-risk-invalid-deadline",
+      "input": {
+        "op": "riskScore",
+        "today": "2026-01-01",
+        "finding": {
+          "deadline": "not-date"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "score": 0,
+          "inputs": {
+            "daysPastEndOfLife": 0,
+            "usageCount": 0,
+            "advisories": 0
+          },
+          "points": {
+            "endOfLife": 0,
+            "usage": 0,
+            "advisories": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "domain-risk-rollover",
+      "input": {
+        "op": "riskScore",
+        "today": "2026-03-02",
+        "finding": {
+          "deadline": "2026-02-30"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "score": 0,
+          "inputs": {
+            "daysPastEndOfLife": 0,
+            "usageCount": 0,
+            "advisories": 0
+          },
+          "points": {
+            "endOfLife": 0,
+            "usage": 0,
+            "advisories": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "domain-risk-invalid-today",
+      "input": {
+        "op": "riskScore",
+        "today": "2026-13-01",
+        "finding": {}
+      },
+      "expected": {
+        "kind": "error",
+        "name": "Error",
+        "message": "\"2026-13-01\" is not a date (YYYY-MM-DD)."
+      }
+    },
+    {
+      "id": "domain-risk-invalid-today-format",
+      "input": {
+        "op": "riskScore",
+        "today": "2026-1-1",
+        "finding": {}
+      },
+      "expected": {
+        "kind": "error",
+        "name": "Error",
+        "message": "\"2026-1-1\" is not a date (YYYY-MM-DD)."
+      }
+    },
+    {
+      "id": "domain-risk-advisories",
+      "input": {
+        "op": "riskScore",
+        "today": "2026-01-01",
+        "finding": {
+          "deadline": "2026-01-01",
+          "usages": []
+        },
+        "advisories": 7.9
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "score": 25,
+          "inputs": {
+            "daysPastEndOfLife": 0,
+            "usageCount": 0,
+            "advisories": 7
+          },
+          "points": {
+            "endOfLife": 0,
+            "usage": 0,
+            "advisories": 25
+          }
+        }
+      }
+    },
+    {
+      "id": "domain-risk-advisories-negative",
+      "input": {
+        "op": "riskScore",
+        "today": "2026-01-01",
+        "finding": {},
+        "advisories": -3
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "score": 0,
+          "inputs": {
+            "daysPastEndOfLife": 0,
+            "usageCount": 0,
+            "advisories": 0
+          },
+          "points": {
+            "endOfLife": 0,
+            "usage": 0,
+            "advisories": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "domain-risk-usage-fallback",
+      "input": {
+        "op": "riskScore",
+        "today": "2026-01-01",
+        "finding": {
+          "impact": {},
+          "usages": [
+            {},
+            {},
+            {}
+          ]
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "score": 15,
+          "inputs": {
+            "daysPastEndOfLife": 0,
+            "usageCount": 3,
+            "advisories": 0
+          },
+          "points": {
+            "endOfLife": 0,
+            "usage": 15,
+            "advisories": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "domain-pulled-none",
+      "input": {
+        "op": "isPulledIn",
+        "binding": {}
+      },
+      "expected": {
+        "kind": "value",
+        "value": false
+      }
+    },
+    {
+      "id": "domain-pulled-yaml",
+      "input": {
+        "op": "isPulledIn",
+        "binding": {
+          "dependencyPath": [
+            ".github/workflows/ci.yml",
+            "./local.yml",
+            "$/x.yml"
+          ]
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": false
+      }
+    },
+    {
+      "id": "domain-pulled-yaml-bad",
+      "input": {
+        "op": "isPulledIn",
+        "binding": {
+          "dependencyPath": [
+            ".github/workflows/ci.yml",
+            "local.yml"
+          ]
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "domain-pulled-package",
+      "input": {
+        "op": "isPulledIn",
+        "binding": {
+          "dependencyPath": [
+            "package.json",
+            "a"
+          ]
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "domain-pulled-empty",
+      "input": {
+        "op": "isPulledIn",
+        "binding": {
+          "dependencyPath": []
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "agent-authors-default",
+      "input": {
+        "op": "parseAgentAuthors"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "chatgpt-codex-connector[bot]",
+          "claude[bot]",
+          "copilot",
+          "devin-ai-integration[bot]",
+          "google-labs-jules[bot]"
+        ]
+      }
+    },
+    {
+      "id": "agent-authors-blank",
+      "input": {
+        "op": "parseAgentAuthors",
+        "value": "  "
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "chatgpt-codex-connector[bot]",
+          "claude[bot]",
+          "copilot",
+          "devin-ai-integration[bot]",
+          "google-labs-jules[bot]"
+        ]
+      }
+    },
+    {
+      "id": "agent-authors-custom",
+      "input": {
+        "op": "parseAgentAuthors",
+        "value": "my-agent[bot], @someone, "
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "my-agent[bot]",
+          "someone"
+        ]
+      }
+    },
+    {
+      "id": "agent-authors-none",
+      "input": {
+        "op": "parseAgentAuthors",
+        "value": " None "
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "agent-matches",
+      "input": {
+        "op": "matchesAgent",
+        "authors": "my-agent[bot], @someone",
+        "login": "@Someone"
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "agent-matches-default",
+      "input": {
+        "op": "matchesAgent",
+        "login": "@Copilot"
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "agent-matches-none",
+      "input": {
+        "op": "matchesAgent",
+        "authors": "none",
+        "login": "Copilot"
+      },
+      "expected": {
+        "kind": "value",
+        "value": false
+      }
+    },
+    {
+      "id": "agent-matches-missing",
+      "input": {
+        "op": "matchesAgent"
+      },
+      "expected": {
+        "kind": "value",
+        "value": false
+      }
+    },
+    {
+      "id": "agent-section-empty",
+      "input": {
+        "op": "renderAgentSection",
+        "findings": []
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "agent-section",
+      "input": {
+        "op": "renderAgentSection",
+        "findings": [
+          {
+            "id": "x",
+            "ruleId": "r",
+            "detector": "d",
+            "title": "Deprecated package",
+            "summary": "s",
+            "severity": "medium",
+            "confidence": "exact",
+            "location": {
+              "path": "package.json",
+              "line": 3
+            },
+            "replacement": "left-pad@2",
+            "sources": [
+              {
+                "title": "npm deprecation",
+                "url": "https://example.com/notice"
+              }
+            ]
+          },
+          {
+            "id": "y",
+            "ruleId": "r",
+            "detector": "d",
+            "title": "Removed | API",
+            "summary": "s",
+            "severity": "low",
+            "confidence": "exact",
+            "location": {
+              "path": "src/app.ts"
+            },
+            "sources": []
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "## Stale choices this agent introduced",
+          "",
+          "| Location | Rule | Replacement | Evidence |",
+          "|---|---|---|---|",
+          "| `package.json:3` | Deprecated package | left-pad@2 | [npm deprecation](https://example.com/notice) |",
+          "| `src/app.ts` | Removed \\| API | — | — |",
+          "",
+          "Replace these and push again; Offing will re-check.",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "agent-section-escape",
+      "input": {
+        "op": "renderAgentSection",
+        "attribution": {
+          "signal": "bot-committer",
+          "login": "x"
+        },
+        "findings": [
+          {
+            "id": "x",
+            "ruleId": "r",
+            "detector": "d",
+            "title": "Back\\slash | pipe\nline",
+            "summary": "s",
+            "severity": "medium",
+            "confidence": "exact",
+            "location": {
+              "path": "a|b",
+              "line": 0
+            },
+            "replacement": "a\\b | c",
+            "sources": [
+              {
+                "title": "T|itle",
+                "url": "https://example.com"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "## Stale choices this agent introduced",
+          "",
+          "Agent attribution: bot-committer.",
+          "",
+          "| Location | Rule | Replacement | Evidence |",
+          "|---|---|---|---|",
+          "| `a\\|b:0` | Back\\\\slash \\| pipe line | a\\\\b \\| c | [T\\|itle](https://example.com) |",
+          "",
+          "Replace these and push again; Offing will re-check.",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "agent-section-many",
+      "input": {
+        "op": "renderAgentSection",
+        "findings": [
+          {
+            "id": "r0",
+            "ruleId": "r",
+            "detector": "d",
+            "title": "F0",
+            "summary": "s",
+            "severity": "low",
+            "confidence": "exact",
+            "location": {
+              "path": "p",
+              "line": 1
+            },
+            "sources": []
+          },
+          {
+            "id": "r1",
+            "ruleId": "r",
+            "detector": "d",
+            "title": "F1",
+            "summary": "s",
+            "severity": "low",
+            "confidence": "exact",
+            "location": {
+              "path": "p",
+              "line": 1
+            },
+            "sources": []
+          },
+          {
+            "id": "r2",
+            "ruleId": "r",
+            "detector": "d",
+            "title": "F2",
+            "summary": "s",
+            "severity": "low",
+            "confidence": "exact",
+            "location": {
+              "path": "p",
+              "line": 1
+            },
+            "sources": []
+          },
+          {
+            "id": "r3",
+            "ruleId": "r",
+            "detector": "d",
+            "title": "F3",
+            "summary": "s",
+            "severity": "low",
+            "confidence": "exact",
+            "location": {
+              "path": "p",
+              "line": 1
+            },
+            "sources": []
+          },
+          {
+            "id": "r4",
+            "ruleId": "r",
+            "detector": "d",
+            "title": "F4",
+            "summary": "s",
+            "severity": "low",
+            "confidence": "exact",
+            "location": {
+              "path": "p",
+              "line": 1
+            },
+            "sources": []
+          },
+          {
+            "id": "r5",
+            "ruleId": "r",
+            "detector": "d",
+            "title": "F5",
+            "summary": "s",
+            "severity": "low",
+            "confidence": "exact",
+            "location": {
+              "path": "p",
+              "line": 1
+            },
+            "sources": []
+          },
+          {
+            "id": "r6",
+            "ruleId": "r",
+            "detector": "d",
+            "title": "F6",
+            "summary": "s",
+            "severity": "low",
+            "confidence": "exact",
+            "location": {
+              "path": "p",
+              "line": 1
+            },
+            "sources": []
+          },
+          {
+            "id": "r7",
+            "ruleId": "r",
+            "detector": "d",
+            "title": "F7",
+            "summary": "s",
+            "severity": "low",
+            "confidence": "exact",
+            "location": {
+              "path": "p",
+              "line": 1
+            },
+            "sources": []
+          },
+          {
+            "id": "r8",
+            "ruleId": "r",
+            "detector": "d",
+            "title": "F8",
+            "summary": "s",
+            "severity": "low",
+            "confidence": "exact",
+            "location": {
+              "path": "p",
+              "line": 1
+            },
+            "sources": []
+          },
+          {
+            "id": "r9",
+            "ruleId": "r",
+            "detector": "d",
+            "title": "F9",
+            "summary": "s",
+            "severity": "low",
+            "confidence": "exact",
+            "location": {
+              "path": "p",
+              "line": 1
+            },
+            "sources": []
+          },
+          {
+            "id": "r10",
+            "ruleId": "r",
+            "detector": "d",
+            "title": "F10",
+            "summary": "s",
+            "severity": "low",
+            "confidence": "exact",
+            "location": {
+              "path": "p",
+              "line": 1
+            },
+            "sources": []
+          },
+          {
+            "id": "r11",
+            "ruleId": "r",
+            "detector": "d",
+            "title": "F11",
+            "summary": "s",
+            "severity": "low",
+            "confidence": "exact",
+            "location": {
+              "path": "p",
+              "line": 1
+            },
+            "sources": []
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "## Stale choices this agent introduced",
+          "",
+          "| Location | Rule | Replacement | Evidence |",
+          "|---|---|---|---|",
+          "| `p:1` | F0 | — | — |",
+          "| `p:1` | F1 | — | — |",
+          "| `p:1` | F2 | — | — |",
+          "| `p:1` | F3 | — | — |",
+          "| `p:1` | F4 | — | — |",
+          "| `p:1` | F5 | — | — |",
+          "| `p:1` | F6 | — | — |",
+          "| `p:1` | F7 | — | — |",
+          "| `p:1` | F8 | — | — |",
+          "| `p:1` | F9 | — | — |",
+          "",
+          "…and 2 more; the JSON report lists every finding.",
+          "",
+          "Replace these and push again; Offing will re-check.",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "instructions-constants",
+      "input": {
+        "op": "agentInstructions",
+        "call": "constants"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "sectionBegin": "<!-- offing:begin -->",
+          "sectionEnd": "<!-- offing:end -->",
+          "agentSection": "<!-- offing:begin -->\n<!-- This section is maintained by `offing init --agents`. Edit around it, not inside it. -->\n## Offing dependency check\n\nBefore you add a new package, runtime, or GitHub Action to this project, or pick one to replace another, check it with Ebb.\n\n- Run `npx @velella/ebb check <purl>` with a Package URL, for example `pkg:npm/request@2.88.2`, `pkg:pypi/nose@1.3.7`, or `pkg:github/actions/checkout@v4`. With Ebb's MCP server, call its `check` tool.\n- If it reports the package as affected, prefer the replacement it names and tell the user why, citing the evidence links it returns.\n- Give the version you intend to use. No data means Ebb has no rule for that package; it is not a claim that the package is safe.\n- Do not use this check for security vulnerability audits or for routine upgrades of dependencies the project already uses.\n<!-- offing:end -->"
+        }
+      }
+    },
+    {
+      "id": "instructions-created",
+      "input": {
+        "op": "agentInstructions",
+        "call": "withAgentSection"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "text": "<!-- offing:begin -->\n<!-- This section is maintained by `offing init --agents`. Edit around it, not inside it. -->\n## Offing dependency check\n\nBefore you add a new package, runtime, or GitHub Action to this project, or pick one to replace another, check it with Ebb.\n\n- Run `npx @velella/ebb check <purl>` with a Package URL, for example `pkg:npm/request@2.88.2`, `pkg:pypi/nose@1.3.7`, or `pkg:github/actions/checkout@v4`. With Ebb's MCP server, call its `check` tool.\n- If it reports the package as affected, prefer the replacement it names and tell the user why, citing the evidence links it returns.\n- Give the version you intend to use. No data means Ebb has no rule for that package; it is not a claim that the package is safe.\n- Do not use this check for security vulnerability audits or for routine upgrades of dependencies the project already uses.\n<!-- offing:end -->\n",
+          "change": "created"
+        }
+      }
+    },
+    {
+      "id": "instructions-empty",
+      "input": {
+        "op": "agentInstructions",
+        "call": "withAgentSection",
+        "existing": ""
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "text": "<!-- offing:begin -->\n<!-- This section is maintained by `offing init --agents`. Edit around it, not inside it. -->\n## Offing dependency check\n\nBefore you add a new package, runtime, or GitHub Action to this project, or pick one to replace another, check it with Ebb.\n\n- Run `npx @velella/ebb check <purl>` with a Package URL, for example `pkg:npm/request@2.88.2`, `pkg:pypi/nose@1.3.7`, or `pkg:github/actions/checkout@v4`. With Ebb's MCP server, call its `check` tool.\n- If it reports the package as affected, prefer the replacement it names and tell the user why, citing the evidence links it returns.\n- Give the version you intend to use. No data means Ebb has no rule for that package; it is not a claim that the package is safe.\n- Do not use this check for security vulnerability audits or for routine upgrades of dependencies the project already uses.\n<!-- offing:end -->\n",
+          "change": "created"
+        }
+      }
+    },
+    {
+      "id": "instructions-added",
+      "input": {
+        "op": "agentInstructions",
+        "call": "withAgentSection",
+        "existing": "# Project rules\n\nUse tabs.\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "text": "# Project rules\n\nUse tabs.\n\n<!-- offing:begin -->\n<!-- This section is maintained by `offing init --agents`. Edit around it, not inside it. -->\n## Offing dependency check\n\nBefore you add a new package, runtime, or GitHub Action to this project, or pick one to replace another, check it with Ebb.\n\n- Run `npx @velella/ebb check <purl>` with a Package URL, for example `pkg:npm/request@2.88.2`, `pkg:pypi/nose@1.3.7`, or `pkg:github/actions/checkout@v4`. With Ebb's MCP server, call its `check` tool.\n- If it reports the package as affected, prefer the replacement it names and tell the user why, citing the evidence links it returns.\n- Give the version you intend to use. No data means Ebb has no rule for that package; it is not a claim that the package is safe.\n- Do not use this check for security vulnerability audits or for routine upgrades of dependencies the project already uses.\n<!-- offing:end -->\n",
+          "change": "added"
+        }
+      }
+    },
+    {
+      "id": "instructions-added-no-newline",
+      "input": {
+        "op": "agentInstructions",
+        "call": "withAgentSection",
+        "existing": "# Rules\nNo newline at the end"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "text": "# Rules\nNo newline at the end\n\n<!-- offing:begin -->\n<!-- This section is maintained by `offing init --agents`. Edit around it, not inside it. -->\n## Offing dependency check\n\nBefore you add a new package, runtime, or GitHub Action to this project, or pick one to replace another, check it with Ebb.\n\n- Run `npx @velella/ebb check <purl>` with a Package URL, for example `pkg:npm/request@2.88.2`, `pkg:pypi/nose@1.3.7`, or `pkg:github/actions/checkout@v4`. With Ebb's MCP server, call its `check` tool.\n- If it reports the package as affected, prefer the replacement it names and tell the user why, citing the evidence links it returns.\n- Give the version you intend to use. No data means Ebb has no rule for that package; it is not a claim that the package is safe.\n- Do not use this check for security vulnerability audits or for routine upgrades of dependencies the project already uses.\n<!-- offing:end -->\n",
+          "change": "added"
+        }
+      }
+    },
+    {
+      "id": "instructions-unchanged",
+      "input": {
+        "op": "agentInstructions",
+        "call": "withAgentSection",
+        "existing": "# Rules\r\n\r\nText\r\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "text": "# Rules\r\n\r\nText\r\n\r\n<!-- offing:begin -->\r\n<!-- This section is maintained by `offing init --agents`. Edit around it, not inside it. -->\r\n## Offing dependency check\r\n\r\nBefore you add a new package, runtime, or GitHub Action to this project, or pick one to replace another, check it with Ebb.\r\n\r\n- Run `npx @velella/ebb check <purl>` with a Package URL, for example `pkg:npm/request@2.88.2`, `pkg:pypi/nose@1.3.7`, or `pkg:github/actions/checkout@v4`. With Ebb's MCP server, call its `check` tool.\r\n- If it reports the package as affected, prefer the replacement it names and tell the user why, citing the evidence links it returns.\r\n- Give the version you intend to use. No data means Ebb has no rule for that package; it is not a claim that the package is safe.\r\n- Do not use this check for security vulnerability audits or for routine upgrades of dependencies the project already uses.\r\n<!-- offing:end -->\r\n",
+          "change": "added"
+        }
+      }
+    },
+    {
+      "id": "instructions-crlf",
+      "input": {
+        "op": "agentInstructions",
+        "call": "updateSection",
+        "existing": "# Rules\r\n<!-- offing:begin -->\r\nold\r\n<!-- offing:end -->\r\nafter\r\n",
+        "block": "<!-- offing:begin -->\nnew\n<!-- offing:end -->",
+        "begin": "<!-- offing:begin -->",
+        "end": "<!-- offing:end -->"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "text": "# Rules\r\n<!-- offing:begin -->\r\nnew\r\n<!-- offing:end -->\r\nafter\r\n",
+          "change": "updated"
+        }
+      }
+    },
+    {
+      "id": "instructions-damaged-only-begin",
+      "input": {
+        "op": "agentInstructions",
+        "call": "withAgentSection",
+        "existing": "# Rules\n<!-- offing:begin -->\nhalf\n"
+      },
+      "expected": {
+        "kind": "error",
+        "name": "AgentFileError",
+        "message": "The file has 1 \"<!-- offing:begin -->\" and 0 \"<!-- offing:end -->\" markers; there must be exactly one of each. Fix them by hand and run the command again. Nothing was changed.",
+        "code": "invalid-agent-file"
+      }
+    },
+    {
+      "id": "instructions-damaged-end-first",
+      "input": {
+        "op": "agentInstructions",
+        "call": "withAgentSection",
+        "existing": "<!-- offing:end -->\n<!-- offing:begin -->\n"
+      },
+      "expected": {
+        "kind": "error",
+        "name": "AgentFileError",
+        "message": "The \"<!-- offing:end -->\" marker comes before \"<!-- offing:begin -->\". Fix them by hand and run the command again. Nothing was changed.",
+        "code": "invalid-agent-file"
+      }
+    },
+    {
+      "id": "instructions-update-remove",
+      "input": {
+        "op": "agentInstructions",
+        "call": "updateSection",
+        "existing": "a\nBEGIN\nold\nEND\nb\n",
+        "block": "",
+        "begin": "BEGIN",
+        "end": "END"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "text": "a\n\nb\n",
+          "change": "updated"
+        }
+      }
+    },
+    {
+      "id": "instructions-diff",
+      "input": {
+        "op": "agentInstructions",
+        "call": "renderDiff",
+        "file": "AGENTS.md",
+        "before": "Top\n<!-- offing:begin -->\nold\n<!-- offing:end -->\nBottom\n",
+        "after": "Top\n<!-- offing:begin -->\nnew1\nnew2\n<!-- offing:end -->\nBottom\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "--- a/AGENTS.md\n+++ b/AGENTS.md\n@@ -1,5 +1,6 @@\n Top\n <!-- offing:begin -->\n-old\n+new1\n+new2\n <!-- offing:end -->\n Bottom"
+      }
+    },
+    {
+      "id": "instructions-diff-context",
+      "input": {
+        "op": "agentInstructions",
+        "call": "renderDiff",
+        "file": "f",
+        "before": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n",
+        "after": "1\n2\n3\n4\n5\nx\n7\n8\n9\n10\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "--- a/f\n+++ b/f\n@@ -4,5 +4,5 @@\n 4\n 5\n-6\n+x\n 7\n 8"
+      }
+    },
+    {
+      "id": "errors-tables",
+      "input": {
+        "op": "errorTables"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "exitCodes": {
+            "policy": 1,
+            "usage": 2,
+            "data": 3,
+            "parse": 4,
+            "internal": 5
+          },
+          "errorCodes": {
+            "policy-failed": "policy",
+            "invalid-argument": "usage",
+            "invalid-config": "usage",
+            "invalid-data-version": "usage",
+            "unknown-command": "usage",
+            "scaffold-failed": "usage",
+            "finding-not-found": "data",
+            "finding-not-observed": "data",
+            "data-unavailable": "data",
+            "data-update-failed": "data",
+            "package-file-not-found": "data",
+            "invalid-purl": "parse",
+            "invalid-version": "parse",
+            "invalid-date": "parse",
+            "invalid-agent-file": "parse",
+            "invalid-sbom": "parse",
+            "invalid-input": "parse",
+            "scan-memory-exceeded": "internal",
+            "internal": "internal"
+          },
+          "defaultReasons": {
+            "policy": "policy-failed",
+            "usage": "invalid-argument",
+            "data": "data-unavailable",
+            "parse": "invalid-input",
+            "internal": "internal"
+          },
+          "kinds": [
+            [
+              "policy-failed",
+              "policy"
+            ],
+            [
+              "invalid-argument",
+              "usage"
+            ],
+            [
+              "invalid-config",
+              "usage"
+            ],
+            [
+              "invalid-data-version",
+              "usage"
+            ],
+            [
+              "unknown-command",
+              "usage"
+            ],
+            [
+              "scaffold-failed",
+              "usage"
+            ],
+            [
+              "finding-not-found",
+              "data"
+            ],
+            [
+              "finding-not-observed",
+              "data"
+            ],
+            [
+              "data-unavailable",
+              "data"
+            ],
+            [
+              "data-update-failed",
+              "data"
+            ],
+            [
+              "package-file-not-found",
+              "data"
+            ],
+            [
+              "invalid-purl",
+              "parse"
+            ],
+            [
+              "invalid-version",
+              "parse"
+            ],
+            [
+              "invalid-date",
+              "parse"
+            ],
+            [
+              "invalid-agent-file",
+              "parse"
+            ],
+            [
+              "invalid-sbom",
+              "parse"
+            ],
+            [
+              "invalid-input",
+              "parse"
+            ],
+            [
+              "scan-memory-exceeded",
+              "internal"
+            ],
+            [
+              "internal",
+              "internal"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "errors-config",
+      "input": {
+        "op": "offingError",
+        "kind": "config",
+        "message": "bad"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "code": "invalid-config",
+          "kind": "usage"
+        }
+      }
+    },
+    {
+      "id": "errors-offing",
+      "input": {
+        "op": "offingError",
+        "kind": "offing",
+        "code": "finding-not-observed",
+        "message": "no such finding"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "code": "finding-not-observed",
+          "kind": "data"
+        }
+      }
+    },
+    {
+      "id": "errors-purl",
+      "input": {
+        "op": "offingError",
+        "kind": "purl"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "code": "invalid-purl",
+          "kind": "parse"
+        }
+      }
+    },
+    {
+      "id": "errors-datapin-malformed",
+      "input": {
+        "op": "offingError",
+        "kind": "dataPin",
+        "malformed": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "code": "invalid-data-version",
+          "kind": "usage"
+        }
+      }
+    },
+    {
+      "id": "errors-datapin-missing",
+      "input": {
+        "op": "offingError",
+        "kind": "dataPin",
+        "malformed": false
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "code": "data-unavailable",
+          "kind": "data"
+        }
+      }
+    },
+    {
+      "id": "errors-ebb-offline",
+      "input": {
+        "op": "offingError",
+        "kind": "ebb",
+        "code": "offline"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "code": "data-update-failed",
+          "kind": "data"
+        }
+      }
+    },
+    {
+      "id": "errors-ebb-rule",
+      "input": {
+        "op": "offingError",
+        "kind": "ebb",
+        "code": "rule-not-found"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "code": "data-unavailable",
+          "kind": "data"
+        }
+      }
+    },
+    {
+      "id": "errors-ebb-rate",
+      "input": {
+        "op": "offingError",
+        "kind": "ebb",
+        "code": "rate-limited"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "code": "data-update-failed",
+          "kind": "data"
+        }
+      }
+    },
+    {
+      "id": "errors-ebb-cache",
+      "input": {
+        "op": "offingError",
+        "kind": "ebb",
+        "code": "cache-read-only"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "code": "data-update-failed",
+          "kind": "data"
+        }
+      }
+    },
+    {
+      "id": "errors-plain",
+      "input": {
+        "op": "offingError",
+        "kind": "plain"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "code": "internal",
+          "kind": "internal"
+        }
+      }
+    },
+    {
+      "id": "errors-string",
+      "input": {
+        "op": "offingError",
+        "kind": "string"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "code": "internal",
+          "kind": "internal"
+        }
+      }
+    },
+    {
+      "id": "action-key-undefined",
+      "input": {
+        "op": "configAction",
+        "value": {
+          "__undefined": true
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {}
+      }
+    },
+    {
+      "id": "action-key-valid",
+      "input": {
+        "op": "configAction",
+        "value": {
+          "show-all": true,
+          "fail-within": 0,
+          "fix-pr-labels": [
+            "a",
+            "b"
+          ],
+          "on-expired": "fail"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "action": {
+            "show-all": "true",
+            "fail-within": "0",
+            "fix-pr-labels": "a,b",
+            "on-expired": "fail"
+          }
+        }
+      }
+    },
+    {
+      "id": "action-key-shape",
+      "input": {
+        "op": "configAction",
+        "value": []
+      },
+      "expected": {
+        "kind": "error",
+        "name": "Error",
+        "message": "expected an object."
+      }
+    },
+    {
+      "id": "action-key-unknown",
+      "input": {
+        "op": "configAction",
+        "value": {
+          "fix-pr": true
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "Error",
+        "message": "unknown setting \"fix-pr\"."
+      }
+    },
+    {
+      "id": "action-key-bad-bool",
+      "input": {
+        "op": "configAction",
+        "value": {
+          "show-all": "true"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "Error",
+        "message": "\"show-all\" needs true or false."
+      }
+    },
+    {
+      "id": "action-key-bad-count",
+      "input": {
+        "op": "configAction",
+        "value": {
+          "fail-within": -1
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "Error",
+        "message": "\"fail-within\" needs a whole number."
+      }
+    },
+    {
+      "id": "action-key-bad-enum",
+      "input": {
+        "op": "configAction",
+        "value": {
+          "on-expired": "never"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "Error",
+        "message": "\"on-expired\" needs one of resurface, fail."
+      }
+    },
+    {
+      "id": "action-key-bad-list",
+      "input": {
+        "op": "configAction",
+        "value": {
+          "agent-authors": [
+            1
+          ]
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "Error",
+        "message": "\"agent-authors\" needs text or a list of text."
+      }
+    },
+    {
+      "id": "autopilot-direct-default",
+      "input": {
+        "op": "autopilotConfig",
+        "value": {}
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "driver": "replay",
+          "budget": {
+            "run": {
+              "wallTimeMs": 300000,
+              "turns": 3,
+              "tokens": 30000,
+              "costCents": 100
+            },
+            "turn": {
+              "wallTimeMs": 120000,
+              "turns": 1,
+              "tokens": 10000,
+              "costCents": 50
+            }
+          },
+          "deniedPaths": [],
+          "tests": [],
+          "secretEnv": []
+        }
+      }
+    },
+    {
+      "id": "autopilot-direct-null",
+      "input": {
+        "op": "autopilotConfig",
+        "value": null
+      },
+      "expected": {
+        "kind": "error",
+        "name": "Error",
+        "message": "Invalid autopilot configuration at autopilot."
+      }
+    },
+    {
+      "id": "autopilot-direct-budget-empty",
+      "input": {
+        "op": "autopilotConfig",
+        "value": {
+          "budget": {}
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "driver": "replay",
+          "budget": {
+            "run": {
+              "wallTimeMs": 300000,
+              "turns": 3,
+              "tokens": 30000,
+              "costCents": 100
+            },
+            "turn": {
+              "wallTimeMs": 120000,
+              "turns": 1,
+              "tokens": 10000,
+              "costCents": 50
+            }
+          },
+          "deniedPaths": [],
+          "tests": [],
+          "secretEnv": []
+        }
+      }
+    },
+    {
+      "id": "autopilot-direct-overrides",
+      "input": {
+        "op": "autopilotConfig",
+        "value": {
+          "driver": "claude",
+          "budget": {
+            "run": {
+              "wallTimeMs": 10,
+              "turns": 8,
+              "costCents": 0
+            },
+            "turn": {
+              "tokens": 900,
+              "costCents": 0
+            }
+          },
+          "allowedPaths": [
+            "a/b"
+          ],
+          "deniedPaths": [
+            "private.txt"
+          ],
+          "tests": [
+            [
+              "node",
+              "--test",
+              "x"
+            ]
+          ],
+          "testRuntime": "container",
+          "secretEnv": [
+            "MY_SECRET"
+          ]
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "driver": "claude",
+          "budget": {
+            "run": {
+              "wallTimeMs": 10,
+              "turns": 8,
+              "tokens": 30000,
+              "costCents": 0
+            },
+            "turn": {
+              "wallTimeMs": 120000,
+              "turns": 1,
+              "tokens": 900,
+              "costCents": 0
+            }
+          },
+          "allowedPaths": [
+            "a/b"
+          ],
+          "deniedPaths": [
+            "private.txt"
+          ],
+          "tests": [
+            [
+              "node",
+              "--test",
+              "x"
+            ]
+          ],
+          "testRuntime": "container",
+          "secretEnv": [
+            "MY_SECRET"
+          ]
+        }
+      }
+    },
+    {
+      "id": "scope-defaults",
+      "input": {
+        "op": "autopilotScope",
+        "config": {
+          "deniedPaths": [
+            "src/EXCLUDED.js"
+          ]
+        },
+        "packets": [
+          {
+            "affectedFiles": [
+              "src/file.js",
+              "src/excluded.js",
+              ".git/config",
+              ".git~1/config",
+              ".Github/Workflows/ci.yaml",
+              ".github/workflows",
+              "nested/.ENV.ci",
+              "nested/.env/subpath",
+              "path/id_ed25519",
+              "certificate.pem",
+              "nested/Package-Lock.JSON",
+              ".Offing.json",
+              "packages/go.sum",
+              "demo/../inside",
+              "src/file.js.",
+              "/tmp/example",
+              "unsafe\\path",
+              "dir/.. /bad",
+              "file\nname"
+            ]
+          }
+        ],
+        "testFiles": [
+          "tests/file.test.js"
+        ],
+        "paths": [
+          "src/file.js",
+          "tests/file.test.js",
+          "src/excluded.js",
+          "src/other.js",
+          "tests/other.test.js",
+          ".github/workflows/ci.yml",
+          "src/file.js."
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "paths": [
+            [
+              "src/file.js",
+              true
+            ],
+            [
+              "tests/file.test.js",
+              true
+            ],
+            [
+              "src/excluded.js",
+              false
+            ],
+            [
+              "src/other.js",
+              false
+            ],
+            [
+              "tests/other.test.js",
+              false
+            ],
+            [
+              ".github/workflows/ci.yml",
+              false
+            ],
+            [
+              "src/file.js.",
+              false
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "scope-empty-allowed",
+      "input": {
+        "op": "autopilotScope",
+        "config": {
+          "allowedPaths": [],
+          "deniedPaths": []
+        },
+        "packets": [
+          {
+            "affectedFiles": [
+              "src/file.js"
+            ]
+          }
+        ],
+        "testFiles": [],
+        "paths": [
+          "src/file.js"
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "paths": [
+            [
+              "src/file.js",
+              false
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "scope-patches",
+      "input": {
+        "op": "autopilotScope",
+        "config": {
+          "allowedPaths": [
+            "src/a.js",
+            "src/b.js"
+          ],
+          "deniedPaths": []
+        },
+        "packets": [],
+        "testFiles": [],
+        "paths": [],
+        "patches": [
+          {
+            "path": "src/a.js",
+            "diff": "hello"
+          },
+          {
+            "path": "src/b.js",
+            "diff": "secret"
+          }
+        ],
+        "secrets": [
+          "secret"
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "paths": [],
+          "patches": false
+        }
+      }
+    },
+    {
+      "id": "secrets-child-env",
+      "input": {
+        "op": "secrets",
+        "call": "childEnvironments",
+        "source": {
+          "PATH": "/test/bin",
+          "TZ": "UTC",
+          "LANG": "C",
+          "LC_ALL": "private-locale",
+          "GITHUB_TOKEN": "other-provider",
+          "ANTHROPIC_API_KEY": "agent-only",
+          "OPENAI_API_KEY": "different-key",
+          "PRIVATE_ENV": "value-from-parent-env",
+          "EMPTY_SECRET": "",
+          "UNSPECIFIED": null
+        },
+        "driver": "claude",
+        "secretEnv": [
+          "private_env",
+          "LC_ALL",
+          "EMPTY_SECRET"
+        ],
+        "probes": [
+          "value-from-parent-env agent-only other-provider ordinary"
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "agent": {
+            "PATH": "/test/bin",
+            "TZ": "UTC",
+            "LANG": "C",
+            "ANTHROPIC_API_KEY": "agent-only"
+          },
+          "tests": {
+            "PATH": "/test/bin",
+            "TZ": "UTC",
+            "LANG": "C"
+          },
+          "containsSecret": [
+            true
+          ],
+          "redact": [
+            "[REDACTED] [REDACTED] other-provider ordinary"
+          ]
+        }
+      }
+    },
+    {
+      "id": "secrets-child-replay",
+      "input": {
+        "op": "secrets",
+        "call": "childEnvironments",
+        "source": {
+          "PATH": "/test/bin",
+          "TZ": "UTC",
+          "LANG": "C",
+          "LC_ALL": "private-locale"
+        },
+        "driver": "replay",
+        "secretEnv": [],
+        "probes": [
+          "ordinary"
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "agent": {
+            "PATH": "/test/bin",
+            "TZ": "UTC",
+            "LANG": "C",
+            "LC_ALL": "private-locale"
+          },
+          "tests": {
+            "PATH": "/test/bin",
+            "TZ": "UTC",
+            "LANG": "C",
+            "LC_ALL": "private-locale"
+          },
+          "containsSecret": [
+            false
+          ],
+          "redact": [
+            "ordinary"
+          ]
+        }
+      }
+    },
+    {
+      "id": "secrets-child-overlap",
+      "input": {
+        "op": "secrets",
+        "call": "childEnvironments",
+        "source": {
+          "SECRET_A": "abc",
+          "SECRET_B": "bcdef"
+        },
+        "driver": "codex",
+        "secretEnv": [
+          "SECRET_A",
+          "SECRET_B"
+        ],
+        "probes": [
+          "prefix abcdef suffix"
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "agent": {},
+          "tests": {},
+          "containsSecret": [
+            true
+          ],
+          "redact": [
+            "prefix [REDACTED] suffix"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pull-window-inside",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "09:00",
+          "end": "17:00",
+          "timezone": "Europe/Berlin"
+        },
+        "now": "2026-12-21T08:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-outside",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "09:00",
+          "end": "17:00",
+          "timezone": "Europe/Berlin"
+        },
+        "now": "2026-12-21T16:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 17:00 Europe/Berlin, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-default-zone",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "tue"
+          ],
+          "start": "09:00",
+          "end": "17:00"
+        },
+        "now": "2026-12-21T10:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 10:00 UTC, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-undefined",
+      "input": {
+        "op": "pullWindow",
+        "now": "2026-12-21T10:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-utc-case",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "09:00",
+          "end": "17:00",
+          "timezone": "utc"
+        },
+        "now": "2026-12-21T09:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-opening-fork",
+      "input": {
+        "op": "pullOpening",
+        "limits": {
+          "maxOpen": 1
+        },
+        "repository": "o/r",
+        "now": "2026-12-21T10:00:00Z",
+        "responses": {
+          "/repos/o/r/pulls?state=open&per_page=100&page=1": [
+            {
+              "number": 2,
+              "head": {
+                "ref": "offing/fixes",
+                "repo": {
+                  "full_name": "fork/r"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "result": null,
+          "requests": [
+            "/repos/o/r/pulls?state=open&per_page=100&page=1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pull-opening-cap",
+      "input": {
+        "op": "pullOpening",
+        "limits": {
+          "maxOpen": 1
+        },
+        "repository": "o/r",
+        "now": "2026-12-21T10:00:00Z",
+        "responses": {
+          "/repos/o/r/pulls?state=open&per_page=100&page=1": [
+            {
+              "number": 1,
+              "head": {
+                "ref": "offing/other",
+                "repo": {
+                  "full_name": "o/r"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "result": "1 Offing pull requests are open and pullRequests.maxOpen is 1.",
+          "requests": [
+            "/repos/o/r/pulls?state=open&per_page=100&page=1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pull-opening-window",
+      "input": {
+        "op": "pullOpening",
+        "limits": {
+          "window": {
+            "days": [
+              "tue"
+            ]
+          }
+        },
+        "repository": "o/r",
+        "now": "2026-12-21T10:00:00Z",
+        "responses": {}
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "result": "it is mon 10:00 UTC, outside pullRequests.window.",
+          "requests": []
+        }
+      }
+    },
+    {
+      "id": "pull-opening-bad-list",
+      "input": {
+        "op": "pullOpening",
+        "limits": {
+          "maxOpen": 1
+        },
+        "repository": "o/r",
+        "now": "2026-12-21T10:00:00Z",
+        "responses": {
+          "/repos/o/r/pulls?state=open&per_page=100&page=1": {}
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "Error",
+        "message": "GitHub did not list the open pull requests."
+      }
+    },
+    {
+      "id": "pull-parse-valid",
+      "input": {
+        "op": "parsePullRequests",
+        "value": {
+          "window": {
+            "days": [
+              "mon"
+            ],
+            "start": "09:00",
+            "end": "24:00",
+            "timezone": "UTC"
+          },
+          "maxOpen": 2,
+          "groupBy": "all"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "window": {
+            "days": [
+              "mon"
+            ],
+            "start": "09:00",
+            "end": "24:00",
+            "timezone": "UTC"
+          },
+          "maxOpen": 2,
+          "groupBy": "all"
+        }
+      }
+    },
+    {
+      "id": "pull-parse-empty",
+      "input": {
+        "op": "parsePullRequests",
+        "value": {}
+      },
+      "expected": {
+        "kind": "value",
+        "value": {}
+      }
+    },
+    {
+      "id": "pull-parse-shape",
+      "input": {
+        "op": "parsePullRequests",
+        "value": []
+      },
+      "expected": {
+        "kind": "error",
+        "name": "Error",
+        "message": "Invalid pullRequests in x: expected an object."
+      }
+    },
+    {
+      "id": "pull-parse-unknown",
+      "input": {
+        "op": "parsePullRequests",
+        "value": {
+          "max": 1
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "Error",
+        "message": "Invalid pullRequests.max in x: expected only window, maxOpen, groupBy."
+      }
+    },
+    {
+      "id": "pull-parse-window-unknown",
+      "input": {
+        "op": "parsePullRequests",
+        "value": {
+          "window": {
+            "start": "09:00",
+            "extra": 1
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "Error",
+        "message": "Invalid window.extra in x: expected only days, start, end, timezone."
+      }
+    },
+    {
+      "id": "pull-parse-days",
+      "input": {
+        "op": "parsePullRequests",
+        "value": {
+          "window": {
+            "days": [
+              "mon",
+              "fun"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "Error",
+        "message": "Invalid window.days in x: expected a list of mon, tue, wed, thu, fri, sat, sun."
+      }
+    },
+    {
+      "id": "pull-parse-start",
+      "input": {
+        "op": "parsePullRequests",
+        "value": {
+          "window": {
+            "start": "9:00"
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "Error",
+        "message": "Invalid window.start in x: expected a 24-hour HH:MM time."
+      }
+    },
+    {
+      "id": "pull-parse-end",
+      "input": {
+        "op": "parsePullRequests",
+        "value": {
+          "window": {
+            "end": "25:00"
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "Error",
+        "message": "Invalid window.end in x: expected a 24-hour HH:MM time."
+      }
+    },
+    {
+      "id": "pull-parse-order",
+      "input": {
+        "op": "parsePullRequests",
+        "value": {
+          "window": {
+            "start": "17:00",
+            "end": "09:00"
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "Error",
+        "message": "Invalid window.end in x: expected a time after window.start."
+      }
+    },
+    {
+      "id": "pull-parse-zone",
+      "input": {
+        "op": "parsePullRequests",
+        "value": {
+          "window": {
+            "timezone": "Mars/Base"
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "Error",
+        "message": "Invalid window.timezone in x: expected an IANA time zone such as Europe/Berlin."
+      }
+    },
+    {
+      "id": "pull-parse-zone-fixed",
+      "input": {
+        "op": "parsePullRequests",
+        "value": {
+          "window": {
+            "timezone": "+05:30"
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "window": {
+            "timezone": "+05:30"
+          }
+        }
+      }
+    },
+    {
+      "id": "pull-parse-max",
+      "input": {
+        "op": "parsePullRequests",
+        "value": {
+          "maxOpen": 0
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "Error",
+        "message": "Invalid maxOpen in x: expected a whole number of at least 1."
+      }
+    },
+    {
+      "id": "pull-parse-max-fraction",
+      "input": {
+        "op": "parsePullRequests",
+        "value": {
+          "maxOpen": 1.5
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "Error",
+        "message": "Invalid maxOpen in x: expected a whole number of at least 1."
+      }
+    },
+    {
+      "id": "pull-parse-group",
+      "input": {
+        "op": "parsePullRequests",
+        "value": {
+          "groupBy": "file"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "Error",
+        "message": "Invalid groupBy in x: expected all or ecosystem."
+      }
+    },
+    {
+      "id": "i18n-t-en",
+      "input": {
+        "op": "i18n",
+        "call": "t",
+        "lang": "en",
+        "message": "Offing scan",
+        "values": {}
+      },
+      "expected": {
+        "kind": "value",
+        "value": "Offing scan"
+      }
+    },
+    {
+      "id": "i18n-t-es",
+      "input": {
+        "op": "i18n",
+        "call": "t",
+        "lang": "es",
+        "message": "Offing scan"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "Escaneo de Offing"
+      }
+    },
+    {
+      "id": "i18n-t-fallback",
+      "input": {
+        "op": "i18n",
+        "call": "t",
+        "lang": "fr",
+        "message": "Offing scan"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "Offing scan"
+      }
+    },
+    {
+      "id": "i18n-t-missing-key",
+      "input": {
+        "op": "i18n",
+        "call": "t",
+        "lang": "ja",
+        "message": "not a known message"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "not a known message"
+      }
+    },
+    {
+      "id": "i18n-t-placeholder",
+      "input": {
+        "op": "i18n",
+        "call": "t",
+        "lang": "de",
+        "message": "Hello {name} and {other}",
+        "values": {
+          "name": "Ana",
+          "other": 3
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": "Hello Ana and 3"
+      }
+    },
+    {
+      "id": "i18n-t-placeholder-missing",
+      "input": {
+        "op": "i18n",
+        "call": "t",
+        "lang": "en",
+        "message": "Hello {name} and {other}",
+        "values": {
+          "name": "Ana",
+          "other": null
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": "Hello Ana and {other}"
+      }
+    },
+    {
+      "id": "i18n-t-translated-placeholder",
+      "input": {
+        "op": "i18n",
+        "call": "t",
+        "lang": "fa",
+        "message": "Offing scan"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "اسکن Offing"
+      }
+    },
+    {
+      "id": "i18n-env",
+      "input": {
+        "op": "i18n",
+        "call": "environmentLanguage",
+        "env": {
+          "LC_ALL": "ja_JP.UTF-8",
+          "LANG": "es_ES"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": "ja"
+      }
+    },
+    {
+      "id": "i18n-env-lang",
+      "input": {
+        "op": "i18n",
+        "call": "environmentLanguage",
+        "env": {
+          "LANG": "pt_BR.UTF-8"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": "pt"
+      }
+    },
+    {
+      "id": "i18n-env-unknown",
+      "input": {
+        "op": "i18n",
+        "call": "environmentLanguage",
+        "env": {
+          "LANG": "de_DE"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": "en"
+      }
+    },
+    {
+      "id": "i18n-env-empty",
+      "input": {
+        "op": "i18n",
+        "call": "environmentLanguage",
+        "env": {}
+      },
+      "expected": {
+        "kind": "value",
+        "value": "en"
+      }
+    },
+    {
+      "id": "i18n-flag",
+      "input": {
+        "op": "i18n",
+        "call": "takeLanguageFlag",
+        "args": [
+          "scan",
+          "--lang",
+          "zh",
+          "."
+        ],
+        "limit": 4
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "args": [
+            "scan",
+            "."
+          ],
+          "flag": "zh"
+        }
+      }
+    },
+    {
+      "id": "i18n-flag-inline",
+      "input": {
+        "op": "i18n",
+        "call": "takeLanguageFlag",
+        "args": [
+          "scan",
+          "--lang=es",
+          "."
+        ],
+        "limit": 4
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "args": [
+            "scan",
+            "."
+          ],
+          "flag": "es"
+        }
+      }
+    },
+    {
+      "id": "i18n-flag-missing-value",
+      "input": {
+        "op": "i18n",
+        "call": "takeLanguageFlag",
+        "args": [
+          "scan",
+          "--lang"
+        ],
+        "limit": 2
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "args": [
+            "scan"
+          ],
+          "flag": ""
+        }
+      }
+    },
+    {
+      "id": "i18n-flag-outside-limit",
+      "input": {
+        "op": "i18n",
+        "call": "takeLanguageFlag",
+        "args": [
+          "guard",
+          "npm",
+          "--lang",
+          "x"
+        ],
+        "limit": 1
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "args": [
+            "guard",
+            "npm",
+            "--lang",
+            "x"
+          ]
+        }
+      }
+    },
+    {
+      "id": "i18n-translatable",
+      "input": {
+        "op": "i18n",
+        "call": "isTranslatable",
+        "args": [
+          "scan",
+          "--json"
+        ],
+        "known": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": false
+      }
+    },
+    {
+      "id": "i18n-translatable-format",
+      "input": {
+        "op": "i18n",
+        "call": "isTranslatable",
+        "args": [
+          "scan",
+          "--format",
+          "markdown"
+        ],
+        "known": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": false
+      }
+    },
+    {
+      "id": "i18n-translatable-text",
+      "input": {
+        "op": "i18n",
+        "call": "isTranslatable",
+        "args": [
+          "scan",
+          "--format",
+          "text"
+        ],
+        "known": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "i18n-translatable-command",
+      "input": {
+        "op": "i18n",
+        "call": "isTranslatable",
+        "args": [
+          "scan"
+        ],
+        "known": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "i18n-translatable-helper",
+      "input": {
+        "op": "i18n",
+        "call": "isTranslatable",
+        "args": [
+          "drivers",
+          "list"
+        ],
+        "known": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": false
+      }
+    },
+    {
+      "id": "i18n-translatable-help",
+      "input": {
+        "op": "i18n",
+        "call": "isTranslatable",
+        "args": [
+          "drivers",
+          "--help"
+        ],
+        "known": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "i18n-translatable-unknown",
+      "input": {
+        "op": "i18n",
+        "call": "isTranslatable",
+        "args": [
+          "scan"
+        ],
+        "known": false
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "i18n-languages",
+      "input": {
+        "op": "i18n",
+        "call": "languages"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "en",
+          "zh",
+          "ja",
+          "es",
+          "pt",
+          "fa"
+        ]
+      }
+    },
+    {
+      "id": "i18n-digest",
+      "input": {
+        "op": "catalogDigest"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "zh": {
+            "count": 417,
+            "digest": "18c68e98aa710e1785fafeb7130015f7b694cef175c1ad5254be9bb72d1a77a4"
+          },
+          "ja": {
+            "count": 417,
+            "digest": "f4264a09bcc61f50702e46a05d0e502c1ff723914cebc66d94ce43f5bb668622"
+          },
+          "es": {
+            "count": 417,
+            "digest": "6ed9331f02fef1532b7c3993d664bd45250981ba420bf27d7f49db14c4bfccae"
+          },
+          "pt": {
+            "count": 417,
+            "digest": "14f4501889735f11443443c1d3f5dd27e0fa92663bdfad1536e63a2cf43ad735"
+          },
+          "fa": {
+            "count": 417,
+            "digest": "6dbc3083408877bb48fb29ba282901902c567553590289057f852a658fb4f715"
+          }
+        }
+      }
+    },
+    {
+      "id": "why-red-artifact",
+      "input": {
+        "op": "whyRed",
+        "call": "redCauses",
+        "files": [
+          {
+            "file": "failed.log",
+            "contents": "build\n2026-12-28T00:00:00Z ##[error]This request has been automatically failed because it uses a deprecated version of `actions/upload-artifact: v3`.\n2026-12-28T00:00:00Z ##[error]This request has been automatically failed because it uses a deprecated version of `actions/upload-artifact: v3`.\n"
+          }
+        ],
+        "findings": [
+          {
+            "id": "a",
+            "ruleId": "github-actions.upload-artifact.retired",
+            "detector": "d",
+            "title": "t",
+            "summary": "s",
+            "severity": "high",
+            "confidence": "exact",
+            "location": {
+              "path": ".github/workflows/ci.yml",
+              "line": 14
+            },
+            "sources": []
+          },
+          {
+            "id": "b",
+            "ruleId": "github-actions.upload-artifact.node20",
+            "detector": "d",
+            "title": "t",
+            "summary": "s",
+            "severity": "high",
+            "confidence": "exact",
+            "location": {
+              "path": ".github/workflows/ci.yml",
+              "line": 20
+            },
+            "sources": []
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "subject": "actions/upload-artifact v3",
+            "evidence": {
+              "file": "failed.log",
+              "position": "line 2",
+              "text": "2026-12-28T00:00:00Z This request has been automatically failed because it uses a deprecated version of `actions/upload-artifact: v3`."
+            },
+            "declaredAt": [
+              ".github/workflows/ci.yml:14"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "why-red-subjects",
+      "input": {
+        "op": "whyRed",
+        "call": "redCauses",
+        "files": [
+          {
+            "file": "failed.log",
+            "contents": "##[error]The `set-env` command is disabled. Please upgrade to using Environment Files.\n##[error]This is a scheduled Ubuntu 20.04 brownout. Ubuntu 20.04 LTS runner will be removed on 2025-04-15.\n##[error]The configuration 'macos-12-us-default' is not supported"
+          }
+        ],
+        "findings": [
+          {
+            "id": "a",
+            "ruleId": "github-actions.runner.ubuntu-20-04",
+            "detector": "d",
+            "title": "t",
+            "summary": "s",
+            "severity": "high",
+            "confidence": "exact",
+            "location": {
+              "path": ".github/workflows/ci.yml",
+              "line": 3
+            },
+            "sources": []
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "subject": "the set-env workflow command",
+            "evidence": {
+              "file": "failed.log",
+              "position": "line 1",
+              "text": "The `set-env` command is disabled. Please upgrade to using Environment Files."
+            },
+            "declaredAt": []
+          },
+          {
+            "subject": "the Ubuntu 20.04 runner",
+            "evidence": {
+              "file": "failed.log",
+              "position": "line 2",
+              "text": "This is a scheduled Ubuntu 20.04 brownout. Ubuntu 20.04 LTS runner will be removed on 2025-04-15."
+            },
+            "declaredAt": [
+              ".github/workflows/ci.yml:3"
+            ]
+          },
+          {
+            "subject": "the macos-12 runner",
+            "evidence": {
+              "file": "failed.log",
+              "position": "line 3",
+              "text": "The configuration 'macos-12-us-default' is not supported"
+            },
+            "declaredAt": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "why-red-warnings",
+      "input": {
+        "op": "whyRed",
+        "call": "redCauses",
+        "files": [
+          {
+            "file": "failed.log",
+            "contents": "##[warning]The `set-env` command is disabled\n\u001b[36;1mecho \"##[error]The `set-env` command is disabled\"\u001b[0m\nThe `set-env` command is disabled\n##[error]Process completed with exit code 1."
+          }
+        ],
+        "findings": []
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "why-red-annotations",
+      "input": {
+        "op": "whyRed",
+        "call": "redCauses",
+        "files": [
+          {
+            "file": "ann.json",
+            "contents": "[{\"annotation_level\":\"warning\",\"message\":\"This is a scheduled Windows Server 2019 brownout.\"},{\"annotation_level\":\"failure\",\"message\":\"This is a scheduled Windows Server 2019 brownout.\"}]"
+          }
+        ],
+        "findings": []
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "subject": "the Windows Server 2019 runner",
+            "evidence": {
+              "file": "ann.json",
+              "position": "annotation 2",
+              "text": "This is a scheduled Windows Server 2019 brownout."
+            },
+            "declaredAt": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "why-red-bad-json",
+      "input": {
+        "op": "whyRed",
+        "call": "redCauses",
+        "files": [
+          {
+            "file": "x.log",
+            "contents": "[not json"
+          }
+        ],
+        "findings": []
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "why-red-text-empty",
+      "input": {
+        "op": "whyRed",
+        "call": "whyRedText",
+        "causes": []
+      },
+      "expected": {
+        "kind": "value",
+        "value": "Why red: unknown. No error in the given log shows that something reached its end."
+      }
+    },
+    {
+      "id": "why-red-text",
+      "input": {
+        "op": "whyRed",
+        "call": "whyRedText",
+        "causes": [
+          {
+            "subject": "actions/upload-artifact v3",
+            "evidence": {
+              "file": "failed.log",
+              "position": "line 2",
+              "text": "x ## [error] y"
+            },
+            "declaredAt": [
+              ".github/workflows/ci.yml:14"
+            ]
+          },
+          {
+            "subject": "the Ubuntu 20.04 runner",
+            "evidence": {
+              "file": "b.log",
+              "position": "annotation 1",
+              "text": "z"
+            },
+            "declaredAt": []
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": "Why red: end of life. GitHub removed actions/upload-artifact v3.\n  Evidence: failed.log line 2: x ## [error] y\n  Declared at: .github/workflows/ci.yml:14\nWhy red: end of life. GitHub removed the Ubuntu 20.04 runner.\n  Evidence: b.log annotation 1: z\n  Declared at: no matching finding in this checkout"
+      }
+    },
+    {
+      "id": "hooks-block",
+      "input": {
+        "op": "initHooksPure",
+        "call": "hookBlock",
+        "gate": "high",
+        "chain": false
+      },
+      "expected": {
+        "kind": "value",
+        "value": "# >>> offing pre-push >>>\n# Managed by `offing init --hooks`. Bypass once with `git push --no-verify` or `OFFING_SKIP=1 git push`.\nif [ -z \"$OFFING_SKIP\" ]; then\n  npx --no-install offing scan . --fail-on high --format compact\n  offing_status=$?\n  if [ \"$offing_status\" -eq 1 ]; then\n    echo \"Offing found a lifecycle risk at or above \\\"high\\\". Push blocked; bypass with --no-verify or OFFING_SKIP=1.\" >&2\n    exit 1\n  fi\nfi\n# <<< offing pre-push <<<"
+      }
+    },
+    {
+      "id": "hooks-block-chain",
+      "input": {
+        "op": "initHooksPure",
+        "call": "hookBlock",
+        "gate": "medium",
+        "chain": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": "# >>> offing pre-push >>>\noffing_input=$(cat)\n# Managed by `offing init --hooks`. Bypass once with `git push --no-verify` or `OFFING_SKIP=1 git push`.\nif [ -z \"$OFFING_SKIP\" ]; then\n  npx --no-install offing scan . --fail-on medium --format compact\n  offing_status=$?\n  if [ \"$offing_status\" -eq 1 ]; then\n    echo \"Offing found a lifecycle risk at or above \\\"medium\\\". Push blocked; bypass with --no-verify or OFFING_SKIP=1.\" >&2\n    exit 1\n  fi\nfi\noffing_repo_hook=\"$(git rev-parse --git-common-dir 2>/dev/null)/hooks/pre-push\"\nif [ -x \"$offing_repo_hook\" ]; then\n  printf '%s\\n' \"$offing_input\" | \"$offing_repo_hook\" \"$@\" || exit $?\nfi\n# <<< offing pre-push <<<"
+      }
+    },
+    {
+      "id": "hooks-with-created",
+      "input": {
+        "op": "initHooksPure",
+        "call": "withHookBlock",
+        "gate": "high",
+        "chain": false
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "text": "#!/bin/sh\n\n# >>> offing pre-push >>>\n# Managed by `offing init --hooks`. Bypass once with `git push --no-verify` or `OFFING_SKIP=1 git push`.\nif [ -z \"$OFFING_SKIP\" ]; then\n  npx --no-install offing scan . --fail-on high --format compact\n  offing_status=$?\n  if [ \"$offing_status\" -eq 1 ]; then\n    echo \"Offing found a lifecycle risk at or above \\\"high\\\". Push blocked; bypass with --no-verify or OFFING_SKIP=1.\" >&2\n    exit 1\n  fi\nfi\n# <<< offing pre-push <<<\n",
+          "change": "created"
+        }
+      }
+    },
+    {
+      "id": "hooks-with-blank",
+      "input": {
+        "op": "initHooksPure",
+        "call": "withHookBlock",
+        "existing": "  \n",
+        "gate": "high",
+        "chain": false
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "text": "#!/bin/sh\n\n# >>> offing pre-push >>>\n# Managed by `offing init --hooks`. Bypass once with `git push --no-verify` or `OFFING_SKIP=1 git push`.\nif [ -z \"$OFFING_SKIP\" ]; then\n  npx --no-install offing scan . --fail-on high --format compact\n  offing_status=$?\n  if [ \"$offing_status\" -eq 1 ]; then\n    echo \"Offing found a lifecycle risk at or above \\\"high\\\". Push blocked; bypass with --no-verify or OFFING_SKIP=1.\" >&2\n    exit 1\n  fi\nfi\n# <<< offing pre-push <<<\n",
+          "change": "created"
+        }
+      }
+    },
+    {
+      "id": "hooks-with-added",
+      "input": {
+        "op": "initHooksPure",
+        "call": "withHookBlock",
+        "existing": "#!/bin/sh\necho mine\n",
+        "gate": "high",
+        "chain": false
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "text": "#!/bin/sh\necho mine\n",
+          "change": "added"
+        }
+      }
+    },
+    {
+      "id": "hooks-with-updated",
+      "input": {
+        "op": "initHooksPure",
+        "call": "withHookBlock",
+        "existing": "#!/bin/sh\necho first\n\n# >>> offing pre-push >>>\nold\n# <<< offing pre-push <<<\necho last\n",
+        "gate": "low",
+        "chain": false
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "text": "#!/bin/sh\necho first\n\n# >>> offing pre-push >>>\n# Managed by `offing init --hooks`. Bypass once with `git push --no-verify` or `OFFING_SKIP=1 git push`.\nif [ -z \"$OFFING_SKIP\" ]; then\n  npx --no-install offing scan . --fail-on low --format compact\n  offing_status=$?\n  if [ \"$offing_status\" -eq 1 ]; then\n    echo \"Offing found a lifecycle risk at or above \\\"low\\\". Push blocked; bypass with --no-verify or OFFING_SKIP=1.\" >&2\n    exit 1\n  fi\nfi\n# <<< offing pre-push <<<\necho last\n",
+          "change": "updated"
+        }
+      }
+    },
+    {
+      "id": "hooks-constants",
+      "input": {
+        "op": "initHooksPure",
+        "call": "constants"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "begin": "# >>> offing pre-push >>>",
+          "end": "# <<< offing pre-push <<<"
+        }
+      }
+    },
+    {
+      "id": "result-record",
+      "input": {
+        "op": "agentResult",
+        "call": "record",
+        "value": {
+          "a": 1
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "a": 1
+        }
+      }
+    },
+    {
+      "id": "result-record-array",
+      "input": {
+        "op": "agentResult",
+        "call": "record",
+        "value": []
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "result-number",
+      "input": {
+        "op": "agentResult",
+        "call": "numberOrNull",
+        "value": 3.5,
+        "integer": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": null
+      }
+    },
+    {
+      "id": "result-number-fraction",
+      "input": {
+        "op": "agentResult",
+        "call": "numberOrNull",
+        "value": 3.5,
+        "integer": false
+      },
+      "expected": {
+        "kind": "value",
+        "value": 3.5
+      }
+    },
+    {
+      "id": "result-number-negative",
+      "input": {
+        "op": "agentResult",
+        "call": "numberOrNull",
+        "value": -1,
+        "integer": false
+      },
+      "expected": {
+        "kind": "value",
+        "value": null
+      }
+    },
+    {
+      "id": "result-number-big",
+      "input": {
+        "op": "agentResult",
+        "call": "numberOrNull",
+        "value": 9007199254740992,
+        "integer": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": null
+      }
+    },
+    {
+      "id": "result-number-string",
+      "input": {
+        "op": "agentResult",
+        "call": "numberOrNull",
+        "value": "1",
+        "integer": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": null
+      }
+    },
+    {
+      "id": "result-paths-ok",
+      "input": {
+        "op": "agentResult",
+        "call": "validPaths",
+        "value": [
+          "a/b.txt",
+          "c.txt"
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "result-paths-bad",
+      "input": {
+        "op": "agentResult",
+        "call": "validPaths",
+        "value": [
+          "a/../b.txt"
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": false
+      }
+    },
+    {
+      "id": "result-paths-dotgit",
+      "input": {
+        "op": "agentResult",
+        "call": "validPaths",
+        "value": [
+          "a/.GIT/config"
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": false
+      }
+    },
+    {
+      "id": "result-paths-dupe",
+      "input": {
+        "op": "agentResult",
+        "call": "validPaths",
+        "value": [
+          "a",
+          "a"
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": false
+      }
+    },
+    {
+      "id": "result-paths-colon",
+      "input": {
+        "op": "agentResult",
+        "call": "validPaths",
+        "value": [
+          "c:/x"
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": false
+      }
+    },
+    {
+      "id": "result-checked-ok",
+      "input": {
+        "op": "agentResult",
+        "call": "checkedResult",
+        "value": {
+          "schemaVersion": "offing.agent-run.v1",
+          "status": "completed",
+          "summary": "ok",
+          "filesTouched": [
+            "a.txt"
+          ],
+          "turns": 2,
+          "usage": {
+            "inputTokens": 1,
+            "outputTokens": null,
+            "costUsd": 0.02
+          },
+          "driver": {
+            "name": "replay",
+            "version": null
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "schemaVersion": "offing.agent-run.v1",
+          "status": "completed",
+          "summary": "ok",
+          "filesTouched": [
+            "a.txt"
+          ],
+          "turns": 2,
+          "usage": {
+            "inputTokens": 1,
+            "outputTokens": null,
+            "costUsd": 0.02
+          },
+          "driver": {
+            "name": "replay",
+            "version": null
+          }
+        }
+      }
+    },
+    {
+      "id": "result-checked-bad-path",
+      "input": {
+        "op": "agentResult",
+        "call": "checkedResult",
+        "value": {
+          "schemaVersion": "offing.agent-run.v1",
+          "status": "completed",
+          "summary": "ok",
+          "filesTouched": [
+            "../x"
+          ],
+          "turns": 2,
+          "usage": {
+            "inputTokens": 1,
+            "outputTokens": null,
+            "costUsd": 0.02
+          },
+          "driver": {
+            "name": "replay",
+            "version": null
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "Error",
+        "message": "Invalid offing.agent-run.v1 result."
+      }
+    },
+    {
+      "id": "result-checked-extra-key",
+      "input": {
+        "op": "agentResult",
+        "call": "checkedResult",
+        "value": {
+          "schemaVersion": "offing.agent-run.v1",
+          "status": "completed",
+          "summary": "ok",
+          "filesTouched": [],
+          "turns": 2,
+          "usage": {
+            "inputTokens": 1,
+            "outputTokens": null,
+            "costUsd": 0.02
+          },
+          "driver": {
+            "name": "replay",
+            "version": null
+          },
+          "extra": 1
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "Error",
+        "message": "Invalid offing.agent-run.v1 result."
+      }
+    },
+    {
+      "id": "result-checked-bad-driver",
+      "input": {
+        "op": "agentResult",
+        "call": "checkedResult",
+        "value": {
+          "schemaVersion": "offing.agent-run.v1",
+          "status": "completed",
+          "summary": "ok",
+          "filesTouched": [],
+          "turns": 2,
+          "usage": {
+            "inputTokens": 1,
+            "outputTokens": null,
+            "costUsd": 0.02
+          },
+          "driver": {
+            "name": " ",
+            "version": null
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "Error",
+        "message": "Invalid offing.agent-run.v1 result."
+      }
+    },
+    {
+      "id": "resolve-pointer-nested",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "a/b": {
+            "t": 1
+          },
+          "c~d": {
+            "t": 2
+          }
+        },
+        "pointer": "/properties/data/items/type"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "string"
+      }
+    },
+    {
+      "id": "resolve-pointer-escaped",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "a/b": {
+            "t": 1
+          },
+          "c~d": {
+            "t": 2
+          },
+          "sp ace": {
+            "t": 3
+          }
+        },
+        "pointer": "/a~1b/t"
+      },
+      "expected": {
+        "kind": "value",
+        "value": 1
+      }
+    },
+    {
+      "id": "resolve-pointer-tilde",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "a/b": {
+            "t": 1
+          },
+          "c~d": {
+            "t": 2
+          },
+          "sp ace": {
+            "t": 3
+          }
+        },
+        "pointer": "/c~0d/t"
+      },
+      "expected": {
+        "kind": "value",
+        "value": 2
+      }
+    },
+    {
+      "id": "resolve-pointer-percent",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "sp ace": {
+            "t": 3
+          }
+        },
+        "pointer": "/sp%20ace/t"
+      },
+      "expected": {
+        "kind": "value",
+        "value": 3
+      }
+    },
+    {
+      "id": "resolve-pointer-array",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "items": [
+            {
+              "x": 1
+            },
+            {
+              "x": 2
+            }
+          ]
+        },
+        "pointer": "/items/1/x"
+      },
+      "expected": {
+        "kind": "value",
+        "value": 2
+      }
+    },
+    {
+      "id": "resolve-pointer-missing",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "a": 1
+        },
+        "pointer": "/a/b"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "resolve-pointer-root",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "a": 1
+        },
+        "pointer": "/"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "a": 1
+        }
+      }
+    },
+    {
+      "id": "action-key-list-string",
+      "input": {
+        "op": "configAction",
+        "value": {
+          "fix-pr-labels": "bug",
+          "agent-authors": "bot,human"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "action": {
+            "fix-pr-labels": "bug",
+            "agent-authors": "bot,human"
+          }
+        }
+      }
+    },
+    {
+      "id": "autopilot-direct-undefined",
+      "input": {
+        "op": "autopilotConfig"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "driver": "replay",
+          "budget": {
+            "run": {
+              "wallTimeMs": 300000,
+              "turns": 3,
+              "tokens": 30000,
+              "costCents": 100
+            },
+            "turn": {
+              "wallTimeMs": 120000,
+              "turns": 1,
+              "tokens": 10000,
+              "costCents": 50
+            }
+          },
+          "deniedPaths": [],
+          "tests": [],
+          "secretEnv": []
+        }
+      }
+    },
+    {
+      "id": "secrets-nonascii-boundaries",
+      "input": {
+        "op": "secrets",
+        "call": "childEnvironments",
+        "source": {},
+        "driver": "replay",
+        "secretEnv": [],
+        "probes": [
+          "éAKIAIOSFODNN7EXAMPLE",
+          "AKIAIOSFODNN7EXAMPLEé",
+          "éghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "éAIzaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "éxoxb-aaaaaaaaaaaa",
+          "ordinary"
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "agent": {},
+          "tests": {},
+          "containsSecret": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          "redact": [
+            "é[REDACTED]",
+            "[REDACTED]é",
+            "é[REDACTED]",
+            "é[REDACTED]",
+            "é[REDACTED]",
+            "ordinary"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pull-window-offset-0530",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "09:00",
+          "end": "17:00",
+          "timezone": "+0530"
+        },
+        "now": "2026-07-06T04:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-offset-05",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "09:00",
+          "end": "17:00",
+          "timezone": "+05"
+        },
+        "now": "2026-07-06T04:30:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-offset-minus",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "09:00",
+          "end": "17:00",
+          "timezone": "−05:30"
+        },
+        "now": "2026-07-06T15:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "parse-pull-offset-0530",
+      "input": {
+        "op": "parsePullRequests",
+        "value": {
+          "window": {
+            "timezone": "+0530"
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "window": {
+            "timezone": "+0530"
+          }
+        }
+      }
+    },
+    {
+      "id": "parse-pull-offset-05",
+      "input": {
+        "op": "parsePullRequests",
+        "value": {
+          "window": {
+            "timezone": "+05"
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "window": {
+            "timezone": "+05"
+          }
+        }
+      }
+    },
+    {
+      "id": "parse-pull-offset-unicode",
+      "input": {
+        "op": "parsePullRequests",
+        "value": {
+          "window": {
+            "timezone": "−05:30"
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "window": {
+            "timezone": "−05:30"
+          }
+        }
+      }
+    },
+    {
+      "id": "pull-window-2050-berlin",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "09:30",
+          "end": "17:00",
+          "timezone": "Europe/Berlin"
+        },
+        "now": "2050-07-04T08:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-2050-berlin-winter",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "09:30",
+          "end": "17:00",
+          "timezone": "Europe/Berlin"
+        },
+        "now": "2050-01-03T08:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 09:00 Europe/Berlin, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2050-sydney",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "sat"
+          ],
+          "start": "22:00",
+          "end": "23:30",
+          "timezone": "Australia/Sydney"
+        },
+        "now": "2050-01-01T12:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-2050-newyork",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "04:00",
+          "end": "05:00",
+          "timezone": "America/New_York"
+        },
+        "now": "2050-07-04T08:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-2050-chatham",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "00:45",
+          "end": "01:00",
+          "timezone": "Pacific/Chatham"
+        },
+        "now": "2050-07-03T12:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-2100-utc",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "fri"
+          ],
+          "start": "00:00",
+          "end": "00:01",
+          "timezone": "UTC"
+        },
+        "now": "2100-01-01T00:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "resolve-pointer-array-leading-zero",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "a": [
+            10,
+            20
+          ]
+        },
+        "pointer": "/a/01"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "resolve-pointer-array-plus",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "a": [
+            10,
+            20
+          ]
+        },
+        "pointer": "/a/+1"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "resolve-pointer-array-decimal",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "a": [
+            10,
+            20
+          ]
+        },
+        "pointer": "/a/1.0"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "resolve-pointer-array-length",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "a": [
+            10,
+            20
+          ]
+        },
+        "pointer": "/a/length"
+      },
+      "expected": {
+        "kind": "value",
+        "value": 2
+      }
+    },
+    {
+      "id": "resolve-pointer-string-index",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "s": "abc"
+        },
+        "pointer": "/s/1"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "b"
+      }
+    },
+    {
+      "id": "resolve-pointer-string-length",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "s": "abc"
+        },
+        "pointer": "/s/length"
+      },
+      "expected": {
+        "kind": "value",
+        "value": 3
+      }
+    },
+    {
+      "id": "resolve-pointer-malformed-percent",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "x": 1
+        },
+        "pointer": "/x%ZZ"
+      },
+      "expected": {
+        "kind": "error",
+        "name": "URIError",
+        "message": "URI malformed"
+      }
+    },
+    {
+      "id": "resolve-pointer-malformed-unicode",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "x": 1
+        },
+        "pointer": "/%aé"
+      },
+      "expected": {
+        "kind": "error",
+        "name": "URIError",
+        "message": "URI malformed"
+      }
+    },
+    {
+      "id": "resolve-pointer-malformed-utf8",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "x": 1
+        },
+        "pointer": "/%E0%A4"
+      },
+      "expected": {
+        "kind": "error",
+        "name": "URIError",
+        "message": "URI malformed"
+      }
+    },
+    {
+      "id": "why-red-empty-declared",
+      "input": {
+        "op": "whyRed",
+        "call": "whyRedText",
+        "causes": [
+          {
+            "subject": "actions/upload-artifact v3",
+            "evidence": {
+              "file": "run.log",
+              "position": "line 1",
+              "text": "x"
+            },
+            "declaredAt": [
+              ""
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": "Why red: end of life. GitHub removed actions/upload-artifact v3.\n  Evidence: run.log line 1: x\n  Declared at: no matching finding in this checkout"
+      }
+    },
+    {
+      "id": "pull-window-2050-edmonton",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "01:00",
+          "end": "02:00",
+          "timezone": "America/Edmonton"
+        },
+        "now": "2050-01-03T08:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 02:00 America/Edmonton, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2050-casablanca",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "09:00",
+          "end": "10:00",
+          "timezone": "Africa/Casablanca"
+        },
+        "now": "2050-07-04T08:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 08:00 Africa/Casablanca, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2050-casablanca-ramadan",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "09:00",
+          "end": "10:00",
+          "timezone": "Africa/Casablanca"
+        },
+        "now": "2050-05-16T08:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 08:00 Africa/Casablanca, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2026-havana",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "tue"
+          ],
+          "start": "07:00",
+          "end": "08:00",
+          "timezone": "America/Havana"
+        },
+        "now": "2026-12-15T12:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "parse-pull-zone-factory",
+      "input": {
+        "op": "parsePullRequests",
+        "value": {
+          "window": {
+            "timezone": "Factory"
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "Error",
+        "message": "Invalid window.timezone in x: expected an IANA time zone such as Europe/Berlin."
+      }
+    },
+    {
+      "id": "parse-pull-zone-systemv",
+      "input": {
+        "op": "parsePullRequests",
+        "value": {
+          "window": {
+            "timezone": "SystemV/EST5"
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "window": {
+            "timezone": "SystemV/EST5"
+          }
+        }
+      }
+    },
+    {
+      "id": "parse-pull-zone-canada-east",
+      "input": {
+        "op": "parsePullRequests",
+        "value": {
+          "window": {
+            "timezone": "Canada/East-Saskatchewan"
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "window": {
+            "timezone": "Canada/East-Saskatchewan"
+          }
+        }
+      }
+    },
+    {
+      "id": "pull-window-invalid-zone",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "timezone": "Mars/Base"
+        },
+        "now": "2026-07-06T08:00:00Z"
+      },
+      "expected": {
+        "kind": "error",
+        "name": "RangeError",
+        "message": "Invalid time zone specified: Mars/Base"
+      }
+    },
+    {
+      "id": "pull-window-alias-systemv",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "09:00",
+          "end": "17:00",
+          "timezone": "SystemV/EST5"
+        },
+        "now": "2026-07-06T15:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-alias-canada",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "09:00",
+          "end": "17:00",
+          "timezone": "Canada/East-Saskatchewan"
+        },
+        "now": "2026-07-06T15:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "parse-pull-zone-us-pacific-new",
+      "input": {
+        "op": "parsePullRequests",
+        "value": {
+          "window": {
+            "timezone": "US/Pacific-New"
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "window": {
+            "timezone": "US/Pacific-New"
+          }
+        }
+      }
+    },
+    {
+      "id": "pull-window-alias-us-pacific-new",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": "00:00",
+          "end": "01:00",
+          "timezone": "US/Pacific-New"
+        },
+        "now": "2026-07-06T07:30:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-timezone-number",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "timezone": 5
+        },
+        "now": "2026-07-06T08:00:00Z"
+      },
+      "expected": {
+        "kind": "error",
+        "name": "RangeError",
+        "message": "Invalid time zone specified: 5"
+      }
+    },
+    {
+      "id": "pull-window-days-string",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": "mon"
+        },
+        "now": "2026-07-06T08:00:00Z"
+      },
+      "expected": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "(window.days ?? weekDays).some is not a function"
+      }
+    },
+    {
+      "id": "pull-window-end-bool",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "end": true
+        },
+        "now": "2026-07-06T08:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 08:00 UTC, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-timezone-object",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "timezone": {}
+        },
+        "now": "2026-07-06T08:00:00Z"
+      },
+      "expected": {
+        "kind": "error",
+        "name": "RangeError",
+        "message": "Invalid time zone specified: #<Object>"
+      }
+    },
+    {
+      "id": "pull-window-timezone-object-tostring",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "timezone": {
+            "toString": "x"
+          }
+        },
+        "now": "2026-07-06T08:00:00Z"
+      },
+      "expected": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "Cannot convert object to primitive value"
+      }
+    },
+    {
+      "id": "pull-window-timezone-array-valid",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "timezone": [
+            "UTC"
+          ]
+        },
+        "now": "2026-07-06T08:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-timezone-array-invalid",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "timezone": [
+            "Mars/Base"
+          ]
+        },
+        "now": "2026-07-06T08:00:00Z"
+      },
+      "expected": {
+        "kind": "error",
+        "name": "RangeError",
+        "message": "Invalid time zone specified: [object Array]"
+      }
+    },
+    {
+      "id": "pull-window-start-array",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": []
+        },
+        "now": "2026-07-06T08:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-start-array-zero",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": [
+            "0"
+          ]
+        },
+        "now": "2026-07-06T08:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-end-object",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "end": {}
+        },
+        "now": "2026-07-06T08:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-end-array-z",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "end": [
+            "z"
+          ]
+        },
+        "now": "2026-07-06T08:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-start-object-tostring",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": {
+            "toString": "x"
+          }
+        },
+        "now": "2026-07-06T08:00:00Z"
+      },
+      "expected": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "Cannot convert object to primitive value"
+      }
+    },
+    {
+      "id": "pull-window-start-object-valueof",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "start": {
+            "valueOf": "x"
+          }
+        },
+        "now": "2026-07-06T08:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 08:00 UTC, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-end-array-number",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "mon"
+          ],
+          "end": [
+            1,
+            2
+          ]
+        },
+        "now": "2026-07-06T08:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "json-nonfinite-marker-type",
+      "input": {
+        "op": "json",
+        "call": "typeof",
+        "text": "{\"\\u0000offing:non-finite\":\"Infinity\"}"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "object"
+      }
+    },
+    {
+      "id": "json-nonfinite-marker-serialized",
+      "input": {
+        "op": "json",
+        "call": "serialized",
+        "text": "{\"\\u0000offing:non-finite\":\"Infinity\"}"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "{\"\\u0000offing:non-finite\":\"Infinity\"}"
+      }
+    },
+    {
+      "id": "json-nonfinite-infinity-type",
+      "input": {
+        "op": "json",
+        "call": "typeof",
+        "text": "1e400"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "number"
+      }
+    },
+    {
+      "id": "json-nonfinite-infinity-serialized",
+      "input": {
+        "op": "json",
+        "call": "serialized",
+        "text": "{\"a\":1e400,\"b\":-1e400}"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "{\"a\":null,\"b\":null}"
+      }
+    },
+    {
+      "id": "json-nonfinite-infinity-number",
+      "input": {
+        "op": "json",
+        "call": "serialized",
+        "text": "1e400"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "null"
+      }
+    },
+    {
+      "id": "pointer-surrogate-high",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "s": "😀x"
+        },
+        "pointer": "/s/0",
+        "json": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": "\"\\ud83d\""
+      }
+    },
+    {
+      "id": "pointer-surrogate-low",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "s": "😀x"
+        },
+        "pointer": "/s/1",
+        "json": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": "\"\\ude00\""
+      }
+    },
+    {
+      "id": "pointer-surrogate-tail",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "s": "😀x"
+        },
+        "pointer": "/s/2",
+        "json": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": "\"x\""
+      }
+    },
+    {
+      "id": "pointer-surrogate-length",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "s": "😀x"
+        },
+        "pointer": "/s/length",
+        "json": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": "3"
+      }
+    },
+    {
+      "id": "pointer-surrogate-nested",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "a": [
+            "😀x"
+          ]
+        },
+        "pointer": "/a/0/1",
+        "json": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": "\"\\ude00\""
+      }
+    },
+    {
+      "id": "pull-window-2026-vancouver-boundary",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "sat"
+          ],
+          "start": "04:00",
+          "end": "05:00",
+          "timezone": "America/Vancouver"
+        },
+        "now": "2026-11-14T12:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is sat 05:00 America/Vancouver, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2026-canada-pacific-boundary",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "sat"
+          ],
+          "start": "04:00",
+          "end": "05:00",
+          "timezone": "Canada/Pacific"
+        },
+        "now": "2026-11-14T12:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is sat 05:00 Canada/Pacific, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2026-vancouver-open",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "sat"
+          ],
+          "start": "05:00",
+          "end": "06:00",
+          "timezone": "America/Vancouver"
+        },
+        "now": "2026-11-14T12:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-2026-canada-pacific-open",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [
+            "sat"
+          ],
+          "start": "05:00",
+          "end": "06:00",
+          "timezone": "Canada/Pacific"
+        },
+        "now": "2026-11-14T12:00:00Z"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pull-window-2050-yellowknife",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "America/Yellowknife"
+        },
+        "now": "2050-01-03T08:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 02:00 America/Yellowknife, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2050-canada-mountain",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "Canada/Mountain"
+        },
+        "now": "2050-07-04T08:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 02:00 Canada/Mountain, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2050-rainy-river",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "America/Rainy_River"
+        },
+        "now": "2050-07-04T08:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 03:00 America/Rainy_River, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2050-canada-central",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "Canada/Central"
+        },
+        "now": "2050-07-04T08:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 03:00 Canada/Central, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2050-vancouver",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "America/Vancouver"
+        },
+        "now": "2050-01-03T08:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 01:00 America/Vancouver, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2050-canada-pacific",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "Canada/Pacific"
+        },
+        "now": "2050-07-04T08:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 01:00 Canada/Pacific, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2027-cuba",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "Cuba"
+        },
+        "now": "2027-01-01T12:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is fri 07:00 Cuba, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2050-cuba",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "Cuba"
+        },
+        "now": "2050-07-04T08:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 04:00 Cuba, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2050-havana",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "America/Havana"
+        },
+        "now": "2050-01-03T08:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 03:00 America/Havana, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-1992-bogota",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "America/Bogota"
+        },
+        "now": "1992-05-02T05:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is sat 01:00 America/Bogota, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-1979-tehran",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "Asia/Tehran"
+        },
+        "now": "1979-05-25T20:30:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is sat 01:00 Asia/Tehran, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-1979-iran",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "Iran"
+        },
+        "now": "1979-05-25T20:30:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is sat 01:00 Iran, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "json-surrogate-lone-serialized",
+      "input": {
+        "op": "json",
+        "call": "serialized",
+        "text": "\"\\ud83d\""
+      },
+      "expected": {
+        "kind": "value",
+        "value": "\"\\ud83d\""
+      }
+    },
+    {
+      "id": "json-surrogate-low-serialized",
+      "input": {
+        "op": "json",
+        "call": "serialized",
+        "text": "\"\\ude00\""
+      },
+      "expected": {
+        "kind": "value",
+        "value": "\"\\ude00\""
+      }
+    },
+    {
+      "id": "json-surrogate-pair-serialized",
+      "input": {
+        "op": "json",
+        "call": "serialized",
+        "text": "\"\\ud83d\\ude00\""
+      },
+      "expected": {
+        "kind": "value",
+        "value": "\"😀\""
+      }
+    },
+    {
+      "id": "pointer-proto-json",
+      "input": {
+        "op": "resolvePointer",
+        "document": {},
+        "pointer": "/__proto__",
+        "json": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": "{}"
+      }
+    },
+    {
+      "id": "pointer-array-proto-json",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "a": []
+        },
+        "pointer": "/a/__proto__",
+        "json": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": "[]"
+      }
+    },
+    {
+      "id": "pull-window-2026-systemv-est5edt",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "SystemV/EST5EDT"
+        },
+        "now": "2026-04-15T12:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is wed 07:00 SystemV/EST5EDT, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2026-systemv-est5edt-summer",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "SystemV/EST5EDT"
+        },
+        "now": "2026-07-15T12:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is wed 08:00 SystemV/EST5EDT, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2026-systemv-cst6cdt",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "SystemV/CST6CDT"
+        },
+        "now": "2026-07-15T12:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is wed 07:00 SystemV/CST6CDT, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2026-systemv-mst7mdt",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "SystemV/MST7MDT"
+        },
+        "now": "2026-07-15T12:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is wed 06:00 SystemV/MST7MDT, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2026-systemv-pst8pdt",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "SystemV/PST8PDT"
+        },
+        "now": "2026-07-15T12:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is wed 05:00 SystemV/PST8PDT, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2026-systemv-ast4adt",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "SystemV/AST4ADT"
+        },
+        "now": "2026-07-15T12:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is wed 09:00 SystemV/AST4ADT, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-1970-systemv-yst9ydt",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "SystemV/YST9YDT"
+        },
+        "now": "1970-01-01T00:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is wed 15:00 SystemV/YST9YDT, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-1900-systemv-est5",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "SystemV/EST5"
+        },
+        "now": "1900-01-15T12:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 07:00 SystemV/EST5, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pull-window-2050-systemv-cst6",
+      "input": {
+        "op": "pullWindow",
+        "window": {
+          "days": [],
+          "timezone": "SystemV/CST6"
+        },
+        "now": "2050-07-04T08:00:00Z"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "refusal": "it is mon 02:00 SystemV/CST6, outside pullRequests.window."
+        }
+      }
+    },
+    {
+      "id": "pointer-proto-chain-null",
+      "input": {
+        "op": "resolvePointer",
+        "document": {},
+        "pointer": "/__proto__/__proto__",
+        "json": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": "null"
+      }
+    },
+    {
+      "id": "pointer-proto-chain-undef",
+      "input": {
+        "op": "resolvePointer",
+        "document": {},
+        "pointer": "/__proto__/__proto__/__proto__",
+        "json": true
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "pointer-array-proto-chain-object",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "a": []
+        },
+        "pointer": "/a/__proto__/__proto__",
+        "json": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": "{}"
+      }
+    },
+    {
+      "id": "pointer-array-proto-chain-undef",
+      "input": {
+        "op": "resolvePointer",
+        "document": {
+          "a": []
+        },
+        "pointer": "/a/__proto__/__proto__/__proto__",
+        "json": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": "null"
+      }
+    },
+    {
+      "id": "agent-lone-result-text",
+      "input": {
+        "op": "checkedResultText",
+        "text": "{\"schemaVersion\":\"offing.agent-run.v1\",\"status\":\"completed\",\"summary\":\"x\",\"filesTouched\":[\"a\\ud83d\"],\"turns\":1,\"usage\":{\"inputTokens\":null,\"outputTokens\":null,\"costUsd\":null},\"driver\":{\"name\":\"x\",\"version\":null}}"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "{\"schemaVersion\":\"offing.agent-run.v1\",\"status\":\"completed\",\"summary\":\"x\",\"filesTouched\":[\"a\\ud83d\"],\"turns\":1,\"usage\":{\"inputTokens\":null,\"outputTokens\":null,\"costUsd\":null},\"driver\":{\"name\":\"x\",\"version\":null}}"
+      }
+    }
+  ]
+}

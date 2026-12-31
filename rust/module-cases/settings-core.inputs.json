@@ -1,0 +1,307 @@
+[
+  { "id": "config-empty", "input": { "op": "validateConfig", "raw": {} } },
+  { "id": "config-camel", "input": { "op": "validateConfig", "raw": { "failOn": "high", "ignore": ["vendor/**"], "dataVersion": "2026.10.01", "baseline": "baseline.json" } } },
+  { "id": "config-kebab", "input": { "op": "validateConfig", "raw": { "fail-on": "medium", "ignore-paths": ["fixtures/**"], "data-version": "2026.10.15", "baseline-files": ["baseline.json"] } } },
+  { "id": "config-unknown", "input": { "op": "validateConfig", "raw": { "unknownOption": true } } },
+  { "id": "config-string", "input": { "op": "validateConfig", "raw": "string" } },
+  { "id": "config-null", "input": { "op": "validateConfig", "raw": null } },
+  { "id": "config-array", "input": { "op": "validateConfig", "raw": [1, 2, 3] } },
+  { "id": "config-failon-fallback", "input": { "op": "validateConfig", "raw": { "failOn": null, "fail-on": "high" } } },
+  { "id": "config-failon-late-invalid", "input": { "op": "validateConfig", "raw": { "failOn": "high", "fail-on": "invalid" } } },
+  { "id": "config-failon-bad", "input": { "op": "validateConfig", "raw": { "failOn": 3 } } },
+  { "id": "config-failon-path", "input": { "op": "validateConfig", "filePath": "/tmp/x.json", "raw": { "failOn": "bogus" } } },
+  { "id": "config-ignore-trim", "input": { "op": "validateConfig", "raw": { "ignore": " dist " } } },
+  { "id": "config-ignore-baditem", "input": { "op": "validateConfig", "raw": { "ignore": ["ok", " "] } } },
+  { "id": "config-ignore-shape", "input": { "op": "validateConfig", "raw": { "ignore": 3 } } },
+  { "id": "config-ignore-empty", "input": { "op": "validateConfig", "raw": { "ignore": "  " } } },
+  { "id": "config-baseline-shape", "input": { "op": "validateConfig", "raw": { "baseline": 3 } } },
+  { "id": "config-baseline-item", "input": { "op": "validateConfig", "raw": { "baselineFiles": ["ok", 1] } } },
+  { "id": "config-baseline-empty", "input": { "op": "validateConfig", "raw": { "baseline": "" } } },
+  { "id": "config-dataversion-empty", "input": { "op": "validateConfig", "raw": { "dataVersion": "" } } },
+  { "id": "config-dataversion-trim", "input": { "op": "validateConfig", "raw": { "dataVersion": " 2026.01.01 " } } },
+  { "id": "config-automerge", "input": { "op": "validateConfig", "raw": { "autoMerge": ["runtime-pins", " npm "] } } },
+  { "id": "config-automerge-string", "input": { "op": "validateConfig", "raw": { "autoMerge": "runtime-pins" } } },
+  { "id": "config-automerge-null", "input": { "op": "validateConfig", "raw": { "autoMerge": null } } },
+  { "id": "config-automerge-empty", "input": { "op": "validateConfig", "raw": { "autoMerge": " " } } },
+  { "id": "config-cooldown", "input": { "op": "validateConfig", "raw": { "cooldown": 3650 } } },
+  { "id": "config-cooldown-zero", "input": { "op": "validateConfig", "raw": { "cooldown": 0 } } },
+  { "id": "config-cooldown-too-large", "input": { "op": "validateConfig", "raw": { "cooldown": 3651 } } },
+  { "id": "config-cooldown-fraction", "input": { "op": "validateConfig", "raw": { "cooldown": 1.5 } } },
+  { "id": "config-cooldown-null", "input": { "op": "validateConfig", "raw": { "cooldown": null } } },
+  { "id": "config-kube", "input": { "op": "validateConfig", "raw": { "kubeVersion": "v1.25.3-rc.1" } } },
+  { "id": "config-kube-bad", "input": { "op": "validateConfig", "raw": { "kubeVersion": ">=1.29" } } },
+  { "id": "config-kube-null", "input": { "op": "validateConfig", "raw": { "kubeVersion": null } } },
+  { "id": "config-labels", "input": { "op": "validateConfig", "raw": { "selfHostedLabels": [" gpu-box "] } } },
+  { "id": "config-labels-empty", "input": { "op": "validateConfig", "raw": { "selfHostedLabels": [] } } },
+  { "id": "config-labels-bad", "input": { "op": "validateConfig", "raw": { "selfHostedLabels": ["gpu-box", ""] } } },
+  { "id": "config-labels-shape", "input": { "op": "validateConfig", "raw": { "selfHostedLabels": "gpu-box" } } },
+  { "id": "config-extends", "input": { "op": "validateConfig", "raw": { "extends": " policy.yml " } } },
+  { "id": "config-extends-bad", "input": { "op": "validateConfig", "raw": { "extends": "  " } } },
+  { "id": "config-schema", "input": { "op": "validateConfig", "raw": { "$schema": "x", "schemaVersion": "offing.config.v1" } } },
+  { "id": "config-schema-bad", "input": { "op": "validateConfig", "raw": { "$schema": 1 } } },
+  { "id": "config-schema-version-bad", "input": { "op": "validateConfig", "raw": { "schemaVersion": "wrong" } } },
+  { "id": "config-schema-version-null", "input": { "op": "validateConfig", "raw": { "schemaVersion": null } } },
+  { "id": "config-support", "input": { "op": "validateConfig", "raw": { "support": [{ "provider": " Ubuntu-Pro ", "entitlement": "ACTIVE", "plan": "Pro", "distribution": "Focal", "release": "20.04" }, { "provider": "rhel", "entitlement": "unknown" }] } } },
+  { "id": "config-support-shape", "input": { "op": "validateConfig", "raw": { "support": {} } } },
+  { "id": "config-support-item", "input": { "op": "validateConfig", "raw": { "support": [null] } } },
+  { "id": "config-support-unknown", "input": { "op": "validateConfig", "raw": { "support": [{ "provider": "x", "entitlement": "active", "extra": "y" }] } } },
+  { "id": "config-support-blank", "input": { "op": "validateConfig", "raw": { "support": [{ "provider": "x", "entitlement": "active", "plan": " " }] } } },
+  { "id": "config-support-provider", "input": { "op": "validateConfig", "raw": { "support": [{ "entitlement": "active" }] } } },
+  { "id": "config-support-entitlement", "input": { "op": "validateConfig", "raw": { "support": [{ "provider": "x", "entitlement": "maybe" }] } } },
+  { "id": "config-support-empty", "input": { "op": "validateConfig", "raw": { "support": [] } } },
+  { "id": "config-pull", "input": { "op": "validateConfig", "raw": { "pullRequests": { "window": { "days": ["mon", "wed"], "start": "09:00", "end": "17:00", "timezone": "Europe/Berlin" }, "maxOpen": 2, "groupBy": "ecosystem" } } } },
+  { "id": "config-pull-empty-window", "input": { "op": "validateConfig", "raw": { "pullRequests": { "window": {} } } } },
+  { "id": "config-pull-window-bad-key", "input": { "op": "validateConfig", "raw": { "pullRequests": { "window": { "days": ["mon"], "max": 1 } } } } },
+  { "id": "config-pull-unknown", "input": { "op": "validateConfig", "raw": { "pullRequests": { "max": 1 } } } },
+  { "id": "config-pull-days-empty", "input": { "op": "validateConfig", "raw": { "pullRequests": { "window": { "days": [] } } } } },
+  { "id": "config-pull-start", "input": { "op": "validateConfig", "raw": { "pullRequests": { "window": { "start": "9:00" } } } } },
+  { "id": "config-pull-end", "input": { "op": "validateConfig", "raw": { "pullRequests": { "window": { "end": "24:01" } } } } },
+  { "id": "config-pull-order", "input": { "op": "validateConfig", "raw": { "pullRequests": { "window": { "start": "17:00", "end": "09:00" } } } } },
+  { "id": "config-pull-zone", "input": { "op": "validateConfig", "raw": { "pullRequests": { "window": { "timezone": "Mars/Base" } } } } },
+  { "id": "config-pull-max", "input": { "op": "validateConfig", "raw": { "pullRequests": { "maxOpen": 0 } } } },
+  { "id": "config-pull-max-fraction", "input": { "op": "validateConfig", "raw": { "pullRequests": { "maxOpen": 1.5 } } } },
+  { "id": "config-pull-group", "input": { "op": "validateConfig", "raw": { "pullRequests": { "groupBy": "file" } } } },
+  { "id": "config-pull-shape", "input": { "op": "validateConfig", "raw": { "pullRequests": [] } } },
+  { "id": "config-action", "input": { "op": "validateConfig", "raw": { "action": { "show-all": true, "fail-within": 0, "fix-pr-labels": ["a", "b"], "on-expired": "fail" } } } },
+  { "id": "config-action-empty", "input": { "op": "validateConfig", "raw": { "action": {} } } },
+  { "id": "config-action-shape", "input": { "op": "validateConfig", "raw": { "action": [] } } },
+  { "id": "config-action-unknown", "input": { "op": "validateConfig", "raw": { "action": { "fix-pr": true } } } },
+  { "id": "config-action-proto", "input": { "op": "validateConfig", "raw": { "action": { "toString": true } } } },
+  { "id": "config-action-bool", "input": { "op": "validateConfig", "raw": { "action": { "show-all": "true" } } } },
+  { "id": "config-action-count", "input": { "op": "validateConfig", "raw": { "action": { "fail-within": -1 } } } },
+  { "id": "config-action-enum", "input": { "op": "validateConfig", "raw": { "action": { "on-expired": "never" } } } },
+  { "id": "config-action-list", "input": { "op": "validateConfig", "raw": { "action": { "agent-authors": [1] } } } },
+  { "id": "config-action-list-empty", "input": { "op": "validateConfig", "raw": { "action": { "fix-pr-labels": [] } } } },
+  { "id": "config-action-text", "input": { "op": "validateConfig", "raw": { "action": { "agent-key-secret": " x " } } } },
+  { "id": "config-policy", "input": { "op": "validateConfig", "raw": { "policy": { "rules": [{ "id": "r1", "days-left": 30 }, { "id": "r2", "after-eol": true, "severity": "high", "ecosystem": "npm", "path": "src/**", "minimum-prediction-confidence": "medium" }], "exceptions": [{ "path": "x", "reason": "wait", "expires": "2027-01-01", "owner": "me" }] } } } },
+  { "id": "config-policy-shape", "input": { "op": "validateConfig", "raw": { "policy": [] } } },
+  { "id": "config-policy-unknown", "input": { "op": "validateConfig", "raw": { "policy": { "rules": [{ "id": "r", "days-left": 3 }], "extra": 1 } } } },
+  { "id": "config-policy-empty-rules", "input": { "op": "validateConfig", "raw": { "policy": { "rules": [] } } } },
+  { "id": "config-policy-rules-shape", "input": { "op": "validateConfig", "raw": { "policy": { "rules": {} } } } },
+  { "id": "config-policy-exceptions-shape", "input": { "op": "validateConfig", "raw": { "policy": { "rules": [{ "id": "r", "days-left": 3 }], "exceptions": null } } } },
+  { "id": "config-policy-id", "input": { "op": "validateConfig", "raw": { "policy": { "rules": [{ "id": "-bad", "days-left": 3 }] } } } },
+  { "id": "config-policy-only-id", "input": { "op": "validateConfig", "raw": { "policy": { "rules": [{ "id": "r" }] } } } },
+  { "id": "config-policy-days", "input": { "op": "validateConfig", "raw": { "policy": { "rules": [{ "id": "r", "days-left": 3651 }] } } } },
+  { "id": "config-policy-days-fraction", "input": { "op": "validateConfig", "raw": { "policy": { "rules": [{ "id": "r", "days-left": 1.5 }] } } } },
+  { "id": "config-policy-after", "input": { "op": "validateConfig", "raw": { "policy": { "rules": [{ "id": "r", "after-eol": "yes" }] } } } },
+  { "id": "config-policy-severity", "input": { "op": "validateConfig", "raw": { "policy": { "rules": [{ "id": "r", "days-left": 3, "severity": "fatal" }] } } } },
+  { "id": "config-policy-confidence", "input": { "op": "validateConfig", "raw": { "policy": { "rules": [{ "id": "r", "days-left": 3, "minimum-prediction-confidence": "certain" }] } } } },
+  { "id": "config-policy-rule-key", "input": { "op": "validateConfig", "raw": { "policy": { "rules": [{ "id": "r", "days-left": 3, "extra": 1 }] } } } },
+  { "id": "config-policy-exception-scope", "input": { "op": "validateConfig", "raw": { "policy": { "rules": [{ "id": "r", "days-left": 3 }], "exceptions": [{ "reason": "wait", "expires": "2027-01-01" }] } } } },
+  { "id": "config-policy-exception-owner", "input": { "op": "validateConfig", "raw": { "policy": { "rules": [{ "id": "r", "days-left": 3 }], "exceptions": [{ "path": "x", "owner": " ", "reason": "wait", "expires": "2027-01-01" }] } } } },
+  { "id": "config-policy-exception-expiry", "input": { "op": "validateConfig", "raw": { "policy": { "rules": [{ "id": "r", "days-left": 3 }], "exceptions": [{ "path": "x", "reason": "wait", "expires": "2027-02-30" }] } } } },
+  { "id": "config-policy-exception-key", "input": { "op": "validateConfig", "raw": { "policy": { "rules": [{ "id": "r", "days-left": 3 }], "exceptions": [{ "path": "x", "reason": "wait", "expires": "2027-01-01", "extra": 1 }] } } } },
+  { "id": "config-autopilot-default", "input": { "op": "validateConfig", "raw": { "autopilot": {} } } },
+  { "id": "config-autopilot-overrides", "input": { "op": "validateConfig", "raw": { "autopilot": { "driver": "replay", "budget": { "run": { "wallTimeMs": 10, "turns": 8, "costCents": 0 }, "turn": { "tokens": 900, "costCents": 0 } }, "allowedPaths": ["project with spaces/tests.good.js"], "deniedPaths": ["private.txt"], "tests": [["node", "--test", "test.js"]], "testRuntime": "container", "secretEnv": ["MY_SECRET", "A_KEY_2"] } } } },
+  { "id": "config-autopilot-null", "input": { "op": "validateConfig", "raw": { "autopilot": null } } },
+  { "id": "config-autopilot-array", "input": { "op": "validateConfig", "raw": { "autopilot": [] } } },
+  { "id": "config-autopilot-unknown", "input": { "op": "validateConfig", "raw": { "autopilot": { "enabled": true } } } },
+  { "id": "config-autopilot-driver", "input": { "op": "validateConfig", "raw": { "autopilot": { "driver": "bogus-driver" } } } },
+  { "id": "config-autopilot-runtime", "input": { "op": "validateConfig", "raw": { "autopilot": { "testRuntime": "host" } } } },
+  { "id": "config-autopilot-budget-shape", "input": { "op": "validateConfig", "raw": { "autopilot": { "budget": [] } } } },
+  { "id": "config-autopilot-budget-unknown", "input": { "op": "validateConfig", "raw": { "autopilot": { "budget": { "total": {} } } } } },
+  { "id": "config-autopilot-run-shape", "input": { "op": "validateConfig", "raw": { "autopilot": { "budget": { "run": false } } } } },
+  { "id": "config-autopilot-turn-key", "input": { "op": "validateConfig", "raw": { "autopilot": { "budget": { "turn": { "sessions": 1 } } } } } },
+  { "id": "config-autopilot-wall-zero", "input": { "op": "validateConfig", "raw": { "autopilot": { "budget": { "run": { "wallTimeMs": 0 } } } } } },
+  { "id": "config-autopilot-wall-large", "input": { "op": "validateConfig", "raw": { "autopilot": { "budget": { "run": { "wallTimeMs": 2147483648 } } } } } },
+  { "id": "config-autopilot-turns-fraction", "input": { "op": "validateConfig", "raw": { "autopilot": { "budget": { "turn": { "turns": 1.5 } } } } } },
+  { "id": "config-autopilot-cost-negative", "input": { "op": "validateConfig", "raw": { "autopilot": { "budget": { "run": { "costCents": -1 } } } } } },
+  { "id": "config-autopilot-tokens-string", "input": { "op": "validateConfig", "raw": { "autopilot": { "budget": { "turn": { "tokens": "1" } } } } } },
+  { "id": "config-autopilot-path-dot", "input": { "op": "validateConfig", "raw": { "autopilot": { "allowedPaths": ["a/./b"] } } } },
+  { "id": "config-autopilot-path-absolute", "input": { "op": "validateConfig", "raw": { "autopilot": { "allowedPaths": ["/absolute"] } } } },
+  { "id": "config-autopilot-path-backslash", "input": { "op": "validateConfig", "raw": { "autopilot": { "allowedPaths": ["name\\other"] } } } },
+  { "id": "config-autopilot-path-newline", "input": { "op": "validateConfig", "raw": { "autopilot": { "allowedPaths": ["name\nother"] } } } },
+  { "id": "config-autopilot-path-double", "input": { "op": "validateConfig", "raw": { "autopilot": { "allowedPaths": ["a//b"] } } } },
+  { "id": "config-autopilot-denied-null", "input": { "op": "validateConfig", "raw": { "autopilot": { "deniedPaths": null } } } },
+  { "id": "config-autopilot-denied-shape", "input": { "op": "validateConfig", "raw": { "autopilot": { "deniedPaths": "private.txt" } } } },
+  { "id": "config-autopilot-denied-blank", "input": { "op": "validateConfig", "raw": { "autopilot": { "deniedPaths": [" "] } } } },
+  { "id": "config-autopilot-tests-null", "input": { "op": "validateConfig", "raw": { "autopilot": { "tests": null } } } },
+  { "id": "config-autopilot-tests-string", "input": { "op": "validateConfig", "raw": { "autopilot": { "tests": ["npm test"] } } } },
+  { "id": "config-autopilot-tests-empty-command", "input": { "op": "validateConfig", "raw": { "autopilot": { "tests": [[]] } } } },
+  { "id": "config-autopilot-tests-blank", "input": { "op": "validateConfig", "raw": { "autopilot": { "tests": [["\t"]] } } } },
+  { "id": "config-autopilot-tests-nul", "input": { "op": "validateConfig", "raw": { "autopilot": { "tests": [["npm", "a\u0000b"]] } } } },
+  { "id": "config-autopilot-secret-bad", "input": { "op": "validateConfig", "raw": { "autopilot": { "secretEnv": ["#KEY"] } } } },
+  { "id": "config-autopilot-secret-newline", "input": { "op": "validateConfig", "raw": { "autopilot": { "secretEnv": ["CLOUD_TOKEN\n"] } } } },
+  { "id": "config-autopilot-secret-bool", "input": { "op": "validateConfig", "raw": { "autopilot": { "secretEnv": [true] } } } },
+  { "id": "config-pattern-source", "input": { "op": "patternSource", "pattern": "tests/**" } },
+  { "id": "config-pattern-source-dir", "input": { "op": "patternSource", "pattern": "vendor/" } },
+  { "id": "config-pattern-source-star", "input": { "op": "patternSource", "pattern": "*.min.js" } },
+  { "id": "config-pattern-source-anchor", "input": { "op": "patternSource", "pattern": "/src/**/x?.ts" } },
+  { "id": "config-pattern-source-globstar", "input": { "op": "patternSource", "pattern": "**/node_modules/**" } },
+  { "id": "config-matches", "input": { "op": "matchesIgnore", "patterns": ["legacy/**", "temp/", " *.tmp "], "path": "legacy/bad.js" } },
+  { "id": "config-matches-temp", "input": { "op": "matchesIgnore", "patterns": ["legacy/**", "temp/"], "path": "temp/scratch.js" } },
+  { "id": "config-matches-no", "input": { "op": "matchesIgnore", "patterns": ["legacy/**"], "path": "src/good.js" } },
+  { "id": "config-matches-slash", "input": { "op": "matchesIgnore", "patterns": ["src/x.ts"], "path": "/src/x.ts" } },
+  { "id": "config-matches-backslash", "input": { "op": "matchesIgnore", "patterns": ["src/x.ts"], "path": ".\\src\\x.ts" } },
+  { "id": "config-matches-temp-slash", "input": { "op": "matchesIgnore", "patterns": ["temp"], "path": "temp/a/b" } },
+  { "id": "config-apply-ignore", "input": { "op": "applyIgnore", "patterns": ["legacy/**"], "result": {
+    "schemaVersion": "offing.scan.v1",
+    "root": "/repo",
+    "scannedAt": "2026-10-28T00:00:00Z",
+    "findings": [
+      { "id": "finding-1", "ruleId": "dummy-rule", "detector": "test", "title": "Dummy", "summary": "A dummy finding", "severity": "high", "confidence": "exact", "location": { "path": "legacy/bad.js", "line": 1 }, "sources": [] },
+      { "id": "finding-2", "ruleId": "dummy-rule", "detector": "test", "title": "Dummy", "summary": "A dummy finding", "severity": "high", "confidence": "exact", "location": { "path": "src/good.js", "line": 1 }, "sources": [] }
+    ],
+    "diagnostics": [],
+    "coverage": { "ecosystems": ["npm"], "filesRead": ["legacy/bad.js", "src/good.js"], "unsupportedFiles": ["legacy/unknown.txt"] },
+    "incompatibilities": [
+      { "domain": "javascript", "subject": { "purl": "pkg:npm/a", "version": "1.0.0", "location": { "path": "legacy/a.js" } }, "requires": { "purl": "pkg:npm/b", "version": "2.0.0", "location": { "path": "src/b.js" } }, "constraint": "x", "source": { "url": "https://example.com", "title": "Example" } },
+      { "domain": "python", "subject": { "purl": "pkg:pypi/a", "version": "1.0.0", "location": { "path": "src/a.py" } }, "requires": { "purl": "pkg:pypi/b", "version": "2.0.0", "location": { "path": "legacy/b.py" } }, "constraint": "y", "source": { "url": "https://example.com", "title": "Example" } }
+    ]
+  } } },
+  { "id": "config-apply-ignore-empty", "input": { "op": "applyIgnore", "patterns": [" "], "result": {
+    "schemaVersion": "offing.scan.v1", "root": "/repo", "scannedAt": "2026-10-28T00:00:00Z",
+    "findings": [{ "id": "f", "ruleId": "r", "detector": "d", "title": "t", "summary": "s", "severity": "low", "confidence": "exact", "location": { "path": "a" }, "sources": [] }],
+    "diagnostics": []
+  } } },
+  { "id": "config-action-list-string", "input": { "op": "validateConfig", "raw": { "action": { "fix-pr-labels": "bug", "agent-authors": "bot,human" } } } },
+  { "id": "config-ignore-bom", "input": { "op": "validateConfig", "raw": { "ignore": "﻿" } } },
+  { "id": "config-dataversion-bom", "input": { "op": "validateConfig", "raw": { "dataVersion": "﻿" } } },
+  { "id": "config-labels-bom", "input": { "op": "validateConfig", "raw": { "selfHostedLabels": ["﻿"] } } },
+  { "id": "config-ignore-array-bom", "input": { "op": "validateConfig", "raw": { "ignore": ["﻿"] } } },
+  { "id": "config-autopilot-path-bom", "input": { "op": "validateConfig", "raw": { "autopilot": { "allowedPaths": ["﻿"] } } } },
+  { "id": "config-pattern-source-newline", "input": { "op": "patternSource", "pattern": "a\nb" } },
+  { "id": "config-pattern-source-cr", "input": { "op": "patternSource", "pattern": "a\rb" } },
+  { "id": "config-pattern-source-u2028", "input": { "op": "patternSource", "pattern": "a b" } },
+  { "id": "config-pattern-source-u2029", "input": { "op": "patternSource", "pattern": "a b" } },
+  { "id": "config-matches-unicode-question", "input": { "op": "matchesIgnore", "patterns": ["a?b"], "path": "a😀b" } },
+  { "id": "config-matches-unicode-two", "input": { "op": "matchesIgnore", "patterns": ["a??b"], "path": "a😀b" } },
+  { "id": "config-matches-newline-star", "input": { "op": "matchesIgnore", "patterns": ["a*b"], "path": "a\nb" } },
+  { "id": "config-matches-globstar-newline", "input": { "op": "matchesIgnore", "patterns": ["**"], "path": "a\nb" } },
+  {
+    "id": "config-nonfinite-marker-object",
+    "input": {
+      "op": "validateConfig",
+      "raw": {
+        "\u0000offing:non-finite": "Infinity"
+      }
+    }
+  },
+  {
+    "id": "config-nonfinite-marker-failon",
+    "input": {
+      "op": "validateConfig",
+      "raw": {
+        "failOn": {
+          "\u0000offing:non-finite": "Infinity"
+        }
+      }
+    }
+  },
+  {
+    "id": "config-failon-toString",
+    "input": {
+      "op": "validateConfig",
+      "raw": {
+        "failOn": {
+          "toString": 1
+        }
+      }
+    }
+  },
+  {
+    "id": "config-lone-ignore-text",
+    "input": {
+      "op": "validateConfigText",
+      "text": "{\"ignore\":\"\\ud83d\"}"
+    }
+  },
+  {
+    "id": "config-lone-autopilot-text",
+    "input": {
+      "op": "validateConfigText",
+      "text": "{\"autopilot\":{\"allowedPaths\":[\"a\\ud83d\"],\"tests\":[[\"node\",\"a\\ud83d\"]]}}"
+    }
+  },
+  {
+    "id": "config-pull-zone-invalid-offset",
+    "input": {
+      "op": "validateConfig",
+      "raw": {
+        "pullRequests": {
+          "window": {
+            "timezone": "+1€"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "config-pull-zone-offset-minus",
+    "input": {
+      "op": "validateConfig",
+      "raw": {
+        "pullRequests": {
+          "window": {
+            "timezone": "−05:30"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "config-pull-zone-offset-0530",
+    "input": {
+      "op": "validateConfig",
+      "raw": {
+        "pullRequests": {
+          "window": {
+            "timezone": "+0530"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "config-pull-zone-kelvin",
+    "input": {
+      "op": "validateConfig",
+      "raw": {
+        "pullRequests": {
+          "window": {
+            "timezone": "Asia/Kamchatka"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "config-pull-zone-kamchatka",
+    "input": {
+      "op": "validateConfig",
+      "raw": {
+        "pullRequests": {
+          "window": {
+            "timezone": "Asia/Kamchatka"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "config-pull-zone-kamchatka-lower",
+    "input": {
+      "op": "validateConfig",
+      "raw": {
+        "pullRequests": {
+          "window": {
+            "timezone": "asia/kamchatka"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "config-pull-zone-alias-upper",
+    "input": {
+      "op": "validateConfig",
+      "raw": {
+        "pullRequests": {
+          "window": {
+            "timezone": "CANADA/EAST-SASKATCHEWAN"
+          }
+        }
+      }
+    }
+  }
+]

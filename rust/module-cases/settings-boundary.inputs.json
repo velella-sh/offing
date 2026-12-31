@@ -1,0 +1,165 @@
+[
+  {
+    "id": "boundary-github-repo",
+    "input": {
+      "op": "boundaryGithubRequest",
+      "response": {
+        "default_branch": "main",
+        "full_name": "o/r"
+      }
+    }
+  },
+  {
+    "id": "boundary-github-default-url",
+    "input": {
+      "op": "boundaryGithubRequest",
+      "removeApiUrl": true,
+      "response": {
+        "default_branch": "main"
+      }
+    }
+  },
+  {
+    "id": "boundary-github-body",
+    "input": {
+      "op": "boundaryGithubRequest",
+      "method": "POST",
+      "path": "/repos/o/r/pulls",
+      "body": {
+        "title": "t",
+        "head": "b",
+        "base": "main",
+        "body": "x"
+      },
+      "response": {
+        "number": 3,
+        "html_url": "https://github.test/o/r/pull/3"
+      }
+    }
+  },
+  {
+    "id": "boundary-find-empty",
+    "input": {
+      "op": "boundaryFindPullRequest",
+      "branch": "offing/upgrade/x",
+      "pulls": []
+    }
+  },
+  {
+    "id": "boundary-find-open",
+    "input": {
+      "op": "boundaryFindPullRequest",
+      "branch": "offing/upgrade/x",
+      "pulls": [
+        {
+          "number": 5,
+          "state": "open",
+          "head": {
+            "ref": "offing/upgrade/x",
+            "repo": {
+              "full_name": "o/r"
+            }
+          },
+          "html_url": "u",
+          "merged_at": null,
+          "node_id": "n"
+        }
+      ]
+    }
+  },
+  {
+    "id": "boundary-upsert-opened",
+    "input": {
+      "op": "boundaryUpsert",
+      "branch": "offing/upgrade/x",
+      "body": "body",
+      "title": "title",
+      "existing": null,
+      "response": {
+        "number": 3,
+        "html_url": "https://github.test/o/r/pull/3"
+      }
+    }
+  },
+  {
+    "id": "boundary-upsert-updated",
+    "input": {
+      "op": "boundaryUpsert",
+      "branch": "offing/upgrade/x",
+      "body": "body",
+      "title": "title",
+      "existing": {
+        "number": 5,
+        "state": "open",
+        "head": {
+          "ref": "offing/upgrade/x",
+          "repo": {
+            "full_name": "o/r"
+          }
+        },
+        "html_url": "u",
+        "merged_at": null,
+        "node_id": "n"
+      },
+      "response": {}
+    }
+  },
+  {
+    "id": "boundary-limit-open",
+    "input": {
+      "op": "boundaryLimitRefusal",
+      "existing": {
+        "state": "open",
+        "number": 5
+      },
+      "config": {},
+      "pulls": []
+    }
+  },
+  {
+    "id": "boundary-limit-cap",
+    "input": {
+      "op": "boundaryLimitRefusal",
+      "existing": null,
+      "config": {
+        "pullRequests": {
+          "maxOpen": 1
+        }
+      },
+      "pulls": [
+        {
+          "number": 1,
+          "head": {
+            "ref": "offing/other",
+            "repo": {
+              "full_name": "o/r"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "boundary-limit-fork",
+    "input": {
+      "op": "boundaryLimitRefusal",
+      "existing": null,
+      "config": {
+        "pullRequests": {
+          "maxOpen": 1
+        }
+      },
+      "pulls": [
+        {
+          "number": 2,
+          "head": {
+            "ref": "offing/other",
+            "repo": {
+              "full_name": "fork/r"
+            }
+          }
+        }
+      ]
+    }
+  }
+]

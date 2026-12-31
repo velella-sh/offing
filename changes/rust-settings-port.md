@@ -1,0 +1,1 @@
+- Port the Settings modules to Rust with differential fixtures for configuration, limits, locale fallback, and errors.
