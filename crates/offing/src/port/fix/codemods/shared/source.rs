@@ -97,10 +97,29 @@ pub fn resolve_posix(base: &str, path: &str) -> String {
     normalize_posix(&format!("{cwd}/{path}"))
 }
 
+fn already_absolute(path: &str) -> bool {
+    path.starts_with('/')
+        || (cfg!(windows) && {
+            let bytes = path.as_bytes();
+            bytes.len() >= 3
+                && bytes[0].is_ascii_alphabetic()
+                && bytes[1] == b':'
+                && matches!(bytes[2], b'/' | b'\\')
+        })
+}
+
 /// Node's `path.posix.relative`.
 pub fn relative_posix(from: &str, to: &str) -> String {
-    let from = resolve_posix("", from);
-    let to = resolve_posix("", to);
+    let from = if already_absolute(from) {
+        normalize_posix(from)
+    } else {
+        resolve_posix("", from)
+    };
+    let to = if already_absolute(to) {
+        normalize_posix(to)
+    } else {
+        resolve_posix("", to)
+    };
     if from == to {
         return String::new();
     }
