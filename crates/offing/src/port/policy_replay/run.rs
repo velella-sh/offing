@@ -1076,7 +1076,8 @@ mod tests {
         assert_eq!(run.stop_reason, ReplayStopReason::TimeBudget);
         assert_eq!(run.outcomes[0].state(), "pending");
         assert_eq!(run.timing.scanned, 0);
-        assert!(cache.get("missing").is_none());
+        let key = replay_scan_key_parts(&"a".repeat(40), &"b".repeat(40), &provenance).unwrap();
+        assert!(cache.get(&key).is_none());
     }
 
     #[test]
