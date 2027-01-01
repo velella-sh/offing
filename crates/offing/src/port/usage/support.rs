@@ -1,6 +1,6 @@
 //! Package-local helpers for the Source Usage port: JavaScript string units and regexes.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, VecDeque};
 use std::sync::{LazyLock, Mutex};
 
 use fancy_regex::Regex;
@@ -126,22 +126,54 @@ pub fn split_lines(source: &str) -> Vec<String> {
     lines
 }
 
-/// Compiles a JavaScript-style regular expression once per pattern string.
+const REGEX_CACHE_LIMIT: usize = 512;
+
+#[derive(Default)]
+struct RegexCache {
+    entries: HashMap<String, Regex>,
+    order: VecDeque<String>,
+}
+
+impl RegexCache {
+    fn get(&mut self, pattern: &str) -> Option<Regex> {
+        let compiled = self.entries.get(pattern).cloned()?;
+        if let Some(position) = self.order.iter().position(|key| key == pattern) {
+            self.order.remove(position);
+        }
+        self.order.push_back(pattern.to_owned());
+        Some(compiled)
+    }
+
+    fn insert(&mut self, pattern: String, compiled: Regex) {
+        if !self.entries.contains_key(&pattern) {
+            while self.entries.len() >= REGEX_CACHE_LIMIT {
+                let Some(oldest) = self.order.pop_front() else {
+                    break;
+                };
+                self.entries.remove(&oldest);
+            }
+            self.order.push_back(pattern.clone());
+        }
+        self.entries.insert(pattern, compiled);
+    }
+}
+
+static REGEX_CACHE: LazyLock<Mutex<RegexCache>> =
+    LazyLock::new(|| Mutex::new(RegexCache::default()));
+
+/// Compiles a JavaScript-style regular expression, memoizing a bounded LRU set of patterns.
 pub fn regex(pattern: &str) -> CoreResult<Regex> {
-    static CACHE: LazyLock<Mutex<HashMap<String, Regex>>> =
-        LazyLock::new(|| Mutex::new(HashMap::new()));
-    if let Some(compiled) = CACHE
+    if let Some(compiled) = REGEX_CACHE
         .lock()
         .unwrap_or_else(|poisoned| poisoned.into_inner())
         .get(pattern)
-        .cloned()
     {
         return Ok(compiled);
     }
     let source = js_regex_source(pattern);
     let compiled = Regex::new(&source)
         .map_err(|error| JsError::syntax_error(format!("invalid regex: {error}")))?;
-    CACHE
+    REGEX_CACHE
         .lock()
         .unwrap_or_else(|poisoned| poisoned.into_inner())
         .insert(pattern.to_owned(), compiled.clone());
@@ -150,7 +182,7 @@ pub fn regex(pattern: &str) -> CoreResult<Regex> {
 
 /// JavaScript `String.prototype.trim` for the whitespace classes the runtime recognizes.
 pub fn trim(text: &str) -> &str {
-    crate::port::required::js_trim(text)
+    text.trim_matches(is_js_whitespace)
 }
 
 /// JavaScript's default `<` string ordering, which compares UTF-16 code units.
@@ -193,5 +225,20 @@ mod tests {
         );
         let class = regex(r"[\s,]+").unwrap();
         assert!(class.is_match("\u{feff},").unwrap());
+        assert_eq!(trim("\u{feff} x \u{feff}"), "x");
+        assert_eq!(trim("\u{85} x \u{85}"), "\u{85} x \u{85}");
+        assert_eq!(trim("\u{feff}\u{85}x"), "\u{85}x");
+    }
+
+    #[test]
+    fn regex_cache_is_bounded() {
+        for index in 0..(REGEX_CACHE_LIMIT + 20) {
+            regex(&format!("^bounded{index}$")).unwrap();
+        }
+        let cache = REGEX_CACHE
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        assert!(cache.entries.len() <= REGEX_CACHE_LIMIT);
+        assert_eq!(cache.order.len(), cache.entries.len());
     }
 }

@@ -790,7 +790,7 @@ fn dart_deferred_prefixes_and_swift_aliases_and_dynamic_lookups() {
 
     let repo = Repo::new(&[(
         "Sources/Dynamic.swift",
-        "let type = NSClassFromString(runtimeName)\nlet symbol = dlsym(handle, symbolName)\nworker.perform(task)\n// NSProtocolFromString(name)\n",
+        "let type = NSClassFromString(runtimeName)\nlet symbol = dlsym(handle, symbolName)\nπNSClassFromString(runtimeName)\nworker.perform(task)\n// NSProtocolFromString(name)\n",
     )]);
     let dynamic =
         offing::port::usage::dynamic_references::find_swift_dynamic_references(repo.path(), None)
@@ -807,6 +807,7 @@ fn dart_deferred_prefixes_and_swift_aliases_and_dynamic_lookups() {
                 "let type = NSClassFromString(runtimeName)".to_owned()
             ),
             (2, 14, "let symbol = dlsym(handle, symbolName)".to_owned()),
+            (3, 2, "πNSClassFromString(runtimeName)".to_owned()),
         ]
     );
 }

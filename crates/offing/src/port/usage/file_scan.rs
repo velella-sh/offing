@@ -10,7 +10,7 @@ use crate::port::usage::imports::{Binding, ImportReference, SwiftAlias};
 use crate::port::usage::php::{PHP_MAX_LINE, PhpAlias};
 use crate::port::usage::ruby::RubyAlias;
 use crate::port::usage::ruby_invocations::RUBY_MAX_LINE;
-use crate::port::usage::support::utf16_index;
+use crate::port::usage::support::{trim, utf16_index};
 use crate::port::usage::usage_results::UsageRecorder;
 use crate::types::{SourceLanguage, SourceLocation, SourceUsage, SourceUsageKind};
 
@@ -102,8 +102,7 @@ pub fn push_call_hits(
             if filter.skip_leading_backslash && matched.starts_with('\\') {
                 column += 1;
             }
-            let excerpt =
-                crate::port::required::js_trim(&text_at(&scan.lines, index as f64)).to_owned();
+            let excerpt = trim(&text_at(&scan.lines, index as f64)).to_owned();
             recorder.push(
                 contract_id,
                 SourceUsage {

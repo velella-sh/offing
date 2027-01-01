@@ -10,7 +10,7 @@ use crate::port::collation::locale_compare;
 use crate::port::engine::discover::resolve_path;
 use crate::port::node_file_system::NodeFileSystem;
 use crate::port::paths::child_posix_path;
-use crate::port::required::{CoreResult, JsError, js_trim};
+use crate::port::required::{CoreResult, JsError};
 use crate::port::source_files::{MemoryFileSystem, language_for};
 use crate::port::usage::binding_budget::usage_analysis_skip;
 use crate::port::usage::call_matching::match_call_usage;
@@ -26,7 +26,7 @@ use crate::port::usage::module_matches::module_matches;
 use crate::port::usage::parsers::parsed_usages;
 use crate::port::usage::php::php_uses;
 use crate::port::usage::ruby::ruby_aliases;
-use crate::port::usage::support::split_lines;
+use crate::port::usage::support::{split_lines, trim};
 use crate::port::usage::usage_results::{ParsedUsages, UsageRecorder};
 use crate::types::{
     SourceLanguage, SourceLocation, SourceUsage, SourceUsageAnalysis, SourceUsageContract,
@@ -102,7 +102,7 @@ fn match_import_usage(
         if !module_matches(&reference.module, module, &scan.language) {
             continue;
         }
-        let excerpt = js_trim(&text_at(&scan.lines, reference.line - 1.0)).to_owned();
+        let excerpt = trim(&text_at(&scan.lines, reference.line - 1.0)).to_owned();
         recorder.push(
             contract_id,
             SourceUsage {
@@ -147,7 +147,7 @@ fn match_config_key_usage(
                     column: Some(column),
                     json_pointer: None,
                 },
-                excerpt: js_trim(line).to_owned(),
+                excerpt: trim(line).to_owned(),
             },
         )?;
     }

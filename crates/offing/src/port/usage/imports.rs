@@ -285,7 +285,7 @@ pub fn go_imports(lines: &[String], masked_lines: &[String]) -> CoreResult<Vec<I
     let group_close = regex(r"^\s*\)")?;
     let group_end = regex(r"\)\s*$")?;
     let single = regex(r#"^\s*import\s+(?:[A-Za-z_][A-Za-z0-9_]*\s+|\.\s+)?""#)?;
-    let import_word = regex(r"^\s*import\b")?;
+    let import_word = regex(r"^\s*import(?![A-Za-z0-9_])")?;
     for (index, masked) in masked_lines.iter().enumerate() {
         let line = line_at(lines, index);
         let candidate = if in_group {

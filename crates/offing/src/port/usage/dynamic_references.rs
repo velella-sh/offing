@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::port::collation::locale_compare;
 use crate::port::node_file_system::NodeFileSystem;
-use crate::port::required::{CoreResult, JsError, js_number, js_trim};
+use crate::port::required::{CoreResult, JsError, js_number};
 use crate::port::source_usage::walk_language_files;
 use crate::port::usage::checkout::checkout_source_ignored;
 use crate::port::usage::file_scan::SourceFile;
@@ -15,7 +15,7 @@ use crate::port::usage::php::{
     php_variable_calls,
 };
 use crate::port::usage::ruby_invocations::{RubyKind, RubyScanSkip, ruby_invocations};
-use crate::port::usage::support::{regex, split_lines, utf16_index};
+use crate::port::usage::support::{regex, split_lines, trim, utf16_index};
 use crate::types::{ScanFileSystem, SourceLanguage};
 
 const RUBY_DYNAMIC_REASON: &str =
@@ -238,9 +238,10 @@ pub fn find_dart_dynamic_references(
 ) -> CoreResult<Vec<DartDynamicReference>> {
     let default_fs = NodeFileSystem;
     let file_system = file_system.unwrap_or(&default_fs);
-    let lookup = regex(r"\bFunction\s*\.\s*apply\s*\(")?;
-    let mirror_lookup = regex(r"\b(?:reflect|reflectClass|reflectType|currentMirrorSystem)\s*\(")?;
-    let import_line = regex(r"^\s*import\b")?;
+    let lookup = regex(r"(?<![A-Za-z0-9_])Function\s*\.\s*apply\s*\(")?;
+    let mirror_lookup =
+        regex(r"(?<![A-Za-z0-9_])(?:reflect|reflectClass|reflectType|currentMirrorSystem)\s*\(")?;
+    let import_line = regex(r"^\s*import(?![A-Za-z0-9_])")?;
     let mirrors_import = regex(r#"^\s*import\s*['"]dart:mirrors['"]"#)?;
     let mut found = Vec::new();
     walk_language_files(root, SourceLanguage::Dart, file_system, &mut |file| {
@@ -270,7 +271,7 @@ pub fn find_dart_dynamic_references(
                         path: file.path.clone(),
                         line: (index + 1) as f64,
                         column: column as f64,
-                        reference: js_trim(lines.get(index).map_or("", String::as_str)).to_owned(),
+                        reference: trim(lines.get(index).map_or("", String::as_str)).to_owned(),
                         reason: DART_DYNAMIC_REASON.to_owned(),
                     });
                 }
@@ -294,7 +295,7 @@ pub fn find_swift_dynamic_references(
     let default_fs = NodeFileSystem;
     let file_system = file_system.unwrap_or(&default_fs);
     let lookup = regex(
-        r"\b(?:NSClassFromString|NSProtocolFromString|NSSelectorFromString|Selector|objc_getClass|sel_registerName|dlsym)\s*\(",
+        r"(?<![A-Za-z0-9_])(?:NSClassFromString|NSProtocolFromString|NSSelectorFromString|Selector|objc_getClass|sel_registerName|dlsym)\s*\(",
     )?;
     let mut found = Vec::new();
     walk_language_files(root, SourceLanguage::Swift, file_system, &mut |file| {
@@ -311,7 +312,7 @@ pub fn find_swift_dynamic_references(
                     path: file.path.clone(),
                     line: (index + 1) as f64,
                     column: column as f64,
-                    reference: js_trim(lines.get(index).map_or("", String::as_str)).to_owned(),
+                    reference: trim(lines.get(index).map_or("", String::as_str)).to_owned(),
                     reason: SWIFT_DYNAMIC_REASON.to_owned(),
                 });
             }

@@ -4,9 +4,9 @@ use std::collections::HashSet;
 
 use indexmap::IndexMap;
 
-use crate::port::required::CoreResult;
-use crate::port::usage::support::split_lines;
-use crate::port::usage::tree_sitter::{line_excerpt, line_locator};
+use crate::port::required::{CoreResult, JsError};
+use crate::port::usage::support::{split_lines, trim};
+use crate::port::usage::tree_sitter::line_locator;
 use crate::types::{
     SourceLanguage, SourceLocation, SourceUsage, SourceUsageContract, SourceUsageKind,
 };
@@ -28,6 +28,17 @@ impl UsageContext {
             locate: line_locator(source)?,
         })
     }
+}
+
+fn line_excerpt(lines: &[String], line: f64) -> CoreResult<String> {
+    if !line.is_finite() || line.fract() != 0.0 || line < 1.0 || line - 1.0 >= lines.len() as f64 {
+        return Err(JsError::error("missing the source line"));
+    }
+    let index = (line - 1.0) as usize;
+    let text = lines
+        .get(index)
+        .ok_or_else(|| JsError::error("missing the source line"))?;
+    Ok(trim(text).to_owned())
 }
 
 /// The location and excerpt of the source at one offset.

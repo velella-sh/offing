@@ -1,13 +1,13 @@
 //! Port of `src/engine/discover.ts`.
 
 use std::collections::BTreeSet;
-use std::path::{Component, PathBuf};
 
 use crate::port::collation::locale_compare;
 use crate::port::detector_inputs::{declares_input, trim_trailing_slashes};
 use crate::port::engine::detect::EngineDetector;
 use crate::port::node_file_system::NodeFileSystem;
-use crate::port::paths::child_posix_path;
+use crate::port::offing_error::{js_join, js_resolve};
+use crate::port::paths::{child_posix_path, relative_posix};
 use crate::port::required::{CoreResult, JsError};
 use crate::port::usage::support::js_string_cmp;
 use crate::types::{DetectorInputs, ScanCoverage, ScanFileSystem};
@@ -75,87 +75,11 @@ fn skipped_read(error: &std::io::Error) -> bool {
 }
 
 pub(crate) fn resolve_path(path: &str) -> String {
-    let normalized = if std::path::MAIN_SEPARATOR == '\\' {
-        path.replace('\\', "/")
-    } else {
-        path.to_owned()
-    };
-    let absolute = if normalized.starts_with('/') {
-        PathBuf::from(normalized)
-    } else {
-        let cwd = std::env::current_dir().unwrap_or_else(|_| PathBuf::from("/"));
-        let mut base = cwd.to_string_lossy().replace('\\', "/");
-        if !normalized.is_empty() {
-            if !base.ends_with('/') {
-                base.push('/');
-            }
-            base.push_str(&normalized);
-        }
-        PathBuf::from(base)
-    };
-    let mut parts: Vec<String> = Vec::new();
-    for component in absolute.components() {
-        match component {
-            Component::RootDir => {}
-            Component::CurDir => {}
-            Component::ParentDir => {
-                parts.pop();
-            }
-            Component::Normal(part) => parts.push(part.to_string_lossy().into_owned()),
-            Component::Prefix(prefix) => {
-                parts.push(prefix.as_os_str().to_string_lossy().into_owned());
-            }
-        }
-    }
-    format!("/{}", parts.join("/"))
+    js_resolve(&[path])
 }
 
 pub(crate) fn join_path(left: &str, right: &str) -> String {
-    let right = if std::path::MAIN_SEPARATOR == '\\' {
-        right.replace('\\', "/")
-    } else {
-        right.to_owned()
-    };
-    let left = if std::path::MAIN_SEPARATOR == '\\' {
-        left.replace('\\', "/")
-    } else {
-        left.to_owned()
-    };
-    if right.starts_with('/') {
-        return right;
-    }
-    if left.is_empty() {
-        return right;
-    }
-    format!("{}/{}", left.trim_end_matches('/'), right)
-}
-
-pub(crate) fn relative_path(from: &str, to: &str) -> String {
-    let from_resolved = resolve_path(from);
-    let to_resolved = resolve_path(to);
-    let from_parts: Vec<&str> = from_resolved
-        .split('/')
-        .filter(|part| !part.is_empty())
-        .collect();
-    let to_parts: Vec<&str> = to_resolved
-        .split('/')
-        .filter(|part| !part.is_empty())
-        .collect();
-    let mut common = 0;
-    while common < from_parts.len()
-        && common < to_parts.len()
-        && from_parts[common] == to_parts[common]
-    {
-        common += 1;
-    }
-    let mut parts: Vec<String> = Vec::new();
-    for _ in common..from_parts.len() {
-        parts.push("..".to_owned());
-    }
-    for part in &to_parts[common..] {
-        parts.push((*part).to_owned());
-    }
-    parts.join("/")
+    js_join(&[left, right])
 }
 
 fn list_coverage_files(
@@ -240,23 +164,17 @@ pub fn list_repository_files(
             .real_path(path)
             .unwrap_or_else(|_| path.to_owned())
     };
-    let excluded = excluded_directory.map(|excluded| {
-        let physical_root = physical(root);
-        let physical_excluded = physical(excluded);
-        resolve_path(&format!(
-            "{}/{}",
-            resolve_path(root),
-            relative_path(&physical_root, &physical_excluded)
-        ))
-    });
+    let base = resolve_path(root);
+    let excluded = excluded_directory
+        .map(|excluded| -> CoreResult<String> {
+            let physical_root = physical(root);
+            let physical_excluded = physical(excluded);
+            let relative = relative_posix(&physical_root, &physical_excluded)?;
+            Ok(js_resolve(&[&base, &relative]))
+        })
+        .transpose()?;
     let mut files = Vec::new();
-    walk_repository(
-        &resolve_path(root),
-        "",
-        excluded.as_deref(),
-        &mut files,
-        file_system,
-    )?;
+    walk_repository(&base, "", excluded.as_deref(), &mut files, file_system)?;
     Ok(files)
 }
 
