@@ -123,6 +123,18 @@ fn ascii_weight(character: char) -> Option<u32> {
         .map(|index| 1_000 + (index as u32) * 10)
 }
 
+const HALFWIDTH_KATAKANA_BASES: &str = "ヲァィゥェォャュョッーアイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン";
+
+fn halfwidth_katakana_base(character: char) -> Option<char> {
+    let code = character as u32;
+    if !(0xFF66..=0xFF9D).contains(&code) {
+        return None;
+    }
+    HALFWIDTH_KATAKANA_BASES
+        .chars()
+        .nth((code - 0xFF66) as usize)
+}
+
 fn symbol_weight(character: char) -> Option<u32> {
     let code = character as u32;
     let symbol = matches!(
@@ -250,6 +262,22 @@ fn collation_key(text: &str) -> CollationKey {
             }
             continue;
         }
+        if let Some(base) = halfwidth_katakana_base(character) {
+            let lower = base.to_lowercase().next().unwrap_or(base);
+            let primary = if lower.is_alphabetic() {
+                200_000 + lower as u32
+            } else {
+                300_000 + base as u32
+            };
+            push_marks_unit(
+                &mut key,
+                primary,
+                &[],
+                (base.is_uppercase(), Form::Fullwidth),
+                &mut pending_marks,
+            );
+            continue;
+        }
         if let Some((base, rank)) = LATIN.get(&character).copied() {
             push_marks_unit(
                 &mut key,
@@ -341,6 +369,11 @@ mod tests {
         );
         assert_eq!(sorted(&["Å", "Å", "A"]), ["A", "Å", "Å"]);
         assert_eq!(sorted(&["K", "K"]), ["K", "K"]);
+    }
+
+    #[test]
+    fn matches_baseline_halfwidth_katakana_and_cjk_order() {
+        assert_eq!(sorted(&["ｱ", "ア", "中文"]), ["ア", "ｱ", "中文"]);
     }
 
     #[test]
