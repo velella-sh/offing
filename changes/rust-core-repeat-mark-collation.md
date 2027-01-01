@@ -1,0 +1,1 @@
+- Match the TypeScript collation order for ideographic repeat marks (`々`/`〱`/`〲`) relative to kana iteration marks in the Rust port.
