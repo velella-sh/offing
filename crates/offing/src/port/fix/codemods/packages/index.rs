@@ -131,6 +131,13 @@ fn package_format(finding: &Finding) -> Option<Format> {
     None
 }
 
+fn comparable_path(path: &std::path::Path) -> Option<String> {
+    let text = path.to_str()?;
+    #[cfg(windows)]
+    let text = text.strip_prefix(r"\\?\").unwrap_or(text);
+    Some(resolve_posix("", text))
+}
+
 /// Reads a dependency manifest that is a regular file, inside the repository, and newline-terminated.
 pub fn manifest_source(root: &str, path: &str) -> Result<String, String> {
     let reason = "The dependency manifest is missing or uses a symbolic link.";
@@ -140,18 +147,18 @@ pub fn manifest_source(root: &str, path: &str) -> Result<String, String> {
     if path.starts_with('/') || path.contains('\\') || path.split('/').any(|part| part == "..") {
         return Err(reason.to_owned());
     }
-    let canonical_root = std::fs::canonicalize(root).ok();
-    let canonical = std::fs::canonicalize(&absolute).ok();
+    let canonical_root = std::fs::canonicalize(root)
+        .ok()
+        .and_then(|path| comparable_path(&path));
+    let canonical = std::fs::canonicalize(&absolute)
+        .ok()
+        .and_then(|path| comparable_path(&path));
     let entry = std::fs::symlink_metadata(&absolute).ok();
     let is_file = entry.as_ref().is_some_and(|metadata| metadata.is_file());
     let expected = canonical_root
         .as_deref()
-        .and_then(|root| root.to_str())
         .map(|root| resolve_posix(root, path));
-    if !is_file
-        || expected.is_none()
-        || canonical.as_deref().and_then(|path| path.to_str()) != expected.as_deref()
-    {
+    if !is_file || expected.is_none() || canonical != expected {
         return Err(reason.to_owned());
     }
     read_repository_file(root, path, "dependency manifest")

@@ -50,6 +50,10 @@ pub fn join_posix(parts: &[&str]) -> String {
 }
 
 fn normalize_posix(path: &str) -> String {
+    #[cfg(windows)]
+    let cleaned = path.replace('\\', "/");
+    #[cfg(windows)]
+    let path = cleaned.as_str();
     let absolute = path.starts_with('/');
     let mut parts: Vec<&str> = Vec::new();
     for segment in path.split('/') {
@@ -77,45 +81,55 @@ fn normalize_posix(path: &str) -> String {
     }
 }
 
-/// Node's `path.resolve` for POSIX paths.
+fn windows_drive_path(path: &str) -> bool {
+    #[cfg(windows)]
+    {
+        let bytes = path.as_bytes();
+        bytes.len() >= 3
+            && bytes[0].is_ascii_alphabetic()
+            && bytes[1] == b':'
+            && matches!(bytes[2], b'/' | b'\\')
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = path;
+        false
+    }
+}
+
+fn path_is_absolute(path: &str) -> bool {
+    path.starts_with('/') || windows_drive_path(path)
+}
+
+fn current_dir_path() -> String {
+    std::env::current_dir()
+        .map(|value| value.to_string_lossy().into_owned())
+        .unwrap_or_else(|_| "/".to_owned())
+}
+
+/// Node's `path.resolve` for POSIX paths, plus Windows drive-root support for filesystem calls.
 pub fn resolve_posix(base: &str, path: &str) -> String {
-    if path.starts_with('/') {
+    if path_is_absolute(path) {
         return normalize_posix(path);
     }
     let cwd = if base.is_empty() {
-        std::env::current_dir()
-            .map(|value| value.to_string_lossy().into_owned())
-            .unwrap_or_else(|_| "/".to_owned())
-    } else if base.starts_with('/') {
-        base.to_owned()
+        current_dir_path()
+    } else if path_is_absolute(base) {
+        normalize_posix(base)
     } else {
-        let cwd = std::env::current_dir()
-            .map(|value| value.to_string_lossy().into_owned())
-            .unwrap_or_else(|_| "/".to_owned());
-        format!("{cwd}/{base}")
+        normalize_posix(&format!("{}/{}", current_dir_path(), base))
     };
     normalize_posix(&format!("{cwd}/{path}"))
 }
 
-fn already_absolute(path: &str) -> bool {
-    path.starts_with('/')
-        || (cfg!(windows) && {
-            let bytes = path.as_bytes();
-            bytes.len() >= 3
-                && bytes[0].is_ascii_alphabetic()
-                && bytes[1] == b':'
-                && matches!(bytes[2], b'/' | b'\\')
-        })
-}
-
 /// Node's `path.posix.relative`.
 pub fn relative_posix(from: &str, to: &str) -> String {
-    let from = if already_absolute(from) {
+    let from = if path_is_absolute(from) {
         normalize_posix(from)
     } else {
         resolve_posix("", from)
     };
-    let to = if already_absolute(to) {
+    let to = if path_is_absolute(to) {
         normalize_posix(to)
     } else {
         resolve_posix("", to)
