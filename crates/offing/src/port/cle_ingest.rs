@@ -221,10 +221,19 @@ fn percent_encode_path(path: &str) -> String {
     output
 }
 
-/// `pathToFileURL(path).href` on POSIX.
+/// `pathToFileURL(path).href` for native POSIX and Windows paths.
 pub fn path_to_file_url(path: &str) -> String {
     let absolute = js_resolve(&[path]);
-    format!("file://{}", percent_encode_path(&absolute))
+    let normalized = absolute.replace('\\', "/");
+    if cfg!(windows) {
+        if normalized.starts_with("//") {
+            return format!("file:{}", percent_encode_path(&normalized));
+        }
+        if !normalized.starts_with('/') {
+            return format!("file:///{}", percent_encode_path(&normalized));
+        }
+    }
+    format!("file://{}", percent_encode_path(&normalized))
 }
 
 fn evidence_source(title: &str, url: String) -> EvidenceSource {
@@ -956,10 +965,19 @@ mod tests {
         );
         assert_eq!(finding.severity, Severity::High);
         assert_eq!(finding.deadline.as_deref(), Some("2024-01-01"));
-        assert_eq!(
-            finding.sources[0].url,
-            "file:///repo/node_modules/legacy-widget/cle.json"
-        );
+        if cfg!(windows) {
+            let url = &finding.sources[0].url;
+            assert!(url.starts_with("file:///"), "{url}");
+            assert!(
+                url.ends_with(":/repo/node_modules/legacy-widget/cle.json"),
+                "{url}"
+            );
+        } else {
+            assert_eq!(
+                finding.sources[0].url,
+                "file:///repo/node_modules/legacy-widget/cle.json"
+            );
+        }
         assert_eq!(
             finding.sources[1].url,
             "https://example.com/legacy-widget/eol"
