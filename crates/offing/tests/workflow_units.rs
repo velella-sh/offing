@@ -4,12 +4,16 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 
 use flate2::Compression;
 use flate2::write::GzEncoder;
-use offing::port::action_tree::{ActionTreeApi, ActionTreeSource, action_tree_detector_analyze};
+use offing::port::action_tree::{
+    ActionTreeApi, ActionTreeSource, action_tree_detector_analyze, action_tree_detector_scan,
+};
 use offing::port::detectors::container::image_lifecycle::image_lifecycle;
 use offing::port::detectors::container::os_packages::{
     judge_installed_packages, load_distribution_data,
 };
-use offing::port::detectors::container::package_database::PACKAGE_DATABASES;
+use offing::port::detectors::container::package_database::{
+    PACKAGE_DATABASES, PackageSource, read_package_database,
+};
 use offing::port::detectors::container::parse_compose::parse_compose;
 use offing::port::detectors::container::parse_devcontainer::parse_devcontainer;
 use offing::port::detectors::container::parse_dockerfile::{MAXIMUM_INPUT_BYTES, parse_dockerfile};
@@ -21,8 +25,8 @@ use offing::port::detectors::container::rpmdb::parse_rpm_database;
 use offing::port::detectors::database::parse_compose::parse_database_compose;
 use offing::port::detectors::github_actions::GitHubActionsDetector;
 use offing::port::job_deadlines::with_job_deadlines;
-use offing::port::lineage::index::repository_lineage;
-use offing::port::lineage::render::{render_lineage_mermaid, render_lineage_text};
+use offing::port::lineage::index::{ImageChain, LineageLink, repository_lineage};
+use offing::port::lineage::render::{chain_evidence, render_lineage_mermaid, render_lineage_text};
 use offing::port::required::{CoreResult, JsError};
 use offing::types::DetectorContext;
 use std::io::Write;
@@ -706,4 +710,121 @@ fn image_lifecycle_keeps_runtime_and_otp_rules() {
         Some("elixir.erlang.eol-26")
     );
     let _ = (JsError::error(""), fixture("container/README.md"));
+}
+
+#[test]
+fn package_database_skips_empty_names_and_architectures() {
+    struct MemorySource {
+        entries: HashMap<String, Vec<u8>>,
+    }
+    impl PackageSource for MemorySource {
+        fn path(&self, entry: &str) -> String {
+            entry.to_owned()
+        }
+        fn bytes(&self, entry: &str) -> Option<Vec<u8>> {
+            self.entries.get(entry).cloned()
+        }
+        fn list(&self, directory: &str) -> Option<Vec<String>> {
+            (directory == "var/lib/dpkg").then(|| vec!["status".to_owned()])
+        }
+    }
+    let source = MemorySource {
+        entries: HashMap::from([(
+            "var/lib/dpkg/status".to_owned(),
+            b"Package:\nVersion: 1.0\nArchitecture:\n\nPackage: kept\nVersion: 2.0\nArchitecture: amd64\nStatus: install ok installed\n\nPackage: removed\nVersion: 3.0\nStatus: deinstall ok config-files\n".to_vec(),
+        )]),
+    };
+    let packages = read_package_database(&source).unwrap().unwrap();
+    assert_eq!(
+        packages
+            .installed
+            .iter()
+            .map(|package| {
+                (
+                    package.name.as_str(),
+                    package.version.as_str(),
+                    package.arch.as_deref(),
+                )
+            })
+            .collect::<Vec<_>>(),
+        vec![("kept", "2.0", Some("amd64"))]
+    );
+    assert!(packages.unread.is_empty());
+}
+
+#[test]
+fn action_tree_scan_only_runs_the_base_detector() {
+    let root = PayRoot::new(
+        "action-scan",
+        &[(
+            ".github/workflows/ci.yml",
+            "on: push\njobs:\n  a:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: aaa/outer@v1\n",
+        )],
+    );
+    let context = DetectorContext {
+        root: root.path().to_owned(),
+        scanned_at: None,
+    };
+    let direct = GitHubActionsDetector.scan(&context).unwrap();
+    let mut api = CountingApi {
+        actions: HashMap::from([(
+            "aaa/outer".to_owned(),
+            "runs:\n  using: composite\n  steps:\n    - uses: actions/checkout@v2\n".to_owned(),
+        )]),
+        calls: Vec::new(),
+    };
+    let scanned = action_tree_detector_scan(
+        &GitHubActionsDetector,
+        &context,
+        &ActionTreeSource::new(None, true),
+        &mut api,
+    )
+    .unwrap();
+    assert_eq!(
+        serde_json::to_value(&scanned).unwrap(),
+        serde_json::to_value(&direct).unwrap()
+    );
+    assert!(api.calls.is_empty());
+}
+
+#[test]
+fn chain_evidence_deduplicates_repeated_parent_edges() {
+    let link0 = LineageLink {
+        reference: "node:18".into(),
+        resolved_reference: None,
+        path: "Dockerfile".into(),
+        line: 1,
+        stage: None,
+        repository: None,
+        digest: None,
+        parents: Vec::new(),
+        relationship: "from".into(),
+        status: "supported".into(),
+        rule_id: None,
+        deadline: None,
+        reason: None,
+        base_os: None,
+        matching_tags: None,
+        tag_lookup_incomplete: None,
+        producer: None,
+    };
+    let link1 = LineageLink {
+        reference: "node:20".into(),
+        line: 2,
+        parents: vec![0, 0],
+        ..link0.clone()
+    };
+    let chain = ImageChain {
+        image: "app:1.0".into(),
+        path: "Dockerfile".into(),
+        line: 1,
+        stage: None,
+        repository: None,
+        links: vec![link0, link1],
+        truncated: None,
+    };
+    assert_eq!(
+        chain_evidence(&chain, 1),
+        "Image lineage: app:1.0 → FROM node:18 (Dockerfile:1); FROM node:18 (Dockerfile:1) → FROM node:20 (Dockerfile:2)."
+    );
 }

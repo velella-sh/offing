@@ -80,11 +80,13 @@ fn parse_blocks(text: &str, name_key: &str, version_key: &str, arch_key: &str) -
             removed = false;
             arch = None;
         } else if let Some(rest) = line.strip_prefix(name_key) {
-            name = Some(js_trim(rest).to_owned());
+            let value = js_trim(rest);
+            name = (!value.is_empty()).then(|| value.to_owned());
         } else if let Some(rest) = line.strip_prefix(version_key) {
             version = Some((js_trim(rest).to_owned(), index + 1));
         } else if let Some(rest) = line.strip_prefix(arch_key) {
-            arch = Some(js_trim(rest).to_owned());
+            let value = js_trim(rest);
+            arch = (!value.is_empty()).then(|| value.to_owned());
         } else if let Some(rest) = line.strip_prefix("Status:") {
             removed = !INSTALLED_STATUS.is_match(rest);
         }

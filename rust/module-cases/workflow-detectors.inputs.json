@@ -2435,5 +2435,199 @@
       "op": "parseJavaRelease",
       "text": "JAVA_VERSION=\"not a version\"\n"
     }
+  },
+  {
+    "id": "package-claim-ended-falls-back-to-supported-deadline",
+    "input": {
+      "op": "packageClaimVerdict",
+      "facts": {
+        "purl": "pkg:deb/ubuntu/openssl",
+        "version": "3.0.2-0ubuntu1.10",
+        "distribution": "ubuntu",
+        "release": "22.04",
+        "architecture": "amd64"
+      },
+      "claims": [
+        {
+          "id": "claim.a-ended",
+          "layer": "distribution",
+          "purl": "pkg:deb/ubuntu/openssl",
+          "vers": "vers:deb/>=3.0.2-0ubuntu1|<3.0.3",
+          "status": "end-of-life",
+          "scope": {
+            "distribution": "ubuntu",
+            "release": "22.04"
+          },
+          "sources": [
+            {
+              "title": "Ubuntu",
+              "url": "https://ubuntu.com/security",
+              "accessedAt": "2026-12-22"
+            }
+          ]
+        },
+        {
+          "id": "claim.z-supported",
+          "layer": "distribution",
+          "purl": "pkg:deb/ubuntu/openssl",
+          "vers": "vers:deb/>=3.0.2-0ubuntu1|<3.0.3",
+          "status": "supported",
+          "effectiveTo": "2025-06-01",
+          "scope": {
+            "distribution": "ubuntu",
+            "release": "22.04"
+          },
+          "sources": [
+            {
+              "title": "Ubuntu",
+              "url": "https://ubuntu.com/security",
+              "accessedAt": "2026-12-22"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "workflow-run-lines-quoted-multiline",
+    "input": {
+      "op": "workflow.workflowRunLines",
+      "contents": "jobs:\n  test:\n    steps:\n      - run: \"echo a\n          echo b\"\n",
+      "composite": false
+    }
+  },
+  {
+    "id": "workflow-run-lines-empty-block",
+    "input": {
+      "op": "workflow.workflowRunLines",
+      "contents": "jobs:\n  test:\n    steps:\n      - run: |\n",
+      "composite": false
+    }
+  },
+  {
+    "id": "workflow-run-lines-spaces-block",
+    "input": {
+      "op": "workflow.workflowRunLines",
+      "contents": "jobs:\n  test:\n    steps:\n      - run: |\n    \n  next:\n    steps: []\n",
+      "composite": false
+    }
+  },
+  {
+    "id": "workflow-run-lines-alias-steps",
+    "input": {
+      "op": "workflow.workflowRunLines",
+      "contents": "jobs:\n  direct:\n    steps: &steps\n      - run: echo x\n  alias:\n    steps: *steps\n",
+      "composite": false
+    }
+  },
+  {
+    "id": "lineage-inputs-alias-steps",
+    "input": {
+      "op": "lineage.inputs",
+      "files": {
+        "Dockerfile": "FROM node:16\n",
+        ".github/workflows/ci.yml": "jobs:\n  a:\n    steps: &steps\n      - uses: docker/build-push-action@v5\n        with:\n          file: Dockerfile\n          tags: app:1.0\n  b:\n    steps: *steps\n"
+      }
+    }
+  },
+  {
+    "id": "lineage-inputs-alias-with-tags",
+    "input": {
+      "op": "lineage.inputs",
+      "files": {
+        "Dockerfile": "FROM node:16\n",
+        ".github/workflows/ci.yml": "jobs:\n  a:\n    steps:\n      - uses: docker/build-push-action@v5\n        with: &inputs\n          file: Dockerfile\n          tags: &tags app:1.0\n      - uses: docker/build-push-action@v5\n        with: *inputs\n      - uses: docker/build-push-action@v5\n        with:\n          file: Dockerfile\n          tags: *tags\n"
+      }
+    }
+  },
+  {
+    "id": "lineage-inputs-case-sensitive",
+    "input": {
+      "op": "lineage.inputs",
+      "files": {
+        "Dockerfile": "FROM node:16\n",
+        "COMPOSE.YAML": "services:\n  db:\n    image: redis:5\n",
+        ".github/workflows/CI.YML": "jobs:\n  a:\n    steps:\n      - uses: docker/build-push-action@v5\n        with:\n          file: Dockerfile\n          tags: app:2.0\n"
+      }
+    }
+  },
+  {
+    "id": "manifest-explicit-document-end",
+    "input": {
+      "op": "parseManifestImages",
+      "text": "apiVersion: v1\nkind: Pod\nspec:\n  containers:\n    - image: node:16\n...\napiVersion: v1\nkind: Pod\nspec:\n  containers:\n    - image: redis:5\n"
+    }
+  },
+  {
+    "id": "logical-lines-heredoc-angle",
+    "input": {
+      "op": "logicalLines",
+      "text": "RUN cat <<<EOF\nFROM node:16\n"
+    }
+  },
+  {
+    "id": "logical-lines-heredoc-backslash",
+    "input": {
+      "op": "logicalLines",
+      "text": "RUN cat <<\\EOF\nFROM node:16\n"
+    }
+  },
+  {
+    "id": "actions-alias-container",
+    "input": {
+      "op": "githubActions.analyze",
+      "files": {
+        ".github/workflows/ci.yml": "jobs:\n  direct:\n    container: &container\n      image: node:16\n  alias:\n    container: *container\n"
+      }
+    }
+  },
+  {
+    "id": "node-alias-steps",
+    "input": {
+      "op": "node.setupNodeVersions",
+      "contents": "jobs:\n  direct:\n    steps: &steps\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 16\n  alias:\n    steps: *steps\n"
+    }
+  },
+  {
+    "id": "matching-action-rule-unsafe-number",
+    "input": {
+      "op": "githubActions.matchingActionRule",
+      "rules": [
+        {
+          "id": "any",
+          "vers": "vers:semver/*"
+        }
+      ],
+      "version": "v9007199254740992"
+    }
+  },
+  {
+    "id": "action-tree-unreadable-action-yaml",
+    "input": {
+      "op": "actionTree.analyze",
+      "files": {
+        ".github/workflows/ci.yml": "jobs:\n  a:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: aaa/outer@v1\n"
+      },
+      "actions": {
+        "aaa/outer": "runs:\n  using: [unclosed\n"
+      }
+    }
+  },
+  {
+    "id": "job-deadlines-invalid-utf8",
+    "input": {
+      "op": "jobDeadlines",
+      "files": {
+        ".github/workflows/ci.yml": {
+          "base64": "am9iczoKICBhOgogICAgcnVucy1vbjogdWJ1bnR1LWxhdGVzdCAjIP8KICAgIHN0ZXBzOiBbXQo="
+        }
+      },
+      "result": {
+        "schemaVersion": "offing.scan.v1",
+        "scannedAt": "2026-12-28T00:00:00.000Z",
+        "findings": [],
+        "diagnostics": []
+      }
+    }
   }
 ]

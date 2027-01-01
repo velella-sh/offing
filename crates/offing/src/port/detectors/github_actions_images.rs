@@ -6,8 +6,8 @@ use crate::port::detectors::container::image_lifecycle::{
     ImageRules, image_lifecycle, image_reference, lifecycle_matches, rules_for,
 };
 use crate::port::detectors::github_actions_matrix::{
-    InputScope, Node, NodeKind, ResolvedInput, ScalarValue, expand_matrix, follow, job_entries,
-    map_get, matrix_note, parse_document, resolve_input,
+    InputScope, Node, NodeKind, ResolvedInput, ScalarValue, expand_matrix, job_entries, map_get,
+    matrix_note, parse_document, resolve_input,
 };
 use crate::port::required::CoreResult;
 use crate::port::rule_finding::rule_finding;
@@ -25,14 +25,8 @@ fn scalar_string(node: &Node) -> Option<&str> {
     }
 }
 
-fn step_images(
-    document: &crate::port::detectors::github_actions_matrix::Document,
-    job: &Node,
-) -> Vec<ResolvedInput> {
+fn step_images(job: &Node) -> Vec<ResolvedInput> {
     let Some(steps) = map_get(job, "steps") else {
-        return Vec::new();
-    };
-    let Some(steps) = follow(document, Some(steps)) else {
         return Vec::new();
     };
     let Some(items) = steps.seq_items() else {
@@ -40,19 +34,13 @@ fn step_images(
     };
     let mut result = Vec::new();
     for step in items {
-        let Some(step) = follow(document, Some(step)) else {
-            continue;
-        };
         if !step.is_map() {
             continue;
         }
-        let Some(node) = map_get(&step, "uses") else {
+        let Some(node) = map_get(step, "uses") else {
             continue;
         };
-        let Some(node) = follow(document, Some(node)) else {
-            continue;
-        };
-        let Some(value) = scalar_string(&node) else {
+        let Some(value) = scalar_string(node) else {
             continue;
         };
         let Some(rest) = value.strip_prefix(DOCKER_USES) else {
@@ -68,32 +56,24 @@ fn step_images(
     result
 }
 
-fn image_node(
-    document: &crate::port::detectors::github_actions_matrix::Document,
-    value: Option<&Node>,
-) -> Option<Node> {
-    let value = follow(document, value)?;
+fn image_node(value: &Node) -> Option<Node> {
     if value.is_map() {
-        let image = map_get(&value, "image")?;
-        follow(document, Some(image))
+        map_get(value, "image").cloned()
     } else {
-        Some(value)
+        Some(value.clone())
     }
 }
 
-fn job_image_nodes(
-    document: &crate::port::detectors::github_actions_matrix::Document,
-    job: &Node,
-) -> Vec<Node> {
+fn job_image_nodes(job: &Node) -> Vec<Node> {
     let mut result = Vec::new();
-    if let Some(container) = image_node(document, map_get(job, "container")) {
-        result.push(container);
-    }
-    if let Some(services) = map_get(job, "services")
-        && let Some(services) = follow(document, Some(services))
+    if let Some(container) = map_get(job, "container")
+        && let Some(node) = image_node(container)
     {
+        result.push(node);
+    }
+    if let Some(services) = map_get(job, "services") {
         for entry in services.map_entries().unwrap_or(&[]) {
-            if let Some(node) = image_node(document, Some(&entry.value)) {
+            if let Some(node) = image_node(&entry.value) {
                 result.push(node);
             }
         }
@@ -118,12 +98,12 @@ fn declared_images(contents: &str) -> Vec<ResolvedInput> {
             matrix: expand_matrix(&document, &job.value),
             env: Vec::new(),
         };
-        for node in job_image_nodes(&document, &job.value) {
+        for node in job_image_nodes(&job.value) {
             if scalar_string(&node).is_some() {
                 result.extend(resolve_input(&scope, &node));
             }
         }
-        result.extend(step_images(&document, &job.value));
+        result.extend(step_images(&job.value));
     }
     result
 }

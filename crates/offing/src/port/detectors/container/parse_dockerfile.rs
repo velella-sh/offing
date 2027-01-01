@@ -110,6 +110,7 @@ fn heredoc_starts(text: &str) -> Vec<HereDocument> {
         if byte == b'<' {
             let before = index.checked_sub(1).map(|i| bytes[i]);
             if before != Some(b'\\')
+                && before != Some(b'<')
                 && bytes.get(index + 1) == Some(&b'<')
                 && bytes.get(index + 2) != Some(&b'<')
             {
@@ -120,9 +121,6 @@ fn heredoc_starts(text: &str) -> Vec<HereDocument> {
                     cursor += 1;
                 }
                 while bytes.get(cursor).is_some_and(u8::is_ascii_whitespace) {
-                    cursor += 1;
-                }
-                if bytes.get(cursor) == Some(&b'\\') {
                     cursor += 1;
                 }
                 let quote = match bytes.get(cursor) {

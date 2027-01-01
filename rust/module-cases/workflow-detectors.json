@@ -18317,6 +18317,599 @@
       "expected": {
         "kind": "undefined"
       }
+    },
+    {
+      "id": "package-claim-ended-falls-back-to-supported-deadline",
+      "input": {
+        "op": "packageClaimVerdict",
+        "facts": {
+          "purl": "pkg:deb/ubuntu/openssl",
+          "version": "3.0.2-0ubuntu1.10",
+          "distribution": "ubuntu",
+          "release": "22.04",
+          "architecture": "amd64"
+        },
+        "claims": [
+          {
+            "id": "claim.a-ended",
+            "layer": "distribution",
+            "purl": "pkg:deb/ubuntu/openssl",
+            "vers": "vers:deb/>=3.0.2-0ubuntu1|<3.0.3",
+            "status": "end-of-life",
+            "scope": {
+              "distribution": "ubuntu",
+              "release": "22.04"
+            },
+            "sources": [
+              {
+                "title": "Ubuntu",
+                "url": "https://ubuntu.com/security",
+                "accessedAt": "2026-12-22"
+              }
+            ]
+          },
+          {
+            "id": "claim.z-supported",
+            "layer": "distribution",
+            "purl": "pkg:deb/ubuntu/openssl",
+            "vers": "vers:deb/>=3.0.2-0ubuntu1|<3.0.3",
+            "status": "supported",
+            "effectiveTo": "2025-06-01",
+            "scope": {
+              "distribution": "ubuntu",
+              "release": "22.04"
+            },
+            "sources": [
+              {
+                "title": "Ubuntu",
+                "url": "https://ubuntu.com/security",
+                "accessedAt": "2026-12-22"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "ruleId": "claim.a-ended",
+          "title": "openssl has its own support dates on ubuntu 22.04",
+          "summary": "openssl (ubuntu 22.04) lost support until 2025-06-01.",
+          "severity": "low",
+          "deadline": "2025-06-01",
+          "sources": [
+            {
+              "title": "Ubuntu",
+              "url": "https://ubuntu.com/security",
+              "accessedAt": "2026-12-22"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "workflow-run-lines-quoted-multiline",
+      "input": {
+        "op": "workflow.workflowRunLines",
+        "contents": "jobs:\n  test:\n    steps:\n      - run: \"echo a\n          echo b\"\n",
+        "composite": false
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "line": 4,
+            "script": "\"echo a",
+            "shell": "",
+            "start": 38,
+            "end": 45,
+            "inline": false,
+            "editable": false
+          },
+          {
+            "line": 5,
+            "script": "echo b\"",
+            "shell": "",
+            "start": 56,
+            "end": 63,
+            "inline": false,
+            "editable": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "workflow-run-lines-empty-block",
+      "input": {
+        "op": "workflow.workflowRunLines",
+        "contents": "jobs:\n  test:\n    steps:\n      - run: |\n",
+        "composite": false
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "line": 5,
+            "script": "",
+            "shell": "",
+            "start": 40,
+            "end": 40,
+            "inline": false,
+            "editable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "workflow-run-lines-spaces-block",
+      "input": {
+        "op": "workflow.workflowRunLines",
+        "contents": "jobs:\n  test:\n    steps:\n      - run: |\n    \n  next:\n    steps: []\n",
+        "composite": false
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "line": 5,
+            "script": "",
+            "shell": "",
+            "start": 44,
+            "end": 44,
+            "inline": false,
+            "editable": true
+          },
+          {
+            "line": 6,
+            "script": "",
+            "shell": "",
+            "start": 45,
+            "end": 45,
+            "inline": false,
+            "editable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "workflow-run-lines-alias-steps",
+      "input": {
+        "op": "workflow.workflowRunLines",
+        "contents": "jobs:\n  direct:\n    steps: &steps\n      - run: echo x\n  alias:\n    steps: *steps\n",
+        "composite": false
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "line": 4,
+            "script": "echo x",
+            "shell": "",
+            "start": 47,
+            "end": 53,
+            "inline": true,
+            "editable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "lineage-inputs-alias-steps",
+      "input": {
+        "op": "lineage.inputs",
+        "files": {
+          "Dockerfile": "FROM node:16\n",
+          ".github/workflows/ci.yml": "jobs:\n  a:\n    steps: &steps\n      - uses: docker/build-push-action@v5\n        with:\n          file: Dockerfile\n          tags: app:1.0\n  b:\n    steps: *steps\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "documents": [
+            {
+              "kind": "dockerfile",
+              "path": "Dockerfile",
+              "declarations": [
+                {
+                  "kind": "image",
+                  "value": "node:16",
+                  "line": 1
+                }
+              ],
+              "stages": [
+                {
+                  "name": "0",
+                  "reference": "node:16",
+                  "resolved": "node:16",
+                  "line": 1,
+                  "copies": [],
+                  "sourceLabels": []
+                }
+              ]
+            }
+          ],
+          "builds": [
+            {
+              "reference": "app:1.0",
+              "path": "Dockerfile",
+              "stage": 0,
+              "evidence": {
+                "path": ".github/workflows/ci.yml",
+                "line": 7
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "lineage-inputs-alias-with-tags",
+      "input": {
+        "op": "lineage.inputs",
+        "files": {
+          "Dockerfile": "FROM node:16\n",
+          ".github/workflows/ci.yml": "jobs:\n  a:\n    steps:\n      - uses: docker/build-push-action@v5\n        with: &inputs\n          file: Dockerfile\n          tags: &tags app:1.0\n      - uses: docker/build-push-action@v5\n        with: *inputs\n      - uses: docker/build-push-action@v5\n        with:\n          file: Dockerfile\n          tags: *tags\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "documents": [
+            {
+              "kind": "dockerfile",
+              "path": "Dockerfile",
+              "declarations": [
+                {
+                  "kind": "image",
+                  "value": "node:16",
+                  "line": 1
+                }
+              ],
+              "stages": [
+                {
+                  "name": "0",
+                  "reference": "node:16",
+                  "resolved": "node:16",
+                  "line": 1,
+                  "copies": [],
+                  "sourceLabels": []
+                }
+              ]
+            }
+          ],
+          "builds": [
+            {
+              "reference": "app:1.0",
+              "path": "Dockerfile",
+              "stage": 0,
+              "evidence": {
+                "path": ".github/workflows/ci.yml",
+                "line": 7
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "lineage-inputs-case-sensitive",
+      "input": {
+        "op": "lineage.inputs",
+        "files": {
+          "Dockerfile": "FROM node:16\n",
+          "COMPOSE.YAML": "services:\n  db:\n    image: redis:5\n",
+          ".github/workflows/CI.YML": "jobs:\n  a:\n    steps:\n      - uses: docker/build-push-action@v5\n        with:\n          file: Dockerfile\n          tags: app:2.0\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "documents": [
+            {
+              "kind": "dockerfile",
+              "path": "Dockerfile",
+              "declarations": [
+                {
+                  "kind": "image",
+                  "value": "node:16",
+                  "line": 1
+                }
+              ],
+              "stages": [
+                {
+                  "name": "0",
+                  "reference": "node:16",
+                  "resolved": "node:16",
+                  "line": 1,
+                  "copies": [],
+                  "sourceLabels": []
+                }
+              ]
+            }
+          ],
+          "builds": []
+        }
+      }
+    },
+    {
+      "id": "manifest-explicit-document-end",
+      "input": {
+        "op": "parseManifestImages",
+        "text": "apiVersion: v1\nkind: Pod\nspec:\n  containers:\n    - image: node:16\n...\napiVersion: v1\nkind: Pod\nspec:\n  containers:\n    - image: redis:5\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "image",
+            "value": "node:16",
+            "line": 5
+          },
+          {
+            "kind": "image",
+            "value": "redis:5",
+            "line": 11
+          }
+        ]
+      }
+    },
+    {
+      "id": "logical-lines-heredoc-angle",
+      "input": {
+        "op": "logicalLines",
+        "text": "RUN cat <<<EOF\nFROM node:16\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "text": "RUN cat <<<EOF",
+            "line": 1,
+            "spans": [
+              {
+                "start": 0,
+                "line": 1
+              }
+            ]
+          },
+          {
+            "text": "FROM node:16",
+            "line": 2,
+            "spans": [
+              {
+                "start": 0,
+                "line": 2
+              }
+            ]
+          },
+          {
+            "text": "",
+            "line": 3,
+            "spans": [
+              {
+                "start": 0,
+                "line": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "logical-lines-heredoc-backslash",
+      "input": {
+        "op": "logicalLines",
+        "text": "RUN cat <<\\EOF\nFROM node:16\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "text": "RUN cat <<\\EOF",
+            "line": 1,
+            "spans": [
+              {
+                "start": 0,
+                "line": 1
+              }
+            ]
+          },
+          {
+            "text": "FROM node:16",
+            "line": 2,
+            "spans": [
+              {
+                "start": 0,
+                "line": 2
+              }
+            ]
+          },
+          {
+            "text": "",
+            "line": 3,
+            "spans": [
+              {
+                "start": 0,
+                "line": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "actions-alias-container",
+      "input": {
+        "op": "githubActions.analyze",
+        "files": {
+          ".github/workflows/ci.yml": "jobs:\n  direct:\n    container: &container\n      image: node:16\n  alias:\n    container: *container\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "findings": [
+            {
+              "id": "container.node.eol-21-and-older:.github/workflows/ci.yml:4",
+              "ruleId": "container.node.eol-21-and-older",
+              "title": "Node.js image release lines 21 and older are end-of-life",
+              "summary": ".github/workflows/ci.yml uses node:16. These Node.js release lines no longer receive security or bug fixes, so images tagged with them are built on an unsupported runtime.",
+              "severity": "high",
+              "location": {
+                "path": ".github/workflows/ci.yml",
+                "line": 4
+              },
+              "replacement": "A node image on a supported release line, such as node:22",
+              "deadline": "2026-04-30",
+              "migration": {
+                "constraints": [
+                  "Keep the Dockerfile base image, Compose image, CI service containers, and the engines field in package.json on one supported Node.js release line.",
+                  "Confirm native modules and production dependencies support the target Node.js major."
+                ],
+                "steps": [
+                  {
+                    "id": "update-image-declaration",
+                    "title": "Update the base image",
+                    "instructions": "Change the reported FROM line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.",
+                    "targets": "declaration"
+                  },
+                  {
+                    "id": "align-image-surfaces",
+                    "title": "Align other image references",
+                    "instructions": "Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.",
+                    "targets": "all"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "docker build .",
+                    "purpose": "Build the image on the new base."
+                  },
+                  {
+                    "command": "docker run --rm IMAGE node --version",
+                    "purpose": "Confirm the container runs the intended Node.js version."
+                  }
+                ]
+              },
+              "sources": [
+                {
+                  "title": "Node.js end-of-life releases",
+                  "url": "https://nodejs.org/en/about/eol",
+                  "accessedAt": "2026-12-03",
+                  "archiveUrl": "https://web.archive.org/web/20261203111338/https://nodejs.org/en/about/eol",
+                  "archivedAt": "2026-12-03"
+                },
+                {
+                  "title": "Node.js Release Working Group schedule",
+                  "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+                  "accessedAt": "2026-12-03",
+                  "archiveUrl": "https://web.archive.org/web/20261103211635/https://github.com/nodejs/Release/blob/main/schedule.json",
+                  "archivedAt": "2026-11-03"
+                },
+                {
+                  "title": "Docker Official Image tags for node",
+                  "url": "https://github.com/docker-library/official-images/blob/master/library/node",
+                  "accessedAt": "2026-12-03",
+                  "archiveUrl": "https://web.archive.org/web/20261129170207/https://github.com/docker-library/official-images/blob/master/library/node",
+                  "archivedAt": "2026-11-29"
+                }
+              ]
+            }
+          ],
+          "unclassified": []
+        }
+      }
+    },
+    {
+      "id": "node-alias-steps",
+      "input": {
+        "op": "node.setupNodeVersions",
+        "contents": "jobs:\n  direct:\n    steps: &steps\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 16\n  alias:\n    steps: *steps\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "value": "16",
+            "line": 6,
+            "expression": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "matching-action-rule-unsafe-number",
+      "input": {
+        "op": "githubActions.matchingActionRule",
+        "rules": [
+          {
+            "id": "any",
+            "vers": "vers:semver/*"
+          }
+        ],
+        "version": "v9007199254740992"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "action-tree-unreadable-action-yaml",
+      "input": {
+        "op": "actionTree.analyze",
+        "files": {
+          ".github/workflows/ci.yml": "jobs:\n  a:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: aaa/outer@v1\n"
+        },
+        "actions": {
+          "aaa/outer": "runs:\n  using: [unclosed\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "findings": [],
+          "unclassified": [
+            {
+              "component": "aaa/outer",
+              "reference": "v1",
+              "reason": "action.yml is not readable YAML",
+              "location": {
+                "path": ".github/workflows/ci.yml",
+                "line": 5
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "job-deadlines-invalid-utf8",
+      "input": {
+        "op": "jobDeadlines",
+        "files": {
+          ".github/workflows/ci.yml": {
+            "base64": "am9iczoKICBhOgogICAgcnVucy1vbjogdWJ1bnR1LWxhdGVzdCAjIP8KICAgIHN0ZXBzOiBbXQo="
+          }
+        },
+        "result": {
+          "schemaVersion": "offing.scan.v1",
+          "scannedAt": "2026-12-28T00:00:00.000Z",
+          "findings": [],
+          "diagnostics": []
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": ".github/workflows/ci.yml",
+            "job": "a",
+            "line": 2,
+            "state": "undated",
+            "reason": "No finding with an end date."
+          }
+        ]
+      }
     }
   ]
 }

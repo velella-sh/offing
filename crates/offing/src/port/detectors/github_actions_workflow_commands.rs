@@ -9,7 +9,7 @@ use serde_json::{Value, json};
 
 use crate::port::collation::locale_compare;
 use crate::port::detectors::github_actions_matrix::{
-    Document, Node, NodeKind, Scalar, ScalarType, ScalarValue, follow, map_get, parse_document,
+    Document, Node, NodeKind, Scalar, ScalarType, ScalarValue, map_get, parse_document,
 };
 use crate::port::detectors::github_actions_runtime::action_runtime_finding;
 use crate::port::ebb_data::load_data_file;
@@ -95,8 +95,7 @@ pub fn commands_on_line(script: &str) -> Vec<String> {
     found
 }
 
-fn scalar_string(node: &Node, document: &Document) -> Option<String> {
-    let node = follow(document, Some(node))?;
+fn scalar_string(node: &Node, _document: &Document) -> Option<String> {
     match &node.kind {
         NodeKind::Scalar(Scalar {
             value: ScalarValue::String(text),
@@ -108,10 +107,8 @@ fn scalar_string(node: &Node, document: &Document) -> Option<String> {
 
 fn default_shell(document: &Document, map: &Node) -> Option<String> {
     let defaults = map_get(map, "defaults")?;
-    let defaults = follow(document, Some(defaults))?;
-    let run = map_get(&defaults, "run")?;
-    let run = follow(document, Some(run))?;
-    let shell = map_get(&run, "shell")?;
+    let run = map_get(defaults, "run")?;
+    let shell = map_get(run, "shell")?;
     scalar_string(shell, document)
 }
 
@@ -132,7 +129,7 @@ fn runner_shell(document: &Document, job: &Node) -> String {
 }
 
 fn step_runs(document: &Document, steps: Option<&Node>, shell: &str) -> Vec<(Node, String)> {
-    let Some(steps) = steps.and_then(|node| follow(document, Some(node))) else {
+    let Some(steps) = steps else {
         return Vec::new();
     };
     let Some(items) = steps.seq_items() else {
@@ -140,23 +137,17 @@ fn step_runs(document: &Document, steps: Option<&Node>, shell: &str) -> Vec<(Nod
     };
     let mut result = Vec::new();
     for step in items {
-        let Some(step) = follow(document, Some(step)) else {
-            continue;
-        };
         if !step.is_map() {
             continue;
         }
-        let Some(run) = map_get(&step, "run") else {
+        let Some(run) = map_get(step, "run") else {
             continue;
         };
-        let run = follow(document, Some(run));
-        let Some(run) = run else { continue };
-        if scalar_string(&run, document).is_none() {
+        if scalar_string(run, document).is_none() {
             continue;
         }
-        let effective = if map_get(&step, "shell").is_some() {
-            let shell_node = map_get(&step, "shell").and_then(|node| follow(document, Some(node)));
-            shell_node
+        let effective = if map_get(step, "shell").is_some() {
+            map_get(step, "shell")
                 .and_then(|node| match &node.kind {
                     NodeKind::Scalar(Scalar {
                         value: ScalarValue::String(text),
@@ -168,7 +159,7 @@ fn step_runs(document: &Document, steps: Option<&Node>, shell: &str) -> Vec<(Nod
         } else {
             shell.to_owned()
         };
-        result.push((run, effective));
+        result.push((run.clone(), effective));
     }
     result
 }
@@ -178,22 +169,16 @@ fn runs_in(document: &Document, root: &Node, composite: bool) -> Vec<(Node, Stri
         let Some(runs) = map_get(root, "runs") else {
             return Vec::new();
         };
-        let Some(runs) = follow(document, Some(runs)) else {
-            return Vec::new();
-        };
         if !runs.is_map() {
             return Vec::new();
         }
-        let using = map_get(&runs, "using").and_then(|node| scalar_string(node, document));
+        let using = map_get(runs, "using").and_then(|node| scalar_string(node, document));
         if using.as_deref() != Some("composite") {
             return Vec::new();
         }
-        return step_runs(document, map_get(&runs, "steps"), "");
+        return step_runs(document, map_get(runs, "steps"), "");
     }
     let Some(jobs) = map_get(root, "jobs") else {
-        return Vec::new();
-    };
-    let Some(jobs) = follow(document, Some(jobs)) else {
         return Vec::new();
     };
     if !jobs.is_map() {
@@ -202,16 +187,14 @@ fn runs_in(document: &Document, root: &Node, composite: bool) -> Vec<(Node, Stri
     let workflow_shell = default_shell(document, root);
     let mut result = Vec::new();
     for entry in jobs.map_entries().unwrap_or(&[]) {
-        let Some(job) = follow(document, Some(&entry.value)) else {
-            continue;
-        };
+        let job = &entry.value;
         if !job.is_map() {
             continue;
         }
-        let shell = default_shell(document, &job)
+        let shell = default_shell(document, job)
             .or_else(|| workflow_shell.clone())
-            .unwrap_or_else(|| runner_shell(document, &job));
-        result.extend(step_runs(document, map_get(&job, "steps"), &shell));
+            .unwrap_or_else(|| runner_shell(document, job));
+        result.extend(step_runs(document, map_get(job, "steps"), &shell));
     }
     result
 }
@@ -324,7 +307,9 @@ pub fn scalar_range(contents: &str, node: &Node) -> Option<(usize, usize)> {
             } else {
                 line_end
             };
-            let mut end = start;
+            let mut end = cursor;
+            let mut pending_end = None;
+            let mut has_content = false;
             while cursor < contents.len() {
                 let next_end = contents[cursor..]
                     .find('\n')
@@ -332,37 +317,35 @@ pub fn scalar_range(contents: &str, node: &Node) -> Option<(usize, usize)> {
                     .unwrap_or(contents.len());
                 let raw = &contents[cursor..next_end];
                 let text = raw.strip_suffix('\r').unwrap_or(raw);
+                let next_cursor = if next_end < contents.len() {
+                    next_end + 1
+                } else {
+                    next_end
+                };
                 if text.trim().is_empty() {
-                    cursor = if next_end < contents.len() {
-                        next_end + 1
-                    } else {
-                        next_end
-                    };
+                    pending_end = Some(next_cursor);
+                    cursor = next_cursor;
                     continue;
                 }
                 let indent = text.chars().take_while(|ch| *ch == ' ').count();
                 if indent <= leading {
                     break;
                 }
-                end = if next_end < contents.len() {
-                    next_end + 1
-                } else {
-                    next_end
-                };
-                cursor = if next_end < contents.len() {
-                    next_end + 1
-                } else {
-                    next_end
-                };
+                has_content = true;
+                end = next_cursor;
+                cursor = next_cursor;
+            }
+            if !has_content && let Some(pending_end) = pending_end {
+                end = pending_end;
             }
             Some((start, end))
         }
         ScalarType::QuoteDouble => {
-            let text = &contents[start..line_end];
+            let text = &contents[start..];
             Some((start, start + quoted_end(text, '"')))
         }
         ScalarType::QuoteSingle => {
-            let text = &contents[start..line_end];
+            let text = &contents[start..];
             Some((start, start + quoted_end(text, '\'')))
         }
         ScalarType::Plain => {

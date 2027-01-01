@@ -16,7 +16,7 @@ use crate::port::detectors::container::parse_dockerfile::{
 };
 use crate::port::detectors::container::parse_image::parse_image_reference;
 use crate::port::detectors::github_actions_matrix::{
-    Document, Node, map_get, parse_document, scalar_key_text,
+    Document, Node, NodeKind, ScalarValue, map_get, parse_document, scalar_key_text,
 };
 use crate::port::paths::child_posix_path;
 use crate::port::required::{CoreResult, js_trim};
@@ -44,11 +44,10 @@ const SKIPPED_DIRECTORIES: [&str; 11] = [
 static DOCKERFILE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"^(?:Dockerfile|Containerfile)|\.(?:Dockerfile|Containerfile)$").unwrap()
 });
-static COMPOSE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)^(?:docker-)?compose(?:\.[A-Za-z0-9_.-]+)?\.ya?ml$").unwrap()
-});
+static COMPOSE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^(?:docker-)?compose(?:\.[A-Za-z0-9_.-]+)?\.ya?ml$").unwrap());
 static WORKFLOW: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^\.github/workflows/[^/]+\.ya?ml$").unwrap());
+    LazyLock::new(|| Regex::new(r"^\.github/workflows/[^/]+\.ya?ml$").unwrap());
 static BUILD_PUSH: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^docker/build-push-action@[^\s$]+$").unwrap());
 static REPOSITORY_PATH: LazyLock<Regex> =
@@ -198,18 +197,13 @@ fn read_document(path: &str, contents: &str) -> CoreResult<LineageDocument> {
     })
 }
 
-fn string_value(document: &Document, map: &Node, key: &str) -> Option<String> {
+fn string_value(_document: &Document, map: &Node, key: &str) -> Option<String> {
     let node = map_get(map, key)?;
-    let node = crate::port::detectors::github_actions_matrix::follow(document, Some(node))?;
     match &node.kind {
-        crate::port::detectors::github_actions_matrix::NodeKind::Scalar(scalar) => {
-            match &scalar.value {
-                crate::port::detectors::github_actions_matrix::ScalarValue::String(text) => {
-                    Some(text.clone())
-                }
-                _ => None,
-            }
-        }
+        NodeKind::Scalar(scalar) => match &scalar.value {
+            ScalarValue::String(text) => Some(text.clone()),
+            _ => None,
+        },
         _ => None,
     }
 }
@@ -361,22 +355,13 @@ fn builds_from_step(
     let Some(inputs) = map_get(step, "with") else {
         return Vec::new();
     };
-    let Some(inputs) =
-        crate::port::detectors::github_actions_matrix::follow(document, Some(inputs))
-    else {
-        return Vec::new();
-    };
     if !inputs.is_map()
-        || map_get(&inputs, "build-args").is_some()
-        || map_get(&inputs, "build-contexts").is_some()
+        || map_get(inputs, "build-args").is_some()
+        || map_get(inputs, "build-contexts").is_some()
     {
         return Vec::new();
     }
-    let Some(tags) = map_get(&inputs, "tags") else {
-        return Vec::new();
-    };
-    let Some(tags) = crate::port::detectors::github_actions_matrix::follow(document, Some(tags))
-    else {
+    let Some(tags) = map_get(inputs, "tags") else {
         return Vec::new();
     };
     let Some(tags_scalar) = tags.scalar() else {
@@ -387,7 +372,7 @@ fn builds_from_step(
     else {
         return Vec::new();
     };
-    let Some(path) = build_file(document, &inputs) else {
+    let Some(path) = build_file(document, inputs) else {
         return Vec::new();
     };
     let Some(lineage_document) = documents.get(&path) else {
@@ -396,7 +381,7 @@ fn builds_from_step(
     if lineage_document.stages.is_empty() {
         return Vec::new();
     }
-    let stage = build_stage(document, &inputs, lineage_document);
+    let stage = build_stage(document, inputs, lineage_document);
     if stage < 0 {
         return Vec::new();
     }
@@ -404,7 +389,7 @@ fn builds_from_step(
     let Some(selected) = lineage_document.stages.get(stage) else {
         return Vec::new();
     };
-    let labels: Vec<String> = string_value(document, &inputs, "labels")
+    let labels: Vec<String> = string_value(document, inputs, "labels")
         .unwrap_or_default()
         .split('\n')
         .map(|line| line.strip_suffix('\r').unwrap_or(line))
@@ -461,42 +446,24 @@ fn read_builds(
     let Some(jobs) = map_get(&document.contents, "jobs") else {
         return Vec::new();
     };
-    let Some(jobs) = crate::port::detectors::github_actions_matrix::follow(&document, Some(jobs))
-    else {
-        return Vec::new();
-    };
     if !jobs.is_map() {
         return Vec::new();
     }
     let mut builds = Vec::new();
     for job in jobs.map_entries().unwrap_or(&[]) {
-        let Some(job) =
-            crate::port::detectors::github_actions_matrix::follow(&document, Some(&job.value))
-        else {
-            continue;
-        };
+        let job = &job.value;
         if !job.is_map() {
             continue;
         }
-        let Some(steps) = map_get(&job, "steps") else {
-            continue;
-        };
-        let Some(steps) =
-            crate::port::detectors::github_actions_matrix::follow(&document, Some(steps))
-        else {
+        let Some(steps) = map_get(job, "steps") else {
             continue;
         };
         let Some(items) = steps.seq_items() else {
             continue;
         };
         for step in items {
-            let Some(step) =
-                crate::port::detectors::github_actions_matrix::follow(&document, Some(step))
-            else {
-                continue;
-            };
             if step.is_map() {
-                builds.extend(builds_from_step(&document, &step, workflow, documents));
+                builds.extend(builds_from_step(&document, step, workflow, documents));
             }
         }
     }

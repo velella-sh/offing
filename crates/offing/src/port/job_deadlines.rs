@@ -271,7 +271,9 @@ pub fn with_job_deadlines(mut result: ScanResult) -> CoreResult<ScanResult> {
         .unwrap_or_else(|| result.scanned_at.chars().take(10).collect());
     let mut jobs = Vec::new();
     for file in find_workflow_files(&result.root)? {
-        let contents = std::fs::read_to_string(&file).unwrap_or_default();
+        let bytes =
+            std::fs::read(&file).map_err(|error| JsError::new("Error", error.to_string()))?;
+        let contents = String::from_utf8_lossy(&bytes);
         if contents.len() > MAXIMUM_WORKFLOW_BYTES {
             continue;
         }

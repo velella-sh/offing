@@ -218,7 +218,7 @@ pub fn parse_action_references(contents: &str) -> Vec<ActionReference> {
     references
 }
 
-const MAX_SAFE_INTEGER: &str = "9007199254740991";
+const MAX_SAFE_INTEGER: u64 = 9_007_199_254_740_991;
 
 /// A partial tag matches only a rule that covers the whole reported version line.
 pub fn matching_action_rule(rules: &[Value], version: &str) -> Option<Value> {
@@ -232,7 +232,11 @@ pub fn matching_action_rule(rules: &[Value], version: &str) -> Option<Value> {
     }
     let parsed: Vec<u64> = parts
         .iter()
-        .map(|part| part.parse::<u64>().ok())
+        .map(|part| {
+            part.parse::<u64>()
+                .ok()
+                .filter(|value| *value <= MAX_SAFE_INTEGER)
+        })
         .collect::<Option<Vec<_>>>()?;
     let major = parsed.first()?;
     let minor = parsed.get(1);
@@ -246,10 +250,10 @@ pub fn matching_action_rule(rules: &[Value], version: &str) -> Option<Value> {
         "{major}.{}.{}",
         minor
             .map(u64::to_string)
-            .unwrap_or_else(|| MAX_SAFE_INTEGER.into()),
+            .unwrap_or_else(|| MAX_SAFE_INTEGER.to_string()),
         patch
             .map(u64::to_string)
-            .unwrap_or_else(|| MAX_SAFE_INTEGER.into())
+            .unwrap_or_else(|| MAX_SAFE_INTEGER.to_string())
     );
     rules
         .iter()

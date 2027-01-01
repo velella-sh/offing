@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::port::detectors::github_actions_matrix::{
-    Document, InputScope, Node, NodeKind, ScalarValue, expand_matrix, follow, job_entries, map_get,
+    Document, InputScope, Node, NodeKind, ScalarValue, expand_matrix, job_entries, map_get,
     parse_document, resolve_input,
 };
 
@@ -50,8 +50,7 @@ impl SetupRuntime {
     }
 }
 
-fn scalar_value(node: &Node, document: &Document) -> Option<String> {
-    let node = follow(document, Some(node))?;
+fn scalar_value(node: &Node) -> Option<String> {
     match &node.kind {
         NodeKind::Scalar(scalar) => match &scalar.value {
             ScalarValue::String(text) => Some(text.clone()),
@@ -61,16 +60,12 @@ fn scalar_value(node: &Node, document: &Document) -> Option<String> {
     }
 }
 
-fn setup_runtime_input<'a>(
-    document: &'a Document,
-    step: &'a Node,
-    input: &SetupInput,
-) -> Option<Node> {
+fn setup_runtime_input(step: &Node, input: &SetupInput) -> Option<Node> {
     if !step.is_map() {
         return None;
     }
     let uses = map_get(step, "uses")?;
-    let uses = scalar_value(uses, document)?;
+    let uses = scalar_value(uses)?;
     let prefix = format!("{}@", input.component.to_lowercase());
     if !uses.to_lowercase().starts_with(&prefix) {
         return None;
@@ -83,12 +78,10 @@ fn setup_runtime_input<'a>(
     version.is_scalar().then_some(version.clone())
 }
 
-fn job_matrix(document: &Document, job: &Node) -> Option<Node> {
+fn job_matrix(job: &Node) -> Option<Node> {
     let strategy = map_get(job, "strategy")?;
-    let strategy = follow(document, Some(strategy))?;
-    let matrix = map_get(&strategy, "matrix")?;
-    let matrix = follow(document, Some(matrix))?;
-    matrix.is_map().then_some(matrix)
+    let matrix = map_get(strategy, "matrix")?;
+    matrix.is_map().then_some(matrix.clone())
 }
 
 fn has_anchors(document: &Document, node: &Node) -> bool {
@@ -122,17 +115,14 @@ fn resolve_versions(contents: &str, input: &SetupInput) -> (Vec<SetupNodeVersion
         let Some(steps) = map_get(&job.value, "steps") else {
             continue;
         };
-        let Some(steps) = follow(&document, Some(steps)) else {
-            continue;
-        };
         let Some(items) = steps.seq_items() else {
             continue;
         };
-        let matrix = job_matrix(&document, &job.value);
+        let matrix = job_matrix(&job.value);
         let expanded = expand_matrix(&document, &job.value);
         let job_env = map_get(&job.value, "env").cloned();
         for step in items {
-            let Some(version) = setup_runtime_input(&document, step, input) else {
+            let Some(version) = setup_runtime_input(step, input) else {
                 continue;
             };
             let step_env = map_get(step, "env").cloned();

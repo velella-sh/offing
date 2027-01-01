@@ -422,15 +422,10 @@ fn not_followed(step: &Step, reason: &str) -> DetectorUnclassifiedReference {
     }
 }
 
-fn children(step: &Step, text: &str, tree: &mut Tree) -> Vec<Step> {
-    if runs_using(text)
-        .ok()
-        .flatten()
-        .as_ref()
-        .and_then(Value::as_str)
-        != Some("composite")
-    {
-        return Vec::new();
+fn children(step: &Step, text: &str, tree: &mut Tree) -> Result<Vec<Step>, TreeError> {
+    let using = runs_using(text)?;
+    if using.as_ref().and_then(Value::as_str) != Some("composite") {
+        return Ok(Vec::new());
     }
     let next = parse_action_references(text);
     if !next.is_empty() && step.chain.len() > MAX_DEPTH {
@@ -438,9 +433,10 @@ fn children(step: &Step, text: &str, tree: &mut Tree) -> Vec<Step> {
             step,
             &format!("its actions are nested more than {MAX_DEPTH} deep"),
         ));
-        return Vec::new();
+        return Ok(Vec::new());
     }
-    next.into_iter()
+    Ok(next
+        .into_iter()
         .map(|reference| {
             let mut chain = step.chain.clone();
             chain.push(format!("{}@{}", reference.action, reference.reference));
@@ -452,7 +448,7 @@ fn children(step: &Step, text: &str, tree: &mut Tree) -> Vec<Step> {
                 line: step.line,
             }
         })
-        .collect()
+        .collect())
 }
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
@@ -487,8 +483,13 @@ fn walk(
                 if !flagged && let Some(runtime) = retired_runtime(&step, &text, rules)? {
                     tree.findings.push(runtime);
                 }
-                let next = children(&step, &text, tree);
-                queue.extend(next);
+                match children(&step, &text, tree) {
+                    Ok(next) => queue.extend(next),
+                    Err(TreeError::NotFollowed(reason)) => {
+                        tree.unclassified.push(not_followed(&step, &reason));
+                    }
+                    Err(TreeError::Fatal(error)) => return Err(error),
+                }
             }
             Err(TreeError::NotFollowed(reason)) => {
                 tree.unclassified.push(not_followed(&step, &reason));
@@ -567,7 +568,8 @@ pub fn action_tree_detector_scan(
     source: &ActionTreeSource,
     api: &mut dyn ActionTreeApi,
 ) -> CoreResult<Vec<DetectorFinding>> {
-    Ok(action_tree_detector_analyze(base, context, source, api)?.findings)
+    let _ = (source, api);
+    base.scan(context)
 }
 
 #[allow(dead_code)]

@@ -2,6 +2,8 @@
 
 use std::collections::{HashMap, HashSet};
 
+use indexmap::IndexSet;
+
 use crate::port::lineage::index::{ImageChain, ImageLineage, LineageLink};
 use crate::port::mermaid::escape_mermaid_label;
 use crate::port::required::CoreResult;
@@ -115,12 +117,12 @@ fn details(link: &LineageLink) -> String {
 
 /// The full evidence leading to one actionable link, including every route to a shared stage.
 pub fn chain_evidence(chain: &ImageChain, target: usize) -> String {
-    let mut edges: Vec<String> = Vec::new();
+    let mut edges: IndexSet<String> = IndexSet::new();
     let mut visited: HashSet<usize> = HashSet::new();
     fn visit(
         index: usize,
         chain: &ImageChain,
-        edges: &mut Vec<String>,
+        edges: &mut IndexSet<String>,
         visited: &mut HashSet<usize>,
     ) {
         if !visited.insert(index) {
@@ -130,10 +132,10 @@ pub fn chain_evidence(chain: &ImageChain, target: usize) -> String {
             return;
         };
         if link.parents.is_empty() {
-            edges.push(format!("{} → {}", inline(&chain.image), link_label(link)));
+            edges.insert(format!("{} → {}", inline(&chain.image), link_label(link)));
         }
         if let Some(producer) = &link.producer {
-            edges.push(format!(
+            edges.insert(format!(
                 "{} build declaration at {}",
                 inline(&link.reference),
                 location(
@@ -146,12 +148,15 @@ pub fn chain_evidence(chain: &ImageChain, target: usize) -> String {
         for parent in &link.parents {
             visit(*parent, chain, edges, visited);
             if let Some(previous) = chain.links.get(*parent) {
-                edges.push(format!("{} → {}", link_label(previous), link_label(link)));
+                edges.insert(format!("{} → {}", link_label(previous), link_label(link)));
             }
         }
     }
     visit(target, chain, &mut edges, &mut visited);
-    format!("Image lineage: {}.", edges.join("; "))
+    format!(
+        "Image lineage: {}.",
+        edges.into_iter().collect::<Vec<_>>().join("; ")
+    )
 }
 
 fn children_of(chain: &ImageChain) -> HashMap<usize, Vec<usize>> {

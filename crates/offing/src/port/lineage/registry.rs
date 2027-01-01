@@ -53,6 +53,9 @@ impl RegistryResponse {
     }
 }
 
+/// The HTTP boundary injected by the caller. Implementations must match the baseline fetch policy: never follow
+/// redirects, enforce a 5 second per-request and 20 second overall timeout, and cancel reading as soon as a response
+/// body exceeds `MAXIMUM_BODY` (2 MiB), so GHCR authorization is not forwarded to a redirect and memory stays bounded.
 pub trait RegistryClient {
     fn request(&mut self, request: &RegistryRequest) -> Result<RegistryResponse, String>;
 }

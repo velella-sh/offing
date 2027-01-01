@@ -203,14 +203,12 @@ pub(crate) fn package_claim_verdict_with_support(
     let Some(first) = deciding.first() else {
         return Ok((ClaimVerdict::Undefined, None));
     };
-    let deadline = if !ended.is_empty() {
-        let mut from: Vec<String> = ended
-            .iter()
-            .filter_map(|claim| string_field(claim, "effectiveFrom").map(str::to_owned))
-            .collect();
-        from = sorted_strings(from);
-        from.into_iter().next()
-    } else {
+    let mut from: Vec<String> = ended
+        .iter()
+        .filter_map(|claim| string_field(claim, "effectiveFrom").map(str::to_owned))
+        .collect();
+    from = sorted_strings(from);
+    let deadline = from.into_iter().next().or_else(|| {
         latest(
             &distribution
                 .iter()
@@ -218,7 +216,7 @@ pub(crate) fn package_claim_verdict_with_support(
                 .cloned()
                 .collect::<Vec<_>>(),
         )
-    };
+    });
     if ended.is_empty() && deadline.is_none() {
         return Ok((ClaimVerdict::Supported, None));
     }

@@ -32,7 +32,11 @@ fn single_documents(contents: &str) -> Vec<(usize, String)> {
     for (index, raw) in all[..count].iter().enumerate() {
         let line = raw.strip_suffix('\r').unwrap_or(raw);
         let trimmed = line.trim_end();
-        if trimmed == "---" || trimmed.starts_with("--- ") || trimmed.starts_with("---\t") {
+        let document_marker = (trimmed == "---"
+            || trimmed.starts_with("--- ")
+            || trimmed.starts_with("---\t"))
+            || (trimmed == "..." || trimmed.starts_with("... ") || trimmed.starts_with("...\t"));
+        if document_marker {
             flush(start_line, &mut lines);
             start_line = index + 1;
             continue;
