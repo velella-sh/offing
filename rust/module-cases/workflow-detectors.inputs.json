@@ -3120,5 +3120,19 @@
       "op": "parseCompose",
       "text": "x-notes: |\n  image: \"plain text\nservices:\n  db:\n    image: postgres:16\n"
     }
+  },
+  {
+    "id": "compose-string-tagged-build-false",
+    "input": {
+      "op": "parseCompose",
+      "text": "services:\n  db:\n    build: !!str false\n    image: postgres:16\n"
+    }
+  },
+  {
+    "id": "compose-string-tagged-build-null",
+    "input": {
+      "op": "parseCompose",
+      "text": "services:\n  db:\n    build: !!str null\n    image: postgres:16\n"
+    }
   }
 ]

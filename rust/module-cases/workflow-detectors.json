@@ -19866,6 +19866,28 @@
           }
         ]
       }
+    },
+    {
+      "id": "compose-string-tagged-build-false",
+      "input": {
+        "op": "parseCompose",
+        "text": "services:\n  db:\n    build: !!str false\n    image: postgres:16\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "compose-string-tagged-build-null",
+      "input": {
+        "op": "parseCompose",
+        "text": "services:\n  db:\n    build: !!str null\n    image: postgres:16\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
     }
   ]
 }

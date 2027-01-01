@@ -29,7 +29,7 @@ fn has_aliases(node: &Node) -> bool {
     }
 }
 
-fn has_local_build(service: &Node) -> bool {
+fn has_local_build(service: &Node, tagged_offsets: &[usize]) -> bool {
     if !service.is_map() {
         return false;
     }
@@ -37,12 +37,17 @@ fn has_local_build(service: &Node) -> bool {
         return false;
     };
     match &build.kind {
-        NodeKind::Scalar(scalar) => match &scalar.value {
-            ScalarValue::Null => false,
-            ScalarValue::Bool(false) => false,
-            ScalarValue::String(text) if text.is_empty() => false,
-            _ => true,
-        },
+        NodeKind::Scalar(scalar) => {
+            if tagged_offsets.contains(&build.offset) {
+                return !matches!(&scalar.value, ScalarValue::String(text) if text.is_empty());
+            }
+            match &scalar.value {
+                ScalarValue::Null => false,
+                ScalarValue::Bool(false) => false,
+                ScalarValue::String(text) if text.is_empty() => false,
+                _ => true,
+            }
+        }
         NodeKind::Map(_) => true,
         _ => false,
     }
@@ -341,7 +346,7 @@ fn parse_compose_inner(contents: &str) -> Vec<ComposeDeclaration> {
     }
     let mut declarations = Vec::new();
     for service in services.map_entries().unwrap_or(&[]) {
-        if !service.value.is_map() || has_local_build(&service.value) {
+        if !service.value.is_map() || has_local_build(&service.value, &tagged_offsets) {
             continue;
         }
         let Some(image) = map_get(&service.value, "image") else {
@@ -398,6 +403,29 @@ mod tests {
                 line: 6,
             }]
         );
+    }
+
+    #[test]
+    fn treats_string_tagged_build_values_as_non_empty_strings() {
+        for contents in [
+            "services:\n  db:\n    build: !!str false\n    image: postgres:16\n",
+            "services:\n  db:\n    build: !!str null\n    image: postgres:16\n",
+        ] {
+            assert!(parse_compose(contents).unwrap().is_empty());
+        }
+        for contents in [
+            "services:\n  db:\n    build: false\n    image: postgres:16\n",
+            "services:\n  db:\n    build: null\n    image: postgres:16\n",
+        ] {
+            assert_eq!(
+                parse_compose(contents).unwrap(),
+                vec![ComposeDeclaration {
+                    kind: "image".to_owned(),
+                    value: "postgres:16".to_owned(),
+                    line: 4,
+                }]
+            );
+        }
     }
 
     #[test]
