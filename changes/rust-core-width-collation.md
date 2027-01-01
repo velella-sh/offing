@@ -1,0 +1,1 @@
+- Match the TypeScript width-compatibility collation order for halfwidth katakana in the Rust port.
