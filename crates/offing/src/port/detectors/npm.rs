@@ -18,4 +18,6 @@ pub mod runtime;
 
 pub mod scripts;
 
+pub mod semver_shim;
+
 pub mod specifiers;

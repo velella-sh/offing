@@ -1,66 +1,105 @@
-//! Scaffold for `src/detectors/kubernetes/parse-manifest.ts`.
+//! Port of `src/detectors/kubernetes/parse-manifest.ts`.
 
-const SOURCE: &str = "src/detectors/kubernetes/parse-manifest.ts";
+use serde_json::Value;
 
-/// ```typescript
-/// literal(map: YAMLMap, key: string, lines: LineCounter): { text: string; line: number } | undefined
-/// ```
-pub fn literal(
-    _map_1: &serde_json::Value,
-    _key_2: &str,
-    _lines_3: &serde_json::Value,
-) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "literal")
+use crate::port::detectors::github_actions_matrix::{Node, ScalarType, ScalarValue};
+use crate::port::detectors::kubernetes::api_version::{is_kind, split_api_version};
+use crate::port::detectors::kubernetes::index::yaml;
+use crate::port::detectors::kubernetes::parse_helm::ApiDeclaration;
+use crate::port::required::js_trim;
+
+pub const MAXIMUM_INPUT_BYTES: usize = 1024 * 1024;
+pub const MAXIMUM_DOCUMENTS: usize = 500;
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct LiteralField {
+    pub text: String,
+    pub line: usize,
 }
 
-/// ```typescript
-/// readApiDeclaration(map: YAMLMap, lines: LineCounter): ApiDeclaration | undefined
-/// ```
-pub fn read_api_declaration(
-    _map_1: &serde_json::Value,
-    _lines_2: &serde_json::Value,
-) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "readApiDeclaration")
+/// Read a literal string scalar (plain or quoted) at a key of a mapping.
+pub fn literal(map: &Node, key: &str) -> Option<LiteralField> {
+    let node = yaml::map_get_node(map, key)?;
+    let scalar = node.scalar()?;
+    let ScalarValue::String(raw) = &scalar.value else {
+        return None;
+    };
+    if matches!(
+        scalar.scalar_type,
+        ScalarType::BlockLiteral | ScalarType::BlockFolded
+    ) {
+        return None;
+    }
+    if raw.starts_with(yaml::ALIAS_MARKER) {
+        return None;
+    }
+    Some(LiteralField {
+        text: js_trim(raw).to_owned(),
+        line: node.line,
+    })
 }
 
-/// ```typescript
-/// hasAlias(document: Document.Parsed): boolean
-/// ```
-pub fn has_alias(_document_1: &serde_json::Value) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "hasAlias")
+/// Read a declaration from a mapping's own `apiVersion` and `kind`.
+pub fn read_api_declaration(map: &Node) -> Option<ApiDeclaration> {
+    if !map.is_map() {
+        return None;
+    }
+    let api_version = literal(map, "apiVersion")?;
+    let resource = literal(map, "kind")?;
+    if !is_kind(&resource.text).unwrap_or(false) {
+        return None;
+    }
+    let parts = split_api_version(&api_version.text).ok().flatten()?;
+    let group = parts.get("group").and_then(Value::as_str)?.to_owned();
+    let version = parts.get("version").and_then(Value::as_str)?.to_owned();
+    Some(ApiDeclaration {
+        kind: "api".to_owned(),
+        value: api_version.text,
+        group,
+        version,
+        resource: resource.text,
+        line: api_version.line,
+        kind_line: resource.line,
+    })
 }
 
-/// ```typescript
-/// Alias()
-/// ```
-pub fn has_alias_alias() -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "Alias")
+fn process_map(map: &Node, declarations: &mut Vec<ApiDeclaration>, depth: usize) {
+    if depth > 10 {
+        return;
+    }
+    if let Some(declaration) = read_api_declaration(map) {
+        declarations.push(declaration);
+    }
+    if let Some(resource) = literal(map, "kind")
+        && resource.text == "List"
+        && let Some(items) = yaml::map_get_node(map, "items").and_then(Node::seq_items)
+    {
+        for item in items {
+            if item.is_map() {
+                process_map(item, declarations, depth + 1);
+            }
+        }
+    }
 }
 
-/// ```typescript
-/// processMap(map: YAMLMap, lines: LineCounter, declarations: ApiDeclaration[], depth = 0): void
-/// ```
-pub fn process_map(
-    _map_1: &serde_json::Value,
-    _lines_2: &serde_json::Value,
-    _declarations_3: &[serde_json::Value],
-    _depth_4: Option<&serde_json::Value>,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "processMap")
-}
-
-/// ```typescript
-/// parseManifest(contents: string): ApiDeclaration[]
-/// ```
-pub fn parse_manifest(_contents_1: &str) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "parseManifest")
-}
-
-/// ```typescript
-/// callback_104_19(document)
-/// ```
-pub fn parse_manifest_callback_104_19(
-    _document_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_104_19")
+/// Parse Kubernetes manifest declarations without file, network, or process I/O.
+pub fn parse_manifest(contents: &str) -> Vec<ApiDeclaration> {
+    if contents.len() > MAXIMUM_INPUT_BYTES {
+        return Vec::new();
+    }
+    let documents = yaml::parse_all(contents);
+    if documents.len() > MAXIMUM_DOCUMENTS {
+        return Vec::new();
+    }
+    if documents.iter().any(Result::is_err) {
+        return Vec::new();
+    }
+    let mut declarations = Vec::new();
+    for document in documents.into_iter().flatten() {
+        if !document.contents.is_map() || yaml::has_alias(&document.contents) {
+            continue;
+        }
+        process_map(&document.contents, &mut declarations, 0);
+    }
+    declarations
 }

@@ -1,5 +1,7 @@
 //! Port of `src/detectors/npm/manifest.ts`.
 
+use crate::port::detectors::npm::lockfiles::shared::js_string_units;
+use crate::port::detectors::package_support::{js_ordered_keys, replace_lone_surrogates};
 use crate::port::required::{CoreResult, JsError};
 use regex::Regex;
 use serde_json::{Map, Value};
@@ -24,8 +26,9 @@ fn object_from(entries: Vec<(&str, Value)>) -> Value {
 /// parsePackageManifest(contents: string): PackageManifest
 /// ```
 pub fn parse_package_manifest(contents: &str) -> CoreResult<Value> {
-    let parsed: Value =
-        serde_json::from_str(contents).map_err(|error| JsError::syntax_error(error.to_string()))?;
+    let normalized = replace_lone_surrogates(contents);
+    let parsed: Value = serde_json::from_str(&normalized)
+        .map_err(|error| JsError::syntax_error(error.to_string()))?;
     if !parsed.is_object() {
         return Err(JsError::syntax_error(
             "package.json must contain a JSON object",
@@ -47,19 +50,19 @@ pub fn declared_dependencies(manifest: &Value) -> CoreResult<Value> {
         };
         let entries: Vec<(String, Value)> = match section_value {
             Value::Null => Vec::new(),
-            Value::Object(map) => map
-                .iter()
-                .map(|(name, range)| (name.clone(), range.clone()))
+            Value::Object(map) => js_ordered_keys(map)
+                .into_iter()
+                .filter_map(|name| map.get(&name).map(|range| (name, range.clone())))
                 .collect(),
             Value::Array(items) => items
                 .iter()
                 .enumerate()
                 .map(|(index, range)| (index.to_string(), range.clone()))
                 .collect(),
-            Value::String(text) => text
-                .chars()
+            Value::String(text) => js_string_units(text)
+                .into_iter()
                 .enumerate()
-                .map(|(index, character)| (index.to_string(), Value::String(character.to_string())))
+                .map(|(index, character)| (index.to_string(), Value::String(character)))
                 .collect(),
             _ => Vec::new(),
         };
@@ -133,7 +136,8 @@ pub fn declaration_offset(contents: &str, section: &str, name: &str) -> CoreResu
                 .get(1)
                 .map(|capture| capture.as_str())
                 .unwrap_or("");
-            let key: String = serde_json::from_str(key_json)
+            let normalized_key = replace_lone_surrogates(key_json);
+            let key: String = serde_json::from_str(&normalized_key)
                 .map_err(|error| JsError::syntax_error(error.to_string()))?;
             if depth == 1 {
                 top_key = key;
