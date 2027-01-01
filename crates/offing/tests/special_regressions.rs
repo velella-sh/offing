@@ -702,6 +702,14 @@ fn swift_package_urls_match_whatwg_and_detector_identity() {
             "https://[2001:DB8:0:0:0:0:0:1]/acme/demo.git",
             "pkg:swift/[2001:db8::1]/acme/demo",
         ),
+        (
+            "https://ｅxample.com/acme/Example-Library.git",
+            "pkg:swift/example.com/acme/example-library",
+        ),
+        (
+            "https://example。com/acme/Example-Library.git",
+            "pkg:swift/example.com/acme/example-library",
+        ),
     ] {
         assert_eq!(
             swift::index::package_key(url),
@@ -712,6 +720,8 @@ fn swift_package_urls_match_whatwg_and_detector_identity() {
     for url in [
         "https://[invalid]/acme/demo.git",
         "https://256.1/acme/demo.git",
+        "https://xn--a.example/acme/Example-Library.git",
+        "https://0x10000000000000000/acme/Example-Library.git",
     ] {
         assert_eq!(swift::index::package_key(url), None, "{url}");
     }
@@ -739,6 +749,14 @@ fn swift_package_urls_match_whatwg_and_detector_identity() {
             "https://127.1/acme/Example-Library.git",
             "pkg:swift/127.0.0.1/acme/example-library",
         ),
+        (
+            "https://ｅxample.com/acme/Example-Library.git",
+            "pkg:swift/example.com/acme/example-library",
+        ),
+        (
+            "https://example。com/acme/Example-Library.git",
+            "pkg:swift/example.com/acme/example-library",
+        ),
     ] {
         let rule = rule(json!({
             "id": "swift.package.example-library.deprecated",
@@ -763,39 +781,50 @@ fn swift_package_urls_match_whatwg_and_detector_identity() {
         assert_eq!(analysis.findings[0].location.path, "Package.resolved");
         assert_eq!(analysis.findings[0].location.line, Some(9.0));
     }
-    let invalid_rule = rule(json!({
-        "id": "swift.package.invalid.deprecated",
-        "purl": "pkg:swift/[invalid]/acme/demo",
-        "vers": "vers:semver/<2.0.0"
-    }));
-    let manifest_repo = TempTree::new("swift-url-invalid-manifest");
-    manifest_repo.write(&[(
-        "Package.swift",
-        &manifest("https://[invalid]/acme/demo.git"),
-    )]);
-    assert!(
-        swift::index::analyze_with_rules(
-            &context(&manifest_repo.root()),
-            std::slice::from_ref(&invalid_rule),
-        )
-        .unwrap()
-        .findings
-        .is_empty()
-    );
-    let resolved_repo = TempTree::new("swift-url-invalid-resolved");
-    resolved_repo.write(&[(
-        "Package.resolved",
-        &resolved("https://[invalid]/acme/demo.git"),
-    )]);
-    assert!(
-        swift::index::analyze_with_rules(
-            &context(&resolved_repo.root()),
-            std::slice::from_ref(&invalid_rule),
-        )
-        .unwrap()
-        .findings
-        .is_empty()
-    );
+    for (url, purl) in [
+        (
+            "https://[invalid]/acme/demo.git",
+            "pkg:swift/[invalid]/acme/demo",
+        ),
+        (
+            "https://xn--a.example/acme/Example-Library.git",
+            "pkg:swift/xn--a.example/acme/example-library",
+        ),
+        (
+            "https://0x10000000000000000/acme/Example-Library.git",
+            "pkg:swift/0x10000000000000000/acme/example-library",
+        ),
+    ] {
+        let invalid_rule = rule(json!({
+            "id": "swift.package.invalid.deprecated",
+            "purl": purl,
+            "vers": "vers:semver/<2.0.0"
+        }));
+        let manifest_repo = TempTree::new("swift-url-invalid-manifest");
+        manifest_repo.write(&[("Package.swift", &manifest(url))]);
+        assert!(
+            swift::index::analyze_with_rules(
+                &context(&manifest_repo.root()),
+                std::slice::from_ref(&invalid_rule),
+            )
+            .unwrap()
+            .findings
+            .is_empty(),
+            "{url}"
+        );
+        let resolved_repo = TempTree::new("swift-url-invalid-resolved");
+        resolved_repo.write(&[("Package.resolved", &resolved(url))]);
+        assert!(
+            swift::index::analyze_with_rules(
+                &context(&resolved_repo.root()),
+                std::slice::from_ref(&invalid_rule),
+            )
+            .unwrap()
+            .findings
+            .is_empty(),
+            "{url}"
+        );
+    }
 }
 
 #[test]

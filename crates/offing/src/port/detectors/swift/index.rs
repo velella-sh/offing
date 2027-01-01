@@ -23,7 +23,6 @@ use serde_json::{Map, Value, json};
 use std::path::Path;
 use std::sync::LazyLock;
 use velella_ebb::purl::purl_identity;
-use velella_ebb::validate::js::url as parse_js_url;
 
 const MAXIMUM_DEPTH: usize = 8;
 const MAXIMUM_FILES: usize = 500;
@@ -103,146 +102,20 @@ fn strip_git_suffix(text: &str) -> String {
     GIT_SUFFIX.replace(text, "").into_owned()
 }
 
-fn parse_ipv4_number(part: &str) -> Option<u64> {
-    if part.is_empty() {
-        return None;
-    }
-    let (radix, digits) =
-        if let Some(rest) = part.strip_prefix("0x").or_else(|| part.strip_prefix("0X")) {
-            (16, rest)
-        } else if part.len() >= 2 && part.starts_with('0') {
-            (8, &part[1..])
-        } else {
-            (10, part)
-        };
-    if digits.is_empty() {
-        return Some(0);
-    }
-    if !digits.chars().all(|character| character.is_digit(radix)) {
-        return None;
-    }
-    u64::from_str_radix(digits, radix).ok()
-}
-
-fn ends_in_number(part: &str) -> bool {
-    if part.is_empty() {
-        return false;
-    }
-    part.bytes().all(|byte| byte.is_ascii_digit()) || parse_ipv4_number(part).is_some()
-}
-
-fn parse_ipv4(parts: &[&str]) -> Option<String> {
-    if parts.is_empty() || parts.len() > 4 {
-        return None;
-    }
-    let numbers = parts
-        .iter()
-        .map(|part| parse_ipv4_number(part))
-        .collect::<Option<Vec<_>>>()?;
-    let (last, rest) = numbers.split_last()?;
-    if rest.iter().any(|number| *number > 255) {
-        return None;
-    }
-    let limit = 1_u64 << (8 * (5 - numbers.len() as u32));
-    if *last >= limit {
-        return None;
-    }
-    let mut ipv4 = *last;
-    for (index, number) in rest.iter().enumerate() {
-        ipv4 = ipv4.checked_add(number * 256_u64.pow(3 - index as u32))?;
-    }
-    Some(format!(
-        "{}.{}.{}.{}",
-        (ipv4 >> 24) & 255,
-        (ipv4 >> 16) & 255,
-        (ipv4 >> 8) & 255,
-        ipv4 & 255
-    ))
-}
-
-fn canonical_domain(host: &str) -> Option<String> {
-    let mut parts: Vec<&str> = host.split('.').collect();
-    if parts.len() > 1 && parts.last() == Some(&"") {
-        parts.pop();
-    }
-    if parts.last().is_some_and(|part| ends_in_number(part)) {
-        return parse_ipv4(&parts);
-    }
-    Some(host.to_owned())
-}
-
-fn format_ipv6(address: std::net::Ipv6Addr) -> String {
-    let segments = address.segments();
-    let (mut best_start, mut best_len) = (0_usize, 0_usize);
-    let mut index = 0;
-    while index < segments.len() {
-        if segments[index] != 0 {
-            index += 1;
-            continue;
-        }
-        let start = index;
-        while index < segments.len() && segments[index] == 0 {
-            index += 1;
-        }
-        if index - start > best_len {
-            best_start = start;
-            best_len = index - start;
-        }
-    }
-    if best_len < 2 {
-        return segments
-            .iter()
-            .map(|segment| format!("{segment:x}"))
-            .collect::<Vec<_>>()
-            .join(":");
-    }
-    let prefix = segments[..best_start]
-        .iter()
-        .map(|segment| format!("{segment:x}"))
-        .collect::<Vec<_>>()
-        .join(":");
-    let suffix = segments[best_start + best_len..]
-        .iter()
-        .map(|segment| format!("{segment:x}"))
-        .collect::<Vec<_>>()
-        .join(":");
-    match (prefix.is_empty(), suffix.is_empty()) {
-        (true, true) => "::".to_owned(),
-        (true, false) => format!("::{suffix}"),
-        (false, true) => format!("{prefix}::"),
-        (false, false) => format!("{prefix}::{suffix}"),
-    }
-}
-
-fn canonical_host(host: &str) -> Option<String> {
-    if let Some(stripped) = host.strip_prefix('[') {
-        let close = stripped.find(']')?;
-        let inner = &stripped[..close];
-        let suffix = &stripped[close + 1..];
-        let address: std::net::Ipv6Addr = inner.parse().ok()?;
-        return Some(format!("[{}]{}", format_ipv6(address), suffix));
-    }
-    let (name, suffix) = match host.rsplit_once(':') {
-        Some((name, port)) => (name, format!(":{port}")),
-        None => (host, String::new()),
-    };
-    Some(format!("{}{}", canonical_domain(name)?, suffix))
-}
-
 /// Parse the SwiftPM package URL semantics the baseline reads through `new URL` and `packageKey`.
-///
-/// shortcut: IDN labels use the shared URL helper's RFC 3492 encoder without full UTS-46 mapping;
-/// add an IDNA crate if a registry rule or fixture needs UTS-46 normalization.
 pub fn package_key(url: &str) -> Option<String> {
-    let parsed = parse_js_url(url)?;
-    if parsed.protocol != "https:" && parsed.protocol != "http:" {
+    let parsed = url::Url::parse(url).ok()?;
+    if parsed.scheme() != "https" && parsed.scheme() != "http" {
         return None;
     }
-    let path = strip_git_suffix(parsed.path.trim_end_matches('/'));
+    let path = strip_git_suffix(parsed.path().trim_end_matches('/'));
     if path.is_empty() {
         return None;
     }
-    let host = canonical_host(&parsed.host)?;
+    let mut host = parsed.host_str()?.to_owned();
+    if let Some(port) = parsed.port() {
+        host.push_str(&format!(":{port}"));
+    }
     Some(normalize_swift_key(&format!("{host}{path}")))
 }
 
