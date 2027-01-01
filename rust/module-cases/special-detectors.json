@@ -7354,7 +7354,26 @@
       "expected": {
         "kind": "value",
         "value": {
-          "findings": [],
+          "findings": [
+            {
+              "id": "swift.package.example-library.deprecated:Package.swift:6",
+              "ruleId": "swift.package.example-library.deprecated",
+              "title": "example-library 1.x is deprecated",
+              "summary": "Package.swift pins example-library 1.4.0. The maintainer archived the package.",
+              "severity": "medium",
+              "location": {
+                "path": "Package.swift",
+                "line": 6
+              },
+              "replacement": "example-library 2",
+              "sources": [
+                {
+                  "title": "Example archive notice",
+                  "url": "https://example.com/example-library"
+                }
+              ]
+            }
+          ],
           "unclassified": []
         }
       }
@@ -7395,7 +7414,26 @@
       "expected": {
         "kind": "value",
         "value": {
-          "findings": [],
+          "findings": [
+            {
+              "id": "swift.package.example-library.deprecated:Package.resolved:9",
+              "ruleId": "swift.package.example-library.deprecated",
+              "title": "example-library 1.x is deprecated",
+              "summary": "Package.resolved resolves example-library 1.4.0. The maintainer archived the package.",
+              "severity": "medium",
+              "location": {
+                "path": "Package.resolved",
+                "line": 9
+              },
+              "replacement": "example-library 2",
+              "sources": [
+                {
+                  "title": "Example archive notice",
+                  "url": "https://example.com/example-library"
+                }
+              ]
+            }
+          ],
           "unclassified": []
         }
       }
@@ -7968,7 +8006,8 @@
         "url": "https://xn--a.example/acme/Example-Library.git"
       },
       "expected": {
-        "kind": "undefined"
+        "kind": "value",
+        "value": "pkg:swift/xn--a.example/acme/example-library"
       }
     },
     {

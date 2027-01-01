@@ -23,6 +23,7 @@ use serde_json::{Map, Value, json};
 use std::path::Path;
 use std::sync::LazyLock;
 use velella_ebb::purl::purl_identity;
+use velella_ebb::validate::js::url as parse_js_url;
 
 const MAXIMUM_DEPTH: usize = 8;
 const MAXIMUM_FILES: usize = 500;
@@ -102,19 +103,52 @@ fn strip_git_suffix(text: &str) -> String {
     GIT_SUFFIX.replace(text, "").into_owned()
 }
 
+fn ascii_xn_authority(url: &str) -> bool {
+    let Some((_, rest)) = url.split_once(':') else {
+        return false;
+    };
+    let rest = rest.trim_start_matches(['/', '\\']);
+    let end = rest.find(['/', '\\', '?', '#']).unwrap_or(rest.len());
+    let authority = &rest[..end];
+    let host = authority
+        .rsplit_once('@')
+        .map_or(authority, |(_, host)| host);
+    if !host.is_ascii() {
+        return false;
+    }
+    host.split(':')
+        .next()
+        .unwrap_or(host)
+        .split('.')
+        .any(|label| label.to_ascii_lowercase().starts_with("xn--"))
+}
+
 /// Parse the SwiftPM package URL semantics the baseline reads through `new URL` and `packageKey`.
 pub fn package_key(url: &str) -> Option<String> {
-    let parsed = url::Url::parse(url).ok()?;
-    if parsed.scheme() != "https" && parsed.scheme() != "http" {
-        return None;
-    }
-    let path = strip_git_suffix(parsed.path().trim_end_matches('/'));
+    let (host, path) = match url::Url::parse(url) {
+        Ok(parsed) => {
+            if parsed.scheme() != "https" && parsed.scheme() != "http" {
+                return None;
+            }
+            let mut host = parsed.host_str()?.to_owned();
+            if let Some(port) = parsed.port() {
+                host.push_str(&format!(":{port}"));
+            }
+            (host, parsed.path().to_owned())
+        }
+        Err(url::ParseError::IdnaError) if ascii_xn_authority(url) => {
+            // Node 24 (ada 4) accepts ASCII `xn--` labels without punycode validation.
+            let parsed = parse_js_url(url)?;
+            if parsed.protocol != "https:" && parsed.protocol != "http:" {
+                return None;
+            }
+            (parsed.host, parsed.path)
+        }
+        Err(_) => return None,
+    };
+    let path = strip_git_suffix(path.trim_end_matches('/'));
     if path.is_empty() {
         return None;
-    }
-    let mut host = parsed.host_str()?.to_owned();
-    if let Some(port) = parsed.port() {
-        host.push_str(&format!(":{port}"));
     }
     Some(normalize_swift_key(&format!("{host}{path}")))
 }

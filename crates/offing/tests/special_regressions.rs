@@ -710,6 +710,10 @@ fn swift_package_urls_match_whatwg_and_detector_identity() {
             "https://example。com/acme/Example-Library.git",
             "pkg:swift/example.com/acme/example-library",
         ),
+        (
+            "https://xn--a.example/acme/Example-Library.git",
+            "pkg:swift/xn--a.example/acme/example-library",
+        ),
     ] {
         assert_eq!(
             swift::index::package_key(url),
@@ -720,7 +724,6 @@ fn swift_package_urls_match_whatwg_and_detector_identity() {
     for url in [
         "https://[invalid]/acme/demo.git",
         "https://256.1/acme/demo.git",
-        "https://xn--a.example/acme/Example-Library.git",
         "https://0x10000000000000000/acme/Example-Library.git",
     ] {
         assert_eq!(swift::index::package_key(url), None, "{url}");
@@ -757,6 +760,10 @@ fn swift_package_urls_match_whatwg_and_detector_identity() {
             "https://example。com/acme/Example-Library.git",
             "pkg:swift/example.com/acme/example-library",
         ),
+        (
+            "https://xn--a.example/acme/Example-Library.git",
+            "pkg:swift/xn--a.example/acme/example-library",
+        ),
     ] {
         let rule = rule(json!({
             "id": "swift.package.example-library.deprecated",
@@ -785,10 +792,6 @@ fn swift_package_urls_match_whatwg_and_detector_identity() {
         (
             "https://[invalid]/acme/demo.git",
             "pkg:swift/[invalid]/acme/demo",
-        ),
-        (
-            "https://xn--a.example/acme/Example-Library.git",
-            "pkg:swift/xn--a.example/acme/example-library",
         ),
         (
             "https://0x10000000000000000/acme/Example-Library.git",
