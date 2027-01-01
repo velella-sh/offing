@@ -246,7 +246,7 @@ fn parse_with_tags(contents: &str) -> Result<Option<Document>, ()> {
     let masked = mask_aliases(&rewritten);
     let mut document = parse_masked_single(&masked)?;
     if let Some(document) = &mut document {
-        yaml_tags::apply_tags(document, &sites, text);
+        yaml_tags::apply_tags(document, &sites, &rewritten);
     }
     Ok(document)
 }
@@ -361,7 +361,7 @@ pub fn parse_all(contents: &str) -> Vec<Result<Document, ()>> {
             let masked = mask_aliases(&rewritten);
             let mut document = parse_masked_single(&masked)?;
             if let Some(document) = &mut document {
-                yaml_tags::apply_tags(document, &sites, stripped);
+                yaml_tags::apply_tags(document, &sites, &rewritten);
                 add_document_line_offset(document, start.saturating_sub(1));
             }
             Ok(document.unwrap_or_else(empty_document))

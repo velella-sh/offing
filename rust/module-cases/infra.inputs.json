@@ -9406,5 +9406,96 @@
       },
       "rulesRef": "infrastructure"
     }
+  },
+  {
+    "id": "0842-more.kube.manifest.multiline-quote",
+    "input": {
+      "op": "kube.manifest",
+      "text": "note: \"line \\\n  continued\"\napiVersion: batch/v1beta1\nkind: CronJob\n"
+    }
+  },
+  {
+    "id": "0843-more.kube.manifest.apostrophe-plain",
+    "input": {
+      "op": "kube.manifest",
+      "text": "name: don't\napiVersion: !!str batch/v1beta1\nkind: CronJob\n"
+    }
+  },
+  {
+    "id": "0844-more.shell.workflow.apostrophe",
+    "input": {
+      "op": "shell.workflow",
+      "text": "name: build's ok\njobs:\n  test:\n    steps:\n      - shell: !!str bash\n        run: echo hi\n"
+    }
+  },
+  {
+    "id": "0845-more.serverless.yml.apostrophe",
+    "input": {
+      "op": "serverless.yml",
+      "text": "service: don't\nprovider:\n  runtime: !!str nodejs12.x\n"
+    }
+  },
+  {
+    "id": "0846-more.kube.manifest.block-anchor",
+    "input": {
+      "op": "kube.manifest",
+      "text": "description: &a |\n  !<x\napiVersion: batch/v1beta1\nkind: CronJob\n"
+    }
+  },
+  {
+    "id": "0847-more.kube.manifest.block-tag-anchor",
+    "input": {
+      "op": "kube.manifest",
+      "text": "description: !!str &a |\n  !tag\napiVersion: batch/v1beta1\nkind: CronJob\n"
+    }
+  },
+  {
+    "id": "0848-more.kube.manifest.block-quoted-key",
+    "input": {
+      "op": "kube.manifest",
+      "text": "\"a:b\": |\n  !<x\napiVersion: batch/v1beta1\nkind: CronJob\n"
+    }
+  },
+  {
+    "id": "0849-more.kube.manifest.key-tag-root",
+    "input": {
+      "op": "kube.manifest",
+      "text": "!!str apiVersion: batch/v1beta1\nkind: CronJob\n"
+    }
+  },
+  {
+    "id": "0850-more.kube.manifest.key-tag-second",
+    "input": {
+      "op": "kube.manifest",
+      "text": "apiVersion: v1\n!!str kind: Pod\n"
+    }
+  },
+  {
+    "id": "0851-more.kube.manifest.plain-colon-tag",
+    "input": {
+      "op": "kube.manifest",
+      "text": "apiVersion: batch/v1beta1\nkind: CronJob\nmetadata:\n  name: foo:!bar\n"
+    }
+  },
+  {
+    "id": "0852-more.serverless.yml.invalid-int-tag",
+    "input": {
+      "op": "serverless.yml",
+      "text": "provider:\n  runtime: !!int nodejs12.x\n"
+    }
+  },
+  {
+    "id": "0853-more.serverless.template.invalid-int-tag",
+    "input": {
+      "op": "serverless.template",
+      "text": "Resources:\n  Fn:\n    Type: AWS::Serverless::Function\n    Properties:\n      Runtime: !!int nodejs12.x\n"
+    }
+  },
+  {
+    "id": "0854-more.shell.workflow.custom-tag",
+    "input": {
+      "op": "shell.workflow",
+      "text": "jobs:\n  test:\n    steps:\n      - shell: !foo bash\n        run: echo hi\n"
+    }
   }
 ]

@@ -1,10 +1,11 @@
 //! YAML tag handling for the package-local infrastructure YAML subset.
 //!
-//! The shared YAML parser does not parse tags.  We replace tag tokens with spaces
-//! (keeping byte offsets, columns and lines), then apply the tag semantics to the
-//! parsed scalar nodes.  Custom tags and `!!str` produce ordinary string scalars;
-//! `scalar_tag` exposes the original normalized tag so parsers that reject custom
-//! tags can match the JavaScript `yaml` library.
+//! The shared YAML parser does not parse tags.  This pass tokenizes tags at
+//! node starts, removes them from the text while recording the rewritten byte
+//! offsets of their values, then applies the tag semantics to the parsed scalar
+//! nodes.  Custom tags and `!!str` produce ordinary string scalars;
+//! `scalar_tag` exposes the normalized tag so parsers that reject custom tags
+//! can match the JavaScript `yaml` library.
 
 use crate::port::detectors::github_actions_matrix::{
     Document, MapEntry, Node, NodeKind, Scalar, ScalarValue,
@@ -41,48 +42,6 @@ fn normalize_tag(token: &str) -> String {
     token.to_owned()
 }
 
-fn token_start(line: &str, index: usize) -> bool {
-    let bytes = line.as_bytes();
-    let mut previous = index;
-    while previous > 0 && matches!(bytes[previous - 1], b' ' | b'\t') {
-        previous -= 1;
-    }
-    if previous == 0 {
-        return true;
-    }
-    let structural = matches!(bytes[previous - 1], b':' | b'?' | b'[' | b'{' | b',');
-    if structural {
-        // A `:` in a URL or a plain scalar is not a mapping separator.
-        return previous > 0;
-    }
-    if bytes[previous - 1] == b'-' {
-        let before_dash = previous - 1;
-        let dash_indicator = before_dash == 0 || matches!(bytes[before_dash - 1], b' ' | b'\t');
-        return dash_indicator && previous < index;
-    }
-    let token_start = (0..previous)
-        .rev()
-        .find(|position| {
-            matches!(
-                bytes[*position],
-                b' ' | b'\t' | b':' | b'?' | b'[' | b'{' | b',' | b'-'
-            )
-        })
-        .map(|position| position + 1)
-        .unwrap_or(0);
-    let token = &line[token_start..previous];
-    if token.starts_with('&') {
-        let anchor_start = token_start;
-        let before_anchor = line[..anchor_start].trim_end_matches([' ', '\t']);
-        return before_anchor.is_empty()
-            || before_anchor
-                .as_bytes()
-                .last()
-                .is_some_and(|byte| matches!(byte, b':' | b'?' | b'[' | b'{' | b',' | b'-'));
-    }
-    false
-}
-
 fn tag_token(line: &str, start: usize) -> Option<usize> {
     let bytes = line.as_bytes();
     if bytes.get(start) != Some(&b'!') {
@@ -110,21 +69,14 @@ fn leading_spaces(line: &str) -> usize {
 fn line_bounds(text: &str) -> Vec<(usize, usize, usize)> {
     let mut lines = Vec::new();
     let mut start = 0usize;
-    let bytes = text.as_bytes();
-    while start < bytes.len() {
+    while start < text.len() {
         let end = text[start..]
             .find('\n')
             .map(|offset| start + offset)
-            .unwrap_or(bytes.len());
-        let next = if end < bytes.len() { end + 1 } else { end };
+            .unwrap_or(text.len());
+        let next = if end < text.len() { end + 1 } else { end };
         lines.push((start, end, next));
         start = next;
-    }
-    if text.is_empty() {
-        return lines;
-    }
-    if text.ends_with('\n') {
-        return lines;
     }
     lines
 }
@@ -141,181 +93,340 @@ fn next_content_line(lines: &[(usize, usize, usize)], text: &str, current: usize
     None
 }
 
-fn code_part(line: &str, comment: Option<usize>) -> &str {
-    let end = comment.unwrap_or(line.len());
-    line[..end].trim_end_matches([' ', '\t', '\r'])
+fn is_mapping_colon(line: &str, index: usize) -> bool {
+    let next = line[index + 1..].chars().next();
+    next.is_none_or(|character| character.is_whitespace())
 }
 
-fn block_header(line: &str, comment: Option<usize>) -> bool {
-    let code = code_part(line, comment);
-    let Some(last_line) = code.lines().last() else {
-        return false;
-    };
-    let mut value = last_line.trim_start();
-    while let Some(rest) = value.strip_prefix("- ") {
-        value = rest.trim_start();
-    }
-    if let Some((_, after)) = value.split_once(':') {
-        let after = after.trim_start();
-        let mut chars = after.chars();
-        return matches!(chars.next(), Some('|' | '>'))
-            && chars.all(|character| matches!(character, '+' | '-' | '1'..='9'));
-    }
-    let mut chars = value.chars();
-    matches!(chars.next(), Some('|' | '>'))
-        && chars.all(|character| matches!(character, '+' | '-' | '1'..='9'))
+fn line_comment(line: &str, index: usize) -> bool {
+    line[index..].starts_with('#')
+        && (index == 0
+            || line[..index]
+                .chars()
+                .next_back()
+                .is_some_and(char::is_whitespace))
 }
 
-fn quoted_closed(quote: char, line: &str, start: usize) -> Option<usize> {
-    let mut index = start;
-    let mut escaped = false;
-    while index < line.len() {
-        let character = line[index..].chars().next()?;
-        if quote == '"' && escaped {
-            escaped = false;
-        } else if quote == '"' && character == '\\' {
-            escaped = true;
-        } else if character == quote {
-            return Some(index + character.len_utf8());
-        }
-        index += character.len_utf8();
-    }
-    None
-}
-
-/// Strip tags from `text`, returning the rewritten bytes and tag placements.
+/// Strip tags from `text`, returning the rewritten text and tag placements.
 pub(super) fn preprocess_tags(text: &str) -> Result<(String, Vec<TagSite>), ()> {
-    let mut bytes = text.as_bytes().to_vec();
     let lines = line_bounds(text);
+    let mut out = String::with_capacity(text.len());
     let mut sites = Vec::new();
     let mut block_parent: Option<usize> = None;
+    let mut plain_parent: Option<usize> = None;
     let mut quote: Option<char> = None;
 
-    for (line_index, &(start, end, _)) in lines.iter().enumerate() {
-        let original_line = &text[start..end];
-        let line = original_line;
+    for (line_index, &(start, end, next)) in lines.iter().enumerate() {
+        let original = &text[start..end];
+        let newline = &text[end..next];
         if let Some(parent) = block_parent {
-            let trimmed = original_line.trim_start_matches([' ', '\t']);
-            if trimmed.is_empty()
-                || trimmed.starts_with('#')
-                || leading_spaces(original_line) > parent
-            {
+            let trimmed = original.trim_matches([' ', '\t', '\r']);
+            if trimmed.is_empty() || trimmed.starts_with('#') || leading_spaces(original) > parent {
+                out.push_str(original);
+                out.push_str(newline);
                 continue;
             }
             block_parent = None;
         }
-        if let Some(active) = quote {
-            if let Some(close) = quoted_closed(active, original_line, 0) {
-                let _ = close;
-                quote = None;
+        if let Some(parent) = plain_parent {
+            let trimmed = original.trim_matches([' ', '\t', '\r']);
+            if trimmed.is_empty() || trimmed.starts_with('#') {
+                out.push_str(original);
+                out.push_str(newline);
+                continue;
             }
-            continue;
+            if leading_spaces(original) > parent {
+                out.push_str(original);
+                out.push_str(newline);
+                continue;
+            }
+            plain_parent = None;
         }
 
-        let mut in_quote: Option<char> = None;
-        let mut comment: Option<usize> = None;
         let mut index = 0usize;
-        while index < line.len() {
-            let character = line[index..].chars().next().ok_or(())?;
+        let mut in_quote = quote.take();
+        let mut in_plain = false;
+        // `in_plain` only becomes meaningful after the first scalar character;
+        // otherwise the line starts at a node boundary.
+        let mut at_node_start = in_quote.is_none();
+        if in_quote.is_some() {
+            at_node_start = false;
+        }
+        let mut seen_tag = false;
+        let mut flow_depth = 0usize;
+        let mut opens_block = false;
+        let mut plain_ends_line = false;
+        let mut comment_seen = false;
+
+        while index < original.len() {
+            let character = original[index..].chars().next().ok_or(())?;
             if let Some(active) = in_quote {
                 if active == '"' && character == '\\' {
-                    index += 1;
-                    index += line[index..].chars().next().ok_or(())?.len_utf8();
+                    out.push(character);
+                    let escaped_start = index + character.len_utf8();
+                    if escaped_start >= original.len() {
+                        break;
+                    }
+                    let escaped = original[escaped_start..].chars().next().ok_or(())?;
+                    out.push(escaped);
+                    index = escaped_start + escaped.len_utf8();
                     continue;
                 }
-                if character == active {
+                out.push(character);
+                index += character.len_utf8();
+                if active == '\'' && character == '\'' {
+                    if original[index..].starts_with('\'') {
+                        out.push('\'');
+                        index += 1;
+                        continue;
+                    }
                     in_quote = None;
+                    at_node_start = false;
+                } else if active == '"' && character == '"' {
+                    in_quote = None;
+                    at_node_start = false;
                 }
+                continue;
+            }
+
+            if in_plain && !at_node_start {
+                if line_comment(original, index) {
+                    comment_seen = true;
+                    out.push_str(&original[index..]);
+                    break;
+                }
+                if flow_depth > 0 && matches!(character, ',' | ']' | '}') {
+                    in_plain = false;
+                    plain_ends_line = false;
+                    continue;
+                }
+                if character == ':' && is_mapping_colon(original, index) {
+                    out.push(':');
+                    index += 1;
+                    while index < original.len()
+                        && matches!(original.as_bytes()[index], b' ' | b'\t')
+                    {
+                        let space = original[index..].chars().next().ok_or(())?;
+                        out.push(space);
+                        index += space.len_utf8();
+                    }
+                    in_plain = false;
+                    at_node_start = true;
+                    seen_tag = false;
+                    plain_ends_line = false;
+                    continue;
+                }
+                out.push(character);
+                index += character.len_utf8();
+                plain_ends_line = true;
+                continue;
+            }
+
+            if matches!(character, ' ' | '\t' | '\r') && !at_node_start {
+                out.push(character);
                 index += character.len_utf8();
                 continue;
             }
-            if character == '"' || character == '\'' {
-                in_quote = Some(character);
-                index += character.len_utf8();
-                continue;
-            }
-            if character == '#'
-                && (index == 0
-                    || line[..index]
-                        .chars()
-                        .next_back()
-                        .is_some_and(char::is_whitespace))
-            {
-                comment = Some(index);
+            if line_comment(original, index) {
+                comment_seen = true;
+                out.push_str(&original[index..]);
                 break;
             }
-            if character != '!' || !token_start(line, index) {
+            if matches!(character, ' ' | '\t' | '\r') {
+                out.push(character);
                 index += character.len_utf8();
                 continue;
             }
-            let token_end = tag_token(line, index).ok_or(())?;
-            let token = &line[index..token_end];
-            let normalized = normalize_tag(token);
-            let start_offset = start + index;
-            let end_offset = start + token_end;
-            let mut cursor = token_end;
-            while cursor < line.len() && matches!(line.as_bytes()[cursor], b' ' | b'\t') {
-                cursor += 1;
-            }
-            if line[cursor..].starts_with('!') {
-                return Err(());
-            }
-            let rest = &line[cursor..];
-            let after = rest.trim_start_matches([' ', '\t', '\r']);
-            let flow_empty = after.starts_with(',')
-                || after.starts_with(']')
-                || after.starts_with('}')
-                || after.starts_with('#')
-                || after.is_empty();
-            let collection = after.starts_with('[') || after.starts_with('{');
-            let mut empty = flow_empty;
-            if empty && after.is_empty() {
-                let next_indent = next_content_line(&lines, text, line_index);
-                if next_indent.is_some_and(|indent| indent > leading_spaces(original_line)) {
-                    empty = false;
+
+            if at_node_start {
+                if character == '!' {
+                    if seen_tag {
+                        return Err(());
+                    }
+                    let token_end = tag_token(original, index).ok_or(())?;
+                    let normalized = normalize_tag(&original[index..token_end]);
+                    let mut cursor = token_end;
+                    while cursor < original.len()
+                        && matches!(original.as_bytes()[cursor], b' ' | b'\t')
+                    {
+                        cursor += 1;
+                    }
+                    let rest = &original[cursor..];
+                    let after = rest.trim_start_matches([' ', '\t', '\r']);
+                    if after.starts_with('[') || after.starts_with('{') {
+                        index = cursor;
+                        at_node_start = true;
+                        seen_tag = false;
+                        plain_ends_line = false;
+                        continue;
+                    }
+                    let flow_empty = after.is_empty()
+                        || after.starts_with('#')
+                        || after.starts_with(',')
+                        || after.starts_with(']')
+                        || after.starts_with('}');
+                    let mut empty = flow_empty;
+                    if empty
+                        && (after.is_empty() || after.starts_with('#'))
+                        && next_content_line(&lines, text, line_index)
+                            .is_some_and(|next_indent| next_indent > leading_spaces(original))
+                    {
+                        empty = false;
+                    }
+                    if empty {
+                        let target = out.len();
+                        out.push_str("\"\"");
+                        sites.push(TagSite {
+                            target,
+                            tag: normalized,
+                        });
+                        index = cursor;
+                        at_node_start = false;
+                        seen_tag = false;
+                        plain_ends_line = false;
+                        continue;
+                    }
+                    sites.push(TagSite {
+                        target: out.len(),
+                        tag: normalized,
+                    });
+                    index = cursor;
+                    at_node_start = true;
+                    seen_tag = true;
+                    plain_ends_line = false;
+                    continue;
                 }
+                if character == '&' {
+                    let mut cursor = index + 1;
+                    while cursor < original.len() {
+                        let next = original[cursor..].chars().next().ok_or(())?;
+                        if next.is_whitespace() || matches!(next, ',' | '[' | ']' | '{' | '}') {
+                            break;
+                        }
+                        cursor += next.len_utf8();
+                    }
+                    out.push_str(&original[index..cursor]);
+                    index = cursor;
+                    at_node_start = true;
+                    plain_ends_line = false;
+                    continue;
+                }
+                if character == '\'' || character == '"' {
+                    out.push(character);
+                    index += character.len_utf8();
+                    in_quote = Some(character);
+                    at_node_start = false;
+                    seen_tag = false;
+                    plain_ends_line = false;
+                    continue;
+                }
+                if matches!(character, '-' | '?') && flow_depth == 0 {
+                    let next = original[index + 1..].chars().next();
+                    if next.is_none_or(|next| next.is_whitespace()) {
+                        out.push(character);
+                        index += 1;
+                        while index < original.len()
+                            && matches!(original.as_bytes()[index], b' ' | b'\t')
+                        {
+                            let space = original[index..].chars().next().ok_or(())?;
+                            out.push(space);
+                            index += space.len_utf8();
+                        }
+                        at_node_start = true;
+                        seen_tag = false;
+                        plain_ends_line = false;
+                        continue;
+                    }
+                }
+                if matches!(character, '|' | '>') && flow_depth == 0 {
+                    out.push_str(&original[index..]);
+                    opens_block = true;
+                    break;
+                }
+                if character == '[' || character == '{' {
+                    out.push(character);
+                    index += character.len_utf8();
+                    flow_depth += 1;
+                    at_node_start = true;
+                    seen_tag = false;
+                    plain_ends_line = false;
+                    continue;
+                }
+                out.push(character);
+                index += character.len_utf8();
+                in_plain = true;
+                at_node_start = false;
+                seen_tag = false;
+                plain_ends_line = true;
+                continue;
             }
-            if collection {
-                for byte in &mut bytes[start_offset..end_offset] {
-                    *byte = b' ';
-                }
-            } else if empty && token_end - index >= 2 {
-                bytes[start_offset] = b'"';
-                bytes[start_offset + 1] = b'"';
-                for byte in &mut bytes[start_offset + 2..end_offset] {
-                    *byte = b' ';
-                }
-                sites.push(TagSite {
-                    target: start_offset,
-                    tag: normalized,
-                });
-            } else {
-                for byte in &mut bytes[start_offset..end_offset] {
-                    *byte = b' ';
-                }
-                sites.push(TagSite {
-                    target: end_offset,
-                    tag: normalized,
-                });
+
+            if character == '[' || character == '{' {
+                out.push(character);
+                index += character.len_utf8();
+                flow_depth += 1;
+                at_node_start = true;
+                seen_tag = false;
+                plain_ends_line = false;
+                continue;
             }
-            // Keep scanning after the tag for anchors, comments and multiline quotes.
-            index = token_end;
+            if character == ',' && flow_depth > 0 {
+                out.push(character);
+                index += character.len_utf8();
+                at_node_start = true;
+                seen_tag = false;
+                plain_ends_line = false;
+                continue;
+            }
+            if matches!(character, ']' | '}') {
+                out.push(character);
+                index += character.len_utf8();
+                flow_depth = flow_depth.saturating_sub(1);
+                at_node_start = false;
+                seen_tag = false;
+                plain_ends_line = false;
+                continue;
+            }
+            if character == ':' && is_mapping_colon(original, index) {
+                out.push(':');
+                index += 1;
+                while index < original.len() && matches!(original.as_bytes()[index], b' ' | b'\t') {
+                    let space = original[index..].chars().next().ok_or(())?;
+                    out.push(space);
+                    index += space.len_utf8();
+                }
+                at_node_start = true;
+                seen_tag = false;
+                plain_ends_line = false;
+                continue;
+            }
+            if matches!(character, ' ' | '\t' | '\r') {
+                out.push(character);
+                index += character.len_utf8();
+                continue;
+            }
+            out.push(character);
+            index += character.len_utf8();
+            in_plain = true;
+            at_node_start = false;
+            seen_tag = false;
+            plain_ends_line = true;
         }
+
         if in_quote.is_some() {
             quote = in_quote;
-            continue;
         }
-        let processed_line = std::str::from_utf8(&bytes[start..end]).map_err(|_| ())?;
-        if comment.is_none() && block_header(processed_line, None) {
-            block_parent = Some(leading_spaces(original_line));
-        } else if let Some(position) = comment
-            && block_header(processed_line, Some(position))
-        {
-            block_parent = Some(leading_spaces(original_line));
+        if opens_block {
+            block_parent = Some(leading_spaces(original));
+        } else if in_plain && plain_ends_line && !comment_seen {
+            plain_parent = Some(leading_spaces(original));
+        } else {
+            plain_parent = None;
         }
+        out.push_str(newline);
     }
-    let rewritten = String::from_utf8(bytes).map_err(|_| ())?;
-    Ok((rewritten, sites))
+
+    Ok((out, sites))
 }
 
 fn collect_scalar_offsets(node: &Node, offsets: &mut Vec<usize>) {
@@ -336,8 +447,8 @@ fn collect_scalar_offsets(node: &Node, offsets: &mut Vec<usize>) {
     }
 }
 
-fn plain_raw_at(original: &str, offset: usize) -> String {
-    let Some(rest) = original.get(offset..) else {
+fn plain_raw_at(rewritten: &str, offset: usize) -> String {
+    let Some(rest) = rewritten.get(offset..) else {
         return String::new();
     };
     let mut end = 0usize;
@@ -358,22 +469,26 @@ fn plain_raw_at(original: &str, offset: usize) -> String {
     js_trim(&rest[..end]).to_owned()
 }
 
-fn scalar_raw(scalar: &Scalar, original: &str, offset: usize) -> String {
+fn scalar_raw(scalar: &Scalar, rewritten: &str, offset: usize) -> String {
     match &scalar.value {
         ScalarValue::String(text) => text.clone(),
         ScalarValue::Number(_) | ScalarValue::Bool(_) => scalar
             .source
             .clone()
-            .unwrap_or_else(|| plain_raw_at(original, offset)),
-        ScalarValue::Null => plain_raw_at(original, offset),
+            .unwrap_or_else(|| plain_raw_at(rewritten, offset)),
+        ScalarValue::Null => plain_raw_at(rewritten, offset),
     }
 }
 
-fn apply_scalar_tag(scalar: &mut Scalar, offset: usize, tag: &str, original: &str) {
+fn set_tag_source(scalar: &mut Scalar, tag: &str) {
+    scalar.source = Some(format!("{TAG_SENTINEL}{tag}"));
+}
+
+fn apply_scalar_tag(scalar: &mut Scalar, offset: usize, tag: &str, rewritten: &str) {
     if tag == "tag:yaml.org,2002:str" || !tag.starts_with("tag:yaml.org,2002:") {
-        let raw = scalar_raw(scalar, original, offset);
+        let raw = scalar_raw(scalar, rewritten, offset);
         scalar.value = ScalarValue::String(raw);
-        scalar.source = Some(format!("{TAG_SENTINEL}{tag}"));
+        set_tag_source(scalar, tag);
         return;
     }
     match tag {
@@ -382,65 +497,72 @@ fn apply_scalar_tag(scalar: &mut Scalar, offset: usize, tag: &str, original: &st
             scalar.source = None;
         }
         "tag:yaml.org,2002:bool" => {
-            let raw = scalar_raw(scalar, original, offset);
-            if let Some(flag) = match raw.trim().to_ascii_lowercase().as_str() {
-                "true" => Some(true),
-                "false" => Some(false),
-                _ => None,
-            } {
-                scalar.value = ScalarValue::Bool(flag);
-                scalar.source = Some(if flag { "true" } else { "false" }.to_owned());
+            let raw = scalar_raw(scalar, rewritten, offset);
+            match raw.trim().to_ascii_lowercase().as_str() {
+                "true" => {
+                    scalar.value = ScalarValue::Bool(true);
+                    scalar.source = Some("true".to_owned());
+                }
+                "false" => {
+                    scalar.value = ScalarValue::Bool(false);
+                    scalar.source = Some("false".to_owned());
+                }
+                _ => set_tag_source(scalar, tag),
             }
         }
         "tag:yaml.org,2002:int" => {
-            let raw = scalar_raw(scalar, original, offset);
+            let raw = scalar_raw(scalar, rewritten, offset);
             if let Ok(number) = raw.trim().parse::<i64>() {
                 scalar.value = ScalarValue::Number(serde_json::Number::from(number));
                 scalar.source = Some(raw);
+            } else {
+                set_tag_source(scalar, tag);
             }
         }
         "tag:yaml.org,2002:float" => {
-            let raw = scalar_raw(scalar, original, offset);
+            let raw = scalar_raw(scalar, rewritten, offset);
             if let Ok(number) = raw.trim().parse::<f64>()
                 && let Some(number) = serde_json::Number::from_f64(number)
             {
                 scalar.value = ScalarValue::Number(number);
                 scalar.source = Some(raw);
+            } else {
+                set_tag_source(scalar, tag);
             }
         }
         _ => {
-            // Standard tags whose values are objects/buffers in JavaScript (binary,
-            // timestamp, collection tags) are not literal strings for the parsers.
+            // Standard tags whose values are objects in JavaScript (binary,
+            // timestamp, collection tags) are not literal strings for parsers.
             scalar.value = ScalarValue::Null;
-            scalar.source = None;
+            set_tag_source(scalar, tag);
         }
     }
 }
 
-fn apply_to_node(node: &mut Node, target: usize, tag: &str, original: &str) {
+fn apply_to_node(node: &mut Node, target: usize, tag: &str, rewritten: &str) {
     let offset = node.offset;
     match &mut node.kind {
         NodeKind::Scalar(scalar) => {
             if offset == target {
-                apply_scalar_tag(scalar, offset, tag, original);
+                apply_scalar_tag(scalar, offset, tag, rewritten);
             }
         }
         NodeKind::Alias(_) => {}
         NodeKind::Seq(items) => {
             for item in items {
-                apply_to_node(item, target, tag, original);
+                apply_to_node(item, target, tag, rewritten);
             }
         }
         NodeKind::Map(entries) => {
             for MapEntry { key, value } in entries {
-                apply_to_node(key, target, tag, original);
-                apply_to_node(value, target, tag, original);
+                apply_to_node(key, target, tag, rewritten);
+                apply_to_node(value, target, tag, rewritten);
             }
         }
     }
 }
 
-pub(super) fn apply_tags(document: &mut Document, sites: &[TagSite], original: &str) {
+pub(super) fn apply_tags(document: &mut Document, sites: &[TagSite], rewritten: &str) {
     let mut offsets = Vec::new();
     collect_scalar_offsets(&document.contents, &mut offsets);
     for anchor in document.anchors.values() {
@@ -456,9 +578,9 @@ pub(super) fn apply_tags(document: &mut Document, sites: &[TagSite], original: &
         else {
             continue;
         };
-        apply_to_node(&mut document.contents, target, &site.tag, original);
+        apply_to_node(&mut document.contents, target, &site.tag, rewritten);
         for anchor in document.anchors.values_mut() {
-            apply_to_node(anchor, target, &site.tag, original);
+            apply_to_node(anchor, target, &site.tag, rewritten);
         }
     }
 }

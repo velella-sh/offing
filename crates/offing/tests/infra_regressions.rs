@@ -534,3 +534,58 @@ fn coverage_handoff_fixture_matches_package_detectors() {
         assert_eq!(ids, expected, "fixture {name}");
     }
 }
+
+#[test]
+fn yaml_tag_scanner_preserves_quotes_block_scalars_and_key_tags() {
+    let cron = json!([{
+        "kind": "api",
+        "value": "batch/v1beta1",
+        "group": "batch",
+        "version": "v1beta1",
+        "resource": "CronJob",
+        "line": 3,
+        "kindLine": 4
+    }]);
+    for text in [
+        "note: \"line \\\n  continued\"\napiVersion: batch/v1beta1\nkind: CronJob\n",
+        "description: &a |\n  !<x\napiVersion: batch/v1beta1\nkind: CronJob\n",
+        "description: !!str &a |\n  !tag\napiVersion: batch/v1beta1\nkind: CronJob\n",
+        "\"a:b\": |\n  !<x\napiVersion: batch/v1beta1\nkind: CronJob\n",
+    ] {
+        assert_eq!(serde_json::to_value(parse_manifest(text)).unwrap(), cron);
+    }
+    for (text, line, kind_line) in [
+        (
+            "name: don't\napiVersion: !!str batch/v1beta1\nkind: CronJob\n",
+            2,
+            3,
+        ),
+        ("!!str apiVersion: batch/v1beta1\nkind: CronJob\n", 1, 2),
+        ("apiVersion: v1\n!!str kind: Pod\n", 1, 2),
+    ] {
+        let parsed = serde_json::to_value(parse_manifest(text)).unwrap();
+        assert_eq!(parsed[0]["line"], line);
+        assert_eq!(parsed[0]["kindLine"], kind_line);
+    }
+    assert_eq!(
+        serde_json::to_value(parse_workflow(
+            "name: build's ok\njobs:\n  test:\n    steps:\n      - shell: !!str bash\n"
+        ))
+        .unwrap(),
+        json!([{"kind": "shell", "value": "bash", "line": 5}])
+    );
+    assert_eq!(
+        serde_json::to_value(parse_serverless_yml(
+            "service: don't\nprovider:\n  runtime: !!str nodejs12.x\n"
+        ))
+        .unwrap(),
+        json!([{"value": "nodejs12.x", "line": 3}])
+    );
+    assert_eq!(
+        serde_json::to_value(parse_serverless_yml(
+            "provider:\n  runtime: !!int nodejs12.x\n"
+        ))
+        .unwrap(),
+        json!([])
+    );
+}
