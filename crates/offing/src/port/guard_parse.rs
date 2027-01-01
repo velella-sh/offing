@@ -357,8 +357,8 @@ fn normalize_python_name(value: &str) -> String {
 }
 
 /// Package-local adapter for `parseRequirement` in `src/detectors/python/shared.ts`.
-/// The shared detector parser is a deferred stub owned by package-detectors; production wiring joins
-/// these two packages after their gates pass, and this adapter keeps guard parsing self-contained.
+/// The shared detector parser is a deferred stub owned by package-detectors (wave 2); production wiring
+/// joins these two packages after their gates pass, and this adapter keeps guard parsing self-contained.
 fn parse_requirement(value: &str) -> Option<(String, String)> {
     let clean = js_trim(value);
     if clean.is_empty() || clean.starts_with('#') || clean.starts_with('-') {
@@ -769,14 +769,48 @@ impl SemVer {
     }
 }
 
+fn is_numeric_text(text: &str) -> bool {
+    !text.is_empty() && text.bytes().all(|byte| byte.is_ascii_digit())
+}
+
+fn identifier_number(identifier: &Identifier) -> f64 {
+    match identifier {
+        Identifier::Number(number) => *number as f64,
+        Identifier::Text(text) => text.parse::<f64>().unwrap_or(f64::INFINITY),
+    }
+}
+
 fn compare_identifiers(left: &Identifier, right: &Identifier) -> Ordering {
+    let left_numeric = match left {
+        Identifier::Number(_) => true,
+        Identifier::Text(text) => is_numeric_text(text),
+    };
+    let right_numeric = match right {
+        Identifier::Number(_) => true,
+        Identifier::Text(text) => is_numeric_text(text),
+    };
+    if left_numeric && right_numeric {
+        let left = identifier_number(left);
+        let right = identifier_number(right);
+        return if left == right {
+            Ordering::Equal
+        } else if left < right {
+            Ordering::Less
+        } else {
+            Ordering::Greater
+        };
+    }
+    if left_numeric {
+        return Ordering::Less;
+    }
+    if right_numeric {
+        return Ordering::Greater;
+    }
     match (left, right) {
-        (Identifier::Number(left), Identifier::Number(right)) => left.cmp(right),
-        (Identifier::Number(_), Identifier::Text(_)) => Ordering::Less,
-        (Identifier::Text(_), Identifier::Number(_)) => Ordering::Greater,
         (Identifier::Text(left), Identifier::Text(right)) => {
             left.encode_utf16().cmp(right.encode_utf16())
         }
+        _ => Ordering::Equal,
     }
 }
 
@@ -895,9 +929,6 @@ fn parse_partial(raw: &str) -> Option<PartialVersion> {
     let major = pick(0);
     let minor = pick(1);
     let patch = pick(2);
-    if is_wild(major) && minor.is_some_and(|part| !matches!(part, Part::Wild)) {
-        return None;
-    }
     if prerelease.is_some() && parsed.len() != 3 {
         return None;
     }
@@ -1083,8 +1114,13 @@ fn expand_comparator(operator_text: &str, partial: &PartialVersion) -> Option<Ve
         "~" | "~>" => return expand_tilde(partial),
         _ => {}
     }
-    // Node's XRANGE keeps `1.x.3` unparsed, while caret, tilde and hyphen ranges expand it.
-    if is_wild(partial.minor) && matches!(partial.patch, Some(Part::Number(_))) {
+    // Node's XRANGE keeps invalid wildcard orders unparsed, while caret, tilde and hyphen ranges expand them.
+    let invalid_order = (is_wild(partial.major)
+        && partial
+            .minor
+            .is_some_and(|part| !matches!(part, Part::Wild)))
+        || (is_wild(partial.minor) && matches!(partial.patch, Some(Part::Number(_))));
+    if invalid_order {
         return None;
     }
     let operator = match operator_text {
@@ -1174,10 +1210,13 @@ fn expand_token(token: &str) -> Option<Vec<Comparator>> {
         return Some(vec![Comparator::any()]);
     }
     let operators = ["<=", ">=", "~>", "^", "~", ">", "<", "="];
-    let (operator_text, rest) = operators
+    let (operator_text, mut rest) = operators
         .iter()
         .find_map(|operator| token.strip_prefix(operator).map(|rest| (*operator, rest)))
         .unwrap_or(("", token));
+    if matches!(operator_text, "^" | "~" | "~>") {
+        rest = rest.trim_start_matches(['v', '=']);
+    }
     if rest.is_empty() {
         return None;
     }
@@ -1314,8 +1353,7 @@ fn parse_range_part(range: &str) -> Option<Vec<Comparator>> {
         return Some(vec![Comparator::any()]);
     }
     if let Some(null_set) = comparators.iter().find(|c| is_null_comparator(c)) {
-        return valid_comparators(std::slice::from_ref(null_set))
-            .then(|| vec![(*null_set).clone()]);
+        return valid_comparators(&comparators).then(|| vec![(*null_set).clone()]);
     }
     if comparators
         .iter()

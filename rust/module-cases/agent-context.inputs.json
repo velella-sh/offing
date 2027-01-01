@@ -6502,5 +6502,150 @@
         "demo@^1.x.3"
       ]
     }
+  },
+  {
+    "id": "guard.npmPackage.pkg@>=1.2.3-9007199254740992 >=1.2.3-10000000000000000",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "pkg@>=1.2.3-9007199254740992 >=1.2.3-10000000000000000"
+    }
+  },
+  {
+    "id": "guard.npmPackage.pkg@>=1.2.3-9007199254740992 >=1.2.3-9007199254740993",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "pkg@>=1.2.3-9007199254740992 >=1.2.3-9007199254740993"
+    }
+  },
+  {
+    "id": "guard.npmPackage.pkg@<0.0.0-0 ^9007199254740991.0.0 || 1.2.3",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "pkg@<0.0.0-0 ^9007199254740991.0.0 || 1.2.3"
+    }
+  },
+  {
+    "id": "guard.npmPackage.pkg@^vv1.2.3",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "pkg@^vv1.2.3"
+    }
+  },
+  {
+    "id": "guard.npmPackage.pkg@^=1.2.3",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "pkg@^=1.2.3"
+    }
+  },
+  {
+    "id": "guard.npmPackage.pkg@^x.1.3",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "pkg@^x.1.3"
+    }
+  },
+  {
+    "id": "guard.npmPackage.pkg@~vv1.2.3",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "pkg@~vv1.2.3"
+    }
+  },
+  {
+    "id": "guard.npmPackage.pkg@~=1.2.3",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "pkg@~=1.2.3"
+    }
+  },
+  {
+    "id": "guard.npmPackage.pkg@~x.1.3",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "pkg@~x.1.3"
+    }
+  },
+  {
+    "id": "guard.npmPackage.pkg@^X.1.3",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "pkg@^X.1.3"
+    }
+  },
+  {
+    "id": "guard.npmPackage.pkg@^*.*.3",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "pkg@^*.*.3"
+    }
+  },
+  {
+    "id": "guard.npmPackage.pkg@x.1.3 - 2.0.0",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "pkg@x.1.3 - 2.0.0"
+    }
+  },
+  {
+    "id": "guard.npmPackage.pkg@1.0.0 - x.1.3",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "pkg@1.0.0 - x.1.3"
+    }
+  },
+  {
+    "id": "guard.npmPackage.pkg@^v=1.2.3",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "pkg@^v=1.2.3"
+    }
+  },
+  {
+    "id": "guard.npmPackage.pkg@~>vv1.2.3",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "pkg@~>vv1.2.3"
+    }
+  },
+  {
+    "id": "guard.npmPackage.pkg@>=vv1.2.3",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "pkg@>=vv1.2.3"
+    }
+  },
+  {
+    "id": "guard.install.range.prerelease-safe-integer-bound",
+    "input": {
+      "op": "guard.parseInstall",
+      "command": "npm",
+      "args": [
+        "install",
+        "pkg@>=1.2.3-9007199254740992 >=1.2.3-10000000000000000"
+      ]
+    }
+  },
+  {
+    "id": "guard.install.range.null-set-with-unsafe-bound",
+    "input": {
+      "op": "guard.parseInstall",
+      "command": "npm",
+      "args": [
+        "install",
+        "pkg@<0.0.0-0 ^9007199254740991.0.0 || 1.2.3"
+      ]
+    }
+  },
+  {
+    "id": "guard.install.range.caret-invalid-order",
+    "input": {
+      "op": "guard.parseInstall",
+      "command": "npm",
+      "args": [
+        "install",
+        "pkg@^x.1.3"
+      ]
+    }
   }
 ]

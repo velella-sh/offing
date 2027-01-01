@@ -5,6 +5,7 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 const originalCli = resolve(import.meta.dirname, "../.original/dist/src/cli.js");
 const sessionFixtures = new Map();
@@ -47,7 +48,7 @@ function ensureSessionFixture(kind) {
     writeFileSync(join(root, ".nvmrc"), "18\n");
     const scan = spawnSync(
       process.execPath,
-      ["--import", clock, originalCli, "scan", ".", "--json"],
+      ["--import", pathToFileURL(clock).href, originalCli, "scan", ".", "--json"],
       { cwd: root, env: sessionEnvironment(cache, "bundled"), encoding: "utf8" },
     );
     if (scan.status !== 0) throw new Error(`session fixture scan failed: ${scan.stderr}`);
@@ -64,7 +65,7 @@ function runSessionStartCase(input) {
   const args = Array.isArray(input.args) ? input.args : [];
   const result = spawnSync(
     process.execPath,
-    ["--import", fixture.clock, originalCli, "hook", "session-start", ...args],
+    ["--import", pathToFileURL(fixture.clock).href, originalCli, "hook", "session-start", ...args],
     {
       cwd: fixture.root,
       env: sessionEnvironment(fixture.cache, version),
