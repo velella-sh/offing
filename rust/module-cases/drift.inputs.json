@@ -8535,5 +8535,163 @@
       "op": "analyze",
       "fixture": "tests/fixtures/prod-drift/k8s/repo"
     }
+  },
+  {
+    "id": "nodejs-review-versionEnv",
+    "input": {
+      "op": "collect",
+      "runtime": "nodejs",
+      "files": {
+        ".github/workflows/ci.yml": "env:\n  BASE: &version \"20\"\n  TARGET: *version\njobs:\n  build:\n    strategy:\n      matrix:\n        target: [*version, \"22\"]\n    steps:\n      - uses: actions/setup-node@v4\n        with:\n          node-version: ${{ env.TARGET }}\n"
+      }
+    }
+  },
+  {
+    "id": "nodejs-review-versionMatrix",
+    "input": {
+      "op": "collect",
+      "runtime": "nodejs",
+      "files": {
+        ".github/workflows/ci.yml": "env:\n  BASE: &version \"20\"\n  TARGET: *version\njobs:\n  build:\n    strategy:\n      matrix:\n        target: [*version, \"22\"]\n    steps:\n      - uses: actions/setup-node@v4\n        with:\n          node-version: ${{ matrix.target }}\n"
+      }
+    }
+  },
+  {
+    "id": "nodejs-review-taggedVersionEnv",
+    "input": {
+      "op": "collect",
+      "runtime": "nodejs",
+      "files": {
+        ".github/workflows/ci.yml": "env:\n  BASE: &version \"20\"\n  TARGET: *version\njobs:\n  build:\n    strategy:\n      matrix:\n        target: [*version, \"22\"]\n    steps:\n      - uses: actions/setup-node@v4\n        with:\n          node-version: !!str ${{ env.TARGET }}\n"
+      }
+    }
+  },
+  {
+    "id": "nodejs-review-bigInt",
+    "input": {
+      "op": "collect",
+      "runtime": "nodejs",
+      "files": {
+        ".github/workflows/ci.yml": "env:\n  BASE: &version \"20\"\n  TARGET: *version\njobs:\n  build:\n    strategy:\n      matrix:\n        target: [*version, \"22\"]\n    steps:\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 999999999999999999999\n"
+      }
+    }
+  },
+  {
+    "id": "dotnet-review-upperHex",
+    "input": {
+      "op": "collect",
+      "runtime": "dotnet",
+      "files": {
+        ".github/workflows/ci.yml": "env:\n  BASE: &version \"20\"\n  TARGET: *version\njobs:\n  build:\n    strategy:\n      matrix:\n        target: [*version, \"22\"]\n    steps:\n      - uses: actions/setup-dotnet@v4\n        with:\n          dotnet-version: 0X14\n"
+      }
+    }
+  },
+  {
+    "id": "dotnet-review-binary",
+    "input": {
+      "op": "collect",
+      "runtime": "dotnet",
+      "files": {
+        ".github/workflows/ci.yml": "env:\n  BASE: &version \"20\"\n  TARGET: *version\njobs:\n  build:\n    strategy:\n      matrix:\n        target: [*version, \"22\"]\n    steps:\n      - uses: actions/setup-dotnet@v4\n        with:\n          dotnet-version: 0b10100\n"
+      }
+    }
+  },
+  {
+    "id": "dotnet-review-upperOctal",
+    "input": {
+      "op": "collect",
+      "runtime": "dotnet",
+      "files": {
+        ".github/workflows/ci.yml": "env:\n  BASE: &version \"20\"\n  TARGET: *version\njobs:\n  build:\n    strategy:\n      matrix:\n        target: [*version, \"22\"]\n    steps:\n      - uses: actions/setup-dotnet@v4\n        with:\n          dotnet-version: 0O24\n"
+      }
+    }
+  },
+  {
+    "id": "dotnet-review-taggedHex",
+    "input": {
+      "op": "collect",
+      "runtime": "dotnet",
+      "files": {
+        ".github/workflows/ci.yml": "env:\n  BASE: &version \"20\"\n  TARGET: *version\njobs:\n  build:\n    strategy:\n      matrix:\n        target: [*version, \"22\"]\n    steps:\n      - uses: actions/setup-dotnet@v4\n        with:\n          dotnet-version: !!str 0x14\n"
+      }
+    }
+  },
+  {
+    "id": "dotnet-review-versionEnv",
+    "input": {
+      "op": "collect",
+      "runtime": "dotnet",
+      "files": {
+        ".github/workflows/ci.yml": "env:\n  BASE: &version \"20\"\n  TARGET: *version\njobs:\n  build:\n    strategy:\n      matrix:\n        target: [*version, \"22\"]\n    steps:\n      - uses: actions/setup-dotnet@v4\n        with:\n          dotnet-version: ${{ env.TARGET }}\n"
+      }
+    }
+  },
+  {
+    "id": "dotnet-review-versionMatrix",
+    "input": {
+      "op": "collect",
+      "runtime": "dotnet",
+      "files": {
+        ".github/workflows/ci.yml": "env:\n  BASE: &version \"20\"\n  TARGET: *version\njobs:\n  build:\n    strategy:\n      matrix:\n        target: [*version, \"22\"]\n    steps:\n      - uses: actions/setup-dotnet@v4\n        with:\n          dotnet-version: ${{ matrix.target }}\n"
+      }
+    }
+  },
+  {
+    "id": "dotnet-review-taggedVersionEnv",
+    "input": {
+      "op": "collect",
+      "runtime": "dotnet",
+      "files": {
+        ".github/workflows/ci.yml": "env:\n  BASE: &version \"20\"\n  TARGET: *version\njobs:\n  build:\n    strategy:\n      matrix:\n        target: [*version, \"22\"]\n    steps:\n      - uses: actions/setup-dotnet@v4\n        with:\n          dotnet-version: !!str ${{ env.TARGET }}\n"
+      }
+    }
+  },
+  {
+    "id": "go-review-laterBOM",
+    "input": {
+      "op": "collect",
+      "runtime": "go",
+      "files": {
+        "Dockerfile": "# comment\n﻿FROM golang:1.22\n"
+      }
+    }
+  },
+  {
+    "id": "go-review-spaceBOM",
+    "input": {
+      "op": "collect",
+      "runtime": "go",
+      "files": {
+        "Dockerfile": "  ﻿FROM golang:1.22\n"
+      }
+    }
+  },
+  {
+    "id": "rust-review-laterBOM",
+    "input": {
+      "op": "collect",
+      "runtime": "rust",
+      "files": {
+        "Dockerfile": "# comment\n﻿FROM rust:1.75\n"
+      }
+    }
+  },
+  {
+    "id": "rust-review-spaceBOM",
+    "input": {
+      "op": "collect",
+      "runtime": "rust",
+      "files": {
+        "Dockerfile": "  ﻿FROM rust:1.75\n"
+      }
+    }
+  },
+  {
+    "id": "review-octal-finite-1024",
+    "input": {
+      "op": "compareReleases",
+      "a": "0o100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "b": "1e308"
+    }
   }
 ]

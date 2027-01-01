@@ -257,6 +257,19 @@ pub fn parse_single(contents: &str) -> Result<Option<Document>, ()> {
     parse_with_tags(contents)
 }
 
+/// Parse one document with tags applied while keeping YAML aliases as resolvable nodes.
+/// Callers that resolve `env` and `matrix` references need the anchor identity preserved.
+#[allow(clippy::result_unit_err)]
+pub fn parse_single_preserving_aliases(contents: &str) -> Result<Option<Document>, ()> {
+    let text = contents.strip_prefix('\u{feff}').unwrap_or(contents);
+    let (rewritten, sites) = yaml_tags::preprocess_tags(text)?;
+    let Some(mut document) = parse_document(&rewritten) else {
+        return Err(());
+    };
+    yaml_tags::apply_tags(&mut document, &sites, &rewritten);
+    Ok(Some(document))
+}
+
 fn is_doc_marker(line: &str, marker: &str) -> bool {
     let Some(rest) = line.strip_prefix(marker) else {
         return false;

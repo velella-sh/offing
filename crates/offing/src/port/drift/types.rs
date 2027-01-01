@@ -387,10 +387,20 @@ pub fn yaml_document(contents: &str) -> Option<Document> {
     yaml::parse_single(contents).ok().flatten()
 }
 
-/// Parse Dockerfile declarations after trimming a leading UTF-8 BOM the way JavaScript `trim` does.
+pub fn workflow_document(contents: &str) -> Option<Document> {
+    yaml::parse_single_preserving_aliases(contents)
+        .ok()
+        .flatten()
+}
+
+/// Parse Dockerfile declarations after applying JavaScript line-level whitespace trimming.
 pub fn dockerfile_declarations(contents: &str) -> Vec<DockerfileDeclaration> {
-    let stripped = contents.strip_prefix('\u{feff}').unwrap_or(contents);
-    parse_dockerfile(stripped)
+    let normalized = contents
+        .split('\n')
+        .map(|line| js_trim(line.strip_suffix('\r').unwrap_or(line)))
+        .collect::<Vec<_>>()
+        .join("\n");
+    parse_dockerfile(&normalized)
 }
 
 pub fn node_text(node: &Node) -> Option<String> {

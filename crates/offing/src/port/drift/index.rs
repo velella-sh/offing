@@ -81,7 +81,13 @@ fn radix_number(digits: &str, radix: u32) -> f64 {
         8 => 3,
         _ => 1,
     };
-    if digits.len() * bits_per_digit > 1024 {
+    let first_digit = radix_digit(digits.chars().next().unwrap_or('0'), radix);
+    let Some(first_digit) = first_digit else {
+        return f64::NAN;
+    };
+    let bit_length =
+        (digits.len() - 1) * bits_per_digit + (32 - first_digit.leading_zeros() as usize);
+    if bit_length > 1024 {
         return f64::INFINITY;
     }
     let mut limbs: Vec<u32> = vec![0];

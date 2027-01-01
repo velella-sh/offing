@@ -25621,6 +25621,388 @@
           "runtimes": []
         }
       }
+    },
+    {
+      "id": "nodejs-review-versionEnv",
+      "input": {
+        "op": "collect",
+        "runtime": "nodejs",
+        "files": {
+          ".github/workflows/ci.yml": "env:\n  BASE: &version \"20\"\n  TARGET: *version\njobs:\n  build:\n    strategy:\n      matrix:\n        target: [*version, \"22\"]\n    steps:\n      - uses: actions/setup-node@v4\n        with:\n          node-version: ${{ env.TARGET }}\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": ".github/workflows/ci.yml",
+            "line": 2,
+            "source": "actions/setup-node node-version",
+            "raw": "20",
+            "kind": "pin",
+            "release": "20"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nodejs-review-versionMatrix",
+      "input": {
+        "op": "collect",
+        "runtime": "nodejs",
+        "files": {
+          ".github/workflows/ci.yml": "env:\n  BASE: &version \"20\"\n  TARGET: *version\njobs:\n  build:\n    strategy:\n      matrix:\n        target: [*version, \"22\"]\n    steps:\n      - uses: actions/setup-node@v4\n        with:\n          node-version: ${{ matrix.target }}\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": ".github/workflows/ci.yml",
+            "line": 2,
+            "source": "actions/setup-node node-version",
+            "raw": "20",
+            "kind": "pin",
+            "release": "20"
+          },
+          {
+            "path": ".github/workflows/ci.yml",
+            "line": 8,
+            "source": "setup-node matrix",
+            "raw": "22",
+            "kind": "pin",
+            "group": "setup-node matrix",
+            "release": "22"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nodejs-review-taggedVersionEnv",
+      "input": {
+        "op": "collect",
+        "runtime": "nodejs",
+        "files": {
+          ".github/workflows/ci.yml": "env:\n  BASE: &version \"20\"\n  TARGET: *version\njobs:\n  build:\n    strategy:\n      matrix:\n        target: [*version, \"22\"]\n    steps:\n      - uses: actions/setup-node@v4\n        with:\n          node-version: !!str ${{ env.TARGET }}\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": ".github/workflows/ci.yml",
+            "line": 2,
+            "source": "actions/setup-node node-version",
+            "raw": "20",
+            "kind": "pin",
+            "release": "20"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nodejs-review-bigInt",
+      "input": {
+        "op": "collect",
+        "runtime": "nodejs",
+        "files": {
+          ".github/workflows/ci.yml": "env:\n  BASE: &version \"20\"\n  TARGET: *version\njobs:\n  build:\n    strategy:\n      matrix:\n        target: [*version, \"22\"]\n    steps:\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 999999999999999999999\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": ".github/workflows/ci.yml",
+            "line": 12,
+            "source": "actions/setup-node node-version",
+            "raw": "999999999999999999999",
+            "kind": "pin",
+            "release": "1e+21"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dotnet-review-upperHex",
+      "input": {
+        "op": "collect",
+        "runtime": "dotnet",
+        "files": {
+          ".github/workflows/ci.yml": "env:\n  BASE: &version \"20\"\n  TARGET: *version\njobs:\n  build:\n    strategy:\n      matrix:\n        target: [*version, \"22\"]\n    steps:\n      - uses: actions/setup-dotnet@v4\n        with:\n          dotnet-version: 0X14\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": ".github/workflows/ci.yml",
+            "line": 12,
+            "source": "actions/setup-dotnet dotnet-version",
+            "raw": "0X14",
+            "kind": "pin",
+            "group": ".github/workflows/ci.yml:job:build",
+            "unresolved": "the value names no minor version, so the release line is unknown."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dotnet-review-binary",
+      "input": {
+        "op": "collect",
+        "runtime": "dotnet",
+        "files": {
+          ".github/workflows/ci.yml": "env:\n  BASE: &version \"20\"\n  TARGET: *version\njobs:\n  build:\n    strategy:\n      matrix:\n        target: [*version, \"22\"]\n    steps:\n      - uses: actions/setup-dotnet@v4\n        with:\n          dotnet-version: 0b10100\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": ".github/workflows/ci.yml",
+            "line": 12,
+            "source": "actions/setup-dotnet dotnet-version",
+            "raw": "0b10100",
+            "kind": "pin",
+            "group": ".github/workflows/ci.yml:job:build",
+            "unresolved": "the value names no minor version, so the release line is unknown."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dotnet-review-upperOctal",
+      "input": {
+        "op": "collect",
+        "runtime": "dotnet",
+        "files": {
+          ".github/workflows/ci.yml": "env:\n  BASE: &version \"20\"\n  TARGET: *version\njobs:\n  build:\n    strategy:\n      matrix:\n        target: [*version, \"22\"]\n    steps:\n      - uses: actions/setup-dotnet@v4\n        with:\n          dotnet-version: 0O24\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": ".github/workflows/ci.yml",
+            "line": 12,
+            "source": "actions/setup-dotnet dotnet-version",
+            "raw": "0O24",
+            "kind": "pin",
+            "group": ".github/workflows/ci.yml:job:build",
+            "unresolved": "the value names no minor version, so the release line is unknown."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dotnet-review-taggedHex",
+      "input": {
+        "op": "collect",
+        "runtime": "dotnet",
+        "files": {
+          ".github/workflows/ci.yml": "env:\n  BASE: &version \"20\"\n  TARGET: *version\njobs:\n  build:\n    strategy:\n      matrix:\n        target: [*version, \"22\"]\n    steps:\n      - uses: actions/setup-dotnet@v4\n        with:\n          dotnet-version: !!str 0x14\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": ".github/workflows/ci.yml",
+            "line": 12,
+            "source": "actions/setup-dotnet dotnet-version",
+            "raw": "0x14",
+            "kind": "pin",
+            "group": ".github/workflows/ci.yml:job:build",
+            "unresolved": "the value names no minor version, so the release line is unknown."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dotnet-review-versionEnv",
+      "input": {
+        "op": "collect",
+        "runtime": "dotnet",
+        "files": {
+          ".github/workflows/ci.yml": "env:\n  BASE: &version \"20\"\n  TARGET: *version\njobs:\n  build:\n    strategy:\n      matrix:\n        target: [*version, \"22\"]\n    steps:\n      - uses: actions/setup-dotnet@v4\n        with:\n          dotnet-version: ${{ env.TARGET }}\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": ".github/workflows/ci.yml",
+            "line": 2,
+            "source": "actions/setup-dotnet dotnet-version",
+            "raw": "20",
+            "kind": "pin",
+            "group": ".github/workflows/ci.yml:job:build",
+            "unresolved": "the value names no minor version, so the release line is unknown."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dotnet-review-versionMatrix",
+      "input": {
+        "op": "collect",
+        "runtime": "dotnet",
+        "files": {
+          ".github/workflows/ci.yml": "env:\n  BASE: &version \"20\"\n  TARGET: *version\njobs:\n  build:\n    strategy:\n      matrix:\n        target: [*version, \"22\"]\n    steps:\n      - uses: actions/setup-dotnet@v4\n        with:\n          dotnet-version: ${{ matrix.target }}\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": ".github/workflows/ci.yml",
+            "line": 2,
+            "source": "actions/setup-dotnet dotnet-version",
+            "raw": "20",
+            "kind": "pin",
+            "group": ".github/workflows/ci.yml:job:build",
+            "unresolved": "the value names no minor version, so the release line is unknown."
+          },
+          {
+            "path": ".github/workflows/ci.yml",
+            "line": 8,
+            "source": "actions/setup-dotnet dotnet-version",
+            "raw": "22",
+            "kind": "pin",
+            "group": ".github/workflows/ci.yml:job:build",
+            "unresolved": "the value names no minor version, so the release line is unknown."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dotnet-review-taggedVersionEnv",
+      "input": {
+        "op": "collect",
+        "runtime": "dotnet",
+        "files": {
+          ".github/workflows/ci.yml": "env:\n  BASE: &version \"20\"\n  TARGET: *version\njobs:\n  build:\n    strategy:\n      matrix:\n        target: [*version, \"22\"]\n    steps:\n      - uses: actions/setup-dotnet@v4\n        with:\n          dotnet-version: !!str ${{ env.TARGET }}\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": ".github/workflows/ci.yml",
+            "line": 2,
+            "source": "actions/setup-dotnet dotnet-version",
+            "raw": "20",
+            "kind": "pin",
+            "group": ".github/workflows/ci.yml:job:build",
+            "unresolved": "the value names no minor version, so the release line is unknown."
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-review-laterBOM",
+      "input": {
+        "op": "collect",
+        "runtime": "go",
+        "files": {
+          "Dockerfile": "# comment\n﻿FROM golang:1.22\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": "Dockerfile",
+            "line": 2,
+            "source": "Dockerfile FROM",
+            "raw": "1.22",
+            "kind": "pin",
+            "release": "1.22"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-review-spaceBOM",
+      "input": {
+        "op": "collect",
+        "runtime": "go",
+        "files": {
+          "Dockerfile": "  ﻿FROM golang:1.22\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": "Dockerfile",
+            "line": 1,
+            "source": "Dockerfile FROM",
+            "raw": "1.22",
+            "kind": "pin",
+            "release": "1.22"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rust-review-laterBOM",
+      "input": {
+        "op": "collect",
+        "runtime": "rust",
+        "files": {
+          "Dockerfile": "# comment\n﻿FROM rust:1.75\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": "Dockerfile",
+            "line": 2,
+            "source": "Dockerfile FROM",
+            "raw": "1.75",
+            "kind": "pin",
+            "release": "1.75"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rust-review-spaceBOM",
+      "input": {
+        "op": "collect",
+        "runtime": "rust",
+        "files": {
+          "Dockerfile": "  ﻿FROM rust:1.75\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": "Dockerfile",
+            "line": 1,
+            "source": "Dockerfile FROM",
+            "raw": "1.75",
+            "kind": "pin",
+            "release": "1.75"
+          }
+        ]
+      }
+    },
+    {
+      "id": "review-octal-finite-1024",
+      "input": {
+        "op": "compareReleases",
+        "a": "0o100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "b": "1e308"
+      },
+      "expected": {
+        "kind": "value",
+        "value": -1.0115343256884206e+307
+      }
     }
   ]
 }

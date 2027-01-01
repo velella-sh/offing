@@ -6,7 +6,9 @@ use offing::port::compat_check::facts::{
 };
 use offing::port::detectors::ruby::parse_gemspec::parse_gemspec;
 use offing::port::drift::dockerfile_arg::arg_images;
-use offing::port::drift::dotnet::{align as align_dotnet, collect as collect_dotnet};
+use offing::port::drift::dotnet::align as align_dotnet;
+#[cfg(unix)]
+use offing::port::drift::dotnet::collect as collect_dotnet;
 use offing::port::drift::go::collect as collect_go;
 use offing::port::drift::index::{
     DRIFT_COLLECTORS, analyze_drift, compare_releases, lowest_in_scope, scope_contains,
@@ -20,6 +22,7 @@ use offing::port::drift::python::{
 use offing::port::drift::ruby::{
     align as align_ruby, collect as collect_ruby, setup_ruby_versions,
 };
+#[cfg(unix)]
 use offing::port::drift::rust::collect as collect_rust;
 use offing::port::drift::terraform::collect as collect_terraform;
 use offing::port::drift::types::{DriftCollector, PinKind, RuntimePin, js_pattern, js_regex};
@@ -1071,6 +1074,7 @@ fn analyze_drift_prod_drift_fixtures() {
     }
 }
 
+#[cfg(unix)]
 type UnreadableCase = (
     fn(&str) -> CoreResult<Vec<RuntimePin>>,
     &'static [(&'static str, &'static str)],
@@ -1078,76 +1082,69 @@ type UnreadableCase = (
     &'static str,
 );
 
+#[cfg(unix)]
 #[test]
 fn collectors_skip_unreadable_files_and_directories_and_keep_the_rest() {
-    if cfg!(windows) {
-        return;
-    }
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::PermissionsExt;
+    use std::os::unix::fs::PermissionsExt;
 
-        let cases: [UnreadableCase; 4] = [
-            (
-                collect_python,
-                &[
-                    (".python-version", "3.12\n"),
-                    ("locked/.python-version", "3.9\n"),
-                ],
-                "Dockerfile",
-                "FROM python:3.8\n",
-            ),
-            (
-                collect_dotnet,
-                &[("global.json", "{ \"sdk\": { \"version\": \"8.0.100\" } }\n")],
-                "Dockerfile",
-                "FROM mcr.microsoft.com/dotnet/sdk:6.0\n",
-            ),
-            (
-                collect_go,
-                &[(".go-version", "1.22\n")],
-                "Dockerfile",
-                "FROM golang:1.20\n",
-            ),
-            (
-                collect_rust,
-                &[("rust-toolchain", "1.75\n")],
-                "Dockerfile",
-                "FROM rust:1.70\n",
-            ),
-        ];
+    let cases: [UnreadableCase; 4] = [
+        (
+            collect_python,
+            &[
+                (".python-version", "3.12\n"),
+                ("locked/.python-version", "3.9\n"),
+            ],
+            "Dockerfile",
+            "FROM python:3.8\n",
+        ),
+        (
+            collect_dotnet,
+            &[("global.json", "{ \"sdk\": { \"version\": \"8.0.100\" } }\n")],
+            "Dockerfile",
+            "FROM mcr.microsoft.com/dotnet/sdk:6.0\n",
+        ),
+        (
+            collect_go,
+            &[(".go-version", "1.22\n")],
+            "Dockerfile",
+            "FROM golang:1.20\n",
+        ),
+        (
+            collect_rust,
+            &[("rust-toolchain", "1.75\n")],
+            "Dockerfile",
+            "FROM rust:1.70\n",
+        ),
+    ];
 
-        for (collect, files, blocked, blocked_contents) in cases {
-            let mut all_files: Vec<(&str, &str)> = files.to_vec();
-            all_files.push((blocked, blocked_contents));
-            all_files.push(("locked/.keep", ""));
-            let repo = TempRepo::with_files("unreadable", &all_files);
-            let blocked_path = std::path::Path::new(repo.path()).join(blocked);
-            let locked_path = std::path::Path::new(repo.path()).join("locked");
-            std::fs::set_permissions(&blocked_path, std::fs::Permissions::from_mode(0o000))
-                .unwrap();
-            std::fs::set_permissions(&locked_path, std::fs::Permissions::from_mode(0o000)).unwrap();
-            let result = collect(repo.path());
-            let privileged = std::fs::read(&blocked_path).is_ok();
-            std::fs::set_permissions(&blocked_path, std::fs::Permissions::from_mode(0o644))
-                .unwrap();
-            std::fs::set_permissions(&locked_path, std::fs::Permissions::from_mode(0o755)).unwrap();
-            let pins = result.unwrap();
-            let paths: std::collections::HashSet<&str> =
-                pins.iter().map(|pin| pin.path.as_str()).collect();
+    for (collect, files, blocked, blocked_contents) in cases {
+        let mut all_files: Vec<(&str, &str)> = files.to_vec();
+        all_files.push((blocked, blocked_contents));
+        all_files.push(("locked/.keep", ""));
+        let repo = TempRepo::with_files("unreadable", &all_files);
+        let blocked_path = std::path::Path::new(repo.path()).join(blocked);
+        let locked_path = std::path::Path::new(repo.path()).join("locked");
+        std::fs::set_permissions(&blocked_path, std::fs::Permissions::from_mode(0o000)).unwrap();
+        std::fs::set_permissions(&locked_path, std::fs::Permissions::from_mode(0o000)).unwrap();
+        let result = collect(repo.path());
+        let privileged = std::fs::read(&blocked_path).is_ok();
+        std::fs::set_permissions(&blocked_path, std::fs::Permissions::from_mode(0o644)).unwrap();
+        std::fs::set_permissions(&locked_path, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let pins = result.unwrap();
+        let paths: std::collections::HashSet<&str> =
+            pins.iter().map(|pin| pin.path.as_str()).collect();
+        assert!(
+            files
+                .iter()
+                .any(|(path, _)| { !path.starts_with("locked/") && paths.contains(path) }),
+            "no readable top-level source was reported"
+        );
+        if !privileged {
+            assert!(!paths.contains(blocked), "{blocked}");
             assert!(
-                files
-                    .iter()
-                    .any(|(path, _)| { !path.starts_with("locked/") && paths.contains(path) }),
-                "no readable top-level source was reported"
+                !paths.iter().any(|path| path.starts_with("locked/")),
+                "reported a file below the unreadable directory"
             );
-            if !privileged {
-                assert!(!paths.contains(blocked), "{blocked}");
-                assert!(
-                    !paths.iter().any(|path| path.starts_with("locked/")),
-                    "reported a file below the unreadable directory"
-                );
-            }
         }
     }
 }

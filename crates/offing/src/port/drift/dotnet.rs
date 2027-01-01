@@ -18,7 +18,7 @@ use crate::port::detectors::github_actions_matrix::{
 use crate::port::drift::types::{
     DriftCollector, ImageReference, PinKind, Resolved, RuntimePin, dockerfile_declarations,
     js_regex, js_trim, json_line, json_str, native_parent_basename, parse_image_ref, path_basename,
-    read_text_optional, walk_files, yaml_document,
+    read_text_optional, walk_files, workflow_document, yaml_document,
 };
 use crate::port::paths::relative_posix;
 use crate::port::required::CoreResult;
@@ -371,16 +371,13 @@ fn dotnet_scalar_string(node: &Node) -> Option<String> {
 }
 
 fn is_yaml_radix_integer(text: &str) -> bool {
-    let (digits, radix) =
-        if let Some(rest) = text.strip_prefix("0x").or_else(|| text.strip_prefix("0X")) {
-            (rest, 16)
-        } else if let Some(rest) = text.strip_prefix("0o").or_else(|| text.strip_prefix("0O")) {
-            (rest, 8)
-        } else if let Some(rest) = text.strip_prefix("0b").or_else(|| text.strip_prefix("0B")) {
-            (rest, 2)
-        } else {
-            return false;
-        };
+    let (digits, radix) = if let Some(rest) = text.strip_prefix("0x") {
+        (rest, 16)
+    } else if let Some(rest) = text.strip_prefix("0o") {
+        (rest, 8)
+    } else {
+        return false;
+    };
     !digits.is_empty()
         && digits
             .chars()
@@ -495,7 +492,7 @@ fn dotnet_job_versions(job: &Node, scope: &InputScope) -> Vec<SetupDotnetVersion
 }
 
 fn workflow_dotnet_versions(contents: &str) -> Vec<SetupDotnetVersion> {
-    let Some(document) = yaml_document(contents) else {
+    let Some(document) = workflow_document(contents) else {
         return Vec::new();
     };
     if !document.contents.is_map() {

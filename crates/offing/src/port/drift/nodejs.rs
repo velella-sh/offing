@@ -19,7 +19,7 @@ use crate::port::drift::types::{
     DriftCollector, ImageReference, PinKind, RuntimePin, dockerfile_declarations, js_fancy_regex,
     js_regex, js_trim, js_trim_start, map_node, native_parent_basename, node_lts_codename,
     node_text, parse_image_ref, path_basename, read_text_optional, split_crlf_lines, walk_files,
-    yaml_document,
+    workflow_document, yaml_document,
 };
 use crate::port::paths::relative_posix;
 use crate::port::required::CoreResult;
@@ -203,12 +203,8 @@ fn resolve_version(value: &str) -> ResolvedVersion {
 }
 
 fn normalize_number(digits: &str) -> String {
-    let trimmed = digits.trim_start_matches('0');
-    if trimmed.is_empty() {
-        "0".to_owned()
-    } else {
-        trimmed.to_owned()
-    }
+    let number = digits.parse::<f64>().unwrap_or(f64::NAN);
+    crate::port::required::js_number(number)
 }
 
 struct TagResolution {
@@ -686,7 +682,7 @@ fn collect_devcontainer(contents: &str, path: &str, pins: &mut Vec<RuntimePin>) 
 
 fn matrix_lines(contents: &str) -> HashSet<usize> {
     let mut lines = HashSet::new();
-    let Some(document) = yaml_document(contents) else {
+    let Some(document) = workflow_document(contents) else {
         return lines;
     };
     if !document.contents.is_map() {
@@ -766,7 +762,7 @@ fn node_setup_version_node(step: &Node) -> Option<Node> {
 }
 
 fn workflow_node_versions(contents: &str) -> Vec<SetupNodeVersion> {
-    let Some(document) = yaml_document(contents) else {
+    let Some(document) = workflow_document(contents) else {
         return Vec::new();
     };
     if !document.contents.is_map() {
