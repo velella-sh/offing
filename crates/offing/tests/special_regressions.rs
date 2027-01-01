@@ -703,6 +703,34 @@ fn swift_parsers_and_detector_cover_comments_xcode_and_packages() {
         swift::index::package_key("https://github.com/acme/My Lib"),
         Some("pkg:swift/github.com/acme/my%20lib".to_owned())
     );
+    assert_eq!(
+        swift::index::package_key("https://github.com//acme/Example-Library.git"),
+        Some("pkg:swift/github.com//acme/example-library".to_owned())
+    );
+    assert_eq!(
+        swift::index::package_key("https://github.com/acme/%2e%2e/Example-Library.git"),
+        Some("pkg:swift/github.com/example-library".to_owned())
+    );
+    assert_eq!(
+        swift::index::package_key("https://github.com:/acme/Example-Library"),
+        Some("pkg:swift/github.com/acme/example-library".to_owned())
+    );
+    assert_eq!(
+        swift::index::package_key("https://github.com:65536/acme/Example-Library"),
+        None
+    );
+    assert_eq!(
+        swift::index::package_key("https://github.com:65535/acme/Example-Library"),
+        Some("pkg:swift/github.com:65535/acme/example-library".to_owned())
+    );
+    assert_eq!(
+        swift::index::package_key("https://github.com/acme/repo\u{00a0}"),
+        Some("pkg:swift/github.com/acme/repo%c2%a0".to_owned())
+    );
+    assert_eq!(
+        swift::index::package_key("https://github.com/acme/re\npo"),
+        Some("pkg:swift/github.com/acme/repo".to_owned())
+    );
 
     assert_eq!(
         parse_xcode_project::parse_xcode_project_ios_deployment_targets(&xcode_project("12.0"))

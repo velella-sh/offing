@@ -167,18 +167,8 @@ export async function run(input, importOriginal) {
     case "dartSdk": {
       const mod = await loadOriginal(importOriginal, "upgrade/dart-sdk.js");
       switch (input.fn) {
-        case "parseVersion":
-          return mod.parseVersion(input.text) ?? undefined;
         case "parseTargetVersion":
           return mod.parseTargetVersion(input.text) ?? undefined;
-        case "compareVersions":
-          return mod.compareVersions(input.left, input.right);
-        case "comparePrerelease":
-          return mod.comparePrerelease(input.left, input.right);
-        case "comparePrereleaseIdentifier":
-          return mod.comparePrereleaseIdentifier(input.left ?? undefined, input.right ?? undefined);
-        case "caretUpper":
-          return mod.caretUpper(input.value);
         case "matchesConstraint":
           return mod.matchesDartConstraint(input.version, input.constraint);
         case "applies":

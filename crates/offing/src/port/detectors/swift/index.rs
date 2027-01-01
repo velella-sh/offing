@@ -119,6 +119,17 @@ fn percent_encode_path(path: &str) -> String {
     output
 }
 
+fn is_single_dot(segment: &str) -> bool {
+    segment == "." || segment.eq_ignore_ascii_case("%2e")
+}
+
+fn is_double_dot(segment: &str) -> bool {
+    segment == ".."
+        || segment.eq_ignore_ascii_case(".%2e")
+        || segment.eq_ignore_ascii_case("%2e.")
+        || segment.eq_ignore_ascii_case("%2e%2e")
+}
+
 fn normalize_url_path(path: &str) -> String {
     let parts: Vec<&str> = path.split('/').collect();
     let mut output: Vec<String> = Vec::new();
@@ -127,27 +138,43 @@ fn normalize_url_path(path: &str) -> String {
         if index == 0 && segment.is_empty() {
             continue;
         }
-        match *segment {
-            "." => {
-                if last {
-                    output.push(String::new());
-                }
+        if is_single_dot(segment) {
+            if last {
+                output.push(String::new());
             }
-            ".." => {
-                output.pop();
-                if last {
-                    output.push(String::new());
-                }
+        } else if is_double_dot(segment) {
+            output.pop();
+            if last {
+                output.push(String::new());
             }
-            other => output.push(other.to_owned()),
+        } else {
+            output.push((*segment).to_owned());
         }
     }
     format!("/{}", output.join("/"))
 }
 
+fn parse_port(text: &str) -> Option<Option<u32>> {
+    if text.is_empty() {
+        return Some(None);
+    }
+    if !text.bytes().all(|byte| byte.is_ascii_digit()) {
+        return None;
+    }
+    let port = text.parse::<u32>().ok()?;
+    (port <= 65_535).then_some(Some(port))
+}
+
 /// Parse the subset of URL semantics the baseline uses for SwiftPM package URLs.
+///
+/// shortcut: IDN hostnames are lowercased rather than UTS-46/punycode-normalized like WHATWG URL;
+/// add an IDNA dependency when SwiftPM fixtures or rules need internationalized hosts.
 pub fn package_key(url: &str) -> Option<String> {
-    let trimmed = url.trim_matches(|c: char| c.is_whitespace() || c.is_control());
+    let cleaned: String = url
+        .chars()
+        .filter(|character| !matches!(character, '\t' | '\n' | '\r'))
+        .collect();
+    let trimmed = cleaned.trim_matches(|character: char| character <= ' ');
     let (scheme, after_colon) = trimmed.split_once(':')?;
     let is_https = if scheme.eq_ignore_ascii_case("https") {
         true
@@ -170,17 +197,16 @@ pub fn package_key(url: &str) -> Option<String> {
         let host = format!("[{}]", &stripped[..close]);
         let remainder = &stripped[close + 1..];
         let port = match remainder.strip_prefix(':') {
-            Some(port) if !port.is_empty() => Some(port.parse::<u32>().ok()?),
-            Some(_) => return None,
+            Some(port) => parse_port(port)?,
             None if remainder.is_empty() => None,
             None => return None,
         };
         (host, port)
     } else if let Some((host, port)) = host_port.rsplit_once(':') {
-        if port.is_empty() {
+        if host.contains(':') {
             return None;
         }
-        (host.to_owned(), Some(port.parse::<u32>().ok()?))
+        (host.to_owned(), parse_port(port)?)
     } else {
         (host_port.to_owned(), None)
     };
@@ -208,7 +234,7 @@ pub fn package_key(url: &str) -> Option<String> {
     } else {
         "/"
     };
-    let path_with_slashes = format!("/{}", raw_path.replace('\\', "/").trim_start_matches('/'));
+    let path_with_slashes = format!("/{}", raw_path.replace('\\', "/"));
     let normalized = normalize_url_path(&path_with_slashes);
     let encoded = percent_encode_path(&normalized);
     let path = strip_git_suffix(encoded.trim_end_matches('/'));
