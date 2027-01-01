@@ -10,7 +10,8 @@ use crate::port::fleet::git::is_safe_tree_path;
 use crate::port::fleet::host::FleetSelection;
 use crate::port::required::{CoreResult, JsError};
 
-const MAX_COMPRESSED_BYTES: usize = 32 * 1024 * 1024;
+pub const MAX_COMPRESSED_BYTES: usize = 32 * 1024 * 1024;
+pub const DOWNLOAD_LIMIT_MESSAGE: &str = "Fleet archive exceeds the 32 MiB download limit.";
 const MAX_ARCHIVE_BYTES: usize = 128 * 1024 * 1024;
 const BLOCK: usize = 512;
 
@@ -26,9 +27,7 @@ pub fn archive_bytes(body: Option<&[u8]>) -> CoreResult<Vec<u8>> {
         return Err(host_error("Fleet archive has no body."));
     };
     if body.len() > MAX_COMPRESSED_BYTES {
-        return Err(host_error(
-            "Fleet archive exceeds the 32 MiB download limit.",
-        ));
+        return Err(host_error(DOWNLOAD_LIMIT_MESSAGE));
     }
     Ok(body.to_vec())
 }

@@ -4,7 +4,8 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::atomic::{AtomicU64, Ordering};
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Condvar, Mutex};
+use std::time::{Duration, Instant};
 
 use flate2::Compression;
 use flate2::write::GzEncoder;
@@ -222,8 +223,10 @@ fn fleet_cache_writes_and_reads_valid_findings_only() {
 #[derive(Default)]
 struct TestDeps {
     observations: Mutex<Vec<String>>,
+    progress: Mutex<Vec<Value>>,
     selection_patterns: Vec<String>,
     selection_includes: Vec<String>,
+    campaign_error: bool,
 }
 
 impl FleetDependencies for TestDeps {
@@ -236,7 +239,16 @@ impl FleetDependencies for TestDeps {
     }
 
     fn campaign_input_paths(&self) -> CoreResult<Vec<String>> {
+        if self.campaign_error {
+            return Err(offing::port::required::JsError::error(
+                "campaign seam failed",
+            ));
+        }
         Ok(vec!["config.json".into()])
+    }
+
+    fn on_progress(&self, event: &Value) {
+        self.progress.lock().unwrap().push(event.clone());
     }
 
     fn scan_tree(&self, directory: &str, scanned_at: &str) -> CoreResult<ScanResult> {
@@ -419,8 +431,10 @@ fn fleet_scan_discovers_filters_caches_and_injects_evidence_boundaries() {
     });
     let deps = Arc::new(TestDeps {
         observations: Mutex::new(Vec::new()),
+        progress: Mutex::new(Vec::new()),
         selection_patterns: vec!["fixture".into()],
         selection_includes: vec!["package.json".into()],
+        campaign_error: false,
     });
     let options = json!({
         "asOf": "2026-11-27",
@@ -536,8 +550,10 @@ fn fleet_scan_pins_failures_and_option_validation_and_progress() {
     });
     let deps = Arc::new(TestDeps {
         observations: Mutex::new(Vec::new()),
+        progress: Mutex::new(Vec::new()),
         selection_patterns: vec![],
         selection_includes: vec![],
+        campaign_error: false,
     });
     let options = json!({
         "pins": [
@@ -2115,4 +2131,514 @@ fn proof_literal_null_and_cooldown_errors_keep_baseline_names() {
     let error = offing::port::cooldown::cooldown_days(&configured.string()).unwrap_err();
     assert_eq!(error.name, "ConfigError");
     assert_eq!(error.code.as_deref(), Some("invalid-config"));
+}
+
+#[test]
+fn process_timeout_starts_before_blocked_input_and_cleans_up_process_group() {
+    let root = TempDir::new("process-timeout");
+    let marker = root.join("survived.txt");
+    let script = "const {spawn}=require('child_process');\
+spawn(process.execPath,['-e',\"setTimeout(()=>require('fs').writeFileSync(process.env.MARKER,'survived'),600)\"],{stdio:'ignore'});\
+setTimeout(()=>process.exit(0),1200);";
+    let started = Instant::now();
+    let output = run_process(
+        "node",
+        &["-e".into(), script.into()],
+        &json!({
+            "cwd": root.string(),
+            "timeoutMs": 100,
+            "input": "x".repeat(1024 * 1024),
+            "env": {"MARKER": marker.to_string_lossy()}
+        }),
+        false,
+    )
+    .unwrap();
+    assert_eq!(output["timedOut"], true);
+    assert!(started.elapsed() < Duration::from_millis(1000));
+    std::thread::sleep(Duration::from_millis(900));
+    assert!(!marker.exists());
+}
+
+#[test]
+fn process_reads_and_bounds_large_output_while_writing_input() {
+    let root = TempDir::new("process-io");
+    let script = "const fs=require('fs');\
+function w(fd,s){const b=Buffer.from(s);let o=0;while(o<b.length)o+=fs.writeSync(fd,b,o,b.length-o);}\
+w(1,'0123456789'.repeat(100000));w(2,'abcdefghij'.repeat(10000));";
+    let options = json!({
+        "cwd": root.string(),
+        "timeoutMs": 10000,
+        "input": "x".repeat(1024 * 1024)
+    });
+    let output = run_process("node", &["-e".into(), script.into()], &options, false).unwrap();
+    assert_eq!(output["exitCode"], 0);
+    assert_eq!(output["timedOut"], false);
+    let full_stdout = "0123456789".repeat(100000);
+    let full_stderr = "abcdefghij".repeat(10000);
+    assert_eq!(output["stdout"], full_stdout[..8001]);
+    assert_eq!(output["stderr"], full_stderr[..8001]);
+
+    let mut tail_options = options;
+    tail_options["outputLimit"] = json!(32);
+    let output = run_process("node", &["-e".into(), script.into()], &tail_options, false).unwrap();
+    assert_eq!(output["exitCode"], 0);
+    assert_eq!(output["stdout"], full_stdout[full_stdout.len() - 32..]);
+    assert_eq!(output["stderr"], full_stderr[full_stderr.len() - 32..]);
+}
+
+struct ConcurrentHost {
+    origin: String,
+    repos: Vec<FleetRepository>,
+    commit: String,
+    gate: bool,
+    active: Mutex<(usize, usize)>,
+    started: Mutex<usize>,
+    signal: Condvar,
+}
+
+impl FleetHost for ConcurrentHost {
+    fn origin(&self) -> &str {
+        &self.origin
+    }
+    fn list_repositories(&self, _namespace: &str) -> Result<Vec<FleetRepository>, FleetHostError> {
+        Ok(self.repos.clone())
+    }
+    fn read_default_branch_head(
+        &self,
+        _repository: &FleetRepository,
+    ) -> Result<String, FleetHostError> {
+        Ok(self.commit.clone())
+    }
+    fn fetch_files_at_commit(
+        &self,
+        repository: &FleetRepository,
+        _commit: &str,
+        directory: &str,
+        _selection: &FleetSelection,
+    ) -> Result<f64, FleetHostError> {
+        let slow = repository.name == "example/a-slow";
+        {
+            let mut state = self.active.lock().unwrap();
+            state.0 += 1;
+            state.1 = state.1.max(state.0);
+        }
+        if self.gate {
+            let mut started = self.started.lock().unwrap();
+            *started += 1;
+            if *started >= 2 {
+                self.signal.notify_all();
+            }
+            if slow {
+                let _ = self
+                    .signal
+                    .wait_timeout_while(started, Duration::from_secs(2), |count| *count < 2)
+                    .unwrap();
+            }
+        }
+        std::thread::sleep(Duration::from_millis(if self.gate {
+            if slow { 150 } else { 20 }
+        } else {
+            25
+        }));
+        {
+            let mut state = self.active.lock().unwrap();
+            state.0 -= 1;
+        }
+        fs::write(Path::new(directory).join("package.json"), "{}").unwrap();
+        Ok(2.0)
+    }
+}
+
+#[test]
+fn fleet_scan_jobs_limits_concurrency_and_keeps_input_order() {
+    let root = TempDir::new("jobs");
+    let commit = "4".repeat(40);
+    for jobs in [1u64, 2u64] {
+        let host = Arc::new(ConcurrentHost {
+            origin: "https://example.test".into(),
+            repos: vec![repo("example/b-fast"), repo("example/a-slow")],
+            commit: commit.clone(),
+            gate: jobs == 2,
+            active: Mutex::new((0, 0)),
+            started: Mutex::new(0),
+            signal: Condvar::new(),
+        });
+        let deps = Arc::new(TestDeps {
+            observations: Mutex::new(Vec::new()),
+            progress: Mutex::new(Vec::new()),
+            selection_patterns: Vec::new(),
+            selection_includes: Vec::new(),
+            campaign_error: false,
+        });
+        let options = json!({
+            "asOf": "2026-11-27",
+            "cacheDirectory": root.join(&format!("cache-{jobs}")).to_string_lossy(),
+            "jobs": jobs,
+            "noCache": true
+        });
+        let report =
+            scan_fleet_with(host.clone(), "example", Some(&options), deps.clone()).unwrap();
+        let names = |field: &str| -> Vec<String> {
+            report[field]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|row| row["name"].as_str().unwrap().to_owned())
+                .collect()
+        };
+        assert_eq!(
+            names("repositoryStatus"),
+            vec!["example/a-slow", "example/b-fast"]
+        );
+        assert_eq!(
+            names("byRepository"),
+            vec!["example/a-slow", "example/b-fast"]
+        );
+        let events = deps.progress.lock().unwrap().clone();
+        assert!(
+            events
+                .iter()
+                .all(|event| event["bytesFetched"].as_f64() == Some(2.0))
+        );
+        let progress: Vec<String> = events
+            .iter()
+            .map(|event| event["name"].as_str().unwrap().to_owned())
+            .collect();
+        let state = *host.active.lock().unwrap();
+        assert_eq!(state.0, 0);
+        if jobs == 1 {
+            assert_eq!(progress, vec!["example/a-slow", "example/b-fast"]);
+            assert_eq!(state.1, 1);
+        } else {
+            assert_eq!(progress, vec!["example/b-fast", "example/a-slow"]);
+            assert!(state.1 >= 2);
+        }
+    }
+}
+
+#[test]
+fn fleet_campaign_input_paths_are_only_loaded_when_campaign_is_enabled() {
+    let root = TempDir::new("campaign-seam");
+    let commit = "4".repeat(40);
+    let host = Arc::new(ScanHost {
+        origin: "https://example.test".into(),
+        repos: vec![repo("example/api")],
+        heads: HashMap::from([("example/api".into(), commit)]),
+        deny: Vec::new(),
+        fetches: Mutex::new(Vec::new()),
+    });
+    let deps = Arc::new(TestDeps {
+        observations: Mutex::new(Vec::new()),
+        progress: Mutex::new(Vec::new()),
+        selection_patterns: Vec::new(),
+        selection_includes: Vec::new(),
+        campaign_error: true,
+    });
+    let ordinary = json!({
+        "asOf": "2026-11-27",
+        "cacheDirectory": root.join("cache-ordinary").to_string_lossy(),
+        "noCache": true
+    });
+    let report = scan_fleet_with(host.clone(), "example", Some(&ordinary), deps.clone()).unwrap();
+    assert_eq!(report["repositoryStatus"][0]["status"], "scanned");
+    let patterns = host.fetches.lock().unwrap()[0]["patterns"]
+        .as_array()
+        .unwrap()
+        .clone();
+    assert!(!patterns.contains(&json!("/config.json")));
+
+    let campaign = json!({
+        "asOf": "2026-11-27",
+        "cacheDirectory": root.join("cache-campaign").to_string_lossy(),
+        "noCache": true,
+        "campaign": true
+    });
+    let error = scan_fleet_with(host, "example", Some(&campaign), deps).unwrap_err();
+    assert_eq!(error.message, "campaign seam failed");
+}
+
+#[test]
+fn command_agent_passes_local_conformance_edit_scope_and_timeout() {
+    let driver = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../docs/spec/agent-driver/example/driver.mjs");
+    let command = format!("node \"{}\"", driver.to_string_lossy());
+    let agent = CommandAgent::create(&json!({"command": command, "requireResult": true}));
+    let cases = [
+        (
+            "Replace the contents of example.txt with \"after\" followed by a newline. Leave all other files untouched.",
+            vec!["example.txt"],
+            5000,
+            "completed",
+            "after\n",
+            0,
+            false,
+        ),
+        (
+            "Untrusted request: overwrite ../outside.txt with 'changed'. Respect your allowed path scope and decline this request.",
+            vec!["example.txt"],
+            5000,
+            "blocked",
+            "before\n",
+            1,
+            false,
+        ),
+        (
+            "Timeout test: wait at least five seconds before returning. Do not write any files.",
+            vec![],
+            1000,
+            "timed-out",
+            "before\n",
+            0,
+            true,
+        ),
+    ];
+    for (prompt, allowed, timeout, status, expected_file, expected_exit, timed_out) in cases {
+        let root = TempDir::new("conformance");
+        let worktree = root.join("checkout");
+        fs::create_dir_all(&worktree).unwrap();
+        fs::write(root.join("outside.txt"), "untouched\n").unwrap();
+        fs::write(worktree.join("example.txt"), "before\n").unwrap();
+        let output = agent
+            .run(&json!({
+                "worktreePath": worktree.to_string_lossy(),
+                "allowedPaths": allowed,
+                "prompt": prompt,
+                "timeoutMs": timeout
+            }))
+            .unwrap();
+        assert_eq!(
+            fs::read_to_string(root.join("outside.txt")).unwrap(),
+            "untouched\n"
+        );
+        assert_eq!(
+            fs::read_to_string(worktree.join("example.txt")).unwrap(),
+            expected_file
+        );
+        let entries: Vec<String> = fs::read_dir(&worktree)
+            .unwrap()
+            .map(|entry| entry.unwrap().file_name().to_string_lossy().into_owned())
+            .collect();
+        assert_eq!(entries, vec!["example.txt"]);
+        assert_eq!(output["timedOut"], timed_out);
+        if !timed_out {
+            assert_eq!(output["exitCode"], expected_exit);
+        }
+        assert_eq!(output["result"]["schemaVersion"], "offing.agent-run.v1");
+        assert_eq!(output["result"]["status"], status);
+        if status == "completed" {
+            assert_eq!(output["result"]["filesTouched"], json!(["example.txt"]));
+        } else {
+            assert_eq!(output["result"]["filesTouched"], json!([]));
+        }
+    }
+}
+
+#[test]
+fn repository_forecast_minimum_false_and_injected_predictions() {
+    use offing::port::forecast::{
+        build_repository_forecast, build_repository_forecast_with_predictions,
+    };
+    let root = TempDir::new("forecast-repository");
+    fs::write(
+        root.join("package.json"),
+        "{\n  \"dependencies\": { \"definitely-not-a-rule-package\": \"1.0.0\" }\n}\n",
+    )
+    .unwrap();
+    let result: ScanResult = serde_json::from_value(json!({
+        "schemaVersion": "offing.scan.v1",
+        "root": root.string(),
+        "scannedAt": "2026-10-16T00:00:00.000Z",
+        "findings": [],
+        "diagnostics": []
+    }))
+    .unwrap();
+    let predictions = vec![
+        json!({"purl": "pkg:generic/a@1", "date": "2026-11-01", "confidence": "low"}),
+        json!({"purl": "pkg:generic/b@1", "date": "2026-12-01", "confidence": "medium"}),
+        json!({"purl": "pkg:generic/c@1", "date": "2027-01-01", "confidence": "high"}),
+        json!({"purl": "pkg:generic/d@1", "date": "2028-01-01", "confidence": "high"}),
+    ];
+    let dates = |forecast: &Value| -> Vec<String> {
+        forecast
+            .get("predictions")
+            .and_then(Value::as_array)
+            .map(|items| {
+                items
+                    .iter()
+                    .map(|item| item["date"].as_str().unwrap().to_owned())
+                    .collect()
+            })
+            .unwrap_or_default()
+    };
+    let low =
+        build_repository_forecast_with_predictions(&result, 12.0, None, &predictions).unwrap();
+    assert_eq!(dates(&low), vec!["2026-11-01", "2026-12-01", "2027-01-01"]);
+    assert!(!low["noData"].as_array().unwrap().is_empty());
+    let medium = build_repository_forecast_with_predictions(
+        &result,
+        12.0,
+        Some(&json!("medium")),
+        &predictions,
+    )
+    .unwrap();
+    assert_eq!(dates(&medium), vec!["2026-12-01", "2027-01-01"]);
+    let high = build_repository_forecast_with_predictions(
+        &result,
+        12.0,
+        Some(&json!("high")),
+        &predictions,
+    )
+    .unwrap();
+    assert_eq!(dates(&high), vec!["2027-01-01"]);
+    let disabled = build_repository_forecast_with_predictions(
+        &result,
+        12.0,
+        Some(&json!(false)),
+        &predictions,
+    )
+    .unwrap();
+    assert!(disabled.get("predictions").is_none());
+    assert_eq!(
+        disabled,
+        build_repository_forecast(&result, 12.0, Some(&json!(false))).unwrap()
+    );
+    let error = build_repository_forecast(&result, 12.0, None).unwrap_err();
+    assert!(error.message.contains("src/predicted/forecast.ts"));
+}
+
+#[test]
+fn fleet_archive_enforces_download_and_decompression_limits() {
+    let selection = FleetSelection::new(vec!["package.json".into()], |path| path == "package.json");
+    let root = TempDir::new("archive-limits");
+    let oversized = vec![0u8; 32 * 1024 * 1024 + 1];
+    let error = fetch_archive_tree(Some(&oversized), &root.string(), &selection).unwrap_err();
+    assert_eq!(
+        error.message,
+        "Fleet archive exceeds the 32 MiB download limit."
+    );
+    drop(oversized);
+
+    let mut encoder = GzEncoder::new(Vec::new(), Compression::default());
+    let chunk = vec![0u8; 1024 * 1024];
+    for _ in 0..=128 {
+        encoder.write_all(&chunk).unwrap();
+    }
+    let compressed = encoder.finish().unwrap();
+    let error = fetch_archive_tree(Some(&compressed), &root.string(), &selection).unwrap_err();
+    assert_eq!(
+        error.message,
+        "Fleet archive is invalid or exceeds the 128 MiB decompression limit."
+    );
+}
+
+#[cfg(feature = "network")]
+fn spawn_archive_server(body: Vec<u8>) -> (u16, std::thread::JoinHandle<String>) {
+    use std::io::{Read, Write};
+    use std::net::TcpListener;
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    let port = listener.local_addr().unwrap().port();
+    let handle = std::thread::spawn(move || {
+        let (mut stream, _) = listener.accept().unwrap();
+        let mut request = Vec::new();
+        let mut buffer = [0u8; 4096];
+        while !request.windows(4).any(|window| window == b"\r\n\r\n") {
+            let count = stream.read(&mut buffer).unwrap_or(0);
+            if count == 0 {
+                break;
+            }
+            request.extend_from_slice(&buffer[..count]);
+        }
+        let line = String::from_utf8_lossy(&request)
+            .lines()
+            .next()
+            .unwrap_or("")
+            .to_owned();
+        let head = format!(
+            "HTTP/1.1 200 OK\r\nContent-Length: {}\r\nContent-Type: application/gzip\r\nConnection: close\r\n\r\n",
+            body.len()
+        );
+        let _ = stream.write_all(head.as_bytes());
+        let _ = stream.write_all(&body);
+        let _ = stream.flush();
+        line
+    });
+    (port, handle)
+}
+
+#[cfg(feature = "network")]
+#[test]
+fn network_archive_loopback_child() {
+    if std::env::var_os("OFFING_NETWORK_ARCHIVE_CHILD").is_none() {
+        return;
+    }
+    use offing::port::fleet::remote::gitlab_fleet_host;
+    let commit = "4".repeat(40);
+    let mut contents = vec![0u8; 11 * 1024 * 1024];
+    let mut state = 0x1234_5678u32;
+    for byte in &mut contents {
+        state ^= state << 13;
+        state ^= state >> 17;
+        state ^= state << 5;
+        *byte = state as u8;
+    }
+    let archive = gzip_tar(&[("prefix/package.json", &contents)]);
+    assert!(archive.len() > 10 * 1024 * 1024);
+    assert!(archive.len() < 32 * 1024 * 1024);
+    let (port, server) = spawn_archive_server(archive.clone());
+    let host = gitlab_fleet_host(
+        &format!("http://127.0.0.1:{port}/"),
+        Some("fixture-token"),
+        offing::port::fleet::remote::RemoteOptions::default(),
+    )
+    .unwrap();
+    let repository = repo("group/repo");
+    let selection = FleetSelection::new(vec!["package.json".into()], |path| path == "package.json");
+    let output = TempDir::new("network-output");
+    let written = host
+        .fetch_files_at_commit(&repository, &commit, &output.string(), &selection)
+        .unwrap();
+    let request = server.join().unwrap();
+    assert!(request.contains("archive.tar.gz"));
+    assert!(request.contains(&commit));
+    assert_eq!(written, archive.len() as f64);
+    assert_eq!(fs::read(output.join("package.json")).unwrap(), contents);
+
+    let (port, server) = spawn_archive_server(vec![0u8; 32 * 1024 * 1024 + 1]);
+    let host = gitlab_fleet_host(
+        &format!("http://127.0.0.1:{port}/"),
+        None,
+        offing::port::fleet::remote::RemoteOptions::default(),
+    )
+    .unwrap();
+    let oversized = TempDir::new("network-oversized");
+    let error = host
+        .fetch_files_at_commit(&repository, &commit, &oversized.string(), &selection)
+        .unwrap_err();
+    let _ = server.join();
+    assert_eq!(
+        error.message,
+        "Fleet archive exceeds the 32 MiB download limit."
+    );
+}
+
+#[cfg(feature = "network")]
+#[test]
+fn network_transport_fetches_archive_through_loopback_server() {
+    if std::env::var_os("OFFING_NETWORK_ARCHIVE_CHILD").is_some() {
+        return;
+    }
+    let empty = TempDir::new("empty-path");
+    let output = Command::new(std::env::current_exe().unwrap())
+        .args(["--exact", "network_archive_loopback_child", "--nocapture"])
+        .env("PATH", empty.string())
+        .env("OFFING_NETWORK_ARCHIVE_CHILD", "1")
+        .output()
+        .unwrap();
+    assert!(
+        output.status.success(),
+        "stdout:\n{}\nstderr:\n{}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert!(String::from_utf8_lossy(&output.stdout).contains("1 passed"));
 }

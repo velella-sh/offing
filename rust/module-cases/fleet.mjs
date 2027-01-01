@@ -1,6 +1,6 @@
-import { mkdtemp, rm, writeFile, mkdir } from "node:fs/promises";
+import { mkdtemp, readFile, readdir, rm, writeFile, mkdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 
 const n = (value) => (value === undefined ? null : value);
 const errorObject = (error) => ({
@@ -318,6 +318,47 @@ export async function run(input, importOriginal) {
     case "agentTruncate": {
       const { truncate } = await importOriginal("agent-drivers/process.js");
       return truncate(input.value);
+    }
+    case "agentProcess": {
+      const { runProcess, runShell } = await importOriginal("agent-drivers/process.js");
+      return input.shell
+        ? runShell(input.command, input.options)
+        : runProcess(input.executable, input.args ?? [], input.options);
+    }
+    case "agentCommand": {
+      const { createCommandAgent } = await importOriginal("agent-drivers/command.js");
+      const root = await temporary("command");
+      const cwd = join(root, "checkout");
+      await mkdir(cwd);
+      await writeFile(join(cwd, "example.txt"), "before\n");
+      const driver = resolve("docs/spec/agent-driver/example/driver.mjs");
+      try {
+        const agent = createCommandAgent({
+          command: `node "${driver}"`,
+          requireResult: input.requireResult === true,
+        });
+        const output = await agent.run({
+          worktreePath: cwd,
+          allowedPaths: input.allowedPaths,
+          prompt: input.prompt,
+          timeoutMs: input.timeoutMs,
+        });
+        return {
+          output,
+          file: await readFile(join(cwd, "example.txt"), "utf8"),
+          entries: (await readdir(cwd)).sort(),
+        };
+      } finally {
+        await rm(root, { recursive: true, force: true });
+      }
+    }
+    case "forecastRepository": {
+      const { buildRepositoryForecast } = await importOriginal("forecast.js");
+      return buildRepositoryForecast(
+        input.result,
+        input.months,
+        input.minimum === undefined ? undefined : input.minimum,
+      );
     }
     case "receipt": {
       const { buildReceipt } = await importOriginal("receipt.js");

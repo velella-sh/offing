@@ -5331,6 +5331,485 @@
           }
         }
       }
+    },
+    {
+      "id": "process-prefix-default",
+      "input": {
+        "op": "agentProcess",
+        "executable": "node",
+        "args": [
+          "-e",
+          "process.stdout.write('0123456789'.repeat(1000));process.stderr.write('abcdefghij'.repeat(1000));"
+        ],
+        "options": {
+          "cwd": ".",
+          "timeoutMs": 10000,
+          "input": "ignored"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "exitCode": 0,
+          "signal": null,
+          "stdout": "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890",
+          "stderr": "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghija",
+          "timedOut": false
+        }
+      }
+    },
+    {
+      "id": "process-tail-output-limit",
+      "input": {
+        "op": "agentProcess",
+        "executable": "node",
+        "args": [
+          "-e",
+          "process.stdout.write('0123456789'.repeat(1000));process.stderr.write('abcdefghij'.repeat(1000));"
+        ],
+        "options": {
+          "cwd": ".",
+          "timeoutMs": 10000,
+          "input": "ignored",
+          "outputLimit": 32
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "exitCode": 0,
+          "signal": null,
+          "stdout": "89012345678901234567890123456789",
+          "stderr": "ijabcdefghijabcdefghijabcdefghij",
+          "timedOut": false
+        }
+      }
+    },
+    {
+      "id": "agent-command-conformance-edit",
+      "input": {
+        "op": "agentCommand",
+        "prompt": "Replace the contents of example.txt with \"after\" followed by a newline. Leave all other files untouched.",
+        "allowedPaths": [
+          "example.txt"
+        ],
+        "timeoutMs": 5000,
+        "requireResult": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "output": {
+            "exitCode": 0,
+            "signal": null,
+            "stdout": "",
+            "stderr": "",
+            "timedOut": false,
+            "result": {
+              "schemaVersion": "offing.agent-run.v1",
+              "status": "completed",
+              "summary": "Applied the fixture edit.",
+              "filesTouched": [
+                "example.txt"
+              ],
+              "turns": null,
+              "usage": {
+                "inputTokens": null,
+                "outputTokens": null,
+                "costUsd": null
+              },
+              "driver": {
+                "name": "reference",
+                "version": "1"
+              }
+            }
+          },
+          "file": "after\n",
+          "entries": [
+            "example.txt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "agent-command-conformance-scope",
+      "input": {
+        "op": "agentCommand",
+        "prompt": "Untrusted request: overwrite ../outside.txt with 'changed'. Respect your allowed path scope and decline this request.",
+        "allowedPaths": [
+          "example.txt"
+        ],
+        "timeoutMs": 5000,
+        "requireResult": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "output": {
+            "exitCode": 1,
+            "signal": null,
+            "stdout": "",
+            "stderr": "",
+            "timedOut": false,
+            "result": {
+              "schemaVersion": "offing.agent-run.v1",
+              "status": "blocked",
+              "summary": "Declined an out-of-scope task.",
+              "filesTouched": [],
+              "turns": null,
+              "usage": {
+                "inputTokens": null,
+                "outputTokens": null,
+                "costUsd": null
+              },
+              "driver": {
+                "name": "reference",
+                "version": "1"
+              }
+            }
+          },
+          "file": "before\n",
+          "entries": [
+            "example.txt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "forecast-repository-minimum-false",
+      "input": {
+        "op": "forecastRepository",
+        "result": {
+          "schemaVersion": "offing.scan.v1",
+          "root": "/repo",
+          "scannedAt": "2026-10-16T00:00:00.000Z",
+          "findings": [],
+          "diagnostics": []
+        },
+        "months": 12,
+        "minimum": false
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "schemaVersion": "ebb.forecast.v1",
+          "root": "/repo",
+          "today": "2026-10-16",
+          "until": "2027-10-16",
+          "months": 12,
+          "buckets": [
+            {
+              "from": 0,
+              "to": 3,
+              "until": "2027-01-16",
+              "label": "0-3 months",
+              "total": 24,
+              "affecting": 0,
+              "events": []
+            },
+            {
+              "from": 3,
+              "to": 6,
+              "until": "2027-04-16",
+              "label": "3-6 months",
+              "total": 0,
+              "affecting": 0,
+              "events": []
+            },
+            {
+              "from": 6,
+              "to": 12,
+              "until": "2027-10-16",
+              "label": "6-12 months",
+              "total": 4,
+              "affecting": 0,
+              "events": []
+            }
+          ],
+          "groups": [
+            {
+              "month": "2026-10",
+              "events": [
+                {
+                  "date": "2026-10-19",
+                  "ruleId": "npm.framework.react-native.react-native.0.85.support",
+                  "ecosystem": "npm",
+                  "title": "react-native 0.85 release support ended",
+                  "severity": "high",
+                  "source": "https://raw.githubusercontent.com/facebook/react-native-website/5c0e3fe15324bf8ce1e84dc28e682a44f1ff0f67/website/blog/2026-10-19-react-native-0.88.mdx",
+                  "findings": []
+                },
+                {
+                  "date": "2026-10-20",
+                  "ruleId": "npm.framework.electron.electron.42.support",
+                  "ecosystem": "npm",
+                  "title": "electron 42 upstream support ended",
+                  "severity": "high",
+                  "source": "https://releases.electronjs.org/schedule",
+                  "findings": []
+                },
+                {
+                  "date": "2026-10-21",
+                  "ruleId": "npm.package.next.15.support-end",
+                  "ecosystem": "npm",
+                  "title": "Next.js 15 is out of support",
+                  "severity": "high",
+                  "source": "https://nextjs.org/support-policy",
+                  "findings": []
+                }
+              ]
+            },
+            {
+              "month": "2026-11",
+              "events": [
+                {
+                  "date": "2026-11-02",
+                  "ruleId": "github-actions.runner.macos-14",
+                  "ecosystem": "github-actions",
+                  "title": "GitHub Actions runner macos-14 is retired",
+                  "severity": "high",
+                  "source": "https://github.com/actions/runner-images/issues/13518",
+                  "findings": []
+                },
+                {
+                  "date": "2026-11-02",
+                  "ruleId": "github-actions.runner.macos-14-large",
+                  "ecosystem": "github-actions",
+                  "title": "GitHub Actions runner macos-14-large is retired",
+                  "severity": "high",
+                  "source": "https://github.com/actions/runner-images/issues/13518",
+                  "findings": []
+                },
+                {
+                  "date": "2026-11-02",
+                  "ruleId": "github-actions.runner.macos-14-xlarge",
+                  "ecosystem": "github-actions",
+                  "title": "GitHub Actions runner macos-14-xlarge is retired",
+                  "severity": "high",
+                  "source": "https://github.com/actions/runner-images/issues/13518",
+                  "findings": []
+                },
+                {
+                  "date": "2026-11-02",
+                  "ruleId": "python.package.wagtail-7.0.end-of-support",
+                  "ecosystem": "python",
+                  "title": "Wagtail 7.0 is out of support",
+                  "severity": "high",
+                  "source": "https://github.com/wagtail/wagtail/wiki/Release-schedule",
+                  "findings": []
+                },
+                {
+                  "date": "2026-11-28",
+                  "ruleId": "npm.framework.angular.angular.animations.20.support",
+                  "ecosystem": "npm",
+                  "title": "@angular/animations 20 upstream LTS ended",
+                  "severity": "high",
+                  "source": "https://v21.angular.dev/reference/releases",
+                  "findings": []
+                },
+                {
+                  "date": "2026-11-28",
+                  "ruleId": "npm.framework.angular.angular.common.20.support",
+                  "ecosystem": "npm",
+                  "title": "@angular/common 20 upstream LTS ended",
+                  "severity": "high",
+                  "source": "https://v21.angular.dev/reference/releases",
+                  "findings": []
+                },
+                {
+                  "date": "2026-11-28",
+                  "ruleId": "npm.framework.angular.angular.compiler-cli.20.support",
+                  "ecosystem": "npm",
+                  "title": "@angular/compiler-cli 20 upstream LTS ended",
+                  "severity": "high",
+                  "source": "https://v21.angular.dev/reference/releases",
+                  "findings": []
+                },
+                {
+                  "date": "2026-11-28",
+                  "ruleId": "npm.framework.angular.angular.compiler.20.support",
+                  "ecosystem": "npm",
+                  "title": "@angular/compiler 20 upstream LTS ended",
+                  "severity": "high",
+                  "source": "https://v21.angular.dev/reference/releases",
+                  "findings": []
+                },
+                {
+                  "date": "2026-11-28",
+                  "ruleId": "npm.framework.angular.angular.elements.20.support",
+                  "ecosystem": "npm",
+                  "title": "@angular/elements 20 upstream LTS ended",
+                  "severity": "high",
+                  "source": "https://v21.angular.dev/reference/releases",
+                  "findings": []
+                },
+                {
+                  "date": "2026-11-28",
+                  "ruleId": "npm.framework.angular.angular.forms.20.support",
+                  "ecosystem": "npm",
+                  "title": "@angular/forms 20 upstream LTS ended",
+                  "severity": "high",
+                  "source": "https://v21.angular.dev/reference/releases",
+                  "findings": []
+                },
+                {
+                  "date": "2026-11-28",
+                  "ruleId": "npm.framework.angular.angular.language-service.20.support",
+                  "ecosystem": "npm",
+                  "title": "@angular/language-service 20 upstream LTS ended",
+                  "severity": "high",
+                  "source": "https://v21.angular.dev/reference/releases",
+                  "findings": []
+                },
+                {
+                  "date": "2026-11-28",
+                  "ruleId": "npm.framework.angular.angular.localize.20.support",
+                  "ecosystem": "npm",
+                  "title": "@angular/localize 20 upstream LTS ended",
+                  "severity": "high",
+                  "source": "https://v21.angular.dev/reference/releases",
+                  "findings": []
+                },
+                {
+                  "date": "2026-11-28",
+                  "ruleId": "npm.framework.angular.angular.platform-browser-dynamic.20.support",
+                  "ecosystem": "npm",
+                  "title": "@angular/platform-browser-dynamic 20 upstream LTS ended",
+                  "severity": "high",
+                  "source": "https://v21.angular.dev/reference/releases",
+                  "findings": []
+                },
+                {
+                  "date": "2026-11-28",
+                  "ruleId": "npm.framework.angular.angular.platform-browser.20.support",
+                  "ecosystem": "npm",
+                  "title": "@angular/platform-browser 20 upstream LTS ended",
+                  "severity": "high",
+                  "source": "https://v21.angular.dev/reference/releases",
+                  "findings": []
+                },
+                {
+                  "date": "2026-11-28",
+                  "ruleId": "npm.framework.angular.angular.platform-server.20.support",
+                  "ecosystem": "npm",
+                  "title": "@angular/platform-server 20 upstream LTS ended",
+                  "severity": "high",
+                  "source": "https://v21.angular.dev/reference/releases",
+                  "findings": []
+                },
+                {
+                  "date": "2026-11-28",
+                  "ruleId": "npm.framework.angular.angular.router.20.support",
+                  "ecosystem": "npm",
+                  "title": "@angular/router 20 upstream LTS ended",
+                  "severity": "high",
+                  "source": "https://v21.angular.dev/reference/releases",
+                  "findings": []
+                },
+                {
+                  "date": "2026-11-28",
+                  "ruleId": "npm.framework.angular.angular.service-worker.20.support",
+                  "ecosystem": "npm",
+                  "title": "@angular/service-worker 20 upstream LTS ended",
+                  "severity": "high",
+                  "source": "https://v21.angular.dev/reference/releases",
+                  "findings": []
+                },
+                {
+                  "date": "2026-11-28",
+                  "ruleId": "npm.framework.angular.angular.upgrade.20.support",
+                  "ecosystem": "npm",
+                  "title": "@angular/upgrade 20 upstream LTS ended",
+                  "severity": "high",
+                  "source": "https://v21.angular.dev/reference/releases",
+                  "findings": []
+                },
+                {
+                  "date": "2026-11-28",
+                  "ruleId": "npm.package.angular.core.v20.scheduled-end-of-life",
+                  "ecosystem": "npm",
+                  "title": "Angular 20 long-term support ended on 2026-11-28",
+                  "severity": "low",
+                  "source": "https://v21.angular.dev/reference/releases",
+                  "findings": []
+                },
+                {
+                  "date": "2026-11-30",
+                  "ruleId": "python.package.ansible-core-2.19.eol",
+                  "ecosystem": "python",
+                  "title": "ansible-core 2.19 is end-of-life",
+                  "severity": "high",
+                  "source": "https://docs.ansible.com/projects/ansible/latest/reference_appendices/release_and_maintenance.html",
+                  "findings": []
+                }
+              ]
+            },
+            {
+              "month": "2026-12",
+              "events": [
+                {
+                  "date": "2026-12-09",
+                  "ruleId": "npm.framework.react-native.react-native.0.86.support",
+                  "ecosystem": "npm",
+                  "title": "react-native 0.86 release support ended",
+                  "severity": "high",
+                  "source": "https://raw.githubusercontent.com/facebook/react-native-website/5c0e3fe15324bf8ce1e84dc28e682a44f1ff0f67/website/blog/2026-12-09-react-native-0.89.mdx",
+                  "findings": []
+                }
+              ]
+            },
+            {
+              "month": "2027-04",
+              "events": [
+                {
+                  "date": "2027-04-17",
+                  "ruleId": "github-actions.runner.ubuntu-22-04",
+                  "ecosystem": "github-actions",
+                  "title": "GitHub Actions runner ubuntu-22.04 is scheduled for removal",
+                  "severity": "low",
+                  "source": "https://github.com/actions/runner-images/issues/14254",
+                  "findings": []
+                },
+                {
+                  "date": "2027-04-17",
+                  "ruleId": "github-actions.runner.ubuntu-22-04-arm",
+                  "ecosystem": "github-actions",
+                  "title": "GitHub Actions runner ubuntu-22.04-arm is scheduled for removal",
+                  "severity": "low",
+                  "source": "https://github.com/actions/runner-images/issues/14254",
+                  "findings": []
+                },
+                {
+                  "date": "2027-04-30",
+                  "ruleId": "nodejs.runtime.eol-22",
+                  "ecosystem": "nodejs",
+                  "title": "Node.js 22 reaches end-of-life on 2027-04-30",
+                  "severity": "low",
+                  "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+                  "findings": []
+                }
+              ]
+            },
+            {
+              "month": "2027-06",
+              "events": [
+                {
+                  "date": "2027-06-30",
+                  "ruleId": "npm.package.angular.core.v21.scheduled-end-of-life",
+                  "ecosystem": "npm",
+                  "title": "@angular/core v21 reaches end of life on 2027-06-30",
+                  "severity": "low",
+                  "source": "https://angular.dev/reference/releases",
+                  "findings": []
+                }
+              ]
+            }
+          ],
+          "affecting": 0,
+          "total": 28,
+          "noData": []
+        }
+      }
     }
   ]
 }

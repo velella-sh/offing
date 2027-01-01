@@ -9,6 +9,7 @@ use serde_json::Value;
 use crate::port::required::CoreResult;
 
 const OUTPUT_LIMIT: usize = 8_000;
+const OUTPUT_BYTES_SLACK: usize = 32;
 pub const DEFAULT_AGENT_TIMEOUT_MS: f64 = 30.0 * 60.0 * 1000.0;
 
 fn utf16_slice(text: &str, start: Option<usize>, end: Option<usize>) -> String {
@@ -45,6 +46,80 @@ fn bound(value: &str, chunk: &str, output_limit: Option<usize>) -> String {
             utf16_slice(&combined, Some(start), Some(length))
         }
     }
+}
+
+enum CaptureMode {
+    Prefix(usize),
+    Tail(usize),
+    Full,
+}
+
+struct OutputCapture {
+    bytes: Vec<u8>,
+    mode: CaptureMode,
+}
+
+fn byte_capacity(units: usize) -> usize {
+    units.saturating_mul(4).saturating_add(OUTPUT_BYTES_SLACK)
+}
+
+impl OutputCapture {
+    fn new(limit: Option<usize>) -> Self {
+        let mode = match limit {
+            None => CaptureMode::Prefix(byte_capacity(OUTPUT_LIMIT + 1)),
+            Some(0) => CaptureMode::Full,
+            Some(limit) => CaptureMode::Tail(byte_capacity(limit)),
+        };
+        Self {
+            bytes: Vec::new(),
+            mode,
+        }
+    }
+
+    fn push(&mut self, chunk: &[u8]) {
+        match self.mode {
+            CaptureMode::Full => self.bytes.extend_from_slice(chunk),
+            CaptureMode::Prefix(capacity) => {
+                if self.bytes.len() < capacity {
+                    let take = (capacity - self.bytes.len()).min(chunk.len());
+                    self.bytes.extend_from_slice(&chunk[..take]);
+                }
+            }
+            CaptureMode::Tail(capacity) => {
+                if chunk.len() >= capacity {
+                    self.bytes.clear();
+                    self.bytes
+                        .extend_from_slice(&chunk[chunk.len() - capacity..]);
+                    return;
+                }
+                let keep = capacity.saturating_sub(chunk.len());
+                if self.bytes.len() > keep {
+                    let drop = self.bytes.len() - keep;
+                    self.bytes.drain(..drop);
+                }
+                self.bytes.extend_from_slice(chunk);
+            }
+        }
+    }
+
+    fn finish(self, limit: Option<usize>) -> String {
+        let text = String::from_utf8_lossy(&self.bytes);
+        bound("", &text, limit)
+    }
+}
+
+fn read_bounded(pipe: Option<impl Read>, limit: Option<usize>) -> String {
+    let mut capture = OutputCapture::new(limit);
+    if let Some(mut pipe) = pipe {
+        let mut chunk = [0u8; 16 * 1024];
+        loop {
+            match pipe.read(&mut chunk) {
+                Ok(0) | Err(_) => break,
+                Ok(count) => capture.push(&chunk[..count]),
+            }
+        }
+    }
+    capture.finish(limit)
 }
 
 fn signal_name(signal: i32) -> Option<&'static str> {
@@ -165,30 +240,19 @@ pub fn run_process(
             }));
         }
     };
-    if let Some(mut stdin) = child.stdin.take() {
-        if let Some(text) = input {
-            let _ = stdin.write_all(text.as_bytes());
-        }
-        drop(stdin);
-    }
-    let mut stdout_pipe = child.stdout.take();
-    let mut stderr_pipe = child.stderr.take();
-    let stdout_reader = std::thread::spawn(move || {
-        let mut buffer = Vec::new();
-        if let Some(pipe) = stdout_pipe.as_mut() {
-            let _ = pipe.read_to_end(&mut buffer);
-        }
-        buffer
-    });
-    let stderr_reader = std::thread::spawn(move || {
-        let mut buffer = Vec::new();
-        if let Some(pipe) = stderr_pipe.as_mut() {
-            let _ = pipe.read_to_end(&mut buffer);
-        }
-        buffer
-    });
     let pid = child.id();
     let deadline = Instant::now() + Duration::from_millis(timeout_ms as u64);
+    let stdout_pipe = child.stdout.take();
+    let stderr_pipe = child.stderr.take();
+    let stdout_reader = std::thread::spawn(move || read_bounded(stdout_pipe, output_limit));
+    let stderr_reader = std::thread::spawn(move || read_bounded(stderr_pipe, output_limit));
+    let writer = child.stdin.take().map(|mut stdin| {
+        std::thread::spawn(move || {
+            if let Some(text) = input {
+                let _ = stdin.write_all(text.as_bytes());
+            }
+        })
+    });
     let mut timed_out = false;
     let status = loop {
         match child.try_wait() {
@@ -205,10 +269,11 @@ pub fn run_process(
             Err(_) => break None,
         }
     };
-    let stdout_bytes = stdout_reader.join().unwrap_or_default();
-    let stderr_bytes = stderr_reader.join().unwrap_or_default();
-    let stdout = bound("", &String::from_utf8_lossy(&stdout_bytes), output_limit);
-    let stderr = bound("", &String::from_utf8_lossy(&stderr_bytes), output_limit);
+    if let Some(writer) = writer {
+        let _ = writer.join();
+    }
+    let stdout = stdout_reader.join().unwrap_or_default();
+    let stderr = stderr_reader.join().unwrap_or_default();
     let (exit_code, signal) = match status {
         Some(status) => {
             let code = status.code();

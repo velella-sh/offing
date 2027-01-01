@@ -1,7 +1,8 @@
 //! Port of `src/fleet/index.ts`.
 
 use std::path::{Component, Path, PathBuf};
-use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::{Arc, Mutex};
 
 use chrono::{SecondsFormat, Utc};
 use serde_json::{Map, Value};
@@ -690,6 +691,12 @@ pub fn fleet_context(
                 .into_owned()
         }
     };
+    let campaign = truthy(options.get("campaign"));
+    let campaign_paths = if campaign {
+        deps.campaign_input_paths()?
+    } else {
+        Vec::new()
+    };
     Ok(FleetContext {
         host,
         deps: deps.clone(),
@@ -698,7 +705,7 @@ pub fn fleet_context(
         fingerprint,
         scanned_at,
         no_cache: needs_pinned_inputs(options),
-        campaign: truthy(options.get("campaign")),
+        campaign,
         forecast: options
             .get("forecast")
             .filter(|value| truthy(Some(value)))
@@ -711,7 +718,7 @@ pub fn fleet_context(
         image_lineage: truthy(options.get("imageLineage")),
         observe_scan: truthy(options.get("observeScan")),
         selection: base_selection,
-        campaign_paths: deps.campaign_input_paths()?,
+        campaign_paths,
     })
 }
 
@@ -795,17 +802,47 @@ pub fn scan_fleet_with(
     let pins = pins_from_options(options);
     let inputs = fleet_inputs(host.as_ref(), namespace, pins.as_deref())
         .map_err(|error| JsError::error(error.message))?;
-    let mut results = Vec::with_capacity(inputs.len());
-    for input in &inputs {
+    let workers = (jobs as usize).min(inputs.len());
+    let next = AtomicUsize::new(0);
+    let result_slots: Mutex<Vec<Option<RepositoryScan>>> =
+        Mutex::new((0..inputs.len()).map(|_| None).collect());
+    let scan_input = |index: usize| -> RepositoryScan {
+        let input = &inputs[index];
         let result = scan_one(&input.repo, &context, options, input.pin.as_deref());
         let mut progress = match &result.state {
             Value::Object(state) => state.clone(),
             _ => Map::new(),
         };
         progress.insert("bytesFetched".into(), js_number_value(result.bytes_fetched));
+        result_slots.lock().unwrap()[index] = Some(result.clone());
         deps.on_progress(&Value::Object(progress));
-        results.push(result);
+        result
+    };
+    if workers <= 1 {
+        for index in 0..inputs.len() {
+            scan_input(index);
+        }
+    } else {
+        std::thread::scope(|scope| {
+            for _ in 0..workers {
+                scope.spawn(|| {
+                    loop {
+                        let index = next.fetch_add(1, Ordering::SeqCst);
+                        if index >= inputs.len() {
+                            break;
+                        }
+                        scan_input(index);
+                    }
+                });
+            }
+        });
     }
+    let results: Vec<RepositoryScan> = result_slots
+        .into_inner()
+        .unwrap()
+        .into_iter()
+        .map(|slot| slot.expect("every Fleet input is scanned"))
+        .collect();
     fleet_result(&results, &context)
 }
 

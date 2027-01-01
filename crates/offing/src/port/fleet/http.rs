@@ -6,6 +6,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 use chrono::{DateTime, Utc};
 use serde_json::Value;
 
+use crate::port::fleet::archive::DOWNLOAD_LIMIT_MESSAGE;
 use crate::port::fleet::host::FleetHostError;
 use crate::port::required::{CoreResult, JsError};
 
@@ -171,8 +172,13 @@ impl FleetClient {
             if remaining > 0.0 {
                 (self.wait)(remaining);
             }
-            let response = (self.transport)(url, &self.headers, redirect)
-                .map_err(|_| FleetHostError::new("Could not contact the fleet host."))?;
+            let response = (self.transport)(url, &self.headers, redirect).map_err(|error| {
+                if error == DOWNLOAD_LIMIT_MESSAGE {
+                    FleetHostError::new(error)
+                } else {
+                    FleetHostError::new("Could not contact the fleet host.")
+                }
+            })?;
             if redirect == Redirect::Error && matches!(response.status, 301 | 302 | 303 | 307 | 308)
             {
                 return Err(FleetHostError::new("Could not contact the fleet host."));

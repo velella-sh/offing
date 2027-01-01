@@ -916,5 +916,77 @@
         "diff": { "added": 0, "changed": 0, "deleted": 0 }, "budget": { "elapsedMs": 30, "costUsd": null }, "tools": { "offing": "fixture", "git": "fixture" }
       }
     }
+  },
+  {
+    "id": "process-prefix-default",
+    "input": {
+      "op": "agentProcess",
+      "executable": "node",
+      "args": [
+        "-e",
+        "process.stdout.write('0123456789'.repeat(1000));process.stderr.write('abcdefghij'.repeat(1000));"
+      ],
+      "options": {
+        "cwd": ".",
+        "timeoutMs": 10000,
+        "input": "ignored"
+      }
+    }
+  },
+  {
+    "id": "process-tail-output-limit",
+    "input": {
+      "op": "agentProcess",
+      "executable": "node",
+      "args": [
+        "-e",
+        "process.stdout.write('0123456789'.repeat(1000));process.stderr.write('abcdefghij'.repeat(1000));"
+      ],
+      "options": {
+        "cwd": ".",
+        "timeoutMs": 10000,
+        "input": "ignored",
+        "outputLimit": 32
+      }
+    }
+  },
+  {
+    "id": "agent-command-conformance-edit",
+    "input": {
+      "op": "agentCommand",
+      "prompt": "Replace the contents of example.txt with \"after\" followed by a newline. Leave all other files untouched.",
+      "allowedPaths": [
+        "example.txt"
+      ],
+      "timeoutMs": 5000,
+      "requireResult": true
+    }
+  },
+  {
+    "id": "agent-command-conformance-scope",
+    "input": {
+      "op": "agentCommand",
+      "prompt": "Untrusted request: overwrite ../outside.txt with 'changed'. Respect your allowed path scope and decline this request.",
+      "allowedPaths": [
+        "example.txt"
+      ],
+      "timeoutMs": 5000,
+      "requireResult": true
+    }
+  },
+  {
+    "id": "forecast-repository-minimum-false",
+    "input": {
+      "op": "forecastRepository",
+      "result": {
+        "schemaVersion": "offing.scan.v1",
+        "root": "/repo",
+        "scannedAt": "2026-10-16T00:00:00.000Z",
+        "findings": [],
+        "diagnostics": []
+      },
+      "months": 12,
+      "minimum": false
+    }
   }
 ]

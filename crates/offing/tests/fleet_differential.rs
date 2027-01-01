@@ -7,7 +7,7 @@ use offing::port::fleet::http::{HttpResponse, Redirect, Transport};
 use offing::port::fleet::remote::RemoteOptions;
 use offing::port::fleet::rollout::topology::{TopologyReader, WorkflowLocation, WorkflowTree};
 use offing::port::required::JsError;
-use offing::types::{Finding, Severity, SourceLocation};
+use offing::types::{Finding, ScanResult, Severity, SourceLocation};
 use serde::Serialize;
 use serde_json::{Map, Value, json};
 
@@ -1017,6 +1017,67 @@ fn run(input: &Value) -> Result<Outcome, String> {
             offing::port::agent_drivers::process::truncate(string(input, "value")?)
                 .map_err(|error| error.message)?,
         ),
+        "agentProcess" => {
+            let options = input.get("options").cloned().unwrap_or(Value::Null);
+            let result = if input.get("shell").and_then(Value::as_bool) == Some(true) {
+                offing::port::agent_drivers::process::run_shell(string(input, "command")?, &options)
+            } else {
+                offing::port::agent_drivers::process::run_process(
+                    string(input, "executable")?,
+                    &strings(input, "args"),
+                    &options,
+                    false,
+                )
+            };
+            result_value(result)
+        }
+        "agentCommand" => {
+            use offing::port::agent_drivers::command::CommandAgent;
+            use offing::port::agent_drivers::contract::AgentDriver;
+            let root = temporary_directory("command")?;
+            let cwd = std::path::Path::new(&root).join("checkout");
+            std::fs::create_dir_all(&cwd).map_err(|error| error.to_string())?;
+            std::fs::write(cwd.join("example.txt"), "before\n")
+                .map_err(|error| error.to_string())?;
+            let driver = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../docs/spec/agent-driver/example/driver.mjs");
+            let command = format!("node \"{}\"", driver.to_string_lossy());
+            let agent = CommandAgent::create(&json!({
+                "command": command,
+                "requireResult": input.get("requireResult").and_then(Value::as_bool) == Some(true),
+            }));
+            let run_input = json!({
+                "worktreePath": cwd.to_string_lossy(),
+                "allowedPaths": input.get("allowedPaths").cloned().unwrap_or_else(|| json!([])),
+                "prompt": input.get("prompt").cloned().unwrap_or(Value::Null),
+                "timeoutMs": input.get("timeoutMs").cloned().unwrap_or(Value::Null),
+            });
+            let outcome = agent.run(&run_input);
+            let file = std::fs::read_to_string(cwd.join("example.txt"))
+                .map_err(|error| error.to_string())?;
+            let mut entries: Vec<String> = std::fs::read_dir(&cwd)
+                .map_err(|error| error.to_string())?
+                .map(|entry| {
+                    entry
+                        .map(|entry| entry.file_name().to_string_lossy().into_owned())
+                        .map_err(|error| error.to_string())
+                })
+                .collect::<Result<Vec<_>, _>>()?;
+            entries.sort();
+            let _ = std::fs::remove_dir_all(&root);
+            let output = outcome.map_err(|error| error.message)?;
+            value_outcome(json!({"output": output, "file": file, "entries": entries}))
+        }
+        "forecastRepository" => {
+            let result: ScanResult =
+                serde_json::from_value(input.get("result").cloned().unwrap_or(Value::Null))
+                    .map_err(|error| error.to_string())?;
+            result_value(offing::port::forecast::build_repository_forecast(
+                &result,
+                input.get("months").and_then(Value::as_f64).unwrap_or(12.0),
+                input.get("minimum"),
+            ))
+        }
         "receipt" => {
             let before: offing::types::ScanResult =
                 serde_json::from_value(input.get("before").cloned().unwrap_or(Value::Null))

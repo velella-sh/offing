@@ -8,6 +8,8 @@ use regex::Regex;
 use serde_json::Value;
 
 use crate::port::fleet::archive::fetch_archive_tree;
+#[cfg(feature = "network")]
+use crate::port::fleet::archive::{DOWNLOAD_LIMIT_MESSAGE, MAX_COMPRESSED_BYTES};
 use crate::port::fleet::git::{fetch_sparse_tree, is_missing_git};
 use crate::port::fleet::host::{FleetHost, FleetHostError, FleetRepository, FleetSelection};
 use crate::port::fleet::http::{
@@ -627,8 +629,16 @@ fn default_transport() -> Arc<Transport> {
                             output = output.header(name.as_str(), text);
                         }
                     }
-                    match response.body_mut().read_to_vec() {
+                    match response
+                        .body_mut()
+                        .with_config()
+                        .limit(MAX_COMPRESSED_BYTES as u64)
+                        .read_to_vec()
+                    {
                         Ok(bytes) => Ok(output.body(bytes)),
+                        Err(ureq::Error::BodyExceedsLimit(_)) => {
+                            Err(DOWNLOAD_LIMIT_MESSAGE.to_owned())
+                        }
                         Err(error) => Err(error.to_string()),
                     }
                 }
