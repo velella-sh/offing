@@ -2364,6 +2364,79 @@ child.unref();process.exit(0);";
     assert!(elapsed < Duration::from_millis(2000), "elapsed {elapsed:?}");
 }
 
+#[cfg(windows)]
+#[test]
+fn process_timeout_remains_active_after_parent_exits_with_open_stdio_windows() {
+    let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/early-exit-stdio");
+    let parent = fixture.join("parent.cjs");
+    let root = TempDir::new("process-detached-windows");
+    let rust_dir = root.join("rust");
+    let baseline_dir = root.join("baseline");
+    fs::create_dir_all(&rust_dir).unwrap();
+    fs::create_dir_all(&baseline_dir).unwrap();
+
+    let started = Instant::now();
+    let rust_output = run_process(
+        "node",
+        &[parent.to_string_lossy().into_owned()],
+        &json!({
+            "cwd": rust_dir.to_string_lossy(),
+            "timeoutMs": 500,
+            "env": {
+                "FIXTURE_DIR": fixture.to_string_lossy(),
+                "STATE_DIR": rust_dir.to_string_lossy()
+            }
+        }),
+        false,
+    )
+    .unwrap();
+    let rust_elapsed = started.elapsed().as_millis();
+
+    let baseline = Command::new("node")
+        .arg("--experimental-strip-types")
+        .arg(fixture.join("baseline-runner.mjs"))
+        .current_dir(Path::new(env!("CARGO_MANIFEST_DIR")).join("../.."))
+        .env("FIXTURE_DIR", &fixture)
+        .env("STATE_DIR", &baseline_dir)
+        .env("TIMEOUT_MS", "500")
+        .output()
+        .unwrap();
+    assert!(
+        baseline.status.success(),
+        "baseline TypeScript run failed: {}",
+        String::from_utf8_lossy(&baseline.stderr)
+    );
+    let baseline: Value = serde_json::from_slice(&baseline.stdout).unwrap();
+
+    for key in ["exitCode", "signal", "timedOut", "stdout", "stderr"] {
+        assert_eq!(rust_output[key], baseline["output"][key], "field {key}");
+    }
+    assert_eq!(rust_output["exitCode"], 0);
+    assert_eq!(rust_output["signal"], Value::Null);
+    assert_eq!(rust_output["timedOut"], true);
+    assert_eq!(rust_output["stdout"], "child-stdout-after-parent\n");
+    assert_eq!(rust_output["stderr"], "child-stderr-after-parent\n");
+    for directory in [&rust_dir, &baseline_dir] {
+        assert_eq!(
+            fs::read_to_string(directory.join("parent-exit.txt")).unwrap(),
+            "0"
+        );
+        assert_eq!(
+            fs::read_to_string(directory.join("child-after-parent.txt")).unwrap(),
+            "open"
+        );
+        assert!(directory.join("child-ready.txt").exists());
+    }
+    assert!(
+        baseline["elapsedMs"]
+            .as_f64()
+            .is_some_and(|value| value < 5000.0),
+        "baseline elapsed: {}",
+        baseline["elapsedMs"]
+    );
+    assert!(rust_elapsed < 5000, "rust elapsed: {rust_elapsed}");
+}
+
 struct ConcurrentHost {
     origin: String,
     repos: Vec<FleetRepository>,

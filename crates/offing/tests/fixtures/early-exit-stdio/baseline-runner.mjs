@@ -12,12 +12,7 @@ const output = await runProcess(
   {
     cwd: stateDir,
     timeoutMs: Number(process.env.TIMEOUT_MS),
-    env: {
-      ...process.env,
-      FIXTURE_DIR: fixtureDir,
-      STATE_DIR: stateDir,
-      STDIO_MODE: process.env.STDIO_MODE,
-    },
+    env: { ...process.env, FIXTURE_DIR: fixtureDir, STATE_DIR: stateDir },
   },
 );
 console.log(JSON.stringify({ elapsedMs: Math.round(performance.now() - started), output }));
