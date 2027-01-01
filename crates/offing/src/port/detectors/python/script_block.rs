@@ -1,45 +1,70 @@
-//! Scaffold for `src/detectors/python/script-block.ts`.
+//! Port of `src/detectors/python/script-block.ts`.
 
-const SOURCE: &str = "src/detectors/python/script-block.ts";
+use serde::Serialize;
 
-/// ```typescript
-/// scriptBlock(source: string): ScriptLine[] | undefined
-/// ```
-pub fn script_block(_source_1: &str) -> crate::StubResult<Option<Vec<serde_json::Value>>> {
-    crate::stub(SOURCE, "scriptBlock")
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct ScriptLine {
+    pub index: usize,
+    pub prefix: String,
+    pub toml: String,
 }
 
-/// ```typescript
-/// callback_13_40(line)
-/// ```
-pub fn script_block_callback_13_40(
-    _line_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_13_40")
+pub fn script_block(source: &str) -> Option<Vec<ScriptLine>> {
+    let lines: Vec<&str> = source
+        .split('\n')
+        .map(|line| line.trim_end_matches('\r'))
+        .collect();
+    let mut blocks: Vec<Vec<ScriptLine>> = Vec::new();
+    let mut start = 0usize;
+    while start < lines.len() {
+        if lines[start] != "# /// script" {
+            start += 1;
+            continue;
+        }
+        let mut end: Option<usize> = None;
+        let mut next = start + 1;
+        while next < lines.len() {
+            let line = lines[next];
+            if !(line.starts_with("# ") || line == "#") {
+                break;
+            }
+            if line == "# ///" {
+                end = Some(next);
+            }
+            next += 1;
+        }
+        let Some(end) = end else {
+            start += 1;
+            continue;
+        };
+        let block = (start + 1..end)
+            .map(|index| {
+                let line = lines[index];
+                let prefix = if line.starts_with("# ") { "# " } else { "#" };
+                ScriptLine {
+                    index,
+                    prefix: prefix.to_owned(),
+                    toml: line[prefix.len()..].to_owned(),
+                }
+            })
+            .collect();
+        blocks.push(block);
+        start = end + 1;
+    }
+    if blocks.len() == 1 {
+        blocks.into_iter().next()
+    } else {
+        None
+    }
 }
 
-/// ```typescript
-/// callback_25_39(line, offset)
-/// ```
-pub fn script_block_callback_25_39(
-    _line_1: &serde_json::Value,
-    _offset_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_25_39")
-}
-
-/// ```typescript
-/// scriptToml(block: readonly ScriptLine[]): string
-/// ```
-pub fn script_toml(_block_1: &[serde_json::Value]) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "scriptToml")
-}
-
-/// ```typescript
-/// callback_39_28(line)
-/// ```
-pub fn script_toml_callback_39_28(
-    _line_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_39_28")
+pub fn script_toml(block: &[ScriptLine]) -> String {
+    let Some(max) = block.iter().map(|line| line.index).max() else {
+        return String::new();
+    };
+    let mut lines = vec![String::new(); max + 1];
+    for line in block {
+        lines[line.index] = line.toml.clone();
+    }
+    lines.join("\n")
 }
