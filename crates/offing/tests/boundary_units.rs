@@ -982,6 +982,28 @@ fn diff_helpers_match_baseline_inputs_and_errors() {
     assert!(error.message.ends_with('.'));
 }
 
+#[test]
+fn diff_git_child_receives_no_lazy_fetch_and_no_replace_objects() {
+    let repo = Tree::new("diff-git-env", &[]);
+    let max_buffer = 1024 * 1024;
+    git_objects(repo.path(), &["init", "-q", "-b", "main"], None, max_buffer).unwrap();
+    git_objects(
+        repo.path(),
+        &[
+            "config",
+            "alias.print-env",
+            "!printf '%s\\n%s\\n' \"$GIT_NO_LAZY_FETCH\" \"$GIT_NO_REPLACE_OBJECTS\"",
+        ],
+        None,
+        max_buffer,
+    )
+    .unwrap();
+    let output = git_objects(repo.path(), &["print-env"], None, max_buffer).unwrap();
+    let text = String::from_utf8(output).unwrap();
+    let values: Vec<&str> = text.lines().map(str::trim).collect();
+    assert_eq!(values, vec!["1", "1"]);
+}
+
 struct EmptyDetector;
 
 impl ConformanceDetector for EmptyDetector {
