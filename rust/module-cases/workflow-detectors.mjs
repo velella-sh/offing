@@ -77,7 +77,7 @@ function normalizeFinding(finding) {
 
 function normalizeRootError(error, root) {
   if (error && typeof error === "object" && typeof error.message === "string") {
-    const normalized = new Error(error.message.split(root).join("<root>"));
+    const normalized = new Error(error.message.split(root).join("<root>").replaceAll("\\", "/"));
     if (typeof error.name === "string") normalized.name = error.name;
     if (typeof error.code === "string") normalized.code = error.code;
     return normalized;

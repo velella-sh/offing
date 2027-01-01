@@ -5,7 +5,7 @@ use serde_json::Value;
 
 use crate::port::detectors::container::parse_image::{is_interpolated, parse_image_reference};
 use crate::port::detectors::github_actions_matrix::{
-    Node, NodeKind, ScalarValue, map_get, parse_document,
+    Node, NodeKind, ScalarType, ScalarValue, map_get, parse_document,
 };
 use crate::port::required::CoreResult;
 
@@ -48,6 +48,115 @@ fn has_local_build(service: &Node) -> bool {
     }
 }
 
+fn decode_double_quoted_tag_value(text: &str) -> Option<String> {
+    if !text.starts_with('"') {
+        return None;
+    }
+    let mut index = 1usize;
+    let mut value = String::new();
+    while index < text.len() {
+        let character = text[index..].chars().next()?;
+        if character == '"' {
+            return text[index + 1..].trim().is_empty().then_some(value);
+        }
+        if character == '\\' {
+            index += 1;
+            let escaped = text[index..].chars().next()?;
+            index += escaped.len_utf8();
+            match escaped {
+                '0' => value.push('\0'),
+                'a' => value.push('\u{0007}'),
+                'b' => value.push('\u{0008}'),
+                't' | '\t' => value.push('\t'),
+                'n' => value.push('\n'),
+                'v' => value.push('\u{000b}'),
+                'f' => value.push('\u{000c}'),
+                'r' => value.push('\r'),
+                'e' => value.push('\u{001b}'),
+                ' ' => value.push(' '),
+                '"' => value.push('"'),
+                '/' => value.push('/'),
+                '\\' => value.push('\\'),
+                'N' => value.push('\u{0085}'),
+                '_' => value.push('\u{00a0}'),
+                'L' => value.push('\u{2028}'),
+                'P' => value.push('\u{2029}'),
+                'x' | 'u' | 'U' => {
+                    let length = match escaped {
+                        'x' => 2,
+                        'u' => 4,
+                        _ => 8,
+                    };
+                    let hex = text.get(index..index + length)?;
+                    let code = u32::from_str_radix(hex, 16).ok()?;
+                    index += length;
+                    value.push(char::from_u32(code)?);
+                }
+                other => value.push(other),
+            }
+            continue;
+        }
+        value.push(character);
+        index += character.len_utf8();
+    }
+    None
+}
+
+fn decode_single_quoted_tag_value(text: &str) -> Option<String> {
+    if !text.starts_with('\'') {
+        return None;
+    }
+    let mut index = 1usize;
+    let mut value = String::new();
+    while index < text.len() {
+        let character = text[index..].chars().next()?;
+        if character == '\'' {
+            if text[index + 1..].starts_with('\'') {
+                value.push('\'');
+                index += 2;
+                continue;
+            }
+            return text[index + 1..].trim().is_empty().then_some(value);
+        }
+        value.push(character);
+        index += character.len_utf8();
+    }
+    None
+}
+
+fn tagged_string_scalar(text: &str) -> Option<Option<String>> {
+    if !text.starts_with('!') {
+        return None;
+    }
+    let (tag, remainder) = if let Some(verbatim) = text.strip_prefix("!<") {
+        let end = verbatim.find('>')?;
+        let tag = &text[..end + 3];
+        let remainder = &verbatim[end + 1..];
+        (tag, remainder)
+    } else {
+        let end = text.find(char::is_whitespace).unwrap_or(text.len());
+        (&text[..end], &text[end..])
+    };
+    if !remainder.is_empty() && !remainder.chars().next().is_some_and(char::is_whitespace) {
+        return None;
+    }
+    if tag != "!!str" && tag != "!<tag:yaml.org,2002:str>" {
+        return Some(None);
+    }
+    let content = remainder.trim_start();
+    if content.is_empty() {
+        return Some(None);
+    }
+    let decoded = if content.starts_with('"') {
+        decode_double_quoted_tag_value(content)
+    } else if content.starts_with('\'') {
+        decode_single_quoted_tag_value(content)
+    } else {
+        Some(content.to_owned())
+    };
+    Some(decoded)
+}
+
 fn image_scalar(node: &Node) -> Option<String> {
     let NodeKind::Scalar(scalar) = &node.kind else {
         return None;
@@ -56,21 +165,10 @@ fn image_scalar(node: &Node) -> Option<String> {
         return None;
     };
     let text = text.as_str();
-    if let Some(rest) = text.strip_prefix("!!str") {
-        if !rest.is_empty() && !rest.chars().next().is_some_and(char::is_whitespace) {
-            return Some(text.to_owned());
-        }
-        let value = rest.trim_start();
-        if value.is_empty() {
-            return None;
-        }
-        if value.len() >= 2 && value.starts_with('"') && value.ends_with('"') {
-            return serde_json::from_str::<String>(value).ok();
-        }
-        if value.len() >= 2 && value.starts_with('\'') && value.ends_with('\'') {
-            return Some(value[1..value.len() - 1].replace("''", "'"));
-        }
-        return Some(value.to_owned());
+    if scalar.scalar_type == ScalarType::Plain
+        && let Some(tagged) = tagged_string_scalar(text)
+    {
+        return tagged;
     }
     Some(text.to_owned())
 }
@@ -157,6 +255,44 @@ mod tests {
             vec![ComposeDeclaration {
                 kind: "image".to_owned(),
                 value: "3".to_owned(),
+                line: 3,
+            }]
+        );
+        assert_eq!(
+            parse_compose("services:\n  db:\n    image: !<tag:yaml.org,2002:str> 3\n").unwrap(),
+            vec![ComposeDeclaration {
+                kind: "image".to_owned(),
+                value: "3".to_owned(),
+                line: 3,
+            }]
+        );
+        assert_eq!(
+            parse_compose("services:\n  db:\n    image: !!str \"node\\x3a18\"\n").unwrap(),
+            vec![ComposeDeclaration {
+                kind: "image".to_owned(),
+                value: "node:18".to_owned(),
+                line: 3,
+            }]
+        );
+    }
+
+    #[test]
+    fn keeps_tag_like_literal_text_in_quoted_and_block_scalars() {
+        assert!(
+            parse_compose("services:\n  db:\n    image: \"!!str 3\"\n")
+                .unwrap()
+                .is_empty()
+        );
+        assert!(
+            parse_compose("services:\n  db:\n    image: |-\n      !!str 3\n")
+                .unwrap()
+                .is_empty()
+        );
+        assert_eq!(
+            parse_compose("services:\n  db:\n    image: \"!!str ${IMAGE}\"\n").unwrap(),
+            vec![ComposeDeclaration {
+                kind: "dynamic".to_owned(),
+                value: "!!str ${IMAGE}".to_owned(),
                 line: 3,
             }]
         );

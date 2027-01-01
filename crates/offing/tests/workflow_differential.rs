@@ -548,7 +548,7 @@ fn adapter(input: &Value) -> Result<Outcome, String> {
             match GitHubActionsDetector.analyze(&context) {
                 Ok(value) => value_outcome(value),
                 Err(error) => error_outcome(JsError {
-                    message: error.message.replace(&root, "<root>"),
+                    message: error.message.replace(&root, "<root>").replace('\\', "/"),
                     ..error
                 }),
             }

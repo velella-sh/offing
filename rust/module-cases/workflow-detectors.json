@@ -19669,6 +19669,79 @@
           ]
         }
       }
+    },
+    {
+      "id": "compose-image-quoted-string-tag",
+      "input": {
+        "op": "parseCompose",
+        "text": "services:\n  db:\n    image: \"!!str 3\"\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "compose-image-block-string-tag",
+      "input": {
+        "op": "parseCompose",
+        "text": "services:\n  db:\n    image: |-\n      !!str 3\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "compose-image-quoted-tag-interpolation",
+      "input": {
+        "op": "parseCompose",
+        "text": "services:\n  db:\n    image: \"!!str ${IMAGE}\"\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "dynamic",
+            "value": "!!str ${IMAGE}",
+            "line": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "compose-image-string-tag-escaped-colon",
+      "input": {
+        "op": "parseCompose",
+        "text": "services:\n  db:\n    image: !!str \"node\\x3a18\"\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "image",
+            "value": "node:18",
+            "line": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "compose-image-verbatim-string-tag",
+      "input": {
+        "op": "parseCompose",
+        "text": "services:\n  db:\n    image: !<tag:yaml.org,2002:str> 3\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "image",
+            "value": "3",
+            "line": 3
+          }
+        ]
+      }
     }
   ]
 }

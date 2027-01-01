@@ -865,7 +865,21 @@ fn symlink_directory(target: &Path, link: &Path) {
     #[cfg(unix)]
     std::os::unix::fs::symlink(target, link).unwrap();
     #[cfg(windows)]
-    std::os::windows::fs::symlink_dir(target, link).unwrap();
+    {
+        let output = std::process::Command::new("cmd")
+            .arg("/C")
+            .arg("mklink")
+            .arg("/J")
+            .arg(link)
+            .arg(target)
+            .output()
+            .expect("create junction with mklink");
+        assert!(
+            output.status.success(),
+            "mklink /J failed: {}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+    }
 }
 
 #[test]
@@ -1321,4 +1335,37 @@ fn registry_rejects_redirect_and_oversized_body_without_guessing() {
     let tags = resolve_lineage_digests_with_clock(&offline, &mut transport, &mut clock).unwrap();
     assert_eq!(transport.requests.len(), 2);
     assert!(tags.is_empty());
+}
+
+#[test]
+fn rootfs_archive_keeps_package_database_larger_than_text_limit() {
+    let filler = "Package: filler\nStatus: deinstall ok config-files\nVersion: 1\n\n";
+    let status = format!(
+        "{}Package: apt\nStatus: install ok installed\nVersion: 2.6.1\n",
+        filler.repeat(6000)
+    );
+    let files = vec![
+        (
+            "etc/os-release".to_owned(),
+            b"ID=debian\nVERSION_ID=12\n".to_vec(),
+        ),
+        ("var/lib/dpkg/status".to_owned(), status.into_bytes()),
+    ];
+    let root = temp_dir("rootfs-large-db");
+    let mut encoder = GzEncoder::new(Vec::new(), Compression::default());
+    encoder.write_all(&tar(&files, "")).unwrap();
+    let archive = root.join("image.tar.gz");
+    std::fs::write(&archive, encoder.finish().unwrap()).unwrap();
+    let snapshot = read_rootfs(archive.to_str().unwrap()).unwrap();
+    assert_eq!(
+        snapshot
+            .packages
+            .unwrap()
+            .installed
+            .iter()
+            .map(|package| format!("{} {}", package.name, package.path))
+            .collect::<Vec<_>>(),
+        vec!["apt image.tar.gz!var/lib/dpkg/status"]
+    );
+    let _ = std::fs::remove_dir_all(root);
 }
