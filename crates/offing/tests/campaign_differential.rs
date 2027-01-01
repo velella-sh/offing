@@ -471,7 +471,13 @@ fn run_op(input: &Value) -> Result<Outcome, String> {
                 env.insert("XDG_CONFIG_HOME".into(), Value::String(xdg.to_owned()));
             }
             let env = Value::Object(env);
-            value_outcome(Value::String(watch::watch_state_file(Some(&env))))
+            let mut file = watch::watch_state_file(Some(&env));
+            if cfg!(windows) {
+                // The recorded oracle vectors were captured on POSIX; compare native layout with
+                // normalized separators here. Native Windows paths are asserted in watch.rs.
+                file = file.replace('\\', "/");
+            }
+            value_outcome(Value::String(file))
         }
         "watchBoardTrend" => {
             let trend = watch_board::trend_against(
