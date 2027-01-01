@@ -1,0 +1,992 @@
+[
+  {
+    "id": "codeowners-github",
+    "input": {
+      "op": "codeowners",
+      "host": "github",
+      "text": "# comment\n*                 @org/default\n*.js              @org/frontend\n/docs/            @org/docs  # trailing comment\napps/**/package.json @org/apps @alice\n/legacy/*         @org/legacy\n/legacy/keep.txt\n",
+      "codeowners": "CODEOWNERS",
+      "paths": ["README.md", "web/src/index.js", "docs/a/b.md", "site/docs/a.md", "apps/api/v2/package.json", "apps/package.json", "legacy/a.txt", "legacy/deep/a.txt", "legacy/keep.txt"],
+      "findings": [
+        { "id": "f1", "ruleId": "nodejs.runtime.eol-18", "detector": "d", "title": "Problem in apps/api/package.json", "summary": "s", "severity": "high", "confidence": "exact", "location": { "path": "apps/api/package.json", "line": 3 }, "sources": [] },
+        { "id": "f2", "ruleId": "nodejs.runtime.eol-18", "detector": "d", "title": "Problem in a.js", "summary": "s", "severity": "med", "confidence": "exact", "location": { "path": "a.js", "line": 3 }, "sources": [] },
+        { "id": "f3", "ruleId": "nodejs.runtime.eol-18", "detector": "d", "title": "Problem in legacy/keep.txt", "summary": "s", "severity": "low", "confidence": "exact", "location": { "path": "legacy/keep.txt", "line": 3 }, "sources": [] }
+      ]
+    }
+  },
+  {
+    "id": "codeowners-gitlab",
+    "input": {
+      "op": "codeowners",
+      "host": "gitlab",
+      "text": "* @all\n[Frontend][2] @org/frontend @reviewer\n/web/\n/web/index.js @specific\n[Docs] @org/docs\n*.md\n^[FRONTEND]\n/apps/\n[Unowned]\n/test/\n[Invalid\n",
+      "codeowners": null,
+      "paths": ["web/readme.md", "web/index.js", "apps/index.js", "test/main.ts"],
+      "findings": [{ "id": "a", "ruleId": "r", "detector": "d", "title": "t", "summary": "s", "severity": "high", "confidence": "exact", "location": { "path": "web/index.js" }, "sources": [] }]
+    }
+  },
+  {
+    "id": "codeowners-github-sections",
+    "input": {
+      "op": "codeowners",
+      "host": "github",
+      "text": "* @all\n[Frontend][2] @org/frontend @reviewer\n/web/\n/web/index.js @specific\n[Docs] @org/docs\n*.md\n^[FRONTEND]\n/apps/\n[Unowned]\n/test/\n[Invalid\n",
+      "codeowners": null,
+      "paths": ["web/readme.md", "web/index.js"],
+      "findings": []
+    }
+  },
+  {
+    "id": "forecast-build-captured",
+    "input": {
+      "op": "forecastBuild",
+      "today": "2025-01-01",
+      "repositories": [
+        {
+          "host": "https://github.com",
+          "repository": "example/core",
+          "evidence": {
+            "findings": [
+              { "ruleId": "near", "deadline": "2025-01-01", "owners": ["@example/ops", "@example/team"], "location": { "path": "near.yml", "line": 3 } },
+              { "ruleId": "three", "deadline": "2025-04-01", "owners": ["@example/team"], "location": { "path": "three.yml", "line": 3 } },
+              { "ruleId": "six", "deadline": "2025-07-01", "owners": [], "location": { "path": "six.yml", "line": 3 } },
+              { "ruleId": "twelve", "deadline": "2026-01-01", "owners": ["@example/team"], "location": { "path": "twelve.yml", "line": 3 } },
+              { "ruleId": "beyond", "deadline": "2026-01-02", "owners": ["@example/team"], "location": { "path": "beyond.yml", "line": 3 } }
+            ],
+            "noData": [[], ["@example/team"]]
+          }
+        },
+        { "host": "https://github.com", "repository": "example/edge", "evidence": { "findings": [{ "ruleId": "edge", "deadline": "2025-04-01", "owners": [], "location": { "path": "edge.yml", "line": 3 } }], "noData": [] } },
+        { "host": "https://github.com", "repository": "example/empty", "evidence": { "findings": [], "noData": [] } },
+        { "host": "https://github.com", "repository": "example/skipped" }
+      ]
+    }
+  },
+  {
+    "id": "forecast-build-bad-date",
+    "input": { "op": "forecastBuild", "today": "2025-02-29", "repositories": [] }
+  },
+  {
+    "id": "forecast-compare",
+    "input": {
+      "op": "forecastCompare",
+      "previous": {
+        "schemaVersion": "offing.fleet-forecast.v1", "today": "2025-01-01", "repositoryCount": 2,
+        "unavailable": [], "coverage": { "classified": 0, "noData": 0, "share": null },
+        "byOwner": [],
+        "byRepository": [
+          { "name": "example/app", "host": "https://github.com", "coverage": { "classified": 7, "noData": 0, "share": 0 }, "buckets": [
+            { "months": 3, "until": "2025-04-01", "items": [] },
+            { "months": 6, "until": "2025-07-01", "items": [{ "host": "https://github.com", "repository": "example/app", "ruleId": "moves-bucket", "location": { "path": "m.yml", "line": 1 }, "deadline": "2025-04-12", "owners": ["@example/team"] }] },
+            { "months": 12, "until": "2026-01-01", "items": [
+              { "host": "https://github.com", "repository": "example/app", "ruleId": "same", "location": { "path": "same.yml", "line": 1 }, "deadline": "2025-09-01", "owners": ["@example/team"] },
+              { "host": "https://github.com", "repository": "example/app", "ruleId": "moved", "location": { "path": "moved.yml", "line": 1 }, "deadline": "2025-05-24", "owners": ["@example/team"] },
+              { "host": "https://github.com", "repository": "example/app", "ruleId": "fixed", "location": { "path": "fixed.yml", "line": 1 }, "deadline": "2025-08-30", "owners": ["@gone"] },
+              { "host": "https://github.com", "repository": "example/app", "ruleId": "expired", "location": { "path": "expired.yml", "line": 1 }, "deadline": "2025-01-01", "owners": ["@example/team"] },
+              { "host": "https://github.com", "repository": "example/app", "ruleId": "later", "location": { "path": "later.yml", "line": 1 }, "deadline": "2025-12-01", "owners": ["@example/team"] },
+              { "host": "https://github.com", "repository": "example/app", "ruleId": "undated", "location": { "path": "undated.yml", "line": 1 }, "deadline": "2025-12-04", "owners": ["@example/team"] }
+            ] }
+          ] },
+          { "name": "example/unavailable", "host": "https://github.com", "coverage": { "classified": 1, "noData": 0, "share": 0 }, "buckets": [
+            { "months": 3, "until": "2025-04-01", "items": [] },
+            { "months": 6, "until": "2025-07-01", "items": [{ "host": "https://github.com", "repository": "example/unavailable", "ruleId": "unknown", "location": { "path": "u.yml", "line": 1 }, "deadline": "2025-07-01", "owners": ["@example/team"] }] },
+            { "months": 12, "until": "2026-01-01", "items": [] }
+          ] }
+        ]
+      },
+      "current": {
+        "schemaVersion": "offing.fleet-forecast.v1", "today": "2025-01-15", "repositoryCount": 2,
+        "unavailable": [{ "host": "https://github.com", "repository": "example/unavailable" }],
+        "coverage": { "classified": 0, "noData": 0, "share": null },
+        "byOwner": [],
+        "byRepository": [
+          { "name": "example/app", "host": "https://github.com", "coverage": { "classified": 5, "noData": 0, "share": 0 }, "buckets": [
+            { "months": 3, "until": "2025-04-15", "items": [] },
+            { "months": 6, "until": "2025-07-15", "items": [
+              { "host": "https://github.com", "repository": "example/app", "ruleId": "moved", "location": { "path": "moved.yml", "line": 1 }, "deadline": "2025-02-01", "owners": ["@example/team"] },
+              { "host": "https://github.com", "repository": "example/app", "ruleId": "moves-bucket", "location": { "path": "m.yml", "line": 1 }, "deadline": "2025-04-12", "owners": ["@example/team"] }
+            ] },
+            { "months": 12, "until": "2026-01-15", "items": [
+              { "host": "https://github.com", "repository": "example/app", "ruleId": "same", "location": { "path": "same.yml", "line": 1 }, "deadline": "2025-09-01", "owners": ["@example/team"] },
+              { "host": "https://github.com", "repository": "example/app", "ruleId": "added", "location": { "path": "added.yml", "line": 1 }, "deadline": "2025-04-01", "owners": ["@example/team"] },
+              { "host": "https://github.com", "repository": "example/app", "ruleId": "later", "location": { "path": "later.yml", "line": 1 }, "deadline": "2027-01-01", "owners": ["@example/team"] }
+            ] }
+          ] }
+        ]
+      },
+      "observations": [
+        { "host": "https://github.com", "repository": "example/app", "evidence": { "findings": [
+          { "ruleId": "same", "deadline": "2025-09-01", "owners": ["@example/team"], "location": { "path": "same.yml", "line": 1 } },
+          { "ruleId": "moves-bucket", "deadline": "2025-04-12", "owners": ["@example/team"], "location": { "path": "m.yml", "line": 1 } },
+          { "ruleId": "moved", "deadline": "2025-02-01", "owners": ["@example/team"], "location": { "path": "moved.yml", "line": 1 } },
+          { "ruleId": "added", "deadline": "2025-04-01", "owners": ["@example/team"], "location": { "path": "added.yml", "line": 1 } },
+          { "ruleId": "later", "deadline": "2027-01-01", "owners": ["@example/team"], "location": { "path": "later.yml", "line": 1 } },
+          { "ruleId": "undated", "deadline": null, "owners": ["@example/team"], "location": { "path": "undated.yml", "line": 1 } }
+        ], "noData": [] } },
+        { "host": "https://github.com", "repository": "example/unavailable" }
+      ]
+    }
+  },
+  {
+    "id": "forecast-render-text-owner",
+    "input": {
+      "op": "forecastText",
+      "by": "owner",
+      "forecast": {
+        "today": "2025-01-01", "repositoryCount": 4, "unavailable": [{ "host": "https://github.com", "repository": "example/skipped" }],
+        "coverage": { "classified": 6, "noData": 2, "share": 0.25 },
+        "byOwner": [
+          { "name": "@example/ops", "coverage": { "classified": 1, "noData": 0, "share": 0 }, "buckets": [
+            { "months": 3, "until": "2025-04-01", "items": [{ "host": "https://github.com", "repository": "example/core", "ruleId": "near", "location": { "path": "near.yml", "line": 3 }, "deadline": "2025-01-01", "owners": ["@example/ops"] }] },
+            { "months": 6, "until": "2025-07-01", "items": [] },
+            { "months": 12, "until": "2026-01-01", "items": [] }
+          ] },
+          { "name": "unowned", "coverage": { "classified": 1, "noData": 1, "share": 0.5 }, "buckets": [
+            { "months": 3, "until": "2025-04-01", "items": [] }, { "months": 6, "until": "2025-07-01", "items": [] }, { "months": 12, "until": "2026-01-01", "items": [] }
+          ] }
+        ],
+        "byRepository": [],
+        "changes": { "new": [], "closer": [], "fixed": [{ "host": "https://github.com", "repository": "example/core", "ruleId": "fixed", "location": { "path": "fixed.yml", "line": 3 }, "deadline": "2025-02-01", "owners": ["@example/ops"] }] }
+      }
+    }
+  },
+  {
+    "id": "forecast-render-text-repository",
+    "input": {
+      "op": "forecastText",
+      "by": "repository",
+      "forecast": {
+        "today": "2025-01-01", "repositoryCount": 1, "unavailable": [],
+        "coverage": { "classified": 1, "noData": 0, "share": 0 },
+        "byOwner": [],
+        "byRepository": [{ "name": "example/core", "host": "https://github.com", "coverage": { "classified": 1, "noData": 0, "share": 0 }, "buckets": [
+          { "months": 3, "until": "2025-04-01", "items": [{ "host": "https://github.com", "repository": "example/core", "ruleId": "near", "location": { "path": "near.yml", "line": 3 }, "deadline": "2025-01-01", "owners": ["@example/team"] }] },
+          { "months": 6, "until": "2025-07-01", "items": [] }, { "months": 12, "until": "2026-01-01", "items": [] }
+        ] }]
+      }
+    }
+  },
+  {
+    "id": "forecast-card-light",
+    "input": {
+      "op": "forecastCard", "theme": "light",
+      "forecast": {
+        "today": "2025-01-01", "repositoryCount": 2, "unavailable": [],
+        "coverage": { "classified": 1, "noData": 0, "share": 0 }, "byOwner": [{ "name": "@example/team" }, { "name": "unowned" }],
+        "byRepository": [{ "name": "example/core", "host": "https://github.com", "coverage": { "classified": 1, "noData": 0, "share": 0 }, "buckets": [
+          { "months": 3, "until": "2025-04-01", "items": [{ "host": "https://github.com", "repository": "example/core", "ruleId": "near", "location": { "path": "near.yml", "line": 3 }, "deadline": "2025-01-01", "owners": ["@example/team"] }] },
+          { "months": 6, "until": "2025-07-01", "items": [] }, { "months": 12, "until": "2026-01-01", "items": [] }
+        ] }]
+      }
+    }
+  },
+  {
+    "id": "forecast-card-dark",
+    "input": {
+      "op": "forecastCard", "theme": "dark",
+      "forecast": {
+        "today": "2025-01-01", "repositoryCount": 1, "unavailable": [],
+        "coverage": { "classified": 0, "noData": 0, "share": null }, "byOwner": [],
+        "byRepository": []
+      }
+    }
+  },
+  {
+    "id": "forecast-digests",
+    "input": {
+      "op": "forecastDigests",
+      "forecast": {
+        "today": "2025-01-01", "repositoryCount": 1, "unavailable": [], "coverage": { "classified": 1, "noData": 0, "share": 0 },
+        "byOwner": [{ "name": "@example/team", "coverage": { "classified": 1, "noData": 0, "share": 0 }, "buckets": [
+          { "months": 3, "until": "2025-04-01", "items": [{ "host": "https://github.com", "repository": "example/core", "ruleId": "near", "location": { "path": "near.yml", "line": 3 }, "deadline": "2025-01-01", "owners": ["@example/team"] }] },
+          { "months": 6, "until": "2025-07-01", "items": [] }, { "months": 12, "until": "2026-01-01", "items": [] }
+        ] }],
+        "byRepository": [],
+        "changes": { "new": [], "closer": [], "fixed": [{ "host": "https://github.com", "repository": "example/core", "ruleId": "fixed", "location": { "path": "fixed.yml", "line": 3 }, "deadline": "2025-02-01", "owners": ["@example/team", "@gone"] }] }
+      }
+    }
+  },
+  {
+    "id": "forecast-calendars",
+    "input": {
+      "op": "forecastCalendars",
+      "forecast": {
+        "today": "2025-01-01", "repositoryCount": 1, "unavailable": [], "coverage": { "classified": 1, "noData": 0, "share": 0 },
+        "byOwner": [{ "name": "@example/team", "coverage": { "classified": 1, "noData": 0, "share": 0 }, "buckets": [
+          { "months": 3, "until": "2025-04-01", "items": [{ "host": "https://github.com", "repository": "example/core", "ruleId": "near", "location": { "path": "near.yml", "line": 3 }, "deadline": "2025-01-01", "owners": ["@example/team"] }] },
+          { "months": 6, "until": "2025-07-01", "items": [] }, { "months": 12, "until": "2026-01-01", "items": [] }
+        ] }],
+        "byRepository": []
+      }
+    }
+  },
+  {
+    "id": "fallback-owners",
+    "input": {
+      "op": "fallback",
+      "owners": { "example/edge": "Edge owners" },
+      "repositories": [
+        { "host": "https://github.com", "repository": "example/edge", "evidence": { "findings": [{ "ruleId": "edge", "deadline": null, "owners": [], "location": { "path": "edge.yml" } }], "noData": [[]] } },
+        { "host": "https://github.com", "repository": "example/skipped" }
+      ]
+    }
+  },
+  {
+    "id": "forecast-recording-valid",
+    "input": {
+      "op": "forecastRecording",
+      "source": {
+        "schemaVersion": "offing.fleet.v1",
+        "forecastAsOf": "2025-01-01",
+        "repositoryStatus": [
+          { "host": "https://github.com", "name": "example/app", "commit": "0000000000000000000000000000000000000000", "status": "scanned", "forecastEvidence": { "findings": [], "noData": [] } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "forecast-recording-duplicate",
+    "input": {
+      "op": "forecastRecording",
+      "source": {
+        "schemaVersion": "offing.fleet.v1", "forecastAsOf": "2025-01-01",
+        "repositoryStatus": [
+          { "host": "https://github.com", "name": "example/app", "commit": "0000000000000000000000000000000000000000", "status": "scanned", "forecastEvidence": { "findings": [], "noData": [] } },
+          { "host": "https://github.com", "name": "example/app", "commit": "0000000000000000000000000000000000000000", "status": "scanned", "forecastEvidence": { "findings": [], "noData": [] } }
+        ]
+      }
+    }
+  },
+  {
+    "id": "forecast-recording-missing-commit",
+    "input": {
+      "op": "forecastRecording",
+      "source": {
+        "schemaVersion": "offing.fleet.v1", "forecastAsOf": "2025-01-01",
+        "repositoryStatus": [{ "host": "https://github.com", "name": "example/app", "commit": null, "status": "scanned", "forecastEvidence": { "findings": [], "noData": [] } }]
+      }
+    }
+  },
+  {
+    "id": "forecast-recording-unsafe-path",
+    "input": {
+      "op": "forecastRecording",
+      "source": {
+        "schemaVersion": "offing.fleet.v1", "forecastAsOf": "2025-01-01",
+        "repositoryStatus": [{ "host": "https://github.com", "name": "example/app", "commit": "0000000000000000000000000000000000000000", "status": "scanned", "forecastEvidence": { "findings": [{ "ruleId": "rule", "location": { "path": "../secret" }, "deadline": "2025-01-01", "owners": ["@t"] }], "noData": [] } }]
+      }
+    }
+  },
+  {
+    "id": "ics-event",
+    "input": {
+      "op": "ics",
+      "forecast": {
+        "today": "2027-01-30", "schemaVersion": "ebb.forecast.v1", "root": "/repo", "until": "2027-10-25", "months": 12,
+        "groups": [{ "month": "2027-04", "events": [{ "date": "2027-04-30", "ruleId": "demo.eol", "ecosystem": "demo", "title": "Demo reaches end of life", "severity": "low", "source": "https://example.com/lifecycle", "findings": [{ "id": "demo:config", "path": "config.json", "line": 3 }] }] }],
+        "affecting": 1, "total": 1
+      },
+      "findings": []
+    }
+  },
+  {
+    "id": "ics-text-escape-fold",
+    "input": {
+      "op": "ics",
+      "forecast": {
+        "today": "2026-10-25", "schemaVersion": "ebb.forecast.v1", "root": "/repo", "until": "2027-10-25", "months": 12,
+        "groups": [{ "month": "2027-04", "events": [{ "date": "2027-04-30", "ruleId": "demo.eol", "ecosystem": "demo", "title": "پایان پشتیبانی, نسخه; بعدی", "severity": "low", "source": "https://example.com/lifecycle?q=a,b;c", "findings": [{ "id": "demo:unicode", "path": "src/پوشه📅,one;two\\nthree\r\nEND:VEVENT", "line": 3 }, { "id": "demo:other", "path": "package.json" }, { "id": "demo:control", "path": "control\u0000.json" }] }] }],
+        "affecting": 1, "total": 1, "predictions": [{ "purl": "pkg:npm/demo@1.0.0", "date": "2027-05-01", "confidence": "medium", "interval": { "earliest": "2027-04-01", "latest": "2027-06-01" } }]
+      },
+      "findings": [{ "id": "demo:unicode", "replacement": "Use 2.0, or use 3.0" }, { "id": "demo:other", "replacement": "Use 2.0, or use 3.0" }]
+    }
+  },
+  {
+    "id": "ics-empty",
+    "input": { "op": "ics", "forecast": { "today": "2026-10-25", "groups": [] }, "findings": [] }
+  },
+  {
+    "id": "ics-calendar",
+    "input": {
+      "op": "ics", "kind": "calendar", "today": "2026-10-25",
+      "deadlines": [{ "uid": "a-2027-04-30@offing", "date": "2027-04-30", "title": "Title, one", "description": "Line one\nLine two" }]
+    }
+  },
+  {
+    "id": "shared-display-location",
+    "input": { "op": "shared", "fn": "displayLocation", "location": { "path": "package.json", "line": 3 } }
+  },
+  {
+    "id": "shared-display-location-pointer",
+    "input": { "op": "shared", "fn": "displayLocation", "location": { "path": "package.json", "jsonPointer": "/dependencies/request" } }
+  },
+  {
+    "id": "shared-compare",
+    "input": { "op": "shared", "fn": "compare", "left": "a/b", "right": "a/c" }
+  },
+  {
+    "id": "shared-finding-order",
+    "input": {
+      "op": "shared", "fn": "findingOrder",
+      "left": { "id": "f2", "ruleId": "r", "detector": "d", "title": "t", "summary": "s", "severity": "high", "confidence": "exact", "location": { "path": "a.yml", "line": 3 }, "sources": [] },
+      "right": { "id": "f1", "ruleId": "r", "detector": "d", "title": "t", "summary": "s", "severity": "high", "confidence": "exact", "location": { "path": "a.yml", "line": 3 }, "sources": [] }
+    }
+  },
+  {
+    "id": "shared-describe-data",
+    "input": { "op": "shared", "fn": "describeData", "data": { "source": "bundled", "version": "2026.10.01", "createdAt": null, "reviewedThrough": "2026-10-01", "ageDays": 3, "stale": true } }
+  },
+  {
+    "id": "shared-severity-rank",
+    "input": { "op": "shared", "fn": "severityRank", "severity": "high" }
+  },
+  {
+    "id": "shared-escape-markdown",
+    "input": { "op": "shared", "fn": "escapeMarkdown", "value": "a|b\nC:\\x *bold* @user" }
+  },
+  {
+    "id": "fleet-matches",
+    "input": { "op": "fleetMatches", "name": "example/api", "patterns": ["api", "example/**"] }
+  },
+  {
+    "id": "fleet-matches-leaf",
+    "input": { "op": "fleetMatches", "name": "example/deep/api", "patterns": ["api"] }
+  },
+  {
+    "id": "fleet-skip-disabled",
+    "input": { "op": "fleetSkip", "repo": { "name": "example/api", "defaultBranch": "main", "archived": true, "fork": true, "disabled": true, "topics": [] }, "options": {}, "pinned": false }
+  },
+  {
+    "id": "fleet-skip-filters",
+    "input": { "op": "fleetSkip", "repo": { "name": "example/api", "defaultBranch": "main", "archived": false, "fork": false, "disabled": false, "topics": ["backend"] }, "options": { "include": ["other/*"], "exclude": ["api"], "topics": ["frontend"] }, "pinned": false }
+  },
+  {
+    "id": "fleet-skip-topics",
+    "input": { "op": "fleetSkip", "repo": { "name": "example/api", "defaultBranch": "main", "archived": false, "fork": false, "disabled": false, "topics": ["backend"] }, "options": { "topics": ["frontend"] }, "pinned": false }
+  },
+  {
+    "id": "fleet-skip-ok",
+    "input": { "op": "fleetSkip", "repo": { "name": "example/api", "defaultBranch": "main", "archived": false, "fork": false, "disabled": false, "topics": ["backend"] }, "options": { "include": ["example/*"], "topics": ["backend"] }, "pinned": false }
+  },
+  {
+    "id": "fleet-inputs-sorted",
+    "input": {
+      "op": "fleetInputs",
+      "namespace": "example",
+      "repositories": [
+        { "name": "example/zeta", "defaultBranch": "main", "archived": false, "fork": false, "disabled": false, "topics": [] },
+        { "name": "example/Alpha", "defaultBranch": "main", "archived": false, "fork": false, "disabled": false, "topics": [] }
+      ]
+    }
+  },
+  {
+    "id": "fleet-inputs-pins",
+    "input": {
+      "op": "fleetInputs",
+      "namespace": "example",
+      "pins": [{ "repository": "one/project", "commit": "4444444444444444444444444444444444444444" }, { "repository": "two/project", "branch": "main", "commit": "5555555555555555555555555555555555555555" }]
+    }
+  },
+  {
+    "id": "cache-key",
+    "input": { "op": "cacheKey", "parts": ["0.1.9", "2026.10.01", "2026-10-01", "pkg/a"] }
+  },
+  {
+    "id": "rate-limit-retry-after",
+    "input": { "op": "rateLimit", "status": 429, "headers": { "retry-after": "2" }, "now": 1000 }
+  },
+  {
+    "id": "rate-limit-reset",
+    "input": { "op": "rateLimit", "status": 403, "headers": { "x-ratelimit-remaining": "0", "x-ratelimit-reset": "100" }, "now": 50000 }
+  },
+  {
+    "id": "rate-limit-default",
+    "input": { "op": "rateLimit", "status": 429, "headers": {}, "now": 1000 }
+  },
+  {
+    "id": "rate-limit-none",
+    "input": { "op": "rateLimit", "status": 200, "headers": { "retry-after": "2" }, "now": 1000 }
+  },
+  { "id": "valid-repo-path-ok", "input": { "op": "remoteValidation", "fn": "validRepositoryPath", "value": "example/api_v2" } },
+  { "id": "valid-repo-path-dot", "input": { "op": "remoteValidation", "fn": "validRepositoryPath", "value": "example/api." } },
+  { "id": "valid-commit-ok", "input": { "op": "remoteValidation", "fn": "validCommit", "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" } },
+  { "id": "valid-commit-upper", "input": { "op": "remoteValidation", "fn": "validCommit", "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" } },
+  { "id": "gitlab-base-ok", "input": { "op": "remoteValidation", "fn": "gitlabBase", "value": "https://gitlab.example/gitlab" } },
+  { "id": "gitlab-base-credentials", "input": { "op": "remoteValidation", "fn": "gitlabBase", "value": "https://user:secret@invalid.example" } },
+  { "id": "gitlab-base-http", "input": { "op": "remoteValidation", "fn": "gitlabBase", "value": "http://gitlab.example" } },
+  { "id": "gitlab-base-loopback", "input": { "op": "remoteValidation", "fn": "gitlabBase", "value": "http://127.0.0.1:8080" } },
+  { "id": "github-token-env", "input": { "op": "remoteValidation", "fn": "githubToken", "env": { "GITHUB_TOKEN": " token ", "GH_TOKEN": "fallback" } } },
+  { "id": "github-token-gh-env", "input": { "op": "remoteValidation", "fn": "githubToken", "env": { "GH_TOKEN": "fallback" } } },
+  {
+    "id": "github-list-pages",
+    "input": {
+      "op": "remoteHost", "provider": "github", "token": "private-token", "action": "list", "namespace": "example",
+      "api": "https://api.example.test/", "origin": "https://github.com/",
+      "routes": {
+        "https://api.example.test/orgs/example/repos?type=all&per_page=100&page=1": {
+          "status": 200, "headers": { "link": "<https://untrusted.invalid>; rel=\"next\"" },
+          "body": [
+            { "full_name": "example/b", "default_branch": "main", "archived": false, "fork": true, "disabled": false, "topics": ["backend"] },
+            { "full_name": "outside/ignored", "default_branch": "main" }
+          ]
+        },
+        "https://api.example.test/orgs/example/repos?type=all&per_page=100&page=2": {
+          "status": 200, "body": [
+            { "full_name": "example/a", "default_branch": "main", "archived": true, "fork": false, "disabled": false, "topics": [] },
+            { "full_name": "example/b", "default_branch": "dev", "archived": false, "fork": false, "disabled": false, "topics": [] }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "github-read-repository",
+    "input": {
+      "op": "remoteHost", "provider": "github", "token": "private-token", "action": "readRepository", "name": "owner/template",
+      "api": "https://api.example.test/", "origin": "https://github.com/",
+      "routes": {
+        "https://api.example.test/repos/owner/template": {
+          "status": 200,
+          "body": { "full_name": "owner/template", "default_branch": "release", "archived": true, "fork": true, "topics": ["ci"] }
+        }
+      }
+    }
+  },
+  {
+    "id": "github-resolve-workflow",
+    "input": {
+      "op": "remoteHost", "provider": "github", "token": "private-token", "action": "resolveWorkflowRef", "name": "owner/template", "ref": "release/stable",
+      "api": "https://api.example.test/", "origin": "https://github.com/",
+      "routes": {
+        "https://api.example.test/repos/owner/template/commits/release%2Fstable": { "status": 200, "body": { "sha": "4444444444444444444444444444444444444444" } }
+      }
+    }
+  },
+  {
+    "id": "github-denied",
+    "input": {
+      "op": "remoteHost", "provider": "github", "token": "private-token", "action": "readRepository", "name": "owner/missing",
+      "api": "https://api.example.test/", "origin": "https://github.com/",
+      "routes": { "https://api.example.test/repos/owner/missing": { "status": 404, "body": "no" } }
+    }
+  },
+  {
+    "id": "github-bad-repository-name",
+    "input": { "op": "remoteHost", "provider": "github", "token": "private-token", "action": "readRepository", "name": "owner", "api": "https://api.example.test/", "origin": "https://github.com/", "routes": {} }
+  },
+  {
+    "id": "github-list-foreign-org",
+    "input": { "op": "remoteHost", "provider": "github", "token": "private-token", "action": "list", "namespace": "example/foreign", "api": "https://api.example.test/", "origin": "https://github.com/", "routes": {} }
+  },
+  {
+    "id": "github-rate-limit-retry",
+    "input": {
+      "op": "remoteHost", "provider": "github", "token": "private-token", "action": "readRepository", "name": "owner/template",
+      "api": "https://api.example.test/", "origin": "https://github.com/",
+      "routes": { "https://api.example.test/repos/owner/template": { "status": 429, "headers": { "retry-after": "0" }, "body": "slow" } }
+    }
+  },
+  {
+    "id": "gitlab-list",
+    "input": {
+      "op": "remoteHost", "provider": "gitlab", "token": "gl-token", "action": "list", "namespace": "example/sub",
+      "url": "http://127.0.0.1:9/gitlab",
+      "routes": {
+        "http://127.0.0.1:9/gitlab/api/v4/groups/example%2Fsub/projects?include_subgroups=true&with_shared=false&per_page=100&page=1": {
+          "status": 200,
+          "body": [
+            { "path_with_namespace": "example/sub/ap", "default_branch": "main", "forked_from_project": null, "tag_list": ["x"] },
+            { "path_with_namespace": "other/ap", "default_branch": "main" }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "topology-parse-direct-shared",
+    "input": {
+      "op": "topologyParse",
+      "source": "name: ci\non:\n  push:\n  workflow_call:\n    inputs:\n      fail-on-severity:\n        type: string\n        default: high\n      other:\n        type: string\n        default: 1\njobs:\n  call:\n    uses: org/shared/.github/workflows/child.yml@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n    with:\n      fail-on-severity: ${{ inputs.fail-on-severity }}\n  run:\n    steps:\n      - uses: actions/checkout@v4\n      - uses: Velella-Sh/Offing@v1\n        with:\n          fail-on-severity: low\n          mode: enforce\n          ignored: value\n"
+    }
+  },
+  {
+    "id": "topology-parse-invalid",
+    "input": { "op": "topologyParse", "source": "jobs: [\n  - broken" }
+  },
+  {
+    "id": "topology-parse-alias",
+    "input": { "op": "topologyParse", "source": "x: &a hello\non: push\njobs: {}\ny: *a\n" }
+  },
+  {
+    "id": "topology-resolve-installations",
+    "input": {
+      "op": "topologyResolve",
+      "root": { "repository": "example/root", "commit": "1111111111111111111111111111111111111111" },
+      "maxDepth": 9,
+      "tree": {
+        ".github/workflows/ci.yml": "name: ci\non: push\njobs:\n  scan:\n    steps:\n      - uses: velella-sh/offing@v1\n        with:\n          fail-on-severity: high\n          mode: enforce\n          ignored: value\n  shared:\n    uses: org/shared/.github/workflows/reusable.yml@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n    with:\n      mode: warn\n"
+      },
+      "reader": {
+        "hasResolver": false,
+        "trees": {},
+        "refs": {}
+      }
+    }
+  },
+  {
+    "id": "topology-resolve-unsupported-ref",
+    "input": {
+      "op": "topologyResolve",
+      "root": { "repository": "example/root", "commit": "1111111111111111111111111111111111111111" },
+      "maxDepth": 9,
+      "tree": {
+        ".github/workflows/ci.yml": "on: push\njobs:\n  shared:\n    uses: org/shared/.github/workflows/reusable.yml@main\n"
+      },
+      "reader": { "hasResolver": false, "trees": {}, "refs": {} }
+    }
+  },
+  {
+    "id": "topology-resolve-missing-depth-cycle",
+    "input": {
+      "op": "topologyResolve",
+      "root": { "repository": "example/root", "commit": "1111111111111111111111111111111111111111" },
+      "maxDepth": 1,
+      "tree": {
+        ".github/workflows/ci.yml": "on: push\njobs:\n  one:\n    uses: ./x.yml\n  two:\n    uses: org/shared/.github/workflows/a.yml@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n"
+      },
+      "reader": {
+        "hasResolver": true,
+        "trees": {
+          "example/root@1111111111111111111111111111111111111111": {
+            "x.yml": null,
+            "nested.yml": "on: workflow_call\njobs:\n  call:\n    uses: org/shared/.github/workflows/a.yml@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n"
+          },
+          "org/shared@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+            ".github/workflows/a.yml": "on: workflow_call\njobs:\n  scan:\n    uses: ./x.yml\n    steps:\n      - uses: velella-sh/offing@main\n"
+          }
+        },
+        "refs": { "org/shared@main": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" }
+      }
+    }
+  },
+  {
+    "id": "rollout-plan",
+    "input": {
+      "op": "rolloutPlan",
+      "options": { "pilotSize": 1, "waveSize": 2, "maxFailures": 1, "template": { "repository": "org/template", "path": ".github/workflows/template.yml", "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" } },
+      "inventory": {
+        "repositories": [
+          { "repository": "org/a", "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "status": "absent", "installations": [], "issues": [] },
+          { "repository": "org/b", "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "status": "direct", "installations": [], "issues": [] },
+          { "repository": "org/c", "commit": null, "status": "skipped", "skipReason": "x", "installations": [], "issues": [] },
+          { "repository": "org/d", "commit": "dddddddddddddddddddddddddddddddddddddddd", "status": "shared", "installations": [], "issues": [] },
+          { "repository": "org/e", "commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", "status": "divergent", "installations": [], "issues": [] },
+          { "repository": "org/f", "commit": "ffffffffffffffffffffffffffffffffffffffff", "status": "absent", "installations": [], "issues": [] }
+        ]
+      },
+      "proposals": {
+        "org/a": { "status": "ready", "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "edits": [{ "path": "x", "before": null, "after": "y" }] },
+        "org/b": { "status": "ready", "base": "old", "edits": [] },
+        "org/d": { "status": "refused", "reason": "nope" },
+        "org/e": "throw",
+        "org/f": { "status": "ready", "base": "ffffffffffffffffffffffffffffffffffffffff", "edits": [] }
+      }
+    }
+  },
+  {
+    "id": "rollout-plan-invalid",
+    "input": { "op": "rolloutPlan", "options": { "pilotSize": 0, "waveSize": 1, "maxFailures": 0 }, "inventory": { "repositories": [] }, "proposals": {} }
+  },
+  {
+    "id": "rollout-check-stale",
+    "input": { "op": "rolloutCheck", "wave": { "number": 1, "repositories": [{ "repository": "org/a", "base": "a" }, { "repository": "org/b", "base": "b" }] }, "heads": { "org/a": "a", "org/b": "old" }, "failures": [], "maxFailures": 1 }
+  },
+  {
+    "id": "rollout-check-failures",
+    "input": { "op": "rolloutCheck", "wave": { "number": 1, "repositories": [{ "repository": "org/a", "base": "a" }] }, "heads": { "org/a": "a" }, "failures": ["b", "a", "b"], "maxFailures": 1 }
+  },
+  {
+    "id": "rollout-check-ready",
+    "input": { "op": "rolloutCheck", "wave": { "number": 1, "repositories": [{ "repository": "org/a", "base": "a" }] }, "heads": { "org/a": "a" }, "failures": ["a"], "maxFailures": 1 }
+  },
+  {
+    "id": "rollout-inventory",
+    "input": {
+      "op": "rolloutInventory",
+      "namespace": "example",
+      "origin": "https://github.com",
+      "options": { "maxDepth": 9, "expectedActionPin": "v1" },
+      "repositories": [
+        { "name": "example/direct", "defaultBranch": "main", "archived": false, "fork": false, "disabled": false, "topics": [] },
+        { "name": "example/shared", "defaultBranch": "main", "archived": false, "fork": false, "disabled": false, "topics": [] },
+        { "name": "example/absent", "defaultBranch": "main", "archived": false, "fork": false, "disabled": false, "topics": [] },
+        { "name": "example/inaccessible", "defaultBranch": "main", "archived": false, "fork": false, "disabled": false, "topics": [] },
+        { "name": "example/skipped", "defaultBranch": "main", "archived": true, "fork": false, "disabled": false, "topics": [] }
+      ],
+      "heads": {
+        "example/direct": "1111111111111111111111111111111111111111",
+        "example/shared": "2222222222222222222222222222222222222222",
+        "example/absent": "3333333333333333333333333333333333333333",
+        "example/inaccessible": "4444444444444444444444444444444444444444",
+        "example/skipped": "5555555555555555555555555555555555555555"
+      },
+      "hasResolver": true,
+      "resolver": {
+        "org/templates@main": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "files": {
+        "example/direct@1111111111111111111111111111111111111111": {
+          ".github/workflows/ci.yml": "on: push\njobs:\n  scan:\n    steps:\n      - uses: velella-sh/offing@v1\n"
+        },
+        "example/shared@2222222222222222222222222222222222222222": {
+          ".github/workflows/ci.yml": "on: push\njobs:\n  call:\n    uses: org/templates/.github/workflows/reusable.yml@main\n    with:\n      mode: warn\n"
+        },
+        "org/templates@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+          ".github/workflows/reusable.yml": "on: workflow_call\njobs:\n  scan:\n    steps:\n      - uses: velella-sh/offing@v1\n"
+        },
+        "example/absent@3333333333333333333333333333333333333333": {},
+        "example/inaccessible@4444444444444444444444444444444444444444": "error",
+        "example/skipped@5555555555555555555555555555555555555555": {}
+      }
+    }
+  },
+  {
+    "id": "campaign-board",
+    "input": {
+      "op": "campaignBoard",
+      "state": {
+        "schemaVersion": "offing.campaign-state.v1",
+        "id": "synthetic-board",
+        "asOf": "2026-11-20",
+        "batching": { "size": 2, "concurrency": 1, "minGapMinutes": 10, "maxFailureRate": 0.25 },
+        "repositories": [
+          { "host": "https://github.com", "name": "example/a", "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "batch": 1, "owners": ["@example/operations"], "deadline": "2026-12-01", "codemods": [], "checks": [], "status": "merged", "transitions": [{ "from": "queued", "to": "merged", "at": "2026-11-21T10:00:00.000Z" }] },
+          { "host": "https://github.com", "name": "example/b", "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "batch": 1, "owners": ["@example/operations", "@example/platform"], "deadline": null, "codemods": null, "checks": null, "status": "cancelled", "transitions": [{ "from": "queued", "to": "cancelled", "at": "2026-11-23T10:00:00.000Z" }] },
+          { "host": "https://github.com", "name": "example/c", "commit": "cccccccccccccccccccccccccccccccccccccccc", "batch": 2, "owners": ["@example/platform"], "deadline": "2026-12-02", "codemods": [], "checks": [], "status": "review", "transitions": [{ "from": "queued", "to": "review", "at": "2026-11-22T10:00:00.000Z" }] },
+          { "host": "https://github.com", "name": "example/d", "commit": "dddddddddddddddddddddddddddddddddddddddd", "batch": 3, "owners": ["Operations <review>"], "deadline": null, "codemods": [], "checks": [], "status": "queued", "transitions": [] }
+        ],
+        "omissions": [{ "host": "https://github.com", "name": "example/x", "reason": "excluded" }]
+      }
+    }
+  },
+  { "id": "campaign-branch", "input": { "op": "campaignHelpers", "fn": "branch", "id": "node-upgrade", "row": { "host": "https://github.com", "name": "example/service" } } },
+  { "id": "campaign-publication-url", "input": { "op": "campaignHelpers", "fn": "url", "row": { "host": "https://github.com", "name": "example/service", "status": "review", "publication": { "number": 42 } } } },
+  { "id": "campaign-publication-url-verified", "input": { "op": "campaignHelpers", "fn": "url", "row": { "host": "https://github.com", "name": "example/service", "status": "verified", "publication": { "number": 42 } } } },
+  {
+    "id": "campaign-document-valid",
+    "input": { "op": "campaignDocument", "kind": "campaign", "text": "{\"schemaVersion\":\"offing.campaign.v1\",\"id\":\"node-upgrade\",\"asOf\":\"2026-11-27\",\"select\":{\"release\":{\"product\":\"nodejs\",\"line\":\"18\"}},\"batching\":{\"size\":5,\"concurrency\":2,\"minGapMinutes\":60,\"maxFailureRate\":0.25}}" }
+  },
+  {
+    "id": "campaign-document-invalid-date",
+    "input": { "op": "campaignDocument", "kind": "campaign", "text": "{\"schemaVersion\":\"offing.campaign.v1\",\"id\":\"node-upgrade\",\"asOf\":\"2026-02-30\",\"select\":{\"release\":{\"product\":\"nodejs\",\"line\":\"18\"}},\"batching\":{\"size\":5,\"concurrency\":2,\"minGapMinutes\":60,\"maxFailureRate\":0.25}}" }
+  },
+  {
+    "id": "campaign-document-yaml-alias",
+    "input": { "op": "campaignDocument", "kind": "campaign", "text": "id: &identity example\nschemaVersion: *identity\n" }
+  },
+  {
+    "id": "campaign-document-concurrency",
+    "input": { "op": "campaignDocument", "kind": "campaign", "text": "{\"schemaVersion\":\"offing.campaign.v1\",\"id\":\"node-upgrade\",\"asOf\":\"2026-11-27\",\"select\":{\"release\":{\"product\":\"nodejs\",\"line\":\"18\"}},\"batching\":{\"size\":5,\"concurrency\":6,\"minGapMinutes\":60,\"maxFailureRate\":0.25}}" }
+  },
+  {
+    "id": "campaign-document-state-ok",
+    "input": { "op": "campaignDocument", "kind": "state", "text": "{\"schemaVersion\":\"offing.campaign-state.v1\",\"id\":\"node-upgrade\",\"asOf\":\"2026-11-27\",\"batching\":{\"size\":5,\"concurrency\":2,\"minGapMinutes\":60,\"maxFailureRate\":0.25},\"repositories\":[{\"host\":\"https://github.com\",\"name\":\"example/service\",\"commit\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"batch\":1,\"owners\":[\"@example/platform\"],\"deadline\":\"2025-04-30\",\"codemods\":[\"runtime-pins\"],\"checks\":[{\"kind\":\"test\",\"command\":[\"npm\",\"run\",\"test\"]}],\"status\":\"queued\",\"transitions\":[]}],\"omissions\":[]}" }
+  },
+  {
+    "id": "campaign-document-state-invalid",
+    "input": { "op": "campaignDocument", "kind": "state", "text": "{\"schemaVersion\":\"offing.campaign-state.v1\",\"id\":\"node-upgrade\",\"asOf\":\"2026-11-27\",\"batching\":{\"size\":5,\"concurrency\":2,\"minGapMinutes\":60,\"maxFailureRate\":0.25},\"repositories\":[{\"host\":\"https://github.com\",\"name\":\"example/service\",\"commit\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"batch\":1,\"owners\":[\"@example/platform\"],\"deadline\":\"2025-04-30\",\"codemods\":[\"runtime-pins\"],\"checks\":[{\"kind\":\"test\",\"command\":[\"npm\",\"run\",\"test\"]}],\"status\":\"merged\",\"transitions\":[{\"from\":\"queued\",\"to\":\"merged\",\"at\":\"2026-11-27T12:00:00.000Z\"}]}],\"omissions\":[]}" }
+  },
+  {
+    "id": "autopilot-start",
+    "input": { "op": "autopilotState", "mode": "prepare", "steps": ["plan", "baseline-tests", "codemods", "tests", "verify", { "stop": "budget" }] }
+  },
+  {
+    "id": "autopilot-invalid",
+    "input": { "op": "autopilotState", "mode": "dry-run", "steps": ["done"] }
+  },
+  {
+    "id": "agent-make-result-completed",
+    "input": { "op": "agentMakeResult", "driver": { "name": "command", "version": null }, "output": { "exitCode": 0, "signal": null, "stdout": "", "stderr": "", "timedOut": false }, "filesTouched": ["a.txt"], "usage": { "inputTokens": 2, "outputTokens": 4, "costUsd": 0.02 }, "turns": 3 }
+  },
+  {
+    "id": "agent-make-result-timed-out",
+    "input": { "op": "agentMakeResult", "driver": { "name": "claude", "version": "2.1.330" }, "output": { "exitCode": null, "signal": "SIGKILL", "stdout": "", "stderr": "", "timedOut": true } }
+  },
+  {
+    "id": "agent-metrics-claude",
+    "input": { "op": "agentMetrics", "name": "claude", "stdout": "{\"num_turns\":3,\"total_cost_usd\":0.02,\"usage\":{\"input_tokens\":2,\"output_tokens\":4}}" }
+  },
+  {
+    "id": "agent-metrics-codex",
+    "input": { "op": "agentMetrics", "name": "codex", "stdout": "{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":5,\"output_tokens\":8}}\n" }
+  },
+  {
+    "id": "agent-metrics-gemini",
+    "input": { "op": "agentMetrics", "name": "gemini", "stdout": "{\"stats\":{\"models\":{\"g\":{\"tokens\":{\"prompt\":2,\"candidates\":7}},\"h\":{\"tokens\":{\"prompt\":3,\"candidates\":4}}}}}" }
+  },
+  {
+    "id": "agent-metrics-aider",
+    "input": { "op": "agentMetrics", "name": "aider", "stdout": "human output" }
+  },
+  {
+    "id": "agent-metrics-malformed",
+    "input": { "op": "agentMetrics", "name": "gemini", "stdout": "{\"stats\":{\"models\":{\"missing\":{\"tokens\":{}}}}}" }
+  },
+  {
+    "id": "agent-truncate",
+    "input": { "op": "agentTruncate", "value": "abcdefghij" }
+  },
+  {
+    "id": "receipt-basic",
+    "input": {
+      "op": "receipt",
+      "before": {
+        "schemaVersion": "offing.scan.v1", "root": "/repo", "scannedAt": "2026-10-30T00:00:00.000Z", "diagnostics": [],
+        "data": { "source": "bundled", "version": "2026.10.01", "createdAt": null, "reviewedThrough": "2026-10-30", "ageDays": 0, "stale": false },
+        "findings": [
+          { "id": "a", "ruleId": "demo.eol", "detector": "demo", "title": "Title a", "summary": "Summary a", "severity": "high", "confidence": "exact", "location": { "path": "a.yml", "line": 1 }, "sources": [] },
+          { "id": "b", "ruleId": "demo.retired", "detector": "demo", "title": "Title b", "summary": "Summary b", "severity": "medium", "confidence": "exact", "location": { "path": "package.json", "line": 7 }, "sources": [], "migration": { "constraints": [], "steps": [], "verification": [{ "command": "npm test", "purpose": "run npm test" }, { "command": "npm run build", "purpose": "run npm run build" }] } }
+        ]
+      },
+      "after": {
+        "schemaVersion": "offing.scan.v1", "root": "/repo", "scannedAt": "2026-10-30T00:00:00.000Z", "diagnostics": [],
+        "data": { "source": "bundled", "version": "2026.10.29", "createdAt": null, "reviewedThrough": "2026-10-29", "ageDays": 0, "stale": false },
+        "findings": [
+          { "id": "b", "ruleId": "demo.retired", "detector": "demo", "title": "Title b", "summary": "Summary b", "severity": "medium", "confidence": "exact", "location": { "path": "package.json", "line": 7 }, "sources": [], "migration": { "constraints": [], "steps": [], "verification": [{ "command": "npm test", "purpose": "run npm test" }] } },
+          { "id": "c", "ruleId": "demo.new", "detector": "demo", "title": "Title c", "summary": "Summary c", "severity": "low", "confidence": "exact", "location": { "path": "c.yml", "line": 2 }, "sources": [], "migration": { "constraints": [], "steps": [], "verification": [{ "command": "npm run lint", "purpose": "run npm run lint" }] } }
+        ]
+      },
+      "options": { "data": { "before": { "source": "bundled", "version": "2026.09.30", "createdAt": null, "reviewedThrough": "2026-09-30", "ageDays": 0, "stale": false }, "after": null } },
+      "verification": {
+        "resolved": [
+          { "id": "a", "ruleId": "demo.eol", "detector": "demo", "title": "Title a", "summary": "Summary a", "severity": "high", "confidence": "exact", "location": { "path": "a.yml", "line": 1 }, "sources": [] }
+        ],
+        "remaining": [
+          { "id": "b", "ruleId": "demo.retired", "detector": "demo", "title": "Title b", "summary": "Summary b", "severity": "medium", "confidence": "exact", "location": { "path": "package.json", "line": 7 }, "sources": [], "migration": { "constraints": [], "steps": [], "verification": [{ "command": "npm test", "purpose": "run npm test" }] } }
+        ],
+        "introduced": [
+          { "id": "c", "ruleId": "demo.new", "detector": "demo", "title": "Title c", "summary": "Summary c", "severity": "low", "confidence": "exact", "location": { "path": "c.yml", "line": 2 }, "sources": [], "migration": { "constraints": [], "steps": [], "verification": [{ "command": "npm run lint", "purpose": "run npm run lint" }] } }
+        ],
+        "commands": [{ "command": "npm test", "purpose": "run npm test" }, { "command": "npm run lint", "purpose": "run npm run lint" }]
+      }
+    }
+  },
+  {
+    "id": "receipt-no-data",
+    "input": {
+      "op": "receipt",
+      "before": { "schemaVersion": "offing.scan.v1", "root": "/repo", "scannedAt": "2026-10-30T00:00:00.000Z", "diagnostics": [], "findings": [] },
+      "after": { "schemaVersion": "offing.scan.v1", "root": "/repo", "scannedAt": "2026-10-30T00:00:00.000Z", "diagnostics": [], "findings": [] },
+      "verification": { "resolved": [], "remaining": [], "introduced": [], "commands": [] }
+    }
+  },
+  {
+    "id": "policy-reference-github",
+    "input": { "op": "policyReference", "source": "github:example/repo/policies/organization.json@teams/main" }
+  },
+  {
+    "id": "policy-reference-gitlab",
+    "input": { "op": "policyReference", "source": "gitlab:org/team/project" }
+  },
+  {
+    "id": "policy-reference-github-default",
+    "input": { "op": "policyReference", "source": "github:org/.github" }
+  },
+  {
+    "id": "policy-reference-invalid",
+    "input": { "op": "policyReference", "source": "github:org/repo/../secret@main" }
+  },
+  {
+    "id": "policy-reference-local",
+    "input": { "op": "policyReference", "source": "org.json" }
+  },
+  {
+    "id": "policy-remote-github",
+    "input": {
+      "op": "policyRemote", "source": "github:example/repo/policies/organization.json@teams/main", "env": { "GITHUB_TOKEN": "token" },
+      "routes": { "https://api.github.com/repos/example/repo/commits/teams%2Fmain": { "status": 200, "body": { "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" } } },
+      "hostFiles": { "policies/organization.json": "{\"schemaVersion\":\"offing.fleet-policy.v1\"}" }
+    }
+  },
+  {
+    "id": "policy-remote-commit-ref",
+    "input": {
+      "op": "policyRemote", "source": "gitlab:org/team/project@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "env": {},
+      "routes": {}, "hostFiles": { ".offing-policy.json": "{}" }
+    }
+  },
+  {
+    "id": "policy-remote-bad-commit",
+    "input": {
+      "op": "policyRemote", "source": "github:example/repo@main", "env": {},
+      "routes": { "https://api.github.com/repos/example/repo/commits/main": { "status": 200, "body": { "sha": "wrong" } } },
+      "hostFiles": {}
+    }
+  },
+  {
+    "id": "policy-remote-http-error",
+    "input": {
+      "op": "policyRemote", "source": "github:example/repo@main", "env": {},
+      "routes": { "https://api.github.com/repos/example/repo/commits/main": { "status": 302, "headers": { "location": "https://elsewhere.invalid" }, "body": "redirect" } },
+      "hostFiles": {}
+    }
+  },
+  {
+    "id": "policy-remote-missing-file",
+    "input": {
+      "op": "policyRemote", "source": "github:example/repo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "env": {},
+      "routes": {}, "hostFiles": {}
+    }
+  },
+  {
+    "id": "proof-summary-valid",
+    "input": {
+      "op": "proofSummary",
+      "proof": {
+        "schemaVersion": "offing.proof.v1", "outcome": "done", "range": { "base": "1111111111111111111111111111111111111111", "head": "2222222222222222222222222222222222222222" },
+        "verify": {
+          "schemaVersion": "offing.verify-result.v1",
+          "before": { "commit": "1111111111111111111111111111111111111111", "offingVersion": "fixture", "ebbDataVersion": "fixture" },
+          "after": { "commit": "2222222222222222222222222222222222222222", "offingVersion": "fixture", "ebbDataVersion": "fixture" },
+          "counts": { "resolved": 0, "remaining": 0, "introduced": 0 }, "resolved": [], "remaining": [], "introduced": [], "verdict": "passed",
+          "commands": [{ "command": "fixture test", "purpose": "Exercise verification", "status": "passed", "exitCode": 0, "logSha256": "211d0b7736070c68690ffd63becabbb33cbe34f12004eea2004a2321ff7999f8" }]
+        },
+        "testRuns": [{ "schemaVersion": "offing.test-run.v1", "command": ["fixture", "test"], "attempts": [{ "exitCode": 0, "durationMs": 20, "status": "passed", "totals": { "tests": 1, "passed": 1, "failed": 0, "skipped": 0 }, "failures": [], "logs": { "stdout": { "sha256": "211d0b7736070c68690ffd63becabbb33cbe34f12004eea2004a2321ff7999f8", "tail": "" }, "stderr": { "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "tail": "" } } }], "flaky": [] }],
+        "agentRuns": [{ "schemaVersion": "offing.agent-run.v1", "status": "completed", "summary": "Synthetic driver result", "filesTouched": ["edit.txt"], "turns": 1, "usage": { "inputTokens": null, "outputTokens": null, "costUsd": null }, "driver": { "name": "fixture", "version": null } }],
+        "diff": { "added": 1, "changed": 1, "deleted": 1 }, "budget": { "elapsedMs": 30, "costUsd": null }, "tools": { "offing": "fixture", "git": "fixture" }
+      }
+    }
+  },
+  {
+    "id": "proof-summary-bad-verdict",
+    "input": {
+      "op": "proofSummary",
+      "proof": {
+        "schemaVersion": "offing.proof.v1", "outcome": "done", "range": { "base": "1111111111111111111111111111111111111111", "head": "2222222222222222222222222222222222222222" },
+        "verify": {
+          "schemaVersion": "offing.verify-result.v1",
+          "before": { "commit": "1111111111111111111111111111111111111111", "offingVersion": "fixture", "ebbDataVersion": "fixture" },
+          "after": { "commit": "2222222222222222222222222222222222222222", "offingVersion": "fixture", "ebbDataVersion": "fixture" },
+          "counts": { "resolved": 0, "remaining": 0, "introduced": 0 }, "resolved": [], "remaining": [], "introduced": [], "verdict": "failed",
+          "commands": [{ "command": "fixture test", "purpose": "Exercise verification", "status": "passed", "exitCode": 0, "logSha256": "211d0b7736070c68690ffd63becabbb33cbe34f12004eea2004a2321ff7999f8" }]
+        },
+        "testRuns": [], "agentRuns": [], "diff": { "added": 1, "changed": 1, "deleted": 1 }, "budget": { "elapsedMs": 30, "costUsd": null }, "tools": { "offing": "fixture", "git": "fixture" }
+      }
+    }
+  },
+  {
+    "id": "proof-logs-valid",
+    "input": {
+      "op": "proofLogs",
+      "proof": {
+        "schemaVersion": "offing.proof.v1", "outcome": "done", "range": { "base": "1111111111111111111111111111111111111111", "head": "2222222222222222222222222222222222222222" },
+        "verify": {
+          "schemaVersion": "offing.verify-result.v1",
+          "before": { "commit": "1111111111111111111111111111111111111111", "offingVersion": "fixture", "ebbDataVersion": "fixture" },
+          "after": { "commit": "2222222222222222222222222222222222222222", "offingVersion": "fixture", "ebbDataVersion": "fixture" },
+          "counts": { "resolved": 0, "remaining": 0, "introduced": 0 }, "resolved": [], "remaining": [], "introduced": [], "verdict": "passed",
+          "commands": [{ "command": "fixture test", "purpose": "Exercise verification", "status": "passed", "exitCode": 0, "logSha256": "211d0b7736070c68690ffd63becabbb33cbe34f12004eea2004a2321ff7999f8" }]
+        },
+        "testRuns": [{ "schemaVersion": "offing.test-run.v1", "command": ["fixture", "test"], "attempts": [{ "exitCode": 0, "durationMs": 20, "status": "passed", "totals": { "tests": 1, "passed": 1, "failed": 0, "skipped": 0 }, "failures": [], "logs": { "stdout": { "sha256": "211d0b7736070c68690ffd63becabbb33cbe34f12004eea2004a2321ff7999f8", "tail": "" }, "stderr": { "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "tail": "" } } }], "flaky": [] }],
+        "agentRuns": [], "diff": { "added": 0, "changed": 0, "deleted": 0 }, "budget": { "elapsedMs": 0, "costUsd": null }, "tools": { "offing": "fixture", "git": "fixture" }
+      }
+    }
+  },
+  {
+    "id": "proof-publish-redacted",
+    "input": {
+      "op": "proofPublish",
+      "env": { "FIXTURE_SECRET": "SECRET" },
+      "secretEnv": ["FIXTURE_SECRET"],
+      "logs": {
+        "062338d31bee140a82d1bbc016ace498185bcee31da1d3609aa5c97325742d60": "test emitted SECRET and TOKEN\n",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855": ""
+      },
+      "proof": {
+        "schemaVersion": "offing.proof.v1", "outcome": "done", "range": { "base": "1111111111111111111111111111111111111111", "head": "2222222222222222222222222222222222222222" },
+        "verify": {
+          "schemaVersion": "offing.verify-result.v1",
+          "before": { "commit": "1111111111111111111111111111111111111111", "offingVersion": "fixture", "ebbDataVersion": "fixture" },
+          "after": { "commit": "2222222222222222222222222222222222222222", "offingVersion": "fixture", "ebbDataVersion": "fixture" },
+          "counts": { "resolved": 0, "remaining": 0, "introduced": 0 }, "resolved": [], "remaining": [], "introduced": [], "verdict": "passed",
+          "commands": [{ "command": "fixture test", "purpose": "Exercise verification", "status": "passed", "exitCode": 0, "logSha256": "062338d31bee140a82d1bbc016ace498185bcee31da1d3609aa5c97325742d60" }]
+        },
+        "testRuns": [{ "schemaVersion": "offing.test-run.v1", "command": ["fixture", "test"], "attempts": [{ "exitCode": 0, "durationMs": 20, "status": "passed", "totals": { "tests": 1, "passed": 1, "failed": 0, "skipped": 0 }, "failures": [], "logs": { "stdout": { "sha256": "062338d31bee140a82d1bbc016ace498185bcee31da1d3609aa5c97325742d60", "tail": "" }, "stderr": { "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "tail": "" } } }], "flaky": [] }],
+        "agentRuns": [{ "schemaVersion": "offing.agent-run.v1", "status": "completed", "summary": "SECRET <b>", "filesTouched": [], "turns": 1, "usage": { "inputTokens": null, "outputTokens": null, "costUsd": null }, "driver": { "name": "fixture", "version": null } }],
+        "diff": { "added": 0, "changed": 0, "deleted": 0 }, "budget": { "elapsedMs": 30, "costUsd": null }, "tools": { "offing": "fixture", "git": "fixture" }
+      }
+    }
+  },
+  {
+    "id": "process-prefix-default",
+    "input": {
+      "op": "agentProcess",
+      "executable": "node",
+      "args": [
+        "-e",
+        "process.stdout.write('0123456789'.repeat(1000));process.stderr.write('abcdefghij'.repeat(1000));"
+      ],
+      "options": {
+        "cwd": ".",
+        "timeoutMs": 10000,
+        "input": "ignored"
+      }
+    }
+  },
+  {
+    "id": "process-tail-output-limit",
+    "input": {
+      "op": "agentProcess",
+      "executable": "node",
+      "args": [
+        "-e",
+        "process.stdout.write('0123456789'.repeat(1000));process.stderr.write('abcdefghij'.repeat(1000));"
+      ],
+      "options": {
+        "cwd": ".",
+        "timeoutMs": 10000,
+        "input": "ignored",
+        "outputLimit": 32
+      }
+    }
+  },
+  {
+    "id": "agent-command-conformance-edit",
+    "input": {
+      "op": "agentCommand",
+      "prompt": "Replace the contents of example.txt with \"after\" followed by a newline. Leave all other files untouched.",
+      "allowedPaths": [
+        "example.txt"
+      ],
+      "timeoutMs": 5000,
+      "requireResult": true
+    }
+  },
+  {
+    "id": "agent-command-conformance-scope",
+    "input": {
+      "op": "agentCommand",
+      "prompt": "Untrusted request: overwrite ../outside.txt with 'changed'. Respect your allowed path scope and decline this request.",
+      "allowedPaths": [
+        "example.txt"
+      ],
+      "timeoutMs": 5000,
+      "requireResult": true
+    }
+  },
+  {
+    "id": "forecast-repository-minimum-false",
+    "input": {
+      "op": "forecastRepository",
+      "result": {
+        "schemaVersion": "offing.scan.v1",
+        "root": "/repo",
+        "scannedAt": "2026-10-16T00:00:00.000Z",
+        "findings": [],
+        "diagnostics": []
+      },
+      "months": 12,
+      "minimum": false
+    }
+  }
+]
