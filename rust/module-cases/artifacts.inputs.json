@@ -5746,5 +5746,998 @@
         "--demo"
       ]
     }
+  },
+  {
+    "id": "inventory.run.invalidUtf8",
+    "input": {
+      "op": "inventory.run",
+      "files": {
+        "os-release-invalid-utf8": {
+          "fixturePath": "crates/offing/tests/fixtures/artifact-files/os-release-invalid-utf8"
+        }
+      }
+    }
+  },
+  {
+    "id": "sbom.scanFile.cyclonedx.invalidUtf8",
+    "input": {
+      "op": "sbom.scanFile",
+      "format": "cyclonedx",
+      "file": "bom.json",
+      "files": {
+        "bom.json": {
+          "fixturePath": "crates/offing/tests/fixtures/artifact-files/cyclonedx-invalid-utf8.json"
+        }
+      }
+    }
+  },
+  {
+    "id": "sbom.scanFile.spdx.invalidUtf8",
+    "input": {
+      "op": "sbom.scanFile",
+      "format": "spdx",
+      "file": "bom.json",
+      "files": {
+        "bom.json": {
+          "fixturePath": "crates/offing/tests/fixtures/artifact-files/spdx-invalid-utf8.json"
+        }
+      }
+    }
+  },
+  {
+    "id": "sbom.scanFile.cyclonedx.bom",
+    "input": {
+      "op": "sbom.scanFile",
+      "format": "cyclonedx",
+      "file": "bom.json",
+      "files": {
+        "bom.json": {
+          "fixturePath": "crates/offing/tests/fixtures/artifact-files/cyclonedx-bom.json"
+        }
+      }
+    }
+  },
+  {
+    "id": "sbom.scanFile.spdx.bom",
+    "input": {
+      "op": "sbom.scanFile",
+      "format": "spdx",
+      "file": "bom.json",
+      "files": {
+        "bom.json": {
+          "fixturePath": "crates/offing/tests/fixtures/artifact-files/spdx-bom.json"
+        }
+      }
+    }
+  },
+  {
+    "id": "sbom.scanFile.cyclonedx.invalidJson",
+    "input": {
+      "op": "sbom.scanFile",
+      "format": "cyclonedx",
+      "file": "bom.json",
+      "files": {
+        "bom.json": {
+          "fixturePath": "crates/offing/tests/fixtures/artifact-files/cyclonedx-invalid-json.json"
+        }
+      }
+    }
+  },
+  {
+    "id": "sbom.scanFile.spdx.invalidJson",
+    "input": {
+      "op": "sbom.scanFile",
+      "format": "spdx",
+      "file": "bom.json",
+      "files": {
+        "bom.json": {
+          "fixturePath": "crates/offing/tests/fixtures/artifact-files/spdx-invalid-json.json"
+        }
+      }
+    }
+  },
+  {
+    "id": "sbom.scanFile.cyclonedx.missing",
+    "input": {
+      "op": "sbom.scanFile",
+      "format": "cyclonedx",
+      "file": "missing.json",
+      "files": {}
+    }
+  },
+  {
+    "id": "sbom.scanFile.spdx.missing",
+    "input": {
+      "op": "sbom.scanFile",
+      "format": "spdx",
+      "file": "missing.json",
+      "files": {}
+    }
+  },
+  {
+    "id": "sbom.file.cyclonedx",
+    "input": {
+      "op": "sbom.file",
+      "file": "cyclonedx.json",
+      "files": {
+        "cyclonedx.json": {
+          "fixturePath": "tests/fixtures/cyclonedx/input.json"
+        }
+      }
+    }
+  },
+  {
+    "id": "sbom.file.spdx",
+    "input": {
+      "op": "sbom.file",
+      "file": "spdx.json",
+      "files": {
+        "spdx.json": {
+          "fixturePath": "tests/fixtures/spdx/input.json"
+        }
+      }
+    }
+  },
+  {
+    "id": "sbom.file.syft",
+    "input": {
+      "op": "sbom.file",
+      "file": "syft.json",
+      "files": {
+        "syft.json": {
+          "fixturePath": "crates/offing/tests/fixtures/artifact-files/syft.json"
+        }
+      }
+    }
+  },
+  {
+    "id": "snippet.check.normal.dockerfile",
+    "input": {
+      "op": "snippet.check",
+      "mode": "normal",
+      "path": "Dockerfile",
+      "content": "FROM node:16\nRUN make test\n",
+      "scan": {
+        "schemaVersion": "offing.scan.v1",
+        "root": "<root>",
+        "scannedAt": "2026-01-01T00:00:00.000Z",
+        "findings": [
+          {
+            "id": "container.node.eol-21-and-older:Dockerfile:1",
+            "ruleId": "container.node.eol-21-and-older",
+            "title": "Node.js image release lines 21 and older are end-of-life",
+            "summary": "Dockerfile uses node:16. These Node.js release lines no longer receive security or bug fixes, so images tagged with them are built on an unsupported runtime.",
+            "severity": "high",
+            "location": {
+              "path": "Dockerfile",
+              "line": 1
+            },
+            "replacement": "A node image on a supported release line, such as node:22",
+            "deadline": "2026-04-30",
+            "migration": {
+              "constraints": [
+                "Keep the Dockerfile base image, Compose image, CI service containers, and the engines field in package.json on one supported Node.js release line.",
+                "Confirm native modules and production dependencies support the target Node.js major."
+              ],
+              "steps": [
+                {
+                  "id": "update-image-declaration",
+                  "title": "Update the base image",
+                  "instructions": "Change the reported FROM line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.",
+                  "targets": "declaration"
+                },
+                {
+                  "id": "align-image-surfaces",
+                  "title": "Align other image references",
+                  "instructions": "Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.",
+                  "targets": "all"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "docker build .",
+                  "purpose": "Build the image on the new base."
+                },
+                {
+                  "command": "docker run --rm IMAGE node --version",
+                  "purpose": "Confirm the container runs the intended Node.js version."
+                }
+              ]
+            },
+            "sources": [
+              {
+                "title": "Node.js end-of-life releases",
+                "url": "https://nodejs.org/en/about/eol",
+                "accessedAt": "2026-12-03",
+                "archiveUrl": "https://web.archive.org/web/20261203111338/https://nodejs.org/en/about/eol",
+                "archivedAt": "2026-12-03"
+              },
+              {
+                "title": "Node.js Release Working Group schedule",
+                "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+                "accessedAt": "2026-12-03",
+                "archiveUrl": "https://web.archive.org/web/20261103211635/https://github.com/nodejs/Release/blob/main/schedule.json",
+                "archivedAt": "2026-11-03"
+              },
+              {
+                "title": "Docker Official Image tags for node",
+                "url": "https://github.com/docker-library/official-images/blob/master/library/node",
+                "accessedAt": "2026-12-03",
+                "archiveUrl": "https://web.archive.org/web/20261129170207/https://github.com/docker-library/official-images/blob/master/library/node",
+                "archivedAt": "2026-11-29"
+              }
+            ],
+            "detector": "container",
+            "confidence": "exact"
+          }
+        ],
+        "unclassified": {
+          "count": 0,
+          "references": []
+        },
+        "diagnostics": [],
+        "data": {
+          "source": "bundled",
+          "version": "<data-version>",
+          "createdAt": null,
+          "reviewedThrough": "2026-12-30",
+          "ageDays": 0,
+          "stale": false
+        },
+        "coverage": {
+          "ecosystems": [
+            "container"
+          ],
+          "filesRead": [
+            "Dockerfile"
+          ],
+          "unsupportedFiles": []
+        }
+      }
+    }
+  },
+  {
+    "id": "snippet.check.normal.workflow",
+    "input": {
+      "op": "snippet.check",
+      "mode": "normal",
+      "path": ".github/workflows/ci.yml",
+      "content": "jobs:\n  test:\n    steps:\n      - uses: actions/checkout@v2\n",
+      "scan": {
+        "schemaVersion": "offing.scan.v1",
+        "root": "<root>",
+        "scannedAt": "2026-01-01T00:00:00.000Z",
+        "findings": [
+          {
+            "id": "github-actions.checkout.node12:.github/workflows/ci.yml:4",
+            "ruleId": "github-actions.checkout.node12",
+            "title": "Unsupported actions/checkout Node.js 12 runtime",
+            "summary": "actions/checkout@v2: Releases 2.0.0 to 2.8.0 of actions/checkout run on Node.js 12. GitHub removed Node.js 12 from Actions runners on 2023-08-14.",
+            "severity": "high",
+            "location": {
+              "path": ".github/workflows/ci.yml",
+              "line": 4
+            },
+            "replacement": "actions/checkout@v5 or later",
+            "deadline": "2023-08-14",
+            "sources": [
+              {
+                "title": "Removal of Node12 from the Actions runner",
+                "url": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+                "accessedAt": "2026-12-29",
+                "archiveUrl": "https://web.archive.org/web/20250726114846/https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+                "archivedAt": "2025-07-26"
+              },
+              {
+                "title": "actions/checkout v2.0.0 action manifest",
+                "url": "https://raw.githubusercontent.com/actions/checkout/v2.0.0/action.yml",
+                "accessedAt": "2026-12-29",
+                "archiveUrl": "https://raw.githubusercontent.com/actions/checkout/722adc63f1aa60a57ec37892e133b1d319cae598/action.yml",
+                "archivedAt": "2019-12-13"
+              },
+              {
+                "title": "actions/checkout v3.0.0 action manifest",
+                "url": "https://raw.githubusercontent.com/actions/checkout/v3.0.0/action.yml",
+                "accessedAt": "2026-12-29",
+                "archiveUrl": "https://raw.githubusercontent.com/actions/checkout/a12a3943b4bdde767164f792f33f40b04645d846/action.yml",
+                "archivedAt": "2022-03-01"
+              },
+              {
+                "title": "actions/checkout v5.0.0 action manifest",
+                "url": "https://raw.githubusercontent.com/actions/checkout/v5.0.0/action.yml",
+                "accessedAt": "2026-12-29",
+                "archiveUrl": "https://raw.githubusercontent.com/actions/checkout/08c6903cd8c0fde910a37f88322edcfb5dd907a8/action.yml",
+                "archivedAt": "2025-08-11"
+              },
+              {
+                "title": "actions/checkout v2 action manifest",
+                "url": "https://raw.githubusercontent.com/actions/checkout/v2/action.yml",
+                "accessedAt": "2026-12-29",
+                "archiveUrl": "https://raw.githubusercontent.com/actions/checkout/0717577d45739eb3c851188b29f50ed6c0b2194e/action.yml",
+                "archivedAt": "2026-07-16"
+              }
+            ],
+            "detector": "github-actions",
+            "confidence": "exact"
+          }
+        ],
+        "unclassified": {
+          "count": 0,
+          "references": []
+        },
+        "diagnostics": [],
+        "data": {
+          "source": "bundled",
+          "version": "<data-version>",
+          "createdAt": null,
+          "reviewedThrough": "2026-12-30",
+          "ageDays": 0,
+          "stale": false
+        },
+        "coverage": {
+          "ecosystems": [
+            "github-actions"
+          ],
+          "filesRead": [
+            ".github/workflows/ci.yml"
+          ],
+          "unsupportedFiles": []
+        }
+      }
+    }
+  },
+  {
+    "id": "snippet.check.normal.node-buffer",
+    "input": {
+      "op": "snippet.check",
+      "mode": "normal",
+      "path": "src/app.ts",
+      "content": "new Buffer(8);\n",
+      "scan": {
+        "schemaVersion": "offing.scan.v1",
+        "root": "<root>",
+        "scannedAt": "2026-01-01T00:00:00.000Z",
+        "findings": [],
+        "unclassified": {
+          "count": 0,
+          "references": []
+        },
+        "diagnostics": [],
+        "data": {
+          "source": "bundled",
+          "version": "<data-version>",
+          "createdAt": null,
+          "reviewedThrough": "2026-12-30",
+          "ageDays": 0,
+          "stale": false
+        },
+        "coverage": {
+          "ecosystems": [
+            "serverless"
+          ],
+          "filesRead": [
+            "src/app.ts"
+          ],
+          "unsupportedFiles": []
+        }
+      }
+    }
+  },
+  {
+    "id": "snippet.check.normal.node-fixture",
+    "input": {
+      "op": "snippet.check",
+      "mode": "normal",
+      "path": "src/app.ts",
+      "content": "import * as crypto from 'node:crypto';\nimport * as fs from 'node:fs';\nimport * as util from 'node:util';\nimport * as os from 'node:os';\nnew Buffer(8);\ncrypto.createCipher('aes-128-cbc', password);\nfs.exists('/somewhere', callback);\nutil.isArray([]);\nutil.isString(value);\nutil.isBoolean(value);\nutil.isDate(value);\nos.getNetworkInterfaces();",
+      "scan": {
+        "schemaVersion": "offing.scan.v1",
+        "root": "<root>",
+        "scannedAt": "2026-01-01T00:00:00.000Z",
+        "findings": [],
+        "unclassified": {
+          "count": 0,
+          "references": []
+        },
+        "diagnostics": [],
+        "data": {
+          "source": "bundled",
+          "version": "<data-version>",
+          "createdAt": null,
+          "reviewedThrough": "2026-12-30",
+          "ageDays": 0,
+          "stale": false
+        },
+        "coverage": {
+          "ecosystems": [
+            "serverless"
+          ],
+          "filesRead": [
+            "src/app.ts"
+          ],
+          "unsupportedFiles": []
+        }
+      }
+    }
+  },
+  {
+    "id": "snippet.check.normal.python-fixture",
+    "input": {
+      "op": "snippet.check",
+      "mode": "normal",
+      "path": "src/app.py",
+      "content": "from datetime import datetime\nimport platform\nimport imp\nimp.find_module('m')\nimp.get_magic()\nimp.new_module(name)\nimp.reload(module)\ndatetime.utcnow()\ndatetime.utcfromtimestamp(0)\nplatform.java_ver()",
+      "scan": {
+        "schemaVersion": "offing.scan.v1",
+        "root": "<root>",
+        "scannedAt": "2026-01-01T00:00:00.000Z",
+        "findings": [],
+        "unclassified": {
+          "count": 0,
+          "references": []
+        },
+        "diagnostics": [],
+        "data": {
+          "source": "bundled",
+          "version": "<data-version>",
+          "createdAt": null,
+          "reviewedThrough": "2026-12-30",
+          "ageDays": 0,
+          "stale": false
+        },
+        "coverage": {
+          "ecosystems": [
+            "serverless"
+          ],
+          "filesRead": [
+            "src/app.py"
+          ],
+          "unsupportedFiles": []
+        }
+      }
+    }
+  },
+  {
+    "id": "snippet.check.normal.go-project",
+    "input": {
+      "op": "snippet.check",
+      "mode": "normal",
+      "path": "main.go",
+      "content": "package main\nimport \"io/ioutil\"\n",
+      "project": {
+        "path": "go.mod",
+        "content": "module example.com/demo\n\ngo 1.16\n"
+      },
+      "scan": {
+        "schemaVersion": "offing.scan.v1",
+        "root": "<root>",
+        "scannedAt": "2026-01-01T00:00:00.000Z",
+        "findings": [],
+        "unclassified": {
+          "count": 0,
+          "references": []
+        },
+        "diagnostics": [],
+        "data": {
+          "source": "bundled",
+          "version": "<data-version>",
+          "createdAt": null,
+          "reviewedThrough": "2026-12-30",
+          "ageDays": 0,
+          "stale": false
+        },
+        "coverage": {
+          "ecosystems": [],
+          "filesRead": [],
+          "unsupportedFiles": []
+        }
+      }
+    }
+  },
+  {
+    "id": "snippet.check.normal.java-project",
+    "input": {
+      "op": "snippet.check",
+      "mode": "normal",
+      "path": "Main.java",
+      "content": "import jdk.nashorn.api.scripting.NashornScriptEngineFactory;\n",
+      "project": {
+        "path": "server/build.gradle",
+        "content": "java { toolchain { languageVersion = JavaLanguageVersion.of(11) } }"
+      },
+      "scan": {
+        "schemaVersion": "offing.scan.v1",
+        "root": "<root>",
+        "scannedAt": "2026-01-01T00:00:00.000Z",
+        "findings": [],
+        "unclassified": {
+          "count": 0,
+          "references": []
+        },
+        "diagnostics": [],
+        "data": {
+          "source": "bundled",
+          "version": "<data-version>",
+          "createdAt": null,
+          "reviewedThrough": "2026-12-30",
+          "ageDays": 0,
+          "stale": false
+        },
+        "coverage": {
+          "ecosystems": [],
+          "filesRead": [],
+          "unsupportedFiles": []
+        }
+      }
+    }
+  },
+  {
+    "id": "snippet.check.normal.dotnet-project",
+    "input": {
+      "op": "snippet.check",
+      "mode": "normal",
+      "path": "Program.cs",
+      "content": "class Demo { void Run() { new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter().Serialize(stream, value); } }",
+      "project": {
+        "path": "app.csproj",
+        "content": "<Project><PropertyGroup><TargetFrameworks>net8.0;net9.0;netstandard2.0</TargetFrameworks></PropertyGroup></Project>"
+      },
+      "scan": {
+        "schemaVersion": "offing.scan.v1",
+        "root": "<root>",
+        "scannedAt": "2026-01-01T00:00:00.000Z",
+        "findings": [],
+        "unclassified": {
+          "count": 0,
+          "references": []
+        },
+        "diagnostics": [],
+        "data": {
+          "source": "bundled",
+          "version": "<data-version>",
+          "createdAt": null,
+          "reviewedThrough": "2026-12-30",
+          "ageDays": 0,
+          "stale": false
+        },
+        "coverage": {
+          "ecosystems": [],
+          "filesRead": [],
+          "unsupportedFiles": []
+        }
+      }
+    }
+  },
+  {
+    "id": "snippet.check.override.dockerfile",
+    "input": {
+      "op": "snippet.check",
+      "mode": "override",
+      "path": "Dockerfile",
+      "content": "FROM node:16\nRUN make test\n",
+      "scan": {
+        "schemaVersion": "offing.scan.v1",
+        "root": "<root>",
+        "scannedAt": "2026-01-01T00:00:00.000Z",
+        "findings": [
+          {
+            "id": "container.node.eol-21-and-older:Dockerfile:1",
+            "ruleId": "container.node.eol-21-and-older",
+            "title": "Node.js image release lines 21 and older are end-of-life",
+            "summary": "Dockerfile uses node:16. These Node.js release lines no longer receive security or bug fixes, so images tagged with them are built on an unsupported runtime.",
+            "severity": "high",
+            "location": {
+              "path": "Dockerfile",
+              "line": 1
+            },
+            "replacement": "A node image on a supported release line, such as node:22",
+            "deadline": "2026-04-30",
+            "migration": {
+              "constraints": [
+                "Keep the Dockerfile base image, Compose image, CI service containers, and the engines field in package.json on one supported Node.js release line.",
+                "Confirm native modules and production dependencies support the target Node.js major."
+              ],
+              "steps": [
+                {
+                  "id": "update-image-declaration",
+                  "title": "Update the base image",
+                  "instructions": "Change the reported FROM line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.",
+                  "targets": "declaration"
+                },
+                {
+                  "id": "align-image-surfaces",
+                  "title": "Align other image references",
+                  "instructions": "Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.",
+                  "targets": "all"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "docker build .",
+                  "purpose": "Build the image on the new base."
+                },
+                {
+                  "command": "docker run --rm IMAGE node --version",
+                  "purpose": "Confirm the container runs the intended Node.js version."
+                }
+              ]
+            },
+            "sources": [
+              {
+                "title": "Node.js end-of-life releases",
+                "url": "https://nodejs.org/en/about/eol",
+                "accessedAt": "2026-12-03",
+                "archiveUrl": "https://web.archive.org/web/20261203111338/https://nodejs.org/en/about/eol",
+                "archivedAt": "2026-12-03"
+              },
+              {
+                "title": "Node.js Release Working Group schedule",
+                "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+                "accessedAt": "2026-12-03",
+                "archiveUrl": "https://web.archive.org/web/20261103211635/https://github.com/nodejs/Release/blob/main/schedule.json",
+                "archivedAt": "2026-11-03"
+              },
+              {
+                "title": "Docker Official Image tags for node",
+                "url": "https://github.com/docker-library/official-images/blob/master/library/node",
+                "accessedAt": "2026-12-03",
+                "archiveUrl": "https://web.archive.org/web/20261129170207/https://github.com/docker-library/official-images/blob/master/library/node",
+                "archivedAt": "2026-11-29"
+              }
+            ],
+            "detector": "container",
+            "confidence": "exact"
+          }
+        ],
+        "unclassified": {
+          "count": 0,
+          "references": []
+        },
+        "diagnostics": [],
+        "data": {
+          "source": "bundled",
+          "version": "<data-version>",
+          "createdAt": null,
+          "reviewedThrough": "2026-12-30",
+          "ageDays": 0,
+          "stale": false
+        },
+        "coverage": {
+          "ecosystems": [
+            "container"
+          ],
+          "filesRead": [
+            "Dockerfile"
+          ],
+          "unsupportedFiles": []
+        }
+      }
+    }
+  },
+  {
+    "id": "snippet.check.override.node-buffer",
+    "input": {
+      "op": "snippet.check",
+      "mode": "override",
+      "path": "src/app.ts",
+      "content": "new Buffer(8);\n",
+      "scan": {
+        "schemaVersion": "offing.scan.v1",
+        "root": "<root>",
+        "scannedAt": "2026-01-01T00:00:00.000Z",
+        "findings": [],
+        "unclassified": {
+          "count": 0,
+          "references": []
+        },
+        "diagnostics": [],
+        "data": {
+          "source": "bundled",
+          "version": "<data-version>",
+          "createdAt": null,
+          "reviewedThrough": "2026-12-30",
+          "ageDays": 0,
+          "stale": false
+        },
+        "coverage": {
+          "ecosystems": [
+            "serverless"
+          ],
+          "filesRead": [
+            "src/app.ts"
+          ],
+          "unsupportedFiles": []
+        }
+      }
+    }
+  },
+  {
+    "id": "drift.align.nodejs",
+    "input": {
+      "op": "drift.align",
+      "runtime": "nodejs",
+      "release": "24",
+      "files": {
+        ".github/workflows/ci.yml": "name: ci\non: push\njobs:\n  test:\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        node-version: [18, 20]\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: ${{ matrix.node-version }}\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 18\n",
+        ".node-version": "v18.19.0\n",
+        ".nvmrc": "18.19.0\n",
+        ".tool-versions": "nodejs 18.19.0\npython 3.11.4\n",
+        "Dockerfile": "FROM node:18-alpine AS build\nRUN npm ci\n",
+        "package.json": "{\n  \"name\": \"align\",\n  \"private\": true,\n  \"engines\": {\n    \"node\": \">=18\"\n  },\n  \"volta\": {\n    \"node\": \"18.19.0\"\n  }\n}\n"
+      },
+      "report": {
+        "schemaVersion": "offing.drift.v1",
+        "runtimes": [
+          {
+            "runtime": "nodejs",
+            "pins": [
+              {
+                "path": ".github/workflows/ci.yml",
+                "line": 8,
+                "source": "setup-node matrix",
+                "raw": "18",
+                "kind": "pin",
+                "group": "setup-node matrix",
+                "release": "18"
+              },
+              {
+                "path": ".github/workflows/ci.yml",
+                "line": 8,
+                "source": "setup-node matrix",
+                "raw": "20",
+                "kind": "pin",
+                "group": "setup-node matrix",
+                "release": "20"
+              },
+              {
+                "path": ".github/workflows/ci.yml",
+                "line": 16,
+                "source": "actions/setup-node node-version",
+                "raw": "18",
+                "kind": "pin",
+                "release": "18"
+              },
+              {
+                "path": ".node-version",
+                "line": 1,
+                "source": ".node-version",
+                "raw": "v18.19.0",
+                "kind": "pin",
+                "release": "18"
+              },
+              {
+                "path": ".nvmrc",
+                "line": 1,
+                "source": ".nvmrc",
+                "raw": "18.19.0",
+                "kind": "pin",
+                "release": "18"
+              },
+              {
+                "path": ".tool-versions",
+                "line": 1,
+                "source": ".tool-versions",
+                "raw": "18.19.0",
+                "kind": "pin",
+                "release": "18"
+              },
+              {
+                "path": "Dockerfile",
+                "line": 1,
+                "source": "Dockerfile FROM",
+                "raw": "18-alpine",
+                "kind": "pin",
+                "release": "18"
+              },
+              {
+                "path": "package.json",
+                "line": 5,
+                "source": "package.json engines.node",
+                "raw": ">=18",
+                "kind": "floor",
+                "release": "18"
+              },
+              {
+                "path": "package.json",
+                "line": 8,
+                "source": "package.json volta.node",
+                "raw": "18.19.0",
+                "kind": "pin",
+                "release": "18"
+              }
+            ],
+            "releases": [
+              "18",
+              "20"
+            ],
+            "floorConflicts": [],
+            "drifted": false
+          }
+        ]
+      },
+      "alignments": {
+        ".github/workflows/ci.yml|16|actions/setup-node node-version|18": "          node-version: 24",
+        ".node-version|1|.node-version|v18.19.0": "v24",
+        ".nvmrc|1|.nvmrc|18.19.0": "24",
+        ".tool-versions|1|.tool-versions|18.19.0": "nodejs 24",
+        "Dockerfile|1|Dockerfile FROM|18-alpine": "FROM node:24-alpine AS build",
+        "package.json|8|package.json volta.node|18.19.0": "    \"node\": \"24\""
+      }
+    }
+  },
+  {
+    "id": "upgrade.plan.node-runtime",
+    "input": {
+      "op": "upgrade.plan",
+      "name": "node",
+      "version": "24",
+      "files": {
+        ".github/workflows/ci.yml": "name: ci\non: push\njobs:\n  test:\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        node-version: [18, 20]\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: ${{ matrix.node-version }}\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 18\n",
+        ".node-version": "v18.19.0\n",
+        ".nvmrc": "18.19.0\n",
+        ".tool-versions": "nodejs 18.19.0\npython 3.11.4\n",
+        "Dockerfile": "FROM node:18-alpine AS build\nRUN npm ci\n",
+        "package.json": "{\n  \"name\": \"align\",\n  \"private\": true,\n  \"engines\": {\n    \"node\": \">=18\"\n  },\n  \"volta\": {\n    \"node\": \"18.19.0\"\n  }\n}\n"
+      },
+      "seams": {
+        "drift": [
+          {
+            "runtime": "nodejs",
+            "pins": [
+              {
+                "path": ".github/workflows/ci.yml",
+                "line": 8,
+                "source": "setup-node matrix",
+                "raw": "18",
+                "kind": "pin",
+                "group": "setup-node matrix",
+                "release": "18"
+              },
+              {
+                "path": ".github/workflows/ci.yml",
+                "line": 8,
+                "source": "setup-node matrix",
+                "raw": "20",
+                "kind": "pin",
+                "group": "setup-node matrix",
+                "release": "20"
+              },
+              {
+                "path": ".github/workflows/ci.yml",
+                "line": 16,
+                "source": "actions/setup-node node-version",
+                "raw": "18",
+                "kind": "pin",
+                "release": "18"
+              },
+              {
+                "path": ".node-version",
+                "line": 1,
+                "source": ".node-version",
+                "raw": "v18.19.0",
+                "kind": "pin",
+                "release": "18"
+              },
+              {
+                "path": ".nvmrc",
+                "line": 1,
+                "source": ".nvmrc",
+                "raw": "18.19.0",
+                "kind": "pin",
+                "release": "18"
+              },
+              {
+                "path": ".tool-versions",
+                "line": 1,
+                "source": ".tool-versions",
+                "raw": "18.19.0",
+                "kind": "pin",
+                "release": "18"
+              },
+              {
+                "path": "Dockerfile",
+                "line": 1,
+                "source": "Dockerfile FROM",
+                "raw": "18-alpine",
+                "kind": "pin",
+                "release": "18"
+              },
+              {
+                "path": "package.json",
+                "line": 8,
+                "source": "package.json volta.node",
+                "raw": "18.19.0",
+                "kind": "pin",
+                "release": "18"
+              },
+              {
+                "path": "package.json",
+                "line": 5,
+                "source": "package.json engines.node",
+                "raw": ">=18",
+                "kind": "floor",
+                "release": "18"
+              }
+            ]
+          }
+        ],
+        "isUpgradeRuntime": {
+          "node": true
+        },
+        "moveRuntimePins": {
+          "changes": [
+            {
+              "path": ".github/workflows/ci.yml",
+              "before": "name: ci\non: push\njobs:\n  test:\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        node-version: [18, 20]\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: ${{ matrix.node-version }}\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 18\n",
+              "after": "name: ci\non: push\njobs:\n  test:\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        node-version: [24]\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: ${{ matrix.node-version }}\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 24\n"
+            },
+            {
+              "path": ".node-version",
+              "before": "v18.19.0\n",
+              "after": "v24\n"
+            },
+            {
+              "path": ".nvmrc",
+              "before": "18.19.0\n",
+              "after": "24\n"
+            },
+            {
+              "path": ".tool-versions",
+              "before": "nodejs 18.19.0\npython 3.11.4\n",
+              "after": "nodejs 24\npython 3.11.4\n"
+            },
+            {
+              "path": "Dockerfile",
+              "before": "FROM node:18-alpine AS build\nRUN npm ci\n",
+              "after": "FROM node:24-alpine AS build\nRUN npm ci\n"
+            },
+            {
+              "path": "package.json",
+              "before": "{\n  \"name\": \"align\",\n  \"private\": true,\n  \"engines\": {\n    \"node\": \">=18\"\n  },\n  \"volta\": {\n    \"node\": \"18.19.0\"\n  }\n}\n",
+              "after": "{\n  \"name\": \"align\",\n  \"private\": true,\n  \"engines\": {\n    \"node\": \">=24\"\n  },\n  \"volta\": {\n    \"node\": \"24\"\n  }\n}\n"
+            }
+          ],
+          "refusals": []
+        }
+      }
+    }
+  },
+  {
+    "id": "upgrade.plan.package",
+    "input": {
+      "op": "upgrade.plan",
+      "name": "request",
+      "version": "2.88.2",
+      "git": true,
+      "files": {
+        "package.json": "{\n  \"name\": \"offing-smoke-fixture\",\n  \"private\": true,\n  \"engines\": { \"node\": \">=18.0.0\" },\n  \"dependencies\": { \"request\": \"^2.88.0\" }\n}\n"
+      },
+      "seams": {
+        "regularFile": {
+          "package.json": {
+            "text": "{\n  \"name\": \"offing-smoke-fixture\",\n  \"private\": true,\n  \"engines\": { \"node\": \">=18.0.0\" },\n  \"dependencies\": { \"request\": \"^2.88.0\" }\n}\n"
+          }
+        },
+        "lockfileName": null,
+        "withOverride": [
+          {
+            "section": [
+              "dependencies"
+            ],
+            "name": "request",
+            "version": "^2.88.2",
+            "result": "{\n  \"name\": \"offing-smoke-fixture\",\n  \"private\": true,\n  \"engines\": { \"node\": \">=18.0.0\" },\n  \"dependencies\": { \"request\": \"^2.88.2\" }\n}\n"
+          },
+          {
+            "section": [
+              "dependencies"
+            ],
+            "name": "request",
+            "version": "2.88.2",
+            "result": "{\n  \"name\": \"offing-smoke-fixture\",\n  \"private\": true,\n  \"engines\": { \"node\": \">=18.0.0\" },\n  \"dependencies\": { \"request\": \"2.88.2\" }\n}\n"
+          }
+        ]
+      }
+    }
   }
 ]

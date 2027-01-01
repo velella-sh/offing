@@ -5,7 +5,8 @@ use std::cell::RefCell;
 use artifacts_common::{TempDir, assert_schema};
 use offing::port::check_snippet::{
     CHECK_SNIPPET_SCHEMA_VERSION, MAX_SNIPPET_CONTENT_BYTES, MAX_SNIPPET_PATH_LENGTH,
-    NO_FINDINGS_MESSAGE, SnippetInput, check_snippet, describe_findings, snippet_input_problem,
+    NO_FINDINGS_MESSAGE, SnippetInput, SnippetScanMode, check_snippet, describe_findings,
+    snippet_input_problem,
 };
 use offing::port::required::JsError;
 use offing::port::snippet_runtime::{
@@ -204,7 +205,7 @@ fn check_snippet_rejects_bad_input_and_runs_the_injected_scan() {
             content: "jobs:\n  test:\n    steps:\n      - uses: actions/checkout@v2\n".into(),
             project: None,
         },
-        Some(&scan),
+        Some(SnippetScanMode::Override(&scan)),
     )
     .unwrap();
     assert_eq!(check["schemaVersion"], CHECK_SNIPPET_SCHEMA_VERSION);
@@ -230,7 +231,7 @@ fn check_snippet_rejects_bad_input_and_runs_the_injected_scan() {
             content: "FAIL".into(),
             project: None,
         },
-        Some(&scan),
+        Some(SnippetScanMode::Override(&scan)),
     )
     .unwrap_err();
     assert!(error.message.contains("detector exploded"));
@@ -271,7 +272,7 @@ fn check_snippet_uses_the_no_findings_message_for_clean_scans() {
             content: "{\"name\":\"app\"}\n".into(),
             project: None,
         },
-        Some(&scan),
+        Some(SnippetScanMode::Override(&scan)),
     )
     .unwrap();
     assert_eq!(check["findings"], json!([]));
@@ -445,6 +446,49 @@ fn guard_findings_and_symbol_findings_keep_attribution_and_summaries() {
 }
 
 #[test]
+fn check_snippet_normal_path_adds_symbol_findings_and_override_skips_them() {
+    let scan = |root: &str| Ok(empty_scan(root));
+    let snippet = SnippetInput {
+        path: "src/app.ts".into(),
+        content: "new Buffer(8);\n".into(),
+        project: None,
+    };
+    let normal = check_snippet(&snippet, Some(SnippetScanMode::Normal(&scan))).unwrap();
+    let findings = normal["findings"].as_array().unwrap();
+    assert!(
+        findings
+            .iter()
+            .any(|finding| finding["ruleId"] == "nodejs.symbol.buffer.constructor"),
+        "got {findings:?}"
+    );
+    let symbol = findings
+        .iter()
+        .find(|finding| finding["ruleId"] == "nodejs.symbol.buffer.constructor")
+        .unwrap();
+    assert_eq!(symbol["location"]["path"], "src/app.ts");
+    assert_eq!(symbol["location"]["line"].as_f64(), Some(1.0));
+    assert_eq!(symbol["code"], "new Buffer(8);");
+    assert!(
+        symbol["source"]["url"]
+            .as_str()
+            .unwrap()
+            .starts_with("https://")
+    );
+    assert!(
+        symbol["replacement"]
+            .as_str()
+            .unwrap()
+            .contains("Buffer.alloc")
+    );
+    assert_eq!(normal["message"], "1 lifecycle finding in this snippet.");
+    assert_schema("check-snippet.v1.schema.json", &normal);
+
+    let overridden = check_snippet(&snippet, Some(SnippetScanMode::Override(&scan))).unwrap();
+    assert_eq!(overridden["findings"], json!([]));
+    assert_eq!(overridden["message"], NO_FINDINGS_MESSAGE);
+}
+
+#[test]
 fn check_snippet_paths_are_validated_with_injected_scans() {
     let temp = TempDir::new("snippet-missing");
     let scan = |root: &str| {
@@ -458,7 +502,7 @@ fn check_snippet_paths_are_validated_with_injected_scans() {
             content: "console.log('x');\n".into(),
             project: None,
         },
-        Some(&scan),
+        Some(SnippetScanMode::Override(&scan)),
     )
     .unwrap();
     assert_eq!(check["path"], "nested/app.js");

@@ -76,9 +76,10 @@ pub fn run_inventory(
     let mut results: Vec<InventoryResult> = Vec::new();
     let mut unrecognized: Vec<String> = Vec::new();
     for file in files {
-        let text = std::fs::read_to_string(file).map_err(|error| {
+        let bytes = std::fs::read(file).map_err(|error| {
             PortError::plain(crate::port::offing_error::node_fs_error(&error, "open", file).message)
         })?;
+        let text = String::from_utf8_lossy(&bytes);
         let document = parse_export(&text);
         let importer = importers.iter().find(|candidate| {
             (only.is_none() || Some(candidate.id()) == only) && candidate.detect(&document, file)

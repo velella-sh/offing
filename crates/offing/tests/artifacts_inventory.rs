@@ -162,6 +162,19 @@ fn run_inventory_sorts_by_file_and_pointer() {
 }
 
 #[test]
+fn run_inventory_decodes_invalid_utf8_like_node() {
+    let path = repo_fixture("crates/offing/tests/fixtures/artifact-files/os-release-invalid-utf8");
+    let report = run_built_in_inventory(&[path], None).unwrap();
+    assert!(report.unrecognized.is_empty());
+    assert_eq!(report.results.len(), 1);
+    let result = &report.results[0];
+    assert_eq!(result.item.purl, "pkg:generic/ubuntu");
+    assert_eq!(result.item.version.as_deref(), Some("20.04"));
+    assert_eq!(result.item.pointer, "line:2");
+    assert_eq!(result.check["status"], "affected");
+}
+
+#[test]
 fn parse_export_keeps_text_and_parses_json() {
     assert_eq!(parse_export(r#"{"a":1}"#), json!({ "a": 1 }));
     let text = "name=\"Ubuntu\"\nVERSION_ID=\"22.04\"\n";

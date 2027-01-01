@@ -603,8 +603,8 @@ fn read_file_input(path: &str, format: &str) -> PortResult<Value> {
     } else {
         spdx_error_new
     };
-    let text = match std::fs::read_to_string(path) {
-        Ok(text) => text,
+    let bytes = match std::fs::read(path) {
+        Ok(bytes) => bytes,
         Err(error) => {
             let message = node_fs_error(&error, "open", path).message;
             return Err(error_type(&format!(
@@ -612,6 +612,7 @@ fn read_file_input(path: &str, format: &str) -> PortResult<Value> {
             )));
         }
     };
+    let text = String::from_utf8_lossy(&bytes);
     match js_json_parse(&text) {
         Ok(value) => Ok(value),
         Err(error) => Err(error_type(&format!(

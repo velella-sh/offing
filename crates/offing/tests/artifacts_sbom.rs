@@ -1,6 +1,7 @@
 mod artifacts_common;
 
 use artifacts_common::{TempDir, assert_schema, fixture_files, repo_fixture};
+use offing::port::check_dependency::check_dependency;
 use offing::port::sbom::input::{
     ScanInputOptions, scan_cyclone_dx, scan_cyclone_dx_file, scan_ebb_with, scan_sbom_input,
     scan_spdx, scan_spdx_file,
@@ -57,6 +58,34 @@ fn cyclonedx_fixture_has_lifecycle_findings_in_pointer_order() {
     assert_eq!(results[2]["status"], "not-affected");
     assert_eq!(results[3]["version"], "v5");
     assert_eq!(results[4]["status"], "version-dependent");
+}
+
+#[test]
+fn real_dependency_checks_cover_every_status_and_match_the_schema() {
+    let cases = [
+        (
+            json!({ "purl": "pkg:npm/request", "version": "2.88.2" }),
+            "affected",
+        ),
+        (
+            json!({ "purl": "pkg:npm/express", "version": "4.0.0" }),
+            "not-affected",
+        ),
+        (
+            json!({ "purl": "pkg:github/actions/checkout" }),
+            "version-dependent",
+        ),
+        (
+            json!({ "purl": "pkg:npm/offing-no-such-package", "version": "1.0.0" }),
+            "no-data",
+        ),
+    ];
+    for (input, expected) in cases {
+        let result = check_dependency(&input).unwrap();
+        assert_eq!(result["schemaVersion"], "offing.check.v1", "{input}");
+        assert_eq!(result["status"], expected, "{input}");
+        assert_schema("check.v1.schema.json", &result);
+    }
 }
 
 #[test]
@@ -173,6 +202,47 @@ fn cyclonedx_deep_nesting_and_file_errors() {
             .1
             .starts_with("Expected a CycloneDX SBOM:")
     );
+}
+
+#[test]
+fn file_scanners_decode_invalid_utf8_like_node_and_keep_bom_and_error_format() {
+    let cyclonedx =
+        repo_fixture("crates/offing/tests/fixtures/artifact-files/cyclonedx-invalid-utf8.json");
+    let results = scan_cyclone_dx_file(&cyclonedx).unwrap();
+    assert_eq!(results.len(), 1);
+    assert_eq!(results[0]["purl"], "pkg:npm/request");
+    assert_eq!(results[0]["version"], "2.88.2");
+    assert_eq!(results[0]["status"], "affected");
+
+    let spdx = repo_fixture("crates/offing/tests/fixtures/artifact-files/spdx-invalid-utf8.json");
+    let results = scan_spdx_file(&spdx).unwrap();
+    assert_eq!(results.len(), 1);
+    assert_eq!(results[0]["purl"], "pkg:npm/request");
+    assert_eq!(results[0]["version"], "2.88.2");
+    assert_eq!(results[0]["status"], "affected");
+
+    for (fixture, prefix) in [
+        ("cyclonedx-bom.json", "Cannot read CycloneDX BOM"),
+        ("cyclonedx-invalid-json.json", "Cannot read CycloneDX BOM"),
+    ] {
+        let path = repo_fixture(&format!(
+            "crates/offing/tests/fixtures/artifact-files/{fixture}"
+        ));
+        let (name, message) = error_name(scan_cyclone_dx_file(&path));
+        assert_eq!(name, "CycloneDxError");
+        assert!(message.starts_with(prefix), "{message}");
+    }
+    for (fixture, prefix) in [
+        ("spdx-bom.json", "Cannot read SPDX document"),
+        ("spdx-invalid-json.json", "Cannot read SPDX document"),
+    ] {
+        let path = repo_fixture(&format!(
+            "crates/offing/tests/fixtures/artifact-files/{fixture}"
+        ));
+        let (name, message) = error_name(scan_spdx_file(&path));
+        assert_eq!(name, "SpdxError");
+        assert!(message.starts_with(prefix), "{message}");
+    }
 }
 
 #[test]

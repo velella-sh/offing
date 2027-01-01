@@ -2,14 +2,19 @@ mod artifacts_common;
 
 use std::cell::RefCell;
 
-use artifacts_common::{TempDir, repo_fixture};
+use artifacts_common::{TempDir, assert_schema, repo_fixture};
 use indexmap::IndexMap;
 use offing::differential::{Outcome, replay};
-use offing::port::check_snippet::snippet_input_problem;
+use offing::port::check_dependency::check_dependency;
+use offing::port::check_snippet::{
+    SnippetInput, SnippetScanMode, check_snippet, snippet_input_problem,
+};
 use offing::port::cli_artifact_scan::{artifact_flag, artifact_scan_problem};
 use offing::port::compat_check::evaluate::evaluate_facts;
 use offing::port::compat_check::support::{VersionFact, nearest, open_repository, versions_of};
-use offing::port::drift::command::{DriftCommandSeams, drift_command_with};
+use offing::port::drift::command::{
+    AlignCollector, DriftCommandSeams, collect_alignments, drift_command_with,
+};
 use offing::port::drift::production_claims::{image_tag, repository_claims, value_at};
 use offing::port::image_scan::index::scan_image;
 use offing::port::image_scan::input::{ImageInput, read_image};
@@ -20,13 +25,18 @@ use offing::port::inventory::command::{redact_resource, render_inventory_text};
 use offing::port::inventory::index::{inventory_importers, parse_export, run_built_in_inventory};
 use offing::port::inventory::types::{InventoryImporter, InventoryReport};
 use offing::port::offing_error::{PortError, PortResult};
-use offing::port::sbom::input::{ScanInputOptions, scan_ebb_with, scan_sbom_input};
+use offing::port::sbom::input::{
+    ScanInputOptions, scan_cyclone_dx_file, scan_ebb_with, scan_sbom_input, scan_spdx_file,
+};
+use offing::port::sbom_scan::scan_sbom_file;
 use offing::port::snippet_runtime::{
     SnippetProjectFile, snippet_runtime_summary, snippet_target_declarations,
 };
 use offing::port::snippet_symbols::snippet_symbol_findings;
-use offing::port::upgrade::direct::{UpgradeSeams, plan_upgrade_with};
-use offing::types::SourceLanguage;
+use offing::port::upgrade::direct::{
+    FileChange, RegularFile, UpgradeDriftCollector, UpgradeSeams, plan_upgrade_with,
+};
+use offing::types::{ScanResult, SourceLanguage};
 use serde::Serialize;
 use serde_json::{Map, Value, json};
 
@@ -104,12 +114,78 @@ fn strings(input: &Value, key: &str) -> Vec<String> {
         .unwrap_or_default()
 }
 
-fn write_files(temp: &TempDir, input: &Value) {
+fn file_contents(contents: &Value) -> Result<Vec<u8>, String> {
+    if let Some(text) = contents.as_str() {
+        return Ok(text.as_bytes().to_vec());
+    }
+    if let Some(fixture) = contents.get("fixturePath").and_then(Value::as_str) {
+        return std::fs::read(repo_fixture(fixture))
+            .map_err(|error| format!("fixture {fixture}: {error}"));
+    }
+    if let Some(bytes) = contents.get("bytes").and_then(Value::as_array) {
+        return bytes
+            .iter()
+            .map(|value| {
+                value
+                    .as_u64()
+                    .filter(|byte| *byte <= 255)
+                    .map(|byte| byte as u8)
+                    .ok_or_else(|| format!("invalid byte {value}"))
+            })
+            .collect();
+    }
+    Err(format!("unsupported file contents {contents}"))
+}
+
+fn write_files(temp: &TempDir, input: &Value) -> Result<(), String> {
     if let Some(files) = input.get("files").and_then(Value::as_object) {
         for (path, contents) in files {
-            let text = contents.as_str().unwrap_or_default();
-            temp.write(path, text);
+            temp.write_bytes(path, &file_contents(contents)?);
         }
+    }
+    Ok(())
+}
+
+fn normalize_root_strings(value: &mut Value, root: &str) {
+    match value {
+        Value::String(text) => {
+            if text.contains(root) {
+                *text = text.replace(root, "<root>");
+            }
+        }
+        Value::Array(items) => {
+            for item in items {
+                normalize_root_strings(item, root);
+            }
+        }
+        Value::Object(map) => {
+            for item in map.values_mut() {
+                normalize_root_strings(item, root);
+            }
+        }
+        _ => {}
+    }
+}
+
+fn normalize_scan_result(value: &mut Value, root: &str) {
+    normalize_root_strings(value, root);
+    let Some(object) = value.as_object_mut() else {
+        return;
+    };
+    if object.contains_key("scannedAt") {
+        object.insert("scannedAt".into(), json!("2026-01-01T00:00:00.000Z"));
+    }
+    let Some(data) = object.get_mut("data").and_then(Value::as_object_mut) else {
+        return;
+    };
+    if data.contains_key("version") {
+        data.insert("version".into(), json!("<data-version>"));
+    }
+    if data.contains_key("ageDays") {
+        data.insert("ageDays".into(), json!(0));
+    }
+    if data.contains_key("stale") {
+        data.insert("stale".into(), json!(false));
     }
 }
 
@@ -247,7 +323,7 @@ fn inventory_importer_value(input: &Value) -> Result<Outcome, String> {
 
 fn inventory_run_value(input: &Value) -> Result<Outcome, String> {
     let temp = TempDir::new("differential-inventory");
-    write_files(&temp, input);
+    write_files(&temp, input)?;
     let files = input
         .get("files")
         .and_then(Value::as_object)
@@ -282,7 +358,7 @@ fn inventory_run_value(input: &Value) -> Result<Outcome, String> {
 
 fn repository_value(input: &Value, kind: &str) -> Result<Outcome, String> {
     let temp = TempDir::new(&format!("differential-{kind}"));
-    write_files(&temp, input);
+    write_files(&temp, input)?;
     let root = temp.text();
     let _ = kind;
     value_outcome(repository_claims(&root))
@@ -290,7 +366,7 @@ fn repository_value(input: &Value, kind: &str) -> Result<Outcome, String> {
 
 fn compat_repository_value(input: &Value, kind: &str) -> Result<Outcome, String> {
     let temp = TempDir::new(&format!("differential-{kind}"));
-    write_files(&temp, input);
+    write_files(&temp, input)?;
     let root = temp.text();
     let repository = match open_repository(&root, None) {
         Ok(repository) => repository,
@@ -357,7 +433,7 @@ fn js_error_outcome(error: offing::port::required::JsError) -> Outcome {
 
 fn upgrade_validation_value(input: &Value) -> Result<Outcome, String> {
     let temp = TempDir::new("differential-upgrade");
-    write_files(&temp, input);
+    write_files(&temp, input)?;
     let name = string(input, "name")?;
     let version = string(input, "version")?;
     let seams = UpgradeSeams::minimal();
@@ -367,10 +443,390 @@ fn upgrade_validation_value(input: &Value) -> Result<Outcome, String> {
     }
 }
 
+fn sbom_file_value(input: &Value) -> Result<Outcome, String> {
+    let temp = TempDir::new("differential-sbom-file");
+    write_files(&temp, input)?;
+    let root = temp.text();
+    let file = string(input, "file")?;
+    match scan_sbom_file(file, Some(&root), false) {
+        Ok(result) => {
+            let mut value = serde_json::to_value(&result).map_err(|error| error.to_string())?;
+            normalize_scan_result(&mut value, &root);
+            value_outcome(value)
+        }
+        Err(mut error) => {
+            error.message = error.message.replace(&root, "<root>");
+            Ok(port_error_outcome(error))
+        }
+    }
+}
+
+fn sbom_scan_file_value(input: &Value) -> Result<Outcome, String> {
+    let temp = TempDir::new("differential-sbom-scan-file");
+    write_files(&temp, input)?;
+    let root = temp.text();
+    let path = temp
+        .path()
+        .join(string(input, "file")?)
+        .to_string_lossy()
+        .into_owned();
+    let result = match string(input, "format")? {
+        "cyclonedx" => scan_cyclone_dx_file(&path),
+        "spdx" => scan_spdx_file(&path),
+        other => return Err(format!("unknown SBOM format {other}")),
+    };
+    match result {
+        Ok(mut results) => {
+            for result in &mut results {
+                if let Some(object) = result.as_object_mut() {
+                    object.remove("data");
+                }
+            }
+            let mut value = Value::Array(results);
+            normalize_root_strings(&mut value, &root);
+            value_outcome(value)
+        }
+        Err(mut error) => {
+            error.message = error.message.replace(&root, "<root>");
+            Ok(port_error_outcome(error))
+        }
+    }
+}
+
+fn snippet_check_value(input: &Value) -> Result<Outcome, String> {
+    let path = string(input, "path")?;
+    let content = string(input, "content")?;
+    let project = match input.get("project") {
+        Some(value) if !value.is_null() => Some(
+            serde_json::from_value::<SnippetProjectFile>(value.clone())
+                .map_err(|error| format!("invalid project: {error}"))?,
+        ),
+        _ => None,
+    };
+    let recorded: ScanResult = serde_json::from_value(
+        input
+            .get("scan")
+            .cloned()
+            .ok_or_else(|| "snippet.check needs recorded scan".to_owned())?,
+    )
+    .map_err(|error| format!("invalid recorded scan: {error}"))?;
+    let scan = |_: &str| Ok(recorded.clone());
+    let snippet = SnippetInput {
+        path: path.to_owned(),
+        content: content.to_owned(),
+        project,
+    };
+    let mode = match string(input, "mode")? {
+        "normal" => SnippetScanMode::Normal(&scan),
+        "override" => SnippetScanMode::Override(&scan),
+        other => return Err(format!("unknown snippet.check mode {other}")),
+    };
+    match check_snippet(&snippet, Some(mode)) {
+        Ok(value) => value_outcome(value),
+        Err(error) => Ok(port_error_outcome(error)),
+    }
+}
+
+fn align_key(pin: &Value) -> String {
+    format!(
+        "{}|{}|{}|{}",
+        pin.get("path").and_then(Value::as_str).unwrap_or_default(),
+        pin.get("line")
+            .and_then(Value::as_f64)
+            .map(|line| line as i64)
+            .unwrap_or(0),
+        pin.get("source")
+            .and_then(Value::as_str)
+            .unwrap_or_default(),
+        pin.get("raw").and_then(Value::as_str).unwrap_or_default()
+    )
+}
+
+fn align_collector(runtime: &str, alignments: &Value) -> AlignCollector {
+    let alignments = alignments.clone();
+    AlignCollector {
+        runtime: runtime.to_owned(),
+        align: Some(Box::new(move |pin, _line, _release| {
+            alignments
+                .get(align_key(pin))
+                .and_then(Value::as_str)
+                .map(str::to_owned)
+        })),
+    }
+}
+
+fn drift_align_value(input: &Value) -> Result<Outcome, String> {
+    let temp = TempDir::new("differential-drift-align");
+    write_files(&temp, input)?;
+    let root = temp.text();
+    let runtime = string(input, "runtime")?;
+    let release = string(input, "release")?;
+    let report = input.get("report").cloned().unwrap_or(Value::Null);
+    let alignments = input
+        .get("alignments")
+        .cloned()
+        .unwrap_or_else(|| json!({}));
+    let analyze = |_: &str, _: Option<&str>| -> PortResult<Value> { Ok(report.clone()) };
+    let production = |_: &str, _: &[String]| -> PortResult<Value> {
+        Err(PortError::plain("adapter: production seam"))
+    };
+    let render = |_: &Value| String::new();
+    let mut stdout = Vec::new();
+    let mut stderr = Vec::new();
+    let args = vec![
+        root.clone(),
+        "--runtime".into(),
+        runtime.to_owned(),
+        "--align".into(),
+        release.to_owned(),
+    ];
+    let seams = DriftCommandSeams {
+        collectors: vec![align_collector(runtime, &alignments)],
+        analyze: &analyze,
+        production_drift: &production,
+        render_production_drift: &render,
+        stdout: &mut stdout,
+        stderr: &mut stderr,
+    };
+    let code = match drift_command_with(&args, seams) {
+        Ok(code) => code,
+        Err(error) => return Ok(port_error_outcome(error)),
+    };
+    let (files, _) = match collect_alignments(
+        &root,
+        &report,
+        release,
+        &[align_collector(runtime, &alignments)],
+    ) {
+        Ok(value) => value,
+        Err(error) => return Ok(port_error_outcome(error)),
+    };
+    let proposed: Map<String, Value> = files
+        .into_iter()
+        .map(|(path, file)| (path, Value::String(file.lines.join("\n"))))
+        .collect();
+    value_outcome(json!({
+        "code": code,
+        "stdout": String::from_utf8_lossy(&stdout),
+        "stderr": String::from_utf8_lossy(&stderr),
+        "files": proposed,
+    }))
+}
+
+fn with_seams_encoder(input: &Value) -> Result<UpgradeSeams, String> {
+    let seams_value = input.get("seams").cloned().unwrap_or_else(|| json!({}));
+    let mut drift = Vec::new();
+    for entry in seams_value
+        .get("drift")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default()
+    {
+        let runtime = entry
+            .get("runtime")
+            .and_then(Value::as_str)
+            .unwrap_or_default()
+            .to_owned();
+        let pins = entry
+            .get("pins")
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default();
+        let alignments = entry.get("alignments").cloned();
+        let align = alignments.map(|alignments| {
+            Box::new(move |pin: &Value, _line: &str, _release: &str| {
+                alignments
+                    .get(align_key(pin))
+                    .and_then(Value::as_str)
+                    .map(str::to_owned)
+            }) as offing::port::upgrade::direct::AlignFn
+        });
+        drift.push(UpgradeDriftCollector {
+            runtime,
+            collect: Box::new(move |_| Ok(pins.clone())),
+            align,
+        });
+    }
+    let runtime_map = seams_value
+        .get("isUpgradeRuntime")
+        .cloned()
+        .unwrap_or(Value::Null);
+    let is_upgrade_runtime = Box::new(move |runtime: &str| {
+        runtime_map
+            .get(runtime)
+            .and_then(Value::as_bool)
+            .unwrap_or(false)
+    });
+    let move_value = seams_value
+        .get("moveRuntimePins")
+        .cloned()
+        .unwrap_or(Value::Null);
+    let changes: Vec<FileChange> = serde_json::from_value(
+        move_value
+            .get("changes")
+            .cloned()
+            .unwrap_or_else(|| json!([])),
+    )
+    .map_err(|error| format!("invalid moveRuntimePins changes: {error}"))?;
+    let refusals: Vec<(Value, String)> = move_value
+        .get("refusals")
+        .and_then(Value::as_array)
+        .map(|items| {
+            items
+                .iter()
+                .filter_map(|item| {
+                    Some((
+                        item.get("pin")?.clone(),
+                        item.get("reason")?.as_str()?.to_owned(),
+                    ))
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    let move_runtime_pins = Box::new(
+        move |_: &str, _: &[Value], _: &str, refuse: &mut dyn FnMut(&Value, &str)| {
+            for (pin, reason) in &refusals {
+                refuse(pin, reason);
+            }
+            Ok(changes.clone())
+        },
+    );
+    let analyze_report = seams_value
+        .get("analyzeDrift")
+        .cloned()
+        .unwrap_or(Value::Null);
+    let analyze_drift = Box::new(move |_: &str, _: &str| {
+        if analyze_report.is_null() {
+            Err(PortError::plain(
+                "deferred: src/drift/index.ts analyzeDrift is not wired yet",
+            ))
+        } else {
+            Ok(analyze_report.clone())
+        }
+    });
+    let regular_map = seams_value
+        .get("regularFile")
+        .cloned()
+        .unwrap_or_else(|| json!({}));
+    let regular_file = Box::new(move |_: &str, name: &str| match regular_map.get(name) {
+        Some(entry) if entry.get("text").and_then(Value::as_str).is_some() => {
+            RegularFile::Text(entry["text"].as_str().unwrap_or_default().to_owned())
+        }
+        Some(entry) if entry.get("reason").and_then(Value::as_str).is_some() => {
+            RegularFile::Reason(entry["reason"].as_str().unwrap_or_default().to_owned())
+        }
+        _ => RegularFile::Reason(format!("{name} is missing or a symlink.")),
+    });
+    let mut overrides: Vec<(Vec<String>, String, String, String)> = Vec::new();
+    for entry in seams_value
+        .get("withOverride")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default()
+    {
+        let section = entry
+            .get("section")
+            .and_then(Value::as_array)
+            .map(|items| {
+                items
+                    .iter()
+                    .filter_map(Value::as_str)
+                    .map(str::to_owned)
+                    .collect()
+            })
+            .unwrap_or_default();
+        let name = entry
+            .get("name")
+            .and_then(Value::as_str)
+            .unwrap_or_default()
+            .to_owned();
+        let version = entry
+            .get("version")
+            .and_then(Value::as_str)
+            .unwrap_or_default()
+            .to_owned();
+        let result = entry
+            .get("result")
+            .and_then(Value::as_str)
+            .unwrap_or_default()
+            .to_owned();
+        overrides.push((section, name, version, result));
+    }
+    let with_override = Box::new(
+        move |manifest: &str, section: &[&str], name: &str, version: &str| {
+            overrides
+                .iter()
+                .find(|(entry_section, entry_name, entry_version, _)| {
+                    entry_name == name
+                        && entry_version == version
+                        && entry_section.len() == section.len()
+                        && entry_section
+                            .iter()
+                            .zip(section)
+                            .all(|(left, right)| left == right)
+                })
+                .map(|(_, _, _, result)| result.clone())
+                .unwrap_or_else(|| manifest.to_owned())
+        },
+    );
+    let lock_name = seams_value
+        .get("lockfileName")
+        .and_then(Value::as_str)
+        .map(str::to_owned);
+    let lockfile_name = Box::new(move |_: &str| lock_name.clone());
+    let run = Box::new(|_: &str, _: &[String], _: &str| {
+        Err("deferred: src/fix/transitive.ts runPackageManager is not wired yet".into())
+    });
+    let published = Box::new(|_: &str, _: &str| false);
+    let keep_variant = Box::new(|_: &str, _: &str, _: &str| {
+        Err(PortError::plain(
+            "deferred: src/fix/dockerfile.ts keepVariant is not wired yet",
+        ))
+    });
+    Ok(UpgradeSeams {
+        drift,
+        is_upgrade_runtime,
+        move_runtime_pins,
+        analyze_drift,
+        regular_file,
+        with_override,
+        lockfile_name,
+        run,
+        published,
+        keep_variant,
+        check_dependency: Box::new(check_dependency),
+    })
+}
+
+fn upgrade_plan_value(input: &Value) -> Result<Outcome, String> {
+    let temp = TempDir::new("differential-upgrade-plan");
+    write_files(&temp, input)?;
+    let root = temp.text();
+    if input.get("git").and_then(Value::as_bool) == Some(true) {
+        let _ = std::process::Command::new("git")
+            .args(["init", "-q"])
+            .current_dir(&root)
+            .status();
+        let _ = std::process::Command::new("git")
+            .args(["add", "-A"])
+            .current_dir(&root)
+            .status();
+    }
+    let name = string(input, "name")?;
+    let version = string(input, "version")?;
+    let seams = with_seams_encoder(input)?;
+    match plan_upgrade_with(&root, name, version, "2026-01-01", &seams) {
+        Ok(plan) => value_outcome(plan),
+        Err(error) => Ok(port_error_outcome(error)),
+    }
+}
+
 fn artifacts_adapter(input: &Value) -> Result<Outcome, String> {
     let op = string(input, "op")?;
     match op {
         "sbom.scan" => sbom_scan(input),
+        "sbom.file" => sbom_file_value(input),
+        "sbom.scanFile" => sbom_scan_file_value(input),
         "image.read" => {
             let (_temp, root) = image_root(input)?;
             let image = read_image(
@@ -479,6 +935,8 @@ fn artifacts_adapter(input: &Value) -> Result<Outcome, String> {
         )),
         "drift.repositoryClaims" => repository_value(input, "claims"),
         "drift.command" => drift_command_value(input),
+        "drift.align" => drift_align_value(input),
+        "snippet.check" => snippet_check_value(input),
         "snippet.inputProblem" => option_outcome(snippet_input_problem(
             string(input, "path")?,
             string(input, "content")?,
@@ -527,6 +985,7 @@ fn artifacts_adapter(input: &Value) -> Result<Outcome, String> {
             }
         }
         "upgrade.validation" => upgrade_validation_value(input),
+        "upgrade.plan" => upgrade_plan_value(input),
         "cli.artifactFlag" => {
             let state = json!({ "args": strings(input, "args") });
             option_outcome(artifact_flag(&state))
@@ -557,6 +1016,30 @@ fn artifacts_adapter(input: &Value) -> Result<Outcome, String> {
 #[test]
 fn replays_the_typescript_artifacts_recording() {
     replay(RECORDING, artifacts_adapter).unwrap();
+}
+
+#[test]
+fn artifacts_recording_outputs_validate_against_published_schemas() {
+    let recording: Value = serde_json::from_str(RECORDING).unwrap();
+    let cases = recording["cases"].as_array().unwrap();
+    let mut snippet_cases = 0;
+    let mut sbom_file_cases = 0;
+    for case in cases {
+        let id = case["id"].as_str().unwrap();
+        if case["expected"]["kind"] != "value" {
+            continue;
+        }
+        let value = &case["expected"]["value"];
+        if id.starts_with("snippet.check.") {
+            assert_schema("check-snippet.v1.schema.json", value);
+            snippet_cases += 1;
+        } else if id.starts_with("sbom.file.") {
+            assert_schema("scan.v1.schema.json", value);
+            sbom_file_cases += 1;
+        }
+    }
+    assert!(snippet_cases > 0);
+    assert!(sbom_file_cases >= 3);
 }
 
 #[test]

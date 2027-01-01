@@ -12488,6 +12488,3466 @@
         "kind": "value",
         "value": "Use offing scan --sbom <file|-> with exactly one SBOM."
       }
+    },
+    {
+      "id": "inventory.run.invalidUtf8",
+      "input": {
+        "op": "inventory.run",
+        "files": {
+          "os-release-invalid-utf8": {
+            "fixturePath": "crates/offing/tests/fixtures/artifact-files/os-release-invalid-utf8"
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "schemaVersion": "offing.inventory.v1",
+          "results": [
+            {
+              "item": {
+                "importer": "os-release",
+                "file": "os-release-invalid-utf8",
+                "pointer": "line:2",
+                "resource": "os-release-invalid-utf8",
+                "purl": "pkg:generic/ubuntu",
+                "version": "20.04"
+              },
+              "check": {
+                "schemaVersion": "offing.check.v1",
+                "purl": "pkg:generic/ubuntu",
+                "version": "20.04",
+                "status": "affected",
+                "findings": [
+                  {
+                    "ruleId": "container.host-ubuntu.eol-22.04-and-older",
+                    "ecosystem": "container",
+                    "event": "end-of-life",
+                    "severity": "high",
+                    "title": "Ubuntu releases before 22.04 LTS are past standard support",
+                    "summary": "These releases reached the end of standard support by 29 May 2025, when Canonical moved Ubuntu 20.04 LTS to Extended Security Maintenance. Each recorded line has its own support end date.",
+                    "replacement": "An Ubuntu release in standard support, such as 24.04 LTS",
+                    "deadline": "2025-05-29",
+                    "affectedVersions": "vers:semver/<22.0.0",
+                    "sources": [
+                      {
+                        "title": "Ubuntu release cycle",
+                        "url": "https://ubuntu.com/about/release-cycle",
+                        "accessedAt": "2026-11-28",
+                        "archiveUrl": "https://web.archive.org/web/20261128210756/https://ubuntu.com/about/release-cycle",
+                        "archivedAt": "2026-11-28"
+                      },
+                      {
+                        "title": "Ubuntu Release Team release archive",
+                        "url": "https://ubuntu.com/project/docs/release-team/list-of-releases/",
+                        "accessedAt": "2026-12-05",
+                        "archiveUrl": "https://web.archive.org/web/20261129134743/https://ubuntu.com/project/docs/release-team/list-of-releases/",
+                        "archivedAt": "2026-11-29"
+                      },
+                      {
+                        "title": "Ubuntu 14.04 basic support ended 25 April 2019",
+                        "url": "https://lists.ubuntu.com/archives/ubuntu-announce/2019-May/000244.html",
+                        "accessedAt": "2026-12-05",
+                        "archiveUrl": "https://web.archive.org/web/20240803141446/https://lists.ubuntu.com/archives/ubuntu-announce/2019-May/000244.html",
+                        "archivedAt": "2024-08-03"
+                      },
+                      {
+                        "title": "Ubuntu 18.04 standard support ended 31 May 2023",
+                        "url": "https://lists.ubuntu.com/archives/ubuntu-security-announce/2023-June/007463.html",
+                        "accessedAt": "2026-12-05",
+                        "archiveUrl": "https://web.archive.org/web/20260621005340/https://lists.ubuntu.com/archives/ubuntu-security-announce/2023-June/007463.html",
+                        "archivedAt": "2026-06-21"
+                      },
+                      {
+                        "title": "Ubuntu 20.04 standard support ended 29 May 2025",
+                        "url": "https://lists.ubuntu.com/archives/ubuntu-announce/2025-May/000312.html",
+                        "accessedAt": "2026-12-05",
+                        "archiveUrl": "https://web.archive.org/web/20260820133610/https://lists.ubuntu.com/archives/ubuntu-announce/2025-May/000312.html",
+                        "archivedAt": "2026-08-20"
+                      }
+                    ],
+                    "migration": {
+                      "constraints": [
+                        "Upgrade one release at a time, or rebuild the host on the target LTS and redeploy the workload.",
+                        "Extended Security Maintenance is a separate paid subscription; do not count it as standard support."
+                      ],
+                      "steps": [
+                        {
+                          "id": "upgrade-host",
+                          "title": "Upgrade the Ubuntu host",
+                          "instructions": "Move the host to a supported Ubuntu LTS, confirm pinned packages and services, then drain and return it to service.",
+                          "targets": "all"
+                        }
+                      ],
+                      "verification": [
+                        {
+                          "command": "lsb_release -a",
+                          "purpose": "Confirm the host reports the target Ubuntu release."
+                        },
+                        {
+                          "command": "apt-get -s upgrade",
+                          "purpose": "Check that package upgrades resolve on the target release."
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "severity": "high",
+                "message": "pkg:generic/ubuntu@20.04: Ubuntu releases before 22.04 LTS are past standard support. These releases reached the end of standard support by 29 May 2025, when Canonical moved Ubuntu 20.04 LTS to Extended Security Maintenance. Each recorded line has its own support end date. Replacement: An Ubuntu release in standard support, such as 24.04 LTS."
+              }
+            }
+          ],
+          "unrecognized": []
+        }
+      }
+    },
+    {
+      "id": "sbom.scanFile.cyclonedx.invalidUtf8",
+      "input": {
+        "op": "sbom.scanFile",
+        "format": "cyclonedx",
+        "file": "bom.json",
+        "files": {
+          "bom.json": {
+            "fixturePath": "crates/offing/tests/fixtures/artifact-files/cyclonedx-invalid-utf8.json"
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "schemaVersion": "offing.check.v1",
+            "purl": "pkg:npm/request",
+            "version": "2.88.2",
+            "status": "affected",
+            "findings": [
+              {
+                "ruleId": "npm.package.request.deprecated",
+                "ecosystem": "npm",
+                "event": "deprecated",
+                "severity": "high",
+                "title": "request is deprecated",
+                "summary": "The package is fully deprecated and no new changes are expected.",
+                "replacement": "Native fetch or a maintained HTTP client",
+                "deadline": "2020-02-11",
+                "affectedVersions": "vers:npm/*",
+                "sources": [
+                  {
+                    "title": "request package deprecation notice",
+                    "url": "https://www.npmjs.com/package/request",
+                    "accessedAt": "2026-12-06",
+                    "archiveUrl": "https://web.archive.org/web/20260325022525/https://www.npmjs.com/package/request",
+                    "archivedAt": "2026-03-25"
+                  }
+                ],
+                "migration": {
+                  "constraints": [
+                    "Preserve request method, headers, authentication, redirects, timeouts, retries, proxy behavior, streaming, and response/error semantics used by each call site."
+                  ],
+                  "steps": [
+                    {
+                      "id": "choose-http-client",
+                      "title": "Choose the target HTTP client",
+                      "instructions": "Select native fetch or one maintained client whose behavior covers the affected request usages.",
+                      "targets": "all"
+                    },
+                    {
+                      "id": "replace-request-calls",
+                      "title": "Rewrite request usages",
+                      "instructions": "Translate callbacks, options, response handling, errors, and streams at every reported import and call.",
+                      "targets": "usages"
+                    },
+                    {
+                      "id": "replace-request-dependency",
+                      "title": "Replace the dependency",
+                      "instructions": "Remove request from package metadata and add the selected maintained client only if native fetch is insufficient.",
+                      "targets": "declaration"
+                    }
+                  ],
+                  "verification": [
+                    {
+                      "command": "npm run test --if-present",
+                      "purpose": "Run HTTP behavior and repository tests when defined."
+                    },
+                    {
+                      "command": "npm run build --if-present",
+                      "purpose": "Verify imports, types, and the build remain valid."
+                    }
+                  ]
+                }
+              }
+            ],
+            "severity": "high",
+            "message": "pkg:npm/request@2.88.2: request is deprecated. The package is fully deprecated and no new changes are expected. Replacement: Native fetch or a maintained HTTP client.",
+            "location": "/components/0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sbom.scanFile.spdx.invalidUtf8",
+      "input": {
+        "op": "sbom.scanFile",
+        "format": "spdx",
+        "file": "bom.json",
+        "files": {
+          "bom.json": {
+            "fixturePath": "crates/offing/tests/fixtures/artifact-files/spdx-invalid-utf8.json"
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "schemaVersion": "offing.check.v1",
+            "purl": "pkg:npm/request",
+            "version": "2.88.2",
+            "status": "affected",
+            "findings": [
+              {
+                "ruleId": "npm.package.request.deprecated",
+                "ecosystem": "npm",
+                "event": "deprecated",
+                "severity": "high",
+                "title": "request is deprecated",
+                "summary": "The package is fully deprecated and no new changes are expected.",
+                "replacement": "Native fetch or a maintained HTTP client",
+                "deadline": "2020-02-11",
+                "affectedVersions": "vers:npm/*",
+                "sources": [
+                  {
+                    "title": "request package deprecation notice",
+                    "url": "https://www.npmjs.com/package/request",
+                    "accessedAt": "2026-12-06",
+                    "archiveUrl": "https://web.archive.org/web/20260325022525/https://www.npmjs.com/package/request",
+                    "archivedAt": "2026-03-25"
+                  }
+                ],
+                "migration": {
+                  "constraints": [
+                    "Preserve request method, headers, authentication, redirects, timeouts, retries, proxy behavior, streaming, and response/error semantics used by each call site."
+                  ],
+                  "steps": [
+                    {
+                      "id": "choose-http-client",
+                      "title": "Choose the target HTTP client",
+                      "instructions": "Select native fetch or one maintained client whose behavior covers the affected request usages.",
+                      "targets": "all"
+                    },
+                    {
+                      "id": "replace-request-calls",
+                      "title": "Rewrite request usages",
+                      "instructions": "Translate callbacks, options, response handling, errors, and streams at every reported import and call.",
+                      "targets": "usages"
+                    },
+                    {
+                      "id": "replace-request-dependency",
+                      "title": "Replace the dependency",
+                      "instructions": "Remove request from package metadata and add the selected maintained client only if native fetch is insufficient.",
+                      "targets": "declaration"
+                    }
+                  ],
+                  "verification": [
+                    {
+                      "command": "npm run test --if-present",
+                      "purpose": "Run HTTP behavior and repository tests when defined."
+                    },
+                    {
+                      "command": "npm run build --if-present",
+                      "purpose": "Verify imports, types, and the build remain valid."
+                    }
+                  ]
+                }
+              }
+            ],
+            "severity": "high",
+            "message": "pkg:npm/request@2.88.2: request is deprecated. The package is fully deprecated and no new changes are expected. Replacement: Native fetch or a maintained HTTP client.",
+            "location": "/packages/0/externalRefs/0",
+            "spdxId": "SPDXRef-request"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sbom.scanFile.cyclonedx.bom",
+      "input": {
+        "op": "sbom.scanFile",
+        "format": "cyclonedx",
+        "file": "bom.json",
+        "files": {
+          "bom.json": {
+            "fixturePath": "crates/offing/tests/fixtures/artifact-files/cyclonedx-bom.json"
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "CycloneDxError",
+        "message": "Cannot read CycloneDX BOM <root>/bom.json: Unexpected token '﻿', \"﻿{\"bomForm\"... is not valid JSON",
+        "code": "invalid-sbom"
+      }
+    },
+    {
+      "id": "sbom.scanFile.spdx.bom",
+      "input": {
+        "op": "sbom.scanFile",
+        "format": "spdx",
+        "file": "bom.json",
+        "files": {
+          "bom.json": {
+            "fixturePath": "crates/offing/tests/fixtures/artifact-files/spdx-bom.json"
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "SpdxError",
+        "message": "Cannot read SPDX document <root>/bom.json: Unexpected token '﻿', \"﻿{\"spdxVer\"... is not valid JSON",
+        "code": "invalid-sbom"
+      }
+    },
+    {
+      "id": "sbom.scanFile.cyclonedx.invalidJson",
+      "input": {
+        "op": "sbom.scanFile",
+        "format": "cyclonedx",
+        "file": "bom.json",
+        "files": {
+          "bom.json": {
+            "fixturePath": "crates/offing/tests/fixtures/artifact-files/cyclonedx-invalid-json.json"
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "CycloneDxError",
+        "message": "Cannot read CycloneDX BOM <root>/bom.json: Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+        "code": "invalid-sbom"
+      }
+    },
+    {
+      "id": "sbom.scanFile.spdx.invalidJson",
+      "input": {
+        "op": "sbom.scanFile",
+        "format": "spdx",
+        "file": "bom.json",
+        "files": {
+          "bom.json": {
+            "fixturePath": "crates/offing/tests/fixtures/artifact-files/spdx-invalid-json.json"
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "SpdxError",
+        "message": "Cannot read SPDX document <root>/bom.json: Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+        "code": "invalid-sbom"
+      }
+    },
+    {
+      "id": "sbom.scanFile.cyclonedx.missing",
+      "input": {
+        "op": "sbom.scanFile",
+        "format": "cyclonedx",
+        "file": "missing.json",
+        "files": {}
+      },
+      "expected": {
+        "kind": "error",
+        "name": "CycloneDxError",
+        "message": "Cannot read CycloneDX BOM <root>/missing.json: ENOENT: no such file or directory, open '<root>/missing.json'",
+        "code": "invalid-sbom"
+      }
+    },
+    {
+      "id": "sbom.scanFile.spdx.missing",
+      "input": {
+        "op": "sbom.scanFile",
+        "format": "spdx",
+        "file": "missing.json",
+        "files": {}
+      },
+      "expected": {
+        "kind": "error",
+        "name": "SpdxError",
+        "message": "Cannot read SPDX document <root>/missing.json: ENOENT: no such file or directory, open '<root>/missing.json'",
+        "code": "invalid-sbom"
+      }
+    },
+    {
+      "id": "sbom.file.cyclonedx",
+      "input": {
+        "op": "sbom.file",
+        "file": "cyclonedx.json",
+        "files": {
+          "cyclonedx.json": {
+            "fixturePath": "tests/fixtures/cyclonedx/input.json"
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "schemaVersion": "offing.scan.v1",
+          "root": "<root>",
+          "scannedAt": "2026-01-01T00:00:00.000Z",
+          "findings": [
+            {
+              "id": "npm.package.request.deprecated:cyclonedx.json#/components/0",
+              "ruleId": "npm.package.request.deprecated",
+              "title": "request is deprecated",
+              "summary": "The package is fully deprecated and no new changes are expected.",
+              "severity": "high",
+              "sources": [
+                {
+                  "title": "request package deprecation notice",
+                  "url": "https://www.npmjs.com/package/request",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://web.archive.org/web/20260325022525/https://www.npmjs.com/package/request",
+                  "archivedAt": "2026-03-25"
+                }
+              ],
+              "detector": "sbom",
+              "confidence": "exact",
+              "location": {
+                "path": "cyclonedx.json",
+                "jsonPointer": "/components/0"
+              },
+              "deadline": "2020-02-11",
+              "replacement": "Native fetch or a maintained HTTP client",
+              "migration": {
+                "constraints": [
+                  "Preserve request method, headers, authentication, redirects, timeouts, retries, proxy behavior, streaming, and response/error semantics used by each call site."
+                ],
+                "steps": [
+                  {
+                    "id": "choose-http-client",
+                    "title": "Choose the target HTTP client",
+                    "instructions": "Select native fetch or one maintained client whose behavior covers the affected request usages.",
+                    "targets": "all"
+                  },
+                  {
+                    "id": "replace-request-calls",
+                    "title": "Rewrite request usages",
+                    "instructions": "Translate callbacks, options, response handling, errors, and streams at every reported import and call.",
+                    "targets": "usages"
+                  },
+                  {
+                    "id": "replace-request-dependency",
+                    "title": "Replace the dependency",
+                    "instructions": "Remove request from package metadata and add the selected maintained client only if native fetch is insufficient.",
+                    "targets": "declaration"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "npm run test --if-present",
+                    "purpose": "Run HTTP behavior and repository tests when defined."
+                  },
+                  {
+                    "command": "npm run build --if-present",
+                    "purpose": "Verify imports, types, and the build remain valid."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "npm.package.request.deprecated:cyclonedx.json#/metadata/component",
+              "ruleId": "npm.package.request.deprecated",
+              "title": "request is deprecated",
+              "summary": "The package is fully deprecated and no new changes are expected.",
+              "severity": "high",
+              "sources": [
+                {
+                  "title": "request package deprecation notice",
+                  "url": "https://www.npmjs.com/package/request",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://web.archive.org/web/20260325022525/https://www.npmjs.com/package/request",
+                  "archivedAt": "2026-03-25"
+                }
+              ],
+              "detector": "sbom",
+              "confidence": "exact",
+              "location": {
+                "path": "cyclonedx.json",
+                "jsonPointer": "/metadata/component"
+              },
+              "deadline": "2020-02-11",
+              "replacement": "Native fetch or a maintained HTTP client",
+              "migration": {
+                "constraints": [
+                  "Preserve request method, headers, authentication, redirects, timeouts, retries, proxy behavior, streaming, and response/error semantics used by each call site."
+                ],
+                "steps": [
+                  {
+                    "id": "choose-http-client",
+                    "title": "Choose the target HTTP client",
+                    "instructions": "Select native fetch or one maintained client whose behavior covers the affected request usages.",
+                    "targets": "all"
+                  },
+                  {
+                    "id": "replace-request-calls",
+                    "title": "Rewrite request usages",
+                    "instructions": "Translate callbacks, options, response handling, errors, and streams at every reported import and call.",
+                    "targets": "usages"
+                  },
+                  {
+                    "id": "replace-request-dependency",
+                    "title": "Replace the dependency",
+                    "instructions": "Remove request from package metadata and add the selected maintained client only if native fetch is insufficient.",
+                    "targets": "declaration"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "npm run test --if-present",
+                    "purpose": "Run HTTP behavior and repository tests when defined."
+                  },
+                  {
+                    "command": "npm run build --if-present",
+                    "purpose": "Verify imports, types, and the build remain valid."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "python.package.django-nose.maintenance-only:cyclonedx.json#/components/1/components/0",
+              "ruleId": "python.package.django-nose.maintenance-only",
+              "title": "django-nose is maintenance-only",
+              "summary": "The package states that it is in maintenance mode and recommends pytest or Django unittest for new projects.",
+              "severity": "high",
+              "sources": [
+                {
+                  "title": "django-nose project notice",
+                  "url": "https://pypi.org/project/django-nose/",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://web.archive.org/web/20260317091353/https://pypi.org/project/django-nose/",
+                  "archivedAt": "2026-03-17"
+                }
+              ],
+              "detector": "sbom",
+              "confidence": "exact",
+              "location": {
+                "path": "cyclonedx.json",
+                "jsonPointer": "/components/1/components/0"
+              },
+              "replacement": "pytest-django or Django unittest",
+              "migration": {
+                "constraints": [
+                  "Preserve Django settings selection, database setup, fixture loading, test labels, and any django-nose plugin behavior."
+                ],
+                "steps": [
+                  {
+                    "id": "choose-django-runner",
+                    "title": "Choose the Django test runner",
+                    "instructions": "Select pytest-django or Django's built-in test runner and document the chosen invocation.",
+                    "targets": "all"
+                  },
+                  {
+                    "id": "migrate-django-nose-configuration",
+                    "title": "Migrate runner configuration",
+                    "instructions": "Replace TEST_RUNNER, imports, plugins, and django-nose-specific options at every reported usage.",
+                    "targets": "usages"
+                  },
+                  {
+                    "id": "replace-django-nose-dependency",
+                    "title": "Replace the dependency",
+                    "instructions": "Remove django-nose and add only the target runner and plugins required by the suite.",
+                    "targets": "declaration"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "python manage.py test",
+                    "purpose": "Run Django's configured test suite."
+                  },
+                  {
+                    "command": "python -m pytest",
+                    "purpose": "Run the suite through pytest-django when selected."
+                  },
+                  {
+                    "command": "python -m pip check",
+                    "purpose": "Check installed dependency compatibility."
+                  }
+                ]
+              }
+            }
+          ],
+          "diagnostics": [
+            "Skipped \"group\" at /components/1: missing PURL."
+          ],
+          "data": {
+            "source": "bundled",
+            "version": "<data-version>",
+            "createdAt": null,
+            "reviewedThrough": "2026-12-30",
+            "ageDays": 0,
+            "stale": false
+          },
+          "unclassified": {
+            "count": 1,
+            "references": [
+              {
+                "detector": "sbom",
+                "component": "group",
+                "reference": "/components/1",
+                "reason": "Missing PURL",
+                "location": {
+                  "path": "cyclonedx.json",
+                  "jsonPointer": "/components/1"
+                }
+              }
+            ]
+          },
+          "coverage": {
+            "ecosystems": [],
+            "filesRead": [
+              "cyclonedx.json"
+            ],
+            "unsupportedFiles": []
+          }
+        }
+      }
+    },
+    {
+      "id": "sbom.file.spdx",
+      "input": {
+        "op": "sbom.file",
+        "file": "spdx.json",
+        "files": {
+          "spdx.json": {
+            "fixturePath": "tests/fixtures/spdx/input.json"
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "schemaVersion": "offing.scan.v1",
+          "root": "<root>",
+          "scannedAt": "2026-01-01T00:00:00.000Z",
+          "findings": [
+            {
+              "id": "npm.package.request.deprecated:spdx.json#/packages/0",
+              "ruleId": "npm.package.request.deprecated",
+              "title": "request is deprecated",
+              "summary": "The package is fully deprecated and no new changes are expected.",
+              "severity": "high",
+              "sources": [
+                {
+                  "title": "request package deprecation notice",
+                  "url": "https://www.npmjs.com/package/request",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://web.archive.org/web/20260325022525/https://www.npmjs.com/package/request",
+                  "archivedAt": "2026-03-25"
+                }
+              ],
+              "detector": "sbom",
+              "confidence": "exact",
+              "location": {
+                "path": "spdx.json",
+                "jsonPointer": "/packages/0"
+              },
+              "deadline": "2020-02-11",
+              "replacement": "Native fetch or a maintained HTTP client",
+              "migration": {
+                "constraints": [
+                  "Preserve request method, headers, authentication, redirects, timeouts, retries, proxy behavior, streaming, and response/error semantics used by each call site."
+                ],
+                "steps": [
+                  {
+                    "id": "choose-http-client",
+                    "title": "Choose the target HTTP client",
+                    "instructions": "Select native fetch or one maintained client whose behavior covers the affected request usages.",
+                    "targets": "all"
+                  },
+                  {
+                    "id": "replace-request-calls",
+                    "title": "Rewrite request usages",
+                    "instructions": "Translate callbacks, options, response handling, errors, and streams at every reported import and call.",
+                    "targets": "usages"
+                  },
+                  {
+                    "id": "replace-request-dependency",
+                    "title": "Replace the dependency",
+                    "instructions": "Remove request from package metadata and add the selected maintained client only if native fetch is insufficient.",
+                    "targets": "declaration"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "npm run test --if-present",
+                    "purpose": "Run HTTP behavior and repository tests when defined."
+                  },
+                  {
+                    "command": "npm run build --if-present",
+                    "purpose": "Verify imports, types, and the build remain valid."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "python.package.django-nose.maintenance-only:spdx.json#/packages/1",
+              "ruleId": "python.package.django-nose.maintenance-only",
+              "title": "django-nose is maintenance-only",
+              "summary": "The package states that it is in maintenance mode and recommends pytest or Django unittest for new projects.",
+              "severity": "high",
+              "sources": [
+                {
+                  "title": "django-nose project notice",
+                  "url": "https://pypi.org/project/django-nose/",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://web.archive.org/web/20260317091353/https://pypi.org/project/django-nose/",
+                  "archivedAt": "2026-03-17"
+                }
+              ],
+              "detector": "sbom",
+              "confidence": "exact",
+              "location": {
+                "path": "spdx.json",
+                "jsonPointer": "/packages/1"
+              },
+              "replacement": "pytest-django or Django unittest",
+              "migration": {
+                "constraints": [
+                  "Preserve Django settings selection, database setup, fixture loading, test labels, and any django-nose plugin behavior."
+                ],
+                "steps": [
+                  {
+                    "id": "choose-django-runner",
+                    "title": "Choose the Django test runner",
+                    "instructions": "Select pytest-django or Django's built-in test runner and document the chosen invocation.",
+                    "targets": "all"
+                  },
+                  {
+                    "id": "migrate-django-nose-configuration",
+                    "title": "Migrate runner configuration",
+                    "instructions": "Replace TEST_RUNNER, imports, plugins, and django-nose-specific options at every reported usage.",
+                    "targets": "usages"
+                  },
+                  {
+                    "id": "replace-django-nose-dependency",
+                    "title": "Replace the dependency",
+                    "instructions": "Remove django-nose and add only the target runner and plugins required by the suite.",
+                    "targets": "declaration"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "python manage.py test",
+                    "purpose": "Run Django's configured test suite."
+                  },
+                  {
+                    "command": "python -m pytest",
+                    "purpose": "Run the suite through pytest-django when selected."
+                  },
+                  {
+                    "command": "python -m pip check",
+                    "purpose": "Check installed dependency compatibility."
+                  }
+                ]
+              }
+            }
+          ],
+          "diagnostics": [
+            "Skipped \"infra\" at /packages/6: missing PURL."
+          ],
+          "data": {
+            "source": "bundled",
+            "version": "<data-version>",
+            "createdAt": null,
+            "reviewedThrough": "2026-12-30",
+            "ageDays": 0,
+            "stale": false
+          },
+          "unclassified": {
+            "count": 1,
+            "references": [
+              {
+                "detector": "sbom",
+                "component": "infra",
+                "reference": "/packages/6",
+                "reason": "Missing PURL",
+                "location": {
+                  "path": "spdx.json",
+                  "jsonPointer": "/packages/6"
+                }
+              }
+            ]
+          },
+          "coverage": {
+            "ecosystems": [],
+            "filesRead": [
+              "spdx.json"
+            ],
+            "unsupportedFiles": []
+          }
+        }
+      }
+    },
+    {
+      "id": "sbom.file.syft",
+      "input": {
+        "op": "sbom.file",
+        "file": "syft.json",
+        "files": {
+          "syft.json": {
+            "fixturePath": "crates/offing/tests/fixtures/artifact-files/syft.json"
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "schemaVersion": "offing.scan.v1",
+          "root": "<root>",
+          "scannedAt": "2026-01-01T00:00:00.000Z",
+          "findings": [
+            {
+              "id": "github-actions.checkout.node20:syft.json#/artifacts/1",
+              "ruleId": "github-actions.checkout.node20",
+              "title": "Unsupported actions/checkout Node.js 20 runtime",
+              "summary": "Releases 4.0.0 to 4.4.0 of actions/checkout run on Node.js 20. GitHub removed Node.js 20 from Actions runners on 2026-09-23.",
+              "severity": "high",
+              "sources": [
+                {
+                  "title": "Node 20 is no longer available in GitHub Actions",
+                  "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+                  "accessedAt": "2026-12-29",
+                  "archiveUrl": "https://web.archive.org/web/20261018192655/https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+                  "archivedAt": "2026-10-18"
+                },
+                {
+                  "title": "actions/checkout runtime guidance",
+                  "url": "https://github.com/actions/checkout#checkout-v5",
+                  "accessedAt": "2026-12-29",
+                  "archiveUrl": "https://web.archive.org/web/20261018163427/https://github.com/actions/checkout",
+                  "archivedAt": "2026-10-18"
+                },
+                {
+                  "title": "actions/checkout v5.0.0 action manifest",
+                  "url": "https://raw.githubusercontent.com/actions/checkout/v5.0.0/action.yml",
+                  "accessedAt": "2026-12-29",
+                  "archiveUrl": "https://raw.githubusercontent.com/actions/checkout/08c6903cd8c0fde910a37f88322edcfb5dd907a8/action.yml",
+                  "archivedAt": "2025-08-11"
+                },
+                {
+                  "title": "actions/checkout v4.0.0 action manifest",
+                  "url": "https://raw.githubusercontent.com/actions/checkout/v4.0.0/action.yml",
+                  "accessedAt": "2026-12-29",
+                  "archiveUrl": "https://raw.githubusercontent.com/actions/checkout/1e31de5234b9f8995739874a8ce0492dc87873e2/action.yml",
+                  "archivedAt": "2023-10-17"
+                },
+                {
+                  "title": "actions/checkout v4 action manifest",
+                  "url": "https://raw.githubusercontent.com/actions/checkout/v4/action.yml",
+                  "accessedAt": "2026-12-29",
+                  "archiveUrl": "https://raw.githubusercontent.com/actions/checkout/11d5960a326750d5838078e36cf38b85af677262/action.yml",
+                  "archivedAt": "2026-07-16"
+                }
+              ],
+              "detector": "sbom",
+              "confidence": "exact",
+              "location": {
+                "path": "syft.json",
+                "jsonPointer": "/artifacts/1"
+              },
+              "deadline": "2026-09-23",
+              "replacement": "actions/checkout@v5 or later",
+              "migration": {
+                "constraints": [
+                  "Preserve checkout depth, credentials, submodule, and sparse-checkout behavior configured through action inputs."
+                ],
+                "steps": [
+                  {
+                    "id": "upgrade-action-ref",
+                    "title": "Upgrade the checkout action",
+                    "instructions": "Change the uses reference to actions/checkout@v5 or a later supported major.",
+                    "targets": "declaration"
+                  },
+                  {
+                    "id": "review-action-inputs",
+                    "title": "Review checkout inputs",
+                    "instructions": "Compare configured inputs with the target release and update renamed or changed options.",
+                    "targets": "declaration"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "git diff --check",
+                    "purpose": "Validate the edited workflow diff."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "npm.package.request.deprecated:syft.json#/artifacts/0",
+              "ruleId": "npm.package.request.deprecated",
+              "title": "request is deprecated",
+              "summary": "The package is fully deprecated and no new changes are expected.",
+              "severity": "high",
+              "sources": [
+                {
+                  "title": "request package deprecation notice",
+                  "url": "https://www.npmjs.com/package/request",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://web.archive.org/web/20260325022525/https://www.npmjs.com/package/request",
+                  "archivedAt": "2026-03-25"
+                }
+              ],
+              "detector": "sbom",
+              "confidence": "exact",
+              "location": {
+                "path": "syft.json",
+                "jsonPointer": "/artifacts/0"
+              },
+              "deadline": "2020-02-11",
+              "replacement": "Native fetch or a maintained HTTP client",
+              "migration": {
+                "constraints": [
+                  "Preserve request method, headers, authentication, redirects, timeouts, retries, proxy behavior, streaming, and response/error semantics used by each call site."
+                ],
+                "steps": [
+                  {
+                    "id": "choose-http-client",
+                    "title": "Choose the target HTTP client",
+                    "instructions": "Select native fetch or one maintained client whose behavior covers the affected request usages.",
+                    "targets": "all"
+                  },
+                  {
+                    "id": "replace-request-calls",
+                    "title": "Rewrite request usages",
+                    "instructions": "Translate callbacks, options, response handling, errors, and streams at every reported import and call.",
+                    "targets": "usages"
+                  },
+                  {
+                    "id": "replace-request-dependency",
+                    "title": "Replace the dependency",
+                    "instructions": "Remove request from package metadata and add the selected maintained client only if native fetch is insufficient.",
+                    "targets": "declaration"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "npm run test --if-present",
+                    "purpose": "Run HTTP behavior and repository tests when defined."
+                  },
+                  {
+                    "command": "npm run build --if-present",
+                    "purpose": "Verify imports, types, and the build remain valid."
+                  }
+                ]
+              }
+            }
+          ],
+          "diagnostics": [
+            "Skipped \"unknown local component\" at /artifacts/2: missing PURL.",
+            "Skipped \"another component\" at /artifacts/3: missing PURL."
+          ],
+          "data": {
+            "source": "bundled",
+            "version": "<data-version>",
+            "createdAt": null,
+            "reviewedThrough": "2026-12-30",
+            "ageDays": 0,
+            "stale": false
+          },
+          "unclassified": {
+            "count": 2,
+            "references": [
+              {
+                "detector": "sbom",
+                "component": "unknown local component",
+                "reference": "/artifacts/2",
+                "reason": "Missing PURL",
+                "location": {
+                  "path": "syft.json",
+                  "jsonPointer": "/artifacts/2"
+                }
+              },
+              {
+                "detector": "sbom",
+                "component": "another component",
+                "reference": "/artifacts/3",
+                "reason": "Missing PURL",
+                "location": {
+                  "path": "syft.json",
+                  "jsonPointer": "/artifacts/3"
+                }
+              }
+            ]
+          },
+          "coverage": {
+            "ecosystems": [],
+            "filesRead": [
+              "syft.json"
+            ],
+            "unsupportedFiles": []
+          }
+        }
+      }
+    },
+    {
+      "id": "snippet.check.normal.dockerfile",
+      "input": {
+        "op": "snippet.check",
+        "mode": "normal",
+        "path": "Dockerfile",
+        "content": "FROM node:16\nRUN make test\n",
+        "scan": {
+          "schemaVersion": "offing.scan.v1",
+          "root": "<root>",
+          "scannedAt": "2026-01-01T00:00:00.000Z",
+          "findings": [
+            {
+              "id": "container.node.eol-21-and-older:Dockerfile:1",
+              "ruleId": "container.node.eol-21-and-older",
+              "title": "Node.js image release lines 21 and older are end-of-life",
+              "summary": "Dockerfile uses node:16. These Node.js release lines no longer receive security or bug fixes, so images tagged with them are built on an unsupported runtime.",
+              "severity": "high",
+              "location": {
+                "path": "Dockerfile",
+                "line": 1
+              },
+              "replacement": "A node image on a supported release line, such as node:22",
+              "deadline": "2026-04-30",
+              "migration": {
+                "constraints": [
+                  "Keep the Dockerfile base image, Compose image, CI service containers, and the engines field in package.json on one supported Node.js release line.",
+                  "Confirm native modules and production dependencies support the target Node.js major."
+                ],
+                "steps": [
+                  {
+                    "id": "update-image-declaration",
+                    "title": "Update the base image",
+                    "instructions": "Change the reported FROM line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.",
+                    "targets": "declaration"
+                  },
+                  {
+                    "id": "align-image-surfaces",
+                    "title": "Align other image references",
+                    "instructions": "Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.",
+                    "targets": "all"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "docker build .",
+                    "purpose": "Build the image on the new base."
+                  },
+                  {
+                    "command": "docker run --rm IMAGE node --version",
+                    "purpose": "Confirm the container runs the intended Node.js version."
+                  }
+                ]
+              },
+              "sources": [
+                {
+                  "title": "Node.js end-of-life releases",
+                  "url": "https://nodejs.org/en/about/eol",
+                  "accessedAt": "2026-12-03",
+                  "archiveUrl": "https://web.archive.org/web/20261203111338/https://nodejs.org/en/about/eol",
+                  "archivedAt": "2026-12-03"
+                },
+                {
+                  "title": "Node.js Release Working Group schedule",
+                  "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+                  "accessedAt": "2026-12-03",
+                  "archiveUrl": "https://web.archive.org/web/20261103211635/https://github.com/nodejs/Release/blob/main/schedule.json",
+                  "archivedAt": "2026-11-03"
+                },
+                {
+                  "title": "Docker Official Image tags for node",
+                  "url": "https://github.com/docker-library/official-images/blob/master/library/node",
+                  "accessedAt": "2026-12-03",
+                  "archiveUrl": "https://web.archive.org/web/20261129170207/https://github.com/docker-library/official-images/blob/master/library/node",
+                  "archivedAt": "2026-11-29"
+                }
+              ],
+              "detector": "container",
+              "confidence": "exact"
+            }
+          ],
+          "unclassified": {
+            "count": 0,
+            "references": []
+          },
+          "diagnostics": [],
+          "data": {
+            "source": "bundled",
+            "version": "<data-version>",
+            "createdAt": null,
+            "reviewedThrough": "2026-12-30",
+            "ageDays": 0,
+            "stale": false
+          },
+          "coverage": {
+            "ecosystems": [
+              "container"
+            ],
+            "filesRead": [
+              "Dockerfile"
+            ],
+            "unsupportedFiles": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "schemaVersion": "offing.check-snippet.v1",
+          "path": "Dockerfile",
+          "findings": [
+            {
+              "id": "container.node.eol-21-and-older:Dockerfile:1",
+              "ruleId": "container.node.eol-21-and-older",
+              "title": "Node.js image release lines 21 and older are end-of-life",
+              "summary": "Dockerfile uses node:16. These Node.js release lines no longer receive security or bug fixes, so images tagged with them are built on an unsupported runtime.",
+              "severity": "high",
+              "location": {
+                "path": "Dockerfile",
+                "line": 1
+              },
+              "replacement": "A node image on a supported release line, such as node:22",
+              "deadline": "2026-04-30",
+              "migration": {
+                "constraints": [
+                  "Keep the Dockerfile base image, Compose image, CI service containers, and the engines field in package.json on one supported Node.js release line.",
+                  "Confirm native modules and production dependencies support the target Node.js major."
+                ],
+                "steps": [
+                  {
+                    "id": "update-image-declaration",
+                    "title": "Update the base image",
+                    "instructions": "Change the reported FROM line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.",
+                    "targets": "declaration"
+                  },
+                  {
+                    "id": "align-image-surfaces",
+                    "title": "Align other image references",
+                    "instructions": "Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.",
+                    "targets": "all"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "docker build .",
+                    "purpose": "Build the image on the new base."
+                  },
+                  {
+                    "command": "docker run --rm IMAGE node --version",
+                    "purpose": "Confirm the container runs the intended Node.js version."
+                  }
+                ]
+              },
+              "sources": [
+                {
+                  "title": "Node.js end-of-life releases",
+                  "url": "https://nodejs.org/en/about/eol",
+                  "accessedAt": "2026-12-03",
+                  "archiveUrl": "https://web.archive.org/web/20261203111338/https://nodejs.org/en/about/eol",
+                  "archivedAt": "2026-12-03"
+                },
+                {
+                  "title": "Node.js Release Working Group schedule",
+                  "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+                  "accessedAt": "2026-12-03",
+                  "archiveUrl": "https://web.archive.org/web/20261103211635/https://github.com/nodejs/Release/blob/main/schedule.json",
+                  "archivedAt": "2026-11-03"
+                },
+                {
+                  "title": "Docker Official Image tags for node",
+                  "url": "https://github.com/docker-library/official-images/blob/master/library/node",
+                  "accessedAt": "2026-12-03",
+                  "archiveUrl": "https://web.archive.org/web/20261129170207/https://github.com/docker-library/official-images/blob/master/library/node",
+                  "archivedAt": "2026-11-29"
+                }
+              ],
+              "detector": "container",
+              "confidence": "exact",
+              "code": "FROM node:16",
+              "source": {
+                "title": "Node.js end-of-life releases",
+                "url": "https://nodejs.org/en/about/eol",
+                "accessedAt": "2026-12-03",
+                "archiveUrl": "https://web.archive.org/web/20261203111338/https://nodejs.org/en/about/eol",
+                "archivedAt": "2026-12-03"
+              },
+              "suggestedVersion": "26"
+            }
+          ],
+          "message": "1 lifecycle finding in this snippet."
+        }
+      }
+    },
+    {
+      "id": "snippet.check.normal.workflow",
+      "input": {
+        "op": "snippet.check",
+        "mode": "normal",
+        "path": ".github/workflows/ci.yml",
+        "content": "jobs:\n  test:\n    steps:\n      - uses: actions/checkout@v2\n",
+        "scan": {
+          "schemaVersion": "offing.scan.v1",
+          "root": "<root>",
+          "scannedAt": "2026-01-01T00:00:00.000Z",
+          "findings": [
+            {
+              "id": "github-actions.checkout.node12:.github/workflows/ci.yml:4",
+              "ruleId": "github-actions.checkout.node12",
+              "title": "Unsupported actions/checkout Node.js 12 runtime",
+              "summary": "actions/checkout@v2: Releases 2.0.0 to 2.8.0 of actions/checkout run on Node.js 12. GitHub removed Node.js 12 from Actions runners on 2023-08-14.",
+              "severity": "high",
+              "location": {
+                "path": ".github/workflows/ci.yml",
+                "line": 4
+              },
+              "replacement": "actions/checkout@v5 or later",
+              "deadline": "2023-08-14",
+              "sources": [
+                {
+                  "title": "Removal of Node12 from the Actions runner",
+                  "url": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+                  "accessedAt": "2026-12-29",
+                  "archiveUrl": "https://web.archive.org/web/20250726114846/https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+                  "archivedAt": "2025-07-26"
+                },
+                {
+                  "title": "actions/checkout v2.0.0 action manifest",
+                  "url": "https://raw.githubusercontent.com/actions/checkout/v2.0.0/action.yml",
+                  "accessedAt": "2026-12-29",
+                  "archiveUrl": "https://raw.githubusercontent.com/actions/checkout/722adc63f1aa60a57ec37892e133b1d319cae598/action.yml",
+                  "archivedAt": "2019-12-13"
+                },
+                {
+                  "title": "actions/checkout v3.0.0 action manifest",
+                  "url": "https://raw.githubusercontent.com/actions/checkout/v3.0.0/action.yml",
+                  "accessedAt": "2026-12-29",
+                  "archiveUrl": "https://raw.githubusercontent.com/actions/checkout/a12a3943b4bdde767164f792f33f40b04645d846/action.yml",
+                  "archivedAt": "2022-03-01"
+                },
+                {
+                  "title": "actions/checkout v5.0.0 action manifest",
+                  "url": "https://raw.githubusercontent.com/actions/checkout/v5.0.0/action.yml",
+                  "accessedAt": "2026-12-29",
+                  "archiveUrl": "https://raw.githubusercontent.com/actions/checkout/08c6903cd8c0fde910a37f88322edcfb5dd907a8/action.yml",
+                  "archivedAt": "2025-08-11"
+                },
+                {
+                  "title": "actions/checkout v2 action manifest",
+                  "url": "https://raw.githubusercontent.com/actions/checkout/v2/action.yml",
+                  "accessedAt": "2026-12-29",
+                  "archiveUrl": "https://raw.githubusercontent.com/actions/checkout/0717577d45739eb3c851188b29f50ed6c0b2194e/action.yml",
+                  "archivedAt": "2026-07-16"
+                }
+              ],
+              "detector": "github-actions",
+              "confidence": "exact"
+            }
+          ],
+          "unclassified": {
+            "count": 0,
+            "references": []
+          },
+          "diagnostics": [],
+          "data": {
+            "source": "bundled",
+            "version": "<data-version>",
+            "createdAt": null,
+            "reviewedThrough": "2026-12-30",
+            "ageDays": 0,
+            "stale": false
+          },
+          "coverage": {
+            "ecosystems": [
+              "github-actions"
+            ],
+            "filesRead": [
+              ".github/workflows/ci.yml"
+            ],
+            "unsupportedFiles": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "schemaVersion": "offing.check-snippet.v1",
+          "path": ".github/workflows/ci.yml",
+          "findings": [
+            {
+              "id": "github-actions.checkout.node12:.github/workflows/ci.yml:4",
+              "ruleId": "github-actions.checkout.node12",
+              "title": "Unsupported actions/checkout Node.js 12 runtime",
+              "summary": "actions/checkout@v2: Releases 2.0.0 to 2.8.0 of actions/checkout run on Node.js 12. GitHub removed Node.js 12 from Actions runners on 2023-08-14.",
+              "severity": "high",
+              "location": {
+                "path": ".github/workflows/ci.yml",
+                "line": 4
+              },
+              "replacement": "actions/checkout@v5 or later",
+              "deadline": "2023-08-14",
+              "sources": [
+                {
+                  "title": "Removal of Node12 from the Actions runner",
+                  "url": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+                  "accessedAt": "2026-12-29",
+                  "archiveUrl": "https://web.archive.org/web/20250726114846/https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+                  "archivedAt": "2025-07-26"
+                },
+                {
+                  "title": "actions/checkout v2.0.0 action manifest",
+                  "url": "https://raw.githubusercontent.com/actions/checkout/v2.0.0/action.yml",
+                  "accessedAt": "2026-12-29",
+                  "archiveUrl": "https://raw.githubusercontent.com/actions/checkout/722adc63f1aa60a57ec37892e133b1d319cae598/action.yml",
+                  "archivedAt": "2019-12-13"
+                },
+                {
+                  "title": "actions/checkout v3.0.0 action manifest",
+                  "url": "https://raw.githubusercontent.com/actions/checkout/v3.0.0/action.yml",
+                  "accessedAt": "2026-12-29",
+                  "archiveUrl": "https://raw.githubusercontent.com/actions/checkout/a12a3943b4bdde767164f792f33f40b04645d846/action.yml",
+                  "archivedAt": "2022-03-01"
+                },
+                {
+                  "title": "actions/checkout v5.0.0 action manifest",
+                  "url": "https://raw.githubusercontent.com/actions/checkout/v5.0.0/action.yml",
+                  "accessedAt": "2026-12-29",
+                  "archiveUrl": "https://raw.githubusercontent.com/actions/checkout/08c6903cd8c0fde910a37f88322edcfb5dd907a8/action.yml",
+                  "archivedAt": "2025-08-11"
+                },
+                {
+                  "title": "actions/checkout v2 action manifest",
+                  "url": "https://raw.githubusercontent.com/actions/checkout/v2/action.yml",
+                  "accessedAt": "2026-12-29",
+                  "archiveUrl": "https://raw.githubusercontent.com/actions/checkout/0717577d45739eb3c851188b29f50ed6c0b2194e/action.yml",
+                  "archivedAt": "2026-07-16"
+                }
+              ],
+              "detector": "github-actions",
+              "confidence": "exact",
+              "code": "- uses: actions/checkout@v2",
+              "source": {
+                "title": "Removal of Node12 from the Actions runner",
+                "url": "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+                "accessedAt": "2026-12-29",
+                "archiveUrl": "https://web.archive.org/web/20250726114846/https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/",
+                "archivedAt": "2025-07-26"
+              },
+              "suggestedVersion": "v5"
+            }
+          ],
+          "message": "1 lifecycle finding in this snippet."
+        }
+      }
+    },
+    {
+      "id": "snippet.check.normal.node-buffer",
+      "input": {
+        "op": "snippet.check",
+        "mode": "normal",
+        "path": "src/app.ts",
+        "content": "new Buffer(8);\n",
+        "scan": {
+          "schemaVersion": "offing.scan.v1",
+          "root": "<root>",
+          "scannedAt": "2026-01-01T00:00:00.000Z",
+          "findings": [],
+          "unclassified": {
+            "count": 0,
+            "references": []
+          },
+          "diagnostics": [],
+          "data": {
+            "source": "bundled",
+            "version": "<data-version>",
+            "createdAt": null,
+            "reviewedThrough": "2026-12-30",
+            "ageDays": 0,
+            "stale": false
+          },
+          "coverage": {
+            "ecosystems": [
+              "serverless"
+            ],
+            "filesRead": [
+              "src/app.ts"
+            ],
+            "unsupportedFiles": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "schemaVersion": "offing.check-snippet.v1",
+          "path": "src/app.ts",
+          "findings": [
+            {
+              "id": "nodejs.symbol.buffer.constructor:src/app.ts:1:5",
+              "ruleId": "nodejs.symbol.buffer.constructor",
+              "detector": "npm",
+              "confidence": "exact",
+              "title": "The Buffer() constructor is deprecated",
+              "summary": "Node.js deprecates calling Buffer() or new Buffer() in application code (DEP0005): documentation-only since v6.0.0, runtime warning since v10.0.0.",
+              "severity": "medium",
+              "location": {
+                "path": "src/app.ts",
+                "line": 1,
+                "column": 5
+              },
+              "replacement": "Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from()",
+              "deadline": "2018-04-24",
+              "migration": {
+                "constraints": [
+                  "Keep the behavior of the call unchanged; check the replacement's argument and error handling differences."
+                ],
+                "steps": [
+                  {
+                    "id": "replace-symbol",
+                    "title": "Replace the Buffer constructor",
+                    "instructions": "Use Buffer.from for existing data, Buffer.alloc for zero-filled memory, and Buffer.allocUnsafe only when the content is overwritten immediately.",
+                    "targets": "usages"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "npm run test --if-present",
+                    "purpose": "Run the repository tests when defined."
+                  }
+                ]
+              },
+              "sources": [
+                {
+                  "title": "Node.js deprecations: DEP0005 Buffer() constructor",
+                  "url": "https://nodejs.org/api/deprecations.html",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
+                  "archivedAt": "2026-11-18"
+                },
+                {
+                  "title": "Node.js release index",
+                  "url": "https://nodejs.org/download/release/index.json",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://web.archive.org/web/20261022225533/https://nodejs.org/download/release/index.json",
+                  "archivedAt": "2026-10-22"
+                }
+              ],
+              "code": "new Buffer(8);",
+              "source": {
+                "title": "Node.js deprecations: DEP0005 Buffer() constructor",
+                "url": "https://nodejs.org/api/deprecations.html",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
+                "archivedAt": "2026-11-18"
+              }
+            }
+          ],
+          "message": "1 lifecycle finding in this snippet."
+        }
+      }
+    },
+    {
+      "id": "snippet.check.normal.node-fixture",
+      "input": {
+        "op": "snippet.check",
+        "mode": "normal",
+        "path": "src/app.ts",
+        "content": "import * as crypto from 'node:crypto';\nimport * as fs from 'node:fs';\nimport * as util from 'node:util';\nimport * as os from 'node:os';\nnew Buffer(8);\ncrypto.createCipher('aes-128-cbc', password);\nfs.exists('/somewhere', callback);\nutil.isArray([]);\nutil.isString(value);\nutil.isBoolean(value);\nutil.isDate(value);\nos.getNetworkInterfaces();",
+        "scan": {
+          "schemaVersion": "offing.scan.v1",
+          "root": "<root>",
+          "scannedAt": "2026-01-01T00:00:00.000Z",
+          "findings": [],
+          "unclassified": {
+            "count": 0,
+            "references": []
+          },
+          "diagnostics": [],
+          "data": {
+            "source": "bundled",
+            "version": "<data-version>",
+            "createdAt": null,
+            "reviewedThrough": "2026-12-30",
+            "ageDays": 0,
+            "stale": false
+          },
+          "coverage": {
+            "ecosystems": [
+              "serverless"
+            ],
+            "filesRead": [
+              "src/app.ts"
+            ],
+            "unsupportedFiles": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "schemaVersion": "offing.check-snippet.v1",
+          "path": "src/app.ts",
+          "findings": [
+            {
+              "id": "nodejs.symbol.buffer.constructor:src/app.ts:5:5",
+              "ruleId": "nodejs.symbol.buffer.constructor",
+              "detector": "npm",
+              "confidence": "exact",
+              "title": "The Buffer() constructor is deprecated",
+              "summary": "Node.js deprecates calling Buffer() or new Buffer() in application code (DEP0005): documentation-only since v6.0.0, runtime warning since v10.0.0.",
+              "severity": "medium",
+              "location": {
+                "path": "src/app.ts",
+                "line": 5,
+                "column": 5
+              },
+              "replacement": "Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from()",
+              "deadline": "2018-04-24",
+              "migration": {
+                "constraints": [
+                  "Keep the behavior of the call unchanged; check the replacement's argument and error handling differences."
+                ],
+                "steps": [
+                  {
+                    "id": "replace-symbol",
+                    "title": "Replace the Buffer constructor",
+                    "instructions": "Use Buffer.from for existing data, Buffer.alloc for zero-filled memory, and Buffer.allocUnsafe only when the content is overwritten immediately.",
+                    "targets": "usages"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "npm run test --if-present",
+                    "purpose": "Run the repository tests when defined."
+                  }
+                ]
+              },
+              "sources": [
+                {
+                  "title": "Node.js deprecations: DEP0005 Buffer() constructor",
+                  "url": "https://nodejs.org/api/deprecations.html",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
+                  "archivedAt": "2026-11-18"
+                },
+                {
+                  "title": "Node.js release index",
+                  "url": "https://nodejs.org/download/release/index.json",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://web.archive.org/web/20261022225533/https://nodejs.org/download/release/index.json",
+                  "archivedAt": "2026-10-22"
+                }
+              ],
+              "code": "new Buffer(8);",
+              "source": {
+                "title": "Node.js deprecations: DEP0005 Buffer() constructor",
+                "url": "https://nodejs.org/api/deprecations.html",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
+                "archivedAt": "2026-11-18"
+              }
+            },
+            {
+              "id": "nodejs.symbol.crypto.createcipher:src/app.ts:6:1",
+              "ruleId": "nodejs.symbol.crypto.createcipher",
+              "detector": "npm",
+              "confidence": "exact",
+              "title": "crypto.createCipher and createDecipher have been removed",
+              "summary": "Node.js removed crypto.createCipher() and crypto.createDecipher() because they use a weak key derivation (MD5, no salt) and static IVs (DEP0106, end-of-life since v22.0.0).",
+              "severity": "high",
+              "location": {
+                "path": "src/app.ts",
+                "line": 6,
+                "column": 1
+              },
+              "replacement": "crypto.createCipheriv() and crypto.createDecipheriv(), with keys from crypto.scrypt() or crypto.pbkdf2() and random salts",
+              "deadline": "2024-04-24",
+              "migration": {
+                "constraints": [
+                  "Keep the behavior of the call unchanged; check the replacement's argument and error handling differences."
+                ],
+                "steps": [
+                  {
+                    "id": "replace-symbol",
+                    "title": "Switch to the iv variants",
+                    "instructions": "Derive the key with crypto.scrypt and a random salt, generate a random IV, and call createCipheriv or createDecipheriv; existing ciphertext needs a decryption-then-reencrypt migration.",
+                    "targets": "usages"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "npm run test --if-present",
+                    "purpose": "Run the repository tests when defined."
+                  }
+                ]
+              },
+              "sources": [
+                {
+                  "title": "Node.js deprecations: DEP0106 crypto.createCipher",
+                  "url": "https://nodejs.org/api/deprecations.html",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
+                  "archivedAt": "2026-11-18"
+                },
+                {
+                  "title": "Node.js release index",
+                  "url": "https://nodejs.org/download/release/index.json",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://web.archive.org/web/20261022225533/https://nodejs.org/download/release/index.json",
+                  "archivedAt": "2026-10-22"
+                }
+              ],
+              "code": "crypto.createCipher('aes-128-cbc', password);",
+              "source": {
+                "title": "Node.js deprecations: DEP0106 crypto.createCipher",
+                "url": "https://nodejs.org/api/deprecations.html",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
+                "archivedAt": "2026-11-18"
+              }
+            },
+            {
+              "id": "nodejs.symbol.fs.exists:src/app.ts:7:1",
+              "ruleId": "nodejs.symbol.fs.exists",
+              "detector": "npm",
+              "confidence": "exact",
+              "title": "fs.exists is deprecated",
+              "summary": "Node.js documents fs.exists(path, callback) as deprecated (DEP0034, documentation-only since v1.0.0).",
+              "severity": "low",
+              "location": {
+                "path": "src/app.ts",
+                "line": 7,
+                "column": 1
+              },
+              "replacement": "fs.stat() or fs.access()",
+              "deadline": "2015-01-14",
+              "migration": {
+                "constraints": [
+                  "Keep the behavior of the call unchanged; check the replacement's argument and error handling differences."
+                ],
+                "steps": [
+                  {
+                    "id": "replace-symbol",
+                    "title": "Replace fs.exists",
+                    "instructions": "Replace each reported fs.exists call with fs.access or fs.stat and handle the error instead of the boolean.",
+                    "targets": "usages"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "npm run test --if-present",
+                    "purpose": "Run the repository tests when defined."
+                  }
+                ]
+              },
+              "sources": [
+                {
+                  "title": "Node.js deprecations: DEP0034 fs.exists",
+                  "url": "https://nodejs.org/api/deprecations.html",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
+                  "archivedAt": "2026-11-18"
+                },
+                {
+                  "title": "io.js release index",
+                  "url": "https://iojs.org/dist/index.json",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://web.archive.org/web/20260414062354/https://iojs.org/dist/index.json",
+                  "archivedAt": "2026-04-14"
+                }
+              ],
+              "code": "fs.exists('/somewhere', callback);",
+              "source": {
+                "title": "Node.js deprecations: DEP0034 fs.exists",
+                "url": "https://nodejs.org/api/deprecations.html",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
+                "archivedAt": "2026-11-18"
+              }
+            },
+            {
+              "id": "nodejs.symbol.os.getnetworkinterfaces:src/app.ts:12:1",
+              "ruleId": "nodejs.symbol.os.getnetworkinterfaces",
+              "detector": "npm",
+              "confidence": "exact",
+              "title": "Os.getNetworkInterfaces has been removed",
+              "summary": "Node.js removed os.getNetworkInterfaces (DEP0023: runtime deprecation since v0.6.0, end-of-life since v12.0.0).",
+              "severity": "high",
+              "location": {
+                "path": "src/app.ts",
+                "line": 12,
+                "column": 1
+              },
+              "replacement": "os.networkInterfaces()",
+              "deadline": "2019-04-23",
+              "migration": {
+                "constraints": [
+                  "Keep the behavior of the code unchanged; check the replacement's argument and return-value differences."
+                ],
+                "steps": [
+                  {
+                    "id": "replace-symbol",
+                    "title": "Replace the usage",
+                    "instructions": "Replace each reported use of os.getNetworkInterfaces with os.networkInterfaces().",
+                    "targets": "usages"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "npm run test --if-present",
+                    "purpose": "Run the repository tests when defined."
+                  }
+                ]
+              },
+              "sources": [
+                {
+                  "title": "Node.js deprecations: DEP0023",
+                  "url": "https://nodejs.org/api/deprecations.html",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
+                  "archivedAt": "2026-11-18"
+                },
+                {
+                  "title": "Node.js release index",
+                  "url": "https://nodejs.org/download/release/index.json",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://web.archive.org/web/20261022225533/https://nodejs.org/download/release/index.json",
+                  "archivedAt": "2026-10-22"
+                }
+              ],
+              "code": "os.getNetworkInterfaces();",
+              "source": {
+                "title": "Node.js deprecations: DEP0023",
+                "url": "https://nodejs.org/api/deprecations.html",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
+                "archivedAt": "2026-11-18"
+              }
+            },
+            {
+              "id": "nodejs.symbol.util.isarray:src/app.ts:8:1",
+              "ruleId": "nodejs.symbol.util.isarray",
+              "detector": "npm",
+              "confidence": "exact",
+              "title": "util.isArray is deprecated",
+              "summary": "Node.js deprecates util.isArray() (DEP0044): documentation-only since v4.0.0, runtime warning since v22.0.0.",
+              "severity": "low",
+              "location": {
+                "path": "src/app.ts",
+                "line": 8,
+                "column": 1
+              },
+              "replacement": "Array.isArray()",
+              "deadline": "2015-09-08",
+              "migration": {
+                "constraints": [
+                  "Keep the behavior of the call unchanged; check the replacement's argument and error handling differences."
+                ],
+                "steps": [
+                  {
+                    "id": "replace-symbol",
+                    "title": "Replace util.isArray",
+                    "instructions": "Replace each reported util.isArray(x) with Array.isArray(x).",
+                    "targets": "usages"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "npm run test --if-present",
+                    "purpose": "Run the repository tests when defined."
+                  }
+                ]
+              },
+              "sources": [
+                {
+                  "title": "Node.js deprecations: DEP0044 util.isArray",
+                  "url": "https://nodejs.org/api/deprecations.html",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
+                  "archivedAt": "2026-11-18"
+                },
+                {
+                  "title": "Node.js release index",
+                  "url": "https://nodejs.org/download/release/index.json",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://web.archive.org/web/20261022225533/https://nodejs.org/download/release/index.json",
+                  "archivedAt": "2026-10-22"
+                }
+              ],
+              "code": "util.isArray([]);",
+              "source": {
+                "title": "Node.js deprecations: DEP0044 util.isArray",
+                "url": "https://nodejs.org/api/deprecations.html",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
+                "archivedAt": "2026-11-18"
+              }
+            },
+            {
+              "id": "nodejs.symbol.util.isboolean:src/app.ts:10:1",
+              "ruleId": "nodejs.symbol.util.isboolean",
+              "detector": "npm",
+              "confidence": "exact",
+              "title": "Util.isBoolean has been removed",
+              "summary": "Node.js removed util.isBoolean (DEP0045: documentation-only since v4.0.0, runtime deprecation since v22.0.0, end-of-life since v23.0.0).",
+              "severity": "high",
+              "location": {
+                "path": "src/app.ts",
+                "line": 10,
+                "column": 1
+              },
+              "replacement": "typeof arg === 'boolean'",
+              "deadline": "2024-10-16",
+              "migration": {
+                "constraints": [
+                  "Keep the behavior of the code unchanged; check the replacement's argument and return-value differences."
+                ],
+                "steps": [
+                  {
+                    "id": "replace-symbol",
+                    "title": "Replace the usage",
+                    "instructions": "Replace each reported use of util.isBoolean with typeof arg === 'boolean'.",
+                    "targets": "usages"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "npm run test --if-present",
+                    "purpose": "Run the repository tests when defined."
+                  }
+                ]
+              },
+              "sources": [
+                {
+                  "title": "Node.js deprecations: DEP0045",
+                  "url": "https://nodejs.org/api/deprecations.html",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
+                  "archivedAt": "2026-11-18"
+                },
+                {
+                  "title": "Node.js release index",
+                  "url": "https://nodejs.org/download/release/index.json",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://web.archive.org/web/20261022225533/https://nodejs.org/download/release/index.json",
+                  "archivedAt": "2026-10-22"
+                }
+              ],
+              "code": "util.isBoolean(value);",
+              "source": {
+                "title": "Node.js deprecations: DEP0045",
+                "url": "https://nodejs.org/api/deprecations.html",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
+                "archivedAt": "2026-11-18"
+              }
+            },
+            {
+              "id": "nodejs.symbol.util.isdate:src/app.ts:11:1",
+              "ruleId": "nodejs.symbol.util.isdate",
+              "detector": "npm",
+              "confidence": "exact",
+              "title": "Util.isDate has been removed",
+              "summary": "Node.js removed util.isDate (DEP0047: documentation-only since v4.0.0, runtime deprecation since v22.0.0, end-of-life since v23.0.0).",
+              "severity": "high",
+              "location": {
+                "path": "src/app.ts",
+                "line": 11,
+                "column": 1
+              },
+              "replacement": "arg instanceof Date",
+              "deadline": "2024-10-16",
+              "migration": {
+                "constraints": [
+                  "Keep the behavior of the code unchanged; check the replacement's argument and return-value differences."
+                ],
+                "steps": [
+                  {
+                    "id": "replace-symbol",
+                    "title": "Replace the usage",
+                    "instructions": "Replace each reported use of util.isDate with arg instanceof Date.",
+                    "targets": "usages"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "npm run test --if-present",
+                    "purpose": "Run the repository tests when defined."
+                  }
+                ]
+              },
+              "sources": [
+                {
+                  "title": "Node.js deprecations: DEP0047",
+                  "url": "https://nodejs.org/api/deprecations.html",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
+                  "archivedAt": "2026-11-18"
+                },
+                {
+                  "title": "Node.js release index",
+                  "url": "https://nodejs.org/download/release/index.json",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://web.archive.org/web/20261022225533/https://nodejs.org/download/release/index.json",
+                  "archivedAt": "2026-10-22"
+                }
+              ],
+              "code": "util.isDate(value);",
+              "source": {
+                "title": "Node.js deprecations: DEP0047",
+                "url": "https://nodejs.org/api/deprecations.html",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
+                "archivedAt": "2026-11-18"
+              }
+            },
+            {
+              "id": "nodejs.symbol.util.isstring:src/app.ts:9:1",
+              "ruleId": "nodejs.symbol.util.isstring",
+              "detector": "npm",
+              "confidence": "exact",
+              "title": "util.isString has been removed",
+              "summary": "Node.js removed util.isString() (DEP0045 to DEP0058 group, end-of-life since v23.0.0), so calls throw a TypeError.",
+              "severity": "high",
+              "location": {
+                "path": "src/app.ts",
+                "line": 9,
+                "column": 1
+              },
+              "replacement": "typeof arg === 'string'",
+              "deadline": "2024-10-16",
+              "migration": {
+                "constraints": [
+                  "Keep the behavior of the call unchanged; check the replacement's argument and error handling differences."
+                ],
+                "steps": [
+                  {
+                    "id": "replace-symbol",
+                    "title": "Replace util.isString",
+                    "instructions": "Replace each reported util.isString(x) with typeof x === 'string'.",
+                    "targets": "usages"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "npm run test --if-present",
+                    "purpose": "Run the repository tests when defined."
+                  }
+                ]
+              },
+              "sources": [
+                {
+                  "title": "Node.js deprecations: DEP0045 to DEP0058 util.is* functions",
+                  "url": "https://nodejs.org/api/deprecations.html",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
+                  "archivedAt": "2026-11-18"
+                },
+                {
+                  "title": "Node.js release index",
+                  "url": "https://nodejs.org/download/release/index.json",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://web.archive.org/web/20261022225533/https://nodejs.org/download/release/index.json",
+                  "archivedAt": "2026-10-22"
+                }
+              ],
+              "code": "util.isString(value);",
+              "source": {
+                "title": "Node.js deprecations: DEP0045 to DEP0058 util.is* functions",
+                "url": "https://nodejs.org/api/deprecations.html",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
+                "archivedAt": "2026-11-18"
+              }
+            }
+          ],
+          "message": "8 lifecycle findings in this snippet."
+        }
+      }
+    },
+    {
+      "id": "snippet.check.normal.python-fixture",
+      "input": {
+        "op": "snippet.check",
+        "mode": "normal",
+        "path": "src/app.py",
+        "content": "from datetime import datetime\nimport platform\nimport imp\nimp.find_module('m')\nimp.get_magic()\nimp.new_module(name)\nimp.reload(module)\ndatetime.utcnow()\ndatetime.utcfromtimestamp(0)\nplatform.java_ver()",
+        "scan": {
+          "schemaVersion": "offing.scan.v1",
+          "root": "<root>",
+          "scannedAt": "2026-01-01T00:00:00.000Z",
+          "findings": [],
+          "unclassified": {
+            "count": 0,
+            "references": []
+          },
+          "diagnostics": [],
+          "data": {
+            "source": "bundled",
+            "version": "<data-version>",
+            "createdAt": null,
+            "reviewedThrough": "2026-12-30",
+            "ageDays": 0,
+            "stale": false
+          },
+          "coverage": {
+            "ecosystems": [
+              "serverless"
+            ],
+            "filesRead": [
+              "src/app.py"
+            ],
+            "unsupportedFiles": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "schemaVersion": "offing.check-snippet.v1",
+          "path": "src/app.py",
+          "findings": [
+            {
+              "id": "python.module.imp.removed:src/app.py:3:8",
+              "ruleId": "python.module.imp.removed",
+              "detector": "python",
+              "confidence": "exact",
+              "title": "The imp module was removed in Python 3.12",
+              "summary": "Python 3.12 removed the imp module, so importing it raises ModuleNotFoundError; use importlib.",
+              "severity": "high",
+              "location": {
+                "path": "src/app.py",
+                "line": 3,
+                "column": 8
+              },
+              "replacement": "importlib",
+              "deadline": "2023-10-02",
+              "migration": {
+                "constraints": [
+                  "Keep the behavior of the code unchanged; check the replacement's argument and return-value differences."
+                ],
+                "steps": [
+                  {
+                    "id": "replace-import",
+                    "title": "Replace the imp import",
+                    "instructions": "Replace each reported import of imp with importlib.",
+                    "targets": "usages"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "python -W error::DeprecationWarning -m pytest",
+                    "purpose": "Run the tests with deprecation warnings treated as errors when pytest is used."
+                  }
+                ]
+              },
+              "sources": [
+                {
+                  "title": "What's New in Python 3.12",
+                  "url": "https://docs.python.org/3/whatsnew/3.12.html",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+                  "archivedAt": "2023-10-02"
+                },
+                {
+                  "title": "Python 3.11 documentation: imp — Access the import internals",
+                  "url": "https://docs.python.org/3.11/library/imp.html",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://web.archive.org/web/20260812032425/https://docs.python.org/3.11/library/imp.html",
+                  "archivedAt": "2026-08-12"
+                },
+                {
+                  "title": "PEP 693 release schedule",
+                  "url": "https://peps.python.org/pep-0693/",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+                  "archivedAt": "2026-12-01"
+                }
+              ],
+              "code": "import imp",
+              "source": {
+                "title": "What's New in Python 3.12",
+                "url": "https://docs.python.org/3/whatsnew/3.12.html",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+                "archivedAt": "2023-10-02"
+              }
+            },
+            {
+              "id": "python.symbol.datetime.utcfromtimestamp:src/app.py:9:1",
+              "ruleId": "python.symbol.datetime.utcfromtimestamp",
+              "detector": "python",
+              "confidence": "exact",
+              "title": "datetime.utcfromtimestamp is deprecated",
+              "summary": "Python 3.12 deprecates datetime.datetime.utcfromtimestamp() and says to use timezone-aware objects to represent datetimes in UTC.",
+              "severity": "medium",
+              "location": {
+                "path": "src/app.py",
+                "line": 9,
+                "column": 1
+              },
+              "replacement": "datetime.fromtimestamp(timestamp, datetime.UTC)",
+              "deadline": "2023-10-02",
+              "migration": {
+                "constraints": [
+                  "Keep the behavior of the call unchanged; check the replacement's argument and return-type differences."
+                ],
+                "steps": [
+                  {
+                    "id": "replace-symbol",
+                    "title": "Use an aware datetime",
+                    "instructions": "Replace datetime.utcfromtimestamp(ts) with datetime.fromtimestamp(ts, datetime.UTC); check comparisons with naive datetimes.",
+                    "targets": "usages"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "python -W error::DeprecationWarning -m pytest",
+                    "purpose": "Run the tests with deprecation warnings as errors when pytest is used."
+                  }
+                ]
+              },
+              "sources": [
+                {
+                  "title": "What's New in Python 3.12",
+                  "url": "https://docs.python.org/3/whatsnew/3.12.html",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+                  "archivedAt": "2023-10-02"
+                },
+                {
+                  "title": "datetime documentation",
+                  "url": "https://docs.python.org/3/library/datetime.html",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://web.archive.org/web/20261205234117/https://docs.python.org/3/library/datetime.html",
+                  "archivedAt": "2026-12-05"
+                },
+                {
+                  "title": "PEP 693 release schedule",
+                  "url": "https://peps.python.org/pep-0693/",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+                  "archivedAt": "2026-12-01"
+                }
+              ],
+              "code": "datetime.utcfromtimestamp(0)",
+              "source": {
+                "title": "What's New in Python 3.12",
+                "url": "https://docs.python.org/3/whatsnew/3.12.html",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+                "archivedAt": "2023-10-02"
+              }
+            },
+            {
+              "id": "python.symbol.datetime.utcnow:src/app.py:8:1",
+              "ruleId": "python.symbol.datetime.utcnow",
+              "detector": "python",
+              "confidence": "exact",
+              "title": "datetime.utcnow is deprecated",
+              "summary": "Python 3.12 deprecates datetime.datetime.utcnow() and says to use timezone-aware objects to represent datetimes in UTC.",
+              "severity": "medium",
+              "location": {
+                "path": "src/app.py",
+                "line": 8,
+                "column": 1
+              },
+              "replacement": "datetime.now(datetime.UTC)",
+              "deadline": "2023-10-02",
+              "migration": {
+                "constraints": [
+                  "Keep the behavior of the call unchanged; check the replacement's argument and return-type differences."
+                ],
+                "steps": [
+                  {
+                    "id": "replace-symbol",
+                    "title": "Use an aware datetime",
+                    "instructions": "Replace datetime.utcnow() with datetime.now(datetime.UTC); the result is timezone-aware, so check comparisons with naive datetimes.",
+                    "targets": "usages"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "python -W error::DeprecationWarning -m pytest",
+                    "purpose": "Run the tests with deprecation warnings as errors when pytest is used."
+                  }
+                ]
+              },
+              "sources": [
+                {
+                  "title": "What's New in Python 3.12",
+                  "url": "https://docs.python.org/3/whatsnew/3.12.html",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+                  "archivedAt": "2023-10-02"
+                },
+                {
+                  "title": "datetime documentation",
+                  "url": "https://docs.python.org/3/library/datetime.html",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://web.archive.org/web/20261205234117/https://docs.python.org/3/library/datetime.html",
+                  "archivedAt": "2026-12-05"
+                },
+                {
+                  "title": "PEP 693 release schedule",
+                  "url": "https://peps.python.org/pep-0693/",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+                  "archivedAt": "2026-12-01"
+                }
+              ],
+              "code": "datetime.utcnow()",
+              "source": {
+                "title": "What's New in Python 3.12",
+                "url": "https://docs.python.org/3/whatsnew/3.12.html",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+                "archivedAt": "2023-10-02"
+              }
+            },
+            {
+              "id": "python.symbol.imp.find-module:src/app.py:4:1",
+              "ruleId": "python.symbol.imp.find-module",
+              "detector": "python",
+              "confidence": "exact",
+              "title": "Imp.find_module has been removed",
+              "summary": "Python 3.12 removed imp.find_module, so using it raises an error.",
+              "severity": "high",
+              "location": {
+                "path": "src/app.py",
+                "line": 4,
+                "column": 1
+              },
+              "replacement": "importlib.util.find_spec()",
+              "deadline": "2023-10-02",
+              "migration": {
+                "constraints": [
+                  "Keep the behavior of the code unchanged; check the replacement's argument and return-value differences."
+                ],
+                "steps": [
+                  {
+                    "id": "replace-symbol",
+                    "title": "Replace the usage",
+                    "instructions": "Replace each reported use of imp.find_module with importlib.util.find_spec().",
+                    "targets": "usages"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "python -W error::DeprecationWarning -m pytest",
+                    "purpose": "Run the tests with deprecation warnings as errors when pytest is used."
+                  }
+                ]
+              },
+              "sources": [
+                {
+                  "title": "What's New in Python 3.12",
+                  "url": "https://docs.python.org/3/whatsnew/3.12.html",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+                  "archivedAt": "2023-10-02"
+                },
+                {
+                  "title": "CPython removal of the imp module",
+                  "url": "https://github.com/python/cpython/blob/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+                  "archivedAt": "2023-04-28"
+                },
+                {
+                  "title": "PEP 693 release schedule",
+                  "url": "https://peps.python.org/pep-0693/",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+                  "archivedAt": "2026-12-01"
+                }
+              ],
+              "code": "imp.find_module('m')",
+              "source": {
+                "title": "What's New in Python 3.12",
+                "url": "https://docs.python.org/3/whatsnew/3.12.html",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+                "archivedAt": "2023-10-02"
+              }
+            },
+            {
+              "id": "python.symbol.imp.get-magic:src/app.py:5:1",
+              "ruleId": "python.symbol.imp.get-magic",
+              "detector": "python",
+              "confidence": "exact",
+              "title": "Imp.get_magic has been removed",
+              "summary": "Python 3.12 removed imp.get_magic, so using it raises an error.",
+              "severity": "high",
+              "location": {
+                "path": "src/app.py",
+                "line": 5,
+                "column": 1
+              },
+              "replacement": "importlib.util.MAGIC_NUMBER",
+              "deadline": "2023-10-02",
+              "migration": {
+                "constraints": [
+                  "Keep the behavior of the code unchanged; check the replacement's argument and return-value differences."
+                ],
+                "steps": [
+                  {
+                    "id": "replace-symbol",
+                    "title": "Replace the usage",
+                    "instructions": "Replace each reported use of imp.get_magic with importlib.util.MAGIC_NUMBER.",
+                    "targets": "usages"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "python -W error::DeprecationWarning -m pytest",
+                    "purpose": "Run the tests with deprecation warnings as errors when pytest is used."
+                  }
+                ]
+              },
+              "sources": [
+                {
+                  "title": "What's New in Python 3.12",
+                  "url": "https://docs.python.org/3/whatsnew/3.12.html",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+                  "archivedAt": "2023-10-02"
+                },
+                {
+                  "title": "CPython removal of the imp module",
+                  "url": "https://github.com/python/cpython/blob/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+                  "archivedAt": "2023-04-28"
+                },
+                {
+                  "title": "PEP 693 release schedule",
+                  "url": "https://peps.python.org/pep-0693/",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+                  "archivedAt": "2026-12-01"
+                }
+              ],
+              "code": "imp.get_magic()",
+              "source": {
+                "title": "What's New in Python 3.12",
+                "url": "https://docs.python.org/3/whatsnew/3.12.html",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+                "archivedAt": "2023-10-02"
+              }
+            },
+            {
+              "id": "python.symbol.imp.new-module:src/app.py:6:1",
+              "ruleId": "python.symbol.imp.new-module",
+              "detector": "python",
+              "confidence": "exact",
+              "title": "Imp.new_module has been removed",
+              "summary": "Python 3.12 removed imp.new_module, so using it raises an error.",
+              "severity": "high",
+              "location": {
+                "path": "src/app.py",
+                "line": 6,
+                "column": 1
+              },
+              "replacement": "types.ModuleType(name)",
+              "deadline": "2023-10-02",
+              "migration": {
+                "constraints": [
+                  "Keep the behavior of the code unchanged; check the replacement's argument and return-value differences."
+                ],
+                "steps": [
+                  {
+                    "id": "replace-symbol",
+                    "title": "Replace the usage",
+                    "instructions": "Replace each reported use of imp.new_module with types.ModuleType(name).",
+                    "targets": "usages"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "python -W error::DeprecationWarning -m pytest",
+                    "purpose": "Run the tests with deprecation warnings as errors when pytest is used."
+                  }
+                ]
+              },
+              "sources": [
+                {
+                  "title": "What's New in Python 3.12",
+                  "url": "https://docs.python.org/3/whatsnew/3.12.html",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+                  "archivedAt": "2023-10-02"
+                },
+                {
+                  "title": "CPython removal of the imp module",
+                  "url": "https://github.com/python/cpython/blob/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+                  "archivedAt": "2023-04-28"
+                },
+                {
+                  "title": "PEP 693 release schedule",
+                  "url": "https://peps.python.org/pep-0693/",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+                  "archivedAt": "2026-12-01"
+                }
+              ],
+              "code": "imp.new_module(name)",
+              "source": {
+                "title": "What's New in Python 3.12",
+                "url": "https://docs.python.org/3/whatsnew/3.12.html",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+                "archivedAt": "2023-10-02"
+              }
+            },
+            {
+              "id": "python.symbol.imp.reload:src/app.py:7:1",
+              "ruleId": "python.symbol.imp.reload",
+              "detector": "python",
+              "confidence": "exact",
+              "title": "Imp.reload has been removed",
+              "summary": "Python 3.12 removed imp.reload, so using it raises an error.",
+              "severity": "high",
+              "location": {
+                "path": "src/app.py",
+                "line": 7,
+                "column": 1
+              },
+              "replacement": "importlib.reload()",
+              "deadline": "2023-10-02",
+              "migration": {
+                "constraints": [
+                  "Keep the behavior of the code unchanged; check the replacement's argument and return-value differences."
+                ],
+                "steps": [
+                  {
+                    "id": "replace-symbol",
+                    "title": "Replace the usage",
+                    "instructions": "Replace each reported use of imp.reload with importlib.reload().",
+                    "targets": "usages"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "python -W error::DeprecationWarning -m pytest",
+                    "purpose": "Run the tests with deprecation warnings as errors when pytest is used."
+                  }
+                ]
+              },
+              "sources": [
+                {
+                  "title": "What's New in Python 3.12",
+                  "url": "https://docs.python.org/3/whatsnew/3.12.html",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+                  "archivedAt": "2023-10-02"
+                },
+                {
+                  "title": "CPython removal of the imp module",
+                  "url": "https://github.com/python/cpython/blob/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+                  "archivedAt": "2023-04-28"
+                },
+                {
+                  "title": "PEP 693 release schedule",
+                  "url": "https://peps.python.org/pep-0693/",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+                  "archivedAt": "2026-12-01"
+                }
+              ],
+              "code": "imp.reload(module)",
+              "source": {
+                "title": "What's New in Python 3.12",
+                "url": "https://docs.python.org/3/whatsnew/3.12.html",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+                "archivedAt": "2023-10-02"
+              }
+            },
+            {
+              "id": "python.symbol.platform.java-ver.removed:src/app.py:10:1",
+              "ruleId": "python.symbol.platform.java-ver.removed",
+              "detector": "python",
+              "confidence": "exact",
+              "title": "platform.java_ver removed in Python 3.15",
+              "summary": "Listed as removed in What's New in Python 3.15.",
+              "severity": "high",
+              "location": {
+                "path": "src/app.py",
+                "line": 10,
+                "column": 1
+              },
+              "deadline": "2026-10-09",
+              "sources": [
+                {
+                  "title": "What's New in Python 3.15",
+                  "url": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
+                  "accessedAt": "2026-12-25",
+                  "archiveUrl": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
+                  "archivedAt": "2026-12-25"
+                },
+                {
+                  "title": "Python 3.15 release schedule",
+                  "url": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
+                  "accessedAt": "2026-12-25",
+                  "archiveUrl": "https://raw.githubusercontent.com/python/peps/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0790.rst",
+                  "archivedAt": "2026-12-25"
+                }
+              ],
+              "code": "platform.java_ver()",
+              "replacement": null,
+              "source": {
+                "title": "What's New in Python 3.15",
+                "url": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
+                "accessedAt": "2026-12-25",
+                "archiveUrl": "https://raw.githubusercontent.com/python/cpython/b14c3f39172dad6a13b21ae345a48105bed8f854/Doc/whatsnew/3.15.rst",
+                "archivedAt": "2026-12-25"
+              }
+            }
+          ],
+          "message": "8 lifecycle findings in this snippet."
+        }
+      }
+    },
+    {
+      "id": "snippet.check.normal.go-project",
+      "input": {
+        "op": "snippet.check",
+        "mode": "normal",
+        "path": "main.go",
+        "content": "package main\nimport \"io/ioutil\"\n",
+        "project": {
+          "path": "go.mod",
+          "content": "module example.com/demo\n\ngo 1.16\n"
+        },
+        "scan": {
+          "schemaVersion": "offing.scan.v1",
+          "root": "<root>",
+          "scannedAt": "2026-01-01T00:00:00.000Z",
+          "findings": [],
+          "unclassified": {
+            "count": 0,
+            "references": []
+          },
+          "diagnostics": [],
+          "data": {
+            "source": "bundled",
+            "version": "<data-version>",
+            "createdAt": null,
+            "reviewedThrough": "2026-12-30",
+            "ageDays": 0,
+            "stale": false
+          },
+          "coverage": {
+            "ecosystems": [],
+            "filesRead": [],
+            "unsupportedFiles": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "schemaVersion": "offing.check-snippet.v1",
+          "path": "main.go",
+          "findings": [
+            {
+              "id": "go.api.io-ioutil.deprecated:main.go:2:8",
+              "ruleId": "go.api.io-ioutil.deprecated",
+              "detector": "go",
+              "confidence": "exact",
+              "title": "The io/ioutil package is deprecated",
+              "summary": "Go 1.16 deprecated io/ioutil. The package remains available, and Go lists replacement exports in io and os. Declared runtime targets: 1.16 at go.mod:3 (rule applies).",
+              "severity": "medium",
+              "location": {
+                "path": "main.go",
+                "line": 2,
+                "column": 8
+              },
+              "replacement": "Use the corresponding io or os function listed in the Go 1.16 release notes.",
+              "deadline": "2021-02-16",
+              "sources": [
+                {
+                  "title": "Go 1.16 release notes: Deprecation of io/ioutil",
+                  "url": "https://go.dev/doc/go1.16#ioutil",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://raw.githubusercontent.com/golang/website/fd82e1351b3c513e750e028ae21710366483b184/_content/doc/go1.16.md",
+                  "archivedAt": "2026-02-02"
+                },
+                {
+                  "title": "Go 1.16 implementation documents the io/ioutil replacements",
+                  "url": "https://github.com/golang/go/blob/go1.16/src/io/ioutil/ioutil.go",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://raw.githubusercontent.com/golang/go/f21be2fdc6f1becdbed1592ea0b245cdeedc5ac8/src/io/ioutil/ioutil.go",
+                  "archivedAt": "2021-02-16"
+                },
+                {
+                  "title": "Go 1.16 release announcement",
+                  "url": "https://go.dev/blog/go1.16",
+                  "archiveUrl": "https://raw.githubusercontent.com/golang/website/f74533cb3d222cb0987af4771426c45b6a8874d6/_content/blog/go1.16.md",
+                  "archivedAt": "2023-12-08",
+                  "accessedAt": "2026-12-05"
+                }
+              ],
+              "code": "import \"io/ioutil\"",
+              "source": {
+                "title": "Go 1.16 release notes: Deprecation of io/ioutil",
+                "url": "https://go.dev/doc/go1.16#ioutil",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://raw.githubusercontent.com/golang/website/fd82e1351b3c513e750e028ae21710366483b184/_content/doc/go1.16.md",
+                "archivedAt": "2026-02-02"
+              }
+            }
+          ],
+          "message": "1 lifecycle finding in this snippet."
+        }
+      }
+    },
+    {
+      "id": "snippet.check.normal.java-project",
+      "input": {
+        "op": "snippet.check",
+        "mode": "normal",
+        "path": "Main.java",
+        "content": "import jdk.nashorn.api.scripting.NashornScriptEngineFactory;\n",
+        "project": {
+          "path": "server/build.gradle",
+          "content": "java { toolchain { languageVersion = JavaLanguageVersion.of(11) } }"
+        },
+        "scan": {
+          "schemaVersion": "offing.scan.v1",
+          "root": "<root>",
+          "scannedAt": "2026-01-01T00:00:00.000Z",
+          "findings": [],
+          "unclassified": {
+            "count": 0,
+            "references": []
+          },
+          "diagnostics": [],
+          "data": {
+            "source": "bundled",
+            "version": "<data-version>",
+            "createdAt": null,
+            "reviewedThrough": "2026-12-30",
+            "ageDays": 0,
+            "stale": false
+          },
+          "coverage": {
+            "ecosystems": [],
+            "filesRead": [],
+            "unsupportedFiles": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "schemaVersion": "offing.check-snippet.v1",
+          "path": "Main.java",
+          "findings": [
+            {
+              "id": "java.api.nashorn.removed:Main.java:1:1",
+              "ruleId": "java.api.nashorn.removed",
+              "detector": "java",
+              "confidence": "exact",
+              "title": "Bundled Nashorn scripting is removed",
+              "summary": "JDK 15 removed its bundled Nashorn JavaScript engine, including the jdk.nashorn.api.scripting package. Declared runtime targets: 11 at server/build.gradle:1 (outside rule range). Removed from: 15.0.0.",
+              "severity": "high",
+              "location": {
+                "path": "Main.java",
+                "line": 1,
+                "column": 1
+              },
+              "replacement": "Use standalone OpenJDK Nashorn and migrate imports from jdk.nashorn to org.openjdk.nashorn.",
+              "deadline": "2020-09-15",
+              "sources": [
+                {
+                  "title": "JEP 372: Remove the Nashorn JavaScript Engine",
+                  "url": "https://openjdk.org/jeps/372",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://web.archive.org/web/20261202211956/https://openjdk.org/jeps/372",
+                  "archivedAt": "2026-12-02"
+                },
+                {
+                  "title": "OpenJDK Nashorn project README",
+                  "url": "https://github.com/openjdk/nashorn#readme",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://web.archive.org/web/20260825224548/https://github.com/openjdk/nashorn",
+                  "archivedAt": "2026-08-25"
+                },
+                {
+                  "title": "OpenJDK Nashorn changelog",
+                  "url": "https://github.com/openjdk/nashorn/blob/main/CHANGELOG.md",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://web.archive.org/web/20251101211321/https://github.com/openjdk/nashorn/blob/main/CHANGELOG.md",
+                  "archivedAt": "2025-11-01"
+                },
+                {
+                  "title": "OpenJDK 15 general availability schedule",
+                  "url": "https://openjdk.org/projects/jdk/15/",
+                  "accessedAt": "2026-12-05",
+                  "archiveUrl": "https://web.archive.org/web/20260701051831/https://openjdk.org/projects/jdk/15/",
+                  "archivedAt": "2026-07-01"
+                }
+              ],
+              "code": "import jdk.nashorn.api.scripting.NashornScriptEngineFactory;",
+              "source": {
+                "title": "JEP 372: Remove the Nashorn JavaScript Engine",
+                "url": "https://openjdk.org/jeps/372",
+                "accessedAt": "2026-12-05",
+                "archiveUrl": "https://web.archive.org/web/20261202211956/https://openjdk.org/jeps/372",
+                "archivedAt": "2026-12-02"
+              }
+            }
+          ],
+          "message": "1 lifecycle finding in this snippet."
+        }
+      }
+    },
+    {
+      "id": "snippet.check.normal.dotnet-project",
+      "input": {
+        "op": "snippet.check",
+        "mode": "normal",
+        "path": "Program.cs",
+        "content": "class Demo { void Run() { new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter().Serialize(stream, value); } }",
+        "project": {
+          "path": "app.csproj",
+          "content": "<Project><PropertyGroup><TargetFrameworks>net8.0;net9.0;netstandard2.0</TargetFrameworks></PropertyGroup></Project>"
+        },
+        "scan": {
+          "schemaVersion": "offing.scan.v1",
+          "root": "<root>",
+          "scannedAt": "2026-01-01T00:00:00.000Z",
+          "findings": [],
+          "unclassified": {
+            "count": 0,
+            "references": []
+          },
+          "diagnostics": [],
+          "data": {
+            "source": "bundled",
+            "version": "<data-version>",
+            "createdAt": null,
+            "reviewedThrough": "2026-12-30",
+            "ageDays": 0,
+            "stale": false
+          },
+          "coverage": {
+            "ecosystems": [],
+            "filesRead": [],
+            "unsupportedFiles": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "schemaVersion": "offing.check-snippet.v1",
+          "path": "Program.cs",
+          "findings": [
+            {
+              "id": "dotnet.api.binaryformatter.deprecated:Program.cs:1:27",
+              "ruleId": "dotnet.api.binaryformatter.deprecated",
+              "detector": "dotnet",
+              "confidence": "exact",
+              "title": "BinaryFormatter serialization methods are obsolete",
+              "summary": ".NET 5 marked BinaryFormatter.Serialize and BinaryFormatter.Deserialize obsolete under SYSLIB0011. Later releases tightened enforcement before .NET 9 removed the implementation. Declared runtime targets: net8.0 at app.csproj:1 (rule applies), net9.0 at app.csproj:1 (outside rule range).",
+              "severity": "medium",
+              "location": {
+                "path": "Program.cs",
+                "line": 1,
+                "column": 27
+              },
+              "replacement": "Migrate to an appropriate serializer, such as System.Text.Json.",
+              "deadline": "2020-11-10",
+              "sources": [
+                {
+                  "title": "BinaryFormatter serialization methods are obsolete and prohibited in ASP.NET apps",
+                  "url": "https://learn.microsoft.com/en-us/dotnet/core/compatibility/core-libraries/5.0/binaryformatter-serialization-obsolete",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://raw.githubusercontent.com/dotnet/docs/156931bb4ec1e81b028c76ea983553f2e9778bdd/docs/core/compatibility/serialization/5.0/binaryformatter-serialization-obsolete.md",
+                  "archivedAt": "2026-03-29"
+                },
+                {
+                  "title": ".NET 5.0.0 release record",
+                  "url": "https://github.com/dotnet/core/blob/main/release-notes/5.0/5.0.0/5.0.0.md",
+                  "archiveUrl": "https://raw.githubusercontent.com/dotnet/core/8c8e5836c343f854b65437dfedb13598d3aa3707/release-notes/5.0/5.0.0/5.0.0.md",
+                  "archivedAt": "2025-01-14",
+                  "accessedAt": "2026-12-05"
+                }
+              ],
+              "code": "class Demo { void Run() { new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter().Serialize(stream, value); } }",
+              "source": {
+                "title": "BinaryFormatter serialization methods are obsolete and prohibited in ASP.NET apps",
+                "url": "https://learn.microsoft.com/en-us/dotnet/core/compatibility/core-libraries/5.0/binaryformatter-serialization-obsolete",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://raw.githubusercontent.com/dotnet/docs/156931bb4ec1e81b028c76ea983553f2e9778bdd/docs/core/compatibility/serialization/5.0/binaryformatter-serialization-obsolete.md",
+                "archivedAt": "2026-03-29"
+              }
+            },
+            {
+              "id": "dotnet.api.binaryformatter.removed:Program.cs:1:27",
+              "ruleId": "dotnet.api.binaryformatter.removed",
+              "detector": "dotnet",
+              "confidence": "exact",
+              "title": "The in-box BinaryFormatter implementation is removed",
+              "summary": "Starting in .NET 9, the in-box BinaryFormatter implementation always throws PlatformNotSupportedException on use. The API remains callable but the implementation was removed. Declared runtime targets: net8.0 at app.csproj:1 (outside rule range), net9.0 at app.csproj:1 (rule applies). Removed from: 9.0.0.",
+              "severity": "high",
+              "location": {
+                "path": "Program.cs",
+                "line": 1,
+                "column": 27
+              },
+              "replacement": "Migrate to an appropriate serializer, such as System.Text.Json.",
+              "deadline": "2024-11-12",
+              "sources": [
+                {
+                  "title": "In-box BinaryFormatter implementation removed and always throws",
+                  "url": "https://learn.microsoft.com/en-us/dotnet/core/compatibility/serialization/9.0/binaryformatter-removal",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://raw.githubusercontent.com/dotnet/docs/020cd4a325f2f29d82412789c9d679f2940272ae/docs/core/compatibility/serialization/9.0/binaryformatter-removal.md",
+                  "archivedAt": "2025-12-03"
+                },
+                {
+                  "title": ".NET 9.0.0 release record",
+                  "url": "https://github.com/dotnet/core/blob/main/release-notes/9.0/9.0.0/9.0.0.md",
+                  "archiveUrl": "https://raw.githubusercontent.com/dotnet/core/1e25f89d8062c1bb82b1fed90f29b5ee8b10e716/release-notes/9.0/9.0.0/9.0.0.md",
+                  "archivedAt": "2026-08-26",
+                  "accessedAt": "2026-12-05"
+                },
+                {
+                  "title": "BinaryFormatter migration guide",
+                  "url": "https://learn.microsoft.com/en-us/dotnet/standard/serialization/binaryformatter-migration-guide/",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://web.archive.org/web/20261115125138/https://learn.microsoft.com/en-us/dotnet/standard/serialization/binaryformatter-migration-guide/",
+                  "archivedAt": "2026-11-15"
+                }
+              ],
+              "code": "class Demo { void Run() { new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter().Serialize(stream, value); } }",
+              "source": {
+                "title": "In-box BinaryFormatter implementation removed and always throws",
+                "url": "https://learn.microsoft.com/en-us/dotnet/core/compatibility/serialization/9.0/binaryformatter-removal",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://raw.githubusercontent.com/dotnet/docs/020cd4a325f2f29d82412789c9d679f2940272ae/docs/core/compatibility/serialization/9.0/binaryformatter-removal.md",
+                "archivedAt": "2025-12-03"
+              }
+            }
+          ],
+          "message": "2 lifecycle findings in this snippet."
+        }
+      }
+    },
+    {
+      "id": "snippet.check.override.dockerfile",
+      "input": {
+        "op": "snippet.check",
+        "mode": "override",
+        "path": "Dockerfile",
+        "content": "FROM node:16\nRUN make test\n",
+        "scan": {
+          "schemaVersion": "offing.scan.v1",
+          "root": "<root>",
+          "scannedAt": "2026-01-01T00:00:00.000Z",
+          "findings": [
+            {
+              "id": "container.node.eol-21-and-older:Dockerfile:1",
+              "ruleId": "container.node.eol-21-and-older",
+              "title": "Node.js image release lines 21 and older are end-of-life",
+              "summary": "Dockerfile uses node:16. These Node.js release lines no longer receive security or bug fixes, so images tagged with them are built on an unsupported runtime.",
+              "severity": "high",
+              "location": {
+                "path": "Dockerfile",
+                "line": 1
+              },
+              "replacement": "A node image on a supported release line, such as node:22",
+              "deadline": "2026-04-30",
+              "migration": {
+                "constraints": [
+                  "Keep the Dockerfile base image, Compose image, CI service containers, and the engines field in package.json on one supported Node.js release line.",
+                  "Confirm native modules and production dependencies support the target Node.js major."
+                ],
+                "steps": [
+                  {
+                    "id": "update-image-declaration",
+                    "title": "Update the base image",
+                    "instructions": "Change the reported FROM line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.",
+                    "targets": "declaration"
+                  },
+                  {
+                    "id": "align-image-surfaces",
+                    "title": "Align other image references",
+                    "instructions": "Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.",
+                    "targets": "all"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "docker build .",
+                    "purpose": "Build the image on the new base."
+                  },
+                  {
+                    "command": "docker run --rm IMAGE node --version",
+                    "purpose": "Confirm the container runs the intended Node.js version."
+                  }
+                ]
+              },
+              "sources": [
+                {
+                  "title": "Node.js end-of-life releases",
+                  "url": "https://nodejs.org/en/about/eol",
+                  "accessedAt": "2026-12-03",
+                  "archiveUrl": "https://web.archive.org/web/20261203111338/https://nodejs.org/en/about/eol",
+                  "archivedAt": "2026-12-03"
+                },
+                {
+                  "title": "Node.js Release Working Group schedule",
+                  "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+                  "accessedAt": "2026-12-03",
+                  "archiveUrl": "https://web.archive.org/web/20261103211635/https://github.com/nodejs/Release/blob/main/schedule.json",
+                  "archivedAt": "2026-11-03"
+                },
+                {
+                  "title": "Docker Official Image tags for node",
+                  "url": "https://github.com/docker-library/official-images/blob/master/library/node",
+                  "accessedAt": "2026-12-03",
+                  "archiveUrl": "https://web.archive.org/web/20261129170207/https://github.com/docker-library/official-images/blob/master/library/node",
+                  "archivedAt": "2026-11-29"
+                }
+              ],
+              "detector": "container",
+              "confidence": "exact"
+            }
+          ],
+          "unclassified": {
+            "count": 0,
+            "references": []
+          },
+          "diagnostics": [],
+          "data": {
+            "source": "bundled",
+            "version": "<data-version>",
+            "createdAt": null,
+            "reviewedThrough": "2026-12-30",
+            "ageDays": 0,
+            "stale": false
+          },
+          "coverage": {
+            "ecosystems": [
+              "container"
+            ],
+            "filesRead": [
+              "Dockerfile"
+            ],
+            "unsupportedFiles": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "schemaVersion": "offing.check-snippet.v1",
+          "path": "Dockerfile",
+          "findings": [
+            {
+              "id": "container.node.eol-21-and-older:Dockerfile:1",
+              "ruleId": "container.node.eol-21-and-older",
+              "title": "Node.js image release lines 21 and older are end-of-life",
+              "summary": "Dockerfile uses node:16. These Node.js release lines no longer receive security or bug fixes, so images tagged with them are built on an unsupported runtime.",
+              "severity": "high",
+              "location": {
+                "path": "Dockerfile",
+                "line": 1
+              },
+              "replacement": "A node image on a supported release line, such as node:22",
+              "deadline": "2026-04-30",
+              "migration": {
+                "constraints": [
+                  "Keep the Dockerfile base image, Compose image, CI service containers, and the engines field in package.json on one supported Node.js release line.",
+                  "Confirm native modules and production dependencies support the target Node.js major."
+                ],
+                "steps": [
+                  {
+                    "id": "update-image-declaration",
+                    "title": "Update the base image",
+                    "instructions": "Change the reported FROM line or Compose image to a tag on a supported release line, and pin it to a digest if your policy requires.",
+                    "targets": "declaration"
+                  },
+                  {
+                    "id": "align-image-surfaces",
+                    "title": "Align other image references",
+                    "instructions": "Update other Dockerfiles, Compose files, CI service containers, and deployment manifests that use the same image so they agree.",
+                    "targets": "all"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "docker build .",
+                    "purpose": "Build the image on the new base."
+                  },
+                  {
+                    "command": "docker run --rm IMAGE node --version",
+                    "purpose": "Confirm the container runs the intended Node.js version."
+                  }
+                ]
+              },
+              "sources": [
+                {
+                  "title": "Node.js end-of-life releases",
+                  "url": "https://nodejs.org/en/about/eol",
+                  "accessedAt": "2026-12-03",
+                  "archiveUrl": "https://web.archive.org/web/20261203111338/https://nodejs.org/en/about/eol",
+                  "archivedAt": "2026-12-03"
+                },
+                {
+                  "title": "Node.js Release Working Group schedule",
+                  "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+                  "accessedAt": "2026-12-03",
+                  "archiveUrl": "https://web.archive.org/web/20261103211635/https://github.com/nodejs/Release/blob/main/schedule.json",
+                  "archivedAt": "2026-11-03"
+                },
+                {
+                  "title": "Docker Official Image tags for node",
+                  "url": "https://github.com/docker-library/official-images/blob/master/library/node",
+                  "accessedAt": "2026-12-03",
+                  "archiveUrl": "https://web.archive.org/web/20261129170207/https://github.com/docker-library/official-images/blob/master/library/node",
+                  "archivedAt": "2026-11-29"
+                }
+              ],
+              "detector": "container",
+              "confidence": "exact",
+              "code": "FROM node:16",
+              "source": {
+                "title": "Node.js end-of-life releases",
+                "url": "https://nodejs.org/en/about/eol",
+                "accessedAt": "2026-12-03",
+                "archiveUrl": "https://web.archive.org/web/20261203111338/https://nodejs.org/en/about/eol",
+                "archivedAt": "2026-12-03"
+              },
+              "suggestedVersion": "26"
+            }
+          ],
+          "message": "1 lifecycle finding in this snippet."
+        }
+      }
+    },
+    {
+      "id": "snippet.check.override.node-buffer",
+      "input": {
+        "op": "snippet.check",
+        "mode": "override",
+        "path": "src/app.ts",
+        "content": "new Buffer(8);\n",
+        "scan": {
+          "schemaVersion": "offing.scan.v1",
+          "root": "<root>",
+          "scannedAt": "2026-01-01T00:00:00.000Z",
+          "findings": [],
+          "unclassified": {
+            "count": 0,
+            "references": []
+          },
+          "diagnostics": [],
+          "data": {
+            "source": "bundled",
+            "version": "<data-version>",
+            "createdAt": null,
+            "reviewedThrough": "2026-12-30",
+            "ageDays": 0,
+            "stale": false
+          },
+          "coverage": {
+            "ecosystems": [
+              "serverless"
+            ],
+            "filesRead": [
+              "src/app.ts"
+            ],
+            "unsupportedFiles": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "schemaVersion": "offing.check-snippet.v1",
+          "path": "src/app.ts",
+          "findings": [],
+          "message": "No lifecycle findings in this snippet. Offing only checks what its rules cover."
+        }
+      }
+    },
+    {
+      "id": "drift.align.nodejs",
+      "input": {
+        "op": "drift.align",
+        "runtime": "nodejs",
+        "release": "24",
+        "files": {
+          ".github/workflows/ci.yml": "name: ci\non: push\njobs:\n  test:\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        node-version: [18, 20]\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: ${{ matrix.node-version }}\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 18\n",
+          ".node-version": "v18.19.0\n",
+          ".nvmrc": "18.19.0\n",
+          ".tool-versions": "nodejs 18.19.0\npython 3.11.4\n",
+          "Dockerfile": "FROM node:18-alpine AS build\nRUN npm ci\n",
+          "package.json": "{\n  \"name\": \"align\",\n  \"private\": true,\n  \"engines\": {\n    \"node\": \">=18\"\n  },\n  \"volta\": {\n    \"node\": \"18.19.0\"\n  }\n}\n"
+        },
+        "report": {
+          "schemaVersion": "offing.drift.v1",
+          "runtimes": [
+            {
+              "runtime": "nodejs",
+              "pins": [
+                {
+                  "path": ".github/workflows/ci.yml",
+                  "line": 8,
+                  "source": "setup-node matrix",
+                  "raw": "18",
+                  "kind": "pin",
+                  "group": "setup-node matrix",
+                  "release": "18"
+                },
+                {
+                  "path": ".github/workflows/ci.yml",
+                  "line": 8,
+                  "source": "setup-node matrix",
+                  "raw": "20",
+                  "kind": "pin",
+                  "group": "setup-node matrix",
+                  "release": "20"
+                },
+                {
+                  "path": ".github/workflows/ci.yml",
+                  "line": 16,
+                  "source": "actions/setup-node node-version",
+                  "raw": "18",
+                  "kind": "pin",
+                  "release": "18"
+                },
+                {
+                  "path": ".node-version",
+                  "line": 1,
+                  "source": ".node-version",
+                  "raw": "v18.19.0",
+                  "kind": "pin",
+                  "release": "18"
+                },
+                {
+                  "path": ".nvmrc",
+                  "line": 1,
+                  "source": ".nvmrc",
+                  "raw": "18.19.0",
+                  "kind": "pin",
+                  "release": "18"
+                },
+                {
+                  "path": ".tool-versions",
+                  "line": 1,
+                  "source": ".tool-versions",
+                  "raw": "18.19.0",
+                  "kind": "pin",
+                  "release": "18"
+                },
+                {
+                  "path": "Dockerfile",
+                  "line": 1,
+                  "source": "Dockerfile FROM",
+                  "raw": "18-alpine",
+                  "kind": "pin",
+                  "release": "18"
+                },
+                {
+                  "path": "package.json",
+                  "line": 5,
+                  "source": "package.json engines.node",
+                  "raw": ">=18",
+                  "kind": "floor",
+                  "release": "18"
+                },
+                {
+                  "path": "package.json",
+                  "line": 8,
+                  "source": "package.json volta.node",
+                  "raw": "18.19.0",
+                  "kind": "pin",
+                  "release": "18"
+                }
+              ],
+              "releases": [
+                "18",
+                "20"
+              ],
+              "floorConflicts": [],
+              "drifted": false
+            }
+          ]
+        },
+        "alignments": {
+          ".github/workflows/ci.yml|16|actions/setup-node node-version|18": "          node-version: 24",
+          ".node-version|1|.node-version|v18.19.0": "v24",
+          ".nvmrc|1|.nvmrc|18.19.0": "24",
+          ".tool-versions|1|.tool-versions|18.19.0": "nodejs 24",
+          "Dockerfile|1|Dockerfile FROM|18-alpine": "FROM node:24-alpine AS build",
+          "package.json|8|package.json volta.node|18.19.0": "    \"node\": \"24\""
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "code": 0,
+          "stdout": "--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -14,3 +14,3 @@\n       - uses: actions/setup-node@v4\n         with:\n-          node-version: 18\n+          node-version: 24\n--- a/.node-version\n+++ b/.node-version\n@@ -1,1 +1,1 @@\n-v18.19.0\n+v24\n--- a/.nvmrc\n+++ b/.nvmrc\n@@ -1,1 +1,1 @@\n-18.19.0\n+24\n--- a/.tool-versions\n+++ b/.tool-versions\n@@ -1,2 +1,2 @@\n-nodejs 18.19.0\n+nodejs 24\n python 3.11.4\n--- a/Dockerfile\n+++ b/Dockerfile\n@@ -1,2 +1,2 @@\n-FROM node:18-alpine AS build\n+FROM node:24-alpine AS build\n RUN npm ci\n--- a/package.json\n+++ b/package.json\n@@ -6,5 +6,5 @@\n   },\n   \"volta\": {\n-    \"node\": \"18.19.0\"\n+    \"node\": \"24\"\n   }\n }\n",
+          "stderr": "Refused .github/workflows/ci.yml:8 (setup-node matrix 18): a floor or a value this collector will not rewrite.\nRefused .github/workflows/ci.yml:8 (setup-node matrix 20): a floor or a value this collector will not rewrite.\nRefused package.json:5 (package.json engines.node >=18): a floor or a value this collector will not rewrite.\n",
+          "files": {
+            ".github/workflows/ci.yml": "name: ci\non: push\njobs:\n  test:\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        node-version: [18, 20]\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: ${{ matrix.node-version }}\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 24",
+            ".node-version": "v24",
+            ".nvmrc": "24",
+            ".tool-versions": "nodejs 24\npython 3.11.4",
+            "Dockerfile": "FROM node:24-alpine AS build\nRUN npm ci",
+            "package.json": "{\n  \"name\": \"align\",\n  \"private\": true,\n  \"engines\": {\n    \"node\": \">=18\"\n  },\n  \"volta\": {\n    \"node\": \"24\"\n  }\n}"
+          }
+        }
+      }
+    },
+    {
+      "id": "upgrade.plan.node-runtime",
+      "input": {
+        "op": "upgrade.plan",
+        "name": "node",
+        "version": "24",
+        "files": {
+          ".github/workflows/ci.yml": "name: ci\non: push\njobs:\n  test:\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        node-version: [18, 20]\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: ${{ matrix.node-version }}\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 18\n",
+          ".node-version": "v18.19.0\n",
+          ".nvmrc": "18.19.0\n",
+          ".tool-versions": "nodejs 18.19.0\npython 3.11.4\n",
+          "Dockerfile": "FROM node:18-alpine AS build\nRUN npm ci\n",
+          "package.json": "{\n  \"name\": \"align\",\n  \"private\": true,\n  \"engines\": {\n    \"node\": \">=18\"\n  },\n  \"volta\": {\n    \"node\": \"18.19.0\"\n  }\n}\n"
+        },
+        "seams": {
+          "drift": [
+            {
+              "runtime": "nodejs",
+              "pins": [
+                {
+                  "path": ".github/workflows/ci.yml",
+                  "line": 8,
+                  "source": "setup-node matrix",
+                  "raw": "18",
+                  "kind": "pin",
+                  "group": "setup-node matrix",
+                  "release": "18"
+                },
+                {
+                  "path": ".github/workflows/ci.yml",
+                  "line": 8,
+                  "source": "setup-node matrix",
+                  "raw": "20",
+                  "kind": "pin",
+                  "group": "setup-node matrix",
+                  "release": "20"
+                },
+                {
+                  "path": ".github/workflows/ci.yml",
+                  "line": 16,
+                  "source": "actions/setup-node node-version",
+                  "raw": "18",
+                  "kind": "pin",
+                  "release": "18"
+                },
+                {
+                  "path": ".node-version",
+                  "line": 1,
+                  "source": ".node-version",
+                  "raw": "v18.19.0",
+                  "kind": "pin",
+                  "release": "18"
+                },
+                {
+                  "path": ".nvmrc",
+                  "line": 1,
+                  "source": ".nvmrc",
+                  "raw": "18.19.0",
+                  "kind": "pin",
+                  "release": "18"
+                },
+                {
+                  "path": ".tool-versions",
+                  "line": 1,
+                  "source": ".tool-versions",
+                  "raw": "18.19.0",
+                  "kind": "pin",
+                  "release": "18"
+                },
+                {
+                  "path": "Dockerfile",
+                  "line": 1,
+                  "source": "Dockerfile FROM",
+                  "raw": "18-alpine",
+                  "kind": "pin",
+                  "release": "18"
+                },
+                {
+                  "path": "package.json",
+                  "line": 8,
+                  "source": "package.json volta.node",
+                  "raw": "18.19.0",
+                  "kind": "pin",
+                  "release": "18"
+                },
+                {
+                  "path": "package.json",
+                  "line": 5,
+                  "source": "package.json engines.node",
+                  "raw": ">=18",
+                  "kind": "floor",
+                  "release": "18"
+                }
+              ]
+            }
+          ],
+          "isUpgradeRuntime": {
+            "node": true
+          },
+          "moveRuntimePins": {
+            "changes": [
+              {
+                "path": ".github/workflows/ci.yml",
+                "before": "name: ci\non: push\njobs:\n  test:\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        node-version: [18, 20]\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: ${{ matrix.node-version }}\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 18\n",
+                "after": "name: ci\non: push\njobs:\n  test:\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        node-version: [24]\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: ${{ matrix.node-version }}\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 24\n"
+              },
+              {
+                "path": ".node-version",
+                "before": "v18.19.0\n",
+                "after": "v24\n"
+              },
+              {
+                "path": ".nvmrc",
+                "before": "18.19.0\n",
+                "after": "24\n"
+              },
+              {
+                "path": ".tool-versions",
+                "before": "nodejs 18.19.0\npython 3.11.4\n",
+                "after": "nodejs 24\npython 3.11.4\n"
+              },
+              {
+                "path": "Dockerfile",
+                "before": "FROM node:18-alpine AS build\nRUN npm ci\n",
+                "after": "FROM node:24-alpine AS build\nRUN npm ci\n"
+              },
+              {
+                "path": "package.json",
+                "before": "{\n  \"name\": \"align\",\n  \"private\": true,\n  \"engines\": {\n    \"node\": \">=18\"\n  },\n  \"volta\": {\n    \"node\": \"18.19.0\"\n  }\n}\n",
+                "after": "{\n  \"name\": \"align\",\n  \"private\": true,\n  \"engines\": {\n    \"node\": \">=24\"\n  },\n  \"volta\": {\n    \"node\": \"24\"\n  }\n}\n"
+              }
+            ],
+            "refusals": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "name": "node",
+          "version": "24",
+          "changes": [
+            {
+              "path": ".github/workflows/ci.yml",
+              "before": "name: ci\non: push\njobs:\n  test:\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        node-version: [18, 20]\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: ${{ matrix.node-version }}\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 18\n",
+              "after": "name: ci\non: push\njobs:\n  test:\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        node-version: [24]\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: ${{ matrix.node-version }}\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 24\n"
+            },
+            {
+              "path": ".node-version",
+              "before": "v18.19.0\n",
+              "after": "v24\n"
+            },
+            {
+              "path": ".nvmrc",
+              "before": "18.19.0\n",
+              "after": "24\n"
+            },
+            {
+              "path": ".tool-versions",
+              "before": "nodejs 18.19.0\npython 3.11.4\n",
+              "after": "nodejs 24\npython 3.11.4\n"
+            },
+            {
+              "path": "Dockerfile",
+              "before": "FROM node:18-alpine AS build\nRUN npm ci\n",
+              "after": "FROM node:24-alpine AS build\nRUN npm ci\n"
+            },
+            {
+              "path": "package.json",
+              "before": "{\n  \"name\": \"align\",\n  \"private\": true,\n  \"engines\": {\n    \"node\": \">=18\"\n  },\n  \"volta\": {\n    \"node\": \"18.19.0\"\n  }\n}\n",
+              "after": "{\n  \"name\": \"align\",\n  \"private\": true,\n  \"engines\": {\n    \"node\": \">=24\"\n  },\n  \"volta\": {\n    \"node\": \"24\"\n  }\n}\n"
+            }
+          ],
+          "refusals": [],
+          "warnings": []
+        }
+      }
+    },
+    {
+      "id": "upgrade.plan.package",
+      "input": {
+        "op": "upgrade.plan",
+        "name": "request",
+        "version": "2.88.2",
+        "git": true,
+        "files": {
+          "package.json": "{\n  \"name\": \"offing-smoke-fixture\",\n  \"private\": true,\n  \"engines\": { \"node\": \">=18.0.0\" },\n  \"dependencies\": { \"request\": \"^2.88.0\" }\n}\n"
+        },
+        "seams": {
+          "regularFile": {
+            "package.json": {
+              "text": "{\n  \"name\": \"offing-smoke-fixture\",\n  \"private\": true,\n  \"engines\": { \"node\": \">=18.0.0\" },\n  \"dependencies\": { \"request\": \"^2.88.0\" }\n}\n"
+            }
+          },
+          "lockfileName": null,
+          "withOverride": [
+            {
+              "section": [
+                "dependencies"
+              ],
+              "name": "request",
+              "version": "^2.88.2",
+              "result": "{\n  \"name\": \"offing-smoke-fixture\",\n  \"private\": true,\n  \"engines\": { \"node\": \">=18.0.0\" },\n  \"dependencies\": { \"request\": \"^2.88.2\" }\n}\n"
+            },
+            {
+              "section": [
+                "dependencies"
+              ],
+              "name": "request",
+              "version": "2.88.2",
+              "result": "{\n  \"name\": \"offing-smoke-fixture\",\n  \"private\": true,\n  \"engines\": { \"node\": \">=18.0.0\" },\n  \"dependencies\": { \"request\": \"2.88.2\" }\n}\n"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "name": "request",
+          "version": "2.88.2",
+          "changes": [
+            {
+              "path": "package.json",
+              "before": "{\n  \"name\": \"offing-smoke-fixture\",\n  \"private\": true,\n  \"engines\": { \"node\": \">=18.0.0\" },\n  \"dependencies\": { \"request\": \"^2.88.0\" }\n}\n",
+              "after": "{\n  \"name\": \"offing-smoke-fixture\",\n  \"private\": true,\n  \"engines\": { \"node\": \">=18.0.0\" },\n  \"dependencies\": { \"request\": \"^2.88.2\" }\n}\n"
+            }
+          ],
+          "refusals": [],
+          "warnings": [
+            "request is deprecated"
+          ]
+        }
+      }
     }
   ]
 }

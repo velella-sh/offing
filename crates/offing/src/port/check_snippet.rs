@@ -8,6 +8,7 @@ use crate::port::fix_hint::with_fix_hints;
 use crate::port::offing_error::{PortError, PortResult};
 use crate::port::required::{CoreResult, JsError, js_trim, required};
 use crate::port::snippet_runtime::SnippetProjectFile;
+use crate::port::snippet_symbols::snippet_symbol_findings;
 use crate::port::temp_dir::TempDir;
 use crate::types::{Finding, ScanResult};
 
@@ -122,10 +123,17 @@ fn from_js(error: JsError) -> PortError {
 /// The scan boundary injected while `src/detectors/index.ts` belongs to another package.
 pub type SnippetScan<'a> = &'a dyn Fn(&str) -> CoreResult<ScanResult>;
 
+/// The normal path injects the recorded detector/engine answer and still computes symbols;
+/// an explicit TypeScript `options.scan` override skips the symbol scan.
+pub enum SnippetScanMode<'a> {
+    Normal(SnippetScan<'a>),
+    Override(SnippetScan<'a>),
+}
+
 /// ```typescript
 /// checkSnippet(input: SnippetInput, options: { scan?: typeof scanRepository } = {}): Promise<SnippetCheck>
 /// ```
-pub fn check_snippet(input: &SnippetInput, scan: Option<SnippetScan<'_>>) -> PortResult<Value> {
+pub fn check_snippet(input: &SnippetInput, scan: Option<SnippetScanMode<'_>>) -> PortResult<Value> {
     let SnippetInput {
         path,
         content,
@@ -141,10 +149,14 @@ pub fn check_snippet(input: &SnippetInput, scan: Option<SnippetScan<'_>>) -> Por
             "Invalid project file: {problem}"
         )));
     }
-    let Some(scan) = scan else {
-        return Err(PortError::plain(
-            "deferred: src/detectors/index.ts builtInDetectors is not wired yet",
-        ));
+    let (scan, include_symbols) = match scan {
+        Some(SnippetScanMode::Normal(scan)) => (scan, true),
+        Some(SnippetScanMode::Override(scan)) => (scan, false),
+        None => {
+            return Err(PortError::plain(
+                "deferred: src/detectors/index.ts builtInDetectors is not wired yet",
+            ));
+        }
     };
     let root = TempDir::new("snippet");
     let target = root.path().join(path);
@@ -154,8 +166,11 @@ pub fn check_snippet(input: &SnippetInput, scan: Option<SnippetScan<'_>>) -> Por
     std::fs::write(&target, content).map_err(|error| PortError::plain(error.to_string()))?;
     let directory = root.path().to_string_lossy().into_owned();
     let result = scan(&directory).map_err(from_js)?;
-    // The injected scan stands for `options.scan`, where TypeScript skips symbol findings.
-    let symbols: Vec<Finding> = Vec::new();
+    let symbols: Vec<Finding> = if include_symbols {
+        snippet_symbol_findings(path, content, None, project.as_ref()).map_err(from_js)?
+    } else {
+        Vec::new()
+    };
     let mut combined = result.findings;
     combined.extend(symbols);
     let described = describe_findings(&combined, content).map_err(from_js)?;

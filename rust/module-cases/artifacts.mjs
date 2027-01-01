@@ -1,8 +1,22 @@
 // Trusted adapter for the v0.1.9 recording of SBOM and image ingestion, inventory,
 // compatibility, drift command parsing/production claims, snippets and artifact flags.
+import { execFileSync } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+
+async function fileContents(contents) {
+  if (typeof contents === "string") return contents;
+  if (Buffer.isBuffer(contents) || contents instanceof Uint8Array) return contents;
+  if (contents && typeof contents.fixturePath === "string") {
+    return readFile(resolve(REPO_ROOT, contents.fixturePath));
+  }
+  if (contents && Array.isArray(contents.bytes)) return Buffer.from(contents.bytes);
+  throw new Error(`Unsupported file contents: ${JSON.stringify(contents)}`);
+}
 
 async function temporary(prefix) {
   return mkdtemp(join(tmpdir(), `offing-artifacts-recording-${prefix}-`));
@@ -14,11 +28,59 @@ async function withFiles(input, prefix, callback) {
     for (const [path, contents] of Object.entries(input.files ?? {})) {
       const target = join(root, path);
       await mkdir(dirname(target), { recursive: true });
-      await writeFile(target, contents);
+      await writeFile(target, await fileContents(contents));
     }
     return await callback(root);
   } finally {
     await rm(root, { recursive: true, force: true });
+  }
+}
+
+function replaceRoot(value, root) {
+  if (typeof value === "string") return value.replaceAll(root, "<root>");
+  if (Array.isArray(value)) return value.map((item) => replaceRoot(item, root));
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, replaceRoot(item, root)]));
+  }
+  return value;
+}
+
+function normalizeScanResult(result, root) {
+  const normalized = replaceRoot(result, root);
+  normalized.scannedAt = "2026-01-01T00:00:00.000Z";
+  if (normalized.data && typeof normalized.data === "object") {
+    if ("version" in normalized.data) normalized.data.version = "<data-version>";
+    if ("ageDays" in normalized.data) normalized.data.ageDays = 0;
+    if ("stale" in normalized.data) normalized.data.stale = false;
+  }
+  return normalized;
+}
+
+function replaceRootInError(error, root) {
+  if (error && typeof error === "object" && typeof error.message === "string") {
+    error.message = error.message.replaceAll(root, "<root>");
+  }
+  return error;
+}
+
+async function captureOutput(callback) {
+  let stdout = "";
+  let stderr = "";
+  const originalOut = process.stdout.write;
+  const originalErr = process.stderr.write;
+  process.stdout.write = (chunk) => {
+    stdout += String(chunk);
+    return true;
+  };
+  process.stderr.write = (chunk) => {
+    stderr += String(chunk);
+    return true;
+  };
+  try {
+    return { result: await callback(), stdout, stderr };
+  } finally {
+    process.stdout.write = originalOut;
+    process.stderr.write = originalErr;
   }
 }
 
@@ -80,6 +142,31 @@ export async function run(input, importOriginal) {
   switch (input.op) {
     case "sbom.scan":
       return scanSbom(input, importOriginal);
+    case "sbom.file":
+      return withFiles(input, "sbom-file", async (root) => {
+        const { scanSbomFile } = await importOriginal("sbom-scan.js");
+        try {
+          const result = await scanSbomFile(input.file, root, false);
+          return normalizeScanResult(result, root);
+        } catch (error) {
+          throw replaceRootInError(error, root);
+        }
+      });
+    case "sbom.scanFile":
+      return withFiles(input, "sbom-scan-file", async (root) => {
+        const { scanCycloneDxFile, scanSpdxFile } = await importOriginal("sbom/input.js");
+        const path = join(root, input.file);
+        try {
+          const results =
+            input.format === "cyclonedx" ? await scanCycloneDxFile(path) : await scanSpdxFile(path);
+          return replaceRoot(
+            results.map(({ data: _data, ...rest }) => rest),
+            root,
+          );
+        } catch (error) {
+          throw replaceRootInError(error, root);
+        }
+      });
     case "image.read": {
       return withFiles({ files: { "fixture.tar.gz": await readFile(input.archivePath) } }, "read", async (root) => {
         const { readImage } = await importOriginal("image-scan/input.js");
@@ -193,25 +280,37 @@ export async function run(input, importOriginal) {
       });
     case "drift.command": {
       const { driftCommand } = await importOriginal("drift/command.js");
-      let stdout = "";
-      let stderr = "";
-      const originalOut = process.stdout.write;
-      const originalErr = process.stderr.write;
-      process.stdout.write = (chunk) => {
-        stdout += String(chunk);
-        return true;
+      const { result, stdout, stderr } = await captureOutput(() => driftCommand(input.args ?? []));
+      return { code: result, stdout, stderr };
+    }
+    case "drift.align":
+      return withFiles(input, "drift-align", async (root) => {
+        const { driftCommand, collectAlignments } = await importOriginal("drift/command.js");
+        const { analyzeDrift, driftCollectors } = await importOriginal("drift/index.js");
+        const args = [root, "--runtime", input.runtime, "--align", input.release];
+        const { result, stdout, stderr } = await captureOutput(() => driftCommand(args));
+        const collectors = driftCollectors.filter((collector) => collector.runtime === input.runtime);
+        const report = await analyzeDrift(root, collectors);
+        const { files } = await collectAlignments(root, report, input.release);
+        return {
+          code: result,
+          stdout,
+          stderr,
+          files: Object.fromEntries([...files].map(([path, file]) => [path, file.lines.join("\n")])),
+        };
+      });
+    case "snippet.check": {
+      const { checkSnippet } = await importOriginal("check-snippet.js");
+      const snippet = {
+        path: input.path,
+        content: input.content,
+        ...(input.project === undefined ? {} : { project: input.project }),
       };
-      process.stderr.write = (chunk) => {
-        stderr += String(chunk);
-        return true;
-      };
-      try {
-        const code = await driftCommand(input.args ?? []);
-        return { code, stdout, stderr };
-      } finally {
-        process.stdout.write = originalOut;
-        process.stderr.write = originalErr;
+      if (input.mode === "override") {
+        const scan = async () => input.scan;
+        return await checkSnippet(snippet, { scan });
       }
+      return await checkSnippet(snippet);
     }
     case "snippet.inputProblem": {
       const { snippetInputProblem } = await importOriginal("check-snippet.js");
@@ -236,6 +335,15 @@ export async function run(input, importOriginal) {
         const { planUpgrade } = await importOriginal("upgrade/direct.js");
         const plan = await planUpgrade(root, input.name, input.version, undefined, "2026-01-01");
         return plan;
+      });
+    case "upgrade.plan":
+      return withFiles(input, "upgrade-plan", async (root) => {
+        if (input.git === true) {
+          execFileSync("git", ["init", "-q"], { cwd: root });
+          execFileSync("git", ["add", "-A"], { cwd: root });
+        }
+        const { planUpgrade } = await importOriginal("upgrade/direct.js");
+        return await planUpgrade(root, input.name, input.version, undefined, "2026-01-01");
       });
     case "cli.artifactFlag": {
       const { artifactFlag } = await importOriginal("cli-artifact-scan.js");
