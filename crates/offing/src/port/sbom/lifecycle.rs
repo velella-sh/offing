@@ -1,57 +1,63 @@
-//! Scaffold for `src/sbom/lifecycle.ts`.
+//! Port of `src/sbom/lifecycle.ts`.
 
-const SOURCE: &str = "src/sbom/lifecycle.ts";
+use serde_json::Value;
+use velella_ebb::data::load::BUNDLED_ECOSYSTEMS;
+use velella_ebb::registry::validate_registry_v2;
 
-/// ```typescript
-/// lifecycleRules(data?: ActiveData): Promise<RegistryV2Rule[]>
-/// ```
-pub fn lifecycle_rules(
-    _data_1: Option<&serde_json::Value>,
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "lifecycleRules")
+use crate::port::ebb_data::{CoreActiveData, get_active_data};
+use crate::port::required::{CoreResult, JsError};
+
+fn registry_rules(document: &Value) -> CoreResult<Vec<Value>> {
+    validate_registry_v2(document).map_err(|error| JsError::error(error.message))?;
+    Ok(document
+        .get("rules")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default())
 }
 
-/// ```typescript
-/// callback_10_28(ecosystem)
-/// ```
-pub fn lifecycle_rules_callback_10_28(
-    _ecosystem_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_10_28")
+/// All bundled lifecycle registry rules, read from the active data source.
+pub fn lifecycle_rules() -> CoreResult<Vec<Value>> {
+    lifecycle_rules_from_active(None)
 }
 
-/// ```typescript
-/// callback_12_29(registry)
-/// ```
-pub fn lifecycle_rules_callback_12_29(
-    _registry_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_12_29")
+/// Rules from an optional active data source, otherwise the active data.
+pub fn lifecycle_rules_from_active(data: Option<&CoreActiveData>) -> CoreResult<Vec<Value>> {
+    let mut rules = Vec::new();
+    match data {
+        Some(active) => {
+            for ecosystem in BUNDLED_ECOSYSTEMS {
+                let document = active.read(&format!("registry/{ecosystem}.json"))?;
+                rules.extend(registry_rules(&document)?);
+            }
+        }
+        None => {
+            let active = get_active_data()?;
+            for ecosystem in BUNDLED_ECOSYSTEMS {
+                let document = active.read(&format!("registry/{ecosystem}.json"))?;
+                rules.extend(registry_rules(&document)?);
+            }
+        }
+    }
+    Ok(rules)
 }
 
 /// ```typescript
 /// lifecyclePackageRules(rules: readonly RegistryV2Rule[]): RegistryV2Rule[]
 /// ```
-pub fn lifecycle_package_rules(
-    _rules_1: &[serde_json::Value],
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "lifecyclePackageRules")
-}
-
-/// ```typescript
-/// callback_16_23(rule)
-/// ```
-pub fn lifecycle_package_rules_callback_16_23(
-    _rule_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_16_23")
-}
-
-/// ```typescript
-/// callback_16_51({ kind })
-/// ```
-pub fn lifecycle_package_rules_callback_16_23_callback_16_51(
-    _binding_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_16_51")
+pub fn lifecycle_package_rules(rules: &[Value]) -> Vec<Value> {
+    rules
+        .iter()
+        .filter(|rule| {
+            !rule
+                .get("usage")
+                .and_then(Value::as_array)
+                .is_some_and(|usage| {
+                    usage
+                        .iter()
+                        .any(|item| item.get("kind").and_then(Value::as_str) == Some("symbol"))
+                })
+        })
+        .cloned()
+        .collect()
 }

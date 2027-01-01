@@ -1,183 +1,318 @@
-//! Scaffold for `src/inventory/docker.ts`.
+//! Port of `src/inventory/docker.ts`.
 
-const SOURCE: &str = "src/inventory/docker.ts";
+use std::sync::LazyLock;
+
+use regex::Regex;
+use serde_json::Value;
+use velella_ebb::purl::{PackageUrl, format_purl};
+
+use crate::port::detectors::container::parse_image::parse_image_reference;
+use crate::port::required::js_trim;
+
+use super::types::{InventoryItem, StaticImporter};
+
+const BASE_NAME_LABEL: &str = "org.opencontainers.image.base.name";
+const VERSION_LABEL: &str = "org.opencontainers.image.version";
+
+static IMAGE_ID: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^sha256:[0-9a-f]{64}$").expect("image id"));
+static VERSION_VALUE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^v?\d+(?:\.\d+){0,2}(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$")
+        .expect("version value")
+});
 
 /// ```typescript
-/// isRecord(value: unknown): value is UnknownRecord
+/// isRecord(value: unknown): value is Record<string, unknown>
 /// ```
-pub fn is_record(_value_1: &serde_json::Value) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "isRecord")
+pub fn is_record(value: &Value) -> bool {
+    value.is_object()
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Entry {
+    pub value: Value,
+    pub base: String,
 }
 
 /// ```typescript
 /// documentEntries(document: unknown): Entry[] | undefined
 /// ```
-pub fn document_entries(
-    _document_1: &serde_json::Value,
-) -> crate::StubResult<Option<Vec<serde_json::Value>>> {
-    crate::stub(SOURCE, "documentEntries")
-}
-
-/// ```typescript
-/// callback_39_25(value, index)
-/// ```
-pub fn document_entries_callback_39_25(
-    _value_1: &serde_json::Value,
-    _index_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_39_25")
-}
-
-/// ```typescript
-/// callback_44_12(line)
-/// ```
-pub fn document_entries_callback_44_12(
-    _line_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_44_12")
-}
-
-/// ```typescript
-/// callback_45_15(line)
-/// ```
-pub fn document_entries_callback_45_15(
-    _line_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_45_15")
-}
-
-/// ```typescript
-/// callback_56_23(value, index)
-/// ```
-pub fn document_entries_callback_56_23(
-    _value_1: &serde_json::Value,
-    _index_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_56_23")
+pub fn document_entries(document: &Value) -> Option<Vec<Entry>> {
+    if document.is_object() {
+        return Some(vec![Entry {
+            value: document.clone(),
+            base: String::new(),
+        }]);
+    }
+    if let Some(entries) = document.as_array() {
+        if entries.is_empty() || !entries.iter().all(Value::is_object) {
+            return None;
+        }
+        return Some(
+            entries
+                .iter()
+                .enumerate()
+                .map(|(index, value)| Entry {
+                    value: value.clone(),
+                    base: format!("/{index}"),
+                })
+                .collect(),
+        );
+    }
+    if let Some(text) = document.as_str() {
+        let lines: Vec<&str> = text
+            .split('\n')
+            .map(|line| js_trim(line.strip_suffix('\r').unwrap_or(line)))
+            .filter(|line| !line.is_empty())
+            .collect();
+        if lines.is_empty() {
+            return None;
+        }
+        let mut parsed = Vec::new();
+        for line in lines {
+            let value = crate::port::offing_error::js_json_parse(line).ok()?;
+            if !value.is_object() {
+                return None;
+            }
+            parsed.push(value);
+        }
+        return Some(
+            parsed
+                .into_iter()
+                .enumerate()
+                .map(|(index, value)| Entry {
+                    value,
+                    base: format!("/{index}"),
+                })
+                .collect(),
+        );
+    }
+    None
 }
 
 /// ```typescript
 /// isInspectEntry(value: UnknownRecord): boolean
 /// ```
-pub fn is_inspect_entry(_value_1: &serde_json::Value) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "isInspectEntry")
+pub fn is_inspect_entry(value: &Value) -> bool {
+    value.is_object()
+        && value.get("Id").is_some_and(Value::is_string)
+        && value.get("Config").is_some_and(|config| {
+            config.is_object() && config.get("Image").is_some_and(Value::is_string)
+        })
+        && value.get("State").is_some_and(Value::is_object)
 }
 
 /// ```typescript
 /// isComposeEntry(value: UnknownRecord): boolean
 /// ```
-pub fn is_compose_entry(_value_1: &serde_json::Value) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "isComposeEntry")
+pub fn is_compose_entry(value: &Value) -> bool {
+    value
+        .get("Service")
+        .and_then(Value::as_str)
+        .is_some_and(|service| !service.is_empty())
+        && value
+            .get("Image")
+            .and_then(Value::as_str)
+            .is_some_and(|image| !image.is_empty())
 }
 
 /// ```typescript
 /// detect(document: unknown): boolean
 /// ```
-pub fn detect(_document_1: &serde_json::Value) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "detect")
+pub fn detect(document: &Value) -> bool {
+    let Some(entries) = document_entries(document) else {
+        return false;
+    };
+    entries.iter().all(|entry| is_inspect_entry(&entry.value))
+        || entries.iter().all(|entry| is_compose_entry(&entry.value))
 }
 
-/// ```typescript
-/// callback_84_21(entry)
-/// ```
-pub fn detect_callback_84_21(_entry_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_84_21")
+fn image_purl(image: &Value) -> String {
+    let registry = image
+        .get("registry")
+        .and_then(Value::as_str)
+        .unwrap_or_default();
+    let repository = image
+        .get("repository")
+        .and_then(Value::as_str)
+        .unwrap_or_default();
+    let path = if registry == "docker.io" {
+        repository.to_owned()
+    } else {
+        format!("{registry}/{repository}")
+    };
+    let (namespace, name) = match path.rfind('/') {
+        Some(index) => (Some(path[..index].to_owned()), path[index + 1..].to_owned()),
+        None => (None, path.clone()),
+    };
+    let url = PackageUrl {
+        kind: "docker".into(),
+        namespace,
+        name,
+        version: None,
+        qualifiers: None,
+        subpath: None,
+    };
+    format_purl(&url).unwrap_or_else(|_| format!("pkg:docker/{path}"))
 }
 
-/// ```typescript
-/// callback_84_78(entry)
-/// ```
-pub fn detect_callback_84_78(_entry_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_84_78")
-}
-
-/// ```typescript
-/// imagePurl(image: ImageReference): string
-/// ```
-pub fn image_purl(_image_1: &serde_json::Value) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "imagePurl")
+#[derive(Clone, Debug, PartialEq)]
+pub struct ParsedImage {
+    pub purl: String,
+    pub version: Option<String>,
+    pub id_only: bool,
 }
 
 /// ```typescript
 /// parseImage(value: string): ParsedImage | undefined
 /// ```
-pub fn parse_image(_value_1: &str) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "parseImage")
+pub fn parse_image(value: &str) -> Option<ParsedImage> {
+    if IMAGE_ID.is_match(value) {
+        return Some(ParsedImage {
+            purl: "pkg:docker/image-id".into(),
+            version: Some(value.to_owned()),
+            id_only: true,
+        });
+    }
+    let image = parse_image_reference(value).ok().flatten()?;
+    let tag = image.get("tag").and_then(Value::as_str);
+    let version = tag
+        .filter(|tag| VERSION_VALUE.is_match(tag))
+        .map(str::to_owned);
+    Some(ParsedImage {
+        purl: image_purl(&image),
+        version,
+        id_only: false,
+    })
 }
 
-/// ```typescript
-/// toItem(file: string, pointer: string, resource: string, image: ParsedImage): InventoryItem
-/// ```
-pub fn to_item(
-    _file_1: &str,
-    _pointer_2: &str,
-    _resource_3: &str,
-    _image_4: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "toItem")
+fn to_item(file: &str, pointer: &str, resource: &str, image: &ParsedImage) -> InventoryItem {
+    InventoryItem {
+        importer: "docker".into(),
+        file: file.to_owned(),
+        pointer: pointer.to_owned(),
+        resource: resource.to_owned(),
+        purl: image.purl.clone(),
+        version: image.version.clone(),
+    }
 }
 
 /// ```typescript
 /// containerName(value: UnknownRecord): string | undefined
 /// ```
-pub fn container_name(_value_1: &serde_json::Value) -> crate::StubResult<Option<String>> {
-    crate::stub(SOURCE, "containerName")
+pub fn container_name(value: &Value) -> Option<String> {
+    let name = value.get("Name").and_then(Value::as_str)?;
+    let name = name.trim_start_matches('/');
+    (!name.is_empty()).then(|| name.to_owned())
 }
 
-/// ```typescript
-/// inspectItems(entry: Entry, file: string): InventoryItem[]
-/// ```
-pub fn inspect_items(
-    _entry_1: &serde_json::Value,
-    _file_2: &str,
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "inspectItems")
+fn inspect_items(entry: &Entry, file: &str) -> Vec<InventoryItem> {
+    let Some(config) = entry
+        .value
+        .get("Config")
+        .filter(|config| config.is_object())
+    else {
+        return Vec::new();
+    };
+    let Some(resource) = container_name(&entry.value) else {
+        return Vec::new();
+    };
+    let mut output = Vec::new();
+    let image = config
+        .get("Image")
+        .and_then(Value::as_str)
+        .and_then(parse_image);
+    if let Some(image) = &image {
+        output.push(to_item(
+            file,
+            &format!("{}/Config/Image", entry.base),
+            &resource,
+            image,
+        ));
+    }
+    let Some(labels) = config.get("Labels").filter(|labels| labels.is_object()) else {
+        return output;
+    };
+    if let Some(base_name) = labels.get(BASE_NAME_LABEL).and_then(Value::as_str)
+        && let Some(base) = parse_image(base_name)
+    {
+        output.push(to_item(
+            file,
+            &format!("{}/Config/Labels/{BASE_NAME_LABEL}", entry.base),
+            &resource,
+            &base,
+        ));
+    }
+    if let Some(label_version) = labels.get(VERSION_LABEL).and_then(Value::as_str)
+        && let Some(image) = &image
+        && !image.id_only
+        && VERSION_VALUE.is_match(label_version)
+    {
+        output.push(InventoryItem {
+            importer: "docker".into(),
+            file: file.to_owned(),
+            pointer: format!("{}/Config/Labels/{VERSION_LABEL}", entry.base),
+            resource,
+            purl: image.purl.clone(),
+            version: Some(label_version.to_owned()),
+        });
+    }
+    output
 }
 
-/// ```typescript
-/// composeItems(entry: Entry, file: string): InventoryItem[]
-/// ```
-pub fn compose_items(
-    _entry_1: &serde_json::Value,
-    _file_2: &str,
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "composeItems")
+fn compose_items(entry: &Entry, file: &str) -> Vec<InventoryItem> {
+    let Some(service) = entry.value.get("Service").and_then(Value::as_str) else {
+        return Vec::new();
+    };
+    let Some(image_value) = entry.value.get("Image").and_then(Value::as_str) else {
+        return Vec::new();
+    };
+    let Some(image) = parse_image(image_value) else {
+        return Vec::new();
+    };
+    vec![to_item(
+        file,
+        &format!("{}/Image", entry.base),
+        service,
+        &image,
+    )]
 }
 
 /// ```typescript
 /// items(document: unknown, file: string): InventoryItem[]
 /// ```
-pub fn items(
-    _document_1: &serde_json::Value,
-    _file_2: &str,
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "items")
+pub fn items(document: &Value, file: &str) -> Vec<InventoryItem> {
+    let Some(entries) = document_entries(document) else {
+        return Vec::new();
+    };
+    if entries.iter().all(|entry| is_compose_entry(&entry.value)) {
+        return entries
+            .iter()
+            .flat_map(|entry| compose_items(entry, file))
+            .collect();
+    }
+    if entries.iter().all(|entry| is_inspect_entry(&entry.value)) {
+        return entries
+            .iter()
+            .flat_map(|entry| inspect_items(entry, file))
+            .collect();
+    }
+    Vec::new()
 }
 
-/// ```typescript
-/// callback_173_21(entry)
-/// ```
-pub fn items_callback_173_21(_entry_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_173_21")
+fn detect_import(document: &Value, _file: &str) -> bool {
+    detect(document)
 }
 
-/// ```typescript
-/// callback_174_28(entry)
-/// ```
-pub fn items_callback_174_28(_entry_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_174_28")
+fn items_import(document: &Value, file: &str) -> Vec<InventoryItem> {
+    items(document, file)
 }
 
-/// ```typescript
-/// callback_175_21(entry)
-/// ```
-pub fn items_callback_175_21(_entry_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_175_21")
-}
-
-/// ```typescript
-/// callback_176_28(entry)
-/// ```
-pub fn items_callback_176_28(_entry_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_176_28")
+pub fn importer() -> StaticImporter {
+    StaticImporter {
+        id: "docker",
+        registries: &["container"],
+        detect: detect_import,
+        items: items_import,
+    }
 }

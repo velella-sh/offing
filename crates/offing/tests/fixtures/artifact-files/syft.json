@@ -1,0 +1,24 @@
+{
+  "descriptor": {
+    "name": "syft"
+  },
+  "artifacts": [
+    {
+      "name": "request",
+      "purl": "pkg:npm/request@2.88.2",
+      "version": "2.88.1"
+    },
+    {
+      "name": "checkout",
+      "purl": "pkg:github/actions/checkout",
+      "version": "v4"
+    },
+    {
+      "name": "unknown local component",
+      "purl": ""
+    },
+    {
+      "name": "another component"
+    }
+  ]
+}

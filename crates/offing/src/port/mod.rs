@@ -372,6 +372,8 @@ pub mod status_file;
 
 pub mod support_matrix_verification;
 
+pub mod temp_dir;
+
 pub mod test_runners;
 
 pub mod treemap;
