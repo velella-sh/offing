@@ -123,6 +123,29 @@ fn decode_host_percent(text: &str) -> Option<String> {
     String::from_utf8(output).ok()
 }
 
+fn forbidden_domain_code_point(character: char) -> bool {
+    matches!(
+        character,
+        '\u{0000}'
+            ..='\u{001F}'
+                | '\u{007F}'
+                | ' '
+                | '#'
+                | '%'
+                | '/'
+                | ':'
+                | '<'
+                | '>'
+                | '?'
+                | '@'
+                | '['
+                | '\\'
+                | ']'
+                | '^'
+                | '|'
+    )
+}
+
 fn sanitize_ascii_xn_url(url: &str) -> Option<(String, String)> {
     let cleaned: String = url
         .chars()
@@ -148,6 +171,9 @@ fn sanitize_ascii_xn_url(url: &str) -> Option<(String, String)> {
         _ => host_port,
     };
     let host = decode_host_percent(raw_host)?;
+    if host.chars().any(forbidden_domain_code_point) {
+        return None;
+    }
     let labels: Vec<&str> = host.split('.').collect();
     if !labels
         .iter()

@@ -734,6 +734,13 @@ fn swift_package_urls_match_whatwg_and_detector_identity() {
         "https://256.1/acme/demo.git",
         "https://0x10000000000000000/acme/Example-Library.git",
         "https://xn--a.example.127/acme/Example-Library.git",
+        "https://xn--a%2Fb.example/acme/Example-Library.git",
+        "https://xn--a%40b.example/acme/Example-Library.git",
+        "https://xn--a%5Cb.example/acme/Example-Library.git",
+        "https://xn--a%20b.example/acme/Example-Library.git",
+        "https://xn--a%25b.example/acme/Example-Library.git",
+        "https://xn--a%00b.example/acme/Example-Library.git",
+        "https://xn--a%7Fb.example/acme/Example-Library.git",
     ] {
         assert_eq!(swift::index::package_key(url), None, "{url}");
     }
@@ -817,6 +824,10 @@ fn swift_package_urls_match_whatwg_and_detector_identity() {
         (
             "https://xn--a.example.127/acme/Example-Library.git",
             "pkg:swift/xn--a.example.127/acme/example-library",
+        ),
+        (
+            "https://xn--a%2Fb.example/acme/Example-Library.git",
+            "pkg:swift/xn--a/b.example/acme/example-library",
         ),
     ] {
         let invalid_rule = rule(json!({
