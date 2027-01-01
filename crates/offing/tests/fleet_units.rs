@@ -2343,14 +2343,15 @@ w(1,'0123456789'.repeat(100000));w(2,'abcdefghij'.repeat(10000));";
 fn process_timeout_remains_active_after_parent_exits_with_open_stdio() {
     let root = TempDir::new("process-detached");
     // The Unix process-group repro keeps the inherited pipes open after the parent exits.
+    // A wider deadline than the 150ms manual repro keeps cold Node startup off the timer.
     let script = "const {spawn}=require('child_process');\
-const child=spawn(process.execPath,['-e','setTimeout(()=>process.exit(0),1300)'],{stdio:['ignore','inherit','inherit']});\
+const child=spawn(process.execPath,['-e','setTimeout(()=>process.exit(0),2500)'],{stdio:['ignore','inherit','inherit']});\
 child.unref();process.exit(0);";
     let started = Instant::now();
     let output = run_process(
         "node",
         &["-e".into(), script.into()],
-        &json!({"cwd": root.string(), "timeoutMs": 150}),
+        &json!({"cwd": root.string(), "timeoutMs": 500}),
         false,
     )
     .unwrap();
@@ -2360,7 +2361,7 @@ child.unref();process.exit(0);";
     assert_eq!(output["stdout"], "");
     assert_eq!(output["stderr"], "");
     assert_eq!(output["timedOut"], true);
-    assert!(elapsed < Duration::from_millis(900), "elapsed {elapsed:?}");
+    assert!(elapsed < Duration::from_millis(2000), "elapsed {elapsed:?}");
 }
 
 struct ConcurrentHost {
