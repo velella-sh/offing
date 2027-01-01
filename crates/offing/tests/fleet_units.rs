@@ -2341,9 +2341,15 @@ w(1,'0123456789'.repeat(100000));w(2,'abcdefghij'.repeat(10000));";
 #[test]
 fn process_timeout_remains_active_after_parent_exits_with_open_stdio() {
     let root = TempDir::new("process-detached");
-    let script = "const {spawn}=require('child_process');\
+    let script = if cfg!(windows) {
+        "const {spawn}=require('child_process');\
+const child=spawn(process.execPath,['-e','setTimeout(()=>process.exit(0),1300)'],{stdio:['ignore',process.stdout,process.stderr]});\
+child.unref();process.exit(0);"
+    } else {
+        "const {spawn}=require('child_process');\
 const child=spawn(process.execPath,['-e','setTimeout(()=>process.exit(0),1300)'],{stdio:['ignore','inherit','inherit']});\
-child.unref();process.exit(0);";
+child.unref();process.exit(0);"
+    };
     let started = Instant::now();
     let output = run_process(
         "node",
