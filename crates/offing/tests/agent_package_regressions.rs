@@ -106,6 +106,36 @@ fn npm_ranges_accept_wildcard_patch_and_reject_unsafe_integers() {
 }
 
 #[test]
+fn npm_hyphen_ranges_accept_leading_equals_prefixes() {
+    for (spec, version) in [
+        ("demo@=1.2 - 2", "1.2.0"),
+        ("demo@=1 - 1.2.3-0", "1.0.0"),
+        ("demo@=* - 2", "0.0.0"),
+        ("demo@=1.2 - =2", "1.2.0"),
+        ("demo@= 1.2 - 2", "1.2.0"),
+        ("demo@==1.2 - 2", "1.2.0"),
+    ] {
+        let package = parse_npm_package(spec).unwrap();
+        assert_eq!(package.version.as_deref(), Some(version), "{spec}");
+    }
+    for spec in [
+        "demo@^1.2 - 2",
+        "demo@~1.2 - 2",
+        "demo@>=1.2 - 2",
+        "demo@= - 2",
+        "demo@1.2 - =",
+        "demo@1.2 - 2.3 - 3",
+    ] {
+        let package = parse_npm_package(spec).unwrap();
+        assert_eq!(package.version, None, "{spec}");
+    }
+    let request =
+        parse_install("npm", &["install".to_owned(), "demo@=1.2 - 2".to_owned()]).unwrap();
+    let package = request.arguments[1].package.as_ref().unwrap();
+    assert_eq!(package.version.as_deref(), Some("1.2.0"));
+}
+
+#[test]
 fn inline_code_matches_the_baseline_backtick_regex() {
     let contents = |text: &str| -> Vec<String> {
         extract_answer(text)

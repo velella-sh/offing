@@ -11263,6 +11263,405 @@
           ]
         }
       }
+    },
+    {
+      "id": "guard.npmPackage.demo@=1.2 - 2",
+      "input": {
+        "op": "guard.parseNpmPackage",
+        "spec": "demo@=1.2 - 2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "purl": "pkg:npm/demo",
+          "version": "1.2.0",
+          "spec": "demo@=1.2 - 2"
+        }
+      }
+    },
+    {
+      "id": "guard.npmPackage.demo@=1 - 1.2.3-0",
+      "input": {
+        "op": "guard.parseNpmPackage",
+        "spec": "demo@=1 - 1.2.3-0"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "purl": "pkg:npm/demo",
+          "version": "1.0.0",
+          "spec": "demo@=1 - 1.2.3-0"
+        }
+      }
+    },
+    {
+      "id": "guard.npmPackage.demo@=* - 2",
+      "input": {
+        "op": "guard.parseNpmPackage",
+        "spec": "demo@=* - 2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "purl": "pkg:npm/demo",
+          "version": "0.0.0",
+          "spec": "demo@=* - 2"
+        }
+      }
+    },
+    {
+      "id": "guard.npmPackage.demo@=1.2 - =2",
+      "input": {
+        "op": "guard.parseNpmPackage",
+        "spec": "demo@=1.2 - =2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "purl": "pkg:npm/demo",
+          "version": "1.2.0",
+          "spec": "demo@=1.2 - =2"
+        }
+      }
+    },
+    {
+      "id": "guard.npmPackage.demo@= 1.2 - 2",
+      "input": {
+        "op": "guard.parseNpmPackage",
+        "spec": "demo@= 1.2 - 2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "purl": "pkg:npm/demo",
+          "version": "1.2.0",
+          "spec": "demo@= 1.2 - 2"
+        }
+      }
+    },
+    {
+      "id": "guard.npmPackage.demo@==1.2 - 2",
+      "input": {
+        "op": "guard.parseNpmPackage",
+        "spec": "demo@==1.2 - 2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "purl": "pkg:npm/demo",
+          "version": "1.2.0",
+          "spec": "demo@==1.2 - 2"
+        }
+      }
+    },
+    {
+      "id": "guard.npmPackage.demo@vv1.2 - 2",
+      "input": {
+        "op": "guard.parseNpmPackage",
+        "spec": "demo@vv1.2 - 2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "purl": "pkg:npm/demo",
+          "version": "1.2.0",
+          "spec": "demo@vv1.2 - 2"
+        }
+      }
+    },
+    {
+      "id": "guard.npmPackage.demo@=v1.2 - 2",
+      "input": {
+        "op": "guard.parseNpmPackage",
+        "spec": "demo@=v1.2 - 2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "purl": "pkg:npm/demo",
+          "version": "1.2.0",
+          "spec": "demo@=v1.2 - 2"
+        }
+      }
+    },
+    {
+      "id": "guard.npmPackage.demo@=1.x.3 - 2",
+      "input": {
+        "op": "guard.parseNpmPackage",
+        "spec": "demo@=1.x.3 - 2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "purl": "pkg:npm/demo",
+          "version": "1.0.0",
+          "spec": "demo@=1.x.3 - 2"
+        }
+      }
+    },
+    {
+      "id": "guard.npmPackage.demo@* - 2",
+      "input": {
+        "op": "guard.parseNpmPackage",
+        "spec": "demo@* - 2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "purl": "pkg:npm/demo",
+          "version": "0.0.0",
+          "spec": "demo@* - 2"
+        }
+      }
+    },
+    {
+      "id": "guard.npmPackage.demo@=x - 2",
+      "input": {
+        "op": "guard.parseNpmPackage",
+        "spec": "demo@=x - 2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "purl": "pkg:npm/demo",
+          "version": "0.0.0",
+          "spec": "demo@=x - 2"
+        }
+      }
+    },
+    {
+      "id": "guard.npmPackage.demo@1.2 - 2.3",
+      "input": {
+        "op": "guard.parseNpmPackage",
+        "spec": "demo@1.2 - 2.3"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "purl": "pkg:npm/demo",
+          "version": "1.2.0",
+          "spec": "demo@1.2 - 2.3"
+        }
+      }
+    },
+    {
+      "id": "guard.npmPackage.demo@1.2.3 - 2.3.4",
+      "input": {
+        "op": "guard.parseNpmPackage",
+        "spec": "demo@1.2.3 - 2.3.4"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "purl": "pkg:npm/demo",
+          "version": "1.2.3",
+          "spec": "demo@1.2.3 - 2.3.4"
+        }
+      }
+    },
+    {
+      "id": "guard.npmPackage.demo@1.x.3 - 2.x.4",
+      "input": {
+        "op": "guard.parseNpmPackage",
+        "spec": "demo@1.x.3 - 2.x.4"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "purl": "pkg:npm/demo",
+          "version": "1.0.0",
+          "spec": "demo@1.x.3 - 2.x.4"
+        }
+      }
+    },
+    {
+      "id": "guard.npmPackage.demo@=1.2 - 2 || =3 - 4",
+      "input": {
+        "op": "guard.parseNpmPackage",
+        "spec": "demo@=1.2 - 2 || =3 - 4"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "purl": "pkg:npm/demo",
+          "version": "1.2.0",
+          "spec": "demo@=1.2 - 2 || =3 - 4"
+        }
+      }
+    },
+    {
+      "id": "guard.npmPackage.demo@^1.2 - 2",
+      "input": {
+        "op": "guard.parseNpmPackage",
+        "spec": "demo@^1.2 - 2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "purl": "pkg:npm/demo",
+          "spec": "demo@^1.2 - 2"
+        }
+      }
+    },
+    {
+      "id": "guard.npmPackage.demo@~1.2 - 2",
+      "input": {
+        "op": "guard.parseNpmPackage",
+        "spec": "demo@~1.2 - 2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "purl": "pkg:npm/demo",
+          "spec": "demo@~1.2 - 2"
+        }
+      }
+    },
+    {
+      "id": "guard.npmPackage.demo@>=1.2 - 2",
+      "input": {
+        "op": "guard.parseNpmPackage",
+        "spec": "demo@>=1.2 - 2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "purl": "pkg:npm/demo",
+          "spec": "demo@>=1.2 - 2"
+        }
+      }
+    },
+    {
+      "id": "guard.npmPackage.demo@= - 2",
+      "input": {
+        "op": "guard.parseNpmPackage",
+        "spec": "demo@= - 2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "purl": "pkg:npm/demo",
+          "spec": "demo@= - 2"
+        }
+      }
+    },
+    {
+      "id": "guard.npmPackage.demo@1.2 - =",
+      "input": {
+        "op": "guard.parseNpmPackage",
+        "spec": "demo@1.2 - ="
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "purl": "pkg:npm/demo",
+          "spec": "demo@1.2 - ="
+        }
+      }
+    },
+    {
+      "id": "guard.npmPackage.demo@1.2 - 2.3 - 3",
+      "input": {
+        "op": "guard.parseNpmPackage",
+        "spec": "demo@1.2 - 2.3 - 3"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "purl": "pkg:npm/demo",
+          "spec": "demo@1.2 - 2.3 - 3"
+        }
+      }
+    },
+    {
+      "id": "guard.parseInstall.npm.demo@=1.2 - 2",
+      "input": {
+        "op": "guard.parseInstall",
+        "command": "npm",
+        "args": [
+          "install",
+          "demo@=1.2 - 2"
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "command": "npm",
+          "arguments": [
+            {
+              "value": "install"
+            },
+            {
+              "value": "demo@=1.2 - 2",
+              "package": {
+                "purl": "pkg:npm/demo",
+                "version": "1.2.0",
+                "spec": "demo@=1.2 - 2"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "guard.parseInstall.npm.demo@=1 - 1.2.3-0",
+      "input": {
+        "op": "guard.parseInstall",
+        "command": "npm",
+        "args": [
+          "install",
+          "demo@=1 - 1.2.3-0"
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "command": "npm",
+          "arguments": [
+            {
+              "value": "install"
+            },
+            {
+              "value": "demo@=1 - 1.2.3-0",
+              "package": {
+                "purl": "pkg:npm/demo",
+                "version": "1.0.0",
+                "spec": "demo@=1 - 1.2.3-0"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "guard.parseInstall.npm.demo@=* - 2",
+      "input": {
+        "op": "guard.parseInstall",
+        "command": "npm",
+        "args": [
+          "install",
+          "demo@=* - 2"
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "command": "npm",
+          "arguments": [
+            {
+              "value": "install"
+            },
+            {
+              "value": "demo@=* - 2",
+              "package": {
+                "purl": "pkg:npm/demo",
+                "version": "0.0.0",
+                "spec": "demo@=* - 2"
+              }
+            }
+          ]
+        }
+      }
     }
   ]
 }

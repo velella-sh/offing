@@ -1230,6 +1230,16 @@ fn hyphen_regex() -> &'static Regex {
     &PATTERN
 }
 
+fn parse_hyphen_partial(raw: &str) -> Option<PartialVersion> {
+    let trimmed = js_trim(raw).trim_start_matches(|character: char| {
+        character.is_whitespace() || matches!(character, 'v' | '=' | '\u{feff}')
+    });
+    if trimmed.is_empty() {
+        return None;
+    }
+    parse_partial(trimmed)
+}
+
 fn build_regex() -> &'static Regex {
     static PATTERN: LazyLock<Regex> =
         LazyLock::new(|| Regex::new(r"\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*").unwrap());
@@ -1324,8 +1334,8 @@ fn parse_range_part(range: &str) -> Option<Vec<Comparator>> {
         return Some(vec![Comparator::any()]);
     }
     if let Some(captures) = hyphen_regex().captures(trimmed) {
-        let left = parse_partial(&captures[1]);
-        let right = parse_partial(&captures[2]);
+        let left = parse_hyphen_partial(&captures[1]);
+        let right = parse_hyphen_partial(&captures[2]);
         if let (Some(left), Some(right)) = (left, right) {
             return hyphen_comparators(&left, &right).filter(|result| valid_comparators(result));
         }
