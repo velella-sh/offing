@@ -1537,6 +1537,55 @@ fn dotnet_default_path_order_places_halfwidth_katakana_before_cjk() {
 }
 
 #[test]
+fn java_default_path_order_places_prolonged_sound_mark_before_halfwidth_katakana() {
+    let repo = TempRepo::with_files(
+        "order-prolonged-java",
+        &[("ｰ/.java-version", "16\n"), ("ｱ/.java-version", "16\n")],
+    );
+    let analysis = java_detector_analyze(&context(repo.path())).unwrap();
+    assert_eq!(
+        triplets(&analysis),
+        vec![
+            (
+                "java.jdk.end-of-support-12-16".to_owned(),
+                "ｰ/.java-version".to_owned(),
+                1
+            ),
+            (
+                "java.jdk.end-of-support-12-16".to_owned(),
+                "ｱ/.java-version".to_owned(),
+                1
+            ),
+        ]
+    );
+}
+
+#[test]
+fn dotnet_default_path_order_places_prolonged_sound_mark_before_halfwidth_katakana() {
+    let global = r#"{"sdk":{"version":"3.1.426"}}"#;
+    let repo = TempRepo::with_files(
+        "order-prolonged-dotnet",
+        &[("ｰ/global.json", global), ("ｱ/global.json", global)],
+    );
+    let analysis = dotnet_detector_analyze(&context(repo.path())).unwrap();
+    assert_eq!(
+        triplets(&analysis),
+        vec![
+            (
+                "dotnet.runtime.end-of-support-3.1".to_owned(),
+                "ｰ/global.json".to_owned(),
+                1
+            ),
+            (
+                "dotnet.runtime.end-of-support-3.1".to_owned(),
+                "ｱ/global.json".to_owned(),
+                1
+            ),
+        ]
+    );
+}
+
+#[test]
 fn gradle_corpus_fixtures_match_ts_detector_expectations() {
     // Detector order is the oracle's; tests/gradle-corpus.test.ts asserts the same tuples
     // after the scan engine sorts findings by id and references by key.
