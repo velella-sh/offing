@@ -332,7 +332,10 @@ fn run_op(input: &Value) -> Result<Outcome, String> {
                 .ok_or_else(|| "unknown grammar".to_owned())?;
             let source = input["source"].as_str().unwrap_or("");
             match parse_source(grammar, source, None).map_err(|error| error.message)? {
-                Some(tree) => value_outcome(json!({ "error": tree.root_node().has_error() })),
+                Some(tree) => {
+                    let root = tree.root_node();
+                    value_outcome(json!({ "error": root.has_error(), "sexp": root.to_sexp() }))
+                }
                 None => Ok(Outcome::Undefined),
             }
         }

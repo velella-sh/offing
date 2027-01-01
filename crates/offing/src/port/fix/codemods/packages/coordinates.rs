@@ -8,11 +8,13 @@ use regex::Regex;
 use crate::port::detectors::special_support::{JS_SPACE_INNER, js_space_pattern};
 use crate::port::fix::codemods::packages::ebb_error;
 use crate::port::fix::codemods::packages::index::{build_manifest_patch, manifest_source};
-use crate::port::fix::codemods::shared::edits::{Edit, slice_utf16, utf16_len, utf16_offset};
+use crate::port::fix::codemods::shared::edits::{
+    Edit, TrackedPatch, slice_utf16, utf16_len, utf16_offset,
+};
 use crate::port::fix::codemods::shared::source::{basename, dirname, join_posix, resolve_posix};
 use crate::port::required::{CoreResult, JsError};
 use crate::port::source_files::source_files;
-use crate::types::{FilePatch, Finding, ScanResult};
+use crate::types::{Finding, ScanResult};
 use velella_ebb::vers::Comparator;
 
 pub fn reviewed_successors() -> HashMap<&'static str, &'static str> {
@@ -689,7 +691,7 @@ fn load_rules(registry: &str) -> CoreResult<Vec<serde_json::Value>> {
 pub fn plan_coordinate_replacements(
     result: &ScanResult,
     refuse: &mut dyn FnMut(&Finding, &str),
-) -> CoreResult<Vec<FilePatch>> {
+) -> CoreResult<Vec<TrackedPatch>> {
     let mut rules: HashMap<String, Vec<serde_json::Value>> = HashMap::new();
     let mut files: indexmap::IndexMap<String, CoordinateGroup> = indexmap::IndexMap::new();
     for finding in &result.findings {

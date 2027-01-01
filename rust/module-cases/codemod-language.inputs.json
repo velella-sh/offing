@@ -8389,6 +8389,45 @@
     }
   },
   {
+    "id": "k8s-doc-start-inline-block-prefix-space",
+    "input": {
+      "op": "shared.kubernetes",
+      "text": "--- apiVersion: extensions/v1beta1\nkind: Deployment\nmetadata:\n  annotations:\n    kompose.cmd: kompose convert -f docker-compose.yml\n    kompose.version: 1.18.0 ()\n  creationTimestamp: null\n  labels:\n    io.kompose.service: backend\n  name: backend\nspec:\n  replicas: 1\n  strategy:\n    type: Recreate\n  template:\n    metadata:\n      creationTimestamp: null\n      labels:\n        io.kompose.service: backend\n    spec:\n      containers:\n        - name: backend\n          image: example/backend\n",
+      "line": 1,
+      "api": {
+        "from": "extensions/v1beta1",
+        "kind": "Deployment",
+        "to": "apps/v1"
+      }
+    }
+  },
+  {
+    "id": "k8s-doc-start-inline-block-comment",
+    "input": {
+      "op": "shared.kubernetes",
+      "text": "---# note\napiVersion: extensions/v1beta1\nkind: Deployment\nmetadata:\n  annotations:\n    kompose.cmd: kompose convert -f docker-compose.yml\n    kompose.version: 1.18.0 ()\n  creationTimestamp: null\n  labels:\n    io.kompose.service: backend\n  name: backend\nspec:\n  replicas: 1\n  strategy:\n    type: Recreate\n  template:\n    metadata:\n      creationTimestamp: null\n      labels:\n        io.kompose.service: backend\n    spec:\n      containers:\n        - name: backend\n          image: example/backend\n",
+      "line": 2,
+      "api": {
+        "from": "extensions/v1beta1",
+        "kind": "Deployment",
+        "to": "apps/v1"
+      }
+    }
+  },
+  {
+    "id": "k8s-bom-second-document",
+    "input": {
+      "op": "shared.kubernetes",
+      "text": "---\nfoo: bar\n...\n﻿---\napiVersion: extensions/v1beta1\nkind: Deployment\nmetadata:\n  annotations:\n    kompose.cmd: kompose convert -f docker-compose.yml\n    kompose.version: 1.18.0 ()\n  creationTimestamp: null\n  labels:\n    io.kompose.service: backend\n  name: backend\nspec:\n  replicas: 1\n  strategy:\n    type: Recreate\n  template:\n    metadata:\n      creationTimestamp: null\n      labels:\n        io.kompose.service: backend\n    spec:\n      containers:\n        - name: backend\n          image: example/backend\n",
+      "line": 5,
+      "api": {
+        "from": "extensions/v1beta1",
+        "kind": "Deployment",
+        "to": "apps/v1"
+      }
+    }
+  },
+  {
     "id": "parse-fixture-node-buffer-idempotency-before-index-js",
     "input": {
       "op": "parse.source",

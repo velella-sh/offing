@@ -117,7 +117,7 @@ async function op(input, importOriginal) {
       const tree = await parseSource(input.grammar, input.source);
       if (!tree) return undefined;
       try {
-        return { error: tree.rootNode.hasError };
+        return { error: tree.rootNode.hasError, sexp: tree.rootNode.toString() };
       } finally {
         tree.delete();
       }

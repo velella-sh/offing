@@ -9,7 +9,7 @@ use regex::Regex;
 use crate::port::collation::locale_compare;
 use crate::port::detectors::special_support::js_space_pattern;
 use crate::port::fix::codemods::shared::edits::{
-    Edit, patch_for, slice_utf16, utf16_len, utf16_offset,
+    Edit, TrackedPatch, patch_for, slice_utf16, utf16_len, utf16_offset,
 };
 use crate::port::fix::codemods::shared::source::read_repository_file;
 use crate::port::fix::codemods::shared::targets::refusal_at;
@@ -802,7 +802,7 @@ fn php_sources(
 pub fn plan_with_refuse(
     result: &ScanResult,
     refuse: &mut dyn FnMut(&crate::types::Finding, &str),
-) -> CoreResult<Vec<FilePatch>> {
+) -> CoreResult<Vec<TrackedPatch>> {
     let sources = php_sources(&result.root, refuse)?;
     let declared = declared_functions(&sources);
     let mut patches = Vec::new();
@@ -836,7 +836,10 @@ pub fn plan_with_refuse(
 }
 
 pub fn plan(result: &ScanResult) -> CoreResult<Vec<FilePatch>> {
-    plan_with_refuse(result, &mut |_, _| {})
+    Ok(plan_with_refuse(result, &mut |_, _| {})?
+        .into_iter()
+        .map(TrackedPatch::into_patch)
+        .collect())
 }
 
 #[allow(dead_code)]

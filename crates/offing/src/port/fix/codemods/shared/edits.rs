@@ -1,9 +1,9 @@
 //! Port of `src/fix/codemods/shared/edits.ts`.
 
 use std::collections::HashMap;
-use std::sync::{LazyLock, Mutex};
+use std::ops::Deref;
 
-use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 use crate::port::agent_instructions::render_diff;
 use crate::types::FilePatch;
@@ -50,15 +50,11 @@ impl PartialEq for FixerPatch {
 
 impl FixerPatch {
     pub fn patch(&self) -> FilePatch {
-        let patch = FilePatch {
+        FilePatch {
             path: self.path.clone(),
             diff: self.diff.clone(),
             warnings: self.warnings.clone(),
-        };
-        if let Some(source) = &self.source {
-            remember_patch_edits(&patch, &source.before, &source.edits, source.combine);
         }
-        patch
     }
 }
 
@@ -154,89 +150,124 @@ struct PatchSource {
     combine: bool,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-struct PatchIdentity {
-    path_ptr: usize,
-    path_len: usize,
-    diff_ptr: usize,
-    diff_len: usize,
-}
-
+/// A visible patch paired with the edit spans that produced it, when it came from `patch_for`.
 #[derive(Clone, Debug)]
-struct StoredPatch {
-    path: String,
-    diff: String,
-    source: PatchSource,
+pub struct TrackedPatch {
+    patch: FilePatch,
+    source: Option<PatchSource>,
 }
 
-static SOURCES: LazyLock<Mutex<HashMap<PatchIdentity, StoredPatch>>> =
-    LazyLock::new(|| Mutex::new(HashMap::new()));
+impl TrackedPatch {
+    pub fn patch(&self) -> FilePatch {
+        self.patch.clone()
+    }
 
-fn patch_identity(patch: &FilePatch) -> PatchIdentity {
-    PatchIdentity {
-        path_ptr: patch.path.as_ptr() as usize,
-        path_len: patch.path.len(),
-        diff_ptr: patch.diff.as_ptr() as usize,
-        diff_len: patch.diff.len(),
+    pub fn into_patch(self) -> FilePatch {
+        self.patch
+    }
+}
+
+impl Deref for TrackedPatch {
+    type Target = FilePatch;
+
+    fn deref(&self) -> &Self::Target {
+        &self.patch
+    }
+}
+
+impl From<FilePatch> for TrackedPatch {
+    fn from(patch: FilePatch) -> Self {
+        Self {
+            patch,
+            source: None,
+        }
+    }
+}
+
+impl From<TrackedPatch> for FilePatch {
+    fn from(patch: TrackedPatch) -> Self {
+        patch.patch
+    }
+}
+
+/// A patch value that can receive a fixer label while keeping any available edit metadata.
+pub trait LabelablePatch {
+    fn labeled(&self, fixer: &str) -> FixerPatch;
+}
+
+impl LabelablePatch for FilePatch {
+    fn labeled(&self, fixer: &str) -> FixerPatch {
+        FixerPatch {
+            path: self.path.clone(),
+            diff: self.diff.clone(),
+            warnings: self.warnings.clone(),
+            fixer: fixer.to_owned(),
+            source: None,
+        }
+    }
+}
+
+impl LabelablePatch for TrackedPatch {
+    fn labeled(&self, fixer: &str) -> FixerPatch {
+        FixerPatch {
+            path: self.patch.path.clone(),
+            diff: self.patch.diff.clone(),
+            warnings: self.patch.warnings.clone(),
+            fixer: fixer.to_owned(),
+            source: self.source.clone(),
+        }
+    }
+}
+
+impl LabelablePatch for FixerPatch {
+    fn labeled(&self, fixer: &str) -> FixerPatch {
+        FixerPatch {
+            path: self.path.clone(),
+            diff: self.diff.clone(),
+            warnings: self.warnings.clone(),
+            fixer: fixer.to_owned(),
+            source: self.source.clone(),
+        }
+    }
+}
+
+impl PartialEq for TrackedPatch {
+    fn eq(&self, other: &Self) -> bool {
+        self.patch == other.patch
+    }
+}
+
+impl Serialize for TrackedPatch {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        self.patch.serialize(serializer)
+    }
+}
+
+impl<'de> Deserialize<'de> for TrackedPatch {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        Ok(Self::from(FilePatch::deserialize(deserializer)?))
     }
 }
 
 /// The patch for a file whose edits changed it, with its exact edited spans available to the planner.
-pub fn patch_for(path: &str, before: &str, edits: &[Edit], combine: bool) -> Option<FilePatch> {
+pub fn patch_for(path: &str, before: &str, edits: &[Edit], combine: bool) -> Option<TrackedPatch> {
     let patch = if edits.is_empty() {
         None
     } else {
         diff_for(path, before, &apply_edits(before, edits))
-    };
-    if let Some(patch) = &patch {
-        remember_patch_edits(patch, before, edits, combine);
-    }
-    patch
+    }?;
+    Some(TrackedPatch {
+        patch,
+        source: Some(PatchSource {
+            before: before.to_owned(),
+            edits: edits.to_vec(),
+            combine,
+        }),
+    })
 }
 
-/// Stores the exact spans behind a patch object while its owning strings keep their allocation identity.
-pub fn remember_patch_edits(patch: &FilePatch, before: &str, edits: &[Edit], combine: bool) {
-    SOURCES
-        .lock()
-        .unwrap_or_else(std::sync::PoisonError::into_inner)
-        .insert(
-            patch_identity(patch),
-            StoredPatch {
-                path: patch.path.clone(),
-                diff: patch.diff.clone(),
-                source: PatchSource {
-                    before: before.to_owned(),
-                    edits: edits.to_vec(),
-                    combine,
-                },
-            },
-        );
-}
-
-pub fn label_patch(patch: &FilePatch, fixer: &str) -> FixerPatch {
-    let source = {
-        let mut sources = SOURCES
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner);
-        let identity = patch_identity(patch);
-        match sources.get(&identity) {
-            Some(stored) if stored.path == patch.path && stored.diff == patch.diff => {
-                Some(stored.source.clone())
-            }
-            Some(_) => {
-                sources.remove(&identity);
-                None
-            }
-            None => None,
-        }
-    };
-    FixerPatch {
-        path: patch.path.clone(),
-        diff: patch.diff.clone(),
-        warnings: patch.warnings.clone(),
-        fixer: fixer.to_owned(),
-        source,
-    }
+pub fn label_patch<P: LabelablePatch + ?Sized>(patch: &P, fixer: &str) -> FixerPatch {
+    patch.labeled(fixer)
 }
 
 fn combine_group(path: &str, group: &[FixerPatch]) -> Vec<FixerPatch> {
@@ -345,16 +376,14 @@ mod tests {
     }
 
     #[test]
-    fn metadata_stays_with_patch_across_label_and_same_diff_plans() {
+    fn metadata_stays_with_each_patch_across_label_and_compose() {
         let before = "aaa\n";
         let first = patch_for("a.js", before, &[Edit::new(0, 1, "")], true).unwrap();
         let second = patch_for("a.js", before, &[Edit::new(1, 2, "")], true).unwrap();
-        assert_eq!(first, second);
-        let labeled_first = label_patch(&first, "first");
-        let labeled_second = label_patch(&second, "second");
-        let relabeled_second = label_patch(&labeled_second.patch(), "second");
+        assert_eq!(first.patch(), second.patch());
         let expected = diff_for("a.js", before, "a\n").unwrap();
-        let composed = compose_patches(&[labeled_first, relabeled_second]);
+        let composed =
+            compose_patches(&[label_patch(&first, "first"), label_patch(&second, "second")]);
         assert_eq!(composed.len(), 1);
         assert_eq!(composed[0].fixer, "first");
         assert_eq!(composed[0].diff, expected.diff);
@@ -364,6 +393,32 @@ mod tests {
         assert_eq!(reversed.len(), 1);
         assert_eq!(reversed[0].fixer, "second");
         assert_eq!(reversed[0].diff, expected.diff);
+
+        let relabeled = label_patch(&label_patch(&first, "first"), "relabeled");
+        let composed = compose_patches(&[relabeled, label_patch(&second, "second")]);
+        assert_eq!(composed.len(), 1);
+        assert_eq!(composed[0].fixer, "relabeled");
+        assert_eq!(composed[0].diff, expected.diff);
+    }
+
+    #[test]
+    fn plain_diff_patches_have_no_metadata_and_do_not_merge() {
+        let before = "aaa\n";
+        let tracked = patch_for("a.js", before, &[Edit::new(0, 1, "")], true).unwrap();
+        let fresh = diff_for("a.js", before, "aa\n").unwrap();
+        assert_eq!(fresh, tracked.patch());
+        let merged =
+            compose_patches(&[label_patch(&tracked, "first"), label_patch(&fresh, "fresh")]);
+        assert_eq!(merged.len(), 2);
+        assert_eq!(merged[0].fixer, "first");
+        assert_eq!(merged[1].fixer, "fresh");
+        assert_eq!(merged[0].diff, tracked.patch().diff);
+        assert_eq!(merged[1].diff, fresh.diff);
+
+        let tracked_json = serde_json::to_value(&tracked).unwrap();
+        assert_eq!(tracked_json, serde_json::to_value(tracked.patch()).unwrap());
+        let labeled_json = serde_json::to_value(label_patch(&tracked, "first")).unwrap();
+        assert!(labeled_json.get("source").is_none());
     }
 
     #[test]

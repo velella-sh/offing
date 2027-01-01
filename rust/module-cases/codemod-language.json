@@ -14639,6 +14639,69 @@
       }
     },
     {
+      "id": "k8s-doc-start-inline-block-prefix-space",
+      "input": {
+        "op": "shared.kubernetes",
+        "text": "--- apiVersion: extensions/v1beta1\nkind: Deployment\nmetadata:\n  annotations:\n    kompose.cmd: kompose convert -f docker-compose.yml\n    kompose.version: 1.18.0 ()\n  creationTimestamp: null\n  labels:\n    io.kompose.service: backend\n  name: backend\nspec:\n  replicas: 1\n  strategy:\n    type: Recreate\n  template:\n    metadata:\n      creationTimestamp: null\n      labels:\n        io.kompose.service: backend\n    spec:\n      containers:\n        - name: backend\n          image: example/backend\n",
+        "line": 1,
+        "api": {
+          "from": "extensions/v1beta1",
+          "kind": "Deployment",
+          "to": "apps/v1"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "reason": "The Kubernetes resource at the finding no longer matches the parsed API version and kind."
+        }
+      }
+    },
+    {
+      "id": "k8s-doc-start-inline-block-comment",
+      "input": {
+        "op": "shared.kubernetes",
+        "text": "---# note\napiVersion: extensions/v1beta1\nkind: Deployment\nmetadata:\n  annotations:\n    kompose.cmd: kompose convert -f docker-compose.yml\n    kompose.version: 1.18.0 ()\n  creationTimestamp: null\n  labels:\n    io.kompose.service: backend\n  name: backend\nspec:\n  replicas: 1\n  strategy:\n    type: Recreate\n  template:\n    metadata:\n      creationTimestamp: null\n      labels:\n        io.kompose.service: backend\n    spec:\n      containers:\n        - name: backend\n          image: example/backend\n",
+        "line": 2,
+        "api": {
+          "from": "extensions/v1beta1",
+          "kind": "Deployment",
+          "to": "apps/v1"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "reason": "The Kubernetes resource at the finding no longer matches the parsed API version and kind."
+        }
+      }
+    },
+    {
+      "id": "k8s-bom-second-document",
+      "input": {
+        "op": "shared.kubernetes",
+        "text": "---\nfoo: bar\n...\n﻿---\napiVersion: extensions/v1beta1\nkind: Deployment\nmetadata:\n  annotations:\n    kompose.cmd: kompose convert -f docker-compose.yml\n    kompose.version: 1.18.0 ()\n  creationTimestamp: null\n  labels:\n    io.kompose.service: backend\n  name: backend\nspec:\n  replicas: 1\n  strategy:\n    type: Recreate\n  template:\n    metadata:\n      creationTimestamp: null\n      labels:\n        io.kompose.service: backend\n    spec:\n      containers:\n        - name: backend\n          image: example/backend\n",
+        "line": 5,
+        "api": {
+          "from": "extensions/v1beta1",
+          "kind": "Deployment",
+          "to": "apps/v1"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "edits": [
+            {
+              "start": 273,
+              "end": 273,
+              "replacement": "selector:\n    matchLabels:\n      io.kompose.service: backend\n  "
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "parse-fixture-node-buffer-idempotency-before-index-js",
       "input": {
         "op": "parse.source",
@@ -14648,7 +14711,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(program (lexical_declaration (variable_declarator name: (object_pattern (shorthand_property_identifier_pattern)) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (new_expression constructor: (identifier) arguments: (arguments (number))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (new_expression constructor: (identifier) arguments: (arguments (string (string_fragment)) (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (new_expression constructor: (identifier) arguments: (arguments (array (number) (number) (number)))))) (lexical_declaration (variable_declarator name: (identifier) value: (new_expression constructor: (identifier) arguments: (arguments (number))))))"
         }
       }
     },
@@ -14662,7 +14726,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(program (lexical_declaration (variable_declarator name: (object_pattern (shorthand_property_identifier_pattern)) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (number))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (string (string_fragment)) (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (array (number) (number) (number)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (number))))))"
         }
       }
     },
@@ -14676,7 +14741,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(program (lexical_declaration (variable_declarator name: (object_pattern (shorthand_property_identifier_pattern)) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (number))) (expression_statement (new_expression constructor: (identifier) arguments: (arguments (identifier)))) (expression_statement (new_expression constructor: (identifier) arguments: (arguments (binary_expression left: (identifier) right: (number))))) (expression_statement (new_expression constructor: (identifier) arguments: (arguments (number) (number) (number)))) (expression_statement (new_expression constructor: (identifier) arguments: (arguments (template_string (string_fragment) (template_substitution (identifier)))))) (expression_statement (new_expression constructor: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (number)))) (expression_statement (call_expression function: (identifier) arguments: (arguments (number)))))"
         }
       }
     },
@@ -14690,7 +14756,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(program (comment) (lexical_declaration (variable_declarator name: (identifier) value: (number))) (expression_statement (new_expression constructor: (identifier) arguments: (arguments (as_expression (identifier) (predefined_type))))) (expression_statement (new_expression constructor: (identifier) arguments: (arguments (non_null_expression (identifier))))) (expression_statement (new_expression constructor: (identifier) arguments: (arguments (type_assertion (type_arguments (predefined_type)) (identifier))))))"
         }
       }
     },
@@ -14704,7 +14771,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(program (lexical_declaration (variable_declarator name: (object_pattern (shorthand_property_identifier_pattern)) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (number))) (expression_statement (new_expression constructor: (identifier) arguments: (arguments (identifier)))) (expression_statement (new_expression constructor: (identifier) arguments: (arguments (binary_expression left: (identifier) right: (number))))) (expression_statement (new_expression constructor: (identifier) arguments: (arguments (number) (number) (number)))) (expression_statement (new_expression constructor: (identifier) arguments: (arguments (template_string (string_fragment) (template_substitution (identifier)))))) (expression_statement (new_expression constructor: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (number)))) (expression_statement (call_expression function: (identifier) arguments: (arguments (number)))))"
         }
       }
     },
@@ -14718,7 +14786,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(program (comment) (lexical_declaration (variable_declarator name: (identifier) value: (number))) (expression_statement (new_expression constructor: (identifier) arguments: (arguments (as_expression (identifier) (predefined_type))))) (expression_statement (new_expression constructor: (identifier) arguments: (arguments (non_null_expression (identifier))))) (expression_statement (new_expression constructor: (identifier) arguments: (arguments (type_assertion (type_arguments (predefined_type)) (identifier))))))"
         }
       }
     },
@@ -14732,7 +14801,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(program (lexical_declaration (variable_declarator name: (object_pattern (shorthand_property_identifier_pattern)) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (new_expression constructor: (identifier) arguments: (arguments (number))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (identifier) arguments: (arguments (number))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (new_expression constructor: (identifier) arguments: (arguments (string (string_fragment)) (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (new_expression constructor: (identifier) arguments: (arguments (array (number) (number) (number)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (identifier) arguments: (arguments (array (number) (number)))))) (lexical_declaration (variable_declarator name: (identifier) value: (new_expression constructor: (identifier) arguments: (arguments (template_string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (new_expression constructor: (identifier) arguments: (arguments (array (call_expression function: (identifier) arguments: (arguments (number)))))))) (lexical_declaration (variable_declarator name: (identifier) value: (new_expression constructor: (identifier) arguments: (arguments (number))))))"
         }
       }
     },
@@ -14746,7 +14816,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(program (comment) (import_statement (import_clause (named_imports (import_specifier name: (identifier)))) source: (string (string_fragment))) (lexical_declaration (variable_declarator name: (identifier) type: (type_annotation (type_identifier)) value: (new_expression constructor: (identifier) arguments: (arguments (number))))) (lexical_declaration (variable_declarator name: (identifier) type: (type_annotation (type_identifier)) value: (call_expression function: (identifier) arguments: (arguments (number))))) (lexical_declaration (variable_declarator name: (identifier) type: (type_annotation (type_identifier)) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) type: (type_annotation (type_identifier)) value: (new_expression constructor: (identifier) arguments: (arguments (string (string_fragment)) (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) type: (type_annotation (type_identifier)) value: (new_expression constructor: (identifier) arguments: (arguments (array (number) (number) (number)))))) (lexical_declaration (variable_declarator name: (identifier) type: (type_annotation (type_identifier)) value: (call_expression function: (identifier) arguments: (arguments (array (number) (number)))))) (lexical_declaration (variable_declarator name: (identifier) type: (type_annotation (type_identifier)) value: (new_expression constructor: (identifier) arguments: (arguments (template_string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (new_expression constructor: (identifier) arguments: (arguments (number))))))"
         }
       }
     },
@@ -14760,7 +14831,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(program (lexical_declaration (variable_declarator name: (object_pattern (shorthand_property_identifier_pattern)) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (number))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (number))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (string (string_fragment)) (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (array (number) (number) (number)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (array (number) (number)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (template_string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (array (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (number)))))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (number))))))"
         }
       }
     },
@@ -14774,7 +14846,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(program (comment) (import_statement (import_clause (named_imports (import_specifier name: (identifier)))) source: (string (string_fragment))) (lexical_declaration (variable_declarator name: (identifier) type: (type_annotation (type_identifier)) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (number))))) (lexical_declaration (variable_declarator name: (identifier) type: (type_annotation (type_identifier)) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (number))))) (lexical_declaration (variable_declarator name: (identifier) type: (type_annotation (type_identifier)) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) type: (type_annotation (type_identifier)) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (string (string_fragment)) (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) type: (type_annotation (type_identifier)) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (array (number) (number) (number)))))) (lexical_declaration (variable_declarator name: (identifier) type: (type_annotation (type_identifier)) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (array (number) (number)))))) (lexical_declaration (variable_declarator name: (identifier) type: (type_annotation (type_identifier)) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (template_string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (number))))))"
         }
       }
     },
@@ -14788,7 +14861,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(program (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments)))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments)))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments)))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (string (string_fragment)) (string (string_fragment)))))))"
         }
       }
     },
@@ -14802,7 +14876,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(program (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments)))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments)))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments)))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (string (string_fragment)) (string (string_fragment)))))))"
         }
       }
     },
@@ -14816,7 +14891,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(program (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (object_pattern (pair_pattern key: (property_identifier) value: (identifier))) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (object_pattern (shorthand_property_identifier_pattern)) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (expression_statement (call_expression function: (identifier) arguments: (arguments))) (expression_statement (call_expression function: (identifier) arguments: (arguments))) (expression_statement (call_expression function: (member_expression object: (identifier) property: (property_identifier)) optional_chain: (optional_chain) arguments: (arguments))) (expression_statement (call_expression function: (member_expression object: (identifier) optional_chain: (optional_chain) property: (property_identifier)) arguments: (arguments))) (expression_statement (call_expression function: (subscript_expression object: (identifier) index: (string (string_fragment))) arguments: (arguments))))"
         }
       }
     },
@@ -14830,7 +14906,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(program (comment) (import_statement (import_clause (namespace_import (identifier))) source: (string (string_fragment))) (import_statement (import_clause (named_imports (import_specifier name: (identifier) alias: (identifier)))) source: (string (string_fragment))) (import_statement (import_clause (named_imports (import_specifier name: (identifier)))) source: (string (string_fragment))) (expression_statement (call_expression function: (identifier) arguments: (arguments))) (expression_statement (call_expression function: (identifier) arguments: (arguments))) (expression_statement (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments))) (expression_statement (call_expression function: (member_expression object: (identifier) optional_chain: (optional_chain) property: (property_identifier)) arguments: (arguments))) (expression_statement (call_expression function: (subscript_expression object: (identifier) index: (string (string_fragment))) arguments: (arguments))))"
         }
       }
     },
@@ -14844,7 +14921,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(program (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (object_pattern (pair_pattern key: (property_identifier) value: (identifier))) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (object_pattern (shorthand_property_identifier_pattern)) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (expression_statement (call_expression function: (identifier) arguments: (arguments))) (expression_statement (call_expression function: (identifier) arguments: (arguments))) (expression_statement (call_expression function: (member_expression object: (identifier) property: (property_identifier)) optional_chain: (optional_chain) arguments: (arguments))) (expression_statement (call_expression function: (member_expression object: (identifier) optional_chain: (optional_chain) property: (property_identifier)) arguments: (arguments))) (expression_statement (call_expression function: (subscript_expression object: (identifier) index: (string (string_fragment))) arguments: (arguments))))"
         }
       }
     },
@@ -14858,7 +14936,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(program (comment) (import_statement (import_clause (namespace_import (identifier))) source: (string (string_fragment))) (import_statement (import_clause (named_imports (import_specifier name: (identifier) alias: (identifier)))) source: (string (string_fragment))) (import_statement (import_clause (named_imports (import_specifier name: (identifier)))) source: (string (string_fragment))) (expression_statement (call_expression function: (identifier) arguments: (arguments))) (expression_statement (call_expression function: (identifier) arguments: (arguments))) (expression_statement (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments))) (expression_statement (call_expression function: (member_expression object: (identifier) optional_chain: (optional_chain) property: (property_identifier)) arguments: (arguments))) (expression_statement (call_expression function: (subscript_expression object: (identifier) index: (string (string_fragment))) arguments: (arguments))))"
         }
       }
     },
@@ -14872,7 +14951,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(program (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments)))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments)))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments)))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (string (string_fragment)) (string (string_fragment)))))))"
         }
       }
     },
@@ -14886,7 +14966,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(program (comment) (import_statement (import_clause (namespace_import (identifier))) source: (string (string_fragment))) (import_statement (import_clause (namespace_import (identifier))) source: (string (string_fragment))) (import_statement (import_clause (namespace_import (identifier))) source: (string (string_fragment))) (import_statement (import_clause (namespace_import (identifier))) source: (string (string_fragment))) (lexical_declaration (variable_declarator name: (identifier) type: (type_annotation (predefined_type)) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments)))) (lexical_declaration (variable_declarator name: (identifier) type: (type_annotation (predefined_type)) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) type: (type_annotation (predefined_type)) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments)))) (lexical_declaration (variable_declarator name: (identifier) type: (type_annotation (predefined_type)) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments)))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (string (string_fragment)) (string (string_fragment)))))))"
         }
       }
     },
@@ -14900,7 +14981,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(program (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments)))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments)))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments)))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (string (string_fragment)) (string (string_fragment)))))))"
         }
       }
     },
@@ -14914,7 +14996,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(program (comment) (import_statement (import_clause (namespace_import (identifier))) source: (string (string_fragment))) (import_statement (import_clause (namespace_import (identifier))) source: (string (string_fragment))) (import_statement (import_clause (namespace_import (identifier))) source: (string (string_fragment))) (import_statement (import_clause (namespace_import (identifier))) source: (string (string_fragment))) (lexical_declaration (variable_declarator name: (identifier) type: (type_annotation (predefined_type)) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments)))) (lexical_declaration (variable_declarator name: (identifier) type: (type_annotation (predefined_type)) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) type: (type_annotation (predefined_type)) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments)))) (lexical_declaration (variable_declarator name: (identifier) type: (type_annotation (predefined_type)) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments)))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (member_expression object: (identifier) property: (property_identifier)) arguments: (arguments (string (string_fragment)) (string (string_fragment)))))))"
         }
       }
     },
@@ -14928,7 +15011,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (string (string_start) (string_content) (string_end)))))))"
         }
       }
     },
@@ -14942,7 +15026,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier) (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)) arguments: (argument_list (string (string_start) (string_content) (string_end)))))))"
         }
       }
     },
@@ -14956,7 +15041,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list)))))"
         }
       }
     },
@@ -14970,7 +15056,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier) (identifier))) (expression_statement (assignment left: (identifier) right: (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)))))"
         }
       }
     },
@@ -14984,7 +15071,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list)))))"
         }
       }
     },
@@ -14998,7 +15086,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)))))"
         }
       }
     },
@@ -15012,7 +15101,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (string (string_start) (string_content) (string_end)))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list)))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list)))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (string (string_start) (string_content) (string_end)))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (string (string_start) (string_content) (string_end)))))))"
         }
       }
     },
@@ -15026,7 +15116,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (import_statement name: (dotted_name (identifier))) (import_statement name: (dotted_name (identifier) (identifier))) (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (string (string_start) (string_content) (string_end)))))) (expression_statement (assignment left: (identifier) right: (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)))) (expression_statement (assignment left: (identifier) right: (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)) arguments: (argument_list (string (string_start) (string_content) (string_end)))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)) arguments: (argument_list (string (string_start) (string_content) (string_end)))))))"
         }
       }
     },
@@ -15040,7 +15131,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (string (string_start) (string_content) (string_end)))))))"
         }
       }
     },
@@ -15054,7 +15146,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (string (string_start) (string_content) (string_end)))))))"
         }
       }
     },
@@ -15068,7 +15161,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (string (string_start) (string_content) (string_end)))))))"
         }
       }
     },
@@ -15082,7 +15176,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (string (string_start) (string_content) (string_end)))))))"
         }
       }
     },
@@ -15096,7 +15191,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (aliased_import name: (dotted_name (identifier)) alias: (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier))))))"
         }
       }
     },
@@ -15110,7 +15206,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (aliased_import name: (dotted_name (identifier)) alias: (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier))))))"
         }
       }
     },
@@ -15124,7 +15221,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (identifier) arguments: (argument_list (identifier))))))"
         }
       }
     },
@@ -15138,7 +15236,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (identifier) arguments: (argument_list (identifier))))))"
         }
       }
     },
@@ -15152,7 +15251,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (string (string_start) (string_content) (string_end)))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (string (string_start) (string_content) (string_end)) (list_splat (identifier)))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (string (string_start) (string_content) (string_end)) (string (string_start) (string_content) (string_end)))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list)))))"
         }
       }
     },
@@ -15166,7 +15266,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (string (string_start) (string_content) (string_end)))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (string (string_start) (string_content) (string_end)) (list_splat (identifier)))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (string (string_start) (string_content) (string_end)) (string (string_start) (string_content) (string_end)))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list)))))"
         }
       }
     },
@@ -15180,7 +15281,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (keyword_argument name: (identifier) value: (attribute object: (identifier) attribute: (identifier))))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (keyword_argument name: (identifier) value: (true)))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (string (string_start) (string_content) (string_end)) (true))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (string (string_start) (string_content) (string_end)) (keyword_argument name: (identifier) value: (list)) (keyword_argument name: (identifier) value: (integer)))))))"
         }
       }
     },
@@ -15194,7 +15296,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (keyword_argument name: (identifier) value: (attribute object: (identifier) attribute: (identifier))))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (keyword_argument name: (identifier) value: (true)))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (string (string_start) (string_content) (string_end)) (true))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (string (string_start) (string_content) (string_end)) (keyword_argument name: (identifier) value: (list)) (keyword_argument name: (identifier) value: (integer)))))))"
         }
       }
     },
@@ -15208,7 +15311,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier)) name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier))))))"
         }
       }
     },
@@ -15222,7 +15326,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier)) name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier))))))"
         }
       }
     },
@@ -15236,7 +15341,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (attribute object: (identifier) attribute: (identifier)))) (expression_statement (assignment left: (identifier) right: (call function: (identifier) arguments: (argument_list (identifier))))))"
         }
       }
     },
@@ -15250,7 +15356,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (attribute object: (identifier) attribute: (identifier)))) (expression_statement (assignment left: (identifier) right: (call function: (identifier) arguments: (argument_list (identifier))))))"
         }
       }
     },
@@ -15264,7 +15371,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier))))))"
         }
       }
     },
@@ -15278,7 +15386,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier))))))"
         }
       }
     },
@@ -15292,7 +15401,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (string (string_start) (string_content) (string_end)))))))"
         }
       }
     },
@@ -15306,7 +15416,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier) (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)) arguments: (argument_list (string (string_start) (string_content) (string_end)))))))"
         }
       }
     },
@@ -15320,7 +15431,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (import_statement name: (dotted_name (identifier))) (import_statement name: (dotted_name (identifier))) (class_definition name: (identifier) superclasses: (argument_list (attribute object: (identifier) attribute: (identifier))) body: (block (function_definition name: (identifier) parameters: (parameters (identifier)) body: (block (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list)))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier))))))"
         }
       }
     },
@@ -15334,7 +15446,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (import_statement name: (dotted_name (identifier))) (import_statement name: (dotted_name (identifier))) (class_definition name: (identifier) superclasses: (argument_list (attribute object: (identifier) attribute: (identifier))) body: (block (function_definition name: (identifier) parameters: (parameters (identifier)) body: (block (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list)))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier))))))"
         }
       }
     },
@@ -15348,7 +15461,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier))) (class_definition name: (identifier) superclasses: (argument_list (identifier)) body: (block (function_definition name: (identifier) parameters: (parameters (identifier)) body: (block (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (dictionary (pair key: (string (string_start) (string_content) (string_end)) value: (integer))) (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))))))))"
         }
       }
     },
@@ -15362,7 +15476,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier))) (class_definition name: (identifier) superclasses: (argument_list (identifier)) body: (block (function_definition name: (identifier) parameters: (parameters (identifier)) body: (block (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (dictionary (pair key: (string (string_start) (string_content) (string_end)) value: (integer))) (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))))))))"
         }
       }
     },
@@ -15376,7 +15491,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (import_statement name: (dotted_name (identifier))) (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier))) (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list)))) (expression_statement (assignment left: (identifier) right: (call function: (identifier) arguments: (argument_list)))) (expression_statement (assignment left: (identifier) right: (attribute object: (identifier) attribute: (identifier)))) (expression_statement (assignment left: (identifier) right: (identifier))) (expression_statement (assignment left: (identifier) right: (attribute object: (identifier) attribute: (identifier)))))"
         }
       }
     },
@@ -15390,7 +15506,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (import_statement name: (dotted_name (identifier))) (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier))) (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list)))) (expression_statement (assignment left: (identifier) right: (call function: (identifier) arguments: (argument_list)))) (expression_statement (assignment left: (identifier) right: (attribute object: (identifier) attribute: (identifier)))) (expression_statement (assignment left: (identifier) right: (identifier))) (expression_statement (assignment left: (identifier) right: (attribute object: (identifier) attribute: (identifier)))))"
         }
       }
     },
@@ -15404,7 +15521,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier))) (class_definition name: (identifier) superclasses: (argument_list (identifier)) body: (block (function_definition name: (identifier) parameters: (parameters (identifier)) body: (block (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (dictionary (pair key: (string (string_start) (string_content) (string_end)) value: (integer))) (identifier)))))))))"
         }
       }
     },
@@ -15418,7 +15536,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier))) (class_definition name: (identifier) superclasses: (argument_list (identifier)) body: (block (function_definition name: (identifier) parameters: (parameters (identifier)) body: (block (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (dictionary (pair key: (string (string_start) (string_content) (string_end)) value: (integer))) (identifier)))))))))"
         }
       }
     },
@@ -15432,7 +15551,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) name: (aliased_import name: (dotted_name (identifier)) alias: (identifier))) (import_from_statement module_name: (dotted_name (identifier)) name: (aliased_import name: (dotted_name (identifier)) alias: (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (identifier) arguments: (argument_list)))) (expression_statement (assignment left: (identifier) right: (call function: (identifier) arguments: (argument_list)))))"
         }
       }
     },
@@ -15446,7 +15566,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) name: (aliased_import name: (dotted_name (identifier)) alias: (identifier))) (import_from_statement module_name: (dotted_name (identifier)) name: (aliased_import name: (dotted_name (identifier)) alias: (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (identifier) arguments: (argument_list)))) (expression_statement (assignment left: (identifier) right: (call function: (identifier) arguments: (argument_list)))))"
         }
       }
     },
@@ -15460,7 +15581,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (class_definition name: (identifier) body: (block (function_definition name: (identifier) parameters: (parameters (identifier)) body: (block (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))))) (function_definition name: (identifier) parameters: (parameters (identifier)) body: (block (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier)))))))))"
         }
       }
     },
@@ -15474,7 +15596,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (class_definition name: (identifier) body: (block (function_definition name: (identifier) parameters: (parameters (identifier)) body: (block (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))))) (function_definition name: (identifier) parameters: (parameters (identifier)) body: (block (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier)))))))))"
         }
       }
     },
@@ -15488,7 +15611,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (class_definition name: (identifier) body: (block (function_definition name: (identifier) parameters: (parameters (identifier)) body: (block (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))))))))"
         }
       }
     },
@@ -15502,7 +15626,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (class_definition name: (identifier) body: (block (function_definition name: (identifier) parameters: (parameters (identifier)) body: (block (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))))))))"
         }
       }
     },
@@ -15516,7 +15641,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier))) (class_definition name: (identifier) superclasses: (argument_list (identifier)) body: (block (function_definition name: (identifier) parameters: (parameters (identifier)) body: (block (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier) (string (string_start) (string_content) (string_end))))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (string (string_start) (string_content) (string_end)) (identifier) (string (string_start) (string_content) (string_end))))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))))))) (class_definition name: (identifier) superclasses: (argument_list (attribute object: (identifier) attribute: (identifier))) body: (block (function_definition name: (identifier) parameters: (parameters (identifier)) body: (block (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier)))))))))"
         }
       }
     },
@@ -15530,7 +15656,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier))) (class_definition name: (identifier) superclasses: (argument_list (identifier)) body: (block (function_definition name: (identifier) parameters: (parameters (identifier)) body: (block (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier) (string (string_start) (string_content) (string_end))))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (string (string_start) (string_content) (string_end)) (identifier) (string (string_start) (string_content) (string_end))))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))) (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier) (identifier)))))))) (class_definition name: (identifier) superclasses: (argument_list (attribute object: (identifier) attribute: (identifier))) body: (block (function_definition name: (identifier) parameters: (parameters (identifier)) body: (block (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier)))))))))"
         }
       }
     },
@@ -15544,7 +15671,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (aliased_import name: (dotted_name (identifier)) alias: (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)) arguments: (argument_list (identifier))))))"
         }
       }
     },
@@ -15558,7 +15686,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (aliased_import name: (dotted_name (identifier)) alias: (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (call function: (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)) arguments: (argument_list (identifier) (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)))) attribute: (identifier)) arguments: (argument_list (keyword_argument name: (identifier) value: (none)))))))"
         }
       }
     },
@@ -15572,7 +15701,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (aliased_import name: (dotted_name (identifier)) alias: (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)) arguments: (argument_list)))))"
         }
       }
     },
@@ -15586,7 +15716,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (aliased_import name: (dotted_name (identifier)) alias: (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (call function: (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)) arguments: (argument_list (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)))) attribute: (identifier)) arguments: (argument_list (keyword_argument name: (identifier) value: (none)))))))"
         }
       }
     },
@@ -15600,7 +15731,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (integer))))))"
         }
       }
     },
@@ -15614,7 +15746,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier)) name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (integer) (attribute object: (identifier) attribute: (identifier)))) attribute: (identifier)) arguments: (argument_list (keyword_argument name: (identifier) value: (none)))))))"
         }
       }
     },
@@ -15628,7 +15761,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list)))))"
         }
       }
     },
@@ -15642,7 +15776,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier)) name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (attribute object: (identifier) attribute: (identifier)))) attribute: (identifier)) arguments: (argument_list (keyword_argument name: (identifier) value: (none)))))))"
         }
       }
     },
@@ -15656,7 +15791,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)) arguments: (argument_list)))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)) arguments: (argument_list (identifier))))))"
         }
       }
     },
@@ -15670,7 +15806,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (call function: (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)) arguments: (argument_list (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)))) attribute: (identifier)) arguments: (argument_list (keyword_argument name: (identifier) value: (none)))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (call function: (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)) arguments: (argument_list (identifier) (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)))) attribute: (identifier)) arguments: (argument_list (keyword_argument name: (identifier) value: (none)))))))"
         }
       }
     },
@@ -15684,7 +15821,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)) arguments: (argument_list)))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)) arguments: (argument_list (identifier))))))"
         }
       }
     },
@@ -15698,7 +15836,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (call function: (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)) arguments: (argument_list (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)))) attribute: (identifier)) arguments: (argument_list (keyword_argument name: (identifier) value: (none)))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)) arguments: (argument_list (identifier))))))"
         }
       }
     },
@@ -15712,7 +15851,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)) arguments: (argument_list (identifier))))))"
         }
       }
     },
@@ -15726,7 +15866,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (call function: (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)) arguments: (argument_list (identifier) (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)))) attribute: (identifier)) arguments: (argument_list (keyword_argument name: (identifier) value: (none)))))))"
         }
       }
     },
@@ -15740,7 +15881,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)) arguments: (argument_list)))))"
         }
       }
     },
@@ -15754,7 +15896,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (call function: (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)) arguments: (argument_list (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)))) attribute: (identifier)) arguments: (argument_list (keyword_argument name: (identifier) value: (none)))))))"
         }
       }
     },
@@ -15768,7 +15911,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) name: (aliased_import name: (dotted_name (identifier)) alias: (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list)))))"
         }
       }
     },
@@ -15782,7 +15926,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) name: (aliased_import name: (dotted_name (identifier)) alias: (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list)))))"
         }
       }
     },
@@ -15796,7 +15941,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier))) (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list)))))"
         }
       }
     },
@@ -15810,7 +15956,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier))) (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list)))))"
         }
       }
     },
@@ -15824,7 +15971,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier)) name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list)))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (keyword_argument name: (identifier) value: (integer)))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (list_splat (identifier)))))))"
         }
       }
     },
@@ -15838,7 +15986,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier)) name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (identifier))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list)))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (keyword_argument name: (identifier) value: (integer)))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (list_splat (identifier)))))))"
         }
       }
     },
@@ -15852,7 +16001,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) (line_continuation) name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list)))))"
         }
       }
     },
@@ -15866,7 +16016,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) (line_continuation) name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list)))))"
         }
       }
     },
@@ -15880,7 +16031,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list)))))"
         }
       }
     },
@@ -15894,7 +16046,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list)))))"
         }
       }
     },
@@ -15908,7 +16061,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (attribute object: (identifier) attribute: (identifier)))) (expression_statement (assignment left: (identifier) right: (call function: (identifier) arguments: (argument_list)))))"
         }
       }
     },
@@ -15922,7 +16076,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (attribute object: (identifier) attribute: (identifier)))) (expression_statement (assignment left: (identifier) right: (call function: (identifier) arguments: (argument_list)))))"
         }
       }
     },
@@ -15936,7 +16091,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) (wildcard_import)) (import_statement name: (dotted_name (identifier))) (expression_statement (call function: (identifier) arguments: (argument_list (call function: (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)) arguments: (argument_list))))))"
         }
       }
     },
@@ -15950,7 +16106,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) (wildcard_import)) (import_statement name: (dotted_name (identifier))) (expression_statement (call function: (identifier) arguments: (argument_list (call function: (attribute object: (attribute object: (identifier) attribute: (identifier)) attribute: (identifier)) arguments: (argument_list))))))"
         }
       }
     },
@@ -15964,7 +16121,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (identifier) arguments: (argument_list)))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list)))))"
         }
       }
     },
@@ -15978,7 +16136,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (identifier) arguments: (argument_list)))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list)))))"
         }
       }
     },
@@ -15992,7 +16151,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier)) name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list)))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (integer))))))"
         }
       }
     },
@@ -16006,7 +16166,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (import_from_statement module_name: (dotted_name (identifier)) name: (dotted_name (identifier)) name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (attribute object: (identifier) attribute: (identifier)))) attribute: (identifier)) arguments: (argument_list (keyword_argument name: (identifier) value: (none)))))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list (integer) (attribute object: (identifier) attribute: (identifier)))) attribute: (identifier)) arguments: (argument_list (keyword_argument name: (identifier) value: (none)))))))"
         }
       }
     },
@@ -16020,7 +16181,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(program (comment) (lexical_declaration (variable_declarator name: (identifier) value: (new_expression constructor: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (identifier) arguments: (arguments (number))))))"
         }
       }
     },
@@ -16034,7 +16196,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(program (comment) (lexical_declaration (variable_declarator name: (identifier) type: (type_annotation (type_identifier)) value: (new_expression constructor: (identifier) arguments: (arguments (string (string_fragment)))))) (lexical_declaration (variable_declarator name: (identifier) value: (call_expression function: (identifier) arguments: (arguments (number))))))"
         }
       }
     },
@@ -16048,7 +16211,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": false
+          "error": false,
+          "sexp": "(module (comment) (import_statement name: (dotted_name (identifier))) (expression_statement (assignment left: (identifier) right: (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list)))))"
         }
       }
     },
@@ -16062,7 +16226,8 @@
       "expected": {
         "kind": "value",
         "value": {
-          "error": true
+          "error": true,
+          "sexp": "(module (import_statement name: (dotted_name (identifier))) (function_definition name: (identifier) parameters: (parameters (MISSING \")\")) body: (block (expression_statement (call function: (attribute object: (identifier) attribute: (identifier)) arguments: (argument_list))))))"
         }
       }
     },

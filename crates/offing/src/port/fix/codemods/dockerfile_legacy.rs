@@ -8,7 +8,7 @@ use serde_json::{Value, json};
 
 use crate::port::collation::locale_compare;
 use crate::port::detectors::special_support::{JS_SPACE_INNER, js_space_pattern};
-use crate::port::fix::codemods::shared::edits::diff_for;
+use crate::port::fix::codemods::shared::edits::{TrackedPatch, diff_for};
 use crate::port::fix::codemods::shared::source::{basename, read_repository_file};
 use crate::port::required::{CoreResult, js_trim};
 use crate::port::usage::support::is_js_whitespace;
@@ -295,13 +295,16 @@ pub fn rewrite_instructions(
 
 /// Plans the Dockerfile legacy rewrites for the findings in `result`.
 pub fn plan(result: &ScanResult) -> CoreResult<Vec<FilePatch>> {
-    plan_with_refuse(result, &mut |_, _| {})
+    Ok(plan_with_refuse(result, &mut |_, _| {})?
+        .into_iter()
+        .map(TrackedPatch::into_patch)
+        .collect())
 }
 
 pub fn plan_with_refuse(
     result: &ScanResult,
     refuse: &mut dyn FnMut(&Finding, &str),
-) -> CoreResult<Vec<FilePatch>> {
+) -> CoreResult<Vec<TrackedPatch>> {
     let targets = legacy_targets(&result.findings, refuse);
     let mut paths: Vec<&String> = targets.keys().collect();
     paths.sort_by(|left, right| locale_compare(left, right));
@@ -309,7 +312,7 @@ pub fn plan_with_refuse(
     for path in paths {
         let lines = &targets[path];
         if let Some(patch) = plan_file(&result.root, path, lines, refuse) {
-            patches.push(patch);
+            patches.push(TrackedPatch::from(patch));
         }
     }
     Ok(patches)

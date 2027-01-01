@@ -7,7 +7,7 @@ use tree_sitter::Node;
 use crate::port::fix::codemods::shared::ast::{
     calls_by_callee, child_by_field, end_utf16, named_child_nodes, node_text, start_utf16,
 };
-use crate::port::fix::codemods::shared::edits::{Edit, patch_for};
+use crate::port::fix::codemods::shared::edits::{Edit, TrackedPatch, patch_for};
 use crate::port::fix::codemods::shared::plan::{
     decline_all, group_by_path, plan_each_file, sort_targets,
 };
@@ -130,7 +130,7 @@ pub fn plan_file(
     path: &str,
     file_targets: &[Target],
     refuse: &mut dyn FnMut(&Finding, &str),
-) -> CoreResult<Option<FilePatch>> {
+) -> CoreResult<Option<TrackedPatch>> {
     let decline = |refuse: &mut dyn FnMut(&Finding, &str), reason: &str| {
         decline_all(file_targets, refuse, reason);
         Ok(None)
@@ -157,13 +157,16 @@ pub fn plan_file(
 
 /// Plans the Node Buffer rewrites for the findings in `result`.
 pub fn plan(result: &ScanResult) -> CoreResult<Vec<FilePatch>> {
-    plan_with_refuse(result, &mut |_, _| {})
+    Ok(plan_with_refuse(result, &mut |_, _| {})?
+        .into_iter()
+        .map(TrackedPatch::into_patch)
+        .collect())
 }
 
 pub fn plan_with_refuse(
     result: &ScanResult,
     refuse: &mut dyn FnMut(&Finding, &str),
-) -> CoreResult<Vec<FilePatch>> {
+) -> CoreResult<Vec<TrackedPatch>> {
     let rules = rules();
     let analysis = analyze_targets(
         result,

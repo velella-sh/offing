@@ -9,7 +9,7 @@ use crate::port::collation::locale_compare;
 use crate::port::fix::codemods::shared::ast::{
     child_by_field, descendants_of_type, end_utf16, named_child_nodes, node_text, start_utf16,
 };
-use crate::port::fix::codemods::shared::edits::{Edit, patch_for};
+use crate::port::fix::codemods::shared::edits::{Edit, TrackedPatch, patch_for};
 use crate::port::fix::codemods::shared::plan::{
     PlanTarget, decline_all, group_by_path, plan_each_file, sort_targets,
 };
@@ -175,13 +175,16 @@ fn module_matchers(rename: ModuleRename) -> Vec<UsageMatcher> {
 
 /// Rewrites the Python 3.12 one-to-one renames and deprecated unittest aliases.
 pub fn plan(result: &ScanResult) -> CoreResult<Vec<FilePatch>> {
-    plan_with_refuse(result, &mut |_, _| {})
+    Ok(plan_with_refuse(result, &mut |_, _| {})?
+        .into_iter()
+        .map(TrackedPatch::into_patch)
+        .collect())
 }
 
 pub fn plan_with_refuse(
     result: &ScanResult,
     refuse: &mut dyn FnMut(&Finding, &str),
-) -> CoreResult<Vec<FilePatch>> {
+) -> CoreResult<Vec<TrackedPatch>> {
     let rules = module_renames();
     let mut rule_ids: Vec<String> = rules.iter().map(|rule| rule.id.to_owned()).collect();
     rule_ids.push(ALIAS_RULE_ID.to_owned());
@@ -362,7 +365,7 @@ fn plan_path(
     file_targets: &[Target],
     is_unittest_path: bool,
     refuse: &mut dyn FnMut(&Finding, &str),
-) -> CoreResult<Option<FilePatch>> {
+) -> CoreResult<Option<TrackedPatch>> {
     let source = match read_repository_file(repository_root, path, "source file") {
         Ok(text) => text,
         Err(reason) => {

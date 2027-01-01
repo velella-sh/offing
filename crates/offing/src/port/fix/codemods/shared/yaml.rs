@@ -249,10 +249,14 @@ struct Line<'a> {
     start: usize,
     text: &'a str,
     indent: usize,
+    document_start_content: bool,
 }
 
-fn make_line(source: &str, mut start: usize, end: usize, strip_bom: bool) -> Line<'_> {
-    if strip_bom && source[start..end].starts_with('\u{feff}') {
+fn make_line(source: &str, start: usize, end: usize) -> Line<'_> {
+    let mut start = start;
+    if let Some(rest) = source[start..end].strip_prefix('\u{feff}')
+        && (start == 0 || is_document_start(rest) || is_marker(rest, "..."))
+    {
         start += '\u{feff}'.len_utf8();
     }
     let text = &source[start..end];
@@ -260,6 +264,7 @@ fn make_line(source: &str, mut start: usize, end: usize, strip_bom: bool) -> Lin
         start,
         text,
         indent: text.bytes().take_while(|byte| *byte == b' ').count(),
+        document_start_content: false,
     }
 }
 
@@ -271,7 +276,7 @@ fn make_lines(source: &str) -> Vec<Line<'_>> {
     loop {
         if index >= bytes.len() {
             if start < bytes.len() || (bytes.is_empty() && lines.is_empty()) {
-                lines.push(make_line(source, start, bytes.len(), start == 0));
+                lines.push(make_line(source, start, bytes.len()));
             }
             break;
         }
@@ -281,7 +286,7 @@ fn make_lines(source: &str) -> Vec<Line<'_>> {
             } else {
                 index
             };
-            lines.push(make_line(source, start, end, start == 0));
+            lines.push(make_line(source, start, end));
             start = index + 1;
         }
         index += 1;
@@ -305,7 +310,7 @@ fn is_document_start(text: &str) -> bool {
     let Some(rest) = text.strip_prefix("---") else {
         return false;
     };
-    rest.is_empty() || rest.starts_with([' ', '\t', '#'])
+    rest.is_empty() || rest.starts_with([' ', '\t'])
 }
 
 fn find_mapping_colon(content: &str) -> Option<usize> {
@@ -1759,6 +1764,10 @@ fn parse_segment<'a>(source: &'a str, lines: Vec<Line<'a>>) -> Document {
             errors: false,
         };
     }
+    let inline_block_error = lines.first().is_some_and(|line| {
+        line.document_start_content
+            && (is_seq_line(line.text) || find_mapping_colon(line.text).is_some())
+    });
     let mut parser = Parser {
         source,
         lines,
@@ -1767,7 +1776,7 @@ fn parse_segment<'a>(source: &'a str, lines: Vec<Line<'a>>) -> Document {
         errors: false,
     };
     let contents = parser.parse_document_root();
-    if contents.as_ref().is_some_and(has_duplicate_keys) {
+    if inline_block_error || contents.as_ref().is_some_and(has_duplicate_keys) {
         parser.errors = true;
     }
     Document {
@@ -1800,6 +1809,7 @@ pub fn parse_all_documents(contents: &str) -> Vec<Document> {
                     start: line.start + 3 + skipped,
                     text: content,
                     indent: 0,
+                    document_start_content: true,
                 });
             }
             continue;

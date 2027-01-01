@@ -5,7 +5,7 @@ use serde_json::Value;
 
 use crate::port::collation::locale_compare;
 use crate::port::required::CoreResult;
-use crate::types::{FilePatch, Finding, SourceUsage};
+use crate::types::{Finding, SourceUsage};
 
 /// A target that names one usage and the finding a refusal is reported against.
 pub trait PlanTarget {
@@ -63,12 +63,9 @@ pub fn decline_all<T: PlanTarget>(
 }
 
 /// Plans every file in path order, keeping the patches of the files that change.
-pub fn plan_each_file<T, F>(
-    groups: &IndexMap<String, Vec<T>>,
-    mut plan: F,
-) -> CoreResult<Vec<FilePatch>>
+pub fn plan_each_file<T, P, F>(groups: &IndexMap<String, Vec<T>>, mut plan: F) -> CoreResult<Vec<P>>
 where
-    F: FnMut(&str, &[T]) -> CoreResult<Option<FilePatch>>,
+    F: FnMut(&str, &[T]) -> CoreResult<Option<P>>,
 {
     let mut paths: Vec<&String> = groups.keys().collect();
     paths.sort_by(|left, right| locale_compare(left, right));

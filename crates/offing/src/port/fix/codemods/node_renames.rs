@@ -9,7 +9,7 @@ use crate::port::fix::codemods::shared::ast::{
     calls_by_callee, child_by_field, descendants_of_type, end_utf16, named_child_nodes, node_text,
     start_utf16,
 };
-use crate::port::fix::codemods::shared::edits::{Edit, patch_for, utf16_offset};
+use crate::port::fix::codemods::shared::edits::{Edit, TrackedPatch, patch_for, utf16_offset};
 use crate::port::fix::codemods::shared::javascript::{
     normalize_module, optional_call, required_module, unquote,
 };
@@ -130,13 +130,16 @@ type Target = UsageTarget<Rename>;
 
 /// Rewrites the exact Node.js API renames in a call's member name.
 pub fn plan(result: &ScanResult) -> CoreResult<Vec<FilePatch>> {
-    plan_with_refuse(result, &mut |_, _| {})
+    Ok(plan_with_refuse(result, &mut |_, _| {})?
+        .into_iter()
+        .map(TrackedPatch::into_patch)
+        .collect())
 }
 
 pub fn plan_with_refuse(
     result: &ScanResult,
     refuse: &mut dyn FnMut(&Finding, &str),
-) -> CoreResult<Vec<FilePatch>> {
+) -> CoreResult<Vec<TrackedPatch>> {
     let rules = renames();
     let module_list = modules();
     let extra_contracts: Vec<crate::types::SourceUsageContract> = module_list
@@ -201,7 +204,7 @@ fn plan_path(
     file_targets: &[Target],
     has_import_path: bool,
     refuse: &mut dyn FnMut(&Finding, &str),
-) -> CoreResult<Option<FilePatch>> {
+) -> CoreResult<Option<TrackedPatch>> {
     let language = language_for(path, file_targets);
     let (source, grammar) = match read_parseable_file(repository_root, path, language) {
         Ok(value) => value,

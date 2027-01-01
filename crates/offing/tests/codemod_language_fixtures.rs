@@ -1,5 +1,7 @@
 use std::collections::BTreeMap;
+use std::io::Write;
 use std::path::{Path, PathBuf};
+use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use offing::port::fix::codemods::shared::edits::{Edit, apply_edits, compose_patches, label_patch};
@@ -252,90 +254,65 @@ fn plan_source(
     (root, patches, refusals)
 }
 
-fn parse_hunk_header(header: &str) -> (usize, usize, usize) {
-    let rest = header.strip_prefix("@@ -").expect("hunk header");
-    let (old, tail) = rest.split_once(' ').expect("hunk old range");
-    let (old_start, old_count) = old.split_once(',').expect("old counts");
-    let new = tail
-        .strip_prefix('+')
-        .and_then(|value| value.split_once(' '))
-        .map(|(value, _)| value)
-        .expect("hunk new range");
-    let (_, new_count) = new.split_once(',').expect("new counts");
-    (
-        old_start.parse().unwrap(),
-        old_count.parse().unwrap(),
-        new_count.parse().unwrap(),
-    )
-}
-
-fn apply_diff(before: &str, diff: &str) -> String {
-    assert!(before.ends_with('\n'), "fixture file must end with newline");
-    let mut lines = diff.split('\n');
-    assert!(lines.next().unwrap().starts_with("--- a/"));
-    assert!(lines.next().unwrap().starts_with("+++ b/"));
-    let header = lines.next().unwrap();
-    let (old_start, old_count, new_count) = parse_hunk_header(header);
-    let core = &before[..before.len() - 1];
-    let old_lines: Vec<&str> = core.split('\n').collect();
-    let start = old_start - 1;
-    let mut rebuilt: Vec<String> = old_lines[..start]
+fn render_patches(patches: &[FilePatch]) -> String {
+    patches
         .iter()
-        .map(|line| (*line).to_owned())
-        .collect();
-    let mut cursor = start;
-    let mut added = 0usize;
-    for body in lines {
-        if body.is_empty() {
-            continue;
-        }
-        let prefix = &body[..1];
-        let rest = &body[1..];
-        match prefix {
-            " " => {
-                assert_eq!(old_lines[cursor], rest, "context mismatch in fixture patch");
-                rebuilt.push(rest.to_owned());
-                cursor += 1;
-            }
-            "-" => {
-                assert_eq!(
-                    old_lines[cursor], rest,
-                    "removed line mismatch in fixture patch"
-                );
-                cursor += 1;
-            }
-            "+" => {
-                rebuilt.push(rest.to_owned());
-                added += 1;
-            }
-            other => panic!("unexpected diff prefix {other:?}"),
-        }
-    }
-    assert_eq!(cursor, start + old_count, "old hunk line count");
-    assert_eq!(rebuilt.len(), start + new_count, "new hunk line count");
-    assert!(added <= new_count);
-    rebuilt.extend(
-        old_lines[start + old_count..]
-            .iter()
-            .map(|line| (*line).to_owned()),
-    );
-    let mut output = rebuilt.join("\n");
-    output.push('\n');
-    output
+        .map(|patch| format!("{}\n", patch.diff))
+        .collect()
 }
 
-fn apply_patches(
-    before: &BTreeMap<String, Vec<u8>>,
-    patches: &[FilePatch],
-) -> BTreeMap<String, Vec<u8>> {
-    let mut after = before.clone();
-    for patch in patches {
-        let original = after.get(&patch.path).cloned().unwrap_or_default();
-        let original = String::from_utf8(original).unwrap();
-        let updated = apply_diff(&original, &patch.diff);
-        after.insert(patch.path.clone(), updated.into_bytes());
+fn git_apply(root: &Path, diff: &str, check_only: bool) {
+    if diff.is_empty() {
+        return;
     }
-    after
+    let mut command = Command::new("git");
+    command.current_dir(root).args([
+        "-c",
+        "core.autocrlf=false",
+        "apply",
+        "--no-index",
+        "--whitespace=nowarn",
+    ]);
+    if check_only {
+        command.arg("--check");
+    }
+    command
+        .arg("-")
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped());
+    for (key, _) in std::env::vars() {
+        if key.to_ascii_uppercase().starts_with("GIT_") {
+            command.env_remove(key);
+        }
+    }
+    if let Some(parent) = root.parent() {
+        command.env("GIT_CEILING_DIRECTORIES", parent);
+    }
+    let mut child = command.spawn().expect("spawn git apply");
+    {
+        let mut stdin = child.stdin.take().expect("git apply stdin");
+        stdin
+            .write_all(diff.as_bytes())
+            .expect("write git apply patch");
+    }
+    let output = child.wait_with_output().expect("wait for git apply");
+    assert!(
+        output.status.success(),
+        "git apply{} failed: {}{}",
+        if check_only { " --check" } else { "" },
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
+}
+
+fn apply_patches_in_root(root: &Path, patches: &[FilePatch]) {
+    let diff = render_patches(patches);
+    if diff.is_empty() {
+        return;
+    }
+    git_apply(root, &diff, true);
+    git_apply(root, &diff, false);
 }
 
 fn grammar_for_fixture(path: &str) -> Option<Grammar> {
@@ -404,32 +381,28 @@ fn owned_fixtures_match_v019_conformance_gate() {
                 "{fixer}/{name}: refusals differ from expect.json"
             );
             if let Some(sha) = expect.get("patchSha256").and_then(Value::as_str) {
-                let rendered: String = patches
-                    .iter()
-                    .map(|patch| format!("{}\n", patch.diff))
-                    .collect();
+                let rendered = render_patches(&patches);
                 let digest = format!("{:x}", Sha256::digest(rendered.as_bytes()));
                 assert_eq!(digest, sha, "{fixer}/{name}: patch snapshot hash");
             }
-            let patched = apply_patches(&before, &patches);
+            apply_patches_in_root(&temp.path, &patches);
             assert_eq!(
-                patched, after,
+                read_tree(&temp.path),
+                after,
                 "{fixer}/{name}: patched tree differs from after/"
             );
-            for (path, bytes) in &patched {
+            for (path, bytes) in &after {
                 assert_parses(path, std::str::from_utf8(bytes).unwrap());
             }
-            let after_root = TempRoot::new("conformance-after");
-            write_tree(&after_root.path, &patched);
-            let after_result = scan_result(&after_root.text(), findings);
+            let after_result = scan_result(&temp.text(), findings);
             let (after_patches, _) = plan_fixer(fixer, &after_result);
             assert!(
                 after_patches.is_empty(),
                 "{fixer}/{name}: plan after patch is not idempotent"
             );
             assert_eq!(
-                read_tree(&after_root.path),
-                patched,
+                read_tree(&temp.path),
+                after,
                 "{fixer}/{name}: planning changed the patched fixture"
             );
         }
@@ -570,15 +543,13 @@ fn node_renames_maps_original_test_assertions() {
             assert!(after.contains(to));
         }
         let files = BTreeMap::from([(format!("index.{extension}"), before.into_bytes())]);
-        let (_temp, patches, refusals) = plan_files("node-renames", &files);
+        let (temp, patches, refusals) = plan_files("node-renames", &files);
         assert_eq!(patches.len(), 1);
         assert!(refusals.is_empty());
-        let applied = apply_diff(
-            std::str::from_utf8(files.values().next().unwrap()).unwrap(),
-            &patches[0].diff,
-        );
-        assert_eq!(applied, after);
-        assert_parses(&format!("index.{extension}"), &applied);
+        apply_patches_in_root(&temp.path, &patches);
+        let applied = std::fs::read(temp.path.join(format!("index.{extension}"))).unwrap();
+        assert_eq!(applied, after.as_bytes());
+        assert_parses(&format!("index.{extension}"), &after);
     }
 
     let refusals_root = root.join("refusals/before");
@@ -757,13 +728,15 @@ fn crlf_and_non_ascii_fixture_paths_parse_after_rewrite() {
         ),
     ];
     for (fixer, path, source, expected) in cases {
-        let (_temp, patches, refusals) = plan_source(fixer, path, source, Vec::new());
+        let (temp, patches, refusals) = plan_source(fixer, path, source, Vec::new());
         assert!(refusals.is_empty(), "{fixer} {path}: {refusals:?}");
         assert_eq!(patches.len(), 1, "{fixer} {path}");
-        let updated = apply_diff(source, &patches[0].diff);
-        assert_eq!(updated, expected, "{fixer} {path}");
+        apply_patches_in_root(&temp.path, &patches);
+        let updated = std::fs::read(temp.path.join(path)).unwrap();
+        assert_eq!(updated, expected.as_bytes(), "{fixer} {path}");
+        let updated = std::str::from_utf8(&updated).unwrap();
         assert!(updated.contains("\r\n"), "{fixer} {path}: CRLF lost");
-        assert_parses(path, &updated);
+        assert_parses(path, updated);
     }
 }
 
@@ -771,7 +744,7 @@ fn crlf_and_non_ascii_fixture_paths_parse_after_rewrite() {
 fn bom_and_flow_document_start_preserve_offsets_and_outside_bytes() {
     let fixture = repository_root()
         .join("tests/fixtures/codemods/kubernetes/public-api-migrations/before/deployment.yml");
-    let text = format!("\u{feff}{}", std::fs::read_to_string(fixture).unwrap());
+    let text = format!("\u{feff}{}", std::fs::read_to_string(&fixture).unwrap());
     let manifest = read_manifest(&text);
     let api = structural_api("extensions/v1beta1", "Deployment").unwrap();
     let edits = structural_edits(&manifest, 1, &api).unwrap();
@@ -805,6 +778,35 @@ fn bom_and_flow_document_start_preserve_offsets_and_outside_bytes() {
     let edits = structural_edits(&manifest, 3, &api).unwrap();
     assert_eq!(edits.len(), 1);
     assert_eq!(edits[0].start, 364);
+
+    let deployment = std::fs::read_to_string(fixture).unwrap();
+    let invalid_reason =
+        "The Kubernetes resource at the finding no longer matches the parsed API version and kind.";
+    for (text, line) in [
+        (format!("--- {deployment}"), 1usize),
+        (format!("---# note\n{deployment}"), 2usize),
+    ] {
+        let manifest = read_manifest(&text);
+        assert_eq!(
+            structural_edits(&manifest, line, &api),
+            Err(invalid_reason.to_owned())
+        );
+    }
+
+    let prefix = "---\nfoo: bar\n...\n\u{feff}---\n";
+    let second_bom = format!("{prefix}{deployment}");
+    let manifest = read_manifest(&second_bom);
+    let edits = structural_edits(&manifest, 5, &api).unwrap();
+    assert_eq!(edits.len(), 1);
+    assert_eq!((edits[0].start, edits[0].end), (273, 273));
+    let updated = apply_edits(&second_bom, &edits);
+    let before_units: Vec<u16> = second_bom.encode_utf16().collect();
+    let after_units: Vec<u16> = updated.encode_utf16().collect();
+    let inserted: Vec<u16> = edits[0].replacement.encode_utf16().collect();
+    assert!(updated.starts_with(prefix));
+    assert_eq!(updated.chars().filter(|ch| *ch == '\u{feff}').count(), 1);
+    assert_eq!(&after_units[..273], &before_units[..273]);
+    assert_eq!(&after_units[273 + inserted.len()..], &before_units[273..]);
 }
 
 #[test]

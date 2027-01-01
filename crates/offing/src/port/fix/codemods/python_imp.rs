@@ -12,7 +12,7 @@ use crate::port::fix::codemods::shared::ast::{
     calls_by_callee, child_by_field, descendants_of_type, end_utf16, named_child_nodes, node_text,
     start_utf16,
 };
-use crate::port::fix::codemods::shared::edits::{Edit, patch_for, utf16_len};
+use crate::port::fix::codemods::shared::edits::{Edit, TrackedPatch, patch_for, utf16_len};
 use crate::port::fix::codemods::shared::plan::{
     decline_all, group_by_path, plan_each_file, sort_targets,
 };
@@ -219,13 +219,16 @@ fn matchers(rule: &Rule) -> Vec<UsageMatcher> {
 
 /// Rewrites `imp` calls with an exact replacement and updates the `import imp` line.
 pub fn plan(result: &ScanResult) -> CoreResult<Vec<FilePatch>> {
-    plan_with_refuse(result, &mut |_, _| {})
+    Ok(plan_with_refuse(result, &mut |_, _| {})?
+        .into_iter()
+        .map(TrackedPatch::into_patch)
+        .collect())
 }
 
 pub fn plan_with_refuse(
     result: &ScanResult,
     refuse: &mut dyn FnMut(&Finding, &str),
-) -> CoreResult<Vec<FilePatch>> {
+) -> CoreResult<Vec<TrackedPatch>> {
     let rules = rules();
     let analysis = analyze_targets(
         result,
@@ -247,7 +250,7 @@ fn plan_path(
     path: &str,
     file_targets: &[Target],
     refuse: &mut dyn FnMut(&Finding, &str),
-) -> CoreResult<Option<FilePatch>> {
+) -> CoreResult<Option<TrackedPatch>> {
     let source = match read_repository_file(repository_root, path, "source file") {
         Ok(text) => text,
         Err(reason) => {
@@ -372,7 +375,7 @@ fn plan_source(
     source: &str,
     file_targets: &[Target],
     refuse: &mut dyn FnMut(&Finding, &str),
-) -> CoreResult<Option<FilePatch>> {
+) -> CoreResult<Option<TrackedPatch>> {
     let imports = inspect_imports(root, source);
     let calls = calls_by_callee(root, source, &["call"]);
     let rewrites = rewrites_for(file_targets, &calls, source, &imports, refuse);

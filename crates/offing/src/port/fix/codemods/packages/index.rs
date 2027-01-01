@@ -15,14 +15,14 @@ use crate::port::fix::codemods::packages::python::{
     pyproject_manifest_edit, requirements_manifest_edit, script_manifest_edit,
 };
 use crate::port::fix::codemods::packages::specifiers::{is_specifier_finding, specifier_edit};
-use crate::port::fix::codemods::shared::edits::{Edit, patch_for};
+use crate::port::fix::codemods::shared::edits::{Edit, TrackedPatch, patch_for};
 use crate::port::fix::codemods::shared::source::{
     basename, dirname, inside_repository, join_posix, read_repository_file, resolve_posix,
 };
 use crate::port::plan_touch_set::touch_set;
 use crate::port::required::CoreResult;
 use crate::port::source_files::source_files;
-use crate::types::{FilePatch, Finding, ScanResult};
+use crate::types::{Finding, ScanResult};
 
 static DEPENDENCY_NAME: ::std::sync::LazyLock<Regex> = ::std::sync::LazyLock::new(|| {
     Regex::new(r"(?i)^(?:@[a-z0-9._-]+/)?[a-z0-9][a-z0-9._-]*$").unwrap()
@@ -388,7 +388,7 @@ pub fn build_manifest_patch(
     findings: &[Finding],
     changed: bool,
     refuse: &mut dyn FnMut(&Finding, &str),
-) -> Vec<FilePatch> {
+) -> Vec<TrackedPatch> {
     if changed {
         for finding in findings {
             refuse(finding, "The dependency manifest changed during planning.");
@@ -430,7 +430,7 @@ pub fn plan_manifest_replacements(
     npm: &IndexMap<String, PackageRename>,
     skipped_imports: &HashSet<String>,
     refuse: &mut dyn FnMut(&Finding, &str),
-) -> CoreResult<Vec<FilePatch>> {
+) -> CoreResult<Vec<TrackedPatch>> {
     let has_python = result
         .findings
         .iter()
