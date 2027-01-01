@@ -136,12 +136,14 @@ fn halfwidth_katakana_base(character: char) -> Option<char> {
 }
 
 fn kana_mark_weight(character: char) -> Option<u32> {
-    // ICU root orders kana iteration and prolonged sound marks after `~` (1300) and before `$` (1310).
-    let base = ascii_weight('~').unwrap_or(0) + 6;
+    // ICU root orders repeat and kana marks after symbols (1301) and before `$` (1310).
+    let base = ascii_weight('~').unwrap_or(0) + 2;
     match character {
-        'ゝ' | 'ゞ' => Some(base),
-        'ー' | 'ｰ' => Some(base + 1),
-        'ヽ' | 'ヾ' => Some(base + 2),
+        '々' => Some(base),
+        '〱' | '〲' => Some(base + 1),
+        'ゝ' | 'ゞ' => Some(base + 2),
+        'ー' | 'ｰ' => Some(base + 3),
+        'ヽ' | 'ヾ' => Some(base + 4),
         _ => None,
     }
 }
@@ -156,7 +158,7 @@ fn symbol_weight(character: char) -> Option<u32> {
         return None;
     }
     let tilde = COLLATION.find('~')? as u32;
-    Some(1_000 + tilde * 10 + 5)
+    Some(1_000 + tilde * 10 + 1)
 }
 
 fn combining_info(character: char) -> Option<(u8, u32)> {
@@ -280,8 +282,8 @@ fn collation_key(text: &str) -> CollationKey {
                 Form::Plain
             };
             let marks: &[u32] = match character {
-                'ゝ' | 'ヽ' => &[1],
-                'ゞ' | 'ヾ' => &[2],
+                '〱' | 'ゝ' | 'ヽ' => &[1],
+                '〲' | 'ゞ' | 'ヾ' => &[2],
                 _ => &[],
             };
             push_marks_unit(&mut key, weight, marks, (false, form), &mut pending_marks);
@@ -437,6 +439,46 @@ mod tests {
                 "ゞ/global.json",
                 "ｰ/.java-version",
                 "ｰ/global.json"
+            ]
+        );
+    }
+
+    #[test]
+    fn matches_baseline_repeat_mark_family_order() {
+        assert_eq!(sorted(&["ゝ", "々"]), ["々", "ゝ"]);
+        assert_eq!(
+            sorted(&[
+                "~", "😀", "$", "々", "〱", "〲", "ゝ", "ゞ", "ー", "ｰ", "ヽ", "ヾ"
+            ]),
+            [
+                "~", "😀", "々", "〱", "〲", "ゝ", "ゞ", "ー", "ｰ", "ヽ", "ヾ", "$"
+            ]
+        );
+        for repeat in ["々", "〱", "〲"] {
+            for mark in ["ゝ", "ゞ", "ヽ", "ヾ"] {
+                assert_eq!(locale_compare(repeat, mark), std::cmp::Ordering::Less);
+                for suffix in ["/.java-version", "/global.json"] {
+                    assert_eq!(
+                        locale_compare(repeat, &format!("{mark}{suffix}")),
+                        std::cmp::Ordering::Less
+                    );
+                }
+            }
+        }
+        assert_eq!(
+            sorted(&[
+                "々/global.json",
+                "〱/.java-version",
+                "〱/global.json",
+                "〲/.java-version",
+                "〲/global.json"
+            ]),
+            [
+                "々/global.json",
+                "〱/.java-version",
+                "〲/.java-version",
+                "〱/global.json",
+                "〲/global.json"
             ]
         );
     }
