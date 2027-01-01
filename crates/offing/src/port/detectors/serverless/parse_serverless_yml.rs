@@ -1,79 +1,120 @@
-//! Scaffold for `src/detectors/serverless/parse-serverless-yml.ts`.
+//! Port of `src/detectors/serverless/parse-serverless-yml.ts`.
 
-const SOURCE: &str = "src/detectors/serverless/parse-serverless-yml.ts";
+use serde::{Deserialize, Serialize};
 
-/// ```typescript
-/// isDynamic(value: string): boolean
-/// ```
-pub fn is_dynamic(_value_1: &str) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "isDynamic")
+use crate::port::detectors::github_actions_matrix::{Node, ScalarType, ScalarValue};
+use crate::port::detectors::kubernetes::index::yaml;
+use crate::port::required::js_trim;
+
+pub const MAXIMUM_INPUT_BYTES: usize = 1024 * 1024;
+pub const MAXIMUM_LINE_LENGTH: usize = 4096;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct RuntimeDeclaration {
+    pub value: String,
+    pub line: usize,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub platform: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stack: Option<String>,
 }
 
-/// ```typescript
-/// isFloating(value: string): boolean
-/// ```
-pub fn is_floating(_value_1: &str) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "isFloating")
+fn scalar_literal(node: &Node) -> Option<&str> {
+    let scalar = node.scalar()?;
+    let ScalarValue::String(raw) = &scalar.value else {
+        return None;
+    };
+    if raw.starts_with(yaml::ALIAS_MARKER) {
+        return None;
+    }
+    if !matches!(
+        scalar.scalar_type,
+        ScalarType::Plain | ScalarType::QuoteDouble | ScalarType::QuoteSingle
+    ) {
+        return None;
+    }
+    if yaml::scalar_tag(node).is_some_and(|tag| tag != "tag:yaml.org,2002:str") {
+        return None;
+    }
+    Some(raw)
 }
 
-/// ```typescript
-/// literal(map: YAMLMap, key: string, lines: LineCounter): RuntimeDeclaration | undefined
-/// ```
-pub fn literal(
-    _map_1: &serde_json::Value,
-    _key_2: &str,
-    _lines_3: &serde_json::Value,
-) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "literal")
+fn is_dynamic(value: &str) -> bool {
+    value.contains("${") || value.contains('$') || value.contains("#{")
 }
 
-/// ```typescript
-/// asMap(node: unknown): YAMLMap | undefined
-/// ```
-pub fn as_map(_node_1: &serde_json::Value) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "asMap")
+fn is_floating(value: &str) -> bool {
+    value == "latest" || value.ends_with("-latest")
 }
 
-/// ```typescript
-/// fromYaml(contents: string, read: (root: YAMLMap, lines: LineCounter) => RuntimeDeclaration[]): RuntimeDeclaration[]
-/// ```
-pub fn from_yaml(
-    _contents_1: &str,
-    _read_2: &serde_json::Value,
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "fromYaml")
+fn literal(map: &Node, key: &str) -> Option<RuntimeDeclaration> {
+    let node = yaml::map_get_node(map, key)?;
+    let raw = scalar_literal(node)?;
+    let value = js_trim(raw);
+    if value.is_empty()
+        || value.encode_utf16().count() > MAXIMUM_LINE_LENGTH
+        || is_dynamic(value)
+        || is_floating(value)
+    {
+        return None;
+    }
+    Some(RuntimeDeclaration {
+        value: value.to_owned(),
+        line: node.line,
+        platform: None,
+        stack: None,
+    })
 }
 
-/// ```typescript
-/// serverlessRuntimes(root: YAMLMap, lines: LineCounter): RuntimeDeclaration[]
-/// ```
-pub fn serverless_runtimes(
-    _root_1: &serde_json::Value,
-    _lines_2: &serde_json::Value,
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "serverlessRuntimes")
+fn from_yaml(
+    contents: &str,
+    read: impl FnOnce(&Node) -> Vec<RuntimeDeclaration>,
+) -> Vec<RuntimeDeclaration> {
+    if contents.len() > MAXIMUM_INPUT_BYTES {
+        return Vec::new();
+    }
+    let Ok(Some(document)) = yaml::parse_single(contents) else {
+        return Vec::new();
+    };
+    if !document.contents.is_map() {
+        return Vec::new();
+    }
+    read(&document.contents)
 }
 
-/// ```typescript
-/// parseServerlessYml(contents: string): RuntimeDeclaration[]
-/// ```
-pub fn parse_serverless_yml(_contents_1: &str) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "parseServerlessYml")
+/// Parse Serverless Framework runtime declarations without file, network, or process I/O.
+pub fn parse_serverless_yml(contents: &str) -> Vec<RuntimeDeclaration> {
+    from_yaml(contents, |root| {
+        let mut declarations = Vec::new();
+        let provider = yaml::map_get_node(root, "provider").filter(|node| node.is_map());
+        if let Some(provider) = provider
+            && let Some(runtime) = literal(provider, "runtime")
+        {
+            declarations.push(runtime);
+        }
+        let Some(functions) = yaml::map_get_node(root, "functions").filter(|node| node.is_map())
+        else {
+            return declarations;
+        };
+        for item in functions.map_entries().into_iter().flatten() {
+            if !item.value.is_map() {
+                continue;
+            }
+            if let Some(runtime) = literal(&item.value, "runtime") {
+                declarations.push(runtime);
+            }
+        }
+        declarations
+    })
 }
 
-/// ```typescript
-/// parseAppYaml(contents: string): RuntimeDeclaration[]
-/// ```
-pub fn parse_app_yaml(_contents_1: &str) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "parseAppYaml")
-}
-
-/// ```typescript
-/// callback_107_29(root, lines)
-/// ```
-pub fn parse_app_yaml_callback_107_29(
-    _root_1: &serde_json::Value,
-    _lines_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_107_29")
+/// The top-level `runtime` of an App Engine `app.yaml`.
+pub fn parse_app_yaml(contents: &str) -> Vec<RuntimeDeclaration> {
+    from_yaml(contents, |root| {
+        let mut runtime = literal(root, "runtime");
+        if let Some(runtime) = &mut runtime {
+            runtime.platform = Some("gae".to_owned());
+        }
+        runtime.into_iter().collect()
+    })
 }

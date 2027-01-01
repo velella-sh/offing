@@ -1,396 +1,753 @@
-//! Scaffold for `src/detectors/terraform/index.ts`.
+//! Port of `src/detectors/terraform/index.ts`.
 
-const SOURCE: &str = "src/detectors/terraform/index.ts";
+#[path = "rules.rs"]
+pub mod rules;
 
-/// ```typescript
-/// callback_87_5({ value, line }: { value: string; line: number })
-/// ```
-pub fn callback_87_5(_binding_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_87_5")
+pub use rules::{
+    ProviderSource, provider_purl, provider_source, rule_for_declared, rule_for_partial_version,
+};
+
+use indexmap::IndexMap;
+use regex::Regex;
+use serde_json::Value;
+use std::collections::HashMap;
+use std::path::Path;
+use std::sync::LazyLock;
+
+use self::rules::{
+    PARTIAL_VERSION, REGISTRY_HOST, TERRAFORM_PURL, first_matching_rule, rules_by_purl,
+};
+use crate::port::collation::locale_compare;
+use crate::port::detectors::kubernetes::index::repo_fs;
+use crate::port::detectors::terraform::kubernetes::{
+    ManagedKubernetesDeclaration, parse_managed_kubernetes,
+};
+use crate::port::detectors::terraform::parse_lock::parse_terraform_lock;
+use crate::port::detectors::terraform::parse_terraform::{
+    TerraformDeclaration, TerraformLegacyDeclaration, parse_terraform_file, parse_terraform_legacy,
+};
+use crate::port::detectors::terraform::parse_version_files::{
+    TERRAFORM_VERSION, parse_terraform_version_file, parse_tool_versions_terraform,
+};
+use crate::port::detectors::terraform::plan::{
+    TerraformPlanDeclaration, json_string_lines, parse_terraform_plan_json, plan_declaration_line,
+};
+use crate::port::ebb_data::load_data_file;
+use crate::port::required::{CoreResult, js_number, js_trim};
+use crate::port::rule_finding::rule_finding;
+use crate::port::version_files::mise::{
+    MISE_FILE_NAMES, MISE_FILES, no_version_data, parse_mise_pins,
+};
+use crate::types::{
+    DetectorAnalysis, DetectorContext, DetectorFinding, DetectorInputs,
+    DetectorUnclassifiedReference, SourceLocation,
+};
+use velella_ebb::purl::purl_identity;
+
+const MAXIMUM_DEPTH: usize = 8;
+const MAXIMUM_FILES: usize = 500;
+const MAXIMUM_PLAN_FILES: usize = 50;
+const SKIPPED_DIRECTORIES: &[&str] = &[
+    ".git",
+    ".terraform",
+    "node_modules",
+    "vendor",
+    "dist",
+    "build",
+    "target",
+    ".venv",
+    "venv",
+    "fixtures",
+    "__fixtures__",
+    "testdata",
+];
+const INTERPOLATION_RULE_ID: &str = "terraform.syntax.interpolation-only";
+const LEGACY_FUNCTION_RULE_ID: &str = "terraform.function.list-map";
+
+static TERRAFORM_VERSION_RE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(TERRAFORM_VERSION).expect("terraform version regex"));
+static UNJUDGED_REFERENCE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^(var|local|module)\.").expect("reference regex"));
+
+fn skipped_directory(name: &str) -> bool {
+    SKIPPED_DIRECTORIES.contains(&name)
 }
 
-/// ```typescript
-/// isPlanJsonFileName(name: string): boolean
-/// ```
-pub fn is_plan_json_file_name(_name_1: &str) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "isPlanJsonFileName")
+fn version_file_name(name: &str) -> bool {
+    matches!(
+        name,
+        ".terraform-version" | ".tool-versions" | ".terraform.lock.hcl"
+    ) || MISE_FILE_NAMES.contains(name)
 }
 
-/// ```typescript
-/// terraformFiles(root: string): Promise<TerraformScanFiles>
-/// ```
-pub fn terraform_files(_root_1: &str) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "terraformFiles")
+/// Whether a file name is a Terraform plan JSON file.
+pub fn is_plan_json_file_name(name: &str) -> bool {
+    let lower = name.to_lowercase();
+    lower.ends_with(".json") && lower.contains("plan")
 }
 
-/// ```typescript
-/// walk(directory: string, depth: number): Promise<void>
-/// ```
-pub fn terraform_files_walk(_directory_1: &str, _depth_2: f64) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "walk")
+#[derive(Clone, Debug, Default)]
+pub struct TerraformScanFiles {
+    pub tf_files: Vec<String>,
+    pub plan_files: Vec<String>,
 }
 
-/// ```typescript
-/// callback_141_38(left, right)
-/// ```
-pub fn terraform_files_walk_callback_141_38(
-    _left_1: &serde_json::Value,
-    _right_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_141_38")
+/// Candidate Terraform and plan files in walk order.
+pub fn terraform_files(root: &str) -> TerraformScanFiles {
+    let mut tf_files = Vec::new();
+    let mut plan_files = Vec::new();
+    fn walk(
+        directory: &str,
+        depth: usize,
+        tf_files: &mut Vec<String>,
+        plan_files: &mut Vec<String>,
+    ) {
+        if depth > MAXIMUM_DEPTH {
+            return;
+        }
+        if tf_files.len() >= MAXIMUM_FILES && plan_files.len() >= MAXIMUM_PLAN_FILES {
+            return;
+        }
+        for entry in repo_fs::read_entries(directory) {
+            if entry.is_symbolic_link {
+                continue;
+            }
+            if entry.is_directory {
+                if !skipped_directory(&entry.name) {
+                    walk(&entry.path, depth + 1, tf_files, plan_files);
+                }
+            } else if entry.is_file {
+                let lower = entry.name.to_lowercase();
+                if (version_file_name(&entry.name) || lower.ends_with(".tf"))
+                    && tf_files.len() < MAXIMUM_FILES
+                {
+                    tf_files.push(entry.path);
+                } else if is_plan_json_file_name(&entry.name)
+                    && plan_files.len() < MAXIMUM_PLAN_FILES
+                {
+                    plan_files.push(entry.path);
+                }
+            }
+        }
+    }
+    walk(root, 0, &mut tf_files, &mut plan_files);
+    TerraformScanFiles {
+        tf_files,
+        plan_files,
+    }
 }
 
-/// ```typescript
-/// providerPurl(namespace: string, name: string): string
-/// ```
-pub fn provider_purl(_namespace_1: &str, _name_2: &str) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "providerPurl")
+struct TerraformScan {
+    cli_rules: Vec<Value>,
+    by_purl: IndexMap<String, Vec<Value>>,
+    legacy_rules: HashMap<String, Value>,
+    findings: Vec<DetectorFinding>,
+    unclassified: Vec<DetectorUnclassifiedReference>,
 }
 
-/// ```typescript
-/// providerSource(source: string | undefined, localName: string): { namespace: string; name: string } | undefined
-/// ```
-pub fn provider_source(
-    _source_1: Option<&str>,
-    _local_name_2: &str,
-) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "providerSource")
+fn is_legacy_rule(rule: &Value) -> bool {
+    matches!(
+        rule.get("id").and_then(Value::as_str),
+        Some(INTERPOLATION_RULE_ID | LEGACY_FUNCTION_RULE_ID)
+    )
 }
 
-/// ```typescript
-/// callback_175_44(part)
-/// ```
-pub fn provider_source_callback_175_44(
-    _part_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_175_44")
+fn create_scan(rules: &[Value]) -> TerraformScan {
+    let by_purl = rules_by_purl(rules);
+    let cli_rules = by_purl
+        .get(TERRAFORM_PURL)
+        .cloned()
+        .unwrap_or_default()
+        .into_iter()
+        .filter(|rule| !is_legacy_rule(rule))
+        .collect();
+    let mut legacy_rules = HashMap::new();
+    for rule in rules {
+        if let Some(id) = rule.get("id").and_then(Value::as_str)
+            && is_legacy_rule(rule)
+        {
+            legacy_rules.insert(id.to_owned(), rule.clone());
+        }
+    }
+    TerraformScan {
+        cli_rules,
+        by_purl,
+        legacy_rules,
+        findings: Vec::new(),
+        unclassified: Vec::new(),
+    }
 }
 
-/// ```typescript
-/// rulesByPurl(rules: readonly RegistryV2Rule[]): Map<string, RegistryV2Rule[]>
-/// ```
-pub fn rules_by_purl(_rules_1: &[serde_json::Value]) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "rulesByPurl")
+enum LocationKey {
+    Line(f64),
+    Text(String),
 }
 
-/// ```typescript
-/// containsAll(rule: RegistryV2Rule, versions: readonly string[]): boolean
-/// ```
-pub fn contains_all(
-    _rule_1: &serde_json::Value,
-    _versions_2: &[String],
-) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "containsAll")
+fn number_text(number: f64) -> String {
+    if number.is_finite() && number.fract() == 0.0 {
+        format!("{}", number as i64)
+    } else {
+        js_number(number)
+    }
 }
 
-/// ```typescript
-/// callback_199_27(version)
-/// ```
-pub fn contains_all_callback_199_27(
-    _version_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_199_27")
+fn terraform_rule_finding(
+    rule: &Value,
+    path: &str,
+    location_key: LocationKey,
+    summary: &str,
+    evidence_line: Option<f64>,
+) -> CoreResult<DetectorFinding> {
+    let (line, key_text) = match &location_key {
+        LocationKey::Line(line) => (Some(*line), number_text(*line)),
+        LocationKey::Text(text) => (evidence_line, text.clone()),
+    };
+    let numeric_line = line.unwrap_or(1.0);
+    let mut finding = rule_finding(rule, path, numeric_line, summary)?;
+    let rule_id = rule.get("id").and_then(Value::as_str).unwrap_or("");
+    finding.id = format!("{rule_id}:{path}:{key_text}");
+    finding.location.line = line;
+    Ok(finding)
 }
 
-/// ```typescript
-/// firstMatchingRule(rules: readonly RegistryV2Rule[], ...versions: string[]): RegistryV2Rule | undefined
-/// ```
-pub fn first_matching_rule(
-    _rules_1: &[serde_json::Value],
-    _versions_2: &[String],
-) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "firstMatchingRule")
+fn legacy_finding(
+    rule: &Value,
+    path: &str,
+    declaration: &TerraformLegacyDeclaration,
+    summary: &str,
+) -> CoreResult<DetectorFinding> {
+    let (line, column) = match declaration {
+        TerraformLegacyDeclaration::InterpolationOnly(item) => (item.line, item.column),
+        TerraformLegacyDeclaration::LegacyFunction(item) => (item.line, item.column),
+    };
+    let mut finding = rule_finding(rule, path, line as f64, summary)?;
+    let rule_id = rule.get("id").and_then(Value::as_str).unwrap_or("");
+    finding.id = format!("{rule_id}:{path}:{line}:{column}");
+    finding.location.column = Some(column as f64);
+    Ok(finding)
 }
 
-/// ```typescript
-/// callback_207_21(rule)
-/// ```
-pub fn first_matching_rule_callback_207_21(
-    _rule_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_207_21")
+fn provider_rules<'a>(scan: &'a TerraformScan, namespace: &str, name: &str) -> &'a [Value] {
+    scan.by_purl
+        .get(&provider_purl(namespace, name))
+        .map(Vec::as_slice)
+        .unwrap_or(&[])
 }
 
-/// ```typescript
-/// coversEveryVersion(rule: RegistryV2Rule): boolean
-/// ```
-pub fn covers_every_version(_rule_1: &serde_json::Value) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "coversEveryVersion")
+fn relative_posix(root: &str, file: &str) -> String {
+    crate::port::paths::relative_posix(root, file).unwrap_or_default()
 }
 
-/// ```typescript
-/// ruleForDeclared(rules: readonly RegistryV2Rule[], value: string): RegistryV2Rule | undefined
-/// ```
-pub fn rule_for_declared(
-    _rules_1: &[serde_json::Value],
-    _value_2: &str,
-) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "ruleForDeclared")
+fn scan_version_file(
+    scan: &mut TerraformScan,
+    path: &str,
+    name: &str,
+    contents: &str,
+) -> CoreResult<()> {
+    let mut declarations: Vec<(String, f64)> = Vec::new();
+    if MISE_FILE_NAMES.contains(name) {
+        for pin in parse_mise_pins(contents)? {
+            if pin.get("purl").and_then(Value::as_str) != Some(TERRAFORM_PURL) {
+                continue;
+            }
+            let value = pin.get("value").and_then(Value::as_str).unwrap_or("");
+            let line = pin.get("line").and_then(Value::as_f64).unwrap_or(0.0);
+            if TERRAFORM_VERSION_RE.is_match(value) {
+                declarations.push((value.to_owned(), line));
+            } else {
+                scan.unclassified
+                    .push(no_version_data(path, line, TERRAFORM_PURL, value)?);
+            }
+        }
+    } else if name == ".terraform-version" {
+        for declaration in parse_terraform_version_file(contents)? {
+            if let Some(value) = declaration.get("value").and_then(Value::as_str) {
+                let line = declaration
+                    .get("line")
+                    .and_then(Value::as_f64)
+                    .unwrap_or(0.0);
+                declarations.push((value.to_owned(), line));
+            }
+        }
+    } else {
+        for declaration in parse_tool_versions_terraform(contents)? {
+            if let Some(value) = declaration.get("value").and_then(Value::as_str) {
+                let line = declaration
+                    .get("line")
+                    .and_then(Value::as_f64)
+                    .unwrap_or(0.0);
+                declarations.push((value.to_owned(), line));
+            }
+        }
+    }
+    for (value, line) in declarations {
+        if let Some(rule) = first_matching_rule(&scan.cli_rules, std::slice::from_ref(&value)) {
+            let summary = format!(
+                "{path} pins Terraform {value}. {}",
+                rule.get("summary").and_then(Value::as_str).unwrap_or("")
+            );
+            scan.findings.push(terraform_rule_finding(
+                &rule,
+                path,
+                LocationKey::Line(line),
+                &summary,
+                None,
+            )?);
+        }
+    }
+    Ok(())
 }
 
-/// ```typescript
-/// ruleForPartialVersion(rules: readonly RegistryV2Rule[], value: string): RegistryV2Rule | undefined
-/// ```
-pub fn rule_for_partial_version(
-    _rules_1: &[serde_json::Value],
-    _value_2: &str,
-) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "ruleForPartialVersion")
+fn scan_lock_file(scan: &mut TerraformScan, path: &str, contents: &str) -> CoreResult<()> {
+    for provider in parse_terraform_lock(contents) {
+        let parts: Vec<&str> = provider.address.split('/').collect();
+        if parts.len() < 3 {
+            continue;
+        }
+        let host = parts[0];
+        let namespace = parts[1];
+        let provider_name = parts[2];
+        if host.to_lowercase() != REGISTRY_HOST || namespace.is_empty() || provider_name.is_empty()
+        {
+            continue;
+        }
+        let rules = provider_rules(
+            scan,
+            &namespace.to_lowercase(),
+            &provider_name.to_lowercase(),
+        )
+        .to_vec();
+        if let Some(rule) = first_matching_rule(&rules, std::slice::from_ref(&provider.value)) {
+            let summary = format!(
+                "{path} locks provider {namespace}/{provider_name} {}. {}",
+                provider.value,
+                rule.get("summary").and_then(Value::as_str).unwrap_or("")
+            );
+            scan.findings.push(terraform_rule_finding(
+                &rule,
+                path,
+                LocationKey::Line(provider.line as f64),
+                &summary,
+                None,
+            )?);
+        }
+    }
+    Ok(())
 }
 
-/// ```typescript
-/// callback_241_21(rule)
-/// ```
-pub fn rule_for_partial_version_callback_241_21(
-    _rule_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_241_21")
+fn scan_declaration(
+    scan: &mut TerraformScan,
+    path: &str,
+    declaration: &TerraformDeclaration,
+) -> CoreResult<()> {
+    if declaration.kind == "required_version" {
+        if let Some(rule) = rule_for_declared(&scan.cli_rules, &declaration.value) {
+            let summary = format!(
+                "{path} requires Terraform {}. {}",
+                declaration.value,
+                rule.get("summary").and_then(Value::as_str).unwrap_or("")
+            );
+            scan.findings.push(terraform_rule_finding(
+                &rule,
+                path,
+                LocationKey::Line(declaration.line as f64),
+                &summary,
+                None,
+            )?);
+        }
+        return Ok(());
+    }
+    let local_name = declaration.provider.as_deref().unwrap_or("");
+    let Some(source) = provider_source(declaration.source.as_deref(), local_name) else {
+        return Ok(());
+    };
+    let rules = provider_rules(scan, &source.namespace, &source.name).to_vec();
+    if let Some(rule) = rule_for_declared(&rules, &declaration.value) {
+        let summary = format!(
+            "{path} requires provider {}/{} {}. {}",
+            source.namespace,
+            source.name,
+            declaration.value,
+            rule.get("summary").and_then(Value::as_str).unwrap_or("")
+        );
+        scan.findings.push(terraform_rule_finding(
+            &rule,
+            path,
+            LocationKey::Line(declaration.line as f64),
+            &summary,
+            None,
+        )?);
+    }
+    Ok(())
 }
 
-/// ```typescript
-/// createScan(rules: readonly RegistryV2Rule[]): TerraformScan
-/// ```
-pub fn create_scan(_rules_1: &[serde_json::Value]) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "createScan")
+fn scan_legacy_form(
+    scan: &mut TerraformScan,
+    path: &str,
+    declaration: &TerraformLegacyDeclaration,
+) -> CoreResult<()> {
+    match declaration {
+        TerraformLegacyDeclaration::InterpolationOnly(item) => {
+            if let Some(rule) = scan.legacy_rules.get(INTERPOLATION_RULE_ID) {
+                let summary = format!(
+                    "{path} uses the interpolation-only string {}. {}",
+                    item.value,
+                    rule.get("summary").and_then(Value::as_str).unwrap_or("")
+                );
+                scan.findings
+                    .push(legacy_finding(rule, path, declaration, &summary)?);
+            }
+        }
+        TerraformLegacyDeclaration::LegacyFunction(item) => {
+            let Some(rule) = scan.legacy_rules.get(LEGACY_FUNCTION_RULE_ID) else {
+                return Ok(());
+            };
+            let count = item.arguments.len();
+            let summary = format!(
+                "{path} calls the {}() function with {count} {}. {}",
+                item.name,
+                if count == 1 { "argument" } else { "arguments" },
+                rule.get("summary").and_then(Value::as_str).unwrap_or("")
+            );
+            scan.findings
+                .push(legacy_finding(rule, path, declaration, &summary)?);
+        }
+    }
+    Ok(())
 }
 
-/// ```typescript
-/// isLegacyRule(rule: RegistryV2Rule): boolean
-/// ```
-pub fn create_scan_is_legacy_rule(_rule_1: &serde_json::Value) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "isLegacyRule")
+fn unjudged_reason(value: &str) -> String {
+    if UNJUDGED_REFERENCE.is_match(value) {
+        "the value is a variable or module reference, so Offing does not judge it".to_owned()
+    } else {
+        "the value is not one plain version literal, so Offing does not judge it".to_owned()
+    }
 }
 
-/// ```typescript
-/// callback_261_57(rule)
-/// ```
-pub fn create_scan_callback_261_57(
-    _rule_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_261_57")
+fn managed_kubernetes_purl(product: &str) -> &'static str {
+    match product {
+        "amazon-eks" => "pkg:generic/amazon-eks",
+        "google-kubernetes-engine" => "pkg:generic/google-gke",
+        "azure-kubernetes-service" => "pkg:generic/azure-aks",
+        _ => "",
+    }
 }
 
-/// ```typescript
-/// callback_263_57(rule)
-/// ```
-pub fn create_scan_callback_263_57(
-    _rule_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_263_57")
+fn scan_managed_kubernetes(
+    scan: &mut TerraformScan,
+    path: &str,
+    declaration: &ManagedKubernetesDeclaration,
+) -> CoreResult<()> {
+    let location = SourceLocation {
+        path: path.to_owned(),
+        line: Some(declaration.line as f64),
+        column: None,
+        json_pointer: None,
+    };
+    let Some(product) = declaration.product.as_deref() else {
+        scan.unclassified.push(DetectorUnclassifiedReference {
+            component: "kubernetes".to_owned(),
+            reference: declaration.value.clone(),
+            reason: "the module source is not a known managed Kubernetes module".to_owned(),
+            location,
+        });
+        return Ok(());
+    };
+    if !declaration.literal {
+        let reason = unjudged_reason(&declaration.value);
+        scan.unclassified.push(DetectorUnclassifiedReference {
+            component: product.to_owned(),
+            reference: declaration.value.clone(),
+            reason,
+            location,
+        });
+        return Ok(());
+    }
+    let rules = scan
+        .by_purl
+        .get(&format!("pkg:generic/{product}"))
+        .or_else(|| scan.by_purl.get(managed_kubernetes_purl(product)))
+        .cloned()
+        .unwrap_or_default();
+    if let Some(rule) = rule_for_partial_version(&rules, &declaration.value) {
+        let target = if declaration.block == "module" {
+            format!("module.{}", declaration.name)
+        } else {
+            format!("{}.{}", declaration.block, declaration.name)
+        };
+        let summary = format!(
+            "{path} sets {target} {} {}. {}",
+            declaration.attribute,
+            declaration.value,
+            rule.get("summary").and_then(Value::as_str).unwrap_or("")
+        );
+        scan.findings.push(terraform_rule_finding(
+            &rule,
+            path,
+            LocationKey::Line(declaration.line as f64),
+            &summary,
+            None,
+        )?);
+    } else if !PARTIAL_VERSION.is_match(js_trim(&declaration.value)) {
+        scan.unclassified.push(DetectorUnclassifiedReference {
+            component: product.to_owned(),
+            reference: declaration.value.clone(),
+            reason: "the value is not a Kubernetes version number, so Offing does not judge it"
+                .to_owned(),
+            location,
+        });
+    }
+    Ok(())
 }
 
-/// ```typescript
-/// ruleDetails(rule: RegistryV2Rule): Pick<DetectorFinding, "replacement" | "deadline" | "migration" | "sources">
-/// ```
-pub fn rule_details(_rule_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "ruleDetails")
+fn scan_configuration_file(scan: &mut TerraformScan, path: &str, contents: &str) -> CoreResult<()> {
+    for declaration in parse_terraform_file(contents) {
+        scan_declaration(scan, path, &declaration)?;
+    }
+    for declaration in parse_terraform_legacy(contents) {
+        scan_legacy_form(scan, path, &declaration)?;
+    }
+    for declaration in parse_managed_kubernetes(contents) {
+        scan_managed_kubernetes(scan, path, &declaration)?;
+    }
+    Ok(())
 }
 
-/// ```typescript
-/// ruleFinding(rule: RegistryV2Rule, path: string, locationKey: number | string, summary: string, evidenceLine?: number): DetectorFinding
-/// ```
-pub fn rule_finding(
-    _rule_1: &serde_json::Value,
-    _path_2: &str,
-    _location_key_3: &serde_json::Value,
-    _summary_4: &str,
-    _evidence_line_5: Option<f64>,
-) -> crate::StubResult<crate::types::DetectorFinding> {
-    crate::stub(SOURCE, "ruleFinding")
+fn engine_purl(engine: &str) -> Option<&'static str> {
+    match engine.to_lowercase().as_str() {
+        "postgres" | "postgresql" => Some("pkg:generic/postgresql"),
+        "mysql" => Some("pkg:generic/mysql"),
+        "mariadb" => Some("pkg:generic/mariadb"),
+        "redis" => Some("pkg:generic/redis"),
+        "mongo" | "mongodb" => Some("pkg:generic/mongodb"),
+        _ => None,
+    }
 }
 
-/// ```typescript
-/// legacyFinding(rule: RegistryV2Rule, path: string, declaration: TerraformLegacyDeclaration, summary: string): DetectorFinding
-/// ```
-pub fn legacy_finding(
-    _rule_1: &serde_json::Value,
-    _path_2: &str,
-    _declaration_3: &serde_json::Value,
-    _summary_4: &str,
-) -> crate::StubResult<crate::types::DetectorFinding> {
-    crate::stub(SOURCE, "legacyFinding")
+fn plan_declaration_rule(
+    scan: &TerraformScan,
+    declaration: &TerraformPlanDeclaration,
+) -> Option<Value> {
+    match declaration {
+        TerraformPlanDeclaration::Cli(item) => rule_for_declared(&scan.cli_rules, &item.value),
+        TerraformPlanDeclaration::Provider(item) => {
+            let source = provider_source(item.source.as_deref(), &item.provider)?;
+            let rules = provider_rules(scan, &source.namespace, &source.name).to_vec();
+            rule_for_declared(&rules, &item.value)
+        }
+        TerraformPlanDeclaration::Engine(item) => {
+            let purl = engine_purl(&item.engine)?;
+            let key = purl_identity(purl).unwrap_or_else(|_| purl.to_owned());
+            let rules = scan.by_purl.get(&key).cloned().unwrap_or_default();
+            rule_for_partial_version(&rules, &item.value)
+        }
+    }
 }
 
-/// ```typescript
-/// providerRules(scan: TerraformScan, namespace: string, name: string): readonly RegistryV2Rule[]
-/// ```
-pub fn provider_rules(
-    _scan_1: &serde_json::Value,
-    _namespace_2: &str,
-    _name_3: &str,
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "providerRules")
+fn plan_declaration_summary(
+    path: &str,
+    declaration: &TerraformPlanDeclaration,
+    rule: &Value,
+) -> String {
+    let rule_summary = rule.get("summary").and_then(Value::as_str).unwrap_or("");
+    match declaration {
+        TerraformPlanDeclaration::Cli(item) => format!(
+            "{path} ({}) resolves Terraform {}. {rule_summary}",
+            item.pointer, item.value
+        ),
+        TerraformPlanDeclaration::Provider(item) => {
+            let source = provider_source(item.source.as_deref(), &item.provider);
+            let label = source
+                .map(|source| format!("{}/{}", source.namespace, source.name))
+                .unwrap_or_else(|| item.provider.clone());
+            format!(
+                "{path} ({}) constrains provider {label} {}. {rule_summary}",
+                item.pointer, item.value
+            )
+        }
+        TerraformPlanDeclaration::Engine(item) => format!(
+            "{path} ({}) resolves {}.{} engine {} {}. {rule_summary}",
+            item.address, item.resource, item.name, item.engine, item.value
+        ),
+    }
 }
 
-/// ```typescript
-/// readText(file: string): Promise<string | undefined>
-/// ```
-pub fn read_text(_file_1: &str) -> crate::StubResult<Option<String>> {
-    crate::stub(SOURCE, "readText")
+fn scan_plan_declaration(
+    scan: &mut TerraformScan,
+    path: &str,
+    declaration: &TerraformPlanDeclaration,
+    line: f64,
+) -> CoreResult<()> {
+    let Some(rule) = plan_declaration_rule(scan, declaration) else {
+        return Ok(());
+    };
+    let key = match declaration {
+        TerraformPlanDeclaration::Engine(item) => item.address.clone(),
+        other => other.pointer().to_owned(),
+    };
+    let summary = plan_declaration_summary(path, declaration, &rule);
+    scan.findings.push(terraform_rule_finding(
+        &rule,
+        path,
+        LocationKey::Text(key),
+        &summary,
+        Some(line),
+    )?);
+    Ok(())
 }
 
-/// ```typescript
-/// scanVersionFile(scan: TerraformScan, path: string, name: string, contents: string): void
-/// ```
-pub fn scan_version_file(
-    _scan_1: &serde_json::Value,
-    _path_2: &str,
-    _name_3: &str,
-    _contents_4: &str,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "scanVersionFile")
+fn compare_findings(left: &DetectorFinding, right: &DetectorFinding) -> std::cmp::Ordering {
+    if left.location.path != right.location.path {
+        return left
+            .location
+            .path
+            .encode_utf16()
+            .cmp(right.location.path.encode_utf16());
+    }
+    let left_line = left.location.line.unwrap_or(0.0);
+    let right_line = right.location.line.unwrap_or(0.0);
+    match left_line.partial_cmp(&right_line) {
+        Some(std::cmp::Ordering::Equal) | None => locale_compare(&left.id, &right.id),
+        Some(ordering) => ordering,
+    }
 }
 
-/// ```typescript
-/// scanLockFile(scan: TerraformScan, path: string, contents: string): void
-/// ```
-pub fn scan_lock_file(
-    _scan_1: &serde_json::Value,
-    _path_2: &str,
-    _contents_3: &str,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "scanLockFile")
+/// Analyze a repository with an injected rule set.
+pub fn terraform_detector_analyze_with_rules(
+    context: &DetectorContext,
+    rules: &[Value],
+) -> CoreResult<DetectorAnalysis> {
+    let files = terraform_files(&context.root);
+    if files.tf_files.is_empty() && files.plan_files.is_empty() {
+        return Ok(DetectorAnalysis {
+            findings: Vec::new(),
+            unclassified: Vec::new(),
+        });
+    }
+    let mut scan = create_scan(rules);
+    for file in &files.tf_files {
+        let Some(contents) = repo_fs::read_text(file) else {
+            continue;
+        };
+        let path = relative_posix(&context.root, file);
+        let name = Path::new(file)
+            .file_name()
+            .map(|name| name.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        if name == ".terraform-version"
+            || name == ".tool-versions"
+            || MISE_FILE_NAMES.contains(name.as_str())
+        {
+            scan_version_file(&mut scan, &path, &name, &contents)?;
+        } else if name == ".terraform.lock.hcl" {
+            scan_lock_file(&mut scan, &path, &contents)?;
+        } else {
+            scan_configuration_file(&mut scan, &path, &contents)?;
+        }
+    }
+    for file in &files.plan_files {
+        let Some(contents) = repo_fs::read_text(file) else {
+            continue;
+        };
+        let path = relative_posix(&context.root, file);
+        let declarations = parse_terraform_plan_json(&contents);
+        if declarations.is_empty() {
+            continue;
+        }
+        let lines = json_string_lines(&contents);
+        for declaration in &declarations {
+            let line = plan_declaration_line(&lines, declaration) as f64;
+            scan_plan_declaration(&mut scan, &path, declaration, line)?;
+        }
+    }
+    scan.findings.sort_by(compare_findings);
+    Ok(DetectorAnalysis {
+        findings: scan.findings,
+        unclassified: scan.unclassified,
+    })
 }
 
-/// ```typescript
-/// scanDeclaration(scan: TerraformScan, path: string, declaration: TerraformDeclaration): void
-/// ```
-pub fn scan_declaration(
-    _scan_1: &serde_json::Value,
-    _path_2: &str,
-    _declaration_3: &serde_json::Value,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "scanDeclaration")
+/// Analyze a repository with the active bundled registries.
+pub fn terraform_detector_analyze(context: &DetectorContext) -> CoreResult<DetectorAnalysis> {
+    let terraform = load_data_file("registry/terraform.json")?;
+    let database = load_data_file("registry/database.json")?;
+    let kubernetes = load_data_file("registry/kubernetes.json")?;
+    let managed = [
+        "pkg:generic/amazon-eks",
+        "pkg:generic/google-gke",
+        "pkg:generic/azure-aks",
+    ];
+    let mut rules = terraform
+        .get("rules")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default();
+    rules.extend(
+        database
+            .get("rules")
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default(),
+    );
+    rules.extend(
+        kubernetes
+            .get("rules")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .filter(|rule| {
+                rule.get("purl")
+                    .and_then(Value::as_str)
+                    .is_some_and(|purl| managed.contains(&purl))
+            })
+            .cloned(),
+    );
+    terraform_detector_analyze_with_rules(context, &rules)
 }
 
-/// ```typescript
-/// scanLegacyForm(scan: TerraformScan, path: string, declaration: TerraformLegacyDeclaration): void
-/// ```
-pub fn scan_legacy_form(
-    _scan_1: &serde_json::Value,
-    _path_2: &str,
-    _declaration_3: &serde_json::Value,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "scanLegacyForm")
+pub fn terraform_detector_scan_with_rules(
+    context: &DetectorContext,
+    rules: &[Value],
+) -> CoreResult<Vec<DetectorFinding>> {
+    Ok(terraform_detector_analyze_with_rules(context, rules)?.findings)
 }
 
-/// ```typescript
-/// unjudgedReason(value: string): string
-/// ```
-pub fn unjudged_reason(_value_1: &str) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "unjudgedReason")
+pub fn terraform_detector_scan(context: &DetectorContext) -> CoreResult<Vec<DetectorFinding>> {
+    Ok(terraform_detector_analyze(context)?.findings)
 }
 
-/// ```typescript
-/// scanManagedKubernetes(scan: TerraformScan, path: string, declaration: ManagedKubernetesDeclaration): void
-/// ```
-pub fn scan_managed_kubernetes(
-    _scan_1: &serde_json::Value,
-    _path_2: &str,
-    _declaration_3: &serde_json::Value,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "scanManagedKubernetes")
+#[derive(Clone, Copy, Debug)]
+pub struct TerraformDetector;
+
+impl TerraformDetector {
+    pub const ID: &'static str = "terraform";
+
+    pub fn inputs() -> DetectorInputs {
+        let mut file_names: Vec<String> =
+            vec![".terraform-version".into(), ".tool-versions".into()];
+        file_names.extend(MISE_FILES.iter().map(|name| (*name).to_owned()));
+        file_names.extend(
+            [".terraform.lock.hcl", "*plan*.json", "*.tfplan.json"]
+                .iter()
+                .map(|name| (*name).to_owned()),
+        );
+        DetectorInputs {
+            file_names: Some(file_names),
+            extensions: Some(vec![".tf".into()]),
+            directories: None,
+            source_extensions: None,
+        }
+    }
+
+    pub fn scan(&self, context: &DetectorContext) -> CoreResult<Vec<DetectorFinding>> {
+        terraform_detector_scan(context)
+    }
+
+    pub fn analyze(&self, context: &DetectorContext) -> CoreResult<DetectorAnalysis> {
+        terraform_detector_analyze(context)
+    }
 }
 
-/// ```typescript
-/// scanConfigurationFile(scan: TerraformScan, path: string, contents: string): void
-/// ```
-pub fn scan_configuration_file(
-    _scan_1: &serde_json::Value,
-    _path_2: &str,
-    _contents_3: &str,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "scanConfigurationFile")
-}
-
-/// ```typescript
-/// planDeclarationRule(scan: TerraformScan, declaration: TerraformPlanDeclaration): RegistryV2Rule | undefined
-/// ```
-pub fn plan_declaration_rule(
-    _scan_1: &serde_json::Value,
-    _declaration_2: &serde_json::Value,
-) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "planDeclarationRule")
-}
-
-/// ```typescript
-/// planDeclarationSummary(path: string, declaration: TerraformPlanDeclaration, rule: RegistryV2Rule): string
-/// ```
-pub fn plan_declaration_summary(
-    _path_1: &str,
-    _declaration_2: &serde_json::Value,
-    _rule_3: &serde_json::Value,
-) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "planDeclarationSummary")
-}
-
-/// ```typescript
-/// scanPlanDeclaration(scan: TerraformScan, path: string, declaration: TerraformPlanDeclaration, line: number): void
-/// ```
-pub fn scan_plan_declaration(
-    _scan_1: &serde_json::Value,
-    _path_2: &str,
-    _declaration_3: &serde_json::Value,
-    _line_4: f64,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "scanPlanDeclaration")
-}
-
-/// ```typescript
-/// compareFindings(left: DetectorFinding, right: DetectorFinding): number
-/// ```
-pub fn compare_findings(
-    _left_1: &crate::types::DetectorFinding,
-    _right_2: &crate::types::DetectorFinding,
-) -> crate::StubResult<f64> {
-    crate::stub(SOURCE, "compareFindings")
-}
-
-/// ```typescript
-/// new(private readonly loadRules: () => Promise<RegistryV2Rule[]> = async () => [
-///       ...validateRegistryV2(await loadDataFile("registry/terraform.json")).rules,
-///       ...validateRegistryV2(await loadDataFile("registry/database.json")).rules,
-///       ...validateRegistryV2(await loadDataFile("registry/kubernetes.json")).rules.filter((rule) =>
-///         Object.values(MANAGED_KUBERNETES_PURLS).includes(rule.purl),
-///       ),
-///     ])
-/// ```
-pub fn terraform_detector_new(
-    _load_rules_1: Option<&serde_json::Value>,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "new")
-}
-
-/// ```typescript
-/// callback_552_67()
-/// ```
-pub fn terraform_detector_new_callback_552_67() -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_552_67")
-}
-
-/// ```typescript
-/// callback_555_90(rule)
-/// ```
-pub fn terraform_detector_new_callback_552_67_callback_555_90(
-    _rule_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_555_90")
-}
-
-/// ```typescript
-/// scan(context: DetectorContext): Promise<DetectorFinding[]>
-/// ```
-pub fn terraform_detector_scan(
-    _context_1: &crate::types::DetectorContext,
-) -> crate::StubResult<Vec<crate::types::DetectorFinding>> {
-    crate::stub(SOURCE, "scan")
-}
-
-/// ```typescript
-/// analyze(context: DetectorContext): Promise<DetectorAnalysis>
-/// ```
-pub fn terraform_detector_analyze(
-    _context_1: &crate::types::DetectorContext,
-) -> crate::StubResult<crate::types::DetectorAnalysis> {
-    crate::stub(SOURCE, "analyze")
+pub fn terraform_detector() -> TerraformDetector {
+    TerraformDetector
 }

@@ -151,7 +151,7 @@ for paths with every real dependency available.
   `src/detectors/terraform/parse-lock.ts` `src/detectors/terraform/parse-terraform.ts`
   `src/detectors/terraform/plan.ts`
 - **Needs** [Core](#core)
-- **Gate** Replay infrastructure detector fixtures and compare locations, findings, coverage and unclassified cases.
+- **Gate** Replay infrastructure detector fixtures and compare locations, findings, coverage and unclassified cases. Package coverage boundary and integration handoff: [module-cases/infra-coverage.md](module-cases/infra-coverage.md).
 
 ### package-detectors
 
