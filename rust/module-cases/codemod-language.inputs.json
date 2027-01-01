@@ -8222,5 +8222,84 @@
         "to": "apps/v1"
       }
     }
+  },
+  {
+    "id": "fixer-php-8-keyword-case",
+    "input": {
+      "op": "fixer.plan",
+      "fixer": "php-8",
+      "files": {
+        "a.php": "<?php\nFUNCTION is_real($x);\nNew \\is_real($y);\nFunction &is_real($z);\nNEW \\is_real($w);\nIs_Real($ok);\n"
+      },
+      "findings": []
+    }
+  },
+  {
+    "id": "source.relative-cwd-relative-root",
+    "input": {
+      "op": "source.relative-cwd",
+      "from": "repo",
+      "target": "repo/a/b.py"
+    }
+  },
+  {
+    "id": "npm-number-leading-zero",
+    "input": {
+      "op": "packages.npm",
+      "source": "{\"x\":01,\"dependencies\":{\"a\":\"1\"}}",
+      "from": "a",
+      "to": "b",
+      "vers": "vers:npm/^2"
+    }
+  },
+  {
+    "id": "npm-number-dot-no-digit",
+    "input": {
+      "op": "packages.npm",
+      "source": "{\"x\":1.,\"dependencies\":{\"a\":\"1\"}}",
+      "from": "a",
+      "to": "b",
+      "vers": "vers:npm/^2"
+    }
+  },
+  {
+    "id": "npm-number-exp-no-digit",
+    "input": {
+      "op": "packages.npm",
+      "source": "{\"x\":1e,\"dependencies\":{\"a\":\"1\"}}",
+      "from": "a",
+      "to": "b",
+      "vers": "vers:npm/^2"
+    }
+  },
+  {
+    "id": "npm-number-exp-sign-no-digit",
+    "input": {
+      "op": "packages.npm",
+      "source": "{\"x\":1e+,\"dependencies\":{\"a\":\"1\"}}",
+      "from": "a",
+      "to": "b",
+      "vers": "vers:npm/^2"
+    }
+  },
+  {
+    "id": "npm-number-negative-leading-zero",
+    "input": {
+      "op": "packages.npm",
+      "source": "{\"x\":-01,\"dependencies\":{\"a\":\"1\"}}",
+      "from": "a",
+      "to": "b",
+      "vers": "vers:npm/^2"
+    }
+  },
+  {
+    "id": "npm-number-valid-number-forms",
+    "input": {
+      "op": "packages.npm",
+      "source": "{\"x\":0,\"y\":-0,\"z\":1.5,\"e\":1e3,\"dependencies\":{\"a\":\"1\"}}",
+      "from": "a",
+      "to": "b",
+      "vers": "vers:npm/^2"
+    }
   }
 ]

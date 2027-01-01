@@ -108,6 +108,10 @@ async function op(input, importOriginal) {
         relative: path.posix.relative(input.root, path.posix.resolve(input.root, input.path)),
       };
     }
+    case "source.relative-cwd": {
+      const target = path.posix.resolve("", input.target);
+      return { value: { relative: path.posix.relative(input.from, target) } };
+    }
     case "source.locate": {
       const mod = await importOriginal("fix/codemods/shared/source.js");
       return {

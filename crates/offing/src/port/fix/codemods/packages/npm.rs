@@ -156,15 +156,32 @@ impl Parser {
 
     fn parse_number_text(&mut self) -> String {
         let start = self.index;
+        let is_digit = |unit: Option<u16>| matches!(unit, Some(unit) if (unit as u32) >= 48 && (unit as u32) <= 57);
         if self.peek() == Some(b'-' as u16) {
             self.index += 1;
         }
-        while matches!(self.peek(), Some(unit) if (unit as u32) >= 48 && (unit as u32) <= 57) {
+        let mut invalid = false;
+        if self.peek() == Some(b'0' as u16) {
             self.index += 1;
+            if is_digit(self.peek()) {
+                invalid = true;
+                while is_digit(self.peek()) {
+                    self.index += 1;
+                }
+            }
+        } else if is_digit(self.peek()) {
+            while is_digit(self.peek()) {
+                self.index += 1;
+            }
+        } else {
+            invalid = true;
         }
         if self.peek() == Some(b'.' as u16) {
             self.index += 1;
-            while matches!(self.peek(), Some(unit) if (unit as u32) >= 48 && (unit as u32) <= 57) {
+            if !is_digit(self.peek()) {
+                invalid = true;
+            }
+            while is_digit(self.peek()) {
                 self.index += 1;
             }
         }
@@ -173,9 +190,15 @@ impl Parser {
             if matches!(self.peek(), Some(unit) if unit == b'+' as u16 || unit == b'-' as u16) {
                 self.index += 1;
             }
-            while matches!(self.peek(), Some(unit) if (unit as u32) >= 48 && (unit as u32) <= 57) {
+            if !is_digit(self.peek()) {
+                invalid = true;
+            }
+            while is_digit(self.peek()) {
                 self.index += 1;
             }
+        }
+        if invalid {
+            self.errors += 1;
         }
         String::from_utf16_lossy(&self.units[start..self.index])
     }

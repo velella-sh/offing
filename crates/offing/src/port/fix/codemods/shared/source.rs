@@ -99,11 +99,8 @@ pub fn resolve_posix(base: &str, path: &str) -> String {
 
 /// Node's `path.posix.relative`.
 pub fn relative_posix(from: &str, to: &str) -> String {
-    if from == to {
-        return String::new();
-    }
-    let from = normalize_posix(from);
-    let to = normalize_posix(to);
+    let from = resolve_posix("", from);
+    let to = resolve_posix("", to);
     if from == to {
         return String::new();
     }
@@ -230,6 +227,9 @@ mod tests {
         assert_eq!(resolve_posix("/repo", "a/../b.py"), "/repo/b.py");
         assert_eq!(relative_posix("/repo", "/repo/a/b.py"), "a/b.py");
         assert_eq!(relative_posix("/repo/a", "/repo/b/c"), "../b/c");
+        let absolute = resolve_posix("", "repo/a/b.py");
+        assert_eq!(relative_posix("repo", &absolute), "a/b.py");
+        assert_eq!(relative_posix("repo/a", "repo/a/b.py"), "b.py");
         assert_eq!(inside_repository("/repo", "../x"), None);
         assert_eq!(
             inside_repository("/repo", "a.py").as_deref(),

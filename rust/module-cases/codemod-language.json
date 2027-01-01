@@ -14382,6 +14382,129 @@
           ]
         }
       }
+    },
+    {
+      "id": "fixer-php-8-keyword-case",
+      "input": {
+        "op": "fixer.plan",
+        "fixer": "php-8",
+        "files": {
+          "a.php": "<?php\nFUNCTION is_real($x);\nNew \\is_real($y);\nFunction &is_real($z);\nNEW \\is_real($w);\nIs_Real($ok);\n"
+        },
+        "findings": []
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "patches": [
+            {
+              "path": "a.php",
+              "diff": "--- a/a.php\n+++ b/a.php\n@@ -4,3 +4,3 @@\n Function &is_real($z);\n NEW \\is_real($w);\n-Is_Real($ok);\n+is_float($ok);"
+            }
+          ],
+          "refusals": []
+        }
+      }
+    },
+    {
+      "id": "source.relative-cwd-relative-root",
+      "input": {
+        "op": "source.relative-cwd",
+        "from": "repo",
+        "target": "repo/a/b.py"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "value": {
+            "relative": "a/b.py"
+          }
+        }
+      }
+    },
+    {
+      "id": "npm-number-leading-zero",
+      "input": {
+        "op": "packages.npm",
+        "source": "{\"x\":01,\"dependencies\":{\"a\":\"1\"}}",
+        "from": "a",
+        "to": "b",
+        "vers": "vers:npm/^2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "The package.json is invalid."
+      }
+    },
+    {
+      "id": "npm-number-dot-no-digit",
+      "input": {
+        "op": "packages.npm",
+        "source": "{\"x\":1.,\"dependencies\":{\"a\":\"1\"}}",
+        "from": "a",
+        "to": "b",
+        "vers": "vers:npm/^2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "The package.json is invalid."
+      }
+    },
+    {
+      "id": "npm-number-exp-no-digit",
+      "input": {
+        "op": "packages.npm",
+        "source": "{\"x\":1e,\"dependencies\":{\"a\":\"1\"}}",
+        "from": "a",
+        "to": "b",
+        "vers": "vers:npm/^2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "The package.json is invalid."
+      }
+    },
+    {
+      "id": "npm-number-exp-sign-no-digit",
+      "input": {
+        "op": "packages.npm",
+        "source": "{\"x\":1e+,\"dependencies\":{\"a\":\"1\"}}",
+        "from": "a",
+        "to": "b",
+        "vers": "vers:npm/^2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "The package.json is invalid."
+      }
+    },
+    {
+      "id": "npm-number-negative-leading-zero",
+      "input": {
+        "op": "packages.npm",
+        "source": "{\"x\":-01,\"dependencies\":{\"a\":\"1\"}}",
+        "from": "a",
+        "to": "b",
+        "vers": "vers:npm/^2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "The package.json is invalid."
+      }
+    },
+    {
+      "id": "npm-number-valid-number-forms",
+      "input": {
+        "op": "packages.npm",
+        "source": "{\"x\":0,\"y\":-0,\"z\":1.5,\"e\":1e3,\"dependencies\":{\"a\":\"1\"}}",
+        "from": "a",
+        "to": "b",
+        "vers": "vers:npm/^2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "The successor version range cannot be represented in the existing npm version style."
+      }
     }
   ]
 }

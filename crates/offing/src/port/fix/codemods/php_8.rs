@@ -163,8 +163,17 @@ fn word_boundary_before(chars: &[IndexedChar], index: usize) -> bool {
     is_ascii_word(chars[index - 1].character) != is_ascii_word(chars[index].character)
 }
 
-fn preceded_by_keyword(chars: &[IndexedChar], index: usize, keyword: &str, amp: bool) -> bool {
+fn preceded_by_keyword(
+    chars: &[IndexedChar],
+    index: usize,
+    keyword: &str,
+    amp: bool,
+    backslash: bool,
+) -> bool {
     let mut at = index;
+    if backslash && at > 0 && chars[at - 1].character == '\\' {
+        at -= 1;
+    }
     if amp && at > 0 && chars[at - 1].character == '&' {
         at -= 1;
     }
@@ -180,7 +189,7 @@ fn preceded_by_keyword(chars: &[IndexedChar], index: usize, keyword: &str, amp: 
     }
     let start = at - length;
     for (offset, expected) in keyword.chars().enumerate() {
-        if chars[start + offset].character != expected {
+        if ascii_lower(chars[start + offset].character) != ascii_lower(expected) {
             return false;
         }
     }
@@ -197,8 +206,8 @@ fn call_excluded(chars: &[IndexedChar], index: usize) -> bool {
             return true;
         }
     }
-    preceded_by_keyword(chars, index, "function", true)
-        || preceded_by_keyword(chars, index, "new", false)
+    preceded_by_keyword(chars, index, "function", true, false)
+        || preceded_by_keyword(chars, index, "new", false, true)
 }
 
 fn whitespace_then_open_paren(chars: &[IndexedChar], mut at: usize) -> Option<usize> {

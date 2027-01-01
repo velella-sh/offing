@@ -318,6 +318,14 @@ fn run_op(input: &Value) -> Result<Outcome, String> {
                 "relative": relative,
             }))
         }
+        "source.relative-cwd" => {
+            let target = resolve_posix("", input["target"].as_str().unwrap_or(""));
+            value_outcome(json!({
+                "value": {
+                    "relative": relative_posix(input["from"].as_str().unwrap_or(""), &target),
+                },
+            }))
+        }
         "source.locate" => {
             let source = input["source"].as_str().unwrap_or("");
             let line = input["line"].as_f64().unwrap_or(0.0);
