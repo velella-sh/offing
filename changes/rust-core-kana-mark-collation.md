@@ -1,0 +1,1 @@
+- Match the TypeScript collation order for kana iteration marks (`ゝ`/`ゞ`/`ヽ`/`ヾ`) in the Rust port.
