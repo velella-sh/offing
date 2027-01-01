@@ -6,7 +6,7 @@ use offing::port::source_usage::{
 };
 use offing::port::upgrade::python_stdlib::analyze_with as analyze_stdlib_with;
 use offing::port::usage::javascript::analyze_javascript_file;
-use offing::port::usage::python::analyze_python_file;
+use offing::port::usage::python::analyze_python_source;
 use offing::port::usage::tree_sitter::MAXIMUM_PARSE_BYTES;
 use offing::types::{
     SourceLanguage, SourceUsage, SourceUsageAnalysis, SourceUsageContract, SourceUsageKind,
@@ -395,7 +395,7 @@ fn python_symbol_matchers_handle_methods_references_and_options() {
         }],
     )];
     let source = "import unittest\nfrom typing import Generic\nclass A(Generic[T]):\n    def t(self):\n        self.assertEquals(1, 1)\nclass B(unittest.TestCase):\n    def t(self):\n        self.assertEquals(1, 1)\nclass C(unittest.Foo):\n    def t(self):\n        self.assertEquals(1, 1)\nclass D(make().TestCase):\n    def t(self):\n        self.assertEquals(1, 1)\n";
-    let parsed = analyze_python_file("x.py", source, &contracts)
+    let parsed = analyze_python_source("x.py", source, &contracts)
         .unwrap()
         .unwrap();
     assert_eq!(
@@ -415,7 +415,7 @@ fn python_symbol_matchers_handle_methods_references_and_options() {
             replacement: None,
         }],
     )];
-    let parsed = analyze_python_file("x.py", "import ast\nisinstance(n, ast.Num)\n", &refs)
+    let parsed = analyze_python_source("x.py", "import ast\nisinstance(n, ast.Num)\n", &refs)
         .unwrap()
         .unwrap();
     assert_eq!(

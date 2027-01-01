@@ -3,6 +3,7 @@
 use std::collections::{HashMap, HashSet};
 
 use indexmap::IndexMap;
+use serde_json::{Map, Value};
 use tree_sitter::{Node, Query, QueryCapture, QueryCursor, StreamingIterator};
 use velella_ebb::types::domain::SymbolShape;
 
@@ -665,8 +666,30 @@ fn testcase_class_ids(
     Ok(ids)
 }
 
-/// Finds import and call usages in one Python file with the tree-sitter queries.
+/// Entry point for the package-detector boundary (`PythonSourceFile` JSON to `PythonUsageMap` JSON).
 pub fn analyze_python_file(
+    file: &Value,
+    contracts: &[SourceUsageContract],
+) -> CoreResult<Option<Value>> {
+    let path = file.get("path").and_then(Value::as_str).unwrap_or("");
+    let source = file.get("source").and_then(Value::as_str).unwrap_or("");
+    let Some(parsed) = analyze_python_source(path, source, contracts)? else {
+        return Ok(None);
+    };
+    let mut map = Map::new();
+    for (id, usages) in parsed.by_contract {
+        let value =
+            serde_json::to_value(usages).map_err(|error| JsError::error(error.to_string()))?;
+        map.insert(id, value);
+    }
+    if parsed.analysis_capped {
+        map.insert("analysisCapped".to_owned(), Value::Bool(true));
+    }
+    Ok(Some(Value::Object(map)))
+}
+
+/// Finds import and call usages in one Python file with the tree-sitter queries.
+pub fn analyze_python_source(
     path: &str,
     source: &str,
     contracts: &[SourceUsageContract],
@@ -757,7 +780,7 @@ mod tests {
     }
 
     fn run(source: &str, contracts: &[SourceUsageContract]) -> ParsedUsages {
-        analyze_python_file("src/file.py", source, contracts)
+        analyze_python_source("src/file.py", source, contracts)
             .unwrap()
             .unwrap()
     }

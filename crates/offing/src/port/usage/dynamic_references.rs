@@ -142,7 +142,7 @@ pub fn find_ruby_dynamic_references(
 pub fn find_php_dynamic_references(
     root: &str,
     file_system: Option<&dyn ScanFileSystem>,
-) -> CoreResult<Vec<PhpDynamicReference>> {
+) -> CoreResult<Vec<serde_json::Value>> {
     let default_fs = NodeFileSystem;
     let file_system = file_system.unwrap_or(&default_fs);
     let mut found = Vec::new();
@@ -202,7 +202,10 @@ pub fn find_php_dynamic_references(
         }
         Ok(())
     })?;
-    Ok(unique_php_dynamic_references(&found))
+    unique_php_dynamic_references(&found)
+        .into_iter()
+        .map(|hit| serde_json::to_value(hit).map_err(|error| JsError::error(error.to_string())))
+        .collect()
 }
 
 /// One hit per path, line, column, reference, and reason, sorted so output is stable.

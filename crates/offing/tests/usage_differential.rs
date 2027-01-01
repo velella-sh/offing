@@ -36,7 +36,7 @@ use offing::port::usage::parsers::analyze_guard_symbols;
 use offing::port::usage::php::{
     PhpAlias, php_call_forms, php_requires, php_uses, php_variable_calls,
 };
-use offing::port::usage::python::analyze_python_file;
+use offing::port::usage::python::analyze_python_source;
 use offing::port::usage::ruby::{RubyAlias, ruby_aliases, ruby_receivers};
 use offing::port::usage::ruby_invocations::ruby_invocations;
 use offing::port::usage::rust::rust_imports;
@@ -356,7 +356,7 @@ fn adapter(input: &Value) -> Result<Outcome, String> {
         "analyze.py" => {
             let contracts = parse_contracts(input)?;
             let parsed =
-                analyze_python_file(text(input, "path")?, text(input, "source")?, &contracts)
+                analyze_python_source(text(input, "path")?, text(input, "source")?, &contracts)
                     .map_err(|error| error.message)?;
             parsed_outcome(parsed)
         }

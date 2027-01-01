@@ -8,7 +8,7 @@ use crate::port::usage::go::analyze_go_guard;
 use crate::port::usage::guard_symbols::GuardSymbols;
 use crate::port::usage::java::analyze_java_guard;
 use crate::port::usage::javascript::analyze_javascript_file;
-use crate::port::usage::python::analyze_python_file;
+use crate::port::usage::python::analyze_python_source;
 use crate::port::usage::usage_results::ParsedUsages;
 use crate::types::{SourceLanguage, SourceUsageContract};
 
@@ -19,7 +19,7 @@ pub fn parsed_usages(
     contracts: &[SourceUsageContract],
 ) -> CoreResult<Option<ParsedUsages>> {
     let result = match file.language {
-        SourceLanguage::Python => analyze_python_file(&file.path, contents, contracts),
+        SourceLanguage::Python => analyze_python_source(&file.path, contents, contracts),
         SourceLanguage::Javascript | SourceLanguage::Typescript => {
             analyze_javascript_file(&file.path, file.language, contents, contracts)
         }

@@ -588,7 +588,7 @@ fn parity_parsed_hits(
         let language =
             parity_language(&absolute).ok_or_else(|| format!("{relative} has no language"))?;
         let parsed = if language == SourceLanguage::Python {
-            offing::port::usage::python::analyze_python_file(&relative, &source, contracts)
+            offing::port::usage::python::analyze_python_source(&relative, &source, contracts)
         } else {
             offing::port::usage::javascript::analyze_javascript_file(
                 &relative, language, &source, contracts,
