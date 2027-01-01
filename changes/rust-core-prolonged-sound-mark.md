@@ -1,0 +1,1 @@
+- Match the TypeScript collation order for prolonged sound marks (`ー`/`ｰ`) in the Rust port.

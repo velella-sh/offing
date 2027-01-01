@@ -262,6 +262,17 @@ fn collation_key(text: &str) -> CollationKey {
             }
             continue;
         }
+        if matches!(character, 'ー' | 'ｰ') {
+            // ICU root orders prolonged sound marks after symbols (1305) and before `$` (1310).
+            let weight = ascii_weight('~').unwrap_or(0) + 6;
+            let form = if character == 'ー' {
+                Form::Plain
+            } else {
+                Form::Fullwidth
+            };
+            push_marks_unit(&mut key, weight, &[], (false, form), &mut pending_marks);
+            continue;
+        }
         if let Some(base) = halfwidth_katakana_base(character) {
             let lower = base.to_lowercase().next().unwrap_or(base);
             let primary = if lower.is_alphabetic() {
@@ -374,6 +385,15 @@ mod tests {
     #[test]
     fn matches_baseline_halfwidth_katakana_and_cjk_order() {
         assert_eq!(sorted(&["ｱ", "ア", "中文"]), ["ア", "ｱ", "中文"]);
+    }
+
+    #[test]
+    fn matches_baseline_prolonged_sound_mark_order() {
+        assert_eq!(sorted(&["ｰ", "ｱ"]), ["ｰ", "ｱ"]);
+        assert_eq!(
+            sorted(&["ｰ", "ー", "ｱ", "ア", "中文", "z", "Ω", "~", "😀", "$"]),
+            ["~", "😀", "ー", "ｰ", "$", "z", "Ω", "ア", "ｱ", "中文"]
+        );
     }
 
     #[test]
