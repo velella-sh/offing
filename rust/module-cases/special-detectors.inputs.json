@@ -2715,7 +2715,7 @@
         {
           "id": "swift.package.example-library.deprecated",
           "ecosystem": "swift",
-          "purl": "pkg:swift/github.com/acme/example-library",
+          "purl": "pkg:swift/example.com/acme/example-library",
           "vers": "vers:semver/<2.0.0",
           "event": "deprecated",
           "title": "example-library 1.x is deprecated",
@@ -2737,8 +2737,177 @@
         }
       ],
       "files": {
-        "Package.swift": "import PackageDescription\n\nlet package = Package(\n    name: \"Fixture\",\n    dependencies: [\n        .package(url: \"https://github.com/acme/Example-Library.git\", exact: \"1.4.0\"),\n    ]\n)\n",
-        "Sub/Package.swift": "import PackageDescription\n\nlet package = Package(\n    name: \"Fixture\",\n    dependencies: [\n        .package(url: \"https://github.com/acme/Example-Library.git\", exact: \"1.4.0\"),\n    ]\n)\n"
+        "Package.swift": "import PackageDescription\n\nlet package = Package(\n    name: \"Fixture\",\n    dependencies: [\n        .package(url: \"https://%65xample.com/acme/Example-Library.git\", exact: \"1.4.0\"),\n    ]\n)\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.url-idn",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.demo.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/xn--bcher-kva.example/acme/demo",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "demo is deprecated",
+          "summary": "The maintainer archived demo.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.swift": "import PackageDescription\n\nlet package = Package(\n    name: \"Fixture\",\n    dependencies: [\n        .package(url: \"https://bücher.example/acme/demo.git\", exact: \"1.4.0\"),\n    ]\n)\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.url-ipv4-short",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.demo.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/127.0.0.1/acme/demo",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "demo is deprecated",
+          "summary": "The maintainer archived demo.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.swift": "import PackageDescription\n\nlet package = Package(\n    name: \"Fixture\",\n    dependencies: [\n        .package(url: \"https://127.1/acme/demo.git\", exact: \"1.4.0\"),\n    ]\n)\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.url-ipv6-expanded",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.demo.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/[::1]/acme/demo",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "demo is deprecated",
+          "summary": "The maintainer archived demo.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.swift": "import PackageDescription\n\nlet package = Package(\n    name: \"Fixture\",\n    dependencies: [\n        .package(url: \"https://[0:0:0:0:0:0:0:1]/acme/demo.git\", exact: \"1.4.0\"),\n    ]\n)\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.url-ipv6-invalid",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.demo.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/[invalid]/acme/demo",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "demo is deprecated",
+          "summary": "The maintainer archived demo.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.swift": "import PackageDescription\n\nlet package = Package(\n    name: \"Fixture\",\n    dependencies: [\n        .package(url: \"https://[invalid]/acme/demo.git\", exact: \"1.4.0\"),\n    ]\n)\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.url-resolved-percent",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.example-library.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/example.com/acme/example-library",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "example-library 1.x is deprecated",
+          "summary": "The maintainer archived the package.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.resolved": "{\n  \"pins\" : [\n    {\n      \"identity\" : \"example-library\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://%65xample.com/acme/Example-Library.git\",\n      \"state\" : {\n        \"revision\" : \"0000000000000000000000000000000000000000\",\n        \"version\" : \"1.4.0\"\n      }\n    }\n  ],\n  \"version\" : 2\n}\n"
       }
     }
   },
@@ -2964,6 +3133,202 @@
           }
         ]
       }
+    }
+  },
+  {
+    "id": "swift.packageKey.github",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://github.com/acme/Example-Library.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.percent-host",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://%65xample.com/acme/Example-Library.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.idn",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://bücher.example/acme/demo.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.ipv4-short",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://127.1/acme/demo.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.ipv6-expanded",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://[0:0:0:0:0:0:0:1]/acme/demo.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.ipv6-invalid",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://[invalid]/acme/demo.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.default-port",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://github.com:443/acme/Example-Library.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.http-default-port",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "http://github.com:80/acme/Example-Library"
+    }
+  },
+  {
+    "id": "swift.packageKey.custom-port",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://github.com:8443/acme/Example-Library"
+    }
+  },
+  {
+    "id": "swift.packageKey.dot-segments",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://github.com/x/../acme/./Example-Library.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.encoded-dot-segments",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://github.com/acme/%2e%2e/Example-Library.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.scheme-slashes-1",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https:/github.com/acme/Example-Library"
+    }
+  },
+  {
+    "id": "swift.packageKey.scheme-slashes-2",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https:github.com/acme/Example-Library"
+    }
+  },
+  {
+    "id": "swift.packageKey.space-path",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://github.com/acme/My Lib"
+    }
+  },
+  {
+    "id": "swift.packageKey.double-slash",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://github.com//acme/Example-Library.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.empty-port",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://github.com:/acme/Example-Library"
+    }
+  },
+  {
+    "id": "swift.packageKey.over-port",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://github.com:65536/acme/Example-Library"
+    }
+  },
+  {
+    "id": "swift.packageKey.max-port",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://github.com:65535/acme/Example-Library"
+    }
+  },
+  {
+    "id": "swift.packageKey.nbsp",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://github.com/acme/repo "
+    }
+  },
+  {
+    "id": "swift.packageKey.embedded-newline",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://github.com/acme/re\npo"
+    }
+  },
+  {
+    "id": "swift.packageKey.file",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "file:///tmp/x"
+    }
+  },
+  {
+    "id": "swift.packageKey.relative",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "local/Fixture"
+    }
+  },
+  {
+    "id": "swift.packageKey.ipv4-hex",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://0x7f.1/acme/demo.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.ipv4-integer",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://2130706433/acme/demo.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.ipv4-trailing-dot",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://127.1./acme/demo.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.invalid-ipv4",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://256.1/acme/demo.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.ipv6-mapped",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://[::ffff:127.0.0.1]/acme/demo.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.ipv6-compress",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://[2001:DB8:0:0:0:0:0:1]/acme/demo.git"
     }
   },
   {

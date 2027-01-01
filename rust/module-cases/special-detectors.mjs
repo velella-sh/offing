@@ -159,6 +159,19 @@ export async function run(input, importOriginal) {
           throw new Error(`unknown swift parse ${input.fn}`);
       }
     }
+    case "swift.packageKey": {
+      // The baseline module keeps packageKey private; this is its exact formula over Node's WHATWG URL.
+      let parsed;
+      try {
+        parsed = new URL(input.url);
+      } catch {
+        return undefined;
+      }
+      if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return undefined;
+      const path = parsed.pathname.replace(/\/+$/, "").replace(/\.git$/i, "");
+      if (path === "") return undefined;
+      return `pkg:swift/${`${parsed.host}${path}`.toLowerCase()}`;
+    }
     case "swift.analyze": {
       const mod = await loadOriginal(importOriginal, "detectors/swift/index.js");
       const detector = input.rules ? new mod.SwiftDetector(async () => input.rules) : new mod.SwiftDetector();

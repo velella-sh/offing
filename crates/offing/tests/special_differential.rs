@@ -322,6 +322,7 @@ fn adapter(input: &Value) -> Result<Outcome, String> {
                 other => Err(format!("unknown swift parse {other}")),
             }
         }
+        "swift.packageKey" => option_outcome(swift::index::package_key(text(input, "url")?)),
         "swift.analyze" => {
             let repo = temp_repo(input.get("files").unwrap_or(&Value::Null));
             let context = context_for(&repo);

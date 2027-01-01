@@ -23,6 +23,7 @@ use serde_json::{Map, Value, json};
 use std::path::Path;
 use std::sync::LazyLock;
 use velella_ebb::purl::purl_identity;
+use velella_ebb::validate::js::url as parse_js_url;
 
 const MAXIMUM_DEPTH: usize = 8;
 const MAXIMUM_FILES: usize = 500;
@@ -102,145 +103,146 @@ fn strip_git_suffix(text: &str) -> String {
     GIT_SUFFIX.replace(text, "").into_owned()
 }
 
-fn percent_encode_path(path: &str) -> String {
-    let mut output = String::new();
-    for character in path.chars() {
-        if character == '%'
-            || (character.is_ascii_graphic()
-                && !matches!(character, '"' | '#' | '<' | '>' | '?' | '`' | '{' | '}'))
-        {
-            output.push(character);
-        } else {
-            for byte in character.to_string().as_bytes() {
-                output.push_str(&format!("%{byte:02X}"));
-            }
-        }
+fn parse_ipv4_number(part: &str) -> Option<u64> {
+    if part.is_empty() {
+        return None;
     }
-    output
+    let (radix, digits) =
+        if let Some(rest) = part.strip_prefix("0x").or_else(|| part.strip_prefix("0X")) {
+            (16, rest)
+        } else if part.len() >= 2 && part.starts_with('0') {
+            (8, &part[1..])
+        } else {
+            (10, part)
+        };
+    if digits.is_empty() {
+        return Some(0);
+    }
+    if !digits.chars().all(|character| character.is_digit(radix)) {
+        return None;
+    }
+    u64::from_str_radix(digits, radix).ok()
 }
 
-fn is_single_dot(segment: &str) -> bool {
-    segment == "." || segment.eq_ignore_ascii_case("%2e")
+fn ends_in_number(part: &str) -> bool {
+    if part.is_empty() {
+        return false;
+    }
+    part.bytes().all(|byte| byte.is_ascii_digit()) || parse_ipv4_number(part).is_some()
 }
 
-fn is_double_dot(segment: &str) -> bool {
-    segment == ".."
-        || segment.eq_ignore_ascii_case(".%2e")
-        || segment.eq_ignore_ascii_case("%2e.")
-        || segment.eq_ignore_ascii_case("%2e%2e")
+fn parse_ipv4(parts: &[&str]) -> Option<String> {
+    if parts.is_empty() || parts.len() > 4 {
+        return None;
+    }
+    let numbers = parts
+        .iter()
+        .map(|part| parse_ipv4_number(part))
+        .collect::<Option<Vec<_>>>()?;
+    let (last, rest) = numbers.split_last()?;
+    if rest.iter().any(|number| *number > 255) {
+        return None;
+    }
+    let limit = 1_u64 << (8 * (5 - numbers.len() as u32));
+    if *last >= limit {
+        return None;
+    }
+    let mut ipv4 = *last;
+    for (index, number) in rest.iter().enumerate() {
+        ipv4 = ipv4.checked_add(number * 256_u64.pow(3 - index as u32))?;
+    }
+    Some(format!(
+        "{}.{}.{}.{}",
+        (ipv4 >> 24) & 255,
+        (ipv4 >> 16) & 255,
+        (ipv4 >> 8) & 255,
+        ipv4 & 255
+    ))
 }
 
-fn normalize_url_path(path: &str) -> String {
-    let parts: Vec<&str> = path.split('/').collect();
-    let mut output: Vec<String> = Vec::new();
-    for (index, segment) in parts.iter().enumerate() {
-        let last = index + 1 == parts.len();
-        if index == 0 && segment.is_empty() {
+fn canonical_domain(host: &str) -> Option<String> {
+    let mut parts: Vec<&str> = host.split('.').collect();
+    if parts.len() > 1 && parts.last() == Some(&"") {
+        parts.pop();
+    }
+    if parts.last().is_some_and(|part| ends_in_number(part)) {
+        return parse_ipv4(&parts);
+    }
+    Some(host.to_owned())
+}
+
+fn format_ipv6(address: std::net::Ipv6Addr) -> String {
+    let segments = address.segments();
+    let (mut best_start, mut best_len) = (0_usize, 0_usize);
+    let mut index = 0;
+    while index < segments.len() {
+        if segments[index] != 0 {
+            index += 1;
             continue;
         }
-        if is_single_dot(segment) {
-            if last {
-                output.push(String::new());
-            }
-        } else if is_double_dot(segment) {
-            output.pop();
-            if last {
-                output.push(String::new());
-            }
-        } else {
-            output.push((*segment).to_owned());
+        let start = index;
+        while index < segments.len() && segments[index] == 0 {
+            index += 1;
+        }
+        if index - start > best_len {
+            best_start = start;
+            best_len = index - start;
         }
     }
-    format!("/{}", output.join("/"))
+    if best_len < 2 {
+        return segments
+            .iter()
+            .map(|segment| format!("{segment:x}"))
+            .collect::<Vec<_>>()
+            .join(":");
+    }
+    let prefix = segments[..best_start]
+        .iter()
+        .map(|segment| format!("{segment:x}"))
+        .collect::<Vec<_>>()
+        .join(":");
+    let suffix = segments[best_start + best_len..]
+        .iter()
+        .map(|segment| format!("{segment:x}"))
+        .collect::<Vec<_>>()
+        .join(":");
+    match (prefix.is_empty(), suffix.is_empty()) {
+        (true, true) => "::".to_owned(),
+        (true, false) => format!("::{suffix}"),
+        (false, true) => format!("{prefix}::"),
+        (false, false) => format!("{prefix}::{suffix}"),
+    }
 }
 
-fn parse_port(text: &str) -> Option<Option<u32>> {
-    if text.is_empty() {
-        return Some(None);
-    }
-    if !text.bytes().all(|byte| byte.is_ascii_digit()) {
-        return None;
-    }
-    let port = text.parse::<u32>().ok()?;
-    (port <= 65_535).then_some(Some(port))
-}
-
-/// Parse the subset of URL semantics the baseline uses for SwiftPM package URLs.
-///
-/// shortcut: IDN hostnames are lowercased rather than UTS-46/punycode-normalized like WHATWG URL;
-/// add an IDNA dependency when SwiftPM fixtures or rules need internationalized hosts.
-pub fn package_key(url: &str) -> Option<String> {
-    let cleaned: String = url
-        .chars()
-        .filter(|character| !matches!(character, '\t' | '\n' | '\r'))
-        .collect();
-    let trimmed = cleaned.trim_matches(|character: char| character <= ' ');
-    let (scheme, after_colon) = trimmed.split_once(':')?;
-    let is_https = if scheme.eq_ignore_ascii_case("https") {
-        true
-    } else if scheme.eq_ignore_ascii_case("http") {
-        false
-    } else {
-        return None;
-    };
-    let rest = after_colon.trim_start_matches(['/', '\\']);
-    let authority_end = rest.find(['/', '\\', '?', '#']).unwrap_or(rest.len());
-    let authority = &rest[..authority_end];
-    let host_port = authority
-        .rsplit_once('@')
-        .map_or(authority, |(_, host)| host);
-    if host_port.is_empty() {
-        return None;
-    }
-    let (host_raw, port) = if let Some(stripped) = host_port.strip_prefix('[') {
+fn canonical_host(host: &str) -> Option<String> {
+    if let Some(stripped) = host.strip_prefix('[') {
         let close = stripped.find(']')?;
-        let host = format!("[{}]", &stripped[..close]);
-        let remainder = &stripped[close + 1..];
-        let port = match remainder.strip_prefix(':') {
-            Some(port) => parse_port(port)?,
-            None if remainder.is_empty() => None,
-            None => return None,
-        };
-        (host, port)
-    } else if let Some((host, port)) = host_port.rsplit_once(':') {
-        if host.contains(':') {
-            return None;
-        }
-        (host.to_owned(), parse_port(port)?)
-    } else {
-        (host_port.to_owned(), None)
+        let inner = &stripped[..close];
+        let suffix = &stripped[close + 1..];
+        let address: std::net::Ipv6Addr = inner.parse().ok()?;
+        return Some(format!("[{}]{}", format_ipv6(address), suffix));
+    }
+    let (name, suffix) = match host.rsplit_once(':') {
+        Some((name, port)) => (name, format!(":{port}")),
+        None => (host, String::new()),
     };
-    if host_raw.is_empty()
-        || host_raw
-            .chars()
-            .any(|character| character.is_whitespace() || character.is_control())
-    {
+    Some(format!("{}{}", canonical_domain(name)?, suffix))
+}
+
+/// Parse the SwiftPM package URL semantics the baseline reads through `new URL` and `packageKey`.
+///
+/// shortcut: IDN labels use the shared URL helper's RFC 3492 encoder without full UTS-46 mapping;
+/// add an IDNA crate if a registry rule or fixture needs UTS-46 normalization.
+pub fn package_key(url: &str) -> Option<String> {
+    let parsed = parse_js_url(url)?;
+    if parsed.protocol != "https:" && parsed.protocol != "http:" {
         return None;
     }
-    let host = host_raw.to_lowercase();
-    let default_port = if is_https { 443 } else { 80 };
-    let host = match port {
-        Some(port) if port == default_port => host,
-        Some(port) => format!("{host}:{port}"),
-        None => host,
-    };
-    let after = &rest[authority_end..];
-    let raw_path = if after.is_empty() {
-        "/"
-    } else if after.starts_with('/') || after.starts_with('\\') {
-        let path_part = &after[1..];
-        let end = path_part.find(['?', '#']).unwrap_or(path_part.len());
-        &path_part[..end]
-    } else {
-        "/"
-    };
-    let path_with_slashes = format!("/{}", raw_path.replace('\\', "/"));
-    let normalized = normalize_url_path(&path_with_slashes);
-    let encoded = percent_encode_path(&normalized);
-    let path = strip_git_suffix(encoded.trim_end_matches('/'));
+    let path = strip_git_suffix(parsed.path.trim_end_matches('/'));
     if path.is_empty() {
         return None;
     }
+    let host = canonical_host(&parsed.host)?;
     Some(normalize_swift_key(&format!("{host}{path}")))
 }
 
@@ -607,12 +609,12 @@ pub fn compare_findings(left: &DetectorFinding, right: &DetectorFinding) -> f64 
     }
 }
 
-pub fn analyze_with_rules_and_usage(
+fn analyze_files_with_rules_and_usage(
     context: &DetectorContext,
+    files: Vec<String>,
     rules: &[Value],
     boundary: &dyn SpecialUsageBoundary,
 ) -> CoreResult<DetectorAnalysis> {
-    let files = swift_files(&context.root);
     if files.is_empty() {
         return Ok(DetectorAnalysis {
             findings: Vec::new(),
@@ -643,6 +645,14 @@ pub fn analyze_with_rules_and_usage(
     })
 }
 
+pub fn analyze_with_rules_and_usage(
+    context: &DetectorContext,
+    rules: &[Value],
+    boundary: &dyn SpecialUsageBoundary,
+) -> CoreResult<DetectorAnalysis> {
+    analyze_files_with_rules_and_usage(context, swift_files(&context.root), rules, boundary)
+}
+
 pub fn analyze_with_rules(
     context: &DetectorContext,
     rules: &[Value],
@@ -651,13 +661,20 @@ pub fn analyze_with_rules(
 }
 
 pub fn analyze(context: &DetectorContext) -> CoreResult<DetectorAnalysis> {
+    let files = swift_files(&context.root);
+    if files.is_empty() {
+        return Ok(DetectorAnalysis {
+            findings: Vec::new(),
+            unclassified: Vec::new(),
+        });
+    }
     let data = load_data_file("registry/swift.json")?;
     let rules = data
         .get("rules")
         .and_then(Value::as_array)
         .cloned()
         .unwrap_or_default();
-    analyze_with_rules(context, &rules)
+    analyze_files_with_rules_and_usage(context, files, &rules, &DeferredSpecialUsage)
 }
 
 pub fn scan(context: &DetectorContext) -> CoreResult<Vec<DetectorFinding>> {

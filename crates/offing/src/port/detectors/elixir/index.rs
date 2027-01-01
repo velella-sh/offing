@@ -305,11 +305,11 @@ fn mise_elixir_declarations(
     Ok(declarations)
 }
 
-pub fn analyze_with_rules(
+fn analyze_files_with_rules(
     context: &DetectorContext,
+    files: Vec<String>,
     rules: &[Value],
 ) -> CoreResult<DetectorAnalysis> {
-    let files = elixir_files(&context.root);
     if files.is_empty() {
         return Ok(DetectorAnalysis {
             findings: Vec::new(),
@@ -370,14 +370,28 @@ pub fn analyze_with_rules(
     })
 }
 
+pub fn analyze_with_rules(
+    context: &DetectorContext,
+    rules: &[Value],
+) -> CoreResult<DetectorAnalysis> {
+    analyze_files_with_rules(context, elixir_files(&context.root), rules)
+}
+
 pub fn analyze(context: &DetectorContext) -> CoreResult<DetectorAnalysis> {
+    let files = elixir_files(&context.root);
+    if files.is_empty() {
+        return Ok(DetectorAnalysis {
+            findings: Vec::new(),
+            unclassified: Vec::new(),
+        });
+    }
     let data = load_data_file("registry/elixir.json")?;
     let rules = data
         .get("rules")
         .and_then(Value::as_array)
         .cloned()
         .unwrap_or_default();
-    analyze_with_rules(context, &rules)
+    analyze_files_with_rules(context, files, &rules)
 }
 
 pub fn scan(context: &DetectorContext) -> CoreResult<Vec<DetectorFinding>> {

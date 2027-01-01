@@ -295,6 +295,94 @@ fn cpp_parsers_and_detector_keep_the_baseline_semantics() {
 }
 
 #[test]
+fn cpp_walk_skips_symlinks_vendored_directories_and_depth_past_eight() {
+    let deep = (0..9)
+        .map(|index| format!("d{index}"))
+        .collect::<Vec<_>>()
+        .join("/");
+    let deep_file = format!("{deep}/CMakeLists.txt");
+    let tree = TempTree::new("cpp-walk");
+    tree.write(&[
+        (
+            "src/CMakeLists.txt",
+            "cmake_minimum_required(VERSION 3.4)\n",
+        ),
+        (
+            "node_modules/CMakeLists.txt",
+            "cmake_minimum_required(VERSION 2.8)\n",
+        ),
+        (
+            "vendor/CMakeLists.txt",
+            "cmake_minimum_required(VERSION 2.8)\n",
+        ),
+        (&deep_file, "cmake_minimum_required(VERSION 3.4)\n"),
+    ]);
+    let linked = tree.path.join("linked");
+    std::fs::create_dir_all(&linked).unwrap();
+    #[cfg(unix)]
+    std::os::unix::fs::symlink(
+        tree.path.join("src/CMakeLists.txt"),
+        linked.join("CMakeLists.txt"),
+    )
+    .unwrap();
+    #[cfg(windows)]
+    let _ = std::os::windows::fs::symlink_file(
+        tree.path.join("src/CMakeLists.txt"),
+        linked.join("CMakeLists.txt"),
+    );
+    let findings = cpp::index::scan(&context(&tree.root())).unwrap();
+    assert_eq!(
+        findings
+            .iter()
+            .map(|finding| finding.location.path.as_str())
+            .collect::<Vec<_>>(),
+        vec!["src/CMakeLists.txt"]
+    );
+}
+
+#[test]
+fn dart_ignores_generated_and_vendored_directories() {
+    let positive = std::fs::read_to_string(
+        Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../tests/fixtures/dart/positive/pubspec.yaml.fixture"),
+    )
+    .unwrap();
+    let tree = TempTree::new("dart-ignored");
+    tree.write(&[
+        (".dart_tool/pubspec.yaml", &positive),
+        ("node_modules/x/pubspec.yaml", &positive),
+    ]);
+    assert!(
+        dart::index::scan(&context(&tree.root()))
+            .unwrap()
+            .is_empty()
+    );
+}
+
+#[test]
+fn dart_sdk_analyzer_reports_unknown_when_pubspec_lock_is_a_directory() {
+    let tree = TempTree::new("dart-sdk-dir-lock");
+    std::fs::create_dir_all(tree.path.join("pubspec.lock")).unwrap();
+    assert!(dart_sdk::dart_sdk_analyzer_applies(&tree.root()).unwrap());
+    let issues = dart_sdk::dart_sdk_analyzer_analyze(
+        &tree.root(),
+        &json!({"runtime": "dart", "version": "3.5"}),
+    )
+    .unwrap();
+    assert_eq!(
+        issues,
+        vec![json!({
+            "analyzer": "dart-sdk",
+            "level": "unknown",
+            "subject": "Dart SDK",
+            "path": "pubspec.lock",
+            "reason": "Neither pubspec.lock nor pubspec.yaml records a Dart SDK bound, so 3.5.0 cannot be checked.",
+            "evidence": {"kind": "lockfile", "value": "sdks"}
+        })]
+    );
+}
+
+#[test]
 fn dart_parsers_and_detector_keep_exact_lines_and_negative_controls() {
     assert_eq!(
         parse_dart_constraint::allowed_dart_lines(">=2.17.0 <3.0.0").unwrap(),
@@ -576,6 +664,137 @@ fn elixir_and_declaration_detectors_preserve_fixture_findings() {
     assert_eq!(
         cabal[0]["value"],
         json!("==9.2.8 || ==9.4.7 || >= 9.4   < 9.6")
+    );
+}
+
+#[test]
+fn swift_package_urls_match_whatwg_and_detector_identity() {
+    for (url, expected) in [
+        (
+            "https://%65xample.com/acme/Example-Library.git",
+            "pkg:swift/example.com/acme/example-library",
+        ),
+        (
+            "https://bücher.example/acme/demo.git",
+            "pkg:swift/xn--bcher-kva.example/acme/demo",
+        ),
+        (
+            "https://127.1/acme/demo.git",
+            "pkg:swift/127.0.0.1/acme/demo",
+        ),
+        (
+            "https://[0:0:0:0:0:0:0:1]/acme/demo.git",
+            "pkg:swift/[::1]/acme/demo",
+        ),
+        (
+            "https://0x7f.1/acme/demo.git",
+            "pkg:swift/127.0.0.1/acme/demo",
+        ),
+        (
+            "https://2130706433/acme/demo.git",
+            "pkg:swift/127.0.0.1/acme/demo",
+        ),
+        (
+            "https://[::ffff:127.0.0.1]/acme/demo.git",
+            "pkg:swift/[::ffff:7f00:1]/acme/demo",
+        ),
+        (
+            "https://[2001:DB8:0:0:0:0:0:1]/acme/demo.git",
+            "pkg:swift/[2001:db8::1]/acme/demo",
+        ),
+    ] {
+        assert_eq!(
+            swift::index::package_key(url),
+            Some(expected.to_owned()),
+            "{url}"
+        );
+    }
+    for url in [
+        "https://[invalid]/acme/demo.git",
+        "https://256.1/acme/demo.git",
+    ] {
+        assert_eq!(swift::index::package_key(url), None, "{url}");
+    }
+
+    let manifest = |url: &str| {
+        format!(
+            "import PackageDescription\n\nlet package = Package(\n    name: \"Fixture\",\n    dependencies: [\n        .package(url: \"{url}\", exact: \"1.4.0\"),\n    ]\n)\n"
+        )
+    };
+    let resolved = |url: &str| {
+        format!(
+            "{{\n  \"pins\" : [\n    {{\n      \"identity\" : \"example-library\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"{url}\",\n      \"state\" : {{\n        \"revision\" : \"0000000000000000000000000000000000000000\",\n        \"version\" : \"1.4.0\"\n      }}\n    }}\n  ],\n  \"version\" : 2\n}}\n"
+        )
+    };
+    for (url, purl) in [
+        (
+            "https://%65xample.com/acme/Example-Library.git",
+            "pkg:swift/example.com/acme/example-library",
+        ),
+        (
+            "https://bücher.example/acme/Example-Library.git",
+            "pkg:swift/xn--bcher-kva.example/acme/example-library",
+        ),
+        (
+            "https://127.1/acme/Example-Library.git",
+            "pkg:swift/127.0.0.1/acme/example-library",
+        ),
+    ] {
+        let rule = rule(json!({
+            "id": "swift.package.example-library.deprecated",
+            "purl": purl,
+            "vers": "vers:semver/<2.0.0"
+        }));
+        let repo = TempTree::new("swift-url-manifest");
+        repo.write(&[("Package.swift", &manifest(url))]);
+        let analysis =
+            swift::index::analyze_with_rules(&context(&repo.root()), std::slice::from_ref(&rule))
+                .unwrap();
+        assert_eq!(analysis.findings.len(), 1, "{url}");
+        assert_eq!(analysis.findings[0].location.path, "Package.swift");
+        assert_eq!(analysis.findings[0].location.line, Some(6.0));
+
+        let repo = TempTree::new("swift-url-resolved");
+        repo.write(&[("Package.resolved", &resolved(url))]);
+        let analysis =
+            swift::index::analyze_with_rules(&context(&repo.root()), std::slice::from_ref(&rule))
+                .unwrap();
+        assert_eq!(analysis.findings.len(), 1, "{url}");
+        assert_eq!(analysis.findings[0].location.path, "Package.resolved");
+        assert_eq!(analysis.findings[0].location.line, Some(9.0));
+    }
+    let invalid_rule = rule(json!({
+        "id": "swift.package.invalid.deprecated",
+        "purl": "pkg:swift/[invalid]/acme/demo",
+        "vers": "vers:semver/<2.0.0"
+    }));
+    let manifest_repo = TempTree::new("swift-url-invalid-manifest");
+    manifest_repo.write(&[(
+        "Package.swift",
+        &manifest("https://[invalid]/acme/demo.git"),
+    )]);
+    assert!(
+        swift::index::analyze_with_rules(
+            &context(&manifest_repo.root()),
+            std::slice::from_ref(&invalid_rule),
+        )
+        .unwrap()
+        .findings
+        .is_empty()
+    );
+    let resolved_repo = TempTree::new("swift-url-invalid-resolved");
+    resolved_repo.write(&[(
+        "Package.resolved",
+        &resolved("https://[invalid]/acme/demo.git"),
+    )]);
+    assert!(
+        swift::index::analyze_with_rules(
+            &context(&resolved_repo.root()),
+            std::slice::from_ref(&invalid_rule),
+        )
+        .unwrap()
+        .findings
+        .is_empty()
     );
 }
 

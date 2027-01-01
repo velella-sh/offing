@@ -310,12 +310,12 @@ fn apply_usage(
     Ok(unclassified)
 }
 
-pub fn analyze_with_rules_and_usage(
+fn analyze_files_with_rules_and_usage(
     context: &DetectorContext,
+    files: Vec<String>,
     rules: &[Value],
     boundary: &dyn SpecialUsageBoundary,
 ) -> CoreResult<DetectorAnalysis> {
-    let files = dart_files(&context.root);
     if files.is_empty() {
         return Ok(DetectorAnalysis {
             findings: Vec::new(),
@@ -372,6 +372,14 @@ pub fn analyze_with_rules_and_usage(
     })
 }
 
+pub fn analyze_with_rules_and_usage(
+    context: &DetectorContext,
+    rules: &[Value],
+    boundary: &dyn SpecialUsageBoundary,
+) -> CoreResult<DetectorAnalysis> {
+    analyze_files_with_rules_and_usage(context, dart_files(&context.root), rules, boundary)
+}
+
 pub fn analyze_with_rules(
     context: &DetectorContext,
     rules: &[Value],
@@ -380,13 +388,20 @@ pub fn analyze_with_rules(
 }
 
 pub fn analyze(context: &DetectorContext) -> CoreResult<DetectorAnalysis> {
+    let files = dart_files(&context.root);
+    if files.is_empty() {
+        return Ok(DetectorAnalysis {
+            findings: Vec::new(),
+            unclassified: Vec::new(),
+        });
+    }
     let data = load_data_file("registry/dart.json")?;
     let rules = data
         .get("rules")
         .and_then(Value::as_array)
         .cloned()
         .unwrap_or_default();
-    analyze_with_rules(context, &rules)
+    analyze_files_with_rules_and_usage(context, files, &rules, &DeferredSpecialUsage)
 }
 
 pub fn scan(context: &DetectorContext) -> CoreResult<Vec<DetectorFinding>> {

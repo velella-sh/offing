@@ -375,11 +375,11 @@ pub fn cpp_files_typed(root: &str) -> Vec<String> {
     cpp_files(root)
 }
 
-pub fn analyze_with_rules(
+fn analyze_files_with_rules(
     context: &DetectorContext,
+    files: Vec<String>,
     rules: &[Value],
 ) -> CoreResult<DetectorAnalysis> {
-    let files = cpp_files(&context.root);
     if files.is_empty() {
         return Ok(DetectorAnalysis {
             findings: Vec::new(),
@@ -429,14 +429,28 @@ pub fn analyze_with_rules(
     })
 }
 
+pub fn analyze_with_rules(
+    context: &DetectorContext,
+    rules: &[Value],
+) -> CoreResult<DetectorAnalysis> {
+    analyze_files_with_rules(context, cpp_files(&context.root), rules)
+}
+
 pub fn analyze(context: &DetectorContext) -> CoreResult<DetectorAnalysis> {
+    let files = cpp_files(&context.root);
+    if files.is_empty() {
+        return Ok(DetectorAnalysis {
+            findings: Vec::new(),
+            unclassified: Vec::new(),
+        });
+    }
     let data = load_data_file("registry/cpp.json")?;
     let rules = data
         .get("rules")
         .and_then(Value::as_array)
         .cloned()
         .unwrap_or_default();
-    analyze_with_rules(context, &rules)
+    analyze_files_with_rules(context, files, &rules)
 }
 
 pub fn scan(context: &DetectorContext) -> CoreResult<Vec<DetectorFinding>> {
