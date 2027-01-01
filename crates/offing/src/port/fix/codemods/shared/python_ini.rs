@@ -1,133 +1,200 @@
-//! Scaffold for `src/fix/codemods/shared/python-ini.ts`.
+//! Port of `src/fix/codemods/shared/python-ini.ts`.
 
-const SOURCE: &str = "src/fix/codemods/shared/python-ini.ts";
+use std::collections::HashSet;
+use std::sync::LazyLock;
 
-/// ```typescript
-/// raiseSetupCfg(line: string, original: string, supported: string): string | undefined
-/// ```
-pub fn raise_setup_cfg(
-    _line_1: &str,
-    _original_2: &str,
-    _supported_3: &str,
-) -> crate::StubResult<Option<String>> {
-    crate::stub(SOURCE, "raiseSetupCfg")
+use fancy_regex::Regex as FancyRegex;
+use regex::Regex;
+
+use crate::port::detectors::npm::semver_shim;
+use crate::port::detectors::python::parse_ini::{IniFile, collect_ini_runtime};
+use crate::port::detectors::special_support::{JS_SPACE_INNER, js_space_pattern};
+use crate::port::usage::support::is_js_whitespace;
+use crate::types::Finding;
+
+static SIMPLE_BOUND: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&format!(
+        r"^(>={}*)([0-9]+\.[0-9]+(?:\.[0-9]+)?)$",
+        js_space_pattern(r"\s")
+    ))
+    .unwrap()
+});
+static ASSIGNMENT: LazyLock<Regex> = LazyLock::new(|| {
+    let space = js_space_pattern(r"\s");
+    Regex::new(&format!(
+        r"^({space}*python_requires{space}*[=:]{space}*)([^#;]+)(.*)$"
+    ))
+    .unwrap()
+});
+static TOX_LINE: LazyLock<Regex> = LazyLock::new(|| {
+    let space = js_space_pattern(r"\s");
+    Regex::new(&format!(
+        r"^({space}*(?:envlist|env_list){space}*[=:]{space}*|{space}*)(.*?)({space}*(?:[#;].*)?\r?)$"
+    ))
+    .unwrap()
+});
+static TOX_FACTOR: LazyLock<FancyRegex> = LazyLock::new(|| {
+    let space = js_space_pattern(r"\s");
+    FancyRegex::new(
+        &r"(^|-)py([0-9]{2,3}|\{[0-9]{2,3}(?:,SPACE*[0-9]{2,3})*\})(?=-|$)"
+            .replace("SPACE", &space),
+    )
+    .unwrap()
+});
+static TOX_ENVIRONMENT: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&r"(?:[^,SPACE{}]+|\{[^{}]*\})+".replace("SPACE", JS_SPACE_INNER)).unwrap()
+});
+
+fn raise_setup_cfg(line: &str, original: &str, supported: &str) -> Option<String> {
+    let bound = SIMPLE_BOUND.captures(original)?;
+    let assignment = ASSIGNMENT.captures(line)?;
+    let value = assignment.get(2)?.as_str();
+    if value.trim_end_matches(is_js_whitespace) != original {
+        return None;
+    }
+    let prefix = bound.get(1)?.as_str();
+    Some(line.replacen(original, &format!("{prefix}{supported}"), 1))
 }
 
-/// ```typescript
-/// raiseTox(line: string, versions: ReadonlySet<string>, supported: string): string
-/// ```
-pub fn raise_tox(
-    _line_1: &str,
-    _versions_2: &serde_json::Value,
-    _supported_3: &str,
-) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "raiseTox")
+fn number_text(value: &str) -> String {
+    value
+        .parse::<u32>()
+        .map(|number| number.to_string())
+        .unwrap_or_else(|_| value.to_owned())
 }
 
-/// ```typescript
-/// update(environment: string): string
-/// ```
-pub fn raise_tox_update(_environment_1: &str) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "update")
+fn raise_tox(line: &str, versions: &HashSet<String>, supported: &str) -> String {
+    let Some(matched) = TOX_LINE.captures(line) else {
+        return line.to_owned();
+    };
+    let environments = matched.get(2).map(|m| m.as_str()).unwrap_or("");
+    if environments.is_empty() {
+        return line.to_owned();
+    }
+    let replacement = supported.replacen(".", "", 1);
+    let update = |environment: &str| -> String {
+        TOX_FACTOR
+            .replace_all(environment, |captures: &fancy_regex::Captures<'_>| {
+                let prefix = captures.get(1).map(|m| m.as_str()).unwrap_or("");
+                let pin = captures.get(2).map(|m| m.as_str()).unwrap_or("");
+                let pins: Vec<String> = pin
+                    .replace(['{', '}'], "")
+                    .split(',')
+                    .map(|key| key.trim_start().to_owned())
+                    .collect();
+                let mut changed: Vec<String> = Vec::new();
+                for key in &pins {
+                    let mut chars = key.chars();
+                    let family = chars.next().map(|c| c.to_string()).unwrap_or_default();
+                    let number = number_text(&chars.collect::<String>());
+                    let version = format!("{family}.{number}");
+                    let next = if versions.contains(&version) {
+                        replacement.clone()
+                    } else {
+                        key.clone()
+                    };
+                    changed.push(next);
+                }
+                let unchanged = changed
+                    .iter()
+                    .zip(pins.iter())
+                    .all(|(left, right)| left == right);
+                if unchanged {
+                    return format!("{prefix}py{pin}");
+                }
+                let mut unique: Vec<String> = Vec::new();
+                for key in changed {
+                    if !unique.contains(&key) {
+                        unique.push(key);
+                    }
+                }
+                if unique.len() == 1 {
+                    format!("{prefix}py{}", unique[0])
+                } else {
+                    format!("{prefix}py{{{}}}", unique.join(","))
+                }
+            })
+            .into_owned()
+    };
+    let updated = TOX_ENVIRONMENT
+        .replace_all(environments, |captures: &regex::Captures| {
+            update(&captures[0])
+        })
+        .into_owned();
+    format!(
+        "{}{}{}",
+        matched.get(1).map(|m| m.as_str()).unwrap_or(""),
+        updated,
+        matched.get(3).map(|m| m.as_str()).unwrap_or("")
+    )
 }
 
-/// ```typescript
-/// callback_26_37(_, prefix: string, pin: string)
-/// ```
-pub fn raise_tox_update_callback_26_37(
-    _unnamed_1: &serde_json::Value,
-    _prefix_2: &str,
-    _pin_3: &str,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_26_37")
+fn edit_line(name: IniFile, line: &str, values: &[String], supported: &str) -> Option<String> {
+    if name == IniFile::SetupCfg {
+        return values
+            .first()
+            .and_then(|value| raise_setup_cfg(line, value, supported));
+    }
+    let mut versions = HashSet::new();
+    for value in values {
+        let left = format!("{value}.0");
+        let right = format!("{supported}.0");
+        if semver_shim::compare(&left, &right).is_ok_and(|order| order < 0) {
+            versions.insert(value.clone());
+        }
+    }
+    Some(raise_tox(line, &versions, supported))
 }
 
-/// ```typescript
-/// callback_28_32(key)
-/// ```
-pub fn raise_tox_update_callback_26_37_callback_28_32(
-    _key_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_28_32")
-}
-
-/// ```typescript
-/// callback_29_25(key, index)
-/// ```
-pub fn raise_tox_update_callback_26_37_callback_29_25(
-    _key_1: &serde_json::Value,
-    _index_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_29_25")
-}
-
-/// ```typescript
-/// rewritePythonIni(name: IniFile, path: string, source: string, findings: readonly Finding[], supported: string, refuse: Refuse | undefined): string
-/// ```
+/// Only edits options the existing INI parser assigned to the affected project's Python runtime.
 pub fn rewrite_python_ini(
-    _name_1: &serde_json::Value,
-    _path_2: &str,
-    _source_3: &str,
-    _findings_4: &[crate::types::Finding],
-    _supported_5: &str,
-    _refuse_6: Option<&serde_json::Value>,
-) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "rewritePythonIni")
-}
-
-/// ```typescript
-/// callback_48_43(finding)
-/// ```
-pub fn rewrite_python_ini_callback_48_43(
-    _finding_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_48_43")
-}
-
-/// ```typescript
-/// callback_50_40(declaration)
-/// ```
-pub fn rewrite_python_ini_callback_50_40(
-    _declaration_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_50_40")
-}
-
-/// ```typescript
-/// callback_50_88({ value })
-/// ```
-pub fn rewrite_python_ini_callback_50_88(
-    _binding_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_50_88")
-}
-
-/// ```typescript
-/// callback_56_43(entry)
-/// ```
-pub fn rewrite_python_ini_callback_56_43(
-    _entry_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_56_43")
-}
-
-/// ```typescript
-/// editLine(name: IniFile, line: string, values: string[], supported: string): string | undefined
-/// ```
-pub fn edit_line(
-    _name_1: &serde_json::Value,
-    _line_2: &str,
-    _values_3: &[String],
-    _supported_4: &str,
-) -> crate::StubResult<Option<String>> {
-    crate::stub(SOURCE, "editLine")
-}
-
-/// ```typescript
-/// callback_70_42(value)
-/// ```
-pub fn edit_line_callback_70_42(
-    _value_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_70_42")
+    name: IniFile,
+    path: &str,
+    source: &str,
+    findings: &[Finding],
+    supported: &str,
+    refuse: &mut dyn FnMut(&Finding, &str),
+) -> String {
+    let mut lines: Vec<String> = source.split('\n').map(str::to_owned).collect();
+    let declarations = collect_ini_runtime(path, source, name).unwrap_or_default();
+    let mut targeted_lines: Vec<f64> = Vec::new();
+    for finding in findings {
+        let line = finding.location.line.unwrap_or(0.0);
+        if !targeted_lines.contains(&line) {
+            targeted_lines.push(line);
+        }
+    }
+    for line in targeted_lines {
+        let index = (line.fract() == 0.0 && line >= 1.0)
+            .then(|| line as usize - 1)
+            .filter(|index| *index < lines.len());
+        let original = index.map(|index| lines[index].clone());
+        let values: Vec<String> = declarations
+            .iter()
+            .filter(|declaration| declaration.line == line)
+            .map(|declaration| declaration.value.clone())
+            .collect();
+        let edited = original
+            .as_deref()
+            .and_then(|original| edit_line(name, original, &values, supported));
+        if let (Some(index), Some(edited)) = (index, edited.as_ref())
+            && original.as_deref() != Some(edited.as_str())
+        {
+            lines[index] = edited.clone();
+            continue;
+        }
+        for finding in findings {
+            if finding.location.line.unwrap_or(0.0) == line {
+                refuse(
+                    finding,
+                    if name == IniFile::SetupCfg {
+                        "The python_requires constraint needs a single literal lower bound."
+                    } else {
+                        "The tox environment is not a supported literal Python version or factor."
+                    },
+                );
+            }
+        }
+    }
+    lines.join("\n")
 }
