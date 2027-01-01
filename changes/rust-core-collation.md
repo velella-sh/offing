@@ -1,0 +1,1 @@
+- Match the TypeScript collation order for Unicode canonical singletons such as the Ohm sign in the Rust port.
