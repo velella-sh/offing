@@ -2813,6 +2813,127 @@
     }
   },
   {
+    "id": "policy-run-duplicate-active",
+    "input": {
+      "op": "policyRun",
+      "provenance": {
+        "evaluatedAt": "2026-12-28T00:00:00Z",
+        "engineVersion": "0.1.9",
+        "ebbDataVersion": "ebb",
+        "scanConfigDigest": "cfg",
+        "selection": {
+          "kind": "local",
+          "tip": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "last": 5
+        }
+      },
+      "policies": [
+        {
+          "id": "observe",
+          "mode": "observe"
+        }
+      ],
+      "budgetMs": 10000,
+      "concurrency": 2,
+      "cache": {},
+      "scans": {
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": {
+          "kind": "scanned",
+          "value": {
+            "score": 5
+          }
+        }
+      },
+      "samples": [
+        {
+          "id": "s1",
+          "unit": {
+            "kind": "commit",
+            "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "state": "ready",
+          "revisions": {
+            "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        },
+        {
+          "id": "s2",
+          "unit": {
+            "kind": "commit",
+            "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "state": "ready",
+          "revisions": {
+            "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "policy-run-time-budget-wait",
+    "input": {
+      "op": "policyRun",
+      "provenance": {
+        "evaluatedAt": "2026-12-28T00:00:00Z",
+        "engineVersion": "0.1.9",
+        "ebbDataVersion": "ebb",
+        "scanConfigDigest": "cfg",
+        "selection": {
+          "kind": "local",
+          "tip": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "last": 5
+        }
+      },
+      "policies": [
+        {
+          "id": "observe",
+          "mode": "observe"
+        }
+      ],
+      "budgetMs": 50,
+      "concurrency": 1,
+      "cache": {},
+      "scans": {
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": {
+          "kind": "scanned",
+          "value": {
+            "score": 1
+          }
+        },
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb..cccccccccccccccccccccccccccccccccccccccc": "wait"
+      },
+      "samples": [
+        {
+          "id": "s1",
+          "unit": {
+            "kind": "commit",
+            "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "state": "ready",
+          "revisions": {
+            "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        },
+        {
+          "id": "s2",
+          "unit": {
+            "kind": "commit",
+            "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "state": "ready",
+          "revisions": {
+            "base": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "head": "cccccccccccccccccccccccccccccccccccccccc"
+          }
+        }
+      ]
+    }
+  },
+  {
     "id": "budget-limits",
     "input": {
       "op": "budget",

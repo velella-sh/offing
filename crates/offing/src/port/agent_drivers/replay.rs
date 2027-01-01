@@ -976,6 +976,154 @@ pub fn replay_turns(
     Ok(())
 }
 
+pub type LocalBeforeTurn = dyn Fn(usize) -> CoreResult<Box<PermitPredicate>>;
+pub type LocalAfterTurn = dyn Fn(usize, &[String], BudgetUsage) -> CoreResult<bool>;
+
+/// Replays recorded turns with caller-owned hooks, used by the Autopilot loop.
+pub fn replay_turns_with_local_hooks(
+    data: &PlannedData,
+    options: Option<&ReplayGuardrails>,
+    guard: Option<&ReplayGuard>,
+    progress: &mut ReplayProgress,
+    container: Option<&ContainerOptions>,
+    before: Option<&LocalBeforeTurn>,
+    after: Option<&LocalAfterTurn>,
+) -> CoreResult<()> {
+    let incremental = before.is_some() || after.is_some();
+    let batched_options = if container.is_some() && !incremental {
+        options
+    } else {
+        None
+    };
+    let connect = container.and_then(|container| container.connect.as_deref());
+    let accepted = accepted_turns(&data.turns, batched_options, connect)?;
+    let stopped = accepted.stopped;
+    for planned in &accepted.turns {
+        let number = progress.completed + 1;
+        let permits = match before {
+            Some(hook) => Some(hook(number)?),
+            None => None,
+        };
+        let files: Vec<String> = planned.turn.iter().map(|(path, _)| path.clone()).collect();
+        if let Some(permits) = permits.as_deref()
+            && !files.iter().all(|path| permits(path))
+        {
+            return Err(refusal(
+                "outside-path-scope",
+                "Replay left the current packet scope.",
+            ));
+        }
+        if incremental
+            && let Some(options) = options
+            && container.is_some()
+        {
+            let confirm =
+                |wall_time_ms: f64| confirm_container_turn(planned, options, connect, wall_time_ms);
+            apply_replay_turn(
+                &data.root,
+                &planned.turn,
+                planned.usage.clone(),
+                guard,
+                Some(&confirm),
+            )?;
+        } else {
+            apply_replay_turn(
+                &data.root,
+                &planned.turn,
+                planned.usage.clone(),
+                guard,
+                None,
+            )?;
+        }
+        for path in &files {
+            progress.applied.insert(path.clone());
+        }
+        progress.completed = number;
+        if let Some(after) = after
+            && after(number, &files, planned.usage.clone())?
+        {
+            break;
+        }
+    }
+    if let Some(stop) = stopped {
+        return Err(reject_budget(&stop));
+    }
+    Ok(())
+}
+
+pub fn run_container_driver_with_hooks(
+    file: &str,
+    options: Option<&ReplayGuardrails>,
+    container: Option<&ContainerOptions>,
+    before: Option<&LocalBeforeTurn>,
+    after: Option<&LocalAfterTurn>,
+    input: &Value,
+) -> CoreResult<Value> {
+    let driver = json!({"name": "replay", "version": "1"});
+    let guard = options.map(guardrails);
+    let mut progress = ReplayProgress::default();
+    let success = success_output(0.0, String::new());
+    let attempt = (|| -> CoreResult<Value> {
+        let data = plan(file, input, guard.as_ref())?;
+        replay_turns_with_local_hooks(
+            &data,
+            options,
+            guard.as_ref(),
+            &mut progress,
+            container,
+            before,
+            after,
+        )?;
+        let mut files: Vec<String> = progress.applied.iter().cloned().collect();
+        sort_js_strings(&mut files);
+        let result = make_result(
+            &driver,
+            &success,
+            Some(&files),
+            None,
+            Some(progress.completed as f64),
+        )?;
+        let mut output = success.as_object().cloned().unwrap_or_default();
+        output.insert("result".into(), result);
+        Ok(Value::Object(output))
+    })();
+    match attempt {
+        Ok(output) => Ok(output),
+        Err(error) => {
+            let message = error.message.clone();
+            let stderr = match &guard {
+                Some(guard) => guard.redact(&message),
+                None => message,
+            };
+            let output = success_output(1.0, stderr);
+            let result = if guard.is_some() {
+                let mut files: Vec<String> = progress.applied.iter().cloned().collect();
+                sort_js_strings(&mut files);
+                make_result(
+                    &driver,
+                    &output,
+                    Some(&files),
+                    None,
+                    Some(progress.completed as f64),
+                )?
+            } else {
+                make_result(&driver, &output, None, None, None)?
+            };
+            let mut result_object = result.as_object().cloned().unwrap_or_default();
+            result_object.insert("status".into(), Value::String("blocked".into()));
+            let stop_reason = if is_refusal(&error) {
+                error.code.clone().unwrap_or_else(|| "replay-error".into())
+            } else {
+                "replay-error".into()
+            };
+            let mut output_object = output.as_object().cloned().unwrap_or_default();
+            output_object.insert("result".into(), Value::Object(result_object));
+            output_object.insert("stopReason".into(), Value::String(stop_reason));
+            Ok(Value::Object(output_object))
+        }
+    }
+}
+
 // ---------------------------------------------------------------------------
 // Replay driver
 // ---------------------------------------------------------------------------

@@ -18,7 +18,7 @@ use crate::port::required::{CoreResult, JsError, js_number, js_string};
 
 pub type Save<'a> = dyn Fn(&Value) -> CoreResult<()> + Sync + 'a;
 pub type Clock = dyn Fn() -> f64 + Send + Sync;
-pub type Checkpoint<'a> = dyn Fn(&str) -> CoreResult<()> + Sync + 'a;
+pub type Checkpoint<'a> = dyn Fn(&mut Value, &str) -> CoreResult<()> + Sync + 'a;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum CampaignResult {
@@ -533,7 +533,7 @@ impl CampaignExecution for LocalCampaign {
                             invalid_campaign("Campaign checkout does not match its pinned commit.")
                         })?
                         .to_owned();
-                    checkpoint(&run_id)?;
+                    checkpoint(repository, &run_id)?;
                     recorded = Some(run_id);
                     let mut selection = Map::new();
                     selection.insert("finding".into(), Value::String(matched.finding.clone()));
@@ -748,17 +748,24 @@ fn run_row_shared(
             .cloned()
             .unwrap_or(Value::Null)
     };
-    let checkpoint = |run_id: &str| -> CoreResult<()> {
-        let mut guard = shared.lock().unwrap();
-        let row = row_at_mut(&mut guard, index)?;
+    let checkpoint = |row: &mut Value, run_id: &str| -> CoreResult<()> {
         let object = row
             .as_object_mut()
             .ok_or_else(|| JsError::type_error("campaign repository must be an object"))?;
         object.insert("run".into(), Value::String(run_id.to_owned()));
+        let mut guard = shared.lock().unwrap();
+        let shared_row = row_at_mut(&mut guard, index)?;
+        *shared_row = row.clone();
         save(&guard)
     };
     let mut execution_row = local_row;
-    let outcome = execution.execute(&mut execution_row, &checkpoint)?;
+    let outcome = execution.execute(&mut execution_row, &checkpoint);
+    {
+        let mut guard = shared.lock().unwrap();
+        let row = row_at_mut(&mut guard, index)?;
+        *row = execution_row;
+    }
+    let outcome = outcome?;
     let mut guard = shared.lock().unwrap();
     let row = row_at_mut(&mut guard, index)?;
     let status = match &outcome {
@@ -1186,7 +1193,7 @@ mod tests {
             }
             std::thread::sleep(Duration::from_millis(15));
             self.started.lock().unwrap().push(name.clone());
-            checkpoint("test12")?;
+            checkpoint(repository, "test12")?;
             let mut active = self.active.lock().unwrap();
             *active -= 1;
             if name.ends_with("-0") {
@@ -1416,7 +1423,7 @@ mod tests {
         });
         let campaign = local_campaign(&state, &inputs, LocalRunBackend::with_runtime(runtime));
         let mut local_row = row;
-        let checkpoint = |_run_id: &str| -> CoreResult<()> { Ok(()) };
+        let checkpoint = |_row: &mut Value, _run_id: &str| -> CoreResult<()> { Ok(()) };
         let outcome = campaign.execute(&mut local_row, &checkpoint).unwrap();
         assert_eq!(
             outcome,
@@ -1470,5 +1477,48 @@ mod tests {
         assert_eq!(gap_value, "2023-11-14T22:18:20.000Z");
         assert!(gap(&state, 2.0, parsed + 10.0 * 60_000.0).is_none());
         assert!(gap(&state, 1.0, parsed).is_none());
+    }
+
+    struct RowMutator;
+
+    impl CampaignExecution for RowMutator {
+        fn execute(
+            &self,
+            repository: &mut Value,
+            checkpoint: &Checkpoint<'_>,
+        ) -> CoreResult<CampaignResult> {
+            repository["touched"] = json!("before");
+            checkpoint(repository, "run-1")?;
+            assert_eq!(repository["run"], json!("run-1"));
+            repository["after"] = json!(true);
+            Ok(CampaignResult::Verified)
+        }
+    }
+
+    #[test]
+    fn execution_mutations_and_checkpoint_run_reach_saved_state() {
+        let mut state = state_with_rows(1);
+        let saved: Arc<Mutex<Vec<Value>>> = Arc::new(Mutex::new(Vec::new()));
+        let save_sink = Arc::clone(&saved);
+        let save = move |current: &Value| -> CoreResult<()> {
+            save_sink.lock().unwrap().push(current.clone());
+            Ok(())
+        };
+        let clock: Arc<Clock> = Arc::new(|| 1_700_000_000_000.0f64);
+        let outcome = run_campaign(&mut state, &RowMutator, &save, false, &*clock).unwrap();
+        assert_eq!(outcome, "No pending campaign batches.");
+        let row = &state["repositories"][0];
+        assert_eq!(row["status"], json!("verified"));
+        assert_eq!(row["touched"], json!("before"));
+        assert_eq!(row["run"], json!("run-1"));
+        assert_eq!(row["after"], json!(true));
+        let snapshots = saved.lock().unwrap();
+        assert!(
+            snapshots.iter().any(|snapshot| {
+                snapshot["repositories"][0]["run"] == json!("run-1")
+                    && snapshot["repositories"][0]["touched"] == json!("before")
+            }),
+            "checkpoint snapshot carries live row mutations"
+        );
     }
 }

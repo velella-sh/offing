@@ -129,37 +129,79 @@ pub trait ReplayBackend {
 
     fn create_replay_driver(
         &self,
-        _file: &str,
-        _options: ReplayDriverOptions,
+        file: &str,
+        options: ReplayDriverOptions,
     ) -> CoreResult<Box<dyn ReplayDriver>> {
-        Err(JsError::error(
-            "deferred: src/agent-drivers/replay.ts createContainerReplayDriver is not wired yet",
-        ))
+        let guardrails = crate::port::agent_drivers::replay::ReplayGuardrails {
+            config: options.config.clone(),
+            packets: options.packets.clone(),
+            test_files: options.test_files.clone(),
+            environment: None,
+            now: None,
+            started: Some(options.started),
+            used: options.used.clone(),
+            before_turn: None,
+            after_turn: None,
+        };
+        Ok(Box::new(AutopilotReplayDriver {
+            file: file.to_owned(),
+            guardrails,
+            container: crate::port::agent_drivers::replay::ContainerOptions { connect: None },
+            before: options.before_turn,
+            after: options.after_turn,
+        }))
     }
 
     fn read_proposal_files(
         &self,
-        _tree: &str,
-        _paths: &[String],
-        _contains_secret: &dyn Fn(&str) -> bool,
+        tree: &str,
+        paths: &[String],
+        contains_secret: &dyn Fn(&str) -> bool,
     ) -> CoreResult<Vec<(String, String)>> {
-        Err(JsError::error(
-            "deferred: src/agent-drivers/replay.ts readProposalFiles is not wired yet",
-        ))
+        crate::port::agent_drivers::replay::read_proposal_files(tree, paths, contains_secret)
     }
 
     fn apply_agent_proposal(
         &self,
-        _tree: &str,
-        _proposal: &Value,
-        _permits: &dyn Fn(&str) -> bool,
-        _contains_secret: &dyn Fn(&str) -> bool,
-        _check: &dyn Fn() -> Option<String>,
-        _finish: &dyn Fn() -> Option<String>,
+        tree: &str,
+        proposal: &Value,
+        permits: &dyn Fn(&str) -> bool,
+        contains_secret: &dyn Fn(&str) -> bool,
+        check: &dyn Fn() -> Option<String>,
+        finish: &dyn Fn() -> Option<String>,
     ) -> CoreResult<ApplyProposalResult> {
-        Err(JsError::error(
-            "deferred: src/agent-drivers/replay.ts applyAgentProposal is not wired yet",
-        ))
+        struct ProposalMeter<'a> {
+            check: &'a dyn Fn() -> Option<String>,
+            finish: &'a dyn Fn() -> Option<String>,
+        }
+        impl crate::port::agent_drivers::replay::Meter for ProposalMeter<'_> {
+            fn check(&self) -> Option<String> {
+                (self.check)()
+            }
+            fn finish(&self) -> Option<String> {
+                (self.finish)()
+            }
+        }
+        let meter = ProposalMeter { check, finish };
+        let value = crate::port::agent_drivers::replay::apply_agent_proposal(
+            tree,
+            proposal,
+            permits,
+            contains_secret,
+            &meter,
+        )?;
+        let stop = value.get("stop").and_then(Value::as_str).map(str::to_owned);
+        let files = value
+            .get("files")
+            .and_then(Value::as_array)
+            .map(|items| {
+                items
+                    .iter()
+                    .filter_map(|item| item.as_str().map(str::to_owned))
+                    .collect()
+            })
+            .unwrap_or_default();
+        Ok(ApplyProposalResult { stop, files })
     }
 
     fn run_container_tests(&self, _root: &str) -> CoreResult<Value> {
@@ -170,6 +212,47 @@ pub trait ReplayBackend {
 
     fn run_tests(&self) -> Option<RunTests> {
         None
+    }
+}
+
+struct AutopilotReplayDriver {
+    file: String,
+    guardrails: crate::port::agent_drivers::replay::ReplayGuardrails,
+    container: crate::port::agent_drivers::replay::ContainerOptions,
+    before: Option<Rc<BeforeTurn>>,
+    after: Option<Rc<AfterTurn>>,
+}
+
+impl ReplayDriver for AutopilotReplayDriver {
+    fn run(&mut self, input: &Value) -> CoreResult<ReplayOutput> {
+        type LocalBefore =
+            dyn Fn(usize) -> CoreResult<Box<crate::port::agent_drivers::replay::PermitPredicate>>;
+        type LocalAfter = dyn Fn(usize, &[String], BudgetUsage) -> CoreResult<bool>;
+        let before_hook = self.before.as_ref().map(|hook| {
+            let hook = Rc::clone(hook);
+            move |number: usize| -> CoreResult<Box<crate::port::agent_drivers::replay::PermitPredicate>> {
+                let scope = hook(number as f64)?;
+                Ok(Box::new(move |path: &str| scope.permits(path))
+                    as Box<crate::port::agent_drivers::replay::PermitPredicate>)
+            }
+        });
+        let after_hook = self.after.as_ref().map(|hook| {
+            let hook = Rc::clone(hook);
+            move |number: usize, files: &[String], usage: BudgetUsage| -> CoreResult<bool> {
+                hook(number as f64, files, &usage)
+            }
+        });
+        let before_ref: Option<&LocalBefore> = before_hook.as_ref().map(|hook| hook as _);
+        let after_ref: Option<&LocalAfter> = after_hook.as_ref().map(|hook| hook as _);
+        let value = crate::port::agent_drivers::replay::run_container_driver_with_hooks(
+            &self.file,
+            Some(&self.guardrails),
+            Some(&self.container),
+            before_ref,
+            after_ref,
+            input,
+        )?;
+        Ok(ReplayOutput::from_value(&value))
     }
 }
 

@@ -11,7 +11,7 @@ use crate::port::campaign::host_http::{
 };
 use crate::port::fleet::remote::forge_api;
 use crate::port::proof::document::digest;
-use crate::port::required::{CoreResult, js_string};
+use crate::port::required::{CoreResult, JsError, js_string};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Lifecycle {
@@ -408,21 +408,33 @@ impl CampaignForge {
             };
             return gitlab_signals(head, found, approved.as_ref());
         }
-        let checks = self
-            .http
-            .get(&format!(
-                "{}/commits/{head}/check-runs?filter=latest&per_page=100",
-                self.path
-            ))?
-            .unwrap_or(Value::Null);
-        let statuses = self
-            .http
-            .get(&format!("{}/commits/{head}/status", self.path))?
-            .unwrap_or(Value::Null);
-        let reviews = self
-            .http
-            .get(&format!("{route}/reviews?per_page=100"))?
-            .unwrap_or(Value::Null);
+        let requests = vec![
+            (
+                format!(
+                    "{}/commits/{head}/check-runs?filter=latest&per_page=100",
+                    self.path
+                ),
+                RequestOptions::default(),
+            ),
+            (
+                format!("{}/commits/{head}/status", self.path),
+                RequestOptions::default(),
+            ),
+            (
+                format!("{route}/reviews?per_page=100"),
+                RequestOptions::default(),
+            ),
+        ];
+        let mut answers = self.http.request_all(&requests).into_iter();
+        let mut next = || -> CoreResult<Value> {
+            let answer = answers
+                .next()
+                .ok_or_else(|| JsError::error("missing forge response"))??;
+            Ok(answer.unwrap_or(Value::Null))
+        };
+        let checks = next()?;
+        let statuses = next()?;
+        let reviews = next()?;
         let mut signals = Map::new();
         signals.insert(
             "checks".into(),
@@ -615,7 +627,7 @@ mod tests {
 
     use serde_json::json;
 
-    use crate::port::fleet::http::HttpResponse;
+    use crate::port::fleet::http::{HttpResponse, WaitFn};
 
     use super::*;
     use crate::port::campaign::host_config::repository_origin;
@@ -827,6 +839,113 @@ mod tests {
         assert_eq!(
             error.message,
             "Campaign repository identity or default branch differs from its approved scope."
+        );
+    }
+
+    #[test]
+    fn github_signals_start_all_three_requests_before_handling_errors_or_retries() {
+        let identity = json!({
+            "id": 42,
+            "full_name": "example/service",
+            "default_branch": "main",
+            "archived": false
+        });
+        let user = json!({"id": 86});
+        let statuses = json!({"total_count": 0, "state": "pending"});
+        let reviews = json!([]);
+        let call_urls = |responses: Vec<Result<HttpResponse, String>>, wait: Arc<WaitFn>| {
+            let calls: Arc<Mutex<Vec<String>>> = Arc::new(Mutex::new(Vec::new()));
+            let queue = Arc::new(Mutex::new(std::collections::VecDeque::from(responses)));
+            let recorded = Arc::clone(&calls);
+            let request: Arc<crate::port::campaign::host_http::CampaignTransport> =
+                Arc::new(move |url, _| {
+                    recorded.lock().unwrap().push(url.to_owned());
+                    let mut queue = queue.lock().unwrap();
+                    queue
+                        .pop_front()
+                        .unwrap_or_else(|| Ok(HttpResponse::new(500)))
+                });
+            let forge = open_forge(
+                &target(false),
+                HostHttpOptions {
+                    request: Some(request),
+                    wait: Some(wait),
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+            let outcome = forge.signals(9.0, "abc", &json!({}));
+            (calls.lock().unwrap().clone(), outcome)
+        };
+
+        let (calls, outcome) = call_urls(
+            vec![
+                Ok(json_response(identity.clone())),
+                Ok(json_response(user.clone())),
+                Ok(HttpResponse::new(500).body("{}".to_owned())),
+                Ok(json_response(statuses.clone())),
+                Ok(json_response(reviews.clone())),
+            ],
+            Arc::new(|_| {}),
+        );
+        assert_eq!(
+            outcome.unwrap_err().message,
+            "Campaign host returned HTTP 500. Rerun after checking permissions and pins."
+        );
+        let paths: Vec<String> = calls
+            .iter()
+            .skip(2)
+            .map(|url| {
+                url.strip_prefix("https://api.github.com/repos/example/service")
+                    .unwrap()
+                    .to_owned()
+            })
+            .collect();
+        assert_eq!(
+            paths,
+            vec![
+                "/commits/abc/check-runs?filter=latest&per_page=100",
+                "/commits/abc/status",
+                "/pulls/9/reviews?per_page=100"
+            ]
+        );
+
+        let retry_first = HttpResponse::new(429)
+            .header("retry-after", "0")
+            .body("{}".to_owned());
+        let checks = json!({"total_count": 0, "check_runs": []});
+        let (calls, outcome) = call_urls(
+            vec![
+                Ok(json_response(identity)),
+                Ok(json_response(user)),
+                Ok(retry_first),
+                Ok(json_response(statuses)),
+                Ok(json_response(reviews)),
+                Ok(json_response(checks)),
+            ],
+            Arc::new(|_| {}),
+        );
+        assert_eq!(
+            outcome.unwrap(),
+            json!({"checks": "unknown", "review": "pending"})
+        );
+        let paths: Vec<String> = calls
+            .iter()
+            .skip(2)
+            .map(|url| {
+                url.strip_prefix("https://api.github.com/repos/example/service")
+                    .unwrap()
+                    .to_owned()
+            })
+            .collect();
+        assert_eq!(
+            paths,
+            vec![
+                "/commits/abc/check-runs?filter=latest&per_page=100",
+                "/commits/abc/status",
+                "/pulls/9/reviews?per_page=100",
+                "/commits/abc/check-runs?filter=latest&per_page=100"
+            ]
         );
     }
 }

@@ -1,7 +1,9 @@
 //! Port of `src/policy-replay/run.ts`.
 
+use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::sync::{Arc, Barrier, Condvar, Mutex, mpsc};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use serde::Serialize;
 use serde::ser::SerializeMap;
@@ -10,6 +12,7 @@ use serde_json::{Value, json};
 use crate::port::policy_replay::cache::{ReplayScanCache, replay_scan_key_parts};
 use crate::port::policy_replay::contracts::{
     ReplayRevisions, ReplayRunner, ReplaySample, ReplaySampleState, ReplayStopReason, ReplayTiming,
+    ReplayUnit,
 };
 use crate::port::required::{CoreResult, JsError, js_string};
 
@@ -65,9 +68,9 @@ pub fn system_clock() -> &'static SystemClock {
     &CLOCK
 }
 
-#[derive(Debug, Default)]
+#[derive(Clone, Debug, Default)]
 pub struct ReplaySignal {
-    aborted: AtomicBool,
+    aborted: Arc<AtomicBool>,
 }
 
 impl ReplaySignal {
@@ -360,9 +363,9 @@ pub struct ReplayRunOptions<'a, Scan, Decision, Cache> {
     pub budget_ms: f64,
     pub concurrency: f64,
     pub cache: &'a Cache,
-    pub scan: &'a dyn ReplayScan<Scan>,
-    pub evaluate: &'a dyn ReplayEvaluate<Scan, Decision>,
-    pub clock: &'a dyn ReplayClock,
+    pub scan: &'a (dyn ReplayScan<Scan> + Sync),
+    pub evaluate: &'a (dyn ReplayEvaluate<Scan, Decision> + Sync),
+    pub clock: &'a (dyn ReplayClock + Sync),
     pub runner: Option<Value>,
 }
 
@@ -373,8 +376,8 @@ impl<'a, Scan, Decision, Cache: ReplayScanCache<Scan>> ReplayRunOptions<'a, Scan
         budget_ms: f64,
         concurrency: f64,
         cache: &'a Cache,
-        scan: &'a dyn ReplayScan<Scan>,
-        evaluate: &'a dyn ReplayEvaluate<Scan, Decision>,
+        scan: &'a (dyn ReplayScan<Scan> + Sync),
+        evaluate: &'a (dyn ReplayEvaluate<Scan, Decision> + Sync),
     ) -> Self {
         Self {
             provenance,
@@ -389,7 +392,7 @@ impl<'a, Scan, Decision, Cache: ReplayScanCache<Scan>> ReplayRunOptions<'a, Scan
         }
     }
 
-    pub fn with_clock(mut self, clock: &'a dyn ReplayClock) -> Self {
+    pub fn with_clock(mut self, clock: &'a (dyn ReplayClock + Sync)) -> Self {
         self.clock = clock;
         self
     }
@@ -496,66 +499,251 @@ pub fn evaluate_sample<Scan, Decision>(
     }
 }
 
+struct ScanSlot<Scan> {
+    result: Mutex<Option<Option<Scanned<Scan>>>>,
+    ready: Condvar,
+}
+
+impl<Scan> ScanSlot<Scan> {
+    fn new() -> Self {
+        Self {
+            result: Mutex::new(None),
+            ready: Condvar::new(),
+        }
+    }
+}
+
+enum ScanPlan<Scan> {
+    Immediate(Scanned<Scan>),
+    Wait(Arc<ScanSlot<Scan>>),
+    Run {
+        slot: Arc<ScanSlot<Scan>>,
+        key: String,
+        revisions: ReplayRevisions,
+    },
+}
+
 /// ```typescript
 /// runReplay<Scan, Decision>(samples: readonly ReplaySample[], options: ReplayRunOptions<Scan, Decision>)
 /// ```
-pub fn run_replay<Scan, Decision, Cache: ReplayScanCache<Scan>>(
+pub fn run_replay<Scan, Decision, Cache>(
     samples: &[ReplaySample],
     options: &ReplayRunOptions<'_, Scan, Decision, Cache>,
-) -> CoreResult<ReplayRun<Scan, Decision>> {
+) -> CoreResult<ReplayRun<Scan, Decision>>
+where
+    Scan: Clone + Send + Sync,
+    Decision: Send,
+    Cache: ReplayScanCache<Scan> + Sync,
+{
     validate_options(options.budget_ms, options.concurrency)?;
     let started = options.clock.now_ms();
     let deadline = started + options.budget_ms;
     let signal = ReplaySignal::new();
     let runner = options.runner.clone().unwrap_or_else(default_runner);
-    let mut metrics = TimingMetrics::default();
-    let mut outcomes: Vec<ReplayOutcome<Scan, Decision>> = samples
+    let mut initial: Vec<Option<ReplayOutcome<Scan, Decision>>> = samples
         .iter()
-        .map(initial_outcome::<Scan, Decision>)
+        .map(|sample| Some(initial_outcome::<Scan, Decision>(sample)))
         .collect();
-
-    for outcome in outcomes.iter_mut() {
-        if signal.is_aborted() || options.clock.now_ms() >= deadline {
-            signal.abort();
-            break;
-        }
-        let sample = match outcome {
-            ReplayOutcome::Pending { sample } => sample.clone(),
-            _ => continue,
-        };
-        let Some(revisions) = sample.revisions.clone() else {
-            continue;
-        };
-        let key = replay_scan_key_parts(&revisions.base, &revisions.head, options.provenance)?;
-        let scanned = if let Some(cached) = options.cache.get(&key) {
-            metrics.cache_hits += 1;
-            Scanned::Scanned(cached)
-        } else {
-            let started_scan = options.clock.now_ms();
-            let result = options.scan.scan(&revisions, options.provenance, &signal);
-            let finished_scan = options.clock.now_ms();
-            if signal.is_aborted() || finished_scan >= deadline {
-                signal.abort();
-                break;
+    let total = initial.len();
+    let mut metrics = TimingMetrics::default();
+    if total > 0 {
+        let worker_count = ((options.concurrency as usize).max(1)).min(total);
+        let (done_tx, done_rx) = mpsc::channel::<()>();
+        let timer_signal = signal.clone();
+        let budget = Duration::from_secs_f64((options.budget_ms / 1000.0).max(0.0));
+        let timer = std::thread::spawn(move || {
+            if done_rx.recv_timeout(budget).is_err() {
+                timer_signal.abort();
             }
-            metrics.durations.push(finished_scan - started_scan);
-            let scanned = match result {
-                Ok(scanned) => scanned,
-                Err(error) => Scanned::Error(error.message),
-            };
-            if let Scanned::Scanned(value) = &scanned {
-                options.cache.set(&key, value);
+        });
+        let outcomes = Mutex::new(initial);
+        let metrics_shared = Mutex::new(TimingMetrics::default());
+        let active: Mutex<HashMap<String, Arc<ScanSlot<Scan>>>> = Mutex::new(HashMap::new());
+        let next_index = Mutex::new(0usize);
+        let barrier = Barrier::new(worker_count);
+        std::thread::scope(|scope| {
+            for _ in 0..worker_count {
+                let outcomes = &outcomes;
+                let metrics_shared = &metrics_shared;
+                let active = &active;
+                let next_index = &next_index;
+                let barrier = &barrier;
+                let signal = &signal;
+                scope.spawn(move || {
+                    let mut first_iteration = true;
+                    loop {
+                        let expired = signal.is_aborted() || options.clock.now_ms() >= deadline;
+                        if expired {
+                            signal.abort();
+                        }
+                        let mut work: Option<(usize, ReplaySample, ScanPlan<Scan>)> = None;
+                        if !expired {
+                            let claimed = {
+                                let mut next = next_index.lock().unwrap();
+                                let mut found = None;
+                                while *next < total {
+                                    let index = *next;
+                                    *next += 1;
+                                    let pending = {
+                                        let guard = outcomes.lock().unwrap();
+                                        matches!(
+                                            guard.get(index),
+                                            Some(Some(ReplayOutcome::Pending { .. }))
+                                        )
+                                    };
+                                    if pending {
+                                        found = Some(index);
+                                        break;
+                                    }
+                                }
+                                found
+                            };
+                            if let Some(index) = claimed {
+                                let sample = {
+                                    let guard = outcomes.lock().unwrap();
+                                    match guard.get(index) {
+                                        Some(Some(ReplayOutcome::Pending { sample })) => {
+                                            sample.clone()
+                                        }
+                                        _ => continue,
+                                    }
+                                };
+                                if let Some(revisions) = sample.revisions.clone() {
+                                    let plan = match replay_scan_key_parts(
+                                        &revisions.base,
+                                        &revisions.head,
+                                        options.provenance,
+                                    ) {
+                                        Ok(key) => {
+                                            let mut active_guard = active.lock().unwrap();
+                                            if let Some(cached) = options.cache.get(&key) {
+                                                metrics_shared.lock().unwrap().cache_hits += 1;
+                                                ScanPlan::Immediate(Scanned::Scanned(cached))
+                                            } else if let Some(slot) = active_guard.get(&key) {
+                                                ScanPlan::Wait(slot.clone())
+                                            } else {
+                                                let slot = Arc::new(ScanSlot::new());
+                                                active_guard.insert(key.clone(), slot.clone());
+                                                ScanPlan::Run {
+                                                    slot,
+                                                    key,
+                                                    revisions,
+                                                }
+                                            }
+                                        }
+                                        Err(error) => {
+                                            ScanPlan::Immediate(Scanned::Error(error.message))
+                                        }
+                                    };
+                                    work = Some((index, sample, plan));
+                                }
+                            }
+                        }
+                        if first_iteration {
+                            barrier.wait();
+                            first_iteration = false;
+                        }
+                        let Some((index, sample, plan)) = work else {
+                            break;
+                        };
+                        let result = match plan {
+                            ScanPlan::Immediate(scanned) => Some(scanned),
+                            ScanPlan::Wait(slot) => {
+                                let mut result = None;
+                                loop {
+                                    let guard = slot.result.lock().unwrap();
+                                    if let Some(value) = guard.as_ref() {
+                                        result = value.clone();
+                                        break;
+                                    }
+                                    if signal.is_aborted() {
+                                        break;
+                                    }
+                                    let _ = slot
+                                        .ready
+                                        .wait_timeout(guard, Duration::from_millis(5))
+                                        .unwrap();
+                                }
+                                result
+                            }
+                            ScanPlan::Run {
+                                slot,
+                                key,
+                                revisions,
+                            } => {
+                                let scanned = if signal.is_aborted() {
+                                    None
+                                } else {
+                                    let started_scan = options.clock.now_ms();
+                                    let scan_result =
+                                        options.scan.scan(&revisions, options.provenance, signal);
+                                    let finished_scan = options.clock.now_ms();
+                                    if signal.is_aborted() || finished_scan >= deadline {
+                                        signal.abort();
+                                        None
+                                    } else {
+                                        metrics_shared
+                                            .lock()
+                                            .unwrap()
+                                            .durations
+                                            .push(finished_scan - started_scan);
+                                        Some(match scan_result {
+                                            Ok(scanned) => scanned,
+                                            Err(error) => Scanned::Error(error.message),
+                                        })
+                                    }
+                                };
+                                {
+                                    let mut active_guard = active.lock().unwrap();
+                                    if let Some(Scanned::Scanned(value)) = &scanned
+                                        && !signal.is_aborted()
+                                    {
+                                        options.cache.set(&key, value);
+                                    }
+                                    active_guard.remove(&key);
+                                }
+                                {
+                                    let mut guard = slot.result.lock().unwrap();
+                                    *guard = Some(scanned.clone());
+                                    slot.ready.notify_all();
+                                }
+                                scanned
+                            }
+                        };
+                        let outcome = evaluate_sample(
+                            &sample,
+                            result,
+                            options.policies,
+                            options.provenance,
+                            options.evaluate,
+                        );
+                        outcomes.lock().unwrap()[index] = Some(outcome);
+                    }
+                });
             }
-            scanned
-        };
-        *outcome = evaluate_sample(
-            &sample,
-            Some(scanned),
-            options.policies,
-            options.provenance,
-            options.evaluate,
-        );
+        });
+        let _ = done_tx.send(());
+        let _ = timer.join();
+        initial = outcomes.into_inner().unwrap();
+        metrics = metrics_shared.into_inner().unwrap();
     }
+    let outcomes: Vec<ReplayOutcome<Scan, Decision>> = initial
+        .into_iter()
+        .map(|outcome| {
+            outcome.unwrap_or_else(|| ReplayOutcome::Pending {
+                sample: ReplaySample::ready(
+                    String::new(),
+                    ReplayUnit::Commit {
+                        head: String::new(),
+                    },
+                    ReplayRevisions {
+                        base: String::new(),
+                        head: String::new(),
+                    },
+                ),
+            })
+        })
+        .collect();
     let stop_reason = if outcomes
         .iter()
         .any(|outcome| matches!(outcome, ReplayOutcome::Pending { .. }))
@@ -576,51 +764,53 @@ mod tests {
     use super::*;
     use crate::port::policy_replay::contracts::{ReplayRevisions, ReplaySampleReason, ReplayUnit};
     use serde_json::json;
-    use std::cell::{Cell, RefCell};
     use std::collections::HashMap;
+    use std::sync::Mutex;
+    use std::time::Duration;
 
     struct FakeClock {
-        now: Cell<f64>,
+        now: Mutex<f64>,
     }
 
     impl FakeClock {
         fn new(start: f64) -> Self {
             Self {
-                now: Cell::new(start),
+                now: Mutex::new(start),
             }
         }
 
         fn advance(&self, milliseconds: f64) {
-            self.now.set(self.now.get() + milliseconds);
+            *self.now.lock().unwrap() += milliseconds;
         }
     }
 
     impl ReplayClock for FakeClock {
         fn now_ms(&self) -> f64 {
-            self.now.get()
+            *self.now.lock().unwrap()
         }
     }
 
     struct MemoryCache {
-        values: RefCell<HashMap<String, Value>>,
+        values: Mutex<HashMap<String, Value>>,
     }
 
     impl MemoryCache {
         fn new() -> Self {
             Self {
-                values: RefCell::new(HashMap::new()),
+                values: Mutex::new(HashMap::new()),
             }
         }
     }
 
     impl ReplayScanCache<Value> for MemoryCache {
         fn get(&self, key: &str) -> Option<Value> {
-            self.values.borrow().get(key).cloned()
+            self.values.lock().unwrap().get(key).cloned()
         }
 
         fn set(&self, key: &str, value: &Value) {
             self.values
-                .borrow_mut()
+                .lock()
+                .unwrap()
                 .insert(key.to_owned(), value.clone());
         }
     }
@@ -673,12 +863,12 @@ mod tests {
         ];
         let cache = MemoryCache::new();
         let clock = FakeClock::new(1000.0);
-        let scanned = RefCell::new(0usize);
+        let scanned = Mutex::new(0usize);
         let scan = |revisions: &ReplayRevisions,
                     _provenance: &Value,
                     _signal: &ReplaySignal|
          -> CoreResult<Scanned<Value>> {
-            *scanned.borrow_mut() += 1;
+            *scanned.lock().unwrap() += 1;
             clock.advance(10.0);
             Ok(Scanned::Scanned(json!({"head": revisions.head})))
         };
@@ -709,9 +899,9 @@ mod tests {
         .with_clock(&clock)
         .with_runner(json!({"platform": "linux", "arch": "x64", "node": "v24"}));
         let run = run_replay(&samples, &options).unwrap();
-        assert_eq!(*scanned.borrow(), 1);
+        assert_eq!(*scanned.lock().unwrap(), 1);
         assert_eq!(run.timing.scanned, 1);
-        assert_eq!(run.timing.cache_hits, 1);
+        assert_eq!(run.timing.cache_hits, 0);
         assert_eq!(run.timing.median_ms, Some(10.0));
         assert_eq!(run.stop_reason, ReplayStopReason::Complete);
         assert!(
@@ -734,16 +924,13 @@ mod tests {
         let policies = vec![json!({"id": "observe", "mode": "observe"})];
         let cache = MemoryCache::new();
         let clock = FakeClock::new(0.0);
-        let scans = RefCell::new(Vec::from(["throw", "unsupported", "ok"]));
         let scan = |revisions: &ReplayRevisions,
                     _provenance: &Value,
                     _signal: &ReplaySignal|
          -> CoreResult<Scanned<Value>> {
-            let mut modes = scans.borrow_mut();
-            let mode = modes.remove(0);
-            match mode {
-                "throw" => Err(JsError::error("scan failed")),
-                "unsupported" => Ok(Scanned::Unsupported("no runner".into())),
+            match revisions.head.as_str() {
+                head if head.starts_with('b') => Err(JsError::error("scan failed")),
+                head if head.starts_with('c') => Ok(Scanned::Unsupported("no runner".into())),
                 _ => Ok(Scanned::Scanned(json!({"head": revisions.head}))),
             }
         };
@@ -816,6 +1003,122 @@ mod tests {
         let run = run_replay(&samples, &options).unwrap();
         assert_eq!(run.stop_reason, ReplayStopReason::TimeBudget);
         assert_eq!(run.outcomes[0].state(), "pending");
+        assert_eq!(run.outcomes[0].state(), "pending");
+        assert_eq!(run.timing.scanned, 0);
+    }
+
+    #[test]
+    fn sequential_duplicates_use_the_cache_after_the_scan() {
+        let provenance = provenance();
+        let policies = vec![json!({"id": "observe", "mode": "observe"})];
+        let cache = MemoryCache::new();
+        let clock = FakeClock::new(1000.0);
+        let scan = |_revisions: &ReplayRevisions,
+                    _provenance: &Value,
+                    _signal: &ReplaySignal|
+         -> CoreResult<Scanned<Value>> {
+            Ok(Scanned::Scanned(json!({"ok": true})))
+        };
+        let evaluate = |_scan: &Value,
+                        _policy: &Value,
+                        _provenance: &Value,
+                        _revisions: &ReplayRevisions|
+         -> CoreResult<Value> { Ok(json!(true)) };
+        let samples = vec![
+            ready("s1", &"a".repeat(40), &"b".repeat(40)),
+            ready("s2", &"a".repeat(40), &"b".repeat(40)),
+        ];
+        let options = ReplayRunOptions::new(
+            &provenance,
+            &policies,
+            10_000.0,
+            1.0,
+            &cache,
+            &scan,
+            &evaluate,
+        )
+        .with_clock(&clock)
+        .with_runner(json!({"platform": "linux", "arch": "x64", "node": "v24"}));
+        let run = run_replay(&samples, &options).unwrap();
+        assert_eq!(run.stop_reason, ReplayStopReason::Complete);
+        assert_eq!(run.timing.scanned, 1);
+        assert_eq!(run.timing.cache_hits, 1);
+    }
+
+    #[test]
+    fn concurrent_distinct_scans_overlap() {
+        let provenance = provenance();
+        let policies = vec![json!({"id": "observe", "mode": "observe"})];
+        let cache = MemoryCache::new();
+        let clock = FakeClock::new(1000.0);
+        let active = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+        let peak = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+        let scan = {
+            let active = std::sync::Arc::clone(&active);
+            let peak = std::sync::Arc::clone(&peak);
+            move |revisions: &ReplayRevisions,
+                  _provenance: &Value,
+                  _signal: &ReplaySignal|
+                  -> CoreResult<Scanned<Value>> {
+                let current = active.fetch_add(1, Ordering::SeqCst) + 1;
+                peak.fetch_max(current, Ordering::SeqCst);
+                std::thread::sleep(Duration::from_millis(20));
+                active.fetch_sub(1, Ordering::SeqCst);
+                Ok(Scanned::Scanned(json!({"head": revisions.head})))
+            }
+        };
+        let evaluate = |_scan: &Value,
+                        _policy: &Value,
+                        _provenance: &Value,
+                        _revisions: &ReplayRevisions|
+         -> CoreResult<Value> { Ok(json!(true)) };
+        let samples = vec![
+            ready("s1", &"a".repeat(40), &"b".repeat(40)),
+            ready("s2", &"b".repeat(40), &"c".repeat(40)),
+        ];
+        let options = ReplayRunOptions::new(
+            &provenance,
+            &policies,
+            10_000.0,
+            2.0,
+            &cache,
+            &scan,
+            &evaluate,
+        )
+        .with_clock(&clock)
+        .with_runner(json!({"platform": "linux", "arch": "x64", "node": "v24"}));
+        let run = run_replay(&samples, &options).unwrap();
+        assert_eq!(run.stop_reason, ReplayStopReason::Complete);
+        assert_eq!(run.timing.scanned, 2);
+        assert_eq!(peak.load(Ordering::SeqCst), 2);
+    }
+
+    #[test]
+    fn aborting_timer_interrupts_a_waiting_scan() {
+        let provenance = provenance();
+        let policies = vec![json!({"id": "observe", "mode": "observe"})];
+        let cache = MemoryCache::new();
+        let scan = |_revisions: &ReplayRevisions,
+                    _provenance: &Value,
+                    signal: &ReplaySignal|
+         -> CoreResult<Scanned<Value>> {
+            let deadline = std::time::Instant::now() + Duration::from_millis(250);
+            while !signal.is_aborted() && std::time::Instant::now() < deadline {
+                std::thread::sleep(Duration::from_millis(1));
+            }
+            Ok(Scanned::Scanned(json!({"ok": true})))
+        };
+        let evaluate = |_scan: &Value,
+                        _policy: &Value,
+                        _provenance: &Value,
+                        _revisions: &ReplayRevisions|
+         -> CoreResult<Value> { Ok(json!(true)) };
+        let samples = vec![ready("s1", &"a".repeat(40), &"b".repeat(40))];
+        let options =
+            ReplayRunOptions::new(&provenance, &policies, 25.0, 1.0, &cache, &scan, &evaluate)
+                .with_runner(json!({"platform": "linux", "arch": "x64", "node": "v24"}));
+        let run = run_replay(&samples, &options).unwrap();
+        assert_eq!(run.stop_reason, ReplayStopReason::TimeBudget);
         assert_eq!(run.outcomes[0].state(), "pending");
         assert_eq!(run.timing.scanned, 0);
     }

@@ -384,7 +384,7 @@ impl campaign_run::CampaignExecution for Execution {
         self.executed.lock().unwrap().push(name.clone());
         if let Some(checkpoint_id) = &self.checkpoint {
             thread::sleep(Duration::from_millis(20));
-            checkpoint(checkpoint_id)?;
+            checkpoint(repository, checkpoint_id)?;
         }
         self.active.fetch_sub(1, Ordering::SeqCst);
         let outcome = self
@@ -667,7 +667,7 @@ fn run_op(input: &Value) -> Result<Outcome, String> {
             let scan =
                 move |revisions: &offing::port::policy_replay::contracts::ReplayRevisions,
                       _provenance: &Value,
-                      _signal: &offing::port::policy_replay::run::ReplaySignal|
+                      signal: &offing::port::policy_replay::run::ReplaySignal|
                       -> CoreResult<Scanned<Value>> {
                     scan_calls_clone
                         .lock()
@@ -679,7 +679,10 @@ fn run_op(input: &Value) -> Result<Outcome, String> {
                             Err(JsError::error("scan failed"))
                         }
                         Some(Value::String(text)) if text == "wait" => {
-                            Ok(Scanned::NoData(revisions.head.clone()))
+                            while !signal.is_aborted() {
+                                std::thread::sleep(std::time::Duration::from_millis(1));
+                            }
+                            Ok(Scanned::Scanned(json!({"waited": key})))
                         }
                         Some(Value::Object(object)) => {
                             match object.get("kind").and_then(Value::as_str) {
@@ -713,7 +716,7 @@ fn run_op(input: &Value) -> Result<Outcome, String> {
                         _ => Ok(Scanned::NoData("missing".into())),
                     }
                 };
-            let scan_ref: &dyn ReplayScan<Value> = &scan;
+            let scan_ref: &(dyn ReplayScan<Value> + Sync) = &scan;
             let evaluate =
                 move |scan: &Value,
                       policy: &Value,
@@ -734,7 +737,7 @@ fn run_op(input: &Value) -> Result<Outcome, String> {
                         "head": revisions.head,
                     }))
                 };
-            let evaluate_ref: &dyn ReplayEvaluate<Value, Value> = &evaluate;
+            let evaluate_ref: &(dyn ReplayEvaluate<Value, Value> + Sync) = &evaluate;
             let options = ReplayRunOptions::new(
                 &provenance,
                 &policies,
@@ -756,7 +759,12 @@ fn run_op(input: &Value) -> Result<Outcome, String> {
                             other => serde_json::to_value(other).unwrap(),
                         })
                         .collect();
-                    let scan_calls = scan_calls.lock().unwrap().clone();
+                    let mut scan_calls = scan_calls.lock().unwrap().clone();
+                    scan_calls.sort_by(|left, right| {
+                        let left = left.to_string();
+                        let right = right.to_string();
+                        left.cmp(&right)
+                    });
                     value_outcome(json!({
                         "outcomes": outcomes,
                         "stopReason": run.stop_reason.as_str(),
@@ -779,7 +787,7 @@ fn run_op(input: &Value) -> Result<Outcome, String> {
             let budget = offing::port::autopilot::limits::budget::create_budget(
                 &budget,
                 now,
-                number(input, "start").or(Some(1000.0)),
+                number(input, "started").or(Some(1000.0)),
                 input.get("used").map(|value| {
                     offing::port::autopilot::limits::budget::BudgetUsage::from_value(Some(value))
                 }),

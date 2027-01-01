@@ -144,6 +144,13 @@ pub fn read_json(response: &HttpResponse) -> CoreResult<Value> {
         .map_err(|_| invalid_campaign("Campaign host returned unreadable JSON."))
 }
 
+struct PreparedRequest {
+    url: String,
+    request: CampaignRequest,
+    absent: bool,
+    unavailable: bool,
+}
+
 pub struct CampaignHttp {
     base: url::Url,
     authorization: Vec<(String, String)>,
@@ -172,7 +179,7 @@ impl CampaignHttp {
         self.base.as_str()
     }
 
-    pub fn request(&self, endpoint: &str, options: RequestOptions) -> CoreResult<Option<Value>> {
+    fn prepare(&self, endpoint: &str, options: RequestOptions) -> CoreResult<PreparedRequest> {
         let url = self
             .base
             .join(endpoint)
@@ -195,14 +202,27 @@ impl CampaignHttp {
         if has_body {
             headers.push(("content-type".to_owned(), "application/json".to_owned()));
         }
-        let request = CampaignRequest {
-            method,
-            headers,
-            body,
-        };
+        Ok(PreparedRequest {
+            url: url.as_str().to_owned(),
+            request: CampaignRequest {
+                method,
+                headers,
+                body,
+            },
+            absent: options.absent,
+            unavailable: options.unavailable,
+        })
+    }
+
+    fn finish(
+        &self,
+        prepared: &PreparedRequest,
+        first: Result<HttpResponse, String>,
+    ) -> CoreResult<Option<Value>> {
         let mut retry = 0u32;
+        let mut pending = first;
         loop {
-            let response = (self.transport)(url.as_str(), &request).map_err(|_| {
+            let response = pending.map_err(|_| {
                 invalid_campaign(
                     "Campaign host could not be reached. Rerun to reconcile recorded work.",
                 )
@@ -210,7 +230,7 @@ impl CampaignHttp {
             if response.is_ok() {
                 return read_json(&response).map(Some);
             }
-            if options.absent && response.status == 404 {
+            if prepared.absent && response.status == 404 {
                 return Ok(None);
             }
             let delay = fleet_rate_limit_delay(&response, Some((self.now)()));
@@ -222,9 +242,10 @@ impl CampaignHttp {
                 }
                 (self.wait)(delay.max(100.0));
                 retry += 1;
+                pending = (self.transport)(&prepared.url, &prepared.request);
                 continue;
             }
-            if options.unavailable && matches!(response.status, 403 | 404) {
+            if prepared.unavailable && matches!(response.status, 403 | 404) {
                 return Ok(None);
             }
             return Err(invalid_campaign(format!(
@@ -234,6 +255,39 @@ impl CampaignHttp {
         }
     }
 
+    pub fn request(&self, endpoint: &str, options: RequestOptions) -> CoreResult<Option<Value>> {
+        let prepared = self.prepare(endpoint, options)?;
+        let first = (self.transport)(&prepared.url, &prepared.request);
+        self.finish(&prepared, first)
+    }
+
+    /// Starts every request before handling its response, matching
+    /// `Promise.all([http(...), ...])` in the baseline.
+    pub fn request_all(
+        &self,
+        endpoints: &[(String, RequestOptions)],
+    ) -> Vec<CoreResult<Option<Value>>> {
+        let prepared: Vec<CoreResult<PreparedRequest>> = endpoints
+            .iter()
+            .map(|(endpoint, options)| self.prepare(endpoint, options.clone()))
+            .collect();
+        let first: Vec<Option<Result<HttpResponse, String>>> = prepared
+            .iter()
+            .map(|item| match item {
+                Ok(prepared) => Some((self.transport)(&prepared.url, &prepared.request)),
+                Err(_) => None,
+            })
+            .collect();
+        prepared
+            .into_iter()
+            .zip(first)
+            .map(|(item, first)| match (item, first) {
+                (Err(error), _) => Err(error),
+                (Ok(prepared), Some(first)) => self.finish(&prepared, first),
+                (Ok(_), None) => Err(JsError::error("missing prepared request")),
+            })
+            .collect()
+    }
     pub fn get(&self, endpoint: &str) -> CoreResult<Option<Value>> {
         self.request(endpoint, RequestOptions::default())
     }

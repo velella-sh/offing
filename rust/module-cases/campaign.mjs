@@ -172,8 +172,16 @@ export async function run(input, importOriginal) {
           if (input.scans[key] === "throw") throw new Error("scan failed");
           if (input.scans[key] === "wait") {
             await new Promise((resolve) => {
-              if (signal.aborted) resolve();
-              else signal.addEventListener("abort", resolve, { once: true });
+              if (signal.aborted) return resolve();
+              const fallback = setTimeout(resolve, 250);
+              signal.addEventListener(
+                "abort",
+                () => {
+                  clearTimeout(fallback);
+                  resolve();
+                },
+                { once: true },
+              );
             });
             return { kind: "scanned", value: { waited: key } };
           }
@@ -188,7 +196,7 @@ export async function run(input, importOriginal) {
         outcomes: result.outcomes,
         stopReason: result.stopReason,
         timing: { scanned: result.timing.scanned, cacheHits: result.timing.cacheHits },
-        scanCalls,
+        scanCalls: [...scanCalls].sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b))),
         cacheSize: store.size,
       };
     }

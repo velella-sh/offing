@@ -168,14 +168,14 @@ pub struct WatchBoardState {
     pub summaries: IndexMap<String, WatchProjectSummary>,
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq)]
 struct WatchState {
     projects: Vec<String>,
     seen: Vec<String>,
-    #[serde(rename = "lastDigest", skip_serializing_if = "Option::is_none")]
     last_digest: Option<String>,
-    #[serde(skip_serializing_if = "Option::is_none")]
     summaries: Option<IndexMap<String, WatchProjectSummary>>,
+    order: Vec<String>,
+    extra: Map<String, Value>,
 }
 
 impl WatchState {
@@ -185,6 +185,8 @@ impl WatchState {
             seen: Vec::new(),
             last_digest: None,
             summaries: None,
+            order: vec!["projects".into(), "seen".into()],
+            extra: Map::new(),
         }
     }
 }
@@ -339,23 +341,82 @@ fn read_state(env: &Value) -> CoreResult<WatchState> {
         .get("lastDigest")
         .and_then(Value::as_str)
         .map(str::to_owned);
+    let mut order = Vec::new();
+    let mut extra = Map::new();
+    if let Some(object) = parsed.as_object() {
+        for (key, value) in object {
+            order.push(key.clone());
+            if !matches!(
+                key.as_str(),
+                "projects" | "seen" | "lastDigest" | "summaries"
+            ) {
+                extra.insert(key.clone(), value.clone());
+            }
+        }
+    }
     Ok(WatchState {
         projects,
         seen,
         last_digest,
         summaries,
+        order,
+        extra,
     })
 }
 
-fn write_state(env: &Value, state: &WatchState) -> CoreResult<()> {
+fn state_value(state: &WatchState, writes: &[&str]) -> Value {
+    let mut object = Map::new();
+    let put = |object: &mut Map<String, Value>, key: &str| match key {
+        "projects" => {
+            object.insert(
+                key.to_owned(),
+                Value::Array(state.projects.iter().cloned().map(Value::String).collect()),
+            );
+        }
+        "seen" => {
+            object.insert(
+                key.to_owned(),
+                Value::Array(state.seen.iter().cloned().map(Value::String).collect()),
+            );
+        }
+        "lastDigest" => {
+            if let Some(value) = &state.last_digest {
+                object.insert(key.to_owned(), Value::String(value.clone()));
+            }
+        }
+        "summaries" => {
+            if let Some(summaries) = &state.summaries
+                && let Ok(value) = serde_json::to_value(summaries)
+            {
+                object.insert(key.to_owned(), value);
+            }
+        }
+        _ => {
+            if let Some(value) = state.extra.get(key) {
+                object.insert(key.to_owned(), value.clone());
+            }
+        }
+    };
+    for key in &state.order {
+        put(&mut object, key);
+    }
+    for key in writes {
+        if !object.contains_key(*key) {
+            put(&mut object, key);
+        }
+    }
+    Value::Object(object)
+}
+
+fn write_state(env: &Value, state: &WatchState, writes: &[&str]) -> CoreResult<()> {
     let file = watch_state_file(Some(env));
     if let Some(parent) = Path::new(&file).parent()
         && !parent.as_os_str().is_empty()
     {
         fs::create_dir_all(parent).map_err(|error| JsError::error(error.to_string()))?;
     }
-    let mut text =
-        serde_json::to_string_pretty(state).map_err(|error| JsError::error(error.to_string()))?;
+    let mut text = serde_json::to_string_pretty(&state_value(state, writes))
+        .map_err(|error| JsError::error(error.to_string()))?;
     text.push('\n');
     fs::write(&file, text).map_err(|error| JsError::error(error.to_string()))
 }
@@ -384,7 +445,7 @@ pub fn write_watch_summaries(
     let env = resolved_env(options, &owned);
     let mut state = read_state(env)?;
     state.summaries = Some(summaries.clone());
-    write_state(env, &state)
+    write_state(env, &state, &["summaries"])
 }
 
 /// ```typescript
@@ -411,7 +472,7 @@ pub fn add_watched(path: &str, options: &WatchOptions) -> CoreResult<bool> {
     state
         .projects
         .sort_by(|left, right| locale_compare(left, right));
-    write_state(env, &state)?;
+    write_state(env, &state, &["projects"])?;
     Ok(true)
 }
 
@@ -434,7 +495,7 @@ pub fn remove_watched(path: &str, options: &WatchOptions) -> CoreResult<bool> {
     state.projects.retain(|entry| entry != &project);
     state.seen.retain(|key| !key.starts_with(&prefix));
     state.summaries = summaries;
-    write_state(env, &state)?;
+    write_state(env, &state, &["projects", "seen", "summaries"])?;
     Ok(true)
 }
 
@@ -562,8 +623,10 @@ pub fn run_watch_with(
         seen,
         last_digest: Some(now.to_rfc3339_opts(SecondsFormat::Millis, true)),
         summaries: Some(summaries),
+        order: state.order.clone(),
+        extra: state.extra.clone(),
     };
-    write_state(env, &next_state)?;
+    write_state(env, &next_state, &["seen", "lastDigest", "summaries"])?;
     Ok(WatchDigest {
         schema_version: "offing.watch.v1".into(),
         projects: state.projects.len() as u64,
@@ -948,5 +1011,20 @@ mod tests {
         let digest: WatchDigest = serde_json::from_value(one).unwrap();
         assert_eq!(render_watch_text(&digest).unwrap(), text);
         let _ = severity_weight(&Severity::High);
+    }
+
+    #[test]
+    fn preserves_existing_state_key_order_when_adding_digest_fields() {
+        let (home, env) = temp_env();
+        let file = watch_state_file(Some(&env));
+        fs::create_dir_all(Path::new(&file).parent().unwrap()).unwrap();
+        fs::write(&file, "{\"projects\":[],\"seen\":[],\"summaries\":{}}").unwrap();
+        let scanner = |_project: &str, _detectors: &[&dyn EngineDetector]| Ok(Vec::new());
+        let options = WatchOptions::default().with_env(env.clone());
+        run_watch_with(&scanner, &[], &options).unwrap();
+        let parsed: Value = serde_json::from_str(&fs::read_to_string(&file).unwrap()).unwrap();
+        let keys: Vec<String> = parsed.as_object().unwrap().keys().cloned().collect();
+        assert_eq!(keys, vec!["projects", "seen", "summaries", "lastDigest"]);
+        let _ = fs::remove_dir_all(&home);
     }
 }
