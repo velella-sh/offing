@@ -215,6 +215,13 @@ fn collation_key(text: &str) -> CollationKey {
     };
     let mut pending_marks = Vec::new();
     for character in text.chars() {
+        // Unicode canonical singletons order with their decomposition target under ICU root collation.
+        let character = match character {
+            '\u{2126}' => '\u{03A9}',
+            '\u{212A}' => 'K',
+            '\u{212B}' => '\u{00C5}',
+            other => other,
+        };
         if let Some((_, rank)) = combining_info(character) {
             if let Some(last) = key.secondary.last_mut() {
                 insert_combining_rank(last, rank);
@@ -320,6 +327,20 @@ mod tests {
             ["~", "😀", "$", "1", "A"]
         );
         assert_eq!(sorted(&["α", "Α", "а", "А"]), ["α", "Α", "а", "А"]);
+    }
+
+    #[test]
+    fn matches_baseline_canonical_singleton_order() {
+        assert_eq!(
+            sorted(&["z", "Ω", "Ω", "ω", "Z"]),
+            ["z", "Z", "ω", "Ω", "Ω"]
+        );
+        assert_eq!(
+            sorted(&["Ω", "z", "_", "A", "中"]),
+            ["_", "A", "z", "Ω", "中"]
+        );
+        assert_eq!(sorted(&["Å", "Å", "A"]), ["A", "Å", "Å"]);
+        assert_eq!(sorted(&["K", "K"]), ["K", "K"]);
     }
 
     #[test]
