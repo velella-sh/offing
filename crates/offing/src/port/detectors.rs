@@ -82,6 +82,8 @@ pub mod serverless;
 
 pub mod shell;
 
+pub mod special_support;
+
 pub mod swift;
 
 pub mod terraform;

@@ -1,62 +1,89 @@
-//! Scaffold for `src/detectors/elixir/parse-elixir-runtime.ts`.
+//! Port of `src/detectors/elixir/parse-elixir-runtime.ts`.
 
-const SOURCE: &str = "src/detectors/elixir/parse-elixir-runtime.ts";
+use crate::port::required::CoreResult;
+use crate::port::version_files::tool_versions::parse_tool_version_entries;
+use regex::Regex;
+use serde_json::{Value, json};
+use std::sync::LazyLock;
 
-/// ```typescript
-/// elixirVersion(value: string): string
-/// ```
-pub fn elixir_version(_value_1: &str) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "elixirVersion")
+pub const MAXIMUM_INPUT_BYTES: usize = 1024 * 1024;
+pub const MAXIMUM_LINE_LENGTH: usize = 4096;
+
+static PINNED_ELIXIR: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^[1-9][0-9]*\.[0-9]+(?:\.[0-9]+)?(?:-otp-[1-9][0-9]*)?$").expect("elixir version")
+});
+static PINNED_ERLANG: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^[1-9][0-9]*(?:\.[0-9]+)?(?:\.[0-9]+)?$").expect("erlang version")
+});
+static OTP_SUFFIX: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"-otp-([1-9][0-9]*)$").expect("otp suffix"));
+
+pub fn elixir_version(value: &str) -> String {
+    match value.rfind("-otp-") {
+        Some(index) => value[..index].to_owned(),
+        None => value.to_owned(),
+    }
 }
 
-/// ```typescript
-/// otpFromElixirPin(value: string): string | undefined
-/// ```
-pub fn otp_from_elixir_pin(_value_1: &str) -> crate::StubResult<Option<String>> {
-    crate::stub(SOURCE, "otpFromElixirPin")
+pub fn otp_from_elixir_pin(value: &str) -> Option<String> {
+    OTP_SUFFIX
+        .captures(value)
+        .and_then(|found| found.get(1))
+        .map(|found| found.as_str().to_owned())
 }
 
-/// ```typescript
-/// elixirDeclarations(value: string, line: number): ElixirRuntimeDeclaration[]
-/// ```
-pub fn elixir_declarations(
-    _value_1: &str,
-    _line_2: f64,
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "elixirDeclarations")
+pub fn elixir_declarations(value: &str, line: f64) -> Vec<Value> {
+    if !PINNED_ELIXIR.is_match(value) {
+        return Vec::new();
+    }
+    let mut declarations =
+        vec![json!({"kind": "elixir", "value": elixir_version(value), "line": line})];
+    if let Some(otp) = otp_from_elixir_pin(value) {
+        declarations.push(json!({"kind": "erlang", "value": otp, "line": line}));
+    }
+    declarations
 }
 
-/// ```typescript
-/// erlangDeclarations(value: string, line: number): ElixirRuntimeDeclaration[]
-/// ```
-pub fn erlang_declarations(
-    _value_1: &str,
-    _line_2: f64,
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "erlangDeclarations")
+pub fn erlang_declarations(value: &str, line: f64) -> Vec<Value> {
+    if PINNED_ERLANG.is_match(value) {
+        vec![json!({"kind": "erlang", "value": value, "line": line})]
+    } else {
+        Vec::new()
+    }
 }
 
-/// ```typescript
-/// parseToolVersions(contents: string): ElixirRuntimeDeclaration[]
-/// ```
-pub fn parse_tool_versions(_contents_1: &str) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "parseToolVersions")
-}
-
-/// ```typescript
-/// callback_63_25(version)
-/// ```
-pub fn parse_tool_versions_callback_63_25(
-    _version_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_63_25")
-}
-
-/// ```typescript
-/// callback_69_25(version)
-/// ```
-pub fn parse_tool_versions_callback_69_25(
-    _version_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_69_25")
+pub fn parse_tool_versions(contents: &str) -> CoreResult<Vec<Value>> {
+    let options = json!({"maxBytes": MAXIMUM_INPUT_BYTES, "maxLine": MAXIMUM_LINE_LENGTH});
+    let mut declarations = Vec::new();
+    for entry in parse_tool_version_entries(contents, Some(&options))? {
+        let tool = entry.get("tool").and_then(Value::as_str).unwrap_or("");
+        let line = entry.get("line").and_then(Value::as_f64).unwrap_or(0.0);
+        let versions: Vec<&str> = entry
+            .get("versions")
+            .and_then(Value::as_array)
+            .map(|items| items.iter().filter_map(Value::as_str).collect())
+            .unwrap_or_default();
+        if tool == "elixir" {
+            if versions
+                .iter()
+                .any(|version| !PINNED_ELIXIR.is_match(version))
+            {
+                continue;
+            }
+            for value in versions {
+                declarations.extend(elixir_declarations(value, line));
+            }
+        } else if tool == "erlang" {
+            if versions
+                .iter()
+                .any(|version| !PINNED_ERLANG.is_match(version))
+            {
+                continue;
+            }
+            for value in versions {
+                declarations.push(json!({"kind": "erlang", "value": value, "line": line}));
+            }
+        }
+    }
+    Ok(declarations)
 }

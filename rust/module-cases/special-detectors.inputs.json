@@ -1,0 +1,4486 @@
+[
+  {
+    "id": "browser.analyze.malformed",
+    "input": {
+      "op": "browser.analyze",
+      "files": {
+        "manifest.json": "{ \"manifest_version\": 2, \"name\": \"Truncated\",\n"
+      }
+    }
+  },
+  {
+    "id": "browser.analyze.mv2",
+    "input": {
+      "op": "browser.analyze",
+      "files": {
+        "manifest.json": "{\n  // Chrome allows comments in a manifest.\n  \"manifest_version\": 2,\n  \"name\": \"Legacy\",\n  \"version\": \"1.0\",\n  \"browser_action\": {}\n}\n"
+      }
+    }
+  },
+  {
+    "id": "browser.analyze.mv3-keys",
+    "input": {
+      "op": "browser.analyze",
+      "files": {
+        "manifest.json": "{\n  \"manifest_version\": 3,\n  \"name\": \"Half migrated\",\n  \"version\": \"1.0\",\n  \"browser_action\": {},\n  \"page_action\": {},\n  \"options_ui\": {\n    \"browser_style\": true\n  }\n}\n"
+      }
+    }
+  },
+  {
+    "id": "browser.analyze.zero",
+    "input": {
+      "op": "browser.analyze",
+      "files": {
+        "manifest.json": "{\n  \"manifest_version\": 3,\n  \"name\": \"Current\",\n  \"version\": \"1.0\",\n  \"action\": { \"browser_style\": false }\n}\n"
+      }
+    }
+  },
+  {
+    "id": "browser.parse.gecko",
+    "input": {
+      "op": "browser.parse",
+      "text": "{\n\"manifest_version\": 2,\n\"applications\": { \"gecko\": {} },\n\"page_action\": {}\n}"
+    }
+  },
+  {
+    "id": "browser.parse.browser-style",
+    "input": {
+      "op": "browser.parse",
+      "text": "{\n  \"manifest_version\": 3,\n  \"action\": { \"browser_style\": true },\n  \"options_ui\": { \"browser_style\": false }\n}\n"
+    }
+  },
+  {
+    "id": "browser.parse.comment",
+    "input": {
+      "op": "browser.parse",
+      "text": "{\n // c\n \"manifest_version\": 3\n}"
+    }
+  },
+  {
+    "id": "browser.parse.empty",
+    "input": {
+      "op": "browser.parse",
+      "text": ""
+    }
+  },
+  {
+    "id": "browser.parse.array",
+    "input": {
+      "op": "browser.parse",
+      "text": "[2]"
+    }
+  },
+  {
+    "id": "browser.parse.string-version",
+    "input": {
+      "op": "browser.parse",
+      "text": "{ \"manifest_version\": \"2\" }"
+    }
+  },
+  {
+    "id": "browser.parse.version-4",
+    "input": {
+      "op": "browser.parse",
+      "text": "{ \"manifest_version\": 4 }"
+    }
+  },
+  {
+    "id": "browser.parse.web-app",
+    "input": {
+      "op": "browser.parse",
+      "text": "{ \"name\": \"Web app\", \"display\": \"standalone\" }"
+    }
+  },
+  {
+    "id": "cpp.analyze.malformed",
+    "input": {
+      "op": "cpp.analyze",
+      "files": {
+        "CMakeLists.txt": "cmake_minimum_required(VERSION 3.31)\nset(CMAKE_CXX_STANDARD \"20\nadd_executable(app src/main.cpp\n",
+        "conanfile.py": "from conan import ConanFile\n\n\nclass MalformedConan(ConanFile):\n    requires = \"zlib/1.3.1\n\n    def requirements(self):\n        self.requires(\"fmt/11.0.2\"\n",
+        "conanfile.txt": "[requires\nzlib/1.3.1\n[]\nfmt/11.0.2\n",
+        "vcpkg.json": "{\n  \"name\": \"malformed\",\n  \"version\": \"1.0.0\",\n  \"dependencies\": [\"fmt\",]\n}\n"
+      }
+    }
+  },
+  {
+    "id": "cpp.analyze.negative",
+    "input": {
+      "op": "cpp.analyze",
+      "files": {
+        "CMakeLists.txt": "# cmake_minimum_required(VERSION 2.8)\n# set(CMAKE_CXX_STANDARD 98)\n\nset(PROJECT_DESCRIPTION \"Mentions cmake_minimum_required(VERSION 3.16) in a string\")\nset(CMAKE_BUILD_TYPE Debug)\nset(REQUIRED_CXX_STANDARD 17)\nset(CMAKE_CXX_STANDARD ${REQUIRED_CXX_STANDARD})\n\ncmake_minimum_required(VERSION ${MINIMUM_CMAKE_VERSION})\n\nif(CMAKE_CXX_COMPILER_ID STREQUAL \"MSVC\")\n  message(STATUS \"Compiler check without a version to compare\")\nendif()\n\nadd_executable(app src/main.cpp)\n",
+        "conanfile.py": "from conan import ConanFile\n\n\nclass NegativeConan(ConanFile):\n    name = \"negative\"\n    # requires = \"zlib/1.2.13\"\n    description = \"mentions requires and zlib/1.2.13 but declares nothing\"\n    build_requires = \"cmake/3.27.9\"\n\n    def requirements(self):\n        self.requires(self.settings.get_safe(\"optional_package\"))\n\n    def build_requirements(self):\n        self.tool_requires(\"ninja/1.11.1\")\n\n    def generate(self):\n        self.output.info(\"requires zlib/1.2.13\")\n",
+        "conanfile.txt": "# [requires]\n# zlib/1.2.13\n\n[generators]\nCMakeDeps\n\n[options]\nzlib/*:shared=False\n\n[tool_requires]\ncmake/3.27.9\n",
+        "vcpkg.json": "{\n  \"$comment\": \"Mentions zlib and openssl, but declares no direct dependency\",\n  \"name\": \"negative\",\n  \"version\": \"1.4.0\",\n  \"description\": \"A manifest with features and overrides only\",\n  \"features\": {\n    \"tools\": {\n      \"description\": \"Helper tools for development\",\n      \"dependencies\": [\n        \"ninja\"\n      ]\n    }\n  },\n  \"overrides\": [\n    {\n      \"name\": \"zlib\",\n      \"version\": \"1.2.13\"\n    }\n  ]\n}\n"
+      }
+    }
+  },
+  {
+    "id": "cpp.parseCmake.negative",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "# cmake_minimum_required(VERSION 2.8)\n# set(CMAKE_CXX_STANDARD 98)\n\nset(PROJECT_DESCRIPTION \"Mentions cmake_minimum_required(VERSION 3.16) in a string\")\nset(CMAKE_BUILD_TYPE Debug)\nset(REQUIRED_CXX_STANDARD 17)\nset(CMAKE_CXX_STANDARD ${REQUIRED_CXX_STANDARD})\n\ncmake_minimum_required(VERSION ${MINIMUM_CMAKE_VERSION})\n\nif(CMAKE_CXX_COMPILER_ID STREQUAL \"MSVC\")\n  message(STATUS \"Compiler check without a version to compare\")\nendif()\n\nadd_executable(app src/main.cpp)\n"
+    }
+  },
+  {
+    "id": "cpp.analyze.positive",
+    "input": {
+      "op": "cpp.analyze",
+      "files": {
+        "CMakeLists.txt": "cmake_minimum_required(VERSION 3.4)\n\nproject(positive C CXX)\n\nset(CMAKE_C_STANDARD 99)\nset(CMAKE_CXX_STANDARD 17)\nset(CMAKE_CXX_STANDARD_REQUIRED ON)\n\nif(CMAKE_C_COMPILER_ID STREQUAL \"GNU\" AND CMAKE_C_COMPILER_VERSION VERSION_LESS 9.3)\n  message(FATAL_ERROR \"GCC 9.3 or newer is required for C\")\nendif()\n\nif(CMAKE_CXX_COMPILER_ID STREQUAL \"GNU\" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.3)\n  message(FATAL_ERROR \"GCC 9.3 or newer is required for C++\")\nendif()\n\nadd_executable(app src/main.cpp)\n",
+        "conanfile.py": "from conan import ConanFile\n\n\nclass PositiveConan(ConanFile):\n    name = \"positive\"\n    version = \"1.4.0\"\n    settings = \"os\", \"compiler\", \"build_type\", \"arch\"\n    requires = \"zlib/1.2.13\", \"openssl/1.1.1t\"\n\n    def requirements(self):\n        self.requires(\"boost/1.75.0\")\n\n    def build_requirements(self):\n        self.tool_requires(\"cmake/3.27.9\")\n",
+        "conanfile.txt": "[requires]\nzlib/1.2.13\nopenssl/1.1.1t\n\n[generators]\nCMakeDeps\nCMakeToolchain\n",
+        "vcpkg.json": "{\n  \"$schema\": \"https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json\",\n  \"name\": \"positive\",\n  \"version\": \"1.4.0\",\n  \"builtin-baseline\": \"664933b8d385dfc01f4e0cdff4c7c74e71f6a740\",\n  \"dependencies\": [\n    \"fmt\",\n    {\n      \"name\": \"zlib\",\n      \"version>=\": \"1.2.13\"\n    },\n    {\n      \"name\": \"openssl\",\n      \"default-features\": false\n    }\n  ]\n}\n"
+      }
+    }
+  },
+  {
+    "id": "cpp.parseCmake.positive",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "cmake_minimum_required(VERSION 3.4)\n\nproject(positive C CXX)\n\nset(CMAKE_C_STANDARD 99)\nset(CMAKE_CXX_STANDARD 17)\nset(CMAKE_CXX_STANDARD_REQUIRED ON)\n\nif(CMAKE_C_COMPILER_ID STREQUAL \"GNU\" AND CMAKE_C_COMPILER_VERSION VERSION_LESS 9.3)\n  message(FATAL_ERROR \"GCC 9.3 or newer is required for C\")\nendif()\n\nif(CMAKE_CXX_COMPILER_ID STREQUAL \"GNU\" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.3)\n  message(FATAL_ERROR \"GCC 9.3 or newer is required for C++\")\nendif()\n\nadd_executable(app src/main.cpp)\n"
+    }
+  },
+  {
+    "id": "cpp.analyze.zero",
+    "input": {
+      "op": "cpp.analyze",
+      "files": {
+        "CMakeLists.txt": "cmake_minimum_required(VERSION 3.31)\n\nproject(zero C CXX)\n\nset(CMAKE_C_STANDARD 17)\nset(CMAKE_CXX_STANDARD 20)\nset(CMAKE_CXX_STANDARD_REQUIRED ON)\n\nif(CMAKE_CXX_COMPILER_ID STREQUAL \"GNU\" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 13.2)\n  message(FATAL_ERROR \"GCC 13.2 or newer is required\")\nendif()\n\nadd_executable(app src/main.cpp)\n",
+        "conanfile.py": "from conan import ConanFile\n\n\nclass ZeroConan(ConanFile):\n    name = \"zero\"\n    version = \"2.0.0\"\n    settings = \"os\", \"compiler\", \"build_type\", \"arch\"\n\n    def requirements(self):\n        self.requires(\"boost/1.86.0\")\n        self.requires(\"fmt/11.0.2\")\n",
+        "conanfile.txt": "[requires]\nfmt/11.0.2\nzlib/1.3.1\n\n[generators]\nCMakeDeps\nCMakeToolchain\n",
+        "vcpkg.json": "{\n  \"$schema\": \"https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json\",\n  \"name\": \"zero\",\n  \"version\": \"2.0.0\",\n  \"builtin-baseline\": \"664933b8d385dfc01f4e0cdff4c7c74e71f6a740\",\n  \"dependencies\": [\n    \"fmt\",\n    {\n      \"name\": \"zlib\",\n      \"version>=\": \"1.3.1\"\n    }\n  ]\n}\n"
+      }
+    }
+  },
+  {
+    "id": "cpp.parseCmake.zero",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "cmake_minimum_required(VERSION 3.31)\n\nproject(zero C CXX)\n\nset(CMAKE_C_STANDARD 17)\nset(CMAKE_CXX_STANDARD 20)\nset(CMAKE_CXX_STANDARD_REQUIRED ON)\n\nif(CMAKE_CXX_COMPILER_ID STREQUAL \"GNU\" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 13.2)\n  message(FATAL_ERROR \"GCC 13.2 or newer is required\")\nendif()\n\nadd_executable(app src/main.cpp)\n"
+    }
+  },
+  {
+    "id": "cpp.conanTxt.malformed",
+    "input": {
+      "op": "cpp.parseConanTxt",
+      "text": "[requires\nzlib/1.3.1\n[]\nfmt/11.0.2\n"
+    }
+  },
+  {
+    "id": "cpp.conanPy.malformed",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "from conan import ConanFile\n\n\nclass MalformedConan(ConanFile):\n    requires = \"zlib/1.3.1\n\n    def requirements(self):\n        self.requires(\"fmt/11.0.2\"\n"
+    }
+  },
+  {
+    "id": "cpp.conanTxt.negative",
+    "input": {
+      "op": "cpp.parseConanTxt",
+      "text": "# [requires]\n# zlib/1.2.13\n\n[generators]\nCMakeDeps\n\n[options]\nzlib/*:shared=False\n\n[tool_requires]\ncmake/3.27.9\n"
+    }
+  },
+  {
+    "id": "cpp.conanPy.negative",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "from conan import ConanFile\n\n\nclass NegativeConan(ConanFile):\n    name = \"negative\"\n    # requires = \"zlib/1.2.13\"\n    description = \"mentions requires and zlib/1.2.13 but declares nothing\"\n    build_requires = \"cmake/3.27.9\"\n\n    def requirements(self):\n        self.requires(self.settings.get_safe(\"optional_package\"))\n\n    def build_requirements(self):\n        self.tool_requires(\"ninja/1.11.1\")\n\n    def generate(self):\n        self.output.info(\"requires zlib/1.2.13\")\n"
+    }
+  },
+  {
+    "id": "cpp.conanTxt.positive",
+    "input": {
+      "op": "cpp.parseConanTxt",
+      "text": "[requires]\nzlib/1.2.13\nopenssl/1.1.1t\n\n[generators]\nCMakeDeps\nCMakeToolchain\n"
+    }
+  },
+  {
+    "id": "cpp.conanPy.positive",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "from conan import ConanFile\n\n\nclass PositiveConan(ConanFile):\n    name = \"positive\"\n    version = \"1.4.0\"\n    settings = \"os\", \"compiler\", \"build_type\", \"arch\"\n    requires = \"zlib/1.2.13\", \"openssl/1.1.1t\"\n\n    def requirements(self):\n        self.requires(\"boost/1.75.0\")\n\n    def build_requirements(self):\n        self.tool_requires(\"cmake/3.27.9\")\n"
+    }
+  },
+  {
+    "id": "cpp.conanTxt.zero",
+    "input": {
+      "op": "cpp.parseConanTxt",
+      "text": "[requires]\nfmt/11.0.2\nzlib/1.3.1\n\n[generators]\nCMakeDeps\nCMakeToolchain\n"
+    }
+  },
+  {
+    "id": "cpp.conanPy.zero",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "from conan import ConanFile\n\n\nclass ZeroConan(ConanFile):\n    name = \"zero\"\n    version = \"2.0.0\"\n    settings = \"os\", \"compiler\", \"build_type\", \"arch\"\n\n    def requirements(self):\n        self.requires(\"boost/1.86.0\")\n        self.requires(\"fmt/11.0.2\")\n"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case0",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "CMake_Minimum_Required(VERSION \"3.20\")"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case1",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "cmake_minimum_required(VERSION 3.16 FATAL_ERROR)"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case2",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "cmake_minimum_required(\n  VERSION 3.16\n)\nset(CMAKE_CXX_STANDARD\n  20)\n"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case3",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "set(message \"say \\\"hi\\\"\")\ncmake_minimum_required(VERSION 3.16)\n"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case4",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "set(message \"line\\\nnext\")\ncmake_minimum_required(VERSION 3.16)\n"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case5",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "set(message \"trailing \\"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case6",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "# cmake_minimum_required(VERSION 2.8)\n# set(CMAKE_CXX_STANDARD 98)\n"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case7",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "set(CMAKE_CXX_STANDARD 17) # pinned\n"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case8",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "#[[\ncmake_minimum_required(VERSION 2.8)\nset(CMAKE_CXX_STANDARD 98)\n]]\ncmake_minimum_required(VERSION 3.16)\n"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case9",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "#[=[\nset(CMAKE_CXX_STANDARD 98)\n]=]\ncmake_minimum_required(VERSION 3.16)\n"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case10",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "#[[ never closed\ncmake_minimum_required(VERSION 3.16)\n"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case11",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "cmake_minimum_required(VERSION ${MINIMUM_CMAKE_VERSION})\n"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case12",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "cmake_minimum_required(VERSION $<IF:$<BOOL:${X}>,3.16,3.27>)\n"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case13",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "cmake_minimum_required(VERSION 3.16...3.27)\n"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case14",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "set(CMAKE_CXX_STANDARD $<IF:$<BOOL:${X}>,17,20>)\n"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case15",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "set(CMAKE_CXX_STANDARD 17 CACHE STRING \"C++ standard\")\n"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case16",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "if(CMAKE_CXX_COMPILER_ID STREQUAL \"Clang\" AND CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 15.0)"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case17",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "if(CMAKE_C_COMPILER_ID STREQUAL \"MSVC\" AND (CMAKE_C_COMPILER_VERSION VERSION_LESS 19.20))"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case18",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "if(CMAKE_CXX_COMPILER_ID STREQUAL \"GNU\" OR CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.3)\n"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case19",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "if(NOT CMAKE_CXX_COMPILER_ID STREQUAL \"GNU\" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.3)\n"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case20",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "if(CMAKE_CXX_COMPILER_ID MATCHES \"GNU\" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.3)\n"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case21",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "\"GNU\" STREQUAL CMAKE_CXX_COMPILER_ID AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.3\n"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case22",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "if(CMAKE_CXX_COMPILER_ID STREQUAL \"GNU\" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS ${MINIMUM_VERSION})\n"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case23",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "\r\ncmake_minimum_required(VERSION 3.21)\r\n\r\nset(CMAKE_C_STANDARD 17)\r\n"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case24",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "# note\n#[[ cmake_minimum_required(VERSION 1.0)\n]]\nset(X (a (b)))\ncmake_minimum_required(VERSION 3.16)\n"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case25",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "cmake_minimum_required(VERSION 3.16))\n"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case26",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "set(a \"unterminated\n"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case27",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "﻿cmake_minimum_required(VERSION 3.4)\n"
+    }
+  },
+  {
+    "id": "cpp.parseCmake.case28",
+    "input": {
+      "op": "cpp.parseCmake",
+      "text": "cmake_minimum_required(VERSION 3.4)\r"
+    }
+  },
+  {
+    "id": "cpp.conanTxt.case0",
+    "input": {
+      "op": "cpp.parseConanTxt",
+      "text": "[generators]\nCMakeDeps\n"
+    }
+  },
+  {
+    "id": "cpp.conanTxt.case1",
+    "input": {
+      "op": "cpp.parseConanTxt",
+      "text": "[options]\nzlib/*:shared=False\n"
+    }
+  },
+  {
+    "id": "cpp.conanTxt.case2",
+    "input": {
+      "op": "cpp.parseConanTxt",
+      "text": "[requires]\nzlib\n"
+    }
+  },
+  {
+    "id": "cpp.conanTxt.case3",
+    "input": {
+      "op": "cpp.parseConanTxt",
+      "text": "[requires]\nzlib/\n"
+    }
+  },
+  {
+    "id": "cpp.conanTxt.case4",
+    "input": {
+      "op": "cpp.parseConanTxt",
+      "text": "[requires]\nzlib/[>=1.2 <2]\n"
+    }
+  },
+  {
+    "id": "cpp.conanTxt.case5",
+    "input": {
+      "op": "cpp.parseConanTxt",
+      "text": "[requires]\nzlib/1.2.13:shared=True\n"
+    }
+  },
+  {
+    "id": "cpp.conanTxt.case6",
+    "input": {
+      "op": "cpp.parseConanTxt",
+      "text": "[requires]\nzlib/1.2.13 # pinned\n"
+    }
+  },
+  {
+    "id": "cpp.conanTxt.case7",
+    "input": {
+      "op": "cpp.parseConanTxt",
+      "text": "[requires]\nzlib/1.2.13\n[tool_requires]\ncmake/3.27.9\n"
+    }
+  },
+  {
+    "id": "cpp.conanTxt.case8",
+    "input": {
+      "op": "cpp.parseConanTxt",
+      "text": "[generators]\r\nCMakeDeps\r\n\r\n[requires]\r\n  zlib/1.2.13  \r\nopenssl/1.1.1t\r\n"
+    }
+  },
+  {
+    "id": "cpp.conanTxt.case9",
+    "input": {
+      "op": "cpp.parseConanTxt",
+      "text": "[requires]\n# zlib/1.2.13\nzlib/1.2.13\n"
+    }
+  },
+  {
+    "id": "cpp.conanTxt.case10",
+    "input": {
+      "op": "cpp.parseConanTxt",
+      "text": "[requires]\nzlib/1.2.13@acme/stable#rev1\n"
+    }
+  },
+  {
+    "id": "cpp.conanTxt.case11",
+    "input": {
+      "op": "cpp.parseConanTxt",
+      "text": "[requires]\nzlib/1.2.13#rev1\n"
+    }
+  },
+  {
+    "id": "cpp.conanPy.case0",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "class P(ConanFile):\n    build_requires = \"cmake/3.27.9\"\n"
+    }
+  },
+  {
+    "id": "cpp.conanPy.case1",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "class P(ConanFile):\n    tool_requires = \"cmake/3.27.9\"\n"
+    }
+  },
+  {
+    "id": "cpp.conanPy.case2",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "def requirements(self):\n    self.tool_requires(\"cmake/3.27.9\")\n"
+    }
+  },
+  {
+    "id": "cpp.conanPy.case3",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "def requirements(self):\n    self.requires(VERSION)\n"
+    }
+  },
+  {
+    "id": "cpp.conanPy.case4",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "def requirements(self):\n    self.requires(VERSION, headers=True)\n"
+    }
+  },
+  {
+    "id": "cpp.conanPy.case5",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "def requirements(self):\n    self.requires(f\"zlib/{VERSION}\")\n"
+    }
+  },
+  {
+    "id": "cpp.conanPy.case6",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "class P(ConanFile):\n    requires = [pkg for pkg in PACKAGES]\n"
+    }
+  },
+  {
+    "id": "cpp.conanPy.case7",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "class P(ConanFile):\n    requires = get_requirements()\n"
+    }
+  },
+  {
+    "id": "cpp.conanPy.case8",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "class P(ConanFile):\n    requires = \"zlib/\" + VERSION\n"
+    }
+  },
+  {
+    "id": "cpp.conanPy.case9",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "class P(ConanFile):\n    requires = \"zlib/1.2.13\" \"openssl/1.1.1t\"\n"
+    }
+  },
+  {
+    "id": "cpp.conanPy.case10",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "class P(ConanFile):\n    requires: list = [\"zlib/1.2.13\"]\n"
+    }
+  },
+  {
+    "id": "cpp.conanPy.case11",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "def requirements(self):\n    self.requires(\n        \"zlib/1.2.13\"\n    )\n"
+    }
+  },
+  {
+    "id": "cpp.conanPy.case12",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "class P(ConanFile):\n    requires = 'zlib/1.2.13'\n"
+    }
+  },
+  {
+    "id": "cpp.conanPy.case13",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "class P(ConanFile):\n    requires = (\"zlib/1.2.13\", \"openssl/1.1.1t\",)\n"
+    }
+  },
+  {
+    "id": "cpp.conanPy.case14",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "class P(ConanFile):\n    requires = [\"zlib/1.2.13\"]\n"
+    }
+  },
+  {
+    "id": "cpp.conanPy.case15",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "def requirements(self):\n    self.requires(\"zlib/1.2.13\", headers=True)  # pinned\n"
+    }
+  },
+  {
+    "id": "cpp.conanPy.case16",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "def requirements(self):\n    self.requires(\"zlib/1.2.13\", options={\"shared\": True})\n"
+    }
+  },
+  {
+    "id": "cpp.conanPy.case17",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "class P(ConanFile):\n    requires = \"zlib/1.2.13\", f\"openssl/{VERSION}\"\n"
+    }
+  },
+  {
+    "id": "cpp.conanPy.case18",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "\"\"\"\nrequires = \"zlib/1.2.13\"\nself.requires(\"openssl/1.1.1t\")\n\"\"\"\n# requires = \"zlib/1.2.13\"\nclass P(ConanFile):\n    description = \"self.requires('curl/8.4.0')\"\n    requires = \"fmt/11.0.2\"\n"
+    }
+  },
+  {
+    "id": "cpp.conanPy.case19",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "class P(ConanFile):\n    requires = \"zlib/1.2.13\n"
+    }
+  },
+  {
+    "id": "cpp.conanPy.case20",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "\"\"\"unterminated docstring\nrequires = \"zlib/1.2.13\"\n"
+    }
+  },
+  {
+    "id": "cpp.conanPy.case21",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "\u0000\u0001"
+    }
+  },
+  {
+    "id": "cpp.conanPy.case22",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "}}}"
+    }
+  },
+  {
+    "id": "cpp.conanPy.case23",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "café = 1; self.requires(\"zlib/1.2.13\")\n"
+    }
+  },
+  {
+    "id": "cpp.conanPy.case24",
+    "input": {
+      "op": "cpp.parseConanPy",
+      "text": "﻿self.requires(\"zlib/1.2.13\")\n"
+    }
+  },
+  {
+    "id": "cpp.analyze.injected-conan",
+    "input": {
+      "op": "cpp.analyze",
+      "rules": [
+        {
+          "id": "cpp.package.example.deprecated",
+          "ecosystem": "cpp",
+          "purl": "pkg:conan/zlib",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "example is deprecated",
+          "summary": "The maintainer retired the package.",
+          "severity": "medium",
+          "replacement": "a maintained release",
+          "sources": [
+            {
+              "title": "Example retirement notice",
+              "url": "https://example.com/zlib"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "conanfile.txt": "[requires]\nzlib/1.2.13\nopenssl/1.1.1t\n"
+      }
+    }
+  },
+  {
+    "id": "cpp.analyze.injected-vcpkg",
+    "input": {
+      "op": "cpp.analyze",
+      "rules": [
+        {
+          "id": "cpp.vcpkg.zlib.deprecated",
+          "ecosystem": "cpp",
+          "purl": "pkg:vcpkg/zlib",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "example is deprecated",
+          "summary": "The maintainer retired the package.",
+          "severity": "medium",
+          "replacement": "a maintained release",
+          "sources": [
+            {
+              "title": "Example retirement notice",
+              "url": "https://example.com/zlib"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        },
+        {
+          "id": "cpp.vcpkg.fmt.removed",
+          "ecosystem": "cpp",
+          "purl": "pkg:vcpkg/fmt",
+          "vers": "vers:semver/*",
+          "event": "deprecated",
+          "title": "example is deprecated",
+          "summary": "The maintainer retired the package.",
+          "severity": "medium",
+          "replacement": "a maintained release",
+          "sources": [
+            {
+              "title": "Example retirement notice",
+              "url": "https://example.com/zlib"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        },
+        {
+          "id": "cpp.vcpkg.baseline.range",
+          "ecosystem": "cpp",
+          "purl": "pkg:generic/vcpkg-baseline",
+          "vers": "vers:semver/<1.0.0",
+          "event": "deprecated",
+          "title": "example is deprecated",
+          "summary": "The maintainer retired the package.",
+          "severity": "medium",
+          "replacement": "a maintained release",
+          "sources": [
+            {
+              "title": "Example retirement notice",
+              "url": "https://example.com/zlib"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        },
+        {
+          "id": "cpp.vcpkg.baseline.all",
+          "ecosystem": "cpp",
+          "purl": "pkg:generic/vcpkg-baseline",
+          "vers": "vers:semver/*",
+          "event": "deprecated",
+          "title": "example is deprecated",
+          "summary": "The maintainer retired the package.",
+          "severity": "medium",
+          "replacement": "a maintained release",
+          "sources": [
+            {
+              "title": "Example retirement notice",
+              "url": "https://example.com/zlib"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "vcpkg.json": "{\n  \"builtin-baseline\": \"664933b8d385dfc01f4e0cdff4c7c74e71f6a740\",\n  \"dependencies\": [\"fmt\", { \"name\": \"zlib\", \"version>=\": \"1.2.13\" }]\n}\n"
+      }
+    }
+  },
+  {
+    "id": "cpp.analyze.injected-standards",
+    "input": {
+      "op": "cpp.analyze",
+      "rules": [
+        {
+          "id": "cpp.standard.cxx.deprecated",
+          "ecosystem": "cpp",
+          "purl": "pkg:generic/cxx-standard",
+          "vers": "vers:semver/<18.0.0",
+          "event": "deprecated",
+          "title": "example is deprecated",
+          "summary": "The maintainer retired the package.",
+          "severity": "medium",
+          "replacement": "a maintained release",
+          "sources": [
+            {
+              "title": "Example retirement notice",
+              "url": "https://example.com/zlib"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        },
+        {
+          "id": "cpp.compiler.gnu.deprecated",
+          "ecosystem": "cpp",
+          "purl": "pkg:generic/cxx-compiler/gnu",
+          "vers": "vers:semver/<10.0.0",
+          "event": "deprecated",
+          "title": "example is deprecated",
+          "summary": "The maintainer retired the package.",
+          "severity": "medium",
+          "replacement": "a maintained release",
+          "sources": [
+            {
+              "title": "Example retirement notice",
+              "url": "https://example.com/zlib"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "CMakeLists.txt": "set(CMAKE_C_STANDARD 99)\nset(CMAKE_CXX_STANDARD 17)\nif(CMAKE_C_COMPILER_ID STREQUAL \"GNU\" AND CMAKE_C_COMPILER_VERSION VERSION_LESS 9.3)\nendif()\nif(CMAKE_CXX_COMPILER_ID STREQUAL \"GNU\" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.3)\nendif()\n"
+      }
+    }
+  },
+  {
+    "id": "dart.analyze.discontinued",
+    "input": {
+      "op": "dart.analyze",
+      "files": {
+        "pubspec.lock": "# Generated by pub\n# See https://dart.dev/tools/pub/glossary#lockfile\npackages:\n  analysis_server_client:\n    dependency: \"direct main\"\n    description:\n      name: analysis_server_client\n      sha256: \"a8594b413222bf5a453543d6c05d4a12e974f7ac1a18dc77d913b4ad8032cc46\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"2.0.1\"\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      sha256: \"87721a4a50b19c7f1d49001e51409bddc46303966ce89a65af4f4e6004896412\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.6.0\"\nsdks:\n  dart: \">=3.13.0 <4.0.0\"\n",
+        "pubspec.yaml": "name: offing_dart_discontinued\ndescription: A Dart package that depends on a discontinued pub package.\npublish_to: none\nversion: 1.0.0\n\nenvironment:\n  sdk: \">=3.13.0 <4.0.0\"\n\ndependencies:\n  analysis_server_client: ^2.0.1\n  http: ^1.6.0\n"
+      }
+    }
+  },
+  {
+    "id": "dart.analyze.lookalike",
+    "input": {
+      "op": "dart.analyze",
+      "files": {
+        "pubspec.lock": "# Resolved versions below are lookalikes: the dependency named\n# analysis_server_client is a fork fetched from git, so it is not hosted.\npackages:\n  analysis_server_client:\n    dependency: \"direct main\"\n    description:\n      name: analysis_server_client\n      url: \"https://example.com/analysis_server_client.git\"\n      resolved-ref: \"6f1c2a4e9b7d3c5a8e0f2b4d6c8a0e2f4b6d8c0a\"\n    source: git\n    version: \"3.0.0\"\nsdks:\n  dart: \">=3.13.0 <4.0.0\"\n",
+        "pubspec.yaml": "name: offing_dart_lookalike\ndescription: A Dart package whose dependencies only look like a discontinued one.\npublish_to: none\nversion: 1.0.0\n\nenvironment:\n  sdk: \">=3.13.0 <4.0.0\"\n\ndependencies:\n  analysis_server_client_extra: ^1.0.0\n  analysis_server_client:\n    git:\n      url: https://example.com/analysis_server_client.git\n      ref: main\n"
+      }
+    }
+  },
+  {
+    "id": "dart.analyze.malformed",
+    "input": {
+      "op": "dart.analyze",
+      "files": {
+        ".fvm/fvm_config.json": "{\n  \"flutterSdkVersion\":\n}\n",
+        ".fvmrc": "{\n  \"flutter\": \"3.44.1\",\n}\n",
+        "pubspec.lock": "# Generated by pub\n# See https://dart.dev/tools/pub/glossary#lockfile\npackages:\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      url: \"https://pub.dev\"\n    source: hosted\n    version: [1.6.0\nsdks:\n  dart: \">=3.13.0 <4.0.0\"\n  flutter: \">=3.47.0\"\n",
+        "pubspec.yaml": "name: offing_dart_malformed\ndescription: Invalid YAML used as a parser fixture.\nenvironment:\n  sdk: \">=3.13.0 <4.0.0\n  flutter: \">=3.47.0\"\n\ndependencies:\n  http: ^1.6.0\n"
+      }
+    }
+  },
+  {
+    "id": "dart.analyze.negative",
+    "input": {
+      "op": "dart.analyze",
+      "files": {
+        ".fvm/fvm_config.json": "{\n  \"$comment\": \"flutterSdkVersion is a release channel; the other keys only look like pins\",\n  \"flutterSdkVersion\": \"stable\",\n  \"cachePath\": \"/Users/example/fvm/versions/3.7.12\",\n  \"flavors\": {\n    \"dev\": \"3.7.12\"\n  }\n}\n",
+        ".fvmrc": "{\n  \"$comment\": \"flutter is a release channel, and a flavor pin is not the project pin\",\n  \"flutter\": \"stable\",\n  \"flavors\": {\n    \"dev\": \"3.7.12\"\n  }\n}\n",
+        "pubspec.lock": "# Resolved versions below are lookalikes: the direct dependencies use path and\n# git sources, so no hosted package is resolved.\npackages:\n  git_tool:\n    dependency: \"direct dev\"\n    description:\n      name: git_tool\n      url: \"https://example.com/git_tool.git\"\n      resolved-ref: \"6f1c2a4e9b7d3c5a8e0f2b4d6c8a0e2f4b6d8c0a\"\n    source: git\n    version: \"0.0.1\"\n  local_ui:\n    dependency: \"direct main\"\n    description:\n      path: \"../local_ui\"\n      relative: true\n    source: path\n    version: \"1.0.0\"\n# sdks:\n#   dart: \">=2.19.0 <3.0.0\"\n",
+        "pubspec.yaml": "# environment:\n#   sdk: \">=2.19.0 <3.0.0\"\n#   flutter: \">=3.7.0\"\nname: offing_dart_negative\ndescription: \"Mentions sdk >=2.19.0 and http ^0.13.5 in prose only.\"\npublish_to: none\nversion: 0.0.1\n\nenvironment:\n  sdk: any\n  flutter: any\n\ndependencies:\n  flutter:\n    sdk: flutter\n  local_ui:\n    path: ../local_ui\n  git_tool:\n    git:\n      url: https://example.com/git_tool.git\n      ref: main\n  hosted_without_version:\n    hosted: https://pub.example.com\n  template_version:\n    hosted: https://pub.example.com\n    version: ${PUB_VERSION}\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n  lints: any\n\ndependency_overrides:\n  http: any\n"
+      }
+    }
+  },
+  {
+    "id": "dart.analyze.positive",
+    "input": {
+      "op": "dart.analyze",
+      "files": {
+        ".fvm/fvm_config.json": "{\n  \"flutterSdkVersion\": \"3.7.12\"\n}\n",
+        ".fvmrc": "{\n  \"flutter\": \"3.7.12\"\n}\n",
+        "pubspec.lock": "# Generated by pub\n# See https://dart.dev/tools/pub/glossary#lockfile\npackages:\n  collection:\n    dependency: transitive\n    description:\n      name: collection\n      sha256: \"4a07be6cb69c84d677a6c3096fcf960cc3285a8330b4603e0d463d15d9bd934c\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.17.1\"\n  flutter_lints:\n    dependency: \"direct dev\"\n    description:\n      name: flutter_lints\n      sha256: \"aeb0b80a8b3709709c9cc496cdc027c5b3216796bc0af0ce1007eaf24464fd4c\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"2.0.1\"\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      sha256: \"5895291c13fa8a3bd82e76d5627f69e0d85ca6a30dcac95c4ea19a5d555879c2\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"0.13.6\"\n  intl:\n    dependency: \"direct main\"\n    description:\n      name: intl\n      sha256: \"910f85bce16fb5c6f614e117efa303e85a1731bb0081edf3604a2ae6e9a3cc91\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"0.17.0\"\n  meta:\n    dependency: transitive\n    description:\n      name: meta\n      sha256: \"3c74dbf8763d36539f114c799d8a2d87343b5067e9d796ca22b5eb8437090ee3\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.9.1\"\n  provider:\n    dependency: \"direct main\"\n    description:\n      name: provider\n      sha256: \"cdbe7530b12ecd9eb455bdaa2fcb8d4dad22e80b8afb4798b41479d5ce26847f\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"6.0.5\"\n  shared_preferences:\n    dependency: \"direct main\"\n    description:\n      name: shared_preferences\n      sha256: \"76917b7d4b9526b2ba416808a7eb9fb2863c1a09cf63ec85f1453da240fa818a\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"2.0.15\"\nsdks:\n  dart: \">=2.19.0 <3.0.0\"\n  flutter: \">=3.7.0\"\n",
+        "pubspec.yaml": "name: offing_dart_positive\ndescription: A minimal Flutter application used as a parser fixture.\npublish_to: none\nversion: 1.4.0+7\n\nenvironment:\n  sdk: \">=2.19.0 <3.0.0\"\n  flutter: \">=3.7.0\"\n\ndependencies:\n  flutter:\n    sdk: flutter\n  http: ^0.13.5\n  intl: 0.17.0\n  provider: ^6.0.5\n  shared_preferences: ^2.0.15\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n  flutter_lints: ^2.0.1\n"
+      }
+    }
+  },
+  {
+    "id": "dart.analyze.zero",
+    "input": {
+      "op": "dart.analyze",
+      "files": {
+        ".fvm/fvm_config.json": "{\n  \"flutterSdkVersion\": \"3.47.7\"\n}\n",
+        ".fvmrc": "{\n  \"flutter\": \"3.47.7\"\n}\n",
+        "pubspec.lock": "# Generated by pub\n# See https://dart.dev/tools/pub/glossary#lockfile\npackages:\n  collection:\n    dependency: transitive\n    description:\n      name: collection\n      sha256: \"2f5709ae4d3d59dd8f7cd309b4e023046b57d8a6c82130785d2b0e5868084e76\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.19.1\"\n  flutter_lints:\n    dependency: \"direct dev\"\n    description:\n      name: flutter_lints\n      sha256: \"3105dc8492f6183fb076ccf1f351ac3d60564bff92e20bfc4af9cc1651f4e7e1\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"6.0.0\"\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      sha256: \"87721a4a50b19c7f1d49001e51409bddc46303966ce89a65af4f4e6004896412\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.6.0\"\n  intl:\n    dependency: \"direct main\"\n    description:\n      name: intl\n      sha256: \"1ca20c894b1717686a2319b8548763d812bc0aabdac580420a44c5178c57a867\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"0.20.3\"\n  meta:\n    dependency: transitive\n    description:\n      name: meta\n      sha256: \"307249ce4ff29d58a18e97f6345f539382eb9c9c29ecda628900f31de0443dd9\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.19.0\"\n  provider:\n    dependency: \"direct main\"\n    description:\n      name: provider\n      sha256: \"4e82183fa20e5ca25703ead7e05de9e4cceed1fbd1eadc1ac3cb6f565a09f272\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"6.1.5+1\"\n  shared_preferences:\n    dependency: \"direct main\"\n    description:\n      name: shared_preferences\n      sha256: \"1e85e0dccf5b4a016077fea7dfbb4a7cb39c759ac1596fcf60c06deadb7da91f\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"2.5.6\"\nsdks:\n  dart: \">=3.13.0 <4.0.0\"\n  flutter: \">=3.47.0\"\n",
+        "pubspec.yaml": "name: offing_dart_zero\ndescription: A current Flutter application used as a parser fixture.\npublish_to: none\nversion: 2.0.0+3\n\nenvironment:\n  sdk: \">=3.13.0 <4.0.0\"\n  flutter: \">=3.47.0\"\n\ndependencies:\n  flutter:\n    sdk: flutter\n  http: ^1.6.0\n  intl: ^0.20.3\n  provider: ^6.1.5\n  shared_preferences: ^2.5.6\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n  flutter_lints: ^6.0.0\n"
+      }
+    }
+  },
+  {
+    "id": "dart.fvmrc.malformed",
+    "input": {
+      "op": "dart.parseFvmrc",
+      "text": "{\n  \"flutter\": \"3.44.1\",\n}\n"
+    }
+  },
+  {
+    "id": "dart.fvmConfig.malformed",
+    "input": {
+      "op": "dart.parseFvmConfig",
+      "text": "{\n  \"flutterSdkVersion\":\n}\n"
+    }
+  },
+  {
+    "id": "dart.pubspec.malformed",
+    "input": {
+      "op": "dart.parsePubspec",
+      "text": "name: offing_dart_malformed\ndescription: Invalid YAML used as a parser fixture.\nenvironment:\n  sdk: \">=3.13.0 <4.0.0\n  flutter: \">=3.47.0\"\n\ndependencies:\n  http: ^1.6.0\n"
+    }
+  },
+  {
+    "id": "dart.pubspecLock.malformed",
+    "input": {
+      "op": "dart.parsePubspecLock",
+      "text": "# Generated by pub\n# See https://dart.dev/tools/pub/glossary#lockfile\npackages:\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      url: \"https://pub.dev\"\n    source: hosted\n    version: [1.6.0\nsdks:\n  dart: \">=3.13.0 <4.0.0\"\n  flutter: \">=3.47.0\"\n"
+    }
+  },
+  {
+    "id": "dart.fvmrc.negative",
+    "input": {
+      "op": "dart.parseFvmrc",
+      "text": "{\n  \"$comment\": \"flutter is a release channel, and a flavor pin is not the project pin\",\n  \"flutter\": \"stable\",\n  \"flavors\": {\n    \"dev\": \"3.7.12\"\n  }\n}\n"
+    }
+  },
+  {
+    "id": "dart.fvmConfig.negative",
+    "input": {
+      "op": "dart.parseFvmConfig",
+      "text": "{\n  \"$comment\": \"flutterSdkVersion is a release channel; the other keys only look like pins\",\n  \"flutterSdkVersion\": \"stable\",\n  \"cachePath\": \"/Users/example/fvm/versions/3.7.12\",\n  \"flavors\": {\n    \"dev\": \"3.7.12\"\n  }\n}\n"
+    }
+  },
+  {
+    "id": "dart.pubspec.negative",
+    "input": {
+      "op": "dart.parsePubspec",
+      "text": "# environment:\n#   sdk: \">=2.19.0 <3.0.0\"\n#   flutter: \">=3.7.0\"\nname: offing_dart_negative\ndescription: \"Mentions sdk >=2.19.0 and http ^0.13.5 in prose only.\"\npublish_to: none\nversion: 0.0.1\n\nenvironment:\n  sdk: any\n  flutter: any\n\ndependencies:\n  flutter:\n    sdk: flutter\n  local_ui:\n    path: ../local_ui\n  git_tool:\n    git:\n      url: https://example.com/git_tool.git\n      ref: main\n  hosted_without_version:\n    hosted: https://pub.example.com\n  template_version:\n    hosted: https://pub.example.com\n    version: ${PUB_VERSION}\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n  lints: any\n\ndependency_overrides:\n  http: any\n"
+    }
+  },
+  {
+    "id": "dart.pubspecLock.negative",
+    "input": {
+      "op": "dart.parsePubspecLock",
+      "text": "# Resolved versions below are lookalikes: the direct dependencies use path and\n# git sources, so no hosted package is resolved.\npackages:\n  git_tool:\n    dependency: \"direct dev\"\n    description:\n      name: git_tool\n      url: \"https://example.com/git_tool.git\"\n      resolved-ref: \"6f1c2a4e9b7d3c5a8e0f2b4d6c8a0e2f4b6d8c0a\"\n    source: git\n    version: \"0.0.1\"\n  local_ui:\n    dependency: \"direct main\"\n    description:\n      path: \"../local_ui\"\n      relative: true\n    source: path\n    version: \"1.0.0\"\n# sdks:\n#   dart: \">=2.19.0 <3.0.0\"\n"
+    }
+  },
+  {
+    "id": "dart.fvmrc.positive",
+    "input": {
+      "op": "dart.parseFvmrc",
+      "text": "{\n  \"flutter\": \"3.7.12\"\n}\n"
+    }
+  },
+  {
+    "id": "dart.fvmConfig.positive",
+    "input": {
+      "op": "dart.parseFvmConfig",
+      "text": "{\n  \"flutterSdkVersion\": \"3.7.12\"\n}\n"
+    }
+  },
+  {
+    "id": "dart.pubspec.positive",
+    "input": {
+      "op": "dart.parsePubspec",
+      "text": "name: offing_dart_positive\ndescription: A minimal Flutter application used as a parser fixture.\npublish_to: none\nversion: 1.4.0+7\n\nenvironment:\n  sdk: \">=2.19.0 <3.0.0\"\n  flutter: \">=3.7.0\"\n\ndependencies:\n  flutter:\n    sdk: flutter\n  http: ^0.13.5\n  intl: 0.17.0\n  provider: ^6.0.5\n  shared_preferences: ^2.0.15\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n  flutter_lints: ^2.0.1\n"
+    }
+  },
+  {
+    "id": "dart.pubspecLock.positive",
+    "input": {
+      "op": "dart.parsePubspecLock",
+      "text": "# Generated by pub\n# See https://dart.dev/tools/pub/glossary#lockfile\npackages:\n  collection:\n    dependency: transitive\n    description:\n      name: collection\n      sha256: \"4a07be6cb69c84d677a6c3096fcf960cc3285a8330b4603e0d463d15d9bd934c\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.17.1\"\n  flutter_lints:\n    dependency: \"direct dev\"\n    description:\n      name: flutter_lints\n      sha256: \"aeb0b80a8b3709709c9cc496cdc027c5b3216796bc0af0ce1007eaf24464fd4c\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"2.0.1\"\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      sha256: \"5895291c13fa8a3bd82e76d5627f69e0d85ca6a30dcac95c4ea19a5d555879c2\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"0.13.6\"\n  intl:\n    dependency: \"direct main\"\n    description:\n      name: intl\n      sha256: \"910f85bce16fb5c6f614e117efa303e85a1731bb0081edf3604a2ae6e9a3cc91\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"0.17.0\"\n  meta:\n    dependency: transitive\n    description:\n      name: meta\n      sha256: \"3c74dbf8763d36539f114c799d8a2d87343b5067e9d796ca22b5eb8437090ee3\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.9.1\"\n  provider:\n    dependency: \"direct main\"\n    description:\n      name: provider\n      sha256: \"cdbe7530b12ecd9eb455bdaa2fcb8d4dad22e80b8afb4798b41479d5ce26847f\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"6.0.5\"\n  shared_preferences:\n    dependency: \"direct main\"\n    description:\n      name: shared_preferences\n      sha256: \"76917b7d4b9526b2ba416808a7eb9fb2863c1a09cf63ec85f1453da240fa818a\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"2.0.15\"\nsdks:\n  dart: \">=2.19.0 <3.0.0\"\n  flutter: \">=3.7.0\"\n"
+    }
+  },
+  {
+    "id": "dart.fvmrc.zero",
+    "input": {
+      "op": "dart.parseFvmrc",
+      "text": "{\n  \"flutter\": \"3.47.7\"\n}\n"
+    }
+  },
+  {
+    "id": "dart.fvmConfig.zero",
+    "input": {
+      "op": "dart.parseFvmConfig",
+      "text": "{\n  \"flutterSdkVersion\": \"3.47.7\"\n}\n"
+    }
+  },
+  {
+    "id": "dart.pubspec.zero",
+    "input": {
+      "op": "dart.parsePubspec",
+      "text": "name: offing_dart_zero\ndescription: A current Flutter application used as a parser fixture.\npublish_to: none\nversion: 2.0.0+3\n\nenvironment:\n  sdk: \">=3.13.0 <4.0.0\"\n  flutter: \">=3.47.0\"\n\ndependencies:\n  flutter:\n    sdk: flutter\n  http: ^1.6.0\n  intl: ^0.20.3\n  provider: ^6.1.5\n  shared_preferences: ^2.5.6\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n  flutter_lints: ^6.0.0\n"
+    }
+  },
+  {
+    "id": "dart.pubspecLock.zero",
+    "input": {
+      "op": "dart.parsePubspecLock",
+      "text": "# Generated by pub\n# See https://dart.dev/tools/pub/glossary#lockfile\npackages:\n  collection:\n    dependency: transitive\n    description:\n      name: collection\n      sha256: \"2f5709ae4d3d59dd8f7cd309b4e023046b57d8a6c82130785d2b0e5868084e76\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.19.1\"\n  flutter_lints:\n    dependency: \"direct dev\"\n    description:\n      name: flutter_lints\n      sha256: \"3105dc8492f6183fb076ccf1f351ac3d60564bff92e20bfc4af9cc1651f4e7e1\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"6.0.0\"\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      sha256: \"87721a4a50b19c7f1d49001e51409bddc46303966ce89a65af4f4e6004896412\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.6.0\"\n  intl:\n    dependency: \"direct main\"\n    description:\n      name: intl\n      sha256: \"1ca20c894b1717686a2319b8548763d812bc0aabdac580420a44c5178c57a867\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"0.20.3\"\n  meta:\n    dependency: transitive\n    description:\n      name: meta\n      sha256: \"307249ce4ff29d58a18e97f6345f539382eb9c9c29ecda628900f31de0443dd9\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.19.0\"\n  provider:\n    dependency: \"direct main\"\n    description:\n      name: provider\n      sha256: \"4e82183fa20e5ca25703ead7e05de9e4cceed1fbd1eadc1ac3cb6f565a09f272\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"6.1.5+1\"\n  shared_preferences:\n    dependency: \"direct main\"\n    description:\n      name: shared_preferences\n      sha256: \"1e85e0dccf5b4a016077fea7dfbb4a7cb39c759ac1596fcf60c06deadb7da91f\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"2.5.6\"\nsdks:\n  dart: \">=3.13.0 <4.0.0\"\n  flutter: \">=3.47.0\"\n"
+    }
+  },
+  {
+    "id": "dart.constraint.case0",
+    "input": {
+      "op": "dart.constraint",
+      "text": ">=2.17.0 <3.0.0"
+    }
+  },
+  {
+    "id": "dart.constraint.case1",
+    "input": {
+      "op": "dart.constraint",
+      "text": "^3.11.0"
+    }
+  },
+  {
+    "id": "dart.constraint.case2",
+    "input": {
+      "op": "dart.constraint",
+      "text": ">=3.8.0 <4.0.0"
+    }
+  },
+  {
+    "id": "dart.constraint.case3",
+    "input": {
+      "op": "dart.constraint",
+      "text": "^3.0.0"
+    }
+  },
+  {
+    "id": "dart.constraint.case4",
+    "input": {
+      "op": "dart.constraint",
+      "text": "2.19.6"
+    }
+  },
+  {
+    "id": "dart.constraint.case5",
+    "input": {
+      "op": "dart.constraint",
+      "text": ">=2.19.0 <3.0.0"
+    }
+  },
+  {
+    "id": "dart.constraint.case6",
+    "input": {
+      "op": "dart.constraint",
+      "text": ">=3.0.0 || >=2.12.0 <3.0.0"
+    }
+  },
+  {
+    "id": "dart.constraint.case7",
+    "input": {
+      "op": "dart.constraint",
+      "text": "*"
+    }
+  },
+  {
+    "id": "dart.constraint.case8",
+    "input": {
+      "op": "dart.constraint",
+      "text": "any"
+    }
+  },
+  {
+    "id": "dart.constraint.case9",
+    "input": {
+      "op": "dart.constraint",
+      "text": "<=3.0.0"
+    }
+  },
+  {
+    "id": "dart.constraint.case10",
+    "input": {
+      "op": "dart.constraint",
+      "text": ">3.0.0"
+    }
+  },
+  {
+    "id": "dart.constraint.case11",
+    "input": {
+      "op": "dart.constraint",
+      "text": "~3.5.0"
+    }
+  },
+  {
+    "id": "dart.constraint.case12",
+    "input": {
+      "op": "dart.constraint",
+      "text": "~>2.19.0"
+    }
+  },
+  {
+    "id": "dart.constraint.case13",
+    "input": {
+      "op": "dart.constraint",
+      "text": "^0.3.0"
+    }
+  },
+  {
+    "id": "dart.constraint.case14",
+    "input": {
+      "op": "dart.constraint",
+      "text": ">=3.0.0 <3.5.0"
+    }
+  },
+  {
+    "id": "dart.constraint.case15",
+    "input": {
+      "op": "dart.constraint",
+      "text": ">=2.12.0 <4.0.0"
+    }
+  },
+  {
+    "id": "dart.constraint.case16",
+    "input": {
+      "op": "dart.constraint",
+      "text": "3.8.1"
+    }
+  },
+  {
+    "id": "dart.constraint.case17",
+    "input": {
+      "op": "dart.constraint",
+      "text": ">=3.8.1 <4.0.0"
+    }
+  },
+  {
+    "id": "dart.constraint.case18",
+    "input": {
+      "op": "dart.constraint",
+      "text": ">=3.0.0 <3.0.0"
+    }
+  },
+  {
+    "id": "dart.constraint.case19",
+    "input": {
+      "op": "dart.constraint",
+      "text": "malformed"
+    }
+  },
+  {
+    "id": "dart.constraint.case20",
+    "input": {
+      "op": "dart.constraint",
+      "text": ">=${MIN}"
+    }
+  },
+  {
+    "id": "dart.constraint.case21",
+    "input": {
+      "op": "dart.constraint",
+      "text": ""
+    }
+  },
+  {
+    "id": "dart.constraint.case22",
+    "input": {
+      "op": "dart.constraint",
+      "text": "﻿>=2.17.0 <3.0.0"
+    }
+  },
+  {
+    "id": "dart.pubspec.case0",
+    "input": {
+      "op": "dart.parsePubspec",
+      "text": "name: sample\ndescription:\n  detail: \"unterminated\nenvironment:\n  sdk: ^3.0.0\n"
+    }
+  },
+  {
+    "id": "dart.pubspec.case1",
+    "input": {
+      "op": "dart.parsePubspec",
+      "text": "environment:\n  sdk: any\n  flutter: any\n"
+    }
+  },
+  {
+    "id": "dart.pubspec.case2",
+    "input": {
+      "op": "dart.parsePubspec",
+      "text": "environment:\n  sdk: ^3.0\n"
+    }
+  },
+  {
+    "id": "dart.pubspec.case3",
+    "input": {
+      "op": "dart.parsePubspec",
+      "text": "environment:\n  sdk: \">=3.0.0 || <2.0.0\"\n"
+    }
+  },
+  {
+    "id": "dart.pubspec.case4",
+    "input": {
+      "op": "dart.parsePubspec",
+      "text": "environment:\n  sdk: >=2.19.0\n"
+    }
+  },
+  {
+    "id": "dart.pubspec.case5",
+    "input": {
+      "op": "dart.parsePubspec",
+      "text": "environment: { sdk: \">=3.0.0\" }\n"
+    }
+  },
+  {
+    "id": "dart.pubspec.case6",
+    "input": {
+      "op": "dart.parsePubspec",
+      "text": "dependencies:\n  flutter:\n    sdk: flutter\n  http: ^1.0.0\n"
+    }
+  },
+  {
+    "id": "dart.pubspec.case7",
+    "input": {
+      "op": "dart.parsePubspec",
+      "text": "dependencies:\n  http: ^0.13.5\n    intl\n  provider: ^6.0.5\n"
+    }
+  },
+  {
+    "id": "dart.pubspec.case8",
+    "input": {
+      "op": "dart.parsePubspec",
+      "text": "environment:\n  sdk: \">=3.0.0\n    <4.0.0\"\n  flutter: \">=3.7.0\"\n"
+    }
+  },
+  {
+    "id": "dart.pubspec.case9",
+    "input": {
+      "op": "dart.parsePubspec",
+      "text": "environment:\n  sdk: \"\\x3E3.0.0\"\n"
+    }
+  },
+  {
+    "id": "dart.pubspec.case10",
+    "input": {
+      "op": "dart.parsePubspec",
+      "text": "environment:\n  # sdk: \">=2.0.0 <3.0.0\"\n  sdk: ^3.0.0 # sdk: ^2.0.0\n"
+    }
+  },
+  {
+    "id": "dart.pubspec.case11",
+    "input": {
+      "op": "dart.parsePubspec",
+      "text": "dependencies:\n  http: 1.0.0-dev.1\n"
+    }
+  },
+  {
+    "id": "dart.pubspec.case12",
+    "input": {
+      "op": "dart.parsePubspec",
+      "text": "environment:\r\n  sdk: \">=3.0.0 <4.0.0\"\r\n  flutter: \"^3.7.0\"\r\n\r\ndependencies:\r\n  http: ^1.0.0 # pinned\r\n"
+    }
+  },
+  {
+    "id": "dart.pubspec.case13",
+    "input": {
+      "op": "dart.parsePubspec",
+      "text": "﻿environment:\n  sdk: ^3.0.0\n"
+    }
+  },
+  {
+    "id": "dart.pubspec.case14",
+    "input": {
+      "op": "dart.parsePubspec",
+      "text": "environment:\n  sdk: \">=3.13.0 <4.0.0\n  flutter: \">=3.47.0\"\n"
+    }
+  },
+  {
+    "id": "dart.pubspec.case15",
+    "input": {
+      "op": "dart.parsePubspec",
+      "text": "environment:\n  sdk: \">=3.0.0\" trailing\n  flutter: \">=3.7.0\"\n"
+    }
+  },
+  {
+    "id": "dart.pubspec.case16",
+    "input": {
+      "op": "dart.parsePubspec",
+      "text": "environment:\n\tsdk: \">=3.0.0\"\n"
+    }
+  },
+  {
+    "id": "dart.pubspec.case17",
+    "input": {
+      "op": "dart.parsePubspec",
+      "text": "dependencies:\n  http: ^1.0.0\n  http: ^1.1.0\n"
+    }
+  },
+  {
+    "id": "dart.pubspec.case18",
+    "input": {
+      "op": "dart.parsePubspec",
+      "text": "environment:\n  sdk: ^3.0.0\nenvironment:\n  sdk: ^2.0.0\n"
+    }
+  },
+  {
+    "id": "dart.pubspec.case19",
+    "input": {
+      "op": "dart.parsePubspec",
+      "text": "environment:\n    sdk: ^3.0.0\n  flutter: ^3.7.0\n"
+    }
+  },
+  {
+    "id": "dart.pubspec.case20",
+    "input": {
+      "op": "dart.parsePubspec",
+      "text": "}}}\n"
+    }
+  },
+  {
+    "id": "dart.pubspec.case21",
+    "input": {
+      "op": "dart.parsePubspec",
+      "text": "dependencies:\n  http: ^1.0.0 # pinned\n"
+    }
+  },
+  {
+    "id": "dart.pubspecLock.case0",
+    "input": {
+      "op": "dart.parsePubspecLock",
+      "text": "packages:\n  flutter:\n    dependency: \"direct main\"\n    description: flutter\n    source: sdk\n    version: \"0.0.0\"\n"
+    }
+  },
+  {
+    "id": "dart.pubspecLock.case1",
+    "input": {
+      "op": "dart.parsePubspecLock",
+      "text": "packages:\n  http:\n    source: hosted\n"
+    }
+  },
+  {
+    "id": "dart.pubspecLock.case2",
+    "input": {
+      "op": "dart.parsePubspecLock",
+      "text": "packages:\n  http:\n    version: \"1.0.0\"\n    source: hosted\n"
+    }
+  },
+  {
+    "id": "dart.pubspecLock.case3",
+    "input": {
+      "op": "dart.parsePubspecLock",
+      "text": "packages:\n  http:\n    source: hosted\n    version: \"2.0.0-dev.1\"\n  provider:\n    source: hosted\n    version: 6.1.5+1\n"
+    }
+  },
+  {
+    "id": "dart.pubspecLock.case4",
+    "input": {
+      "op": "dart.parsePubspecLock",
+      "text": "sdks:\n  dart: \">=3.0.0\"\n  melos: \">=1.0.0\"\n"
+    }
+  },
+  {
+    "id": "dart.pubspecLock.case5",
+    "input": {
+      "op": "dart.parsePubspecLock",
+      "text": "packages:\n  # old:\n  #   source: git\n  http:\n    source: hosted # pinned\n    version: \"1.0.0\" # pinned\n"
+    }
+  },
+  {
+    "id": "dart.pubspecLock.case6",
+    "input": {
+      "op": "dart.parsePubspecLock",
+      "text": "packages:\n  http:\n    source: hosted\n    version: \"1.0.0\n"
+    }
+  },
+  {
+    "id": "dart.pubspecLock.case7",
+    "input": {
+      "op": "dart.parsePubspecLock",
+      "text": "packages:\n  http:\n    source: hosted\n    version: \"1.0.0\" trailing\n"
+    }
+  },
+  {
+    "id": "dart.pubspecLock.case8",
+    "input": {
+      "op": "dart.parsePubspecLock",
+      "text": "packages:\n  http:\n    source: hosted\n    version: \"1.0.0\"\n  http:\n    source: hosted\n    version: \"1.1.0\"\n"
+    }
+  },
+  {
+    "id": "dart.pubspecLock.case9",
+    "input": {
+      "op": "dart.parsePubspecLock",
+      "text": "packages:\n  http:\n    source: hosted\n    version: \"1.0.0\"\n    version: \"1.1.0\"\n"
+    }
+  },
+  {
+    "id": "dart.pubspecLock.case10",
+    "input": {
+      "op": "dart.parsePubspecLock",
+      "text": "sdks:\n  dart: \">=3.0.0\"\n  dart: \">=2.0.0\"\n"
+    }
+  },
+  {
+    "id": "dart.pubspecLock.case11",
+    "input": {
+      "op": "dart.parsePubspecLock",
+      "text": "packages:\n  http:\n    source: hosted\n    version: [1.0.0] trailing\n"
+    }
+  },
+  {
+    "id": "dart.pubspecLock.case12",
+    "input": {
+      "op": "dart.parsePubspecLock",
+      "text": "sdks:\n  dart: [>=3.0.0\n"
+    }
+  },
+  {
+    "id": "dart.pubspecLock.case13",
+    "input": {
+      "op": "dart.parsePubspecLock",
+      "text": "}}}\n"
+    }
+  },
+  {
+    "id": "dart.pubspecLock.case14",
+    "input": {
+      "op": "dart.parsePubspecLock",
+      "text": "packages:\n  http:\n    source: hosted\n    version: ${PUB_VERSION}\n"
+    }
+  },
+  {
+    "id": "dart.pubspecLock.case15",
+    "input": {
+      "op": "dart.parsePubspecLock",
+      "text": "packages:\n  http:\n    version: \"1.0.0\"\n    source: hosted\nsdks:\n  dart: \">=3.0.0 <4.0.0\"\n      extra: x\n"
+    }
+  },
+  {
+    "id": "dart.analyze.injected-fvm",
+    "input": {
+      "op": "dart.analyze",
+      "rules": [
+        {
+          "id": "dart.flutter.old",
+          "ecosystem": "dart",
+          "purl": "pkg:generic/flutter",
+          "vers": "vers:semver/<3.30.0",
+          "event": "end-of-support",
+          "title": "old flutter",
+          "summary": "Old Flutter.",
+          "severity": "medium",
+          "sources": [
+            {
+              "title": "Flutter",
+              "url": "https://flutter.dev"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-21",
+            "reviewedAt": "2026-10-21",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        ".fvmrc": "{\n  \"flutter\": \"3.29.0\"\n}\n",
+        "app/.fvm/fvm_config.json": "{\n  \"flutterSdkVersion\": \"3.29.1\"\n}\n",
+        "other/fvm_config.json": "{\n  \"flutterSdkVersion\": \"3.29.1\"\n}\n"
+      }
+    }
+  },
+  {
+    "id": "dart.analyze.injected-package",
+    "input": {
+      "op": "dart.analyze",
+      "rules": [
+        {
+          "id": "dart.package.example-widgets.discontinued",
+          "ecosystem": "dart",
+          "purl": "pkg:pub/example_widgets",
+          "vers": "vers:semver/*",
+          "event": "deprecated",
+          "title": "example_widgets is discontinued",
+          "summary": "The publisher discontinued the package on pub.dev.",
+          "severity": "medium",
+          "replacement": "example_widgets_plus",
+          "sources": [
+            {
+              "title": "pub.dev package page",
+              "url": "https://pub.dev/packages/example_widgets"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-21",
+            "reviewedAt": "2026-10-21",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "pubspec.yaml": "name: app\ndependencies:\n  example_widgets: ^2.1.0\n  http: ^1.0.0\n",
+        "pubspec.lock": "packages:\n  example_widgets:\n    dependency: \"direct main\"\n    description:\n      name: example_widgets\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"2.1.4\"\nsdks:\n  dart: \">=3.13.0 <4.0.0\"\n"
+      }
+    }
+  },
+  {
+    "id": "dart.analyze.usage",
+    "input": {
+      "op": "dart.analyze",
+      "rules": [
+        {
+          "id": "dart.package.example-widgets.discontinued",
+          "ecosystem": "dart",
+          "purl": "pkg:pub/example_widgets",
+          "vers": "vers:semver/*",
+          "event": "deprecated",
+          "title": "example_widgets is discontinued",
+          "summary": "The publisher discontinued the package on pub.dev.",
+          "severity": "medium",
+          "replacement": "example_widgets_plus",
+          "sources": [
+            {
+              "title": "pub.dev package page",
+              "url": "https://pub.dev/packages/example_widgets"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-21",
+            "reviewedAt": "2026-10-21",
+            "reviewer": "test",
+            "method": "manual"
+          },
+          "usage": [
+            {
+              "kind": "import",
+              "language": "dart",
+              "module": "example_widgets"
+            },
+            {
+              "kind": "call",
+              "language": "dart",
+              "module": "example_widgets",
+              "targets": [
+                "fetch",
+                "Client"
+              ]
+            }
+          ]
+        }
+      ],
+      "files": {
+        "pubspec.yaml": "name: app\ndependencies:\n  example_widgets: ^2.1.0\n",
+        "lib/main.dart": "import 'package:example_widgets/example_widgets.dart' as ew;\nvoid main() { ew.fetch(url); }",
+        "lib/dynamic.dart": "void main() { Function.apply(callback, args); }\n"
+      },
+      "injected": {
+        "analyses": {
+          "dart.package.example-widgets.discontinued:pubspec.yaml:3": [
+            {
+              "kind": "import",
+              "language": "dart",
+              "symbol": "example_widgets",
+              "location": {
+                "path": "lib/main.dart",
+                "line": 1,
+                "column": 1
+              },
+              "excerpt": "import 'package:example_widgets/example_widgets.dart' as ew;"
+            },
+            {
+              "kind": "call",
+              "language": "dart",
+              "symbol": "example_widgets.fetch",
+              "location": {
+                "path": "lib/main.dart",
+                "line": 2,
+                "column": 15
+              },
+              "excerpt": "void main() { ew.fetch(url); }"
+            }
+          ]
+        },
+        "dartDynamic": [
+          {
+            "path": "lib/dynamic.dart",
+            "line": 1,
+            "column": 15,
+            "reference": "void main() { Function.apply(callback, args); }",
+            "reason": "the runtime lookup cannot be attributed statically to a Dart package or API"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "elixir.analyze.malformed",
+    "input": {
+      "op": "elixir.analyze",
+      "files": {
+        ".tool-versions": "elixir system\nerlang latest\n",
+        "README.md": "Unsupported and truncated Mix declarations. Expect no findings and no crash.\n",
+        "mix.exs": "defmodule Broken do\n  elixir: \"#{System.version()}\"\n  {:fennec, path: \"../fennec\"}\n  {:jason, git: \"https://example.com/jason.git\"}\nend\n",
+        "mix.lock": "%{\n  \"fennec\": {:hex, :fennec,\n  \"jason\": {:git, \"https://example.com/jason.git\", \"abcdef\", []},\n}\n"
+      }
+    }
+  },
+  {
+    "id": "elixir.toolVersions.malformed",
+    "input": {
+      "op": "elixir.parseToolVersions",
+      "text": "elixir system\nerlang latest\n"
+    }
+  },
+  {
+    "id": "elixir.mixExs.malformed",
+    "input": {
+      "op": "elixir.parseMixExs",
+      "text": "defmodule Broken do\n  elixir: \"#{System.version()}\"\n  {:fennec, path: \"../fennec\"}\n  {:jason, git: \"https://example.com/jason.git\"}\nend\n"
+    }
+  },
+  {
+    "id": "elixir.mixLock.malformed",
+    "input": {
+      "op": "elixir.parseMixLock",
+      "text": "%{\n  \"fennec\": {:hex, :fennec,\n  \"jason\": {:git, \"https://example.com/jason.git\", \"abcdef\", []},\n}\n"
+    }
+  },
+  {
+    "id": "elixir.analyze.negative",
+    "input": {
+      "op": "elixir.analyze",
+      "files": {
+        ".tool-versions": "elixir 1.17.3-otp-27\nerlang 27.2\n",
+        "mix.exs": "defmodule OffingNegative.MixProject do\n  use Mix.Project\n\n  def project do\n    [\n      app: :offing_negative,\n      version: \"0.1.0\",\n      elixir: \"~> 1.17\",\n      deps: deps()\n    ]\n  end\n\n  defp deps do\n    [\n      {:jason, \"~> 1.4\"},\n      {:phoenix, path: \"../phoenix\"}\n    ]\n  end\nend\n",
+        "mix.lock": "%{\n  \"jason\": {:hex, :jason, \"1.4.4\", \"b922678c8c000696e09b9e8301b1692ac41f32a5237948cce748e10e6e407240\", [:mix], [], \"hexpm\", \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"},\n}\n"
+      }
+    }
+  },
+  {
+    "id": "elixir.toolVersions.negative",
+    "input": {
+      "op": "elixir.parseToolVersions",
+      "text": "elixir 1.17.3-otp-27\nerlang 27.2\n"
+    }
+  },
+  {
+    "id": "elixir.mixExs.negative",
+    "input": {
+      "op": "elixir.parseMixExs",
+      "text": "defmodule OffingNegative.MixProject do\n  use Mix.Project\n\n  def project do\n    [\n      app: :offing_negative,\n      version: \"0.1.0\",\n      elixir: \"~> 1.17\",\n      deps: deps()\n    ]\n  end\n\n  defp deps do\n    [\n      {:jason, \"~> 1.4\"},\n      {:phoenix, path: \"../phoenix\"}\n    ]\n  end\nend\n"
+    }
+  },
+  {
+    "id": "elixir.mixLock.negative",
+    "input": {
+      "op": "elixir.parseMixLock",
+      "text": "%{\n  \"jason\": {:hex, :jason, \"1.4.4\", \"b922678c8c000696e09b9e8301b1692ac41f32a5237948cce748e10e6e407240\", [:mix], [], \"hexpm\", \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"},\n}\n"
+    }
+  },
+  {
+    "id": "elixir.analyze.positive",
+    "input": {
+      "op": "elixir.analyze",
+      "files": {
+        ".tool-versions": "nodejs 22.11.0\nelixir 1.14.5-otp-25\nerlang 25.3.2\n",
+        "mix.exs": "defmodule OffingPositive.MixProject do\n  use Mix.Project\n\n  def project do\n    [\n      app: :offing_positive,\n      version: \"0.1.0\",\n      elixir: \"1.14.5\",\n      deps: deps()\n    ]\n  end\n\n  defp deps do\n    [\n      {:fennec, \"~> 0.3.0\"},\n      {:jason, \"~> 1.4\"}\n    ]\n  end\nend\n",
+        "mix.lock": "%{\n  \"fennec\": {:hex, :fennec, \"0.3.0\", \"fc7065600ef9f2a09ce2126a0dc6009b2da38d624411fa5a9f42d13612e78b35\", [:mix], [], \"hexpm\", \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},\n  \"jason\": {:hex, :jason, \"1.4.4\", \"b922678c8c000696e09b9e8301b1692ac41f32a5237948cce748e10e6e407240\", [:mix], [], \"hexpm\", \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"},\n}\n"
+      }
+    }
+  },
+  {
+    "id": "elixir.toolVersions.positive",
+    "input": {
+      "op": "elixir.parseToolVersions",
+      "text": "nodejs 22.11.0\nelixir 1.14.5-otp-25\nerlang 25.3.2\n"
+    }
+  },
+  {
+    "id": "elixir.mixExs.positive",
+    "input": {
+      "op": "elixir.parseMixExs",
+      "text": "defmodule OffingPositive.MixProject do\n  use Mix.Project\n\n  def project do\n    [\n      app: :offing_positive,\n      version: \"0.1.0\",\n      elixir: \"1.14.5\",\n      deps: deps()\n    ]\n  end\n\n  defp deps do\n    [\n      {:fennec, \"~> 0.3.0\"},\n      {:jason, \"~> 1.4\"}\n    ]\n  end\nend\n"
+    }
+  },
+  {
+    "id": "elixir.mixLock.positive",
+    "input": {
+      "op": "elixir.parseMixLock",
+      "text": "%{\n  \"fennec\": {:hex, :fennec, \"0.3.0\", \"fc7065600ef9f2a09ce2126a0dc6009b2da38d624411fa5a9f42d13612e78b35\", [:mix], [], \"hexpm\", \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},\n  \"jason\": {:hex, :jason, \"1.4.4\", \"b922678c8c000696e09b9e8301b1692ac41f32a5237948cce748e10e6e407240\", [:mix], [], \"hexpm\", \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"},\n}\n"
+    }
+  },
+  {
+    "id": "elixir.analyze.zero",
+    "input": {
+      "op": "elixir.analyze",
+      "files": {
+        ".tool-versions": "elixir 1.18.1\nerlang 27.3\n",
+        "README.md": "Supported Elixir and OTP pins with a maintained Hex package. Expect no findings.\n",
+        "mix.exs": "defmodule OffingZero.MixProject do\n  use Mix.Project\n\n  def project do\n    [\n      app: :offing_zero,\n      version: \"0.1.0\",\n      elixir: \"~> 1.18\",\n      deps: deps()\n    ]\n  end\n\n  defp deps do\n    [\n      {:jason, \"~> 1.4\"}\n    ]\n  end\nend\n",
+        "mix.lock": "%{\n  \"jason\": {:hex, :jason, \"1.4.4\", \"b922678c8c000696e09b9e8301b1692ac41f32a5237948cce748e10e6e407240\", [:mix], [], \"hexpm\", \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"},\n}\n"
+      }
+    }
+  },
+  {
+    "id": "elixir.toolVersions.zero",
+    "input": {
+      "op": "elixir.parseToolVersions",
+      "text": "elixir 1.18.1\nerlang 27.3\n"
+    }
+  },
+  {
+    "id": "elixir.mixExs.zero",
+    "input": {
+      "op": "elixir.parseMixExs",
+      "text": "defmodule OffingZero.MixProject do\n  use Mix.Project\n\n  def project do\n    [\n      app: :offing_zero,\n      version: \"0.1.0\",\n      elixir: \"~> 1.18\",\n      deps: deps()\n    ]\n  end\n\n  defp deps do\n    [\n      {:jason, \"~> 1.4\"}\n    ]\n  end\nend\n"
+    }
+  },
+  {
+    "id": "elixir.mixLock.zero",
+    "input": {
+      "op": "elixir.parseMixLock",
+      "text": "%{\n  \"jason\": {:hex, :jason, \"1.4.4\", \"b922678c8c000696e09b9e8301b1692ac41f32a5237948cce748e10e6e407240\", [:mix], [], \"hexpm\", \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"},\n}\n"
+    }
+  },
+  {
+    "id": "elixir.version.elixir",
+    "input": {
+      "op": "elixir.parseToolVersions",
+      "fn": "elixirVersion",
+      "text": "1.14.5-otp-25"
+    }
+  },
+  {
+    "id": "elixir.otp.elixir",
+    "input": {
+      "op": "elixir.parseToolVersions",
+      "fn": "otp",
+      "text": "1.14.5-otp-25"
+    }
+  },
+  {
+    "id": "elixir.version.plain",
+    "input": {
+      "op": "elixir.parseToolVersions",
+      "fn": "elixirVersion",
+      "text": "1.14.5"
+    }
+  },
+  {
+    "id": "elixir.otp.plain",
+    "input": {
+      "op": "elixir.parseToolVersions",
+      "fn": "otp",
+      "text": "1.14.5"
+    }
+  },
+  {
+    "id": "elixir.toolVersions.ignore-tools",
+    "input": {
+      "op": "elixir.parseToolVersions",
+      "text": "nodejs 22.11.0\nelixir 1.17.3\n"
+    }
+  },
+  {
+    "id": "elixir.toolVersions.mixed",
+    "input": {
+      "op": "elixir.parseToolVersions",
+      "text": "elixir 1.14.5 system\n"
+    }
+  },
+  {
+    "id": "elixir.toolVersions.erlang-latest",
+    "input": {
+      "op": "elixir.parseToolVersions",
+      "text": "erlang 25.3 latest\n"
+    }
+  },
+  {
+    "id": "elixir.toolVersions.junk",
+    "input": {
+      "op": "elixir.parseToolVersions",
+      "text": "﻿"
+    }
+  },
+  {
+    "id": "elixir.toolVersions.empty",
+    "input": {
+      "op": "elixir.parseToolVersions",
+      "text": ""
+    }
+  },
+  {
+    "id": "elixir.mixExs.case.elixir-constraint",
+    "input": {
+      "op": "elixir.parseMixExs",
+      "text": "defmodule App.MixProject do\n  def project do\n    [\n      elixir: \"~> 1.14\"\n    ]\n  end\nend\n"
+    }
+  },
+  {
+    "id": "elixir.mixExs.case.comment",
+    "input": {
+      "op": "elixir.parseMixExs",
+      "text": "defmodule App.MixProject do\n  elixir: \"1.14.5\" # pinned\nend\n"
+    }
+  },
+  {
+    "id": "elixir.mixExs.case.dep",
+    "input": {
+      "op": "elixir.parseMixExs",
+      "text": "defp deps do\n  [{:example, \"~> 0.1\"}]\nend\n"
+    }
+  },
+  {
+    "id": "elixir.mixExs.case.malformed",
+    "input": {
+      "op": "elixir.parseMixExs",
+      "text": "defp deps do\n  [{:example, \"~> 0.1\nend\n"
+    }
+  },
+  {
+    "id": "elixir.mixExs.edge.brace",
+    "input": {
+      "op": "elixir.parseMixExs",
+      "text": "  {:dep, \"~> 1.0}\"}\n"
+    }
+  },
+  {
+    "id": "elixir.mixExs.edge.bom",
+    "input": {
+      "op": "elixir.parseMixExs",
+      "text": "﻿{:dep, \"~> 1.0\"}\n"
+    }
+  },
+  {
+    "id": "elixir.mixLock.case.entry",
+    "input": {
+      "op": "elixir.parseMixLock",
+      "text": "\"fennec\": {:hex, :fennec, \"0.3.0\", \"abc\", [:mix], [], \"hexpm\"},\n"
+    }
+  },
+  {
+    "id": "elixir.mixLock.case.git",
+    "input": {
+      "op": "elixir.parseMixLock",
+      "text": "\"git_tool\": {:git, \"https://example.com/x.git\", \"abc\", []},\n"
+    }
+  },
+  {
+    "id": "elixir.mixLock.case.malformed",
+    "input": {
+      "op": "elixir.parseMixLock",
+      "text": "\"fennec\": {:hex, :fennec, \"0.3.0\n"
+    }
+  },
+  {
+    "id": "elixir.mixLock.edge.brace",
+    "input": {
+      "op": "elixir.parseMixLock",
+      "text": "\"dep\": {:hex, :dep, \"1.0}\""
+    }
+  },
+  {
+    "id": "elixir.mixLock.edge.bom",
+    "input": {
+      "op": "elixir.parseMixLock",
+      "text": "﻿\"dep\": {:hex, :dep, \"1.0.0\", \"abc\", [:mix], [], \"hexpm\"},\n"
+    }
+  },
+  {
+    "id": "elixir.analyze.injected",
+    "input": {
+      "op": "elixir.analyze",
+      "rules": [
+        {
+          "id": "elixir.package.example.range",
+          "ecosystem": "elixir",
+          "purl": "pkg:hex/example",
+          "vers": "vers:semver/<1.0.0",
+          "event": "deprecated",
+          "title": "example old line",
+          "summary": "Old line.",
+          "severity": "high",
+          "sources": [
+            {
+              "title": "Example",
+              "url": "https://example.com/example"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-26",
+            "reviewedAt": "2026-10-26",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        },
+        {
+          "id": "elixir.package.example.all",
+          "ecosystem": "elixir",
+          "purl": "pkg:hex/example",
+          "vers": "vers:semver/*",
+          "event": "deprecated",
+          "title": "example old line",
+          "summary": "Old line.",
+          "severity": "high",
+          "sources": [
+            {
+              "title": "Example",
+              "url": "https://example.com/example"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-26",
+            "reviewedAt": "2026-10-26",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "mix.exs": "defmodule App.MixProject do\n  defp deps do\n    [\n      {:example, \"~> 0.1\"}\n    ]\n  end\nend\n"
+      }
+    }
+  },
+  {
+    "id": "elixir.analyze.bad-percent",
+    "input": {
+      "op": "elixir.analyze",
+      "rules": [
+        {
+          "id": "elixir.package.example.range",
+          "ecosystem": "elixir",
+          "purl": "pkg:hex/a%+1",
+          "vers": "vers:semver/<1.0.0",
+          "event": "deprecated",
+          "title": "example old line",
+          "summary": "Old line.",
+          "severity": "high",
+          "sources": [
+            {
+              "title": "Example",
+              "url": "https://example.com/example"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-26",
+            "reviewedAt": "2026-10-26",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "mix.exs": "defp deps do\n  [{:example, \"~> 0.1\"}]\nend\n"
+      }
+    }
+  },
+  {
+    "id": "game.analyze.malformed",
+    "input": {
+      "op": "game.analyze",
+      "files": {
+        "project.godot": "[application]\nconfig/features=PackedStringArray(\"4.2\"\n"
+      }
+    }
+  },
+  {
+    "id": "game.analyze.positive",
+    "input": {
+      "op": "game.analyze",
+      "files": {
+        "project.godot": "config_version=5\n\n[application]\n\nconfig/name=\"Old\"\nconfig/features=PackedStringArray(\"4.2\", \"Forward Plus\")\n",
+        "unity/ProjectSettings/ProjectVersion.txt": "m_EditorVersion: 2021.3.45f1\nm_EditorVersionWithRevision: 2021.3.45f1 (3409e2af086f)\n"
+      }
+    }
+  },
+  {
+    "id": "game.analyze.zero",
+    "input": {
+      "op": "game.analyze",
+      "files": {
+        "project.godot": "config_version=4\n\n[application]\n\nconfig/name=\"Three\"\n",
+        "unity/ProjectSettings/ProjectVersion.txt": "m_EditorVersion: 2019.4.1f1\n"
+      }
+    }
+  },
+  {
+    "id": "game.parse.godot",
+    "input": {
+      "op": "game.parse",
+      "fn": "godot",
+      "text": "[application]\n\nconfig/features=PackedStringArray(\"4.2\", \"GL Compatibility\")\n"
+    }
+  },
+  {
+    "id": "game.parse.godot3",
+    "input": {
+      "op": "game.parse",
+      "fn": "godot",
+      "text": "[application]\nconfig/version=3\n"
+    }
+  },
+  {
+    "id": "game.parse.unity",
+    "input": {
+      "op": "game.parse",
+      "fn": "unity",
+      "text": "m_EditorVersion: 2021.3.45f1\n"
+    }
+  },
+  {
+    "id": "game.parse.unity-beta",
+    "input": {
+      "op": "game.parse",
+      "fn": "unity",
+      "text": "m_EditorVersion: 2022.3.0b1\nm_EditorVersionWithRevision: x\n"
+    }
+  },
+  {
+    "id": "more.analyze.malformed",
+    "input": {
+      "op": "more.analyze",
+      "files": {
+        "bad-1.0-1.rockspec": "dependencies = { \"lua == \n",
+        "cpanfile": "requires 'perl', $version;\n"
+      }
+    }
+  },
+  {
+    "id": "more.analyze.positive",
+    "input": {
+      "op": "more.analyze",
+      "files": {
+        "Manifest.toml": "julia_version = \"1.6.7\"\n",
+        "Project.toml": "[compat]\njulia = \"~1.6\"\n",
+        "cpanfile": "requires 'perl', '< 5.030';\nrequires 'Moose', '2.0';\n",
+        "old-1.0-1.rockspec": "package = \"old\"\ndependencies = {\n  \"lua >= 5.1, < 5.4\",\n  \"lua-cjson >= 2.1\",\n}\n",
+        "old.cabal": "name: old\ntested-with: GHC == 9.2.8,\n             GHC == 9.4.7\n",
+        "stack.yaml": "resolver: lts-18.28\ncompiler: ghc-9.2.8\n"
+      }
+    }
+  },
+  {
+    "id": "more.analyze.zero",
+    "input": {
+      "op": "more.analyze",
+      "files": {
+        "Manifest.toml": "julia_version = \"1.11.2\"\n",
+        "Project.toml": "[compat]\njulia = \"1.6\"\n",
+        "cpanfile": "requires 'perl', '5.008001';\n",
+        "new-1.0-1.rockspec": "dependencies = {\n  \"lua >= 5.1\",\n  -- \"lua == 5.1\",\n}\n",
+        "new.cabal": "name: new\ntested-with: GHC == 9.4.7 || == 9.12.2\nbuild-depends: base >= 4\n",
+        "stack.yaml": "resolver: lts-22.0\n"
+      }
+    }
+  },
+  {
+    "id": "more.rockspec.0",
+    "input": {
+      "op": "more.parse",
+      "fn": "rockspec",
+      "text": "dependencies = {\n  \"lua >= 5.1, < 5.4\",\n  \"lua-cjson >= 2.1\"\n}\n"
+    }
+  },
+  {
+    "id": "more.rockspec.1",
+    "input": {
+      "op": "more.parse",
+      "fn": "rockspec",
+      "text": "dependencies = { \"lua ~> 5.3\" } -- lua >= 5.4\n"
+    }
+  },
+  {
+    "id": "more.cpanfile.2",
+    "input": {
+      "op": "more.parse",
+      "fn": "cpanfile",
+      "text": "requires 'perl', '5.008001';\n"
+    }
+  },
+  {
+    "id": "more.cpanfile.3",
+    "input": {
+      "op": "more.parse",
+      "fn": "cpanfile",
+      "text": "requires perl => \">= v5.26.0, < 5.034\";\n"
+    }
+  },
+  {
+    "id": "more.cpanfile.4",
+    "input": {
+      "op": "more.parse",
+      "fn": "cpanfile",
+      "text": "requires \"perl\" => \">= v5.26.0, < 5.034\";\n"
+    }
+  },
+  {
+    "id": "more.stack.5",
+    "input": {
+      "op": "more.parse",
+      "fn": "stack",
+      "text": "snapshot: ghc-9.4.7\n"
+    }
+  },
+  {
+    "id": "more.cabal.6",
+    "input": {
+      "op": "more.parse",
+      "fn": "cabal",
+      "text": "tested-with: GHC == { 9.2.8, 9.4.7 }\n  -- a comment\n  , GHC >= 9.4 && < 9.6\nname: x"
+    }
+  },
+  {
+    "id": "more.cabal.7",
+    "input": {
+      "op": "more.parse",
+      "fn": "cabal",
+      "text": "name: x"
+    }
+  },
+  {
+    "id": "more.juliaProject.8",
+    "input": {
+      "op": "more.parse",
+      "fn": "juliaProject",
+      "text": "[compat]\njulia = \"~1.6.2, ~1, =1.6.7, ^1.6\""
+    }
+  },
+  {
+    "id": "more.juliaProject.9",
+    "input": {
+      "op": "more.parse",
+      "fn": "juliaProject",
+      "text": "[compat]\njulia = \"1.6 - 1.7\""
+    }
+  },
+  {
+    "id": "more.juliaProject.10",
+    "input": {
+      "op": "more.parse",
+      "fn": "juliaProject",
+      "text": "[deps]\njulia = \"1\""
+    }
+  },
+  {
+    "id": "more.juliaManifest.11",
+    "input": {
+      "op": "more.parse",
+      "fn": "juliaManifest",
+      "text": "manifest_format = \"2.0\"\n"
+    }
+  },
+  {
+    "id": "more.cpanfile.12",
+    "input": {
+      "op": "more.parse",
+      "fn": "cpanfile",
+      "text": "﻿requires 'perl', '5.008001';\n"
+    }
+  },
+  {
+    "id": "more.cabal.13",
+    "input": {
+      "op": "more.parse",
+      "fn": "cabal",
+      "text": "﻿tested-with: GHC == 9.4.7\n"
+    }
+  },
+  {
+    "id": "more.juliaManifest.14",
+    "input": {
+      "op": "more.parse",
+      "fn": "juliaManifest",
+      "text": "julia_version = \"1.6.7\"\n"
+    }
+  },
+  {
+    "id": "swift.analyze.malformed",
+    "input": {
+      "op": "swift.analyze",
+      "files": {
+        ".swift-version": "five-point-nine\n",
+        ".xcode-version": "",
+        "Package.resolved": "{\n  \"pins\" : [\n    {\n      \"identity\" : \"swift-log\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/apple/swift-log.git\",\n      \"state\" : {\n        \"revision\" : \"9cb486020c1ee2a7d1e1d5f3d6a8c4b7e0f2a913\",\n        \"version\" : \"1.5.3\"\n",
+        "Package.swift": "// swift-tools-version:5.9\nimport PackageDescription\n\nlet package = Package(\n    name: \"Malformed\",\n    dependencies: [\n        .package(url: \"https://github.com/apple/swift-log.git\", from: \"1.5.\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.negative",
+    "input": {
+      "op": "swift.analyze",
+      "files": {
+        ".swift-version": "latest\n",
+        ".xcode-version": "# 15.4 was the default before the migration\nstable\n",
+        "Package.resolved": "{\n  \"pins\" : [\n    {\n      \"identity\" : \"library\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/example/library\",\n      \"state\" : {\n        \"branch\" : \"main\",\n        \"revision\" : \"4b9a1c0f2e7d3a58c61b9e0d2f4a7c8e1b3d5f60\"\n      }\n    },\n    {\n      \"identity\" : \"swift-nio-2.0\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/example/swift-nio-2.0\",\n      \"state\" : {\n        \"revision\" : \"7d2e91a4c0b8f3e65a1d9c27b40f8e6a3c5d1b09\"\n      }\n    },\n    {\n      \"identity\" : \"localkit\",\n      \"kind\" : \"fileSystem\",\n      \"location\" : \"../LocalKit\",\n      \"state\" : {}\n    }\n  ],\n  \"version\" : 2\n}\n",
+        "Package.swift": "// Notes: this manifest once said swift-tools-version:4.0 (see git history).\nimport PackageDescription\n\n// .package(url: \"https://github.com/example/old\", from: \"0.9.0\"),\nlet major = Int(ProcessInfo.processInfo.environment[\"MAJOR\"] ?? \"2\") ?? 2\nlet libraryVersion = ProcessInfo.processInfo.environment[\"LIBRARY_VERSION\"] ?? \"1.0.0\"\nlet banner = \"Built with swift-tools-version:5.9\"\n\nlet package = Package(\n    name: \"Negative\",\n    platforms: [.iOS(.v12)],\n    products: [\n        .library(name: \"Negative\", targets: [\"Negative\"]),\n    ],\n    dependencies: [\n        .package(path: \"../LocalKit\"),\n        .package(url: \"https://github.com/example/library\", from: Version(libraryVersion)!),\n        .package(url: \"https://github.com/example/other\", from: \"\\(major).0.0\"),\n    ],\n    targets: [\n        .target(name: \"Negative\", dependencies: [\"LocalKit\"]),\n    ]\n)\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.positive",
+    "input": {
+      "op": "swift.analyze",
+      "files": {
+        ".swift-version": "5.9\n",
+        ".xcode-version": "15.4\n",
+        "Package.resolved": "{\n  \"pins\" : [\n    {\n      \"identity\" : \"swift-argument-parser\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/apple/swift-argument-parser\",\n      \"state\" : {\n        \"revision\" : \"e0fb6c4d4e02d3bc2fc3b0ec5a2b4f6b0a6e6e2b\",\n        \"version\" : \"1.2.3\"\n      }\n    },\n    {\n      \"identity\" : \"swift-log\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/apple/swift-log.git\",\n      \"state\" : {\n        \"revision\" : \"9cb486020c1ee2a7d1e1d5f3d6a8c4b7e0f2a913\",\n        \"version\" : \"1.5.3\"\n      }\n    }\n  ],\n  \"version\" : 2\n}\n",
+        "Package.swift": "// swift-tools-version:5.9\nimport PackageDescription\n\nlet package = Package(\n    name: \"Positive\",\n    platforms: [.macOS(.v13)],\n    products: [\n        .executable(name: \"positive\", targets: [\"Positive\"]),\n    ],\n    dependencies: [\n        .package(url: \"https://github.com/apple/swift-argument-parser\", from: \"1.2.0\"),\n        .package(url: \"https://github.com/apple/swift-log.git\", exact: \"1.5.3\"),\n    ],\n    targets: [\n        .executableTarget(\n            name: \"Positive\",\n            dependencies: [\n                .product(name: \"ArgumentParser\", package: \"swift-argument-parser\"),\n                .product(name: \"Logging\", package: \"swift-log\"),\n            ]\n        ),\n    ]\n)\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.zero",
+    "input": {
+      "op": "swift.analyze",
+      "files": {
+        ".swift-version": "6.0\n",
+        ".xcode-version": "26.0\n",
+        "Package.resolved": "{\n  \"pins\" : [\n    {\n      \"identity\" : \"swift-argument-parser\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/apple/swift-argument-parser\",\n      \"state\" : {\n        \"revision\" : \"5a1f0c8e3d7b9246f0e1a2b3c4d5e6f708192a3b\",\n        \"version\" : \"1.3.0\"\n      }\n    }\n  ],\n  \"version\" : 2\n}\n",
+        "Package.swift": "// swift-tools-version:6.0\nimport PackageDescription\n\nlet package = Package(\n    name: \"Zero\",\n    platforms: [.macOS(.v14)],\n    dependencies: [\n        .package(url: \"https://github.com/apple/swift-argument-parser\", from: \"1.3.0\"),\n    ],\n    targets: [\n        .executableTarget(\n            name: \"Zero\",\n            dependencies: [\n                .product(name: \"ArgumentParser\", package: \"swift-argument-parser\"),\n            ]\n        ),\n    ]\n)\n"
+      }
+    }
+  },
+  {
+    "id": "swift.packageSwift.malformed",
+    "input": {
+      "op": "swift.parse",
+      "fn": "packageSwift",
+      "text": "// swift-tools-version:5.9\nimport PackageDescription\n\nlet package = Package(\n    name: \"Malformed\",\n    dependencies: [\n        .package(url: \"https://github.com/apple/swift-log.git\", from: \"1.5.\n"
+    }
+  },
+  {
+    "id": "swift.packageResolved.malformed",
+    "input": {
+      "op": "swift.parse",
+      "fn": "packageResolved",
+      "text": "{\n  \"pins\" : [\n    {\n      \"identity\" : \"swift-log\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/apple/swift-log.git\",\n      \"state\" : {\n        \"revision\" : \"9cb486020c1ee2a7d1e1d5f3d6a8c4b7e0f2a913\",\n        \"version\" : \"1.5.3\"\n"
+    }
+  },
+  {
+    "id": "swift.swiftVersion.malformed",
+    "input": {
+      "op": "swift.parse",
+      "fn": "swiftVersion",
+      "text": "five-point-nine\n"
+    }
+  },
+  {
+    "id": "swift.xcodeVersion.malformed",
+    "input": {
+      "op": "swift.parse",
+      "fn": "xcodeVersion",
+      "text": ""
+    }
+  },
+  {
+    "id": "swift.packageSwift.negative",
+    "input": {
+      "op": "swift.parse",
+      "fn": "packageSwift",
+      "text": "// Notes: this manifest once said swift-tools-version:4.0 (see git history).\nimport PackageDescription\n\n// .package(url: \"https://github.com/example/old\", from: \"0.9.0\"),\nlet major = Int(ProcessInfo.processInfo.environment[\"MAJOR\"] ?? \"2\") ?? 2\nlet libraryVersion = ProcessInfo.processInfo.environment[\"LIBRARY_VERSION\"] ?? \"1.0.0\"\nlet banner = \"Built with swift-tools-version:5.9\"\n\nlet package = Package(\n    name: \"Negative\",\n    platforms: [.iOS(.v12)],\n    products: [\n        .library(name: \"Negative\", targets: [\"Negative\"]),\n    ],\n    dependencies: [\n        .package(path: \"../LocalKit\"),\n        .package(url: \"https://github.com/example/library\", from: Version(libraryVersion)!),\n        .package(url: \"https://github.com/example/other\", from: \"\\(major).0.0\"),\n    ],\n    targets: [\n        .target(name: \"Negative\", dependencies: [\"LocalKit\"]),\n    ]\n)\n"
+    }
+  },
+  {
+    "id": "swift.packageResolved.negative",
+    "input": {
+      "op": "swift.parse",
+      "fn": "packageResolved",
+      "text": "{\n  \"pins\" : [\n    {\n      \"identity\" : \"library\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/example/library\",\n      \"state\" : {\n        \"branch\" : \"main\",\n        \"revision\" : \"4b9a1c0f2e7d3a58c61b9e0d2f4a7c8e1b3d5f60\"\n      }\n    },\n    {\n      \"identity\" : \"swift-nio-2.0\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/example/swift-nio-2.0\",\n      \"state\" : {\n        \"revision\" : \"7d2e91a4c0b8f3e65a1d9c27b40f8e6a3c5d1b09\"\n      }\n    },\n    {\n      \"identity\" : \"localkit\",\n      \"kind\" : \"fileSystem\",\n      \"location\" : \"../LocalKit\",\n      \"state\" : {}\n    }\n  ],\n  \"version\" : 2\n}\n"
+    }
+  },
+  {
+    "id": "swift.swiftVersion.negative",
+    "input": {
+      "op": "swift.parse",
+      "fn": "swiftVersion",
+      "text": "latest\n"
+    }
+  },
+  {
+    "id": "swift.xcodeVersion.negative",
+    "input": {
+      "op": "swift.parse",
+      "fn": "xcodeVersion",
+      "text": "# 15.4 was the default before the migration\nstable\n"
+    }
+  },
+  {
+    "id": "swift.packageSwift.positive",
+    "input": {
+      "op": "swift.parse",
+      "fn": "packageSwift",
+      "text": "// swift-tools-version:5.9\nimport PackageDescription\n\nlet package = Package(\n    name: \"Positive\",\n    platforms: [.macOS(.v13)],\n    products: [\n        .executable(name: \"positive\", targets: [\"Positive\"]),\n    ],\n    dependencies: [\n        .package(url: \"https://github.com/apple/swift-argument-parser\", from: \"1.2.0\"),\n        .package(url: \"https://github.com/apple/swift-log.git\", exact: \"1.5.3\"),\n    ],\n    targets: [\n        .executableTarget(\n            name: \"Positive\",\n            dependencies: [\n                .product(name: \"ArgumentParser\", package: \"swift-argument-parser\"),\n                .product(name: \"Logging\", package: \"swift-log\"),\n            ]\n        ),\n    ]\n)\n"
+    }
+  },
+  {
+    "id": "swift.packageResolved.positive",
+    "input": {
+      "op": "swift.parse",
+      "fn": "packageResolved",
+      "text": "{\n  \"pins\" : [\n    {\n      \"identity\" : \"swift-argument-parser\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/apple/swift-argument-parser\",\n      \"state\" : {\n        \"revision\" : \"e0fb6c4d4e02d3bc2fc3b0ec5a2b4f6b0a6e6e2b\",\n        \"version\" : \"1.2.3\"\n      }\n    },\n    {\n      \"identity\" : \"swift-log\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/apple/swift-log.git\",\n      \"state\" : {\n        \"revision\" : \"9cb486020c1ee2a7d1e1d5f3d6a8c4b7e0f2a913\",\n        \"version\" : \"1.5.3\"\n      }\n    }\n  ],\n  \"version\" : 2\n}\n"
+    }
+  },
+  {
+    "id": "swift.swiftVersion.positive",
+    "input": {
+      "op": "swift.parse",
+      "fn": "swiftVersion",
+      "text": "5.9\n"
+    }
+  },
+  {
+    "id": "swift.xcodeVersion.positive",
+    "input": {
+      "op": "swift.parse",
+      "fn": "xcodeVersion",
+      "text": "15.4\n"
+    }
+  },
+  {
+    "id": "swift.packageSwift.zero",
+    "input": {
+      "op": "swift.parse",
+      "fn": "packageSwift",
+      "text": "// swift-tools-version:6.0\nimport PackageDescription\n\nlet package = Package(\n    name: \"Zero\",\n    platforms: [.macOS(.v14)],\n    dependencies: [\n        .package(url: \"https://github.com/apple/swift-argument-parser\", from: \"1.3.0\"),\n    ],\n    targets: [\n        .executableTarget(\n            name: \"Zero\",\n            dependencies: [\n                .product(name: \"ArgumentParser\", package: \"swift-argument-parser\"),\n            ]\n        ),\n    ]\n)\n"
+    }
+  },
+  {
+    "id": "swift.packageResolved.zero",
+    "input": {
+      "op": "swift.parse",
+      "fn": "packageResolved",
+      "text": "{\n  \"pins\" : [\n    {\n      \"identity\" : \"swift-argument-parser\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/apple/swift-argument-parser\",\n      \"state\" : {\n        \"revision\" : \"5a1f0c8e3d7b9246f0e1a2b3c4d5e6f708192a3b\",\n        \"version\" : \"1.3.0\"\n      }\n    }\n  ],\n  \"version\" : 2\n}\n"
+    }
+  },
+  {
+    "id": "swift.swiftVersion.zero",
+    "input": {
+      "op": "swift.parse",
+      "fn": "swiftVersion",
+      "text": "6.0\n"
+    }
+  },
+  {
+    "id": "swift.xcodeVersion.zero",
+    "input": {
+      "op": "swift.parse",
+      "fn": "xcodeVersion",
+      "text": "26.0\n"
+    }
+  },
+  {
+    "id": "swift.packageSwift.case0",
+    "input": {
+      "op": "swift.parse",
+      "fn": "packageSwift",
+      "text": "/* .package(url: \"https://x/a\", from: \"1.0.0\") */\n"
+    }
+  },
+  {
+    "id": "swift.packageSwift.case1",
+    "input": {
+      "op": "swift.parse",
+      "fn": "packageSwift",
+      "text": "/*\n.package(url: \"https://x/a\", from: \"1.0.0\")\n*/\n.package(url: \"https://x/b\", exact: \"2.0.0\")"
+    }
+  },
+  {
+    "id": "swift.packageSwift.case2",
+    "input": {
+      "op": "swift.parse",
+      "fn": "packageSwift",
+      "text": "[.package(url: \"https://x/a\", from: \"1.0.0\"), .package(url: \"https://x/b\", exact: \"2.0.0\")]\n"
+    }
+  },
+  {
+    "id": "swift.packageSwift.case3",
+    "input": {
+      "op": "swift.parse",
+      "fn": "packageSwift",
+      "text": "import PackageDescription\n// swift-tools-version:5.9\n"
+    }
+  },
+  {
+    "id": "swift.packageSwift.case4",
+    "input": {
+      "op": "swift.parse",
+      "fn": "packageSwift",
+      "text": "﻿// swift-tools-version:5.9\n"
+    }
+  },
+  {
+    "id": "swift.packageSwift.case5",
+    "input": {
+      "op": "swift.parse",
+      "fn": "packageSwift",
+      "text": "let s = \"/*\"; .package(url: \"https://x/a\", from: \"1.0.0\")\n"
+    }
+  },
+  {
+    "id": "swift.packageSwift.case6",
+    "input": {
+      "op": "swift.parse",
+      "fn": "packageSwift",
+      "text": "let s = \"https://example.com\"; .package(url: \"https://x/a\", from: \"1.0.0\")\n"
+    }
+  },
+  {
+    "id": "swift.packageSwift.case7",
+    "input": {
+      "op": "swift.parse",
+      "fn": "packageSwift",
+      "text": "/* // swift-tools-version:5.9 */\n"
+    }
+  },
+  {
+    "id": "swift.packageSwift.case8",
+    "input": {
+      "op": "swift.parse",
+      "fn": "packageSwift",
+      "text": "// exclude Sources/*\n.package(url: \"https://x/a\", from: \"1.0.0\")"
+    }
+  },
+  {
+    "id": "swift.packageSwift.case9",
+    "input": {
+      "op": "swift.parse",
+      "fn": "packageSwift",
+      "text": "// the \"foo\n/* .package(url: \"https://x/a\", from: \"1.0.0\") */\n.package(url: \"https://x/b\", exact: \"2.0.0\")"
+    }
+  },
+  {
+    "id": "swift.packageSwift.case10",
+    "input": {
+      "op": "swift.parse",
+      "fn": "packageSwift",
+      "text": "let s = \"\"\"\n/* .package(url: \"https://x/a\", from: \"1.0.0\") */\n\"\"\"\n.package(url: \"https://x/b\", from: \"2.0.0\")"
+    }
+  },
+  {
+    "id": "swift.packageSwift.case11",
+    "input": {
+      "op": "swift.parse",
+      "fn": "packageSwift",
+      "text": "/* outer /* inner .package(url: \"https://x/a\", from: \"1.0.0\") */ still */\n.package(url: \"https://x/b\", exact: \"2.0.0\")\n"
+    }
+  },
+  {
+    "id": "swift.packageSwift.case12",
+    "input": {
+      "op": "swift.parse",
+      "fn": "packageSwift",
+      "text": "let x = .package(url: \"https://x\", from: \"1."
+    }
+  },
+  {
+    "id": "swift.strip.0",
+    "input": {
+      "op": "swift.parse",
+      "fn": "stripComments",
+      "text": "/*😀*/"
+    }
+  },
+  {
+    "id": "swift.mask.0",
+    "input": {
+      "op": "swift.parse",
+      "fn": "maskStrings",
+      "text": "/*😀*/"
+    }
+  },
+  {
+    "id": "swift.strip.1",
+    "input": {
+      "op": "swift.parse",
+      "fn": "stripComments",
+      "text": "\"😀\""
+    }
+  },
+  {
+    "id": "swift.mask.1",
+    "input": {
+      "op": "swift.parse",
+      "fn": "maskStrings",
+      "text": "\"😀\""
+    }
+  },
+  {
+    "id": "swift.strip.2",
+    "input": {
+      "op": "swift.parse",
+      "fn": "stripComments",
+      "text": "x /* a */ y"
+    }
+  },
+  {
+    "id": "swift.mask.2",
+    "input": {
+      "op": "swift.parse",
+      "fn": "maskStrings",
+      "text": "x /* a */ y"
+    }
+  },
+  {
+    "id": "swift.strip.3",
+    "input": {
+      "op": "swift.parse",
+      "fn": "stripComments",
+      "text": "a/*\nb*/c"
+    }
+  },
+  {
+    "id": "swift.mask.3",
+    "input": {
+      "op": "swift.parse",
+      "fn": "maskStrings",
+      "text": "a/*\nb*/c"
+    }
+  },
+  {
+    "id": "swift.strip.4",
+    "input": {
+      "op": "swift.parse",
+      "fn": "stripComments",
+      "text": "a /* one /* two */ still */ b"
+    }
+  },
+  {
+    "id": "swift.mask.4",
+    "input": {
+      "op": "swift.parse",
+      "fn": "maskStrings",
+      "text": "a /* one /* two */ still */ b"
+    }
+  },
+  {
+    "id": "swift.strip.5",
+    "input": {
+      "op": "swift.parse",
+      "fn": "stripComments",
+      "text": "a /* open\nb"
+    }
+  },
+  {
+    "id": "swift.mask.5",
+    "input": {
+      "op": "swift.parse",
+      "fn": "maskStrings",
+      "text": "a /* open\nb"
+    }
+  },
+  {
+    "id": "swift.strip.6",
+    "input": {
+      "op": "swift.parse",
+      "fn": "stripComments",
+      "text": "let s = \"a.package\" // .package\nx"
+    }
+  },
+  {
+    "id": "swift.mask.6",
+    "input": {
+      "op": "swift.parse",
+      "fn": "maskStrings",
+      "text": "let s = \"a.package\" // .package\nx"
+    }
+  },
+  {
+    "id": "swift.strip.7",
+    "input": {
+      "op": "swift.parse",
+      "fn": "stripComments",
+      "text": "\"\"\"\n.package\n\"\"\""
+    }
+  },
+  {
+    "id": "swift.mask.7",
+    "input": {
+      "op": "swift.parse",
+      "fn": "maskStrings",
+      "text": "\"\"\"\n.package\n\"\"\""
+    }
+  },
+  {
+    "id": "swift.strip.8",
+    "input": {
+      "op": "swift.parse",
+      "fn": "stripComments",
+      "text": "\"abc\n.package"
+    }
+  },
+  {
+    "id": "swift.mask.8",
+    "input": {
+      "op": "swift.parse",
+      "fn": "maskStrings",
+      "text": "\"abc\n.package"
+    }
+  },
+  {
+    "id": "swift.packageSwift.crlf",
+    "input": {
+      "op": "swift.parse",
+      "fn": "packageSwift",
+      "text": "// swift-tools-version: 5.10\r\n"
+    }
+  },
+  {
+    "id": "swift.packageSwift.tools",
+    "input": {
+      "op": "swift.parse",
+      "fn": "packageSwift",
+      "text": "// swift-tools-version:5.9\n.package(url: \"https://example.com/a\", from: \"1.0.0\")\n"
+    }
+  },
+  {
+    "id": "swift.packageSwift.reject",
+    "input": {
+      "op": "swift.parse",
+      "fn": "packageSwift",
+      "text": "// Notes: once used swift-tools-version:4.0 here\n.package(url: \"https://example.com/a\", branch: \"main\")\n.package(url: \"https://example.com/b\", revision: \"abc\")\n.package(url: \"https://example.com/c\", \"1.0.0\"..<\"2.0.0\")\n.package(url: \"https://example.com/d\", .upToNextMajor(from: \"1.0.0\"))"
+    }
+  },
+  {
+    "id": "swift.xcodeProject.base",
+    "input": {
+      "op": "swift.parse",
+      "fn": "xcodeProject",
+      "text": "// !$*UTF8*$!\n{\n\tobjects = {\n\n/* Begin PBXNativeTarget section */\n\t\tA100000000000000000000A1 /* MyApp */ = {\n\t\t\tisa = PBXNativeTarget;\n\t\t\tbuildConfigurationList = B100000000000000000000B1 /* Build configuration list for PBXNativeTarget \"MyApp\" */;\n\t\t\tproductType = \"com.apple.product-type.application\";\n\t\t};\n\t\tA200000000000000000000A2 /* MyKit */ = {\n\t\t\tisa = PBXNativeTarget;\n\t\t\tbuildConfigurationList = B200000000000000000000B2 /* Build configuration list for PBXNativeTarget \"MyKit\" */;\n\t\t\tproductType = \"com.apple.product-type.framework\";\n\t\t};\n/* End PBXNativeTarget section */\n\n/* Begin XCBuildConfiguration section */\n\t\tC100000000000000000000C1 /* Debug */ = {\n\t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings = {\n\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 12.0;\n\t\t\t\tPRODUCT_NAME = MyApp;\n\t\t\t};\n\t\t\tname = Debug;\n\t\t};\n\t\tC200000000000000000000C2 /* Release */ = {\n\t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings = {\n\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 12.0;\n\t\t\t};\n\t\t\tname = Release;\n\t\t};\n\t\tC300000000000000000000C3 /* Debug */ = {\n\t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings = {\n\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 12.0;\n\t\t\t};\n\t\t\tname = Debug;\n\t\t};\n\t\tC400000000000000000000C4 /* Release */ = {\n\t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings = {\n\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = \"$(inherited)\";\n\t\t\t};\n\t\t\tname = Release;\n\t\t};\n/* End XCBuildConfiguration section */\n\n/* Begin XCConfigurationList section */\n\t\tB100000000000000000000B1 /* Build configuration list for PBXNativeTarget \"MyApp\" */ = {\n\t\t\tisa = XCConfigurationList;\n\t\t\tbuildConfigurations = (\n\t\t\t\tC100000000000000000000C1 /* Debug */,\n\t\t\t\tC200000000000000000000C2 /* Release */,\n\t\t\t);\n\t\t\tdefaultConfigurationIsVisible = 0;\n\t\t};\n\t\tB200000000000000000000B2 /* Build configuration list for PBXNativeTarget \"MyKit\" */ = {\n\t\t\tisa = XCConfigurationList;\n\t\t\tbuildConfigurations = (\n\t\t\t\tC300000000000000000000C3 /* Debug */,\n\t\t\t\tC400000000000000000000C4 /* Release */,\n\t\t\t);\n\t\t};\n/* End XCConfigurationList section */\n\t};\n}\n"
+    }
+  },
+  {
+    "id": "swift.xcodeProject.framework",
+    "input": {
+      "op": "swift.parse",
+      "fn": "xcodeProject",
+      "text": "// !$*UTF8*$!\n{\n\tobjects = {\n\n/* Begin PBXNativeTarget section */\n\t\tA100000000000000000000A1 /* MyApp */ = {\n\t\t\tisa = PBXNativeTarget;\n\t\t\tbuildConfigurationList = B100000000000000000000B1 /* Build configuration list for PBXNativeTarget \"MyApp\" */;\n\t\t\tproductType = \"com.apple.product-type.framework\";\n\t\t};\n\t\tA200000000000000000000A2 /* MyKit */ = {\n\t\t\tisa = PBXNativeTarget;\n\t\t\tbuildConfigurationList = B200000000000000000000B2 /* Build configuration list for PBXNativeTarget \"MyKit\" */;\n\t\t\tproductType = \"com.apple.product-type.framework\";\n\t\t};\n/* End PBXNativeTarget section */\n\n/* Begin XCBuildConfiguration section */\n\t\tC100000000000000000000C1 /* Debug */ = {\n\t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings = {\n\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 12.0;\n\t\t\t\tPRODUCT_NAME = MyApp;\n\t\t\t};\n\t\t\tname = Debug;\n\t\t};\n\t\tC200000000000000000000C2 /* Release */ = {\n\t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings = {\n\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 12.0;\n\t\t\t};\n\t\t\tname = Release;\n\t\t};\n\t\tC300000000000000000000C3 /* Debug */ = {\n\t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings = {\n\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 12.0;\n\t\t\t};\n\t\t\tname = Debug;\n\t\t};\n\t\tC400000000000000000000C4 /* Release */ = {\n\t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings = {\n\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = \"$(inherited)\";\n\t\t\t};\n\t\t\tname = Release;\n\t\t};\n/* End XCBuildConfiguration section */\n\n/* Begin XCConfigurationList section */\n\t\tB100000000000000000000B1 /* Build configuration list for PBXNativeTarget \"MyApp\" */ = {\n\t\t\tisa = XCConfigurationList;\n\t\t\tbuildConfigurations = (\n\t\t\t\tC100000000000000000000C1 /* Debug */,\n\t\t\t\tC200000000000000000000C2 /* Release */,\n\t\t\t);\n\t\t\tdefaultConfigurationIsVisible = 0;\n\t\t};\n\t\tB200000000000000000000B2 /* Build configuration list for PBXNativeTarget \"MyKit\" */ = {\n\t\t\tisa = XCConfigurationList;\n\t\t\tbuildConfigurations = (\n\t\t\t\tC300000000000000000000C3 /* Debug */,\n\t\t\t\tC400000000000000000000C4 /* Release */,\n\t\t\t);\n\t\t};\n/* End XCConfigurationList section */\n\t};\n}\n"
+    }
+  },
+  {
+    "id": "swift.xcodeProject.variable",
+    "input": {
+      "op": "swift.parse",
+      "fn": "xcodeProject",
+      "text": "// !$*UTF8*$!\n{\n\tobjects = {\n\n/* Begin PBXNativeTarget section */\n\t\tA100000000000000000000A1 /* MyApp */ = {\n\t\t\tisa = PBXNativeTarget;\n\t\t\tbuildConfigurationList = B100000000000000000000B1 /* Build configuration list for PBXNativeTarget \"MyApp\" */;\n\t\t\tproductType = \"com.apple.product-type.application\";\n\t\t};\n\t\tA200000000000000000000A2 /* MyKit */ = {\n\t\t\tisa = PBXNativeTarget;\n\t\t\tbuildConfigurationList = B200000000000000000000B2 /* Build configuration list for PBXNativeTarget \"MyKit\" */;\n\t\t\tproductType = \"com.apple.product-type.framework\";\n\t\t};\n/* End PBXNativeTarget section */\n\n/* Begin XCBuildConfiguration section */\n\t\tC100000000000000000000C1 /* Debug */ = {\n\t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings = {\n\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = $(IOS_DEPLOYMENT_TARGET);\n\t\t\t\tPRODUCT_NAME = MyApp;\n\t\t\t};\n\t\t\tname = Debug;\n\t\t};\n\t\tC200000000000000000000C2 /* Release */ = {\n\t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings = {\n\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = $(IOS_DEPLOYMENT_TARGET);\n\t\t\t};\n\t\t\tname = Release;\n\t\t};\n\t\tC300000000000000000000C3 /* Debug */ = {\n\t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings = {\n\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 12.0;\n\t\t\t};\n\t\t\tname = Debug;\n\t\t};\n\t\tC400000000000000000000C4 /* Release */ = {\n\t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings = {\n\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = \"$(inherited)\";\n\t\t\t};\n\t\t\tname = Release;\n\t\t};\n/* End XCBuildConfiguration section */\n\n/* Begin XCConfigurationList section */\n\t\tB100000000000000000000B1 /* Build configuration list for PBXNativeTarget \"MyApp\" */ = {\n\t\t\tisa = XCConfigurationList;\n\t\t\tbuildConfigurations = (\n\t\t\t\tC100000000000000000000C1 /* Debug */,\n\t\t\t\tC200000000000000000000C2 /* Release */,\n\t\t\t);\n\t\t\tdefaultConfigurationIsVisible = 0;\n\t\t};\n\t\tB200000000000000000000B2 /* Build configuration list for PBXNativeTarget \"MyKit\" */ = {\n\t\t\tisa = XCConfigurationList;\n\t\t\tbuildConfigurations = (\n\t\t\t\tC300000000000000000000C3 /* Debug */,\n\t\t\t\tC400000000000000000000C4 /* Release */,\n\t\t\t);\n\t\t};\n/* End XCConfigurationList section */\n\t};\n}\n"
+    }
+  },
+  {
+    "id": "swift.xcodeProject.truncated",
+    "input": {
+      "op": "swift.parse",
+      "fn": "xcodeProject",
+      "text": "// !$*UTF8*$!\n{\n\tobjects = {\n\n/* Begin PBXNativeTarget section */\n\t\tA100000000000000000000A1 /* MyApp */ = {\n\t\t\tisa = PBXNativeTarget;\n\t\t\tbuildConfigurationList = B100000000000000000000B1 /* Build configuration list for PBXNativeTarget \"MyApp\" */;\n\t\t\tproductType = \"com.apple.product-type.application\";\n\t\t};\n\t\tA200000000000000000000A2 /* MyKit */ = {\n\t\t\tisa = PBXNativeTarget;\n\t\t\tbuildConfigurationList = B200000000000000000000B2 /* Build configuration list for PBXNativeTarget \"MyKit\" */;\n\t\t\tproductType = \"com.apple.product-type.framework\";\n\t\t};\n/* End PBXNativeTarget section */\n\n/* Begin XCBuildConfiguration section */\n\t\tC100000000000000000000C1 /* Debug */ = {\n\t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings = {\n\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 12.0;\n\t\t\t\tPRODUCT_NAME = MyApp;\n\t\t\t};\n\t\t\tname = Debug;\n\t\t};\n\t\tC200000000000000000000C2 /* Release */ = {\n\t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings = {\n\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 12.0;\n\t\t\t};\n"
+    }
+  },
+  {
+    "id": "swift.xcodeProject.duplicate",
+    "input": {
+      "op": "swift.parse",
+      "fn": "xcodeProject",
+      "text": "// !$*UTF8*$!\n{\n\tobjects = {\n\n/* Begin PBXNativeTarget section */\n\t\tA100000000000000000000A1 /* MyApp */ = {\n\t\t\tisa = PBXNativeTarget;\n\t\t\tbuildConfigurationList = B100000000000000000000B1 /* Build configuration list for PBXNativeTarget \"MyApp\" */;\n\t\t\tproductType = \"com.apple.product-type.application\";\n\t\t};\n\t\tA200000000000000000000A2 /* MyKit */ = {\n\t\t\tisa = PBXNativeTarget;\n\t\t\tbuildConfigurationList = B200000000000000000000B2 /* Build configuration list for PBXNativeTarget \"MyKit\" */;\n\t\t\tproductType = \"com.apple.product-type.framework\";\n\t\t};\n/* End PBXNativeTarget section */\n\n/* Begin XCBuildConfiguration section */\n\t\tC100000000000000000000C1 /* Debug */ = {\n\t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings = {\n\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 12.0;\n\t\t\t\tPRODUCT_NAME = MyApp;\n\t\t\t};\n\t\t\tname = Debug;\n\t\t};\n\t\tC100000000000000000000C1 /* Debug */ = {\n\t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings = {\n\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 12.0;\n\t\t\t};\n\t\t\tname = Release;\n\t\t};\n\t\tC300000000000000000000C3 /* Debug */ = {\n\t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings = {\n\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 12.0;\n\t\t\t};\n\t\t\tname = Debug;\n\t\t};\n\t\tC400000000000000000000C4 /* Release */ = {\n\t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings = {\n\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = \"$(inherited)\";\n\t\t\t};\n\t\t\tname = Release;\n\t\t};\n/* End XCBuildConfiguration section */\n\n/* Begin XCConfigurationList section */\n\t\tB100000000000000000000B1 /* Build configuration list for PBXNativeTarget \"MyApp\" */ = {\n\t\t\tisa = XCConfigurationList;\n\t\t\tbuildConfigurations = (\n\t\t\t\tC100000000000000000000C1 /* Debug */,\n\t\t\t\tC200000000000000000000C2 /* Release */,\n\t\t\t);\n\t\t\tdefaultConfigurationIsVisible = 0;\n\t\t};\n\t\tB200000000000000000000B2 /* Build configuration list for PBXNativeTarget \"MyKit\" */ = {\n\t\t\tisa = XCConfigurationList;\n\t\t\tbuildConfigurations = (\n\t\t\t\tC300000000000000000000C3 /* Debug */,\n\t\t\t\tC400000000000000000000C4 /* Release */,\n\t\t\t);\n\t\t};\n/* End XCConfigurationList section */\n\t};\n}\n"
+    }
+  },
+  {
+    "id": "swift.analyze.injected-exact",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.example-library.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/example.com/acme/example-library",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "example-library 1.x is deprecated",
+          "summary": "The maintainer archived the package.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.swift": "import PackageDescription\n\nlet package = Package(\n    name: \"Fixture\",\n    dependencies: [\n        .package(url: \"https://%65xample.com/acme/Example-Library.git\", exact: \"1.4.0\"),\n    ]\n)\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.url-idn",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.demo.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/xn--bcher-kva.example/acme/demo",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "demo is deprecated",
+          "summary": "The maintainer archived demo.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.swift": "import PackageDescription\n\nlet package = Package(\n    name: \"Fixture\",\n    dependencies: [\n        .package(url: \"https://bücher.example/acme/demo.git\", exact: \"1.4.0\"),\n    ]\n)\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.url-ipv4-short",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.demo.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/127.0.0.1/acme/demo",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "demo is deprecated",
+          "summary": "The maintainer archived demo.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.swift": "import PackageDescription\n\nlet package = Package(\n    name: \"Fixture\",\n    dependencies: [\n        .package(url: \"https://127.1/acme/demo.git\", exact: \"1.4.0\"),\n    ]\n)\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.url-ipv6-expanded",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.demo.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/[::1]/acme/demo",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "demo is deprecated",
+          "summary": "The maintainer archived demo.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.swift": "import PackageDescription\n\nlet package = Package(\n    name: \"Fixture\",\n    dependencies: [\n        .package(url: \"https://[0:0:0:0:0:0:0:1]/acme/demo.git\", exact: \"1.4.0\"),\n    ]\n)\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.url-ipv6-invalid",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.demo.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/[invalid]/acme/demo",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "demo is deprecated",
+          "summary": "The maintainer archived demo.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.swift": "import PackageDescription\n\nlet package = Package(\n    name: \"Fixture\",\n    dependencies: [\n        .package(url: \"https://[invalid]/acme/demo.git\", exact: \"1.4.0\"),\n    ]\n)\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.url-resolved-percent",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.example-library.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/example.com/acme/example-library",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "example-library 1.x is deprecated",
+          "summary": "The maintainer archived the package.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.resolved": "{\n  \"pins\" : [\n    {\n      \"identity\" : \"example-library\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://%65xample.com/acme/Example-Library.git\",\n      \"state\" : {\n        \"revision\" : \"0000000000000000000000000000000000000000\",\n        \"version\" : \"1.4.0\"\n      }\n    }\n  ],\n  \"version\" : 2\n}\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.injected-from",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.example-library.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/github.com/acme/example-library",
+          "vers": "vers:semver/*",
+          "event": "deprecated",
+          "title": "example-library 1.x is deprecated",
+          "summary": "The maintainer archived the package.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.swift": "import PackageDescription\n\nlet package = Package(\n    name: \"Fixture\",\n    dependencies: [\n        .package(url: \"https://github.com/acme/example-library\", from: \"1.4.0\"),\n    ]\n)\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.injected-resolved",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.example-library.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/github.com/acme/example-library",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "example-library 1.x is deprecated",
+          "summary": "The maintainer archived the package.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.resolved": "{\n  \"pins\" : [\n    {\n      \"identity\" : \"example-library\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/acme/Example-Library\",\n      \"state\" : {\n        \"revision\" : \"0000000000000000000000000000000000000000\",\n        \"version\" : \"1.4.0\"\n      }\n    }\n  ],\n  \"version\" : 2\n}\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.injected-default-port",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.example-library.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/github.com/acme/example-library",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "example-library 1.x is deprecated",
+          "summary": "The maintainer archived the package.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.swift": "import PackageDescription\nlet package = Package(dependencies: [\n  .package(url: \"https://github.com:443/acme/Example-Library.git\", exact: \"1.4.0\"),\n])"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.injected-dot-segments",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.example-library.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/github.com/acme/example-library",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "example-library 1.x is deprecated",
+          "summary": "The maintainer archived the package.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.swift": "import PackageDescription\nlet package = Package(dependencies: [\n  .package(url: \"https://github.com/acme/./Example-Library.git\", exact: \"1.4.0\"),\n])"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.url-fullwidth",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.example-library.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/example.com/acme/example-library",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "example-library 1.x is deprecated",
+          "summary": "The maintainer archived the package.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.swift": "import PackageDescription\n\nlet package = Package(\n    name: \"Fixture\",\n    dependencies: [\n        .package(url: \"https://ｅxample.com/acme/Example-Library.git\", exact: \"1.4.0\"),\n    ]\n)\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.url-fullwidth-resolved",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.example-library.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/example.com/acme/example-library",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "example-library 1.x is deprecated",
+          "summary": "The maintainer archived the package.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.resolved": "{\n  \"pins\" : [\n    {\n      \"identity\" : \"example-library\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://ｅxample.com/acme/Example-Library.git\",\n      \"state\" : {\n        \"revision\" : \"0000000000000000000000000000000000000000\",\n        \"version\" : \"1.4.0\"\n      }\n    }\n  ],\n  \"version\" : 2\n}\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.url-ideographic-dot",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.example-library.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/example.com/acme/example-library",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "example-library 1.x is deprecated",
+          "summary": "The maintainer archived the package.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.swift": "import PackageDescription\n\nlet package = Package(\n    name: \"Fixture\",\n    dependencies: [\n        .package(url: \"https://example。com/acme/Example-Library.git\", exact: \"1.4.0\"),\n    ]\n)\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.url-ideographic-dot-resolved",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.example-library.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/example.com/acme/example-library",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "example-library 1.x is deprecated",
+          "summary": "The maintainer archived the package.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.resolved": "{\n  \"pins\" : [\n    {\n      \"identity\" : \"example-library\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://example。com/acme/Example-Library.git\",\n      \"state\" : {\n        \"revision\" : \"0000000000000000000000000000000000000000\",\n        \"version\" : \"1.4.0\"\n      }\n    }\n  ],\n  \"version\" : 2\n}\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.url-invalid-punycode",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.example-library.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/xn--a.example/acme/example-library",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "example-library 1.x is deprecated",
+          "summary": "The maintainer archived the package.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.swift": "import PackageDescription\n\nlet package = Package(\n    name: \"Fixture\",\n    dependencies: [\n        .package(url: \"https://xn--a.example/acme/Example-Library.git\", exact: \"1.4.0\"),\n    ]\n)\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.url-invalid-punycode-resolved",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.example-library.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/xn--a.example/acme/example-library",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "example-library 1.x is deprecated",
+          "summary": "The maintainer archived the package.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.resolved": "{\n  \"pins\" : [\n    {\n      \"identity\" : \"example-library\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://xn--a.example/acme/Example-Library.git\",\n      \"state\" : {\n        \"revision\" : \"0000000000000000000000000000000000000000\",\n        \"version\" : \"1.4.0\"\n      }\n    }\n  ],\n  \"version\" : 2\n}\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.url-ipv4-overflow",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.example-library.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/0x10000000000000000/acme/example-library",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "example-library 1.x is deprecated",
+          "summary": "The maintainer archived the package.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.swift": "import PackageDescription\n\nlet package = Package(\n    name: \"Fixture\",\n    dependencies: [\n        .package(url: \"https://0x10000000000000000/acme/Example-Library.git\", exact: \"1.4.0\"),\n    ]\n)\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.url-ipv4-overflow-resolved",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.example-library.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/0x10000000000000000/acme/example-library",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "example-library 1.x is deprecated",
+          "summary": "The maintainer archived the package.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.resolved": "{\n  \"pins\" : [\n    {\n      \"identity\" : \"example-library\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://0x10000000000000000/acme/Example-Library.git\",\n      \"state\" : {\n        \"revision\" : \"0000000000000000000000000000000000000000\",\n        \"version\" : \"1.4.0\"\n      }\n    }\n  ],\n  \"version\" : 2\n}\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.url-percent-xn",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.example-library.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/xn--a.example/acme/example-library",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "example-library 1.x is deprecated",
+          "summary": "The maintainer archived the package.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.swift": "import PackageDescription\n\nlet package = Package(\n    name: \"Fixture\",\n    dependencies: [\n        .package(url: \"https://%78n--a.example/acme/Example-Library.git\", exact: \"1.4.0\"),\n    ]\n)\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.url-percent-xn-resolved",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.example-library.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/xn--a.example/acme/example-library",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "example-library 1.x is deprecated",
+          "summary": "The maintainer archived the package.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.resolved": "{\n  \"pins\" : [\n    {\n      \"identity\" : \"example-library\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://%78n--a.example/acme/Example-Library.git\",\n      \"state\" : {\n        \"revision\" : \"0000000000000000000000000000000000000000\",\n        \"version\" : \"1.4.0\"\n      }\n    }\n  ],\n  \"version\" : 2\n}\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.url-xn-numeric-suffix",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.example-library.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/xn--a.example.127/acme/example-library",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "example-library 1.x is deprecated",
+          "summary": "The maintainer archived the package.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.swift": "import PackageDescription\n\nlet package = Package(\n    name: \"Fixture\",\n    dependencies: [\n        .package(url: \"https://xn--a.example.127/acme/Example-Library.git\", exact: \"1.4.0\"),\n    ]\n)\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.url-xn-numeric-suffix-resolved",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.example-library.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/xn--a.example.127/acme/example-library",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "example-library 1.x is deprecated",
+          "summary": "The maintainer archived the package.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.resolved": "{\n  \"pins\" : [\n    {\n      \"identity\" : \"example-library\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://xn--a.example.127/acme/Example-Library.git\",\n      \"state\" : {\n        \"revision\" : \"0000000000000000000000000000000000000000\",\n        \"version\" : \"1.4.0\"\n      }\n    }\n  ],\n  \"version\" : 2\n}\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.url-caret-path",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.example-library.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/xn--a.example/acme/a%5Eb",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "example-library 1.x is deprecated",
+          "summary": "The maintainer archived the package.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.swift": "import PackageDescription\n\nlet package = Package(\n    name: \"Fixture\",\n    dependencies: [\n        .package(url: \"https://xn--a.example/acme/a^b.git\", exact: \"1.4.0\"),\n    ]\n)\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.url-caret-path-resolved",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.example-library.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/xn--a.example/acme/a%5Eb",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "example-library 1.x is deprecated",
+          "summary": "The maintainer archived the package.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.resolved": "{\n  \"pins\" : [\n    {\n      \"identity\" : \"example-library\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://xn--a.example/acme/a^b.git\",\n      \"state\" : {\n        \"revision\" : \"0000000000000000000000000000000000000000\",\n        \"version\" : \"1.4.0\"\n      }\n    }\n  ],\n  \"version\" : 2\n}\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.url-forbidden-slash",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.example-library.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/xn--a/b.example/acme/example-library",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "example-library 1.x is deprecated",
+          "summary": "The maintainer archived the package.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.swift": "import PackageDescription\n\nlet package = Package(\n    name: \"Fixture\",\n    dependencies: [\n        .package(url: \"https://xn--a%2Fb.example/acme/Example-Library.git\", exact: \"1.4.0\"),\n    ]\n)\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.url-forbidden-slash-resolved",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.example-library.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/xn--a/b.example/acme/example-library",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "example-library 1.x is deprecated",
+          "summary": "The maintainer archived the package.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          }
+        }
+      ],
+      "files": {
+        "Package.resolved": "{\n  \"pins\" : [\n    {\n      \"identity\" : \"example-library\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://xn--a%2Fb.example/acme/Example-Library.git\",\n      \"state\" : {\n        \"revision\" : \"0000000000000000000000000000000000000000\",\n        \"version\" : \"1.4.0\"\n      }\n    }\n  ],\n  \"version\" : 2\n}\n"
+      }
+    }
+  },
+  {
+    "id": "swift.analyze.usage",
+    "input": {
+      "op": "swift.analyze",
+      "rules": [
+        {
+          "id": "swift.package.example-library.deprecated",
+          "ecosystem": "swift",
+          "purl": "pkg:swift/github.com/acme/example-library",
+          "vers": "vers:semver/<2.0.0",
+          "event": "deprecated",
+          "title": "example-library 1.x is deprecated",
+          "summary": "The maintainer archived the package.",
+          "severity": "medium",
+          "replacement": "example-library 2",
+          "sources": [
+            {
+              "title": "Example archive notice",
+              "url": "https://example.com/example-library"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-10-20",
+            "reviewedAt": "2026-10-20",
+            "reviewer": "test",
+            "method": "manual"
+          },
+          "usage": [
+            {
+              "kind": "import",
+              "language": "swift",
+              "module": "ExampleLibrary"
+            },
+            {
+              "kind": "call",
+              "language": "swift",
+              "module": "ExampleLibrary",
+              "targets": [
+                "Client.request"
+              ]
+            }
+          ]
+        }
+      ],
+      "files": {
+        "Package.swift": "// swift-tools-version: 5.9\nimport PackageDescription\nlet package = Package(\n  name: \"Fixture\",\n  dependencies: [\n    .package(url: \"https://github.com/acme/example-library.git\", exact: \"1.4.0\"),\n  ]\n)",
+        "Sources/App.swift": "import ExampleLibrary\ntypealias LegacyClient = ExampleLibrary.Client\nLegacyClient.request()",
+        "Sources/Dynamic.swift": "let type = NSClassFromString(runtimeName)\n"
+      },
+      "injected": {
+        "analyses": {
+          "swift.package.example-library.deprecated:Package.swift:6": [
+            {
+              "kind": "import",
+              "language": "swift",
+              "symbol": "ExampleLibrary",
+              "location": {
+                "path": "Sources/App.swift",
+                "line": 1,
+                "column": 8
+              },
+              "excerpt": "import ExampleLibrary"
+            },
+            {
+              "kind": "call",
+              "language": "swift",
+              "symbol": "ExampleLibrary.Client.request",
+              "location": {
+                "path": "Sources/App.swift",
+                "line": 3,
+                "column": 1
+              },
+              "excerpt": "LegacyClient.request()"
+            }
+          ]
+        },
+        "swiftDynamic": [
+          {
+            "path": "Sources/Dynamic.swift",
+            "line": 1,
+            "column": 12,
+            "reference": "let type = NSClassFromString(runtimeName)",
+            "reason": "the runtime lookup cannot be attributed statically to a Swift package or API"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "swift.packageKey.github",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://github.com/acme/Example-Library.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.percent-host",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://%65xample.com/acme/Example-Library.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.idn",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://bücher.example/acme/demo.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.ipv4-short",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://127.1/acme/demo.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.ipv6-expanded",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://[0:0:0:0:0:0:0:1]/acme/demo.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.ipv6-invalid",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://[invalid]/acme/demo.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.default-port",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://github.com:443/acme/Example-Library.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.http-default-port",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "http://github.com:80/acme/Example-Library"
+    }
+  },
+  {
+    "id": "swift.packageKey.custom-port",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://github.com:8443/acme/Example-Library"
+    }
+  },
+  {
+    "id": "swift.packageKey.dot-segments",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://github.com/x/../acme/./Example-Library.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.encoded-dot-segments",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://github.com/acme/%2e%2e/Example-Library.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.scheme-slashes-1",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https:/github.com/acme/Example-Library"
+    }
+  },
+  {
+    "id": "swift.packageKey.scheme-slashes-2",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https:github.com/acme/Example-Library"
+    }
+  },
+  {
+    "id": "swift.packageKey.space-path",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://github.com/acme/My Lib"
+    }
+  },
+  {
+    "id": "swift.packageKey.double-slash",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://github.com//acme/Example-Library.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.empty-port",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://github.com:/acme/Example-Library"
+    }
+  },
+  {
+    "id": "swift.packageKey.over-port",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://github.com:65536/acme/Example-Library"
+    }
+  },
+  {
+    "id": "swift.packageKey.max-port",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://github.com:65535/acme/Example-Library"
+    }
+  },
+  {
+    "id": "swift.packageKey.nbsp",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://github.com/acme/repo "
+    }
+  },
+  {
+    "id": "swift.packageKey.embedded-newline",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://github.com/acme/re\npo"
+    }
+  },
+  {
+    "id": "swift.packageKey.file",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "file:///tmp/x"
+    }
+  },
+  {
+    "id": "swift.packageKey.relative",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "local/Fixture"
+    }
+  },
+  {
+    "id": "swift.packageKey.ipv4-hex",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://0x7f.1/acme/demo.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.ipv4-integer",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://2130706433/acme/demo.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.ipv4-trailing-dot",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://127.1./acme/demo.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.invalid-ipv4",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://256.1/acme/demo.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.ipv6-mapped",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://[::ffff:127.0.0.1]/acme/demo.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.ipv6-compress",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://[2001:DB8:0:0:0:0:0:1]/acme/demo.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.fullwidth-host",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://ｅxample.com/acme/Example-Library.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.ideographic-dot",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://example。com/acme/Example-Library.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.invalid-punycode",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://xn--a.example/acme/Example-Library.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.ipv4-overflow",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://0x10000000000000000/acme/Example-Library.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.percent-xn",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://%78n--a.example/acme/Example-Library.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.xn-numeric-suffix",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://xn--a.example.127/acme/Example-Library.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.caret-path",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://xn--a.example/acme/a^b.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.forbidden-slash",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://xn--a%2Fb.example/acme/Example-Library.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.forbidden-at",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://xn--a%40b.example/acme/Example-Library.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.forbidden-backslash",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://xn--a%5Cb.example/acme/Example-Library.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.forbidden-space",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://xn--a%20b.example/acme/Example-Library.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.forbidden-percent",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://xn--a%25b.example/acme/Example-Library.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.forbidden-nul",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://xn--a%00b.example/acme/Example-Library.git"
+    }
+  },
+  {
+    "id": "swift.packageKey.forbidden-del",
+    "input": {
+      "op": "swift.packageKey",
+      "url": "https://xn--a%7Fb.example/acme/Example-Library.git"
+    }
+  },
+  {
+    "id": "dartSdk.target.three",
+    "input": {
+      "op": "dartSdk",
+      "fn": "parseTargetVersion",
+      "text": "3"
+    }
+  },
+  {
+    "id": "dartSdk.target.minor",
+    "input": {
+      "op": "dartSdk",
+      "fn": "parseTargetVersion",
+      "text": "3.5"
+    }
+  },
+  {
+    "id": "dartSdk.target.full",
+    "input": {
+      "op": "dartSdk",
+      "fn": "parseTargetVersion",
+      "text": "3.5.2"
+    }
+  },
+  {
+    "id": "dartSdk.target.pre",
+    "input": {
+      "op": "dartSdk",
+      "fn": "parseTargetVersion",
+      "text": "3.5.0-beta.1"
+    }
+  },
+  {
+    "id": "dartSdk.target.invalid",
+    "input": {
+      "op": "dartSdk",
+      "fn": "parseTargetVersion",
+      "text": "latest"
+    }
+  },
+  {
+    "id": "dartSdk.matches.0",
+    "input": {
+      "op": "dartSdk",
+      "fn": "matchesConstraint",
+      "version": "3.5.0",
+      "constraint": "^3.5.0"
+    }
+  },
+  {
+    "id": "dartSdk.matches.1",
+    "input": {
+      "op": "dartSdk",
+      "fn": "matchesConstraint",
+      "version": "3.9.9",
+      "constraint": "^3.5.0"
+    }
+  },
+  {
+    "id": "dartSdk.matches.2",
+    "input": {
+      "op": "dartSdk",
+      "fn": "matchesConstraint",
+      "version": "4.0.0",
+      "constraint": "^3.5.0"
+    }
+  },
+  {
+    "id": "dartSdk.matches.3",
+    "input": {
+      "op": "dartSdk",
+      "fn": "matchesConstraint",
+      "version": "0.3.2",
+      "constraint": "^0.3.2"
+    }
+  },
+  {
+    "id": "dartSdk.matches.4",
+    "input": {
+      "op": "dartSdk",
+      "fn": "matchesConstraint",
+      "version": "0.4.0",
+      "constraint": "^0.3.2"
+    }
+  },
+  {
+    "id": "dartSdk.matches.5",
+    "input": {
+      "op": "dartSdk",
+      "fn": "matchesConstraint",
+      "version": "0.0.3",
+      "constraint": "^0.0.3"
+    }
+  },
+  {
+    "id": "dartSdk.matches.6",
+    "input": {
+      "op": "dartSdk",
+      "fn": "matchesConstraint",
+      "version": "3.5.0",
+      "constraint": ">=3.0.0 <4.0.0"
+    }
+  },
+  {
+    "id": "dartSdk.matches.7",
+    "input": {
+      "op": "dartSdk",
+      "fn": "matchesConstraint",
+      "version": "3.5.0",
+      "constraint": "any"
+    }
+  },
+  {
+    "id": "dartSdk.matches.8",
+    "input": {
+      "op": "dartSdk",
+      "fn": "matchesConstraint",
+      "version": "3.5.0",
+      "constraint": "3.5.0"
+    }
+  },
+  {
+    "id": "dartSdk.matches.9",
+    "input": {
+      "op": "dartSdk",
+      "fn": "matchesConstraint",
+      "version": "3.6.0-beta.1",
+      "constraint": ">=3.0.0 <4.0.0"
+    }
+  },
+  {
+    "id": "dartSdk.matches.10",
+    "input": {
+      "op": "dartSdk",
+      "fn": "matchesConstraint",
+      "version": "3.6.0-alpha",
+      "constraint": "<3.6.0-beta"
+    }
+  },
+  {
+    "id": "dartSdk.matches.11",
+    "input": {
+      "op": "dartSdk",
+      "fn": "matchesConstraint",
+      "version": "3.6.0-1",
+      "constraint": "<3.6.0-alpha"
+    }
+  },
+  {
+    "id": "dartSdk.matches.12",
+    "input": {
+      "op": "dartSdk",
+      "fn": "matchesConstraint",
+      "version": "3.6.0-alpha",
+      "constraint": "<3.6.0-alpha.1"
+    }
+  },
+  {
+    "id": "dartSdk.matches.13",
+    "input": {
+      "op": "dartSdk",
+      "fn": "matchesConstraint",
+      "version": "3.6.0-beta",
+      "constraint": "<3.6.0-beta"
+    }
+  },
+  {
+    "id": "dartSdk.matches.14",
+    "input": {
+      "op": "dartSdk",
+      "fn": "matchesConstraint",
+      "version": "3.6.0-1.2",
+      "constraint": "<3.6.0-1.3"
+    }
+  },
+  {
+    "id": "dartSdk.matches.15",
+    "input": {
+      "op": "dartSdk",
+      "fn": "matchesConstraint",
+      "version": "3.6.0-alpha.1",
+      "constraint": "<3.6.0-alpha.2"
+    }
+  },
+  {
+    "id": "dartSdk.matches.16",
+    "input": {
+      "op": "dartSdk",
+      "fn": "matchesConstraint",
+      "version": "3.6.0+build.2",
+      "constraint": "3.6.0"
+    }
+  },
+  {
+    "id": "dartSdk.matches.17",
+    "input": {
+      "op": "dartSdk",
+      "fn": "matchesConstraint",
+      "version": "not-a-version",
+      "constraint": "any"
+    }
+  },
+  {
+    "id": "dartSdk.matches.18",
+    "input": {
+      "op": "dartSdk",
+      "fn": "matchesConstraint",
+      "version": "3.5.0",
+      "constraint": ">=3.0.0 || <4.0.0"
+    }
+  },
+  {
+    "id": "dartSdk.analyze.ready.dart35",
+    "input": {
+      "op": "dartSdk",
+      "fn": "analyze",
+      "target": {
+        "runtime": "dart",
+        "version": "3.5"
+      },
+      "files": {
+        "pubspec.lock": "# Generated by pub\npackages:\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.2.0\"\nsdks:\n  dart: \">=3.5.0 <4.0.0\"\n  flutter: \">=3.19.0\"\n",
+        "pubspec.yaml": "name: ready\nenvironment:\n  sdk: \">=3.5.0 <4.0.0\"\n  flutter: \">=3.19.0\"\ndependencies:\n  http: ^1.2.0\n"
+      }
+    }
+  },
+  {
+    "id": "dartSdk.analyze.ready.dart40",
+    "input": {
+      "op": "dartSdk",
+      "fn": "analyze",
+      "target": {
+        "runtime": "dart",
+        "version": "4.0"
+      },
+      "files": {
+        "pubspec.lock": "# Generated by pub\npackages:\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.2.0\"\nsdks:\n  dart: \">=3.5.0 <4.0.0\"\n  flutter: \">=3.19.0\"\n",
+        "pubspec.yaml": "name: ready\nenvironment:\n  sdk: \">=3.5.0 <4.0.0\"\n  flutter: \">=3.19.0\"\ndependencies:\n  http: ^1.2.0\n"
+      }
+    }
+  },
+  {
+    "id": "dartSdk.analyze.ready.flutter316",
+    "input": {
+      "op": "dartSdk",
+      "fn": "analyze",
+      "target": {
+        "runtime": "flutter",
+        "version": "3.16"
+      },
+      "files": {
+        "pubspec.lock": "# Generated by pub\npackages:\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.2.0\"\nsdks:\n  dart: \">=3.5.0 <4.0.0\"\n  flutter: \">=3.19.0\"\n",
+        "pubspec.yaml": "name: ready\nenvironment:\n  sdk: \">=3.5.0 <4.0.0\"\n  flutter: \">=3.19.0\"\ndependencies:\n  http: ^1.2.0\n"
+      }
+    }
+  },
+  {
+    "id": "dartSdk.applies.ready",
+    "input": {
+      "op": "dartSdk",
+      "fn": "applies",
+      "files": {
+        "pubspec.lock": "# Generated by pub\npackages:\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.2.0\"\nsdks:\n  dart: \">=3.5.0 <4.0.0\"\n  flutter: \">=3.19.0\"\n",
+        "pubspec.yaml": "name: ready\nenvironment:\n  sdk: \">=3.5.0 <4.0.0\"\n  flutter: \">=3.19.0\"\ndependencies:\n  http: ^1.2.0\n"
+      }
+    }
+  },
+  {
+    "id": "dartSdk.analyze.lock-blocked.dart35",
+    "input": {
+      "op": "dartSdk",
+      "fn": "analyze",
+      "target": {
+        "runtime": "dart",
+        "version": "3.5"
+      },
+      "files": {
+        "pubspec.lock": "# Generated by pub\npackages:\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.2.0\"\nsdks:\n  dart: \">=3.6.0 <4.0.0\"\n",
+        "pubspec.yaml": "name: lock-blocked\nenvironment:\n  sdk: \">=3.5.0 <4.0.0\"\ndependencies:\n  http: ^1.2.0\n"
+      }
+    }
+  },
+  {
+    "id": "dartSdk.analyze.lock-blocked.dart40",
+    "input": {
+      "op": "dartSdk",
+      "fn": "analyze",
+      "target": {
+        "runtime": "dart",
+        "version": "4.0"
+      },
+      "files": {
+        "pubspec.lock": "# Generated by pub\npackages:\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.2.0\"\nsdks:\n  dart: \">=3.6.0 <4.0.0\"\n",
+        "pubspec.yaml": "name: lock-blocked\nenvironment:\n  sdk: \">=3.5.0 <4.0.0\"\ndependencies:\n  http: ^1.2.0\n"
+      }
+    }
+  },
+  {
+    "id": "dartSdk.analyze.lock-blocked.flutter316",
+    "input": {
+      "op": "dartSdk",
+      "fn": "analyze",
+      "target": {
+        "runtime": "flutter",
+        "version": "3.16"
+      },
+      "files": {
+        "pubspec.lock": "# Generated by pub\npackages:\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.2.0\"\nsdks:\n  dart: \">=3.6.0 <4.0.0\"\n",
+        "pubspec.yaml": "name: lock-blocked\nenvironment:\n  sdk: \">=3.5.0 <4.0.0\"\ndependencies:\n  http: ^1.2.0\n"
+      }
+    }
+  },
+  {
+    "id": "dartSdk.applies.lock-blocked",
+    "input": {
+      "op": "dartSdk",
+      "fn": "applies",
+      "files": {
+        "pubspec.lock": "# Generated by pub\npackages:\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.2.0\"\nsdks:\n  dart: \">=3.6.0 <4.0.0\"\n",
+        "pubspec.yaml": "name: lock-blocked\nenvironment:\n  sdk: \">=3.5.0 <4.0.0\"\ndependencies:\n  http: ^1.2.0\n"
+      }
+    }
+  },
+  {
+    "id": "dartSdk.analyze.manifest-blocked.dart35",
+    "input": {
+      "op": "dartSdk",
+      "fn": "analyze",
+      "target": {
+        "runtime": "dart",
+        "version": "3.5"
+      },
+      "files": {
+        "pubspec.lock": "# Generated by pub\npackages:\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.2.0\"\nsdks:\n  dart: \">=3.5.0 <4.0.0\"\n",
+        "pubspec.yaml": "name: manifest-blocked\nenvironment:\n  sdk: \">=3.6.0 <4.0.0\"\ndependencies:\n  http: ^1.2.0\n"
+      }
+    }
+  },
+  {
+    "id": "dartSdk.analyze.manifest-blocked.dart40",
+    "input": {
+      "op": "dartSdk",
+      "fn": "analyze",
+      "target": {
+        "runtime": "dart",
+        "version": "4.0"
+      },
+      "files": {
+        "pubspec.lock": "# Generated by pub\npackages:\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.2.0\"\nsdks:\n  dart: \">=3.5.0 <4.0.0\"\n",
+        "pubspec.yaml": "name: manifest-blocked\nenvironment:\n  sdk: \">=3.6.0 <4.0.0\"\ndependencies:\n  http: ^1.2.0\n"
+      }
+    }
+  },
+  {
+    "id": "dartSdk.analyze.manifest-blocked.flutter316",
+    "input": {
+      "op": "dartSdk",
+      "fn": "analyze",
+      "target": {
+        "runtime": "flutter",
+        "version": "3.16"
+      },
+      "files": {
+        "pubspec.lock": "# Generated by pub\npackages:\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.2.0\"\nsdks:\n  dart: \">=3.5.0 <4.0.0\"\n",
+        "pubspec.yaml": "name: manifest-blocked\nenvironment:\n  sdk: \">=3.6.0 <4.0.0\"\ndependencies:\n  http: ^1.2.0\n"
+      }
+    }
+  },
+  {
+    "id": "dartSdk.applies.manifest-blocked",
+    "input": {
+      "op": "dartSdk",
+      "fn": "applies",
+      "files": {
+        "pubspec.lock": "# Generated by pub\npackages:\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.2.0\"\nsdks:\n  dart: \">=3.5.0 <4.0.0\"\n",
+        "pubspec.yaml": "name: manifest-blocked\nenvironment:\n  sdk: \">=3.6.0 <4.0.0\"\ndependencies:\n  http: ^1.2.0\n"
+      }
+    }
+  },
+  {
+    "id": "dartSdk.analyze.flutter.dart35",
+    "input": {
+      "op": "dartSdk",
+      "fn": "analyze",
+      "target": {
+        "runtime": "dart",
+        "version": "3.5"
+      },
+      "files": {
+        "pubspec.lock": "# Generated by pub\npackages:\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.2.0\"\nsdks:\n  dart: \">=3.5.0 <4.0.0\"\n  flutter: \">=3.19.0\"\n",
+        "pubspec.yaml": "name: flutter\nenvironment:\n  sdk: \">=3.5.0 <4.0.0\"\n  flutter: \">=3.10.0\"\ndependencies:\n  http: ^1.2.0\n"
+      }
+    }
+  },
+  {
+    "id": "dartSdk.analyze.flutter.dart40",
+    "input": {
+      "op": "dartSdk",
+      "fn": "analyze",
+      "target": {
+        "runtime": "dart",
+        "version": "4.0"
+      },
+      "files": {
+        "pubspec.lock": "# Generated by pub\npackages:\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.2.0\"\nsdks:\n  dart: \">=3.5.0 <4.0.0\"\n  flutter: \">=3.19.0\"\n",
+        "pubspec.yaml": "name: flutter\nenvironment:\n  sdk: \">=3.5.0 <4.0.0\"\n  flutter: \">=3.10.0\"\ndependencies:\n  http: ^1.2.0\n"
+      }
+    }
+  },
+  {
+    "id": "dartSdk.analyze.flutter.flutter316",
+    "input": {
+      "op": "dartSdk",
+      "fn": "analyze",
+      "target": {
+        "runtime": "flutter",
+        "version": "3.16"
+      },
+      "files": {
+        "pubspec.lock": "# Generated by pub\npackages:\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.2.0\"\nsdks:\n  dart: \">=3.5.0 <4.0.0\"\n  flutter: \">=3.19.0\"\n",
+        "pubspec.yaml": "name: flutter\nenvironment:\n  sdk: \">=3.5.0 <4.0.0\"\n  flutter: \">=3.10.0\"\ndependencies:\n  http: ^1.2.0\n"
+      }
+    }
+  },
+  {
+    "id": "dartSdk.applies.flutter",
+    "input": {
+      "op": "dartSdk",
+      "fn": "applies",
+      "files": {
+        "pubspec.lock": "# Generated by pub\npackages:\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.2.0\"\nsdks:\n  dart: \">=3.5.0 <4.0.0\"\n  flutter: \">=3.19.0\"\n",
+        "pubspec.yaml": "name: flutter\nenvironment:\n  sdk: \">=3.5.0 <4.0.0\"\n  flutter: \">=3.10.0\"\ndependencies:\n  http: ^1.2.0\n"
+      }
+    }
+  },
+  {
+    "id": "dartSdk.analyze.unknown.dart35",
+    "input": {
+      "op": "dartSdk",
+      "fn": "analyze",
+      "target": {
+        "runtime": "dart",
+        "version": "3.5"
+      },
+      "files": {
+        "pubspec.lock": "# Generated by pub\npackages:\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.2.0\"\n",
+        "pubspec.yaml": "name: unknown\ndependencies:\n  http: ^1.2.0\n"
+      }
+    }
+  },
+  {
+    "id": "dartSdk.analyze.unknown.dart40",
+    "input": {
+      "op": "dartSdk",
+      "fn": "analyze",
+      "target": {
+        "runtime": "dart",
+        "version": "4.0"
+      },
+      "files": {
+        "pubspec.lock": "# Generated by pub\npackages:\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.2.0\"\n",
+        "pubspec.yaml": "name: unknown\ndependencies:\n  http: ^1.2.0\n"
+      }
+    }
+  },
+  {
+    "id": "dartSdk.analyze.unknown.flutter316",
+    "input": {
+      "op": "dartSdk",
+      "fn": "analyze",
+      "target": {
+        "runtime": "flutter",
+        "version": "3.16"
+      },
+      "files": {
+        "pubspec.lock": "# Generated by pub\npackages:\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.2.0\"\n",
+        "pubspec.yaml": "name: unknown\ndependencies:\n  http: ^1.2.0\n"
+      }
+    }
+  },
+  {
+    "id": "dartSdk.applies.unknown",
+    "input": {
+      "op": "dartSdk",
+      "fn": "applies",
+      "files": {
+        "pubspec.lock": "# Generated by pub\npackages:\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.2.0\"\n",
+        "pubspec.yaml": "name: unknown\ndependencies:\n  http: ^1.2.0\n"
+      }
+    }
+  },
+  {
+    "id": "dartSdk.applies.root",
+    "input": {
+      "op": "dartSdk",
+      "fn": "applies",
+      "files": {
+        "flutter/pubspec.lock": "# Generated by pub\npackages:\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.2.0\"\nsdks:\n  dart: \">=3.5.0 <4.0.0\"\n  flutter: \">=3.19.0\"\n",
+        "flutter/pubspec.yaml": "name: flutter\nenvironment:\n  sdk: \">=3.5.0 <4.0.0\"\n  flutter: \">=3.10.0\"\ndependencies:\n  http: ^1.2.0\n",
+        "lock-blocked/pubspec.lock": "# Generated by pub\npackages:\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.2.0\"\nsdks:\n  dart: \">=3.6.0 <4.0.0\"\n",
+        "lock-blocked/pubspec.yaml": "name: lock-blocked\nenvironment:\n  sdk: \">=3.5.0 <4.0.0\"\ndependencies:\n  http: ^1.2.0\n",
+        "manifest-blocked/pubspec.lock": "# Generated by pub\npackages:\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.2.0\"\nsdks:\n  dart: \">=3.5.0 <4.0.0\"\n",
+        "manifest-blocked/pubspec.yaml": "name: manifest-blocked\nenvironment:\n  sdk: \">=3.6.0 <4.0.0\"\ndependencies:\n  http: ^1.2.0\n",
+        "ready/pubspec.lock": "# Generated by pub\npackages:\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.2.0\"\nsdks:\n  dart: \">=3.5.0 <4.0.0\"\n  flutter: \">=3.19.0\"\n",
+        "ready/pubspec.yaml": "name: ready\nenvironment:\n  sdk: \">=3.5.0 <4.0.0\"\n  flutter: \">=3.19.0\"\ndependencies:\n  http: ^1.2.0\n",
+        "unknown/pubspec.lock": "# Generated by pub\npackages:\n  http:\n    dependency: \"direct main\"\n    description:\n      name: http\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.2.0\"\n",
+        "unknown/pubspec.yaml": "name: unknown\ndependencies:\n  http: ^1.2.0\n"
+      }
+    }
+  }
+]
