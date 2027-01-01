@@ -305,6 +305,59 @@ fn cle_scan_timestamp_without_offset_uses_the_local_timezone() {
     }
 }
 
+#[cfg(unix)]
+#[test]
+fn cle_dst_gap_and_seconds_less_utc_timestamp_match_oracle() {
+    const CHILD: &str = "OFFING_CLE_DST_CHILD";
+    if std::env::var(CHILD).as_deref() == Ok("1") {
+        let fixture =
+            Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/cle-ingest/dated-dst");
+        let repo = Tree::new("cle-dst-child", &[]);
+        copy_dir(&fixture, &repo.root.join("node_modules").join("dst-widget"));
+        for scanned_at in ["2027-03-14T02:30", "2027-03-14T07:30Z"] {
+            let findings = ingest_cle(
+                repo.path(),
+                &CleIngestOptions {
+                    scanned_at: scanned_at.to_owned(),
+                },
+            )
+            .unwrap();
+            assert_eq!(findings.len(), 1, "{scanned_at}");
+            let finding = &findings[0];
+            assert_eq!(
+                finding.id, "cle.endOfLife.npm-dst-widget.1:node_modules/dst-widget/cle.json:1",
+                "{scanned_at}"
+            );
+            assert_eq!(finding.severity, Severity::Low, "{scanned_at}");
+            assert_eq!(
+                finding.title, "End of life scheduled (maintainer CLE)",
+                "{scanned_at}"
+            );
+            assert_eq!(
+                finding.summary, "DST CLE event. Scheduled for 2027-03-14.",
+                "{scanned_at}"
+            );
+        }
+        return;
+    }
+    let output = Command::new(std::env::current_exe().unwrap())
+        .args([
+            "--exact",
+            "cle_dst_gap_and_seconds_less_utc_timestamp_match_oracle",
+            "--nocapture",
+        ])
+        .env(CHILD, "1")
+        .env("TZ", "America/New_York")
+        .output()
+        .unwrap();
+    assert!(
+        output.status.success(),
+        "TZ=America/New_York: stdout={} stderr={}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
+}
+
 #[test]
 fn cle_scheduled_reached_and_equal_effective_dates_follow_decision_0010() {
     let scan_at = "2025-06-15T12:00:00.000Z";

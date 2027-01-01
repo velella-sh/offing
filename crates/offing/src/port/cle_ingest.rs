@@ -98,11 +98,48 @@ fn days_in_month(year: i32, month: u32) -> u32 {
 
 fn local_timestamp(value: chrono::NaiveDateTime) -> Option<i64> {
     use chrono::{Local, LocalResult, TimeZone};
-    match Local.from_local_datetime(&value) {
-        LocalResult::Single(value) => Some(value.timestamp_millis()),
-        LocalResult::Ambiguous(earliest, _) => Some(earliest.timestamp_millis()),
-        LocalResult::None => None,
-    }
+    let offset = match Local.from_local_datetime(&value) {
+        LocalResult::Single(value) => return Some(value.timestamp_millis()),
+        LocalResult::Ambiguous(earliest, _) => return Some(earliest.timestamp_millis()),
+        LocalResult::None => {
+            // Date.parse resolves a skipped spring-forward local time with the offset before the transition.
+            let previous = value.checked_sub_signed(chrono::TimeDelta::hours(24))?;
+            match Local.from_local_datetime(&previous) {
+                LocalResult::Single(previous) | LocalResult::Ambiguous(previous, _) => {
+                    *previous.offset()
+                }
+                LocalResult::None => Local.offset_from_utc_datetime(&previous),
+            }
+        }
+    };
+    Some(
+        value
+            .checked_sub_offset(offset)?
+            .and_utc()
+            .timestamp_millis(),
+    )
+}
+
+fn parse_offset_timestamp(normalized: &str) -> Option<i64> {
+    let with_offset = if let Some(prefix) = normalized
+        .strip_suffix('Z')
+        .or_else(|| normalized.strip_suffix('z'))
+    {
+        format!("{prefix}+00:00")
+    } else {
+        normalized.to_owned()
+    };
+    const FORMATS: [&str; 4] = [
+        "%Y-%m-%dT%H:%M:%S%.f%z",
+        "%Y-%m-%dT%H:%M:%S%.f%:z",
+        "%Y-%m-%dT%H:%M%z",
+        "%Y-%m-%dT%H:%M%:z",
+    ];
+    FORMATS.iter().find_map(|format| {
+        chrono::DateTime::parse_from_str(&with_offset, format)
+            .ok()
+            .map(|value| value.timestamp_millis())
+    })
 }
 
 fn parse_js_date(text: &str) -> Option<i64> {
@@ -123,8 +160,8 @@ fn parse_js_date(text: &str) -> Option<i64> {
     {
         return Some(value.timestamp_millis());
     }
-    if let Ok(value) = chrono::DateTime::parse_from_str(&normalized, "%Y-%m-%dT%H:%M:%S%.f%z") {
-        return Some(value.timestamp_millis());
+    if let Some(timestamp) = parse_offset_timestamp(&normalized) {
+        return Some(timestamp);
     }
     if let Ok(value) = chrono::NaiveDateTime::parse_from_str(&normalized, "%Y-%m-%dT%H:%M:%S%.f") {
         return local_timestamp(value);
