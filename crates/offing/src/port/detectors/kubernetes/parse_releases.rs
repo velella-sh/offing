@@ -1,116 +1,213 @@
-//! Scaffold for `src/detectors/kubernetes/parse-releases.ts`.
+//! Port of `src/detectors/kubernetes/parse-releases.ts`.
 
-const SOURCE: &str = "src/detectors/kubernetes/parse-releases.ts";
+use regex::Regex;
+use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
+use std::sync::LazyLock;
 
-/// ```typescript
-/// add(result: ReleaseParseResult, chart: Field, version: Field, repository: Field): void
-/// ```
-pub fn add(
-    _result_1: &serde_json::Value,
-    _chart_2: &serde_json::Value,
-    _version_3: &serde_json::Value,
-    _repository_4: &serde_json::Value,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "add")
+use crate::port::detectors::github_actions_matrix::Node;
+use crate::port::detectors::kubernetes::index::yaml;
+use crate::port::detectors::kubernetes::parse_helm::{
+    ChartDependencyDeclaration, ChartUnclassifiedReference, MAXIMUM_DEPENDENCIES,
+    MAXIMUM_DOCUMENTS, ScalarField, scalar_field, templated_field,
+};
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ReleaseParseResult {
+    pub dependencies: Vec<ChartDependencyDeclaration>,
+    pub unclassified: Vec<ChartUnclassifiedReference>,
 }
 
-/// ```typescript
-/// maps(node: unknown): YAMLMap[]
-/// ```
-pub fn maps(_node_1: &serde_json::Value) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "maps")
+impl ReleaseParseResult {
+    pub fn empty() -> Self {
+        Self {
+            dependencies: Vec::new(),
+            unclassified: Vec::new(),
+        }
+    }
 }
 
-/// ```typescript
-/// callback_41_42(item): item is YAMLMap
-/// ```
-pub fn maps_callback_41_42(_item_1: &serde_json::Value) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "callback_41_42")
+fn field(node: Option<&Node>) -> Option<ScalarField> {
+    let node = node?;
+    if yaml::is_alias_scalar(node) {
+        return None;
+    }
+    scalar_field(Some(node))
 }
 
-/// ```typescript
-/// child(node: unknown, key: string): unknown
-/// ```
-pub fn child(_node_1: &serde_json::Value, _key_2: &str) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "child")
+fn add(
+    result: &mut ReleaseParseResult,
+    chart: Option<ScalarField>,
+    version: Option<ScalarField>,
+    repository: Option<ScalarField>,
+) {
+    if result.dependencies.len() + result.unclassified.len() >= MAXIMUM_DEPENDENCIES {
+        return;
+    }
+    let Some(chart) = chart else {
+        return;
+    };
+    if let Some(templated) =
+        templated_field(&[Some(chart.clone()), version.clone(), repository.clone()])
+    {
+        result.unclassified.push(ChartUnclassifiedReference {
+            value: templated.value,
+            line: templated.line,
+            reason: "the field is a template action, which Offing does not evaluate".to_owned(),
+        });
+        return;
+    }
+    result.dependencies.push(ChartDependencyDeclaration {
+        kind: "dependency".to_owned(),
+        name: chart.value,
+        version: version.map(|value| value.value),
+        repository: repository.map(|value| value.value),
+        line: chart.line,
+    });
 }
 
-/// ```typescript
-/// documents(contents: string, lines: LineCounter): { roots: YAMLMap[]; broken: boolean }
-/// ```
-pub fn documents(
-    _contents_1: &str,
-    _lines_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "documents")
+fn maps(node: Option<&Node>) -> Vec<Node> {
+    let Some(node) = node else {
+        return Vec::new();
+    };
+    if node.is_map() {
+        return vec![node.clone()];
+    }
+    node.seq_items()
+        .map(|items| items.iter().filter(|item| item.is_map()).cloned().collect())
+        .unwrap_or_default()
 }
 
-/// ```typescript
-/// callback_54_25(document)
-/// ```
-pub fn documents_callback_54_25(
-    _document_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_54_25")
+fn child<'a>(node: &'a Node, key: &str) -> Option<&'a Node> {
+    if node.is_map() {
+        yaml::map_get_node(node, key)
+    } else {
+        None
+    }
 }
 
-/// ```typescript
-/// callback_55_23(document)
-/// ```
-pub fn documents_callback_55_23(
-    _document_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_55_23")
+struct Documents {
+    roots: Vec<Node>,
+    broken: bool,
 }
 
-/// ```typescript
-/// argoSources(root: YAMLMap, lines: LineCounter): unknown[]
-/// ```
-pub fn argo_sources(
-    _root_1: &serde_json::Value,
-    _lines_2: &serde_json::Value,
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "argoSources")
+fn documents(contents: &str) -> Documents {
+    let parsed = yaml::parse_all(contents);
+    let mut roots = Vec::new();
+    let mut broken = false;
+    for (index, document) in parsed.into_iter().enumerate() {
+        if index >= MAXIMUM_DOCUMENTS {
+            break;
+        }
+        match document {
+            Ok(document) => roots.extend(maps(Some(&document.contents))),
+            Err(()) => broken = true,
+        }
+    }
+    Documents { roots, broken }
 }
 
-/// ```typescript
-/// parseArgo(contents: string): ReleaseParseResult
-/// ```
-pub fn parse_argo(_contents_1: &str) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "parseArgo")
+fn argo_sources(root: &Node) -> Vec<Node> {
+    let api_version = match field(yaml::map_get_node(root, "apiVersion")) {
+        Some(value) => value.value,
+        None => return Vec::new(),
+    };
+    if !api_version.starts_with("argoproj.io/") {
+        return Vec::new();
+    }
+    let kind = match field(yaml::map_get_node(root, "kind")) {
+        Some(value) => value.value,
+        None => return Vec::new(),
+    };
+    if kind != "Application" && kind != "ApplicationSet" {
+        return Vec::new();
+    }
+    let spec = yaml::map_get_node(root, "spec");
+    let source = if kind == "Application" {
+        spec
+    } else {
+        let template = spec.and_then(|node| child(node, "template"));
+        template.and_then(|node| child(node, "spec"))
+    };
+    let Some(source) = source else {
+        return Vec::new();
+    };
+    let mut sources = maps(child(source, "source"));
+    sources.extend(maps(child(source, "sources")));
+    sources
 }
 
-/// ```typescript
-/// repositories(roots: readonly YAMLMap[], lines: LineCounter): Map<string, { value: string; line: number }>
-/// ```
-pub fn repositories(
-    _roots_1: &[serde_json::Value],
-    _lines_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "repositories")
+/// Charts that Argo CD installs from a Helm repository.
+pub fn parse_argo(contents: &str) -> ReleaseParseResult {
+    let mut result = ReleaseParseResult::empty();
+    for root in documents(contents).roots {
+        for source in argo_sources(&root) {
+            add(
+                &mut result,
+                field(child(&source, "chart")),
+                field(child(&source, "targetRevision")),
+                field(child(&source, "repoURL")),
+            );
+        }
+    }
+    result
 }
 
-/// ```typescript
-/// callback_88_37(root)
-/// ```
-pub fn repositories_callback_88_37(
-    _root_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_88_37")
+fn repositories(roots: &[Node]) -> HashMap<String, ScalarField> {
+    let mut found = HashMap::new();
+    for root in roots {
+        for entry in maps(yaml::map_get_node(root, "repositories")) {
+            let name = field(child(&entry, "name"));
+            let url = field(child(&entry, "url"));
+            if let (Some(name), Some(url)) = (name, url) {
+                found.insert(name.value, url);
+            }
+        }
+    }
+    found
 }
 
-/// ```typescript
-/// parseHelmfile(contents: string): ReleaseParseResult
-/// ```
-pub fn parse_helmfile(_contents_1: &str) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "parseHelmfile")
-}
+static HELMFILE_CHART: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^([^./:][^/:]*)/([^/]+)$").expect("helmfile chart regex"));
 
-/// ```typescript
-/// callback_109_39(root)
-/// ```
-pub fn parse_helmfile_callback_109_39(
-    _root_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_109_39")
+/// Charts that helmfile installs as `<repository name>/<chart>`.
+pub fn parse_helmfile(contents: &str) -> ReleaseParseResult {
+    let mut result = ReleaseParseResult::empty();
+    let parsed = documents(contents);
+    if parsed.broken && contents.contains("{{") {
+        result.unclassified.push(ChartUnclassifiedReference {
+            value: "helmfile".to_owned(),
+            line: 1,
+            reason: "part of the file is a template that Offing does not evaluate".to_owned(),
+        });
+    }
+    let declared = repositories(&parsed.roots);
+    for root in &parsed.roots {
+        for release in maps(yaml::map_get_node(root, "releases")) {
+            let chart = field(child(&release, "chart"));
+            let mut alias = None;
+            let mut name = None;
+            if let Some(chart) = &chart
+                && let Some(captures) = HELMFILE_CHART.captures(&chart.value)
+            {
+                alias = captures.get(1).map(|group| group.as_str().to_owned());
+                name = captures.get(2).map(|group| group.as_str().to_owned());
+            }
+            let repository = alias.as_deref().and_then(|alias| declared.get(alias));
+            let (Some(chart), Some(name), Some(repository)) = (chart, name, repository) else {
+                continue;
+            };
+            add(
+                &mut result,
+                Some(ScalarField {
+                    value: name,
+                    line: chart.line,
+                }),
+                field(child(&release, "version")),
+                Some(repository.clone()),
+            );
+        }
+    }
+    result
 }

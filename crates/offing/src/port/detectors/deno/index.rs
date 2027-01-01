@@ -1,117 +1,265 @@
-//! Scaffold for `src/detectors/deno/index.ts`.
+//! Port of `src/detectors/deno/index.ts`.
 
-const SOURCE: &str = "src/detectors/deno/index.ts";
+use crate::port::detectors::deno::parse::{
+    exact_version_pin, parse_bun_version, parse_bunfig, parse_deno_json,
+};
+use crate::port::detectors::deno::parse_tool_versions::parse_tool_versions;
+use crate::port::detectors::package_support::{
+    locale_cmp, mise_declarations_with, number_value, resolve_path,
+};
+use crate::port::ebb_data::load_data_file;
+use crate::port::paths::relative_posix;
+use crate::port::required::CoreResult;
+use crate::port::rule_finding::{rule_finding, sort_findings};
+use crate::port::verdict::rule_covers;
+use crate::port::version_files::mise::{MISE_FILE_NAMES, MISE_FILES};
+use crate::types::{
+    DetectorAnalysis, DetectorContext, DetectorFinding, DetectorUnclassifiedReference,
+};
+use regex::Regex;
+use serde_json::Value;
+use std::collections::HashMap;
+use std::sync::LazyLock;
 
-/// ```typescript
-/// callback_68_9([kind, purl])
-/// ```
-pub fn callback_68_9(_binding_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_68_9")
+const MAXIMUM_DEPTH: usize = 8;
+const MAXIMUM_FILES: usize = 500;
+const SKIPPED_DIRECTORIES: [&str; 12] = [
+    ".git",
+    "node_modules",
+    "vendor",
+    "dist",
+    "build",
+    "target",
+    ".venv",
+    "venv",
+    ".dart_tool",
+    "fixtures",
+    "__fixtures__",
+    "testdata",
+];
+const DENO_PURL: &str = "pkg:generic/deno";
+const BUN_PURL: &str = "pkg:generic/bun";
+static EXACT_VERSION: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$")
+        .expect("exact version")
+});
+
+fn wanted_name(name: &str) -> bool {
+    matches!(
+        name,
+        "deno.json" | "deno.jsonc" | "bunfig.toml" | ".bun-version" | ".tool-versions"
+    ) || MISE_FILE_NAMES.contains(name)
 }
 
-/// ```typescript
-/// callback_70_5({ value, line }: { value: string; line: number }): DenoDeclaration[]
-/// ```
-pub fn callback_68_9_callback_70_5(
-    _binding_1: &serde_json::Value,
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "callback_70_5")
+fn walk(files: &mut Vec<String>, directory: &str, depth: usize) {
+    if depth > MAXIMUM_DEPTH || files.len() >= MAXIMUM_FILES {
+        return;
+    }
+    let Ok(read) = std::fs::read_dir(directory) else {
+        return;
+    };
+    let mut entries: Vec<(String, bool, bool)> = Vec::new();
+    for entry in read.flatten() {
+        let Ok(file_type) = entry.file_type() else {
+            continue;
+        };
+        entries.push((
+            entry.file_name().to_string_lossy().into_owned(),
+            file_type.is_dir(),
+            file_type.is_file(),
+        ));
+    }
+    entries.sort_by(|left, right| locale_cmp(&left.0, &right.0));
+    for (name, is_directory, is_file) in entries {
+        if is_directory {
+            if !SKIPPED_DIRECTORIES.contains(&name.as_str()) {
+                walk(files, &resolve_path(directory, &[&name]), depth + 1);
+            }
+        } else if is_file && wanted_name(&name) {
+            files.push(resolve_path(directory, &[&name]));
+        }
+    }
 }
 
-/// ```typescript
-/// denoBunFiles(root: string): Promise<string[]>
-/// ```
-pub fn deno_bun_files(_root_1: &str) -> crate::StubResult<Vec<String>> {
-    crate::stub(SOURCE, "denoBunFiles")
+pub fn deno_bun_files(root: &str) -> CoreResult<Vec<String>> {
+    let mut files = Vec::new();
+    walk(&mut files, root, 0);
+    Ok(files)
 }
 
-/// ```typescript
-/// walk(directory: string, depth: number): Promise<void>
-/// ```
-pub fn deno_bun_files_walk(_directory_1: &str, _depth_2: f64) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "walk")
+pub fn rules_by_purl(rules: &[Value]) -> CoreResult<HashMap<String, Vec<Value>>> {
+    let mut grouped: HashMap<String, Vec<Value>> = HashMap::new();
+    for rule in rules {
+        let Some(purl) = rule.get("purl").and_then(Value::as_str) else {
+            continue;
+        };
+        let Ok(key) = velella_ebb::purl::purl_identity(purl) else {
+            continue;
+        };
+        grouped.entry(key).or_default().push(rule.clone());
+    }
+    Ok(grouped)
 }
 
-/// ```typescript
-/// callback_87_38(left, right)
-/// ```
-pub fn deno_bun_files_walk_callback_87_38(
-    _left_1: &serde_json::Value,
-    _right_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_87_38")
+pub fn first_matching_rule(rules: &[Value], version: &str) -> CoreResult<Option<Value>> {
+    for rule in rules {
+        match rule_covers(rule, version) {
+            Ok(true) => return Ok(Some(rule.clone())),
+            _ => continue,
+        }
+    }
+    Ok(None)
 }
 
-/// ```typescript
-/// rulesByPurl(rules: readonly RegistryV2Rule[]): Map<string, RegistryV2Rule[]>
-/// ```
-pub fn rules_by_purl(_rules_1: &[serde_json::Value]) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "rulesByPurl")
+pub fn declarations_for(name: &str, contents: &str) -> CoreResult<Vec<Value>> {
+    match name {
+        ".bun-version" => parse_bun_version(contents),
+        ".tool-versions" => parse_tool_versions(contents),
+        "bunfig.toml" => parse_bunfig(contents),
+        _ => parse_deno_json(contents),
+    }
 }
 
-/// ```typescript
-/// firstMatchingRule(rules: readonly RegistryV2Rule[], version: string): RegistryV2Rule | undefined
-/// ```
-pub fn first_matching_rule(
-    _rules_1: &[serde_json::Value],
-    _version_2: &str,
-) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "firstMatchingRule")
+fn mise_declarations(
+    path: &str,
+    contents: &str,
+    unclassified: &mut Vec<DetectorUnclassifiedReference>,
+) -> CoreResult<Vec<Value>> {
+    mise_declarations_with(
+        path,
+        contents,
+        |purl, value, line| {
+            let kind = match purl {
+                DENO_PURL => "deno-runtime",
+                BUN_PURL => "bun-runtime",
+                _ => return None,
+            };
+            Some(match exact_version_pin(value) {
+                Ok(Some(version)) => vec![serde_json::json!({
+                    "kind": kind,
+                    "value": version,
+                    "line": number_value(line),
+                })],
+                _ => Vec::new(),
+            })
+        },
+        unclassified,
+    )
 }
 
-/// ```typescript
-/// declarationsFor(name: string, contents: string): DenoDeclaration[]
-/// ```
-pub fn declarations_for(
-    _name_1: &str,
-    _contents_2: &str,
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "declarationsFor")
+fn rules_from_data() -> CoreResult<Vec<Value>> {
+    let data = load_data_file("registry/deno.json")?;
+    Ok(data
+        .get("rules")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default())
 }
 
-/// ```typescript
-/// new(private readonly loadRules: () => Promise<RegistryV2Rule[]> = async () =>
-///       validateRegistryV2(await loadDataFile("registry/deno.json")).rules)
-/// ```
-pub fn deno_detector_new(
-    _load_rules_1: Option<&serde_json::Value>,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "new")
+pub fn analyze_with_rules(
+    context: &DetectorContext,
+    rules: &[Value],
+) -> CoreResult<DetectorAnalysis> {
+    analyze_with_rules_observed(context, rules, &mut |_| {})
 }
 
-/// ```typescript
-/// callback_143_67()
-/// ```
-pub fn deno_detector_new_callback_143_67() -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_143_67")
+pub fn analyze_with_rules_observed(
+    context: &DetectorContext,
+    rules: &[Value],
+    on_read: &mut dyn FnMut(&str),
+) -> CoreResult<DetectorAnalysis> {
+    let files = deno_bun_files(&context.root)?;
+    if files.is_empty() {
+        return Ok(DetectorAnalysis {
+            findings: Vec::new(),
+            unclassified: Vec::new(),
+        });
+    }
+    let by_purl = rules_by_purl(rules)?;
+    let mut findings = Vec::new();
+    let mut unclassified = Vec::new();
+    for file in files {
+        let path = relative_posix(&context.root, &file)?;
+        on_read(&path);
+        let Ok(bytes) = std::fs::read(&file) else {
+            continue;
+        };
+        let contents = String::from_utf8_lossy(&bytes).into_owned();
+        let name = std::path::Path::new(&file)
+            .file_name()
+            .map(|name| name.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        let declarations = if MISE_FILE_NAMES.contains(name.as_str()) {
+            mise_declarations(&path, &contents, &mut unclassified)?
+        } else {
+            declarations_for(&name, &contents)?
+        };
+        for declaration in declarations {
+            let value = declaration
+                .get("value")
+                .and_then(Value::as_str)
+                .unwrap_or("");
+            if !EXACT_VERSION.is_match(value) {
+                continue;
+            }
+            let kind = declaration
+                .get("kind")
+                .and_then(Value::as_str)
+                .unwrap_or("");
+            let (purl, runtime) = if kind == "deno-runtime" {
+                (DENO_PURL, "Deno")
+            } else {
+                (BUN_PURL, "Bun")
+            };
+            let line = declaration
+                .get("line")
+                .and_then(Value::as_f64)
+                .unwrap_or(1.0);
+            let candidates = by_purl.get(purl).map(Vec::as_slice).unwrap_or(&[]);
+            if let Some(rule) = first_matching_rule(candidates, value)? {
+                let summary = rule.get("summary").and_then(Value::as_str).unwrap_or("");
+                findings.push(rule_finding(
+                    &rule,
+                    &path,
+                    line,
+                    &format!("{path} pins {runtime} {value}. {summary}"),
+                )?);
+            }
+        }
+    }
+    sort_findings(&mut findings)?;
+    Ok(DetectorAnalysis {
+        findings,
+        unclassified,
+    })
 }
 
-/// ```typescript
-/// scan(context: DetectorContext): Promise<DetectorFinding[]>
-/// ```
-pub fn deno_detector_scan(
-    _context_1: &crate::types::DetectorContext,
-) -> crate::StubResult<Vec<crate::types::DetectorFinding>> {
-    crate::stub(SOURCE, "scan")
+pub fn deno_detector_scan(context: &DetectorContext) -> CoreResult<Vec<DetectorFinding>> {
+    Ok(deno_detector_analyze(context)?.findings)
 }
 
-/// ```typescript
-/// analyze(context: DetectorContext): Promise<DetectorAnalysis>
-/// ```
-pub fn deno_detector_analyze(
-    _context_1: &crate::types::DetectorContext,
-) -> crate::StubResult<crate::types::DetectorAnalysis> {
-    crate::stub(SOURCE, "analyze")
+pub fn deno_detector_analyze(context: &DetectorContext) -> CoreResult<DetectorAnalysis> {
+    let rules = rules_from_data()?;
+    analyze_with_rules(context, &rules)
 }
 
-/// ```typescript
-/// report(rule: RegistryV2Rule, path: string, line: number, summary: string): void
-/// ```
-pub fn deno_detector_analyze_report(
-    _rule_1: &serde_json::Value,
-    _path_2: &str,
-    _line_3: f64,
-    _summary_4: &str,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "report")
+pub fn deno_detector_inputs() -> Value {
+    let mut files = vec![
+        "deno.json",
+        "deno.jsonc",
+        "bunfig.toml",
+        ".bun-version",
+        ".tool-versions",
+    ];
+    files.extend(MISE_FILES);
+    serde_json::json!({"fileNames": files})
+}
+
+pub fn deno_detector_new(load_rules: Option<&Value>) -> CoreResult<Value> {
+    let _ = load_rules;
+    Ok(serde_json::json!({
+        "apiVersion": crate::port::sdk::DETECTOR_API_VERSION,
+        "id": "deno",
+        "inputs": deno_detector_inputs(),
+    }))
 }
