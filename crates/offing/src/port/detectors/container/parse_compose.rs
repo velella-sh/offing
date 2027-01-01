@@ -5,7 +5,7 @@ use serde_json::Value;
 
 use crate::port::detectors::container::parse_image::{is_interpolated, parse_image_reference};
 use crate::port::detectors::github_actions_matrix::{
-    Node, NodeKind, ScalarType, ScalarValue, map_get, parse_document,
+    Node, NodeKind, ScalarValue, map_get, parse_document,
 };
 use crate::port::required::CoreResult;
 
@@ -48,129 +48,174 @@ fn has_local_build(service: &Node) -> bool {
     }
 }
 
-fn decode_double_quoted_tag_value(text: &str) -> Option<String> {
-    if !text.starts_with('"') {
+fn image_value_start(line: &str) -> Option<usize> {
+    let indent = line.bytes().take_while(|byte| *byte == b' ').count();
+    let rest = &line[indent..];
+    let after = rest.strip_prefix("image")?;
+    let colon = after.find(':')?;
+    if after[..colon]
+        .bytes()
+        .any(|byte| !matches!(byte, b' ' | b'\t'))
+    {
         return None;
     }
+    let mut col = indent + 5 + colon + 1;
+    let bytes = line.as_bytes();
+    while col < bytes.len() && matches!(bytes[col], b' ' | b'\t') {
+        col += 1;
+    }
+    Some(col)
+}
+
+fn parse_tag_token(line: &str, start: usize) -> Option<(&str, usize)> {
+    let rest = line.get(start..)?;
+    if !rest.starts_with('!') {
+        return None;
+    }
+    let end_rel = if rest.starts_with("!<") {
+        rest.find('>')? + 1
+    } else {
+        rest[1..]
+            .char_indices()
+            .find(|(_, character)| character.is_whitespace())
+            .map(|(index, _)| index + 1)
+            .unwrap_or(rest.len())
+    };
+    if end_rel <= 1 {
+        return None;
+    }
+    let end = start + end_rel;
+    let tail = line.get(end..)?;
+    if !tail.is_empty() && !tail.chars().next().is_some_and(char::is_whitespace) {
+        return None;
+    }
+    Some((&rest[..end_rel], end))
+}
+
+fn tagged_string(tag: &str) -> bool {
+    tag == "!!str"
+        || tag == "!<tag:yaml.org,2002:str>"
+        || (!tag.starts_with("!!") && !tag.starts_with("!<"))
+}
+
+fn double_quoted_scalar_valid(text: &str) -> bool {
+    if !text.starts_with('"') {
+        return true;
+    }
     let mut index = 1usize;
-    let mut value = String::new();
     while index < text.len() {
-        let character = text[index..].chars().next()?;
+        let character = text[index..].chars().next().unwrap();
+        index += character.len_utf8();
         if character == '"' {
-            return text[index + 1..].trim().is_empty().then_some(value);
+            return true;
         }
-        if character == '\\' {
-            index += 1;
-            let escaped = text[index..].chars().next()?;
-            index += escaped.len_utf8();
-            match escaped {
-                '0' => value.push('\0'),
-                'a' => value.push('\u{0007}'),
-                'b' => value.push('\u{0008}'),
-                't' | '\t' => value.push('\t'),
-                'n' => value.push('\n'),
-                'v' => value.push('\u{000b}'),
-                'f' => value.push('\u{000c}'),
-                'r' => value.push('\r'),
-                'e' => value.push('\u{001b}'),
-                ' ' => value.push(' '),
-                '"' => value.push('"'),
-                '/' => value.push('/'),
-                '\\' => value.push('\\'),
-                'N' => value.push('\u{0085}'),
-                '_' => value.push('\u{00a0}'),
-                'L' => value.push('\u{2028}'),
-                'P' => value.push('\u{2029}'),
-                'x' | 'u' | 'U' => {
-                    let length = match escaped {
-                        'x' => 2,
-                        'u' => 4,
-                        _ => 8,
-                    };
-                    let hex = text.get(index..index + length)?;
-                    let code = u32::from_str_radix(hex, 16).ok()?;
-                    index += length;
-                    value.push(char::from_u32(code)?);
-                }
-                other => value.push(other),
-            }
+        if character != '\\' {
             continue;
         }
-        value.push(character);
-        index += character.len_utf8();
+        let Some(escaped) = text[index..].chars().next() else {
+            return false;
+        };
+        index += escaped.len_utf8();
+        match escaped {
+            '0' | 'a' | 'b' | 't' | 'n' | 'v' | 'f' | 'r' | 'e' | ' ' | '"' | '/' | '\\' | 'N'
+            | '_' | 'L' | 'P' | '\n' => {}
+            '\r' => {
+                if text[index..].starts_with('\n') {
+                    index += 1;
+                }
+            }
+            'x' | 'u' | 'U' => {
+                let length = match escaped {
+                    'x' => 2,
+                    'u' => 4,
+                    _ => 8,
+                };
+                let Some(hex) = text.get(index..index + length) else {
+                    return false;
+                };
+                if !hex.bytes().all(|byte| byte.is_ascii_hexdigit()) {
+                    return false;
+                }
+                index += length;
+            }
+            _ => return false,
+        }
     }
-    None
+    false
 }
 
-fn decode_single_quoted_tag_value(text: &str) -> Option<String> {
-    if !text.starts_with('\'') {
-        return None;
-    }
-    let mut index = 1usize;
-    let mut value = String::new();
-    while index < text.len() {
-        let character = text[index..].chars().next()?;
-        if character == '\'' {
-            if text[index + 1..].starts_with('\'') {
-                value.push('\'');
-                index += 2;
+fn preprocess_image_tags(contents: &str) -> (String, Vec<usize>, bool) {
+    let mut cleaned = contents.as_bytes().to_vec();
+    let mut tagged_offsets = Vec::new();
+    let mut invalid = false;
+    let mut block_indent: Option<usize> = None;
+    let mut line_start = 0usize;
+    for raw_line in contents.split_inclusive('\n') {
+        let line_end = line_start + raw_line.len();
+        let line = raw_line.strip_suffix('\n').unwrap_or(raw_line);
+        let line = line.strip_suffix('\r').unwrap_or(line);
+        if let Some(indent) = block_indent {
+            if line.trim().is_empty() {
+                line_start = line_end;
                 continue;
             }
-            return text[index + 1..].trim().is_empty().then_some(value);
+            let current = line.bytes().take_while(|byte| *byte == b' ').count();
+            if current > indent {
+                line_start = line_end;
+                continue;
+            }
+            block_indent = None;
         }
-        value.push(character);
-        index += character.len_utf8();
+        if let Some(mut col) = image_value_start(line) {
+            let indent = line.bytes().take_while(|byte| *byte == b' ').count();
+            if line.as_bytes().get(col) == Some(&b'!')
+                && let Some((tag, end)) = parse_tag_token(line, col)
+                && tagged_string(tag)
+            {
+                let mut scalar_col = end;
+                while line
+                    .as_bytes()
+                    .get(scalar_col)
+                    .is_some_and(|byte| matches!(byte, b' ' | b'\t'))
+                {
+                    scalar_col += 1;
+                }
+                if scalar_col < line.len() {
+                    tagged_offsets.push(line_start + scalar_col);
+                    for byte in &mut cleaned[line_start + col..line_start + end] {
+                        *byte = b' ';
+                    }
+                    col = scalar_col;
+                }
+            }
+            let rest = &line[col..];
+            if rest.starts_with('|') || rest.starts_with('>') {
+                block_indent = Some(indent);
+            }
+            if rest.starts_with('"') && !double_quoted_scalar_valid(&contents[line_start + col..]) {
+                invalid = true;
+            }
+        }
+        line_start = line_end;
     }
-    None
+    (
+        String::from_utf8(cleaned).unwrap_or_default(),
+        tagged_offsets,
+        invalid,
+    )
 }
 
-fn tagged_string_scalar(text: &str) -> Option<Option<String>> {
-    if !text.starts_with('!') {
-        return None;
-    }
-    let (tag, remainder) = if let Some(verbatim) = text.strip_prefix("!<") {
-        let end = verbatim.find('>')?;
-        let tag = &text[..end + 3];
-        let remainder = &verbatim[end + 1..];
-        (tag, remainder)
-    } else {
-        let end = text.find(char::is_whitespace).unwrap_or(text.len());
-        (&text[..end], &text[end..])
-    };
-    if !remainder.is_empty() && !remainder.chars().next().is_some_and(char::is_whitespace) {
-        return None;
-    }
-    if tag != "!!str" && tag != "!<tag:yaml.org,2002:str>" {
-        return Some(None);
-    }
-    let content = remainder.trim_start();
-    if content.is_empty() {
-        return Some(None);
-    }
-    let decoded = if content.starts_with('"') {
-        decode_double_quoted_tag_value(content)
-    } else if content.starts_with('\'') {
-        decode_single_quoted_tag_value(content)
-    } else {
-        Some(content.to_owned())
-    };
-    Some(decoded)
-}
-
-fn image_scalar(node: &Node) -> Option<String> {
+fn image_scalar(node: &Node, tagged_string: bool) -> Option<String> {
     let NodeKind::Scalar(scalar) = &node.kind else {
         return None;
     };
+    if tagged_string {
+        return Some(scalar.value.as_js_string());
+    }
     let ScalarValue::String(text) = &scalar.value else {
         return None;
     };
-    let text = text.as_str();
-    if scalar.scalar_type == ScalarType::Plain
-        && let Some(tagged) = tagged_string_scalar(text)
-    {
-        return tagged;
-    }
-    Some(text.to_owned())
+    Some(text.clone())
 }
 
 /// Parse service image declarations without file, network, or process I/O.
@@ -183,7 +228,11 @@ fn parse_compose_inner(contents: &str) -> Vec<ComposeDeclaration> {
     if contents.len() > MAXIMUM_INPUT_BYTES {
         return Vec::new();
     }
-    let Some(document) = parse_document(contents) else {
+    let (cleaned, tagged_offsets, invalid) = preprocess_image_tags(contents);
+    if invalid {
+        return Vec::new();
+    }
+    let Some(document) = parse_document(&cleaned) else {
         return Vec::new();
     };
     if !document.contents.is_map() || has_aliases(&document.contents) {
@@ -203,7 +252,8 @@ fn parse_compose_inner(contents: &str) -> Vec<ComposeDeclaration> {
         let Some(image) = map_get(&service.value, "image") else {
             continue;
         };
-        let Some(raw) = image_scalar(image) else {
+        let tagged_string = tagged_offsets.contains(&image.offset);
+        let Some(raw) = image_scalar(image, tagged_string) else {
             continue;
         };
         let value = crate::port::required::js_trim(&raw).to_owned();
@@ -296,5 +346,33 @@ mod tests {
                 line: 3,
             }]
         );
+    }
+
+    #[test]
+    fn validates_tagged_scalars_and_reads_block_and_custom_tags() {
+        assert!(
+            parse_compose("services:\n  db:\n    image: !!str \"node:\\18\"\n")
+                .unwrap()
+                .is_empty()
+        );
+        assert!(
+            parse_compose("services:\n  db:\n    image: !!str \"node\\q:18\"\n")
+                .unwrap()
+                .is_empty()
+        );
+        for contents in [
+            "services:\n  db:\n    image: !!str |-\n      node:18\n",
+            "services:\n  db:\n    image: !custom node:18\n",
+            "services:\n  db:\n    image: !!str \"node:\\\n      18\"\n",
+        ] {
+            assert_eq!(
+                parse_compose(contents).unwrap(),
+                vec![ComposeDeclaration {
+                    kind: "image".to_owned(),
+                    value: "node:18".to_owned(),
+                    line: 3,
+                }]
+            );
+        }
     }
 }

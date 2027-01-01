@@ -3064,5 +3064,40 @@
       "op": "parseCompose",
       "text": "services:\n  db:\n    image: !<tag:yaml.org,2002:str> 3\n"
     }
+  },
+  {
+    "id": "compose-tagged-invalid-digit-escape",
+    "input": {
+      "op": "parseCompose",
+      "text": "services:\n  db:\n    image: !!str \"node:\\18\"\n"
+    }
+  },
+  {
+    "id": "compose-tagged-invalid-letter-escape",
+    "input": {
+      "op": "parseCompose",
+      "text": "services:\n  db:\n    image: !!str \"node\\q:18\"\n"
+    }
+  },
+  {
+    "id": "compose-tagged-block-scalar",
+    "input": {
+      "op": "parseCompose",
+      "text": "services:\n  db:\n    image: !!str |-\n      node:18\n"
+    }
+  },
+  {
+    "id": "compose-custom-tag-string",
+    "input": {
+      "op": "parseCompose",
+      "text": "services:\n  db:\n    image: !custom node:18\n"
+    }
+  },
+  {
+    "id": "compose-tagged-quoted-line-continuation",
+    "input": {
+      "op": "parseCompose",
+      "text": "services:\n  db:\n    image: !!str \"node:\\\n      18\"\n"
+    }
   }
 ]

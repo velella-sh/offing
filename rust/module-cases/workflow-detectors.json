@@ -19742,6 +19742,79 @@
           }
         ]
       }
+    },
+    {
+      "id": "compose-tagged-invalid-digit-escape",
+      "input": {
+        "op": "parseCompose",
+        "text": "services:\n  db:\n    image: !!str \"node:\\18\"\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "compose-tagged-invalid-letter-escape",
+      "input": {
+        "op": "parseCompose",
+        "text": "services:\n  db:\n    image: !!str \"node\\q:18\"\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "compose-tagged-block-scalar",
+      "input": {
+        "op": "parseCompose",
+        "text": "services:\n  db:\n    image: !!str |-\n      node:18\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "image",
+            "value": "node:18",
+            "line": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "compose-custom-tag-string",
+      "input": {
+        "op": "parseCompose",
+        "text": "services:\n  db:\n    image: !custom node:18\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "image",
+            "value": "node:18",
+            "line": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "compose-tagged-quoted-line-continuation",
+      "input": {
+        "op": "parseCompose",
+        "text": "services:\n  db:\n    image: !!str \"node:\\\n      18\"\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "image",
+            "value": "node:18",
+            "line": 3
+          }
+        ]
+      }
     }
   ]
 }
