@@ -1,271 +1,505 @@
-//! Scaffold for `src/fix/codemods/packages/index.ts`.
+//! Port of `src/fix/codemods/packages/index.ts`.
 
-const SOURCE: &str = "src/fix/codemods/packages/index.ts";
+use std::collections::{HashMap, HashSet};
 
-/// ```typescript
-/// standaloneSuccessor(rule: RegistryV2Rule | undefined, type: "npm" | "pypi"): Candidate | undefined
-/// ```
-pub fn standalone_successor(
-    _rule_1: Option<&serde_json::Value>,
-    _ts_type_2: &str,
-) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "standaloneSuccessor")
+use indexmap::IndexMap;
+use regex::Regex;
+use serde::Serialize;
+use serde_json::{Value, json};
+
+use crate::port::detectors::package_support::locale_cmp;
+use crate::port::ebb_data::load_data_file;
+use crate::port::fix::codemods::packages::ebb_error;
+use crate::port::fix::codemods::packages::npm::npm_manifest_edit;
+use crate::port::fix::codemods::packages::python::{
+    pyproject_manifest_edit, requirements_manifest_edit, script_manifest_edit,
+};
+use crate::port::fix::codemods::packages::specifiers::{is_specifier_finding, specifier_edit};
+use crate::port::fix::codemods::shared::edits::{Edit, patch_for};
+use crate::port::fix::codemods::shared::source::{
+    basename, dirname, inside_repository, join_posix, read_repository_file, resolve_posix,
+};
+use crate::port::plan_touch_set::touch_set;
+use crate::port::required::CoreResult;
+use crate::port::source_files::source_files;
+use crate::types::{FilePatch, Finding, ScanResult};
+
+static DEPENDENCY_NAME: ::std::sync::LazyLock<Regex> = ::std::sync::LazyLock::new(|| {
+    Regex::new(r"(?i)^(?:@[a-z0-9._-]+/)?[a-z0-9][a-z0-9._-]*$").unwrap()
+});
+static REACTIVE_REQUIREMENTS: ::std::sync::LazyLock<Regex> =
+    ::std::sync::LazyLock::new(|| Regex::new(r"(?i)^requirements.*\.txt$").unwrap());
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct PackageRename {
+    pub from: String,
+    pub to: String,
 }
 
-/// ```typescript
-/// dependencyName(purl: string, type: "npm" | "pypi"): string | undefined
-/// ```
-pub fn dependency_name(_purl_1: &str, _ts_type_2: &str) -> crate::StubResult<Option<String>> {
-    crate::stub(SOURCE, "dependencyName")
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+pub struct Candidate {
+    pub from: String,
+    pub to: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vers: Option<String>,
 }
 
-/// ```typescript
-/// packageFormat(finding: Finding): Format | undefined
-/// ```
-pub fn package_format(
-    _finding_1: &crate::types::Finding,
-) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "packageFormat")
+fn dependency_name(purl: &str, kind: &str) -> CoreResult<Option<String>> {
+    let parsed = velella_ebb::purl::parse_purl(purl).map_err(ebb_error)?;
+    if parsed.kind != kind
+        || parsed.version.is_some()
+        || parsed.qualifiers.is_some()
+        || parsed.subpath.is_some()
+    {
+        return Ok(None);
+    }
+    let name = match &parsed.namespace {
+        Some(namespace) if !namespace.is_empty() => format!("{namespace}/{}", parsed.name),
+        _ => parsed.name.clone(),
+    };
+    Ok(DEPENDENCY_NAME.is_match(&name).then_some(name))
 }
 
-/// ```typescript
-/// manifestSource(root: string, path: string): Promise<{ text: string } | { reason: string }>
-/// ```
-pub fn manifest_source(_root_1: &str, _path_2: &str) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "manifestSource")
+pub fn standalone_successor(rule: Option<&Value>, kind: &str) -> CoreResult<Option<Candidate>> {
+    let Some(rule) = rule else {
+        return Ok(None);
+    };
+    let replacements = rule
+        .get("replacements")
+        .and_then(Value::as_array)
+        .map(Vec::as_slice)
+        .unwrap_or(&[]);
+    let Some((successor, others)) = replacements.split_first() else {
+        return Ok(None);
+    };
+    if successor.get("kind").and_then(Value::as_str) != Some("successor") || !others.is_empty() {
+        return Ok(None);
+    }
+    let Some(rule_purl) = rule.get("purl").and_then(Value::as_str) else {
+        return Ok(None);
+    };
+    let Some(successor_purl) = successor.get("purl").and_then(Value::as_str) else {
+        return Ok(None);
+    };
+    let Some(from) = dependency_name(rule_purl, kind)? else {
+        return Ok(None);
+    };
+    let Some(to) = dependency_name(successor_purl, kind)? else {
+        return Ok(None);
+    };
+    if from == to {
+        return Ok(None);
+    }
+    Ok(Some(Candidate {
+        from,
+        to,
+        vers: successor
+            .get("vers")
+            .and_then(Value::as_str)
+            .filter(|value| !value.is_empty())
+            .map(str::to_owned),
+    }))
 }
 
-/// ```typescript
-/// callback_61_26()
-/// ```
-pub fn manifest_source_callback_61_26() -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_61_26")
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Format {
+    Npm,
+    Pyproject,
+    Requirements,
+    Script,
+    Specifier,
 }
 
-/// ```typescript
-/// callback_62_30()
-/// ```
-pub fn manifest_source_callback_62_30() -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_62_30")
+fn package_format(finding: &Finding) -> Option<Format> {
+    let path = &finding.location.path;
+    if is_specifier_finding(finding) {
+        return Some(Format::Specifier);
+    }
+    if path.ends_with(".py") {
+        return Some(Format::Script);
+    }
+    let name = basename(path);
+    if name == "package.json" {
+        return Some(Format::Npm);
+    }
+    if name == "pyproject.toml" {
+        return Some(Format::Pyproject);
+    }
+    if REACTIVE_REQUIREMENTS.is_match(&name) {
+        return Some(Format::Requirements);
+    }
+    None
 }
 
-/// ```typescript
-/// callback_63_27()
-/// ```
-pub fn manifest_source_callback_63_27() -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_63_27")
+/// Reads a dependency manifest that is a regular file, inside the repository, and newline-terminated.
+pub fn manifest_source(root: &str, path: &str) -> Result<String, String> {
+    let reason = "The dependency manifest is missing or uses a symbolic link.";
+    let Some(absolute) = inside_repository(root, path) else {
+        return Err(reason.to_owned());
+    };
+    if path.starts_with('/') || path.contains('\\') || path.split('/').any(|part| part == "..") {
+        return Err(reason.to_owned());
+    }
+    let canonical_root = std::fs::canonicalize(root).ok();
+    let canonical = std::fs::canonicalize(&absolute).ok();
+    let entry = std::fs::symlink_metadata(&absolute).ok();
+    let is_file = entry.as_ref().is_some_and(|metadata| metadata.is_file());
+    let expected = canonical_root
+        .as_deref()
+        .and_then(|root| root.to_str())
+        .map(|root| resolve_posix(root, path));
+    if !is_file
+        || expected.is_none()
+        || canonical.as_deref().and_then(|path| path.to_str()) != expected.as_deref()
+    {
+        return Err(reason.to_owned());
+    }
+    read_repository_file(root, path, "dependency manifest")
 }
 
-/// ```typescript
-/// lockRefusal(root: string, finding: Finding): Promise<string | undefined>
-/// ```
-pub fn lock_refusal(
-    _root_1: &str,
-    _finding_2: &crate::types::Finding,
-) -> crate::StubResult<Option<String>> {
-    crate::stub(SOURCE, "lockRefusal")
+fn lock_refusal(root: &str, finding: &Finding) -> CoreResult<Option<String>> {
+    let mut files: Vec<String> = Vec::new();
+    let mut directory = dirname(&finding.location.path);
+    loop {
+        let absolute = resolve_posix(root, &directory);
+        let entries = match std::fs::read_dir(&absolute) {
+            Ok(entries) => entries,
+            Err(_) => {
+                return Ok(Some(
+                    "Cannot verify whether a package-manager lockfile exists.".to_owned(),
+                ));
+            }
+        };
+        let mut names: Vec<String> = entries
+            .flatten()
+            .map(|entry| entry.file_name().to_string_lossy().into_owned())
+            .collect();
+        names.sort();
+        for name in names {
+            files.push(join_posix(&[&directory, &name]));
+        }
+        if directory == "." {
+            break;
+        }
+        directory = dirname(&directory);
+    }
+    let mut cleared = finding.clone();
+    cleared.usages = Some(Vec::new());
+    let lock: Vec<String> = touch_set(&cleared, &json!({ "files": files }))?
+        .into_iter()
+        .filter(|path| path != &finding.location.path)
+        .collect();
+    if lock.is_empty() {
+        Ok(None)
+    } else {
+        Ok(Some(format!(
+            "Cannot settle {} offline for the successor package.",
+            lock.join(", ")
+        )))
+    }
 }
 
-/// ```typescript
-/// callback_73_67()
-/// ```
-pub fn lock_refusal_callback_73_67() -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_73_67")
+/// The existing import matcher reports exact package names. A subpath still depends on the old package.
+fn subpath_refusal(root: &str, from: &str) -> CoreResult<Option<String>> {
+    let prefixes = [
+        format!("\"{from}/"),
+        format!("'{from}/"),
+        format!("`{from}/"),
+    ];
+    let files = source_files(
+        root,
+        &json!({"include": ["javascript", "typescript"]}),
+        None,
+    )?;
+    for entry in files {
+        let Some(absolute) = entry.get("absolutePath").and_then(Value::as_str) else {
+            continue;
+        };
+        let source = match std::fs::read(absolute) {
+            Ok(bytes) => String::from_utf8_lossy(&bytes).into_owned(),
+            Err(_) => {
+                return Ok(Some(
+                    "Cannot verify the package's source imports.".to_owned(),
+                ));
+            }
+        };
+        if prefixes.iter().any(|prefix| source.contains(prefix)) {
+            return Ok(Some(
+                "The Ebb successor needs a manual migration of the old package's subpath references."
+                    .to_owned(),
+            ));
+        }
+    }
+    Ok(None)
 }
 
-/// ```typescript
-/// callback_75_31(name)
-/// ```
-pub fn lock_refusal_callback_75_31(
-    _name_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_75_31")
+/// The reviewed Python package renames from the v0.1.9 bundled Ebb metadata.
+fn reviewed_python() -> IndexMap<String, PackageRename> {
+    let mut renames = IndexMap::new();
+    for (id, from, to) in [
+        (
+            "python.package.sklearn.deprecated",
+            "sklearn",
+            "scikit-learn",
+        ),
+        (
+            "python.package.distribute.deprecated",
+            "distribute",
+            "setuptools",
+        ),
+        ("python.package.pep8.deprecated", "pep8", "pycodestyle"),
+        ("python.package.imagej.deprecated", "imagej", "pyimagej"),
+        (
+            "python.package.agentops-toolkit.eol",
+            "agentops-toolkit",
+            "agentops-accelerator",
+        ),
+    ] {
+        renames.insert(
+            id.to_owned(),
+            PackageRename {
+                from: from.to_owned(),
+                to: to.to_owned(),
+            },
+        );
+    }
+    renames
 }
 
-/// ```typescript
-/// callback_79_71(path)
-/// ```
-pub fn lock_refusal_callback_79_71(
-    _path_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_79_71")
+struct Context<'a> {
+    npm: &'a IndexMap<String, PackageRename>,
+    skipped_imports: &'a HashSet<String>,
+    python: &'a IndexMap<String, PackageRename>,
 }
 
-/// ```typescript
-/// subpathRefusal(root: string, from: string): Promise<string | undefined>
-/// ```
-pub fn subpath_refusal(_root_1: &str, _from_2: &str) -> crate::StubResult<Option<String>> {
-    crate::stub(SOURCE, "subpathRefusal")
+struct EditGroup {
+    before: String,
+    edits: Vec<Edit>,
+    findings: Vec<Finding>,
+    changed: bool,
 }
 
-/// ```typescript
-/// callback_85_40(quote)
-/// ```
-pub fn subpath_refusal_callback_85_40(
-    _quote_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_85_40")
+fn registry_for(format: Format) -> &'static str {
+    if matches!(format, Format::Npm | Format::Specifier) {
+        "npm"
+    } else {
+        "pypi"
+    }
 }
 
-/// ```typescript
-/// include(language)
-/// ```
-pub fn subpath_refusal_include(
-    _language_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "include")
+fn edits_for(
+    root: &str,
+    finding: &Finding,
+    candidate: &Candidate,
+    format: Format,
+    context: &Context<'_>,
+) -> CoreResult<Result<(String, Vec<Edit>), String>> {
+    let (from, to) = (&candidate.from, &candidate.to);
+    let Some(vers) = &candidate.vers else {
+        return Ok(Err(
+            "The Ebb rule does not name a successor version range.".to_owned()
+        ));
+    };
+    if finding.dependency_path.is_some() {
+        return Ok(Err("The deprecated package is transitive.".to_owned()));
+    }
+    let reviewed = if registry_for(format) == "npm" {
+        context.npm.get(&finding.rule_id)
+    } else {
+        context.python.get(&finding.rule_id)
+    };
+    if reviewed.is_none_or(|reviewed| reviewed.from != *from || reviewed.to != *to)
+        || context.skipped_imports.contains(&finding.id)
+    {
+        return Ok(Err(
+            "The Ebb successor needs a manual migration before the dependency can be replaced."
+                .to_owned(),
+        ));
+    }
+    let path = &finding.location.path;
+    let source = match manifest_source(root, path) {
+        Ok(text) => text,
+        Err(reason) => return Ok(Err(reason)),
+    };
+    let locked = if format == Format::Script {
+        script_lock_refusal(root, path)
+    } else {
+        lock_refusal(root, finding)?
+    };
+    if let Some(reason) = locked {
+        return Ok(Err(reason));
+    }
+    let edits = match format {
+        Format::Npm => npm_manifest_edit(&source, from, to, vers)?,
+        Format::Pyproject => pyproject_manifest_edit(&source, from, to, vers)?,
+        Format::Requirements => requirements_manifest_edit(&source, from, to, vers)?,
+        Format::Script => script_manifest_edit(&source, from, to, vers)?,
+        Format::Specifier => specifier_edit(&source, from, to, vers, path)?,
+    };
+    let edits = match edits {
+        Ok(edits) => edits,
+        Err(reason) => return Ok(Err(reason)),
+    };
+    if format == Format::Npm {
+        let directory = resolve_posix(root, &dirname(path));
+        if let Some(reason) = subpath_refusal(&directory, from)? {
+            return Ok(Err(reason));
+        }
+    }
+    Ok(Ok((source, edits)))
 }
 
-/// ```typescript
-/// callback_90_63()
-/// ```
-pub fn subpath_refusal_callback_90_63() -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_90_63")
+fn script_lock_refusal(root: &str, path: &str) -> Option<String> {
+    let absolute = resolve_posix(root, &format!("{path}.lock"));
+    std::fs::symlink_metadata(absolute)
+        .ok()
+        .map(|_| format!("Cannot settle {path}.lock offline for the successor package."))
 }
 
-/// ```typescript
-/// callback_92_23(prefix)
-/// ```
-pub fn subpath_refusal_callback_92_23(
-    _prefix_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_92_23")
+fn unique_edits(edits: &[Edit]) -> Vec<Edit> {
+    let mut sorted: Vec<Edit> = edits.to_vec();
+    sorted.sort_by(|left, right| left.start.cmp(&right.start).then(left.end.cmp(&right.end)));
+    let mut unique: Vec<Edit> = Vec::new();
+    for edit in sorted {
+        let duplicate = unique.last().is_some_and(|previous| {
+            previous.start == edit.start
+                && previous.end == edit.end
+                && previous.replacement == edit.replacement
+        });
+        if !duplicate {
+            unique.push(edit);
+        }
+    }
+    unique
 }
 
-/// ```typescript
-/// reviewedPython(): Promise<ReadonlyMap<string, PackageRename>>
-/// ```
-pub fn reviewed_python() -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "reviewedPython")
-}
-
-/// ```typescript
-/// callback_112_18(rule)
-/// ```
-pub fn reviewed_python_callback_112_18(
-    _rule_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_112_18")
-}
-
-/// ```typescript
-/// editsFor(root: string, finding: Finding, candidate: Candidate, format: NonNullable<ReturnType<typeof packageFormat>>, context: Context): Promise<{ before: string; edits: Edit[] } | string>
-/// ```
-pub fn edits_for(
-    _root_1: &str,
-    _finding_2: &crate::types::Finding,
-    _candidate_3: &serde_json::Value,
-    _format_4: &serde_json::Value,
-    _context_5: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "editsFor")
-}
-
-/// ```typescript
-/// registry(format: Format): "npm" | "pypi"
-/// ```
-pub fn registry(_format_1: &serde_json::Value) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "registry")
-}
-
-/// ```typescript
-/// scriptLockRefusal(root: string, path: string): Promise<string | undefined>
-/// ```
-pub fn script_lock_refusal(_root_1: &str, _path_2: &str) -> crate::StubResult<Option<String>> {
-    crate::stub(SOURCE, "scriptLockRefusal")
-}
-
-/// ```typescript
-/// callback_163_65()
-/// ```
-pub fn script_lock_refusal_callback_163_65() -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_163_65")
-}
-
-/// ```typescript
-/// buildManifestPatch(path: string, { before, edits, findings, changed }: { before: string; edits: Edit[]; findings: Finding[]; changed: boolean }, refuse: Refuse | undefined): FilePatch[]
-/// ```
+/// The manifest patch for one file, refusing changed or overlapping declarations.
 pub fn build_manifest_patch(
-    _path_1: &str,
-    _binding_2: &serde_json::Value,
-    _refuse_3: Option<&serde_json::Value>,
-) -> crate::StubResult<Vec<crate::types::FilePatch>> {
-    crate::stub(SOURCE, "buildManifestPatch")
+    path: &str,
+    before: &str,
+    edits: &[Edit],
+    findings: &[Finding],
+    changed: bool,
+    refuse: &mut dyn FnMut(&Finding, &str),
+) -> Vec<FilePatch> {
+    if changed {
+        for finding in findings {
+            refuse(finding, "The dependency manifest changed during planning.");
+        }
+        return Vec::new();
+    }
+    let deduped = unique_edits(edits);
+    let overlaps = deduped.iter().enumerate().any(|(index, edit)| {
+        deduped
+            .get(index.wrapping_sub(1))
+            .filter(|_| index > 0)
+            .is_some_and(|previous| previous.end > edit.start)
+    });
+    if overlaps {
+        for finding in findings {
+            refuse(
+                finding,
+                "Overlapping successor declarations prevent an unambiguous swap.",
+            );
+        }
+        return Vec::new();
+    }
+    patch_for(path, before, &deduped, true)
+        .into_iter()
+        .collect()
 }
 
-/// ```typescript
-/// callback_177_20(edit, index)
-/// ```
-pub fn build_manifest_patch_callback_177_20(
-    _edit_1: &serde_json::Value,
-    _index_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_177_20")
+fn load_rules(path: &str) -> CoreResult<Vec<Value>> {
+    Ok(load_data_file(path)?
+        .get("rules")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default())
 }
 
-/// ```typescript
-/// planManifestReplacements(result: ScanResult, npmRules: readonly RegistryV2Rule[], npm: ReadonlyMap<string, PackageRename>, skippedImports: ReadonlySet<string>, refuse: Refuse | undefined): Promise<FilePatch[]>
-/// ```
 pub fn plan_manifest_replacements(
-    _result_1: &crate::types::ScanResult,
-    _npm_rules_2: &[serde_json::Value],
-    _npm_3: &serde_json::Value,
-    _skipped_imports_4: &serde_json::Value,
-    _refuse_5: Option<&serde_json::Value>,
-) -> crate::StubResult<Vec<crate::types::FilePatch>> {
-    crate::stub(SOURCE, "planManifestReplacements")
+    result: &ScanResult,
+    npm_rules: &[Value],
+    npm: &IndexMap<String, PackageRename>,
+    skipped_imports: &HashSet<String>,
+    refuse: &mut dyn FnMut(&Finding, &str),
+) -> CoreResult<Vec<FilePatch>> {
+    let has_python = result
+        .findings
+        .iter()
+        .any(|finding| finding.rule_id.starts_with("python.package."));
+    let python_rules = if has_python {
+        load_rules("registry/python.json")?
+    } else {
+        Vec::new()
+    };
+    let python_renames = if has_python {
+        reviewed_python()
+    } else {
+        IndexMap::new()
+    };
+    let context = Context {
+        npm,
+        skipped_imports,
+        python: &python_renames,
+    };
+    let mut manifest_edits: IndexMap<String, EditGroup> = IndexMap::new();
+    for finding in &result.findings {
+        let path = finding.location.path.clone();
+        let Some(format) = package_format(finding) else {
+            continue;
+        };
+        let rules = if registry_for(format) == "npm" {
+            npm_rules
+        } else {
+            &python_rules
+        };
+        let rule = rules
+            .iter()
+            .find(|rule| rule.get("id").and_then(Value::as_str) == Some(finding.rule_id.as_str()));
+        let Some(candidate) = standalone_successor(rule, registry_for(format))? else {
+            continue;
+        };
+        match edits_for(&result.root, finding, &candidate, format, &context)? {
+            Err(reason) => refuse(finding, &reason),
+            Ok((before, edits)) => {
+                let group = manifest_edits.entry(path).or_insert_with(|| EditGroup {
+                    before: before.clone(),
+                    edits: Vec::new(),
+                    findings: Vec::new(),
+                    changed: false,
+                });
+                if group.before != before {
+                    group.changed = true;
+                }
+                group.edits.extend(edits);
+                group.findings.push(finding.clone());
+            }
+        }
+    }
+    let mut patches = Vec::new();
+    for (path, group) in manifest_edits {
+        patches.extend(build_manifest_patch(
+            &path,
+            &group.before,
+            &group.edits,
+            &group.findings,
+            group.changed,
+            refuse,
+        ));
+    }
+    Ok(patches)
 }
 
-/// ```typescript
-/// callback_193_42({ ruleId })
-/// ```
-pub fn plan_manifest_replacements_callback_193_42(
-    _binding_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_193_42")
+pub fn load_npm_rules() -> CoreResult<Vec<Value>> {
+    load_rules("registry/npm.json")
 }
 
-/// ```typescript
-/// callback_204_18({ id })
-/// ```
-pub fn plan_manifest_replacements_callback_204_18(
-    _binding_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_204_18")
-}
-
-/// ```typescript
-/// callback_219_37([path, group])
-/// ```
-pub fn plan_manifest_replacements_callback_219_37(
-    _binding_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_219_37")
-}
-
-/// ```typescript
-/// uniqueEdits(edits: Edit[]): Edit[]
-/// ```
-pub fn unique_edits(_edits_1: &[serde_json::Value]) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "uniqueEdits")
-}
-
-/// ```typescript
-/// callback_223_34(a, b)
-/// ```
-pub fn unique_edits_callback_223_34(
-    _a_1: &serde_json::Value,
-    _b_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_223_34")
-}
-
-/// ```typescript
-/// callback_225_5(edit, index)
-/// ```
-pub fn unique_edits_callback_225_5(
-    _edit_1: &serde_json::Value,
-    _index_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_225_5")
+pub fn sort_rename_keys(map: &HashMap<String, PackageRename>) -> Vec<(String, PackageRename)> {
+    let mut pairs: Vec<_> = map
+        .iter()
+        .map(|(key, value)| (key.clone(), value.clone()))
+        .collect();
+    pairs.sort_by(|left, right| locale_cmp(&left.0, &right.0));
+    pairs
 }
