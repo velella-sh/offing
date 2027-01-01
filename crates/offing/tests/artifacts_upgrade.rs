@@ -292,6 +292,38 @@ fn package_upgrade_keeps_the_range_operator_and_refreshes_the_lockfile_outside_t
 }
 
 #[test]
+fn package_target_versions_follow_node_semver_validation() {
+    let root = TempDir::new("upgrade-semver");
+    root.write(
+        "package.json",
+        "{\n  \"dependencies\": {\n    \"express\": \"^4.17.1\"\n  }\n}\n",
+    );
+    git_add_all(&root.text());
+    let mut seams = UpgradeSeams::minimal();
+    seams.with_override = Box::new(package_with_override);
+
+    let invalid =
+        plan_upgrade_with(&root.text(), "express", "1.2.3-01", "2026-01-01", &seams).unwrap_err();
+    assert!(
+        invalid
+            .message
+            .contains("Give express a full version such as 5.0.0.")
+    );
+
+    let plan = plan_upgrade_with(
+        &root.text(),
+        "express",
+        "1.2.3+build.5",
+        "2026-01-01",
+        &seams,
+    )
+    .unwrap();
+    assert_eq!(plan.changes.len(), 1);
+    assert!(plan.changes[0].after.contains("\"express\": \"^1.2.3\""));
+    assert!(!plan.changes[0].after.contains("build.5"));
+}
+
+#[test]
 fn bad_package_ranges_and_missing_targets_are_rejected() {
     let root = TempDir::new("upgrade-errors");
     root.write(

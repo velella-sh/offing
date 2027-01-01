@@ -5,6 +5,7 @@ use std::io::Write;
 use artifacts_common::{TempDir, assert_schema};
 use flate2::Compression;
 use flate2::write::GzEncoder;
+use offing::port::image_scan::archive::read_archive;
 use offing::port::image_scan::index::scan_image;
 use offing::port::image_scan::input::ImageInput;
 use offing::port::image_scan::inventory::{
@@ -349,6 +350,38 @@ fn image_scan_reports_an_empty_image_and_rejects_unsafe_inputs() {
         "{}",
         error.message
     );
+}
+
+#[test]
+fn archive_reader_rejects_malformed_or_oversized_pax_headers() {
+    let root = TempDir::new("image-archive-pax");
+    let cases: [(&str, Vec<u8>, &str); 3] = [
+        (
+            "bad-pax.tar",
+            tar(vec![("pax", b"1 a=b\n".to_vec(), b'x')]),
+            "Malformed PAX header",
+        ),
+        (
+            "bad-utf8-pax.tar",
+            tar(vec![(
+                "pax",
+                vec![b'7', b' ', b'a', b'=', 0xff, 0xff, b'\n'],
+                b'x',
+            )]),
+            "Malformed PAX header",
+        ),
+        (
+            "huge-pax.tar",
+            tar(vec![("pax", vec![0u8; 65_537], b'x')]),
+            "metadata exceeds the size limit",
+        ),
+    ];
+    for (name, bytes, message) in cases {
+        root.write_bytes(name, &bytes);
+        let path = root.path().join(name);
+        let error = read_archive(path.to_str().unwrap()).unwrap_err();
+        assert!(error.message.contains(message), "{}", error.message);
+    }
 }
 
 #[test]

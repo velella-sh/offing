@@ -8,9 +8,8 @@ use serde_json::{Map, Value};
 use crate::port::engine::resolve::sort_findings;
 use crate::port::fix_hint::with_fix_hints;
 use crate::port::offing_error::{PortError, PortResult};
-use crate::port::required::{CoreResult, JsError, js_number, js_trim, required};
+use crate::port::required::{CoreResult, JsError, js_trim, required};
 use crate::port::snippet_runtime::SnippetProjectFile;
-use crate::port::snippet_symbols::snippet_symbol_findings;
 use crate::types::{Finding, ScanResult};
 
 pub const CHECK_SNIPPET_SCHEMA_VERSION: &str = "offing.check-snippet.v1";
@@ -121,17 +120,36 @@ fn from_js(error: JsError) -> PortError {
     }
 }
 
+fn private_temp_dir(prefix: &str) -> std::io::Result<std::path::PathBuf> {
+    use std::collections::hash_map::RandomState;
+    use std::hash::{BuildHasher, Hasher};
+    static NEXT: AtomicUsize = AtomicUsize::new(0);
+    loop {
+        let mut hasher = RandomState::new().build_hasher();
+        hasher.write_usize(NEXT.fetch_add(1, Ordering::Relaxed));
+        hasher.write_u32(std::process::id());
+        let path = std::env::temp_dir().join(format!("{prefix}-{:016x}", hasher.finish()));
+        let mut builder = std::fs::DirBuilder::new();
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::DirBuilderExt;
+            builder.mode(0o700);
+        }
+        match builder.create(&path) {
+            Ok(()) => return Ok(path),
+            Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(error) => return Err(error),
+        }
+    }
+}
+
 struct TempRoot {
     path: std::path::PathBuf,
 }
 
 impl TempRoot {
     fn new() -> Self {
-        static NEXT: AtomicUsize = AtomicUsize::new(0);
-        let id = NEXT.fetch_add(1, Ordering::Relaxed);
-        let path = std::env::temp_dir().join(format!("offing-snippet-{}-{id}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&path);
-        std::fs::create_dir_all(&path).expect("create snippet temp directory");
+        let path = private_temp_dir("offing-snippet").expect("create snippet temp directory");
         Self { path }
     }
 }
@@ -201,19 +219,4 @@ pub fn check_snippet(input: &SnippetInput, scan: Option<SnippetScan<'_>>) -> Por
     output.insert("findings".into(), Value::Array(findings));
     output.insert("message".into(), Value::String(message));
     Ok(Value::Object(output))
-}
-
-/// Keeps the symbol findings helper linked for tests that exercise the guard frontends.
-pub fn symbol_findings_for_snippet(
-    path: &str,
-    content: &str,
-    event: Option<&str>,
-    project: Option<&SnippetProjectFile>,
-) -> CoreResult<Vec<Finding>> {
-    snippet_symbol_findings(path, content, event, project)
-}
-
-/// JS number formatting used by callers that describe snippet locations.
-pub fn line_text(value: f64) -> String {
-    js_number(value)
 }

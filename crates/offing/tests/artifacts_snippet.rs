@@ -170,6 +170,12 @@ fn check_snippet_rejects_bad_input_and_runs_the_injected_scan() {
 
     let seen = RefCell::new(Vec::new());
     let scan = |root: &str| {
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let mode = std::fs::metadata(root).unwrap().permissions().mode() & 0o777;
+            assert_eq!(mode, 0o700, "snippet temp directory is private");
+        }
         let path = std::path::Path::new(root).join(".github/workflows/ci.yml");
         let exists = path.exists();
         let content = std::fs::read_to_string(&path).unwrap_or_default();

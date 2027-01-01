@@ -12276,6 +12276,218 @@
           }
         ]
       }
+    },
+    {
+      "id": "sbom.missingNames.cyclonedx",
+      "input": {
+        "op": "sbom.scan",
+        "api": "cyclonedx",
+        "document": {
+          "bomFormat": "CycloneDX",
+          "specVersion": "1.6",
+          "version": 1,
+          "components": [
+            {
+              "name": "  orders  "
+            },
+            {
+              "name": "   "
+            },
+            {
+              "name": ""
+            },
+            {}
+          ]
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "results": [],
+          "missing": [
+            {
+              "name": "  orders  ",
+              "pointer": "/components/0"
+            },
+            {
+              "name": "/components/1",
+              "pointer": "/components/1"
+            },
+            {
+              "name": "/components/2",
+              "pointer": "/components/2"
+            },
+            {
+              "name": "/components/3",
+              "pointer": "/components/3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sbom.missingNames.syft",
+      "input": {
+        "op": "sbom.scan",
+        "api": "auto",
+        "document": {
+          "descriptor": {
+            "name": "syft"
+          },
+          "artifacts": [
+            {
+              "name": "  padded  "
+            },
+            {
+              "name": "   "
+            },
+            {}
+          ]
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "results": [],
+          "missing": [
+            {
+              "name": "  padded  ",
+              "pointer": "/artifacts/0"
+            },
+            {
+              "name": "/artifacts/1",
+              "pointer": "/artifacts/1"
+            },
+            {
+              "name": "/artifacts/2",
+              "pointer": "/artifacts/2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sbom.spdx.invalid",
+      "input": {
+        "op": "sbom.scan",
+        "api": "spdx",
+        "document": {
+          "spdxVersion": "SPDX-2.3",
+          "packages": {}
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "SpdxError",
+        "message": "Expected an SPDX SBOM: Invalid SBOM packages: expected objects. https://velella.sh/ebb/errors/#data-unavailable",
+        "code": "invalid-sbom"
+      }
+    },
+    {
+      "id": "compat.kubernetes.node_version",
+      "input": {
+        "op": "compat.kubernetes",
+        "files": {
+          "infra/main.tf": "resource \"google_container_cluster\" \"main\" {\n  min_master_version = \"1.36\"\n  node_version = \"1.30\"\n}\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "domain": "kubernetes",
+            "subject": {
+              "purl": "pkg:generic/kubelet",
+              "version": "1.30.0",
+              "location": {
+                "path": "infra/main.tf",
+                "line": 3
+              }
+            },
+            "requires": {
+              "purl": "pkg:generic/kube-apiserver",
+              "version": "1.36.0",
+              "location": {
+                "path": "infra/main.tf",
+                "line": 2
+              }
+            },
+            "constraint": "vers:semver/>=1.33.0|<1.37.0",
+            "source": {
+              "url": "https://kubernetes.io/releases/version-skew-policy/",
+              "title": "Kubernetes version skew policy"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "compat.kubernetes.control_plane_version_ignored",
+      "input": {
+        "op": "compat.kubernetes",
+        "files": {
+          "infra/main.tf": "resource \"google_container_cluster\" \"main\" {\n  min_master_version = \"1.36\"\n  version = \"1.30\"\n}\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "cli.artifactScanProblem.equalsForm",
+      "input": {
+        "op": "cli.artifactScanProblem",
+        "flag": "--image",
+        "args": [
+          "scan",
+          "--image=fixture.tar"
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": "Use offing scan --image <image:ref|archive.tar> with exactly one image."
+      }
+    },
+    {
+      "id": "cli.artifactScanProblem.bareDuplicate",
+      "input": {
+        "op": "cli.artifactScanProblem",
+        "flag": "--sbom",
+        "value": "a.json",
+        "values": [
+          "a.json"
+        ],
+        "args": [
+          "scan",
+          "--sbom",
+          "a.json",
+          "--sbom"
+        ]
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "cli.artifactScanProblem.nextFlagAsValue",
+      "input": {
+        "op": "cli.artifactScanProblem",
+        "flag": "--sbom",
+        "value": "--demo",
+        "values": [
+          "--demo"
+        ],
+        "args": [
+          "scan",
+          "--sbom",
+          "--demo"
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": "Use offing scan --sbom <file|-> with exactly one SBOM."
+      }
     }
   ]
 }

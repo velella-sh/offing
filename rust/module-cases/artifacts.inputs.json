@@ -5628,5 +5628,123 @@
       "path": "src/app.py",
       "content": "from datetime import datetime\nimport platform\nimport imp\nimp.find_module('m')\nimp.get_magic()\nimp.new_module(name)\nimp.reload(module)\ndatetime.utcnow()\ndatetime.utcfromtimestamp(0)\nplatform.java_ver()"
     }
+  },
+  {
+    "id": "sbom.missingNames.cyclonedx",
+    "input": {
+      "op": "sbom.scan",
+      "api": "cyclonedx",
+      "document": {
+        "bomFormat": "CycloneDX",
+        "specVersion": "1.6",
+        "version": 1,
+        "components": [
+          {
+            "name": "  orders  "
+          },
+          {
+            "name": "   "
+          },
+          {
+            "name": ""
+          },
+          {}
+        ]
+      }
+    }
+  },
+  {
+    "id": "sbom.missingNames.syft",
+    "input": {
+      "op": "sbom.scan",
+      "api": "auto",
+      "document": {
+        "descriptor": {
+          "name": "syft"
+        },
+        "artifacts": [
+          {
+            "name": "  padded  "
+          },
+          {
+            "name": "   "
+          },
+          {}
+        ]
+      }
+    }
+  },
+  {
+    "id": "sbom.spdx.invalid",
+    "input": {
+      "op": "sbom.scan",
+      "api": "spdx",
+      "document": {
+        "spdxVersion": "SPDX-2.3",
+        "packages": {}
+      }
+    }
+  },
+  {
+    "id": "compat.kubernetes.node_version",
+    "input": {
+      "op": "compat.kubernetes",
+      "files": {
+        "infra/main.tf": "resource \"google_container_cluster\" \"main\" {\n  min_master_version = \"1.36\"\n  node_version = \"1.30\"\n}\n"
+      }
+    }
+  },
+  {
+    "id": "compat.kubernetes.control_plane_version_ignored",
+    "input": {
+      "op": "compat.kubernetes",
+      "files": {
+        "infra/main.tf": "resource \"google_container_cluster\" \"main\" {\n  min_master_version = \"1.36\"\n  version = \"1.30\"\n}\n"
+      }
+    }
+  },
+  {
+    "id": "cli.artifactScanProblem.equalsForm",
+    "input": {
+      "op": "cli.artifactScanProblem",
+      "flag": "--image",
+      "args": [
+        "scan",
+        "--image=fixture.tar"
+      ]
+    }
+  },
+  {
+    "id": "cli.artifactScanProblem.bareDuplicate",
+    "input": {
+      "op": "cli.artifactScanProblem",
+      "flag": "--sbom",
+      "value": "a.json",
+      "values": [
+        "a.json"
+      ],
+      "args": [
+        "scan",
+        "--sbom",
+        "a.json",
+        "--sbom"
+      ]
+    }
+  },
+  {
+    "id": "cli.artifactScanProblem.nextFlagAsValue",
+    "input": {
+      "op": "cli.artifactScanProblem",
+      "flag": "--sbom",
+      "value": "--demo",
+      "values": [
+        "--demo"
+      ],
+      "args": [
+        "scan",
+        "--sbom",
+        "--demo"
+      ]
+    }
   }
 ]

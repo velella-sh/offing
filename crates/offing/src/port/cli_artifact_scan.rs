@@ -26,19 +26,6 @@ fn option_values(state: &Value, flag: &str) -> Vec<String> {
                 .iter()
                 .filter_map(|value| value.as_str().map(str::to_owned))
                 .collect(),
-            Value::String(value) => vec![value.clone()],
-            _ => Vec::new(),
-        };
-    }
-    if let Some(map) = state.get("options").and_then(Value::as_object)
-        && let Some(value) = map.get(flag)
-    {
-        return match value {
-            Value::String(value) => vec![value.clone()],
-            Value::Array(values) => values
-                .iter()
-                .filter_map(|value| value.as_str().map(str::to_owned))
-                .collect(),
             _ => Vec::new(),
         };
     }
@@ -46,20 +33,11 @@ fn option_values(state: &Value, flag: &str) -> Vec<String> {
     let mut found = Vec::new();
     let mut index = 0usize;
     while index < args.len() {
-        if args[index] == flag {
-            if let Some(value) = args.get(index + 1)
-                && !value.starts_with('-')
-            {
-                found.push(value.clone());
-                index += 1;
-            }
-            if let Some(value) = args.get(index + 1)
-                && value == flag
-            {
-                found.push(String::new());
-            }
-        } else if let Some(value) = args[index].strip_prefix(&format!("{flag}=")) {
-            found.push(value.to_owned());
+        if args[index] == flag
+            && let Some(value) = args.get(index + 1)
+        {
+            found.push(value.clone());
+            index += 1;
         }
         index += 1;
     }
@@ -67,10 +45,7 @@ fn option_values(state: &Value, flag: &str) -> Vec<String> {
 }
 
 fn option_value(state: &Value, flag: &str) -> Option<String> {
-    option_values(state, flag)
-        .into_iter()
-        .next()
-        .filter(|value| !value.is_empty())
+    option_values(state, flag).into_iter().next()
 }
 
 /// ```typescript
@@ -116,7 +91,7 @@ pub fn artifact_scan_problem(state: &Value, flag: &str) -> Option<String> {
     let bad_input = input.is_none()
         || input
             .as_deref()
-            .is_some_and(|value| value.starts_with("--"))
+            .is_some_and(|value| value.is_empty() || value.starts_with("--"))
         || count != 1;
     if command != "scan" || bad_input {
         let expected = if flag == "--image" {

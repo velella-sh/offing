@@ -1,7 +1,10 @@
 //! Port of `src/image-scan/input.ts`.
 
+use std::io::Read;
+use std::process::{Command, Stdio};
 use std::sync::LazyLock;
 use std::sync::atomic::{AtomicUsize, Ordering};
+use std::time::{Duration, Instant};
 
 use regex::Regex;
 use serde::{Deserialize, Serialize};
@@ -63,17 +66,37 @@ fn read_file(path: &str) -> PortResult<ArchiveContents> {
     read_archive(path)
 }
 
+fn private_temp_dir(prefix: &str) -> std::io::Result<std::path::PathBuf> {
+    use std::collections::hash_map::RandomState;
+    use std::hash::{BuildHasher, Hasher};
+    loop {
+        let mut hasher = RandomState::new().build_hasher();
+        hasher.write_usize(NEXT.fetch_add(1, Ordering::Relaxed));
+        hasher.write_u32(std::process::id());
+        let path = std::env::temp_dir().join(format!("{prefix}-{:016x}", hasher.finish()));
+        let mut builder = std::fs::DirBuilder::new();
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::DirBuilderExt;
+            builder.mode(0o700);
+        }
+        match builder.create(&path) {
+            Ok(()) => return Ok(path),
+            Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(error) => return Err(error),
+        }
+    }
+}
+
+static NEXT: AtomicUsize = AtomicUsize::new(0);
+
 struct TempDirectory {
     path: std::path::PathBuf,
 }
 
 impl TempDirectory {
     fn new(label: &str) -> Self {
-        static NEXT: AtomicUsize = AtomicUsize::new(0);
-        let id = NEXT.fetch_add(1, Ordering::Relaxed);
-        let path = std::env::temp_dir().join(format!("offing-{label}-{}-{id}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&path);
-        std::fs::create_dir_all(&path).expect("temp directory");
+        let path = private_temp_dir(&format!("offing-{label}")).expect("temp directory");
         Self { path }
     }
 }
@@ -84,15 +107,64 @@ impl Drop for TempDirectory {
     }
 }
 
+fn run_captured(
+    mut command: Command,
+    timeout: Duration,
+    timeout_message: &str,
+) -> Result<(std::process::ExitStatus, Vec<u8>, Vec<u8>), String> {
+    command.stdout(Stdio::piped()).stderr(Stdio::piped());
+    let mut child = command.spawn().map_err(|error| error.to_string())?;
+    let stdout_handle = child.stdout.take().map(|mut pipe| {
+        std::thread::spawn(move || {
+            let mut buffer = Vec::new();
+            let _ = pipe.read_to_end(&mut buffer);
+            buffer
+        })
+    });
+    let stderr_handle = child.stderr.take().map(|mut pipe| {
+        std::thread::spawn(move || {
+            let mut buffer = Vec::new();
+            let _ = pipe.read_to_end(&mut buffer);
+            buffer
+        })
+    });
+    let deadline = Instant::now() + timeout;
+    let status = loop {
+        match child.try_wait() {
+            Ok(Some(status)) => break status,
+            Ok(None) => {
+                if Instant::now() >= deadline {
+                    let _ = child.kill();
+                    let _ = child.wait();
+                    return Err(timeout_message.to_owned());
+                }
+                std::thread::sleep(Duration::from_millis(20));
+            }
+            Err(error) => {
+                let _ = child.kill();
+                let _ = child.wait();
+                return Err(error.to_string());
+            }
+        }
+    };
+    let stdout = stdout_handle
+        .and_then(|handle| handle.join().ok())
+        .unwrap_or_default();
+    let stderr = stderr_handle
+        .and_then(|handle| handle.join().ok())
+        .unwrap_or_default();
+    Ok((status, stdout, stderr))
+}
+
 fn docker(args: &[&str], cwd: &std::path::Path) -> Result<String, String> {
-    let output = std::process::Command::new("docker")
-        .args(args)
-        .current_dir(cwd)
-        .output()
-        .map_err(|error| error.to_string())?;
-    if !output.status.success() {
-        let stderr = String::from_utf8_lossy(&output.stderr);
-        let stdout = String::from_utf8_lossy(&output.stdout);
+    let mut command = Command::new("docker");
+    command.args(args).current_dir(cwd);
+    let timeout_message = format!("docker {} timed out after 10 minutes", args.join(" "));
+    let (status, stdout, stderr) =
+        run_captured(command, Duration::from_secs(10 * 60), &timeout_message)?;
+    if !status.success() {
+        let stderr = String::from_utf8_lossy(&stderr);
+        let stdout = String::from_utf8_lossy(&stdout);
         let detail = format!("{}{}", stderr, stdout);
         let trimmed = detail.trim();
         return Err(if trimmed.is_empty() {
@@ -101,7 +173,7 @@ fn docker(args: &[&str], cwd: &std::path::Path) -> Result<String, String> {
             trimmed.to_owned()
         });
     }
-    Ok(String::from_utf8_lossy(&output.stdout).into_owned())
+    Ok(String::from_utf8_lossy(&stdout).into_owned())
 }
 
 fn read_local_image(reference: &str, pull: bool) -> PortResult<ArchiveContents> {
@@ -178,5 +250,32 @@ pub fn read_image(
                 ),
             ))
         }
+    }
+}
+
+#[cfg(all(test, unix))]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn command_capture_returns_output_and_status() {
+        let mut command = Command::new("sh");
+        command.args(["-c", "printf ok"]);
+        let (status, stdout, stderr) =
+            run_captured(command, Duration::from_secs(5), "timed out").unwrap();
+        assert!(status.success());
+        assert_eq!(stdout, b"ok");
+        assert!(stderr.is_empty());
+    }
+
+    #[test]
+    fn command_capture_kills_a_hung_child_on_timeout() {
+        let mut command = Command::new("sh");
+        command.args(["-c", "sleep 5"]);
+        let start = Instant::now();
+        let error =
+            run_captured(command, Duration::from_millis(50), "docker timed out").unwrap_err();
+        assert_eq!(error, "docker timed out");
+        assert!(start.elapsed() < Duration::from_secs(3));
     }
 }

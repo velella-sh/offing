@@ -562,17 +562,36 @@ fn lock_manager_args(lock_name: &str) -> Option<(&'static str, Vec<String>)> {
     })
 }
 
+fn private_temp_dir(prefix: &str) -> std::io::Result<std::path::PathBuf> {
+    use std::collections::hash_map::RandomState;
+    use std::hash::{BuildHasher, Hasher};
+    static NEXT: AtomicUsize = AtomicUsize::new(0);
+    loop {
+        let mut hasher = RandomState::new().build_hasher();
+        hasher.write_usize(NEXT.fetch_add(1, Ordering::Relaxed));
+        hasher.write_u32(std::process::id());
+        let path = std::env::temp_dir().join(format!("{prefix}-{:016x}", hasher.finish()));
+        let mut builder = std::fs::DirBuilder::new();
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::DirBuilderExt;
+            builder.mode(0o700);
+        }
+        match builder.create(&path) {
+            Ok(()) => return Ok(path),
+            Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(error) => return Err(error),
+        }
+    }
+}
+
 struct TempDir {
     path: std::path::PathBuf,
 }
 
 impl TempDir {
     fn new(label: &str) -> Self {
-        static NEXT: AtomicUsize = AtomicUsize::new(0);
-        let id = NEXT.fetch_add(1, Ordering::Relaxed);
-        let path = std::env::temp_dir().join(format!("offing-{label}-{}-{id}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&path);
-        std::fs::create_dir_all(&path).expect("temp dir");
+        let path = private_temp_dir(&format!("offing-{label}")).expect("temp dir");
         Self { path }
     }
 }
@@ -674,12 +693,18 @@ fn semver_valid(version: &str) -> Option<String> {
     }
     let mut normalized = format!("{}.{}.{}", number(1), number(2), number(3));
     if let Some(pre) = captures.get(4) {
+        for identifier in pre.as_str().split('.') {
+            if identifier.len() > 1
+                && identifier.starts_with('0')
+                && identifier
+                    .chars()
+                    .all(|character| character.is_ascii_digit())
+            {
+                return None;
+            }
+        }
         normalized.push('-');
         normalized.push_str(pre.as_str());
-    }
-    if let Some(build) = captures.get(5) {
-        normalized.push('+');
-        normalized.push_str(build.as_str());
     }
     Some(normalized)
 }

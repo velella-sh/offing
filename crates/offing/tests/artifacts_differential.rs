@@ -532,12 +532,23 @@ fn artifacts_adapter(input: &Value) -> Result<Outcome, String> {
             option_outcome(artifact_flag(&state))
         }
         "cli.artifactScanProblem" => {
-            let state = json!({
+            let flag = string(input, "flag")?;
+            let mut state = json!({
                 "args": strings(input, "args"),
                 "command": input.get("command").and_then(Value::as_str).unwrap_or("scan"),
                 "positional": strings(input, "positional"),
             });
-            option_outcome(artifact_scan_problem(&state, string(input, "flag")?))
+            let recorded_values: Vec<Value> = match input.get("values") {
+                Some(Value::Array(values)) => values.clone(),
+                _ => match input.get("value") {
+                    Some(value) if !value.is_null() => vec![value.clone()],
+                    _ => Vec::new(),
+                },
+            };
+            let mut map = Map::new();
+            map.insert(flag.to_owned(), Value::Array(recorded_values));
+            state["optionValues"] = Value::Object(map);
+            option_outcome(artifact_scan_problem(&state, flag))
         }
         other => Err(format!("unknown artifacts adapter op {other}")),
     }
@@ -546,4 +557,41 @@ fn artifacts_adapter(input: &Value) -> Result<Outcome, String> {
 #[test]
 fn replays_the_typescript_artifacts_recording() {
     replay(RECORDING, artifacts_adapter).unwrap();
+}
+
+#[test]
+fn artifact_flag_parsing_mirrors_command_runtime() {
+    let state = |args: &[&str]| {
+        json!({
+            "args": args,
+            "command": "scan",
+            "positional": []
+        })
+    };
+    assert_eq!(
+        artifact_scan_problem(&state(&["scan", "--image=fixture.tar"]), "--image").unwrap(),
+        "Use offing scan --image <image:ref|archive.tar> with exactly one image."
+    );
+    assert_eq!(
+        artifact_scan_problem(&state(&["scan", "--image", ""]), "--image").unwrap(),
+        "Use offing scan --image <image:ref|archive.tar> with exactly one image."
+    );
+    assert_eq!(
+        artifact_scan_problem(&state(&["scan", "--sbom", "--demo"]), "--sbom").unwrap(),
+        "Use offing scan --sbom <file|-> with exactly one SBOM."
+    );
+    assert!(
+        artifact_scan_problem(&state(&["scan", "--sbom", "a.json", "--sbom"]), "--sbom").is_none()
+    );
+    assert!(
+        artifact_scan_problem(&state(&["scan", "--image", "fixture.tar"]), "--image").is_none()
+    );
+    assert_eq!(
+        artifact_scan_problem(
+            &state(&["scan", "--image", "fixture.tar", "--demo"]),
+            "--image"
+        )
+        .unwrap(),
+        "--image cannot be combined with repository operands, --demo, --all, --by-owner, --package, --write-status, --interactive, --why-red, --sbom."
+    );
 }

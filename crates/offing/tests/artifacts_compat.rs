@@ -406,6 +406,41 @@ fn kubernetes_facts_and_skew_follow_the_ebb_table() {
     assert_eq!(found[0].requires.location, location("infra/main.tf", 2.0));
     assert!(found[0].source.url.contains("version-skew"));
 
+    temp.write(
+        "infra/main.tf",
+        "resource \"google_container_cluster\" \"main\" {\n  min_master_version = \"1.36\"\n  node_version = \"1.30\"\n  version = \"1.30\"\n}\n",
+    );
+    let node_version_facts =
+        terraform_facts(&offing::port::compat_check::support::RepositoryFile {
+            path: "infra/main.tf".into(),
+            workspace: "infra".into(),
+            contents: std::fs::read_to_string(temp.path().join("infra/main.tf")).unwrap(),
+        });
+    assert_eq!(node_version_facts.len(), 2);
+    assert_eq!(node_version_facts[0].purl, "pkg:generic/kube-apiserver");
+    assert_eq!(node_version_facts[1].purl, "pkg:generic/kubelet");
+    assert_eq!(node_version_facts[1].version, "1.30.0");
+    assert_eq!(node_version_facts[1].location.line, Some(3.0));
+    let skew = evaluate_kubernetes(&repository).unwrap();
+    assert_eq!(skew.len(), 1);
+    assert_eq!(skew[0].subject.purl, "pkg:generic/kubelet");
+
+    temp.write(
+        "infra/main.tf",
+        "resource \"google_container_cluster\" \"main\" {\n  min_master_version = \"1.36\"\n  version = \"1.30\"\n}\n",
+    );
+    let ignored_control_plane_version =
+        terraform_facts(&offing::port::compat_check::support::RepositoryFile {
+            path: "infra/main.tf".into(),
+            workspace: "infra".into(),
+            contents: std::fs::read_to_string(temp.path().join("infra/main.tf")).unwrap(),
+        });
+    assert_eq!(ignored_control_plane_version.len(), 1);
+    assert_eq!(
+        ignored_control_plane_version[0].purl,
+        "pkg:generic/kube-apiserver"
+    );
+
     temp.write("infra/main.tf", cluster);
     let alone = evaluate_kubernetes(&repository).unwrap();
     assert!(alone.is_empty());

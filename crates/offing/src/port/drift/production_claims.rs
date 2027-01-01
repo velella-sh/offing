@@ -31,7 +31,7 @@ static KUSTOMIZATION_PATH: LazyLock<Regex> =
 static BLOCK_HEADER: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r#"^\s*"([^"\n]+)""#).expect("block header"));
 
-const SKIPPED: [&str; 19] = [
+const SKIPPED: [&str; 18] = [
     ".git",
     ".hg",
     ".mypy_cache",
@@ -50,7 +50,6 @@ const SKIPPED: [&str; 19] = [
     "testdata",
     "vendor",
     "venv",
-    "vendor",
 ];
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

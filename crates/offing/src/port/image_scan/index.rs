@@ -12,8 +12,8 @@ use crate::port::offing_error::{PortError, PortResult};
 use crate::port::reporters::shared::finding_order;
 use crate::port::sbom_scan::active_data_info;
 use crate::types::{
-    Confidence, Finding, ImageComponent, ImageComponentKind, ImageComponentStatus, ScanCoverage,
-    ScanResult, ScanResultImage, ScanResultSchemaVersion, SourceLocation,
+    Confidence, Finding, ImageComponent, ImageComponentStatus, ScanCoverage, ScanResult,
+    ScanResultImage, ScanResultSchemaVersion,
 };
 
 use super::input::{ImageInput, read_image};
@@ -161,14 +161,6 @@ pub fn evaluate(
     Ok((ImageComponentStatus::Affected, findings))
 }
 
-fn location_key(location: &SourceLocation) -> String {
-    format!(
-        "{}:{}",
-        location.path,
-        location.line.map(|line| line as i64).unwrap_or(0)
-    )
-}
-
 /// ```typescript
 /// scanImage(input: ImageInput, root = process.cwd(), workspaceOnly = false): Promise<ScanResult>
 /// ```
@@ -221,7 +213,6 @@ pub fn scan_image(
     } else {
         Vec::new()
     };
-    let _ = location_key;
     Ok(ScanResult {
         schema_version: ScanResultSchemaVersion::OffingScanV1,
         root,
@@ -252,13 +243,4 @@ pub fn scan_image(
         }),
         incompatibilities: None,
     })
-}
-
-/// Kept for callers that need the component kind name.
-pub fn kind_name(kind: ImageComponentKind) -> &'static str {
-    match kind {
-        ImageComponentKind::Os => "os",
-        ImageComponentKind::Runtime => "runtime",
-        ImageComponentKind::Package => "package",
-    }
 }

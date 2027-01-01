@@ -5,7 +5,7 @@ use std::sync::LazyLock;
 use regex::Regex;
 use serde_json::Value;
 
-use crate::port::required::{js_number, js_string};
+use crate::port::required::js_number;
 
 use super::types::{InventoryItem, StaticImporter};
 
@@ -442,9 +442,4 @@ pub fn importer() -> StaticImporter {
         detect: detect_import,
         items: items_import,
     }
-}
-
-/// Kept for callers that render raw state values through the JS string conversion.
-pub fn value_text(value: Option<&Value>) -> String {
-    js_string(value)
 }

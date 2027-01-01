@@ -10,9 +10,7 @@ use crate::port::ebb_data::load_data_file;
 use crate::port::offing_error::{PortError, PortResult, js_json_parse};
 use crate::port::required::JsError;
 
-use super::types::{
-    InventoryImporter, InventoryItem, InventoryReport, InventoryResult, StaticImporter,
-};
+use super::types::{InventoryImporter, InventoryReport, InventoryResult, StaticImporter};
 
 fn from_js(error: JsError) -> PortError {
     PortError {
@@ -132,9 +130,4 @@ pub fn run_built_in_inventory(files: &[String], only: Option<&str>) -> PortResul
         .map(|importer| importer as &dyn InventoryImporter)
         .collect();
     run_inventory(files, &refs, only)
-}
-
-/// Keep the item conversion available to tests that only need one item.
-pub fn item_to_value(item: &InventoryItem) -> Value {
-    item.to_value()
 }

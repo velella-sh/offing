@@ -49,7 +49,8 @@ fn node_attribute(resource_type: &str) -> Option<&'static str> {
     Some(match resource_type {
         "aws_eks_node_group" => "version",
         "azurerm_kubernetes_cluster_node_pool" => "orchestrator_version",
-        "google_container_node_pool" | "google_container_cluster" => "version",
+        "google_container_node_pool" => "version",
+        "google_container_cluster" => "node_version",
         _ => return None,
     })
 }

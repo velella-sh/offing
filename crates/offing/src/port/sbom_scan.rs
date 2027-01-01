@@ -4,6 +4,7 @@ use std::cmp::Ordering;
 use std::io::Read;
 
 use chrono::{SecondsFormat, Utc};
+use indexmap::IndexMap;
 use serde_json::{Map, Value};
 use velella_ebb::types::domain::{DataInfo, EvidenceSource, Severity};
 
@@ -169,14 +170,13 @@ pub fn scan_sbom(input: &Value, root: &str, path: &str) -> PortResult<ScanResult
         };
         scan_sbom_input(input, &mut options)?
     };
-    let mut findings: Vec<Finding> = Vec::new();
+    let mut deduped: IndexMap<String, Finding> = IndexMap::new();
     for component in &results {
         for finding in findings_for(path, component)? {
-            if !findings.iter().any(|existing| existing.id == finding.id) {
-                findings.push(finding);
-            }
+            deduped.insert(finding.id.clone(), finding);
         }
     }
+    let mut findings: Vec<Finding> = deduped.into_values().collect();
     findings.sort_by(|left, right| {
         let order = finding_order(left, right).unwrap_or(0.0);
         if order < 0.0 {

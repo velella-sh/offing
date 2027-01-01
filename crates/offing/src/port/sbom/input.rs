@@ -419,6 +419,9 @@ fn spdx3_components(document: &Value) -> PortResult<Vec<SbomComponent>> {
     Ok(found)
 }
 
+// `velella_ebb::sbom::read::read_sbom` clones its input and drops the clone recursively, which
+// overflows the stack on deeply nested SBOMs (the 1000-level nesting fixture). Keep this iterative
+// reader over Ebb's document helpers until the crate exposes a borrowed reader.
 fn read_components(
     input: &Value,
     format: SbomFormat,
@@ -542,13 +545,7 @@ fn scan_ebb(
             }
             if usable.is_empty() {
                 let pointer = component_location(component, format);
-                let name = component
-                    .name
-                    .as_deref()
-                    .map(js_trim)
-                    .filter(|name| !name.is_empty())
-                    .map(str::to_owned)
-                    .unwrap_or_else(|| pointer.clone());
+                let name = missing_purl_name(component.name.as_deref(), &pointer);
                 if let Some(callback) = options.on_missing_purl.as_deref_mut() {
                     callback(&name, &pointer);
                 }
@@ -562,7 +559,8 @@ fn scan_ebb(
     match result {
         Ok(results) => Ok(results),
         Err(error) => {
-            let message = format!("Expected a {format_label} SBOM: {}", error.message);
+            let article = if expected == "cyclonedx" { "a" } else { "an" };
+            let message = format!("Expected {article} {format_label} SBOM: {}", error.message);
             Err(if expected == "cyclonedx" {
                 cyclone_dx_error_new(&message)
             } else {
@@ -643,6 +641,13 @@ fn invalid_sbom(message: impl Into<String>) -> PortError {
     PortError::offing("invalid-sbom", message)
 }
 
+fn missing_purl_name(name: Option<&str>, pointer: &str) -> String {
+    match name {
+        Some(name) if !js_trim(name).is_empty() => name.to_owned(),
+        _ => pointer.to_owned(),
+    }
+}
+
 fn scan_syft(artifacts: &Value, options: &mut ScanInputOptions<'_>) -> PortResult<Vec<Value>> {
     let Value::Array(artifacts) = artifacts else {
         return Err(invalid_sbom("Syft artifacts must be an array."));
@@ -655,11 +660,8 @@ fn scan_syft(artifacts: &Value, options: &mut ScanInputOptions<'_>) -> PortResul
         }
         let purl = value.get("purl");
         if purl.is_none() || purl.is_some_and(|value| value.as_str() == Some("")) {
-            let name = value
-                .get("name")
-                .and_then(Value::as_str)
-                .unwrap_or(&location)
-                .to_owned();
+            let raw_name = value.get("name").and_then(Value::as_str);
+            let name = missing_purl_name(Some(raw_name.unwrap_or(&location)), &location);
             if let Some(callback) = options.on_missing_purl.as_deref_mut() {
                 callback(&name, &location);
             }

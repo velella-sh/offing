@@ -357,6 +357,22 @@ fn representative_importers_emit_exact_items() {
 }
 
 #[test]
+fn azure_aks_pool_pointers_use_filtered_object_indices() {
+    let entry = json!({
+        "kubernetesVersion": "1.31.5",
+        "agentPoolProfiles": [null, { "orchestratorVersion": "1.30.4" }, "bad"]
+    });
+    let versions = offing::port::inventory::azure::aks_versions(&entry);
+    assert_eq!(versions.len(), 2);
+    assert_eq!(versions[0].pointer_suffix, "kubernetesVersion");
+    assert_eq!(
+        versions[1].pointer_suffix,
+        "agentPoolProfiles/0/orchestratorVersion"
+    );
+    assert_eq!(versions[1].version.as_deref(), Some("1.30.4"));
+}
+
+#[test]
 fn os_release_bundle_and_rolling_tag_follow_the_baseline() {
     let bundle = repo_fixture("tests/fixtures/inventory/os-release/bundle.txt");
     let report = run_built_in_inventory(&[bundle], None).unwrap();

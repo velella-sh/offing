@@ -2,7 +2,8 @@ mod artifacts_common;
 
 use artifacts_common::{TempDir, assert_schema, fixture_files, repo_fixture};
 use offing::port::sbom::input::{
-    ScanInputOptions, scan_cyclone_dx, scan_cyclone_dx_file, scan_spdx, scan_spdx_file,
+    ScanInputOptions, scan_cyclone_dx, scan_cyclone_dx_file, scan_ebb_with, scan_sbom_input,
+    scan_spdx, scan_spdx_file,
 };
 use offing::port::sbom_scan::scan_sbom_file;
 use serde_json::{Value, json};
@@ -256,8 +257,68 @@ fn spdx_fixture_reports_reference_locations_and_errors() {
         }] }])),
     ];
     for input in bad {
-        assert_eq!(error_name(scan_spdx(&input)).0, "SpdxError", "{input}");
+        let (name, message) = error_name(scan_spdx(&input));
+        assert_eq!(name, "SpdxError", "{input}");
+        assert!(message.starts_with("Expected an SPDX SBOM:"), "{message}");
     }
+}
+
+#[test]
+fn missing_purl_names_keep_padding_and_fall_back_for_blank_names() {
+    let mut names: Vec<(String, String)> = Vec::new();
+    let mut options = ScanInputOptions {
+        check: None,
+        on_missing_purl: Some(&mut |name, pointer| {
+            names.push((name.to_owned(), pointer.to_owned()));
+        }),
+        on_component: None,
+    };
+    let document = bom(json!([
+        { "name": "  orders  " },
+        { "name": "   " },
+        { "name": "" },
+        {}
+    ]));
+    assert!(
+        scan_ebb_with(&document, &mut options, "cyclonedx")
+            .unwrap()
+            .is_empty()
+    );
+    assert_eq!(
+        names,
+        [
+            ("  orders  ".into(), "/components/0".into()),
+            ("/components/1".into(), "/components/1".into()),
+            ("/components/2".into(), "/components/2".into()),
+            ("/components/3".into(), "/components/3".into()),
+        ]
+    );
+
+    names.clear();
+    let mut options = ScanInputOptions {
+        check: None,
+        on_missing_purl: Some(&mut |name, pointer| {
+            names.push((name.to_owned(), pointer.to_owned()));
+        }),
+        on_component: None,
+    };
+    let syft = json!({
+        "descriptor": { "name": "syft" },
+        "artifacts": [
+            { "name": "  padded  " },
+            { "name": "   " },
+            {}
+        ]
+    });
+    assert!(scan_sbom_input(&syft, &mut options).unwrap().is_empty());
+    assert_eq!(
+        names,
+        [
+            ("  padded  ".into(), "/artifacts/0".into()),
+            ("/artifacts/1".into(), "/artifacts/1".into()),
+            ("/artifacts/2".into(), "/artifacts/2".into()),
+        ]
+    );
 }
 
 #[test]

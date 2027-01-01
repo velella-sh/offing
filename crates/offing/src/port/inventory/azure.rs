@@ -159,15 +159,12 @@ pub fn aks_versions(entry: &Value) -> Vec<AksVersion> {
         pointer_suffix: "kubernetesVersion".into(),
         version: string(entry.get("kubernetesVersion")),
     }];
-    let pools = entry
+    let pools: Vec<&Value> = entry
         .get("agentPoolProfiles")
         .and_then(Value::as_array)
-        .cloned()
+        .map(|items| items.iter().filter(|pool| pool.is_object()).collect())
         .unwrap_or_default();
     for (index, pool) in pools.iter().enumerate() {
-        if !pool.is_object() {
-            continue;
-        }
         versions.push(AksVersion {
             pointer_suffix: format!("agentPoolProfiles/{index}/orchestratorVersion"),
             version: string(pool.get("orchestratorVersion")),

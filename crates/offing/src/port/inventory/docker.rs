@@ -7,7 +7,7 @@ use serde_json::Value;
 use velella_ebb::purl::{PackageUrl, format_purl};
 
 use crate::port::detectors::container::parse_image::parse_image_reference;
-use crate::port::required::{js_number, js_trim};
+use crate::port::required::js_trim;
 
 use super::types::{InventoryItem, StaticImporter};
 
@@ -315,9 +315,4 @@ pub fn importer() -> StaticImporter {
         detect: detect_import,
         items: items_import,
     }
-}
-
-/// Kept for API parity with the placeholders that formatted image ids as numbers.
-pub fn _number_text(value: f64) -> String {
-    js_number(value)
 }

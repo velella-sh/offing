@@ -55,9 +55,6 @@ pub fn image_facts(file: &RepositoryFile, value: &str, line: f64) -> Vec<Version
     let Some(image) = parse_image_reference(value).ok().flatten() else {
         return Vec::new();
     };
-    let Some(registry) = image.get("registry").and_then(Value::as_str) else {
-        return Vec::new();
-    };
     let repository = image
         .get("repository")
         .and_then(Value::as_str)
@@ -65,7 +62,6 @@ pub fn image_facts(file: &RepositoryFile, value: &str, line: f64) -> Vec<Version
     let Some(tag) = image.get("tag").and_then(Value::as_str) else {
         return Vec::new();
     };
-    let _ = registry;
     if repository == "nvidia/cuda" {
         return match CUDA_TAG.find(tag) {
             Some(found) => vec![fact(file, CUDA, found.as_str(), line, line_extra())],
