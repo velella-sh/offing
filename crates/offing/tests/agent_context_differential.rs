@@ -68,6 +68,16 @@ fn option_outcome<T: Serialize>(value: Option<T>) -> Result<Outcome, String> {
     }
 }
 
+fn normalize_recorded_path(path: &str) -> String {
+    let slash = path.replace('\\', "/");
+    let bytes = slash.as_bytes();
+    if bytes.len() >= 2 && bytes[0].is_ascii_alphabetic() && bytes[1] == b':' {
+        slash[2..].to_owned()
+    } else {
+        slash
+    }
+}
+
 fn strings(value: Option<&Value>) -> Vec<String> {
     value
         .and_then(Value::as_array)
@@ -310,12 +320,21 @@ fn context_adapter(input: &Value) -> Result<Outcome, String> {
         "prompt.parseArguments" => {
             let args = strings(input.get("args"));
             match parse_prompt_arguments(&args) {
-                Ok(parsed) => value_outcome(parsed),
+                Ok(mut parsed) => {
+                    parsed.path = normalize_recorded_path(&parsed.path);
+                    value_outcome(parsed)
+                }
                 Err(message) => value_outcome(message),
             }
         }
         _ => Err(format!("unknown agent-context adapter op {op}")),
     }
+}
+
+#[test]
+fn recorded_paths_ignore_host_path_syntax() {
+    assert_eq!(normalize_recorded_path("/repo"), "/repo");
+    assert_eq!(normalize_recorded_path(r"D:\repo"), "/repo");
 }
 
 #[test]

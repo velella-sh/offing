@@ -86,8 +86,18 @@ fn hook_findings(value: Option<&Value>) -> Result<Vec<HookFinding>, String> {
     HookFinding::from_values(&items).ok_or_else(|| "invalid hook finding fixture".to_owned())
 }
 
+fn normalize_recorded_path(path: &str) -> String {
+    let slash = path.replace('\\', "/");
+    let bytes = slash.as_bytes();
+    if bytes.len() >= 2 && bytes[0].is_ascii_alphabetic() && bytes[1] == b':' {
+        slash[2..].to_owned()
+    } else {
+        slash
+    }
+}
+
 fn host_parse(host: &str, payload: &Value, env: &Value) -> Option<HookEdit> {
-    match host {
+    let edit = match host {
         "claude-code" => parse_claude_code_payload(payload, env),
         "cline" => parse_cline_payload(payload, env),
         "codex" => parse_codex_payload(payload, env),
@@ -96,7 +106,11 @@ fn host_parse(host: &str, payload: &Value, env: &Value) -> Option<HookEdit> {
         "devin" => parse_devin_payload(payload, env),
         "gemini" => parse_gemini_payload(payload, env),
         _ => None,
-    }
+    }?;
+    Some(HookEdit {
+        root: normalize_recorded_path(&edit.root),
+        files: edit.files,
+    })
 }
 
 fn host_respond(host: &str, findings: &[HookFinding]) -> Option<HookResponse> {
@@ -253,6 +267,12 @@ fn hooks_adapter(input: &Value) -> Result<Outcome, String> {
         }
         _ => Err(format!("unknown agent-hooks adapter op {op}")),
     }
+}
+
+#[test]
+fn recorded_paths_ignore_host_path_syntax() {
+    assert_eq!(normalize_recorded_path("/repo"), "/repo");
+    assert_eq!(normalize_recorded_path(r"D:\repo"), "/repo");
 }
 
 #[test]

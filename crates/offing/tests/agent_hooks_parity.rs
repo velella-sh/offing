@@ -2352,9 +2352,9 @@ fn pre_write_checks_codex_patches_and_missing_context() {
 #[test]
 fn pre_write_skips_links_outside_root_and_handles_missing_files_silently() {
     let (_temp, root) = repository(&[]);
-    let outside = TempDir::new("outside");
     #[cfg(unix)]
     {
+        let outside = TempDir::new("outside");
         std::os::unix::fs::symlink(outside.path(), Path::new(&root).join("linked")).unwrap();
         let escaped = check_prewrite(
             &root,
