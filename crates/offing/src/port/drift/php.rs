@@ -8,9 +8,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::port::detectors::ci_images::parse_circleci::parse_circleci;
 use crate::port::detectors::ci_images::parse_gitlab_ci::gitlab_references;
-use crate::port::detectors::container::parse_dockerfile::{
-    DockerfileDeclaration, parse_dockerfile,
-};
+use crate::port::detectors::container::parse_dockerfile::DockerfileDeclaration;
 use crate::port::detectors::github_actions_matrix::{Node, Scalar, ScalarValue};
 use crate::port::detectors::php::parse_composer_json::parse_composer_json;
 use crate::port::detectors::php::parse_composer_lock::parse_composer_lock;
@@ -18,9 +16,10 @@ use crate::port::detectors::php::parse_php_runtime::{
     MAXIMUM_INPUT_BYTES, PINNED_PHP_VERSION, parse_php_version, parse_tool_versions,
 };
 use crate::port::drift::types::{
-    DriftCollector, ImageReference, PinKind, Resolved, RuntimePin, js_fancy_regex, js_regex,
-    js_trim, json_line, json_str, map_node, node_text, parse_image_ref, path_basename,
-    posix_dirname, read_text_optional, split_crlf_lines, walk_files, yaml_document,
+    DriftCollector, ImageReference, PinKind, Resolved, RuntimePin, dockerfile_declarations,
+    js_fancy_regex, js_regex, js_trim, json_line, json_str, map_node, native_parent_basename,
+    node_text, parse_image_ref, path_basename, read_text_optional, split_crlf_lines, walk_files,
+    yaml_document,
 };
 use crate::port::paths::relative_posix;
 use crate::port::required::CoreResult;
@@ -98,7 +97,7 @@ fn file_kind(name: &str, directory: &str) -> Option<&'static str> {
         Some("circleci")
     } else if WORKFLOW_NAME.is_match(name)
         && path_basename(directory) == "workflows"
-        && path_basename(&posix_dirname(directory)) == ".github"
+        && native_parent_basename(directory) == ".github"
     {
         Some("workflow")
     } else {
@@ -320,7 +319,7 @@ fn image_pins(
 
 fn collect_dockerfile(contents: &str, path: &str, pins: &mut Vec<RuntimePin>) {
     let name = path_basename(path);
-    for declaration in parse_dockerfile(contents) {
+    for declaration in dockerfile_declarations(contents) {
         match declaration {
             DockerfileDeclaration::Image { value, line } => {
                 if let Some(pin) = image_pin(path, line, &format!("{name} FROM"), &value) {

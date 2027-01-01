@@ -25310,6 +25310,317 @@
           }
         ]
       }
+    },
+    {
+      "id": "edge-go-collect-Dockerfile-bom",
+      "input": {
+        "op": "collect",
+        "runtime": "go",
+        "files": {
+          "Dockerfile": "﻿FROM golang\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": "Dockerfile",
+            "line": 1,
+            "source": "Dockerfile FROM",
+            "raw": "golang",
+            "kind": "pin",
+            "unresolved": "the image has no tag, so it follows the latest release"
+          }
+        ]
+      }
+    },
+    {
+      "id": "edge-rust-collect-Dockerfile-bom",
+      "input": {
+        "op": "collect",
+        "runtime": "rust",
+        "files": {
+          "Dockerfile": "﻿FROM rust\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": "Dockerfile",
+            "line": 1,
+            "source": "Dockerfile FROM",
+            "raw": "rust",
+            "kind": "pin",
+            "unresolved": "the image has no tag, so it follows the latest release"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-yaml-10",
+      "input": {
+        "op": "collect",
+        "runtime": "go",
+        "files": {
+          ".github/workflows/ci.yml": "name: test\nenv:\n  VERSION: &version 20\njobs:\n  build:\n    steps:\n      - uses: actions/setup-go@v5\n        with:\n          go-version: *version\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "dotnet-yaml-4",
+      "input": {
+        "op": "collect",
+        "runtime": "dotnet",
+        "files": {
+          ".github/workflows/ci.yml": "name: test\nenv:\n  VERSION: &version 20\njobs:\n  build:\n    steps:\n      - uses: actions/setup-dotnet@v4\n        with:\n          dotnet-version: 0x14\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "dotnet-yaml-6",
+      "input": {
+        "op": "collect",
+        "runtime": "dotnet",
+        "files": {
+          ".github/workflows/ci.yml": "name: test\nenv:\n  VERSION: &version 20\njobs:\n  build:\n    steps:\n      - uses: actions/setup-dotnet@v4\n        with:\n          dotnet-version: !!str 20\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": ".github/workflows/ci.yml",
+            "line": 9,
+            "source": "actions/setup-dotnet dotnet-version",
+            "raw": "20",
+            "kind": "pin",
+            "group": ".github/workflows/ci.yml:job:build",
+            "unresolved": "the value names no minor version, so the release line is unknown."
+          }
+        ]
+      }
+    },
+    {
+      "id": "java-yaml-10",
+      "input": {
+        "op": "collect",
+        "runtime": "java",
+        "files": {
+          ".github/workflows/ci.yml": "name: test\nenv:\n  VERSION: &version 20\njobs:\n  build:\n    steps:\n      - uses: actions/setup-java@v4\n        with:\n          java-version: *version\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "nodejs-yaml-6",
+      "input": {
+        "op": "collect",
+        "runtime": "nodejs",
+        "files": {
+          ".github/workflows/ci.yml": "name: test\nenv:\n  VERSION: &version 20\njobs:\n  build:\n    steps:\n      - uses: actions/setup-node@v4\n        with:\n          node-version: !!str 20\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": ".github/workflows/ci.yml",
+            "line": 9,
+            "source": "actions/setup-node node-version",
+            "raw": "20",
+            "kind": "pin",
+            "release": "20"
+          }
+        ]
+      }
+    },
+    {
+      "id": "php-yaml-10",
+      "input": {
+        "op": "collect",
+        "runtime": "php",
+        "files": {
+          ".github/workflows/ci.yml": "name: test\nenv:\n  VERSION: &version 20\njobs:\n  build:\n    steps:\n      - uses: shivammathur/setup-php@v2\n        with:\n          php-version: *version\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "python-yaml-10",
+      "input": {
+        "op": "collect",
+        "runtime": "python",
+        "files": {
+          ".github/workflows/ci.yml": "name: test\nenv:\n  VERSION: &version 20\njobs:\n  build:\n    steps:\n      - uses: actions/setup-python@v5\n        with:\n          python-version: *version\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "ruby-yaml-10",
+      "input": {
+        "op": "collect",
+        "runtime": "ruby",
+        "files": {
+          ".github/workflows/ci.yml": "name: test\nenv:\n  VERSION: &version 20\njobs:\n  build:\n    steps:\n      - uses: ruby/setup-ruby@v1\n        with:\n          ruby-version: *version\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "elixir-yaml-10",
+      "input": {
+        "op": "collect",
+        "runtime": "elixir",
+        "files": {
+          ".github/workflows/ci.yml": "name: test\nenv:\n  VERSION: &version 20\njobs:\n  build:\n    steps:\n      - uses: erlef/setup-beam@v1\n        with:\n          elixir-version: *version\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "erlang-yaml-10",
+      "input": {
+        "op": "collect",
+        "runtime": "erlang",
+        "files": {
+          ".github/workflows/ci.yml": "name: test\nenv:\n  VERSION: &version 20\njobs:\n  build:\n    steps:\n      - uses: erlef/setup-beam@v1\n        with:\n          otp-version: *version\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "terraform-yaml-10",
+      "input": {
+        "op": "collect",
+        "runtime": "terraform",
+        "files": {
+          ".github/workflows/ci.yml": "name: test\nenv:\n  VERSION: &version 20\njobs:\n  build:\n    steps:\n      - uses: hashicorp/setup-terraform@v3\n        with:\n          terraform_version: *version\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "large-radix",
+      "input": {
+        "op": "compareReleases",
+        "a": "0x100000000000000000000000000000000",
+        "b": "2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": 3.402823669209385e+38
+      }
+    },
+    {
+      "id": "prod-drift-lambda-analyze",
+      "input": {
+        "op": "analyze",
+        "fixture": "tests/fixtures/prod-drift/lambda/repo"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "schemaVersion": "offing.drift.v1",
+          "runtimes": [
+            {
+              "runtime": "nodejs",
+              "pins": [
+                {
+                  "path": "services/billing/.nvmrc",
+                  "line": 1,
+                  "source": ".nvmrc",
+                  "raw": "22",
+                  "kind": "pin",
+                  "release": "22"
+                }
+              ],
+              "releases": [
+                "22"
+              ],
+              "floorConflicts": [],
+              "drifted": false
+            },
+            {
+              "runtime": "python",
+              "pins": [
+                {
+                  "path": "services/reports/.python-version",
+                  "line": 1,
+                  "source": ".python-version",
+                  "raw": "3.12",
+                  "kind": "pin",
+                  "group": ".python-version:services/reports/.python-version",
+                  "release": "3.12"
+                }
+              ],
+              "releases": [
+                "3.12"
+              ],
+              "floorConflicts": [],
+              "drifted": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prod-drift-eks-analyze",
+      "input": {
+        "op": "analyze",
+        "fixture": "tests/fixtures/prod-drift/eks/repo"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "schemaVersion": "offing.drift.v1",
+          "runtimes": []
+        }
+      }
+    },
+    {
+      "id": "prod-drift-k8s-analyze",
+      "input": {
+        "op": "analyze",
+        "fixture": "tests/fixtures/prod-drift/k8s/repo"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "schemaVersion": "offing.drift.v1",
+          "runtimes": []
+        }
+      }
     }
   ]
 }

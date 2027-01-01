@@ -9,15 +9,14 @@ use serde_json::Value;
 
 use crate::port::detectors::ci_images::parse_circleci::parse_circleci;
 use crate::port::detectors::ci_images::parse_gitlab_ci::gitlab_references;
-use crate::port::detectors::container::parse_dockerfile::{
-    DockerfileDeclaration, parse_dockerfile,
-};
+use crate::port::detectors::container::parse_dockerfile::DockerfileDeclaration;
 use crate::port::detectors::github_actions_matrix::{Node, Scalar, ScalarValue};
 use crate::port::drift::dockerfile_arg::arg_images;
 use crate::port::drift::types::{
-    DriftCollector, ImageReference, PinKind, Resolved, RuntimePin, js_fancy_regex,
-    js_is_whitespace, js_regex, js_trim, js_trim_start, map_node, node_text, parse_image_ref,
-    path_basename, read_text_optional, split_crlf_lines, walk_files, yaml_document,
+    DriftCollector, ImageReference, PinKind, Resolved, RuntimePin, dockerfile_declarations,
+    js_fancy_regex, js_is_whitespace, js_regex, js_trim, js_trim_start, map_node, node_text,
+    parse_image_ref, path_basename, read_text_optional, split_crlf_lines, walk_files,
+    yaml_document,
 };
 use crate::port::paths::relative_posix;
 use crate::port::required::{CoreResult, JsError};
@@ -533,7 +532,7 @@ pub fn collect_root_files(
 }
 
 fn collect_dockerfile(pins: &mut Vec<RuntimePin>, path: &str, contents: &str) {
-    for declaration in parse_dockerfile(contents) {
+    for declaration in dockerfile_declarations(contents) {
         match declaration {
             DockerfileDeclaration::Dynamic { value, line } => {
                 if names_python_image(&value) {

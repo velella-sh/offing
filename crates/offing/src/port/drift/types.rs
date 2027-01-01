@@ -5,6 +5,9 @@ use std::path::Path;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
+use crate::port::detectors::container::parse_dockerfile::{
+    DockerfileDeclaration, parse_dockerfile,
+};
 use crate::port::detectors::github_actions_matrix::{Document, Node, ScalarValue, map_get};
 use crate::port::detectors::kubernetes::index::yaml;
 use crate::port::detectors::package_support::{locale_cmp, resolve_path};
@@ -262,6 +265,21 @@ pub fn path_basename(path: &str) -> String {
         .unwrap_or_default()
 }
 
+pub fn native_parent_basename(path: &str) -> String {
+    Path::new(path)
+        .parent()
+        .and_then(Path::file_name)
+        .map(|name| name.to_string_lossy().into_owned())
+        .unwrap_or_default()
+}
+
+pub fn native_dirname(path: &str) -> String {
+    match Path::new(path).parent() {
+        Some(parent) if !parent.as_os_str().is_empty() => parent.to_string_lossy().into_owned(),
+        _ => ".".to_owned(),
+    }
+}
+
 pub fn posix_dirname(path: &str) -> String {
     match path.rfind('/') {
         None => ".".to_owned(),
@@ -369,7 +387,16 @@ pub fn yaml_document(contents: &str) -> Option<Document> {
     yaml::parse_single(contents).ok().flatten()
 }
 
+/// Parse Dockerfile declarations after trimming a leading UTF-8 BOM the way JavaScript `trim` does.
+pub fn dockerfile_declarations(contents: &str) -> Vec<DockerfileDeclaration> {
+    let stripped = contents.strip_prefix('\u{feff}').unwrap_or(contents);
+    parse_dockerfile(stripped)
+}
+
 pub fn node_text(node: &Node) -> Option<String> {
+    if yaml::is_alias_scalar(node) {
+        return None;
+    }
     let scalar = node.scalar()?;
     match &scalar.value {
         ScalarValue::String(text) => Some(js_trim(text).to_owned()),

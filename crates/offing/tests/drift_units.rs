@@ -6,7 +6,7 @@ use offing::port::compat_check::facts::{
 };
 use offing::port::detectors::ruby::parse_gemspec::parse_gemspec;
 use offing::port::drift::dockerfile_arg::arg_images;
-use offing::port::drift::dotnet::align as align_dotnet;
+use offing::port::drift::dotnet::{align as align_dotnet, collect as collect_dotnet};
 use offing::port::drift::go::collect as collect_go;
 use offing::port::drift::index::{
     DRIFT_COLLECTORS, analyze_drift, compare_releases, lowest_in_scope, scope_contains,
@@ -20,6 +20,7 @@ use offing::port::drift::python::{
 use offing::port::drift::ruby::{
     align as align_ruby, collect as collect_ruby, setup_ruby_versions,
 };
+use offing::port::drift::rust::collect as collect_rust;
 use offing::port::drift::terraform::collect as collect_terraform;
 use offing::port::drift::types::{DriftCollector, PinKind, RuntimePin, js_pattern, js_regex};
 use offing::port::required::CoreResult;
@@ -1004,4 +1005,149 @@ fn facts_include_table_purls_and_collect_repository_statements() {
     assert_eq!(node.version, "20");
     assert_eq!(node.line, Some(true));
     assert_eq!(facts.len(), 4);
+}
+
+#[test]
+fn analyze_drift_prod_drift_fixtures() {
+    let lambda = TempRepo::fixture("prod-lambda", "tests/fixtures/prod-drift/lambda/repo");
+    let report = analyze_drift(lambda.path(), None).unwrap();
+    assert_eq!(
+        serde_json::to_value(&report).unwrap(),
+        json!({
+            "schemaVersion": "offing.drift.v1",
+            "runtimes": [
+                {
+                    "runtime": "nodejs",
+                    "pins": [{
+                        "path": "services/billing/.nvmrc",
+                        "line": 1,
+                        "source": ".nvmrc",
+                        "raw": "22",
+                        "kind": "pin",
+                        "release": "22"
+                    }],
+                    "releases": ["22"],
+                    "floorConflicts": [],
+                    "drifted": false
+                },
+                {
+                    "runtime": "python",
+                    "pins": [{
+                        "path": "services/reports/.python-version",
+                        "line": 1,
+                        "source": ".python-version",
+                        "raw": "3.12",
+                        "kind": "pin",
+                        "group": ".python-version:services/reports/.python-version",
+                        "release": "3.12"
+                    }],
+                    "releases": ["3.12"],
+                    "floorConflicts": [],
+                    "drifted": false
+                }
+            ]
+        })
+    );
+    let node = report
+        .runtimes
+        .iter()
+        .find(|runtime| runtime.runtime == "nodejs")
+        .unwrap();
+    assert_eq!(node.pins[0].release.as_deref(), Some("22"));
+    let python = report
+        .runtimes
+        .iter()
+        .find(|runtime| runtime.runtime == "python")
+        .unwrap();
+    assert_eq!(python.pins[0].release.as_deref(), Some("3.12"));
+
+    for (label, path) in [
+        ("prod-eks", "tests/fixtures/prod-drift/eks/repo"),
+        ("prod-k8s", "tests/fixtures/prod-drift/k8s/repo"),
+    ] {
+        let repo = TempRepo::fixture(label, path);
+        let report = analyze_drift(repo.path(), None).unwrap();
+        assert!(report.runtimes.is_empty(), "{label}");
+    }
+}
+
+type UnreadableCase = (
+    fn(&str) -> CoreResult<Vec<RuntimePin>>,
+    &'static [(&'static str, &'static str)],
+    &'static str,
+    &'static str,
+);
+
+#[test]
+fn collectors_skip_unreadable_files_and_directories_and_keep_the_rest() {
+    if cfg!(windows) {
+        return;
+    }
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+
+        let cases: [UnreadableCase; 4] = [
+            (
+                collect_python,
+                &[
+                    (".python-version", "3.12\n"),
+                    ("locked/.python-version", "3.9\n"),
+                ],
+                "Dockerfile",
+                "FROM python:3.8\n",
+            ),
+            (
+                collect_dotnet,
+                &[("global.json", "{ \"sdk\": { \"version\": \"8.0.100\" } }\n")],
+                "Dockerfile",
+                "FROM mcr.microsoft.com/dotnet/sdk:6.0\n",
+            ),
+            (
+                collect_go,
+                &[(".go-version", "1.22\n")],
+                "Dockerfile",
+                "FROM golang:1.20\n",
+            ),
+            (
+                collect_rust,
+                &[("rust-toolchain", "1.75\n")],
+                "Dockerfile",
+                "FROM rust:1.70\n",
+            ),
+        ];
+
+        for (collect, files, blocked, blocked_contents) in cases {
+            let mut all_files: Vec<(&str, &str)> = files.to_vec();
+            all_files.push((blocked, blocked_contents));
+            all_files.push(("locked/.keep", ""));
+            let repo = TempRepo::with_files("unreadable", &all_files);
+            let blocked_path = std::path::Path::new(repo.path()).join(blocked);
+            let locked_path = std::path::Path::new(repo.path()).join("locked");
+            std::fs::set_permissions(&blocked_path, std::fs::Permissions::from_mode(0o000))
+                .unwrap();
+            std::fs::set_permissions(&locked_path, std::fs::Permissions::from_mode(0o000)).unwrap();
+            let result = collect(repo.path());
+            let privileged = std::fs::read(&blocked_path).is_ok();
+            std::fs::set_permissions(&blocked_path, std::fs::Permissions::from_mode(0o644))
+                .unwrap();
+            std::fs::set_permissions(&locked_path, std::fs::Permissions::from_mode(0o755)).unwrap();
+            let pins = result.unwrap();
+            let paths: std::collections::HashSet<&str> =
+                pins.iter().map(|pin| pin.path.as_str()).collect();
+            assert!(
+                files
+                    .iter()
+                    .any(|(path, _)| { !path.starts_with("locked/") && paths.contains(path) }),
+                "no readable top-level source was reported"
+            );
+            if !privileged {
+                assert!(!paths.contains(blocked), "{blocked}");
+                assert!(
+                    !paths.iter().any(|path| path.starts_with("locked/")),
+                    "reported a file below the unreadable directory"
+                );
+            }
+        }
+    }
 }

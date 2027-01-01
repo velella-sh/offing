@@ -9,9 +9,7 @@ use serde_json::Value;
 
 use crate::port::detectors::ci_images::parse_circleci::parse_circleci;
 use crate::port::detectors::ci_images::parse_gitlab_ci::gitlab_references;
-use crate::port::detectors::container::parse_dockerfile::{
-    DockerfileDeclaration, parse_dockerfile,
-};
+use crate::port::detectors::container::parse_dockerfile::DockerfileDeclaration;
 use crate::port::detectors::github_actions_matrix::{Node, Scalar, ScalarValue};
 use crate::port::detectors::java::jdk_version::parse_jdk_version;
 use crate::port::detectors::java::parse_gradle::parse_gradle;
@@ -20,9 +18,9 @@ use crate::port::detectors::java::parse_pins::{
 };
 use crate::port::detectors::java::parse_pom::parse_pom;
 use crate::port::drift::types::{
-    DriftCollector, PinKind, RuntimePin, js_fancy_regex, js_regex, js_trim, json_line, json_str,
-    map_node, node_text, parse_image_ref, path_basename, read_text_optional, walk_files,
-    yaml_document,
+    DriftCollector, PinKind, RuntimePin, dockerfile_declarations, js_fancy_regex, js_regex,
+    js_trim, json_line, json_str, map_node, node_text, parse_image_ref, path_basename,
+    read_text_optional, walk_files, yaml_document,
 };
 use crate::port::paths::relative_posix;
 use crate::port::required::CoreResult;
@@ -506,7 +504,7 @@ fn declared_pins(path: &str, source: &str, declarations: Vec<Value>) -> Vec<Runt
 
 fn dockerfile_pins(path: &str, name: &str, contents: &str) -> Vec<RuntimePin> {
     let mut pins = Vec::new();
-    for declaration in parse_dockerfile(contents) {
+    for declaration in dockerfile_declarations(contents) {
         match declaration {
             DockerfileDeclaration::Image { value, line } => {
                 add_java_image(&mut pins, path, &format!("{name} FROM"), &value, line);

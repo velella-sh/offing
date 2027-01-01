@@ -58,6 +58,55 @@ pub fn compare_releases(a: &str, b: &str) -> f64 {
     0.0
 }
 
+fn radix_digit(character: char, radix: u32) -> Option<u32> {
+    let digit = match character {
+        '0'..='9' => character as u32 - '0' as u32,
+        'a'..='f' => character as u32 - 'a' as u32 + 10,
+        'A'..='F' => character as u32 - 'A' as u32 + 10,
+        _ => return None,
+    };
+    (digit < radix).then_some(digit)
+}
+
+fn radix_number(digits: &str, radix: u32) -> f64 {
+    if digits.is_empty() {
+        return f64::NAN;
+    }
+    let digits = digits.trim_start_matches('0');
+    if digits.is_empty() {
+        return 0.0;
+    }
+    let bits_per_digit = match radix {
+        16 => 4,
+        8 => 3,
+        _ => 1,
+    };
+    if digits.len() * bits_per_digit > 1024 {
+        return f64::INFINITY;
+    }
+    let mut limbs: Vec<u32> = vec![0];
+    for character in digits.chars() {
+        let Some(digit) = radix_digit(character, radix) else {
+            return f64::NAN;
+        };
+        let mut carry = digit;
+        for limb in &mut limbs {
+            let value = (*limb as u64) * (radix as u64) + carry as u64;
+            *limb = (value % 1_000_000_000) as u32;
+            carry = (value / 1_000_000_000) as u32;
+        }
+        while carry != 0 {
+            limbs.push(carry % 1_000_000_000);
+            carry /= 1_000_000_000;
+        }
+    }
+    let mut decimal = limbs.last().copied().unwrap_or(0).to_string();
+    for limb in limbs.iter().rev().skip(1) {
+        decimal.push_str(&format!("{limb:09}"));
+    }
+    decimal.parse::<f64>().unwrap_or(f64::INFINITY)
+}
+
 fn js_number(text: &str) -> f64 {
     let trimmed = js_trim(text);
     if trimmed.is_empty() {
@@ -81,12 +130,10 @@ fn js_number(text: &str) -> f64 {
                 .map(|digits| (digits, 8))
         });
     if let Some((digits, radix)) = prefixed {
-        if digits.is_empty() || digits.starts_with(['+', '-']) {
+        if digits.starts_with(['+', '-']) {
             return f64::NAN;
         }
-        return u128::from_str_radix(digits, radix)
-            .map(|value| value as f64)
-            .unwrap_or(f64::NAN);
+        return radix_number(digits, radix);
     }
     match trimmed {
         "Infinity" | "+Infinity" => return f64::INFINITY,

@@ -10,9 +10,7 @@ use serde_json::Value;
 
 use crate::port::detectors::ci_images::parse_circleci::parse_circleci;
 use crate::port::detectors::ci_images::parse_gitlab_ci::gitlab_references;
-use crate::port::detectors::container::parse_dockerfile::{
-    DockerfileDeclaration, parse_dockerfile,
-};
+use crate::port::detectors::container::parse_dockerfile::DockerfileDeclaration;
 use crate::port::detectors::github_actions_matrix::{Node, Scalar, ScalarValue};
 use crate::port::detectors::ruby::parse_gemfile::parse_gemfile;
 use crate::port::detectors::ruby::parse_gemfile_lock::parse_gemfile_lock;
@@ -21,9 +19,10 @@ use crate::port::detectors::ruby::parse_ruby_runtime::{
     MAXIMUM_INPUT_BYTES, PINNED_RUBY_VERSION, parse_ruby_version, parse_tool_versions,
 };
 use crate::port::drift::types::{
-    DriftCollector, ImageReference, PinKind, RuntimePin, js_fancy_regex, js_is_whitespace,
-    js_regex, js_trim, json_line, json_str, map_node, node_text, parse_image_ref, path_basename,
-    posix_dirname, read_text_optional, split_crlf_lines, walk_files, yaml_document,
+    DriftCollector, ImageReference, PinKind, RuntimePin, dockerfile_declarations, js_fancy_regex,
+    js_is_whitespace, js_regex, js_trim, json_line, json_str, map_node, native_parent_basename,
+    node_text, parse_image_ref, path_basename, read_text_optional, split_crlf_lines, walk_files,
+    yaml_document,
 };
 use crate::port::paths::relative_posix;
 use crate::port::required::CoreResult;
@@ -113,7 +112,7 @@ fn file_kind(name: &str, directory: &str) -> Option<&'static str> {
     }
     if WORKFLOW_NAME.is_match(name)
         && path_basename(directory) == "workflows"
-        && path_basename(&posix_dirname(directory)) == ".github"
+        && native_parent_basename(directory) == ".github"
     {
         return Some("workflow");
     }
@@ -435,7 +434,7 @@ fn image_pins(
 }
 
 fn collect_dockerfile(contents: &str, path: &str, pins: &mut Vec<RuntimePin>) {
-    for declaration in parse_dockerfile(contents) {
+    for declaration in dockerfile_declarations(contents) {
         match declaration {
             DockerfileDeclaration::Image { value, line } => {
                 let Some(image) = parse_image_ref(&value) else {

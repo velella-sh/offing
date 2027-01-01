@@ -7,16 +7,15 @@ use regex::Regex;
 
 use crate::port::detectors::ci_images::parse_circleci::parse_circleci;
 use crate::port::detectors::ci_images::parse_gitlab_ci::gitlab_references;
-use crate::port::detectors::container::parse_dockerfile::{
-    DockerfileDeclaration, parse_dockerfile,
-};
+use crate::port::detectors::container::parse_dockerfile::DockerfileDeclaration;
 use crate::port::detectors::github_actions_matrix::{Node, ScalarValue};
 use crate::port::detectors::rust::parse_cargo_toml::parse_cargo_toml;
 use crate::port::detectors::rust::parse_rust_toolchain::parse_rust_toolchain;
 use crate::port::drift::types::{
-    DriftCollector, PinKind, RuntimePin, js_fancy_regex, js_is_whitespace, js_regex, js_trim,
-    json_line, json_str, map_node, node_text, parse_image_ref, path_basename, posix_dirname,
-    read_text_optional, split_crlf_lines, walk_files, yaml_document,
+    DriftCollector, PinKind, RuntimePin, dockerfile_declarations, js_fancy_regex, js_is_whitespace,
+    js_regex, js_trim, json_line, json_str, map_node, native_parent_basename, node_text,
+    parse_image_ref, path_basename, read_text_optional, split_crlf_lines, walk_files,
+    yaml_document,
 };
 use crate::port::paths::relative_posix;
 use crate::port::required::CoreResult;
@@ -99,7 +98,7 @@ fn file_kind_rules(name: &str, directory: &str) -> Option<&'static str> {
         Some("circleci")
     } else if WORKFLOW_NAME.is_match(name)
         && path_basename(directory) == "workflows"
-        && path_basename(&posix_dirname(directory)) == ".github"
+        && native_parent_basename(directory) == ".github"
     {
         Some("workflow")
     } else {
@@ -428,7 +427,7 @@ fn cargo_pins(path: &str, contents: &str) -> CoreResult<Vec<RuntimePin>> {
 
 fn dockerfile_pins(path: &str, contents: &str, absolute: &str) -> Vec<RuntimePin> {
     let mut pins = Vec::new();
-    for declaration in parse_dockerfile(contents) {
+    for declaration in dockerfile_declarations(contents) {
         if let DockerfileDeclaration::Image { value, line } = declaration
             && let Some(pin) = image_pin(
                 path,

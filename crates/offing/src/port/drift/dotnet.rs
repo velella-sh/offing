@@ -7,18 +7,18 @@ use regex::Regex;
 
 use crate::port::detectors::ci_images::parse_circleci::parse_circleci;
 use crate::port::detectors::ci_images::parse_gitlab_ci::gitlab_references;
-use crate::port::detectors::container::parse_dockerfile::{
-    DockerfileDeclaration, parse_dockerfile,
-};
+use crate::port::detectors::container::parse_dockerfile::DockerfileDeclaration;
 use crate::port::detectors::dotnet::msbuild_xml::{XmlElement, read_xml};
 use crate::port::detectors::dotnet::parse_global_json::parse_global_json;
 use crate::port::detectors::dotnet::parse_msbuild::parse_msbuild;
-use crate::port::detectors::github_actions_dotnet::setup_dotnet_versions;
-use crate::port::detectors::github_actions_matrix::{Node, ScalarValue};
+use crate::port::detectors::github_actions_dotnet::SetupDotnetVersion;
+use crate::port::detectors::github_actions_matrix::{
+    InputScope, Node, ScalarType, ScalarValue, expand_matrix, job_entries, map_get, resolve_input,
+};
 use crate::port::drift::types::{
-    DriftCollector, ImageReference, PinKind, Resolved, RuntimePin, js_regex, js_trim, json_line,
-    json_str, parse_image_ref, path_basename, posix_dirname, read_text_optional, walk_files,
-    yaml_document,
+    DriftCollector, ImageReference, PinKind, Resolved, RuntimePin, dockerfile_declarations,
+    js_regex, js_trim, json_line, json_str, native_parent_basename, parse_image_ref, path_basename,
+    read_text_optional, walk_files, yaml_document,
 };
 use crate::port::paths::relative_posix;
 use crate::port::required::CoreResult;
@@ -116,7 +116,7 @@ fn file_kind(name: &str, directory: &str) -> Option<&'static str> {
         Some("azure")
     } else if WORKFLOW_NAME.is_match(name)
         && path_basename(directory) == "workflows"
-        && path_basename(&posix_dirname(directory)) == ".github"
+        && native_parent_basename(directory) == ".github"
     {
         Some("workflow")
     } else {
@@ -337,7 +337,7 @@ fn image_pin(pins: &mut Vec<RuntimePin>, path: &str, line: usize, source: &str, 
 
 fn collect_dockerfile(pins: &mut Vec<RuntimePin>, path: &str, contents: &str) {
     let source = format!("{} FROM", path_basename(path));
-    for declaration in parse_dockerfile(contents) {
+    for declaration in dockerfile_declarations(contents) {
         match declaration {
             DockerfileDeclaration::Dynamic { value, line } => {
                 if names_dotnet_image(&value) {
@@ -360,8 +360,174 @@ fn collect_dockerfile(pins: &mut Vec<RuntimePin>, path: &str, contents: &str) {
     }
 }
 
+fn dotnet_scalar_string(node: &Node) -> Option<String> {
+    if crate::port::detectors::kubernetes::index::yaml::is_alias_scalar(node) {
+        return None;
+    }
+    match &node.scalar()?.value {
+        ScalarValue::String(text) => Some(text.clone()),
+        _ => None,
+    }
+}
+
+fn is_yaml_radix_integer(text: &str) -> bool {
+    let (digits, radix) =
+        if let Some(rest) = text.strip_prefix("0x").or_else(|| text.strip_prefix("0X")) {
+            (rest, 16)
+        } else if let Some(rest) = text.strip_prefix("0o").or_else(|| text.strip_prefix("0O")) {
+            (rest, 8)
+        } else if let Some(rest) = text.strip_prefix("0b").or_else(|| text.strip_prefix("0B")) {
+            (rest, 2)
+        } else {
+            return false;
+        };
+    !digits.is_empty()
+        && digits
+            .chars()
+            .all(|character| character.is_ascii() && character.is_digit(radix))
+}
+
+fn dotnet_entries_of(node: &Node, scope: &InputScope) -> Vec<SetupDotnetVersion> {
+    if crate::port::detectors::kubernetes::index::yaml::is_alias_scalar(node) {
+        return Vec::new();
+    }
+    let Some(scalar) = node.scalar() else {
+        return Vec::new();
+    };
+    let ScalarValue::String(text) = &scalar.value else {
+        return Vec::new();
+    };
+    if scalar.scalar_type == ScalarType::Plain
+        && scalar.source.is_none()
+        && is_yaml_radix_integer(text)
+    {
+        return Vec::new();
+    }
+    if scalar.scalar_type == ScalarType::BlockFolded {
+        return vec![SetupDotnetVersion {
+            value: js_trim(text).to_owned(),
+            line: node.line,
+            expression: true,
+            combinations: None,
+            job: None,
+        }];
+    }
+    let block = scalar.scalar_type == ScalarType::BlockLiteral;
+    let mut versions = Vec::new();
+    for entry in resolve_input(scope, node) {
+        let combinations = entry.combinations.clone();
+        for (index, raw) in entry.value.split('\n').enumerate() {
+            let value = js_trim(raw).to_owned();
+            if value.is_empty() {
+                continue;
+            }
+            versions.push(SetupDotnetVersion {
+                expression: value.contains("${{"),
+                value,
+                line: if block {
+                    entry.line + 1 + index
+                } else {
+                    entry.line
+                },
+                combinations: combinations.clone(),
+                job: None,
+            });
+        }
+    }
+    versions
+}
+
+fn dotnet_step_versions(step: &Node, scope: &InputScope) -> Vec<SetupDotnetVersion> {
+    if !step.is_map() {
+        return Vec::new();
+    }
+    let Some(uses) = map_get(step, "uses").and_then(dotnet_scalar_string) else {
+        return Vec::new();
+    };
+    if !uses
+        .get(.."actions/setup-dotnet@".len())
+        .is_some_and(|prefix| prefix.eq_ignore_ascii_case("actions/setup-dotnet@"))
+    {
+        return Vec::new();
+    }
+    let Some(inputs) = map_get(step, "with").filter(|node| node.is_map()) else {
+        return Vec::new();
+    };
+    let Some(version) = map_get(inputs, "dotnet-version") else {
+        return Vec::new();
+    };
+    if !version.is_scalar()
+        || crate::port::detectors::kubernetes::index::yaml::is_alias_scalar(version)
+    {
+        return Vec::new();
+    }
+    let mut env = Vec::with_capacity(scope.env.len() + 1);
+    env.push(map_get(step, "env").cloned());
+    env.extend(scope.env.iter().cloned());
+    let next_scope = InputScope {
+        document: scope.document,
+        matrix: scope.matrix.clone(),
+        env,
+    };
+    dotnet_entries_of(version, &next_scope)
+}
+
+fn dotnet_job_versions(job: &Node, scope: &InputScope) -> Vec<SetupDotnetVersion> {
+    let Some(steps) = map_get(job, "steps") else {
+        return Vec::new();
+    };
+    let Some(items) = steps.seq_items() else {
+        return Vec::new();
+    };
+    let matrix = expand_matrix(scope.document, job);
+    let mut env = Vec::with_capacity(scope.env.len() + 1);
+    env.push(map_get(job, "env").cloned());
+    env.extend(scope.env.iter().cloned());
+    let next_scope = InputScope {
+        document: scope.document,
+        matrix,
+        env,
+    };
+    items
+        .iter()
+        .flat_map(|step| dotnet_step_versions(step, &next_scope))
+        .collect()
+}
+
+fn workflow_dotnet_versions(contents: &str) -> Vec<SetupDotnetVersion> {
+    let Some(document) = yaml_document(contents) else {
+        return Vec::new();
+    };
+    if !document.contents.is_map() {
+        return Vec::new();
+    }
+    let scope = InputScope {
+        document: &document,
+        matrix: None,
+        env: vec![map_get(&document.contents, "env").cloned()],
+    };
+    let mut versions = Vec::new();
+    for entry in job_entries(&document.contents) {
+        if !entry.value.is_map() {
+            continue;
+        }
+        let job = entry
+            .key
+            .as_ref()
+            .and_then(|key| key.scalar())
+            .map(|scalar| scalar.value.as_js_string());
+        for mut version in dotnet_job_versions(&entry.value, &scope) {
+            if let Some(job) = &job {
+                version.job = Some(job.clone());
+            }
+            versions.push(version);
+        }
+    }
+    versions
+}
+
 fn collect_workflow(pins: &mut Vec<RuntimePin>, path: &str, contents: &str) {
-    for version in setup_dotnet_versions(contents) {
+    for version in workflow_dotnet_versions(contents) {
         let resolved = if version.expression {
             Resolved::unresolved("the value is an expression.")
         } else {

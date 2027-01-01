@@ -9,16 +9,17 @@ use regex::Regex;
 use crate::port::detectors::ci_images::parse_circleci::parse_circleci;
 use crate::port::detectors::ci_images::parse_gitlab_ci::gitlab_references;
 use crate::port::detectors::container::parse_devcontainer::parse_devcontainer;
-use crate::port::detectors::container::parse_dockerfile::{
-    DockerfileDeclaration, parse_dockerfile,
+use crate::port::detectors::container::parse_dockerfile::DockerfileDeclaration;
+use crate::port::detectors::github_actions_matrix::{
+    InputScope, Node, Scalar, ScalarValue, expand_matrix, job_entries, map_get, resolve_input,
 };
-use crate::port::detectors::github_actions_matrix::{Node, Scalar, ScalarValue};
-use crate::port::detectors::github_actions_node::setup_node_versions;
+use crate::port::detectors::github_actions_node::SetupNodeVersion;
 use crate::port::drift::dockerfile_arg::arg_images;
 use crate::port::drift::types::{
-    DriftCollector, ImageReference, PinKind, RuntimePin, js_fancy_regex, js_regex, js_trim,
-    js_trim_start, map_node, node_lts_codename, node_text, parse_image_ref, path_basename,
-    posix_dirname, read_text_optional, split_crlf_lines, walk_files, yaml_document,
+    DriftCollector, ImageReference, PinKind, RuntimePin, dockerfile_declarations, js_fancy_regex,
+    js_regex, js_trim, js_trim_start, map_node, native_parent_basename, node_lts_codename,
+    node_text, parse_image_ref, path_basename, read_text_optional, split_crlf_lines, walk_files,
+    yaml_document,
 };
 use crate::port::paths::relative_posix;
 use crate::port::required::CoreResult;
@@ -135,7 +136,7 @@ fn file_kind(name: &str, directory: &str) -> Option<NodeFileKind> {
     }
     if WORKFLOW_NAME.is_match(name)
         && path_basename(directory) == "workflows"
-        && path_basename(&posix_dirname(directory)) == ".github"
+        && native_parent_basename(directory) == ".github"
     {
         return Some("workflow");
     }
@@ -565,7 +566,7 @@ fn image_pins(
 fn collect_dockerfile(contents: &str, path: &str, pins: &mut Vec<RuntimePin>) {
     let name = path_basename(path);
     let source = format!("{name} FROM");
-    for declaration in parse_dockerfile(contents) {
+    for declaration in dockerfile_declarations(contents) {
         match declaration {
             DockerfileDeclaration::Image { value, line } => {
                 if let Some(pin) = image_pin(path, line, &source, &value) {
@@ -733,8 +734,80 @@ fn matrix_lines(contents: &str) -> HashSet<usize> {
     lines
 }
 
+fn node_scalar_string(node: &Node) -> Option<String> {
+    if crate::port::detectors::kubernetes::index::yaml::is_alias_scalar(node) {
+        return None;
+    }
+    match &node.scalar()?.value {
+        ScalarValue::String(text) => Some(text.clone()),
+        _ => None,
+    }
+}
+
+fn node_setup_version_node(step: &Node) -> Option<Node> {
+    if !step.is_map() {
+        return None;
+    }
+    let uses = map_get(step, "uses").and_then(node_scalar_string)?;
+    if !uses
+        .get(.."actions/setup-node@".len())
+        .is_some_and(|prefix| prefix.eq_ignore_ascii_case("actions/setup-node@"))
+    {
+        return None;
+    }
+    let inputs = map_get(step, "with").filter(|node| node.is_map())?;
+    let version = map_get(inputs, "node-version")?;
+    if !version.is_scalar()
+        || crate::port::detectors::kubernetes::index::yaml::is_alias_scalar(version)
+    {
+        return None;
+    }
+    Some(version.clone())
+}
+
+fn workflow_node_versions(contents: &str) -> Vec<SetupNodeVersion> {
+    let Some(document) = yaml_document(contents) else {
+        return Vec::new();
+    };
+    if !document.contents.is_map() {
+        return Vec::new();
+    }
+    let workflow_env = map_get(&document.contents, "env").cloned();
+    let mut versions = Vec::new();
+    for job in job_entries(&document.contents) {
+        if !job.value.is_map() {
+            continue;
+        }
+        let Some(items) = map_get(&job.value, "steps").and_then(Node::seq_items) else {
+            continue;
+        };
+        let expanded = expand_matrix(&document, &job.value);
+        let job_env = map_get(&job.value, "env").cloned();
+        for step in items {
+            let Some(version) = node_setup_version_node(step) else {
+                continue;
+            };
+            let step_env = map_get(step, "env").cloned();
+            let scope = InputScope {
+                document: &document,
+                matrix: expanded.clone(),
+                env: vec![step_env, job_env.clone(), workflow_env.clone()],
+            };
+            for entry in resolve_input(&scope, &version) {
+                versions.push(SetupNodeVersion {
+                    value: entry.value,
+                    line: entry.line,
+                    expression: entry.expression,
+                    combinations: entry.combinations,
+                });
+            }
+        }
+    }
+    versions
+}
+
 fn collect_workflow(contents: &str, path: &str, pins: &mut Vec<RuntimePin>) {
-    let versions = setup_node_versions(contents);
+    let versions = workflow_node_versions(contents);
     if versions.is_empty() {
         return;
     }

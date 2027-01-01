@@ -8376,5 +8376,164 @@
         "renv.lock": "{\n  \"R\": {\n    \"Version\": \"4.4.1\"\n  },\n  \"Packages\": {\n    \"DESeq2\": {\n      \"Source\": \"Bioconductor\",\n      \"Version\": \"1.44.0\"\n    }\n  }\n}"
       }
     }
+  },
+  {
+    "id": "edge-go-collect-Dockerfile-bom",
+    "input": {
+      "op": "collect",
+      "runtime": "go",
+      "files": {
+        "Dockerfile": "﻿FROM golang\n"
+      }
+    }
+  },
+  {
+    "id": "edge-rust-collect-Dockerfile-bom",
+    "input": {
+      "op": "collect",
+      "runtime": "rust",
+      "files": {
+        "Dockerfile": "﻿FROM rust\n"
+      }
+    }
+  },
+  {
+    "id": "go-yaml-10",
+    "input": {
+      "op": "collect",
+      "runtime": "go",
+      "files": {
+        ".github/workflows/ci.yml": "name: test\nenv:\n  VERSION: &version 20\njobs:\n  build:\n    steps:\n      - uses: actions/setup-go@v5\n        with:\n          go-version: *version\n"
+      }
+    }
+  },
+  {
+    "id": "dotnet-yaml-4",
+    "input": {
+      "op": "collect",
+      "runtime": "dotnet",
+      "files": {
+        ".github/workflows/ci.yml": "name: test\nenv:\n  VERSION: &version 20\njobs:\n  build:\n    steps:\n      - uses: actions/setup-dotnet@v4\n        with:\n          dotnet-version: 0x14\n"
+      }
+    }
+  },
+  {
+    "id": "dotnet-yaml-6",
+    "input": {
+      "op": "collect",
+      "runtime": "dotnet",
+      "files": {
+        ".github/workflows/ci.yml": "name: test\nenv:\n  VERSION: &version 20\njobs:\n  build:\n    steps:\n      - uses: actions/setup-dotnet@v4\n        with:\n          dotnet-version: !!str 20\n"
+      }
+    }
+  },
+  {
+    "id": "java-yaml-10",
+    "input": {
+      "op": "collect",
+      "runtime": "java",
+      "files": {
+        ".github/workflows/ci.yml": "name: test\nenv:\n  VERSION: &version 20\njobs:\n  build:\n    steps:\n      - uses: actions/setup-java@v4\n        with:\n          java-version: *version\n"
+      }
+    }
+  },
+  {
+    "id": "nodejs-yaml-6",
+    "input": {
+      "op": "collect",
+      "runtime": "nodejs",
+      "files": {
+        ".github/workflows/ci.yml": "name: test\nenv:\n  VERSION: &version 20\njobs:\n  build:\n    steps:\n      - uses: actions/setup-node@v4\n        with:\n          node-version: !!str 20\n"
+      }
+    }
+  },
+  {
+    "id": "php-yaml-10",
+    "input": {
+      "op": "collect",
+      "runtime": "php",
+      "files": {
+        ".github/workflows/ci.yml": "name: test\nenv:\n  VERSION: &version 20\njobs:\n  build:\n    steps:\n      - uses: shivammathur/setup-php@v2\n        with:\n          php-version: *version\n"
+      }
+    }
+  },
+  {
+    "id": "python-yaml-10",
+    "input": {
+      "op": "collect",
+      "runtime": "python",
+      "files": {
+        ".github/workflows/ci.yml": "name: test\nenv:\n  VERSION: &version 20\njobs:\n  build:\n    steps:\n      - uses: actions/setup-python@v5\n        with:\n          python-version: *version\n"
+      }
+    }
+  },
+  {
+    "id": "ruby-yaml-10",
+    "input": {
+      "op": "collect",
+      "runtime": "ruby",
+      "files": {
+        ".github/workflows/ci.yml": "name: test\nenv:\n  VERSION: &version 20\njobs:\n  build:\n    steps:\n      - uses: ruby/setup-ruby@v1\n        with:\n          ruby-version: *version\n"
+      }
+    }
+  },
+  {
+    "id": "elixir-yaml-10",
+    "input": {
+      "op": "collect",
+      "runtime": "elixir",
+      "files": {
+        ".github/workflows/ci.yml": "name: test\nenv:\n  VERSION: &version 20\njobs:\n  build:\n    steps:\n      - uses: erlef/setup-beam@v1\n        with:\n          elixir-version: *version\n"
+      }
+    }
+  },
+  {
+    "id": "erlang-yaml-10",
+    "input": {
+      "op": "collect",
+      "runtime": "erlang",
+      "files": {
+        ".github/workflows/ci.yml": "name: test\nenv:\n  VERSION: &version 20\njobs:\n  build:\n    steps:\n      - uses: erlef/setup-beam@v1\n        with:\n          otp-version: *version\n"
+      }
+    }
+  },
+  {
+    "id": "terraform-yaml-10",
+    "input": {
+      "op": "collect",
+      "runtime": "terraform",
+      "files": {
+        ".github/workflows/ci.yml": "name: test\nenv:\n  VERSION: &version 20\njobs:\n  build:\n    steps:\n      - uses: hashicorp/setup-terraform@v3\n        with:\n          terraform_version: *version\n"
+      }
+    }
+  },
+  {
+    "id": "large-radix",
+    "input": {
+      "op": "compareReleases",
+      "a": "0x100000000000000000000000000000000",
+      "b": "2"
+    }
+  },
+  {
+    "id": "prod-drift-lambda-analyze",
+    "input": {
+      "op": "analyze",
+      "fixture": "tests/fixtures/prod-drift/lambda/repo"
+    }
+  },
+  {
+    "id": "prod-drift-eks-analyze",
+    "input": {
+      "op": "analyze",
+      "fixture": "tests/fixtures/prod-drift/eks/repo"
+    }
+  },
+  {
+    "id": "prod-drift-k8s-analyze",
+    "input": {
+      "op": "analyze",
+      "fixture": "tests/fixtures/prod-drift/k8s/repo"
+    }
   }
 ]
