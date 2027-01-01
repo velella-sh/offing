@@ -1,24 +1,40 @@
-//! Scaffold for `src/usage/parsers.ts`.
+//! Port of `src/usage/parsers.ts`.
 
-const SOURCE: &str = "src/usage/parsers.ts";
+use crate::port::required::CoreResult;
+use crate::port::source_files::language_for;
+use crate::port::usage::csharp::analyze_csharp_guard;
+use crate::port::usage::file_scan::SourceFile;
+use crate::port::usage::go::analyze_go_guard;
+use crate::port::usage::guard_symbols::GuardSymbols;
+use crate::port::usage::java::analyze_java_guard;
+use crate::port::usage::javascript::analyze_javascript_file;
+use crate::port::usage::python::analyze_python_file;
+use crate::port::usage::usage_results::ParsedUsages;
+use crate::types::{SourceLanguage, SourceUsageContract};
 
-/// ```typescript
-/// parsedUsages(file: SourceFile, contents: string, contracts: readonly SourceUsageContract[]): Promise<(Map<string, SourceUsage[]> & { analysisCapped?: boolean }) | undefined>
-/// ```
+/// The usages of one file from the parser that covers its language.
 pub fn parsed_usages(
-    _file_1: &serde_json::Value,
-    _contents_2: &str,
-    _contracts_3: &[crate::types::SourceUsageContract],
-) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "parsedUsages")
+    file: &SourceFile,
+    contents: &str,
+    contracts: &[SourceUsageContract],
+) -> CoreResult<Option<ParsedUsages>> {
+    let result = match file.language {
+        SourceLanguage::Python => analyze_python_file(&file.path, contents, contracts),
+        SourceLanguage::Javascript | SourceLanguage::Typescript => {
+            analyze_javascript_file(&file.path, file.language, contents, contracts)
+        }
+        _ => return Ok(None),
+    };
+    // The baseline catches a failed parser and lets the regex scanner read the file.
+    Ok(result.ok().flatten())
 }
 
-/// ```typescript
-/// analyzeGuardSymbols(path: string, source: string): Promise<GuardSymbols | undefined>
-/// ```
-pub fn analyze_guard_symbols(
-    _path_1: &str,
-    _source_2: &str,
-) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "analyzeGuardSymbols")
+/// Routes snippets to their lazily loaded Go, Java or C# syntax frontend.
+pub fn analyze_guard_symbols(path: &str, source: &str) -> CoreResult<Option<GuardSymbols>> {
+    match language_for(path)? {
+        Some(SourceLanguage::Go) => analyze_go_guard(source),
+        Some(SourceLanguage::Java) => analyze_java_guard(source),
+        Some(SourceLanguage::Csharp) => analyze_csharp_guard(source),
+        _ => Ok(None),
+    }
 }

@@ -1,19 +1,9 @@
-//! Scaffold for `src/usage/checkout.ts`.
+//! Port of `src/usage/checkout.ts`.
 
-const SOURCE: &str = "src/usage/checkout.ts";
+const IGNORED_SEGMENTS: [&str; 4] = ["vendor", "fixtures", "__fixtures__", "testdata"];
 
-/// ```typescript
-/// checkoutSourceIgnored(path: string): boolean
-/// ```
-pub fn checkout_source_ignored(_path_1: &str) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "checkoutSourceIgnored")
-}
-
-/// ```typescript
-/// callback_5_31(segment)
-/// ```
-pub fn checkout_source_ignored_callback_5_31(
-    _segment_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_5_31")
+/// Dependency checkouts and fixture trees are not the project's own source.
+pub fn checkout_source_ignored(path: &str) -> bool {
+    path.split('/')
+        .any(|segment| IGNORED_SEGMENTS.contains(&segment))
 }

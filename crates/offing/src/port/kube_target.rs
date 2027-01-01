@@ -1,114 +1,344 @@
-//! Scaffold for `src/kube-target.ts`.
+//! Port of `src/kube_target.ts`.
 
-const SOURCE: &str = "src/kube-target.ts";
+use std::collections::HashMap;
+use std::path::Path;
+use std::sync::{Mutex, OnceLock};
+
+use regex::Regex;
+use serde_json::Value;
+
+use crate::port::config::load_config;
+use crate::port::detectors::kubernetes::parse_helm::{MAXIMUM_INPUT_BYTES, parse_chart};
+use crate::port::kube_release::{Release, parse_kube_version};
+use crate::port::node_file_system::NodeFileSystem;
+use crate::port::offing_error::{js_join, js_trim, js_truthy, node_fs_error};
+use crate::port::required::{CoreResult, JsError};
+use crate::types::{Finding, ScanFileSystem};
+
+pub const KUBE_VERSION_ENV: &str = "OFFING_KUBE_VERSION";
+
+/// `--kube-version` sets the process target. Kept in memory instead of `std::env::set_var`,
+/// which is unsafe in Rust 2024.
+static KUBE_VERSION_FLAG: Mutex<Option<String>> = Mutex::new(None);
+
+fn removed_in() -> &'static Regex {
+    static PATTERN: OnceLock<Regex> = OnceLock::new();
+    PATTERN.get_or_init(|| {
+        Regex::new(r" no longer served as of v([0-9]+)\.([0-9]+)").expect("removed regex")
+    })
+}
+
+fn upper_bound_pattern() -> &'static Regex {
+    static PATTERN: OnceLock<Regex> = OnceLock::new();
+    PATTERN
+        .get_or_init(|| {
+            Regex::new(
+                r"^(<=|<|~|=)?v?([0-9]+)(?:\.([0-9]+|[xX*]))?(?:\.([0-9]+|[xX*]))?(?:-[0-9A-Za-z.-]+)?$",
+            )
+            .expect("upper bound regex")
+        })
+}
+
+fn hyphen_range() -> &'static Regex {
+    static PATTERN: OnceLock<Regex> = OnceLock::new();
+    PATTERN.get_or_init(|| Regex::new(r"\S+\s+-\s+(\S+)").expect("hyphen range regex"))
+}
+
+fn operator_space() -> &'static Regex {
+    static PATTERN: OnceLock<Regex> = OnceLock::new();
+    PATTERN.get_or_init(|| Regex::new(r"(<=|>=|!=|<|>|=|~|\^)\s+").expect("operator space regex"))
+}
+
+fn constraint_split() -> &'static Regex {
+    static PATTERN: OnceLock<Regex> = OnceLock::new();
+    PATTERN.get_or_init(|| Regex::new(r"[\s,]+").expect("constraint split regex"))
+}
+
+fn io_error(error: std::io::Error, action: &str, path: &str) -> JsError {
+    let port = node_fs_error(&error, action, path);
+    JsError {
+        name: port.name,
+        message: port.message,
+        code: port.code,
+    }
+}
+
+fn read_text(path: &str) -> CoreResult<String> {
+    let filesystem = NodeFileSystem;
+    filesystem.read_text(path).map_err(|error| {
+        let action = if error.kind() == std::io::ErrorKind::IsADirectory {
+            "read"
+        } else {
+            "open"
+        };
+        io_error(error, action, path)
+    })
+}
+
+fn node_dirname(path: &str) -> String {
+    if path.is_empty() {
+        return ".".to_owned();
+    }
+    let trimmed = path.trim_end_matches('/');
+    if trimmed.is_empty() {
+        return "/".to_owned();
+    }
+    match Path::new(trimmed).parent() {
+        Some(parent) => {
+            let text = parent.to_string_lossy();
+            if text.is_empty() {
+                ".".to_owned()
+            } else {
+                text.into_owned()
+            }
+        }
+        None => ".".to_owned(),
+    }
+}
+
+fn env_kube_version() -> Option<String> {
+    let raw = {
+        let stored = KUBE_VERSION_FLAG
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .clone();
+        match stored {
+            Some(value) => Some(value),
+            None => std::env::var(KUBE_VERSION_ENV).ok(),
+        }
+    }?;
+    Some(js_trim(&raw).to_owned())
+}
 
 /// ```typescript
 /// compare(left: Release, right: Release): number
 /// ```
-pub fn compare(
-    _left_1: &serde_json::Value,
-    _right_2: &serde_json::Value,
-) -> crate::StubResult<f64> {
-    crate::stub(SOURCE, "compare")
+pub fn compare(left: &Release, right: &Release) -> i32 {
+    let difference = if left.0 != right.0 {
+        i64::from(left.0) - i64::from(right.0)
+    } else {
+        i64::from(left.1) - i64::from(right.1)
+    };
+    difference.clamp(i64::from(i32::MIN), i64::from(i32::MAX)) as i32
 }
 
-/// ```typescript
-/// upperBound(comparator: string): Release | undefined
-/// ```
-pub fn upper_bound(_comparator_1: &str) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "upperBound")
+/// The newest release one comparator allows, or `None` when it sets no upper bound.
+pub fn upper_bound(comparator: &str) -> Option<Release> {
+    let captures = upper_bound_pattern().captures(comparator)?;
+    let operator = captures.get(1).map(|group| group.as_str()).unwrap_or("");
+    let major_text = captures.get(2)?.as_str();
+    let minor_text = captures.get(3).map(|group| group.as_str());
+    let patch_text = captures.get(4).map(|group| group.as_str());
+    let major = major_text.parse::<u32>().ok()?;
+    let minor = match minor_text {
+        Some(text) if text.bytes().all(|byte| byte.is_ascii_digit()) => text.parse::<u32>().ok(),
+        _ => None,
+    };
+    if operator == "<" {
+        let patch_positive = patch_text
+            .and_then(|text| text.parse::<f64>().ok())
+            .is_some_and(|patch| patch > 0.0);
+        let bound = minor
+            .unwrap_or(0)
+            .saturating_sub(u32::from(!patch_positive));
+        return Some((major, bound));
+    }
+    Some((major, minor.unwrap_or(u32::MAX)))
 }
 
-/// ```typescript
-/// newestAllowed(constraint: string): Release | undefined
-/// ```
-pub fn newest_allowed(_constraint_1: &str) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "newestAllowed")
+/// The newest release a chart's `kubeVersion` constraint allows. `None` when it is open-ended or uses a form this
+/// does not read, so nothing is hidden on a guess.
+pub fn newest_allowed(constraint: &str) -> Option<Release> {
+    let mut newest: Option<Release> = None;
+    for alternative in constraint.split("||") {
+        let trimmed = js_trim(alternative);
+        let replaced = hyphen_range().replace_all(trimmed, "<=$1");
+        let joined = operator_space().replace_all(&replaced, "$1");
+        let mut bounds: Vec<Release> = constraint_split()
+            .split(&joined)
+            .filter(|token| !token.is_empty())
+            .filter_map(upper_bound)
+            .collect();
+        bounds.sort_by(|left, right| compare(left, right).cmp(&0));
+        let &lowest = bounds.first()?;
+        match newest {
+            Some(current) if compare(&lowest, &current) <= 0 => {}
+            _ => newest = Some(lowest),
+        }
+    }
+    newest
 }
 
-/// ```typescript
-/// callback_48_15(bound): bound is Release
-/// ```
-pub fn newest_allowed_callback_48_15(_bound_1: &serde_json::Value) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "callback_48_15")
+/// Makes `--kube-version` the target for this process. False when the flag names no version.
+pub fn use_kube_version_flag(args: &[String]) -> bool {
+    let Some(index) = args.iter().position(|arg| arg == "--kube-version") else {
+        return true;
+    };
+    let Some(value) = args.get(index + 1) else {
+        return false;
+    };
+    if value.is_empty() || parse_kube_version(value).is_none() {
+        return false;
+    }
+    *KUBE_VERSION_FLAG
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner) = Some(value.clone());
+    true
 }
 
-/// ```typescript
-/// useKubeVersionFlag(args: readonly string[]): boolean
-/// ```
-pub fn use_kube_version_flag(_args_1: &[String]) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "useKubeVersionFlag")
+/// Clears an in-memory `--kube-version` override, for callers that reset process state between runs.
+pub fn clear_kube_version_flag() {
+    *KUBE_VERSION_FLAG
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner) = None;
 }
 
-/// ```typescript
-/// configuredTarget(root: string, settings?: { readonly kubeVersion?: string | undefined }): Promise<Release | undefined>
-/// ```
-pub fn configured_target(
-    _root_1: &str,
-    _settings_2: Option<&serde_json::Value>,
-) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "configuredTarget")
+/// The repository-wide target, or `None` when only a chart can say.
+pub fn configured_target(root: &str, settings: Option<&Value>) -> CoreResult<Option<Release>> {
+    let set = env_kube_version();
+    let configured = if let Some(settings) = settings.filter(|value| js_truthy(value)) {
+        settings
+            .get("kubeVersion")
+            .filter(|value| js_truthy(value))
+            .cloned()
+    } else {
+        let selected = set.filter(|value| !value.is_empty());
+        match selected {
+            Some(value) => Some(Value::String(value)),
+            None => load_config(Some(root))
+                .ok()
+                .flatten()
+                .and_then(|config| config.get("kubeVersion").cloned())
+                .filter(js_truthy),
+        }
+    };
+    let Some(value) = configured else {
+        return Ok(None);
+    };
+    let Some(text) = value.as_str() else {
+        return Err(JsError::new(
+            "OffingError",
+            format!(
+                "Kubernetes version must look like 1.29, not \"{}\".",
+                crate::port::required::js_string(Some(&value))
+            ),
+        )
+        .with_code("invalid-argument"));
+    };
+    match parse_kube_version(text) {
+        Some(release) => Ok(Some(release)),
+        None => Err(JsError::new(
+            "OffingError",
+            format!("Kubernetes version must look like 1.29, not \"{text}\"."),
+        )
+        .with_code("invalid-argument")),
+    }
 }
 
-/// ```typescript
-/// callback_74_88()
-/// ```
-pub fn configured_target_callback_74_88() -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_74_88")
+/// What the nearest `Chart.yaml` at or above `directory`, inside `root`, allows.
+pub fn chart_target(root: &str, directory: &str) -> CoreResult<Option<Release>> {
+    let file = js_join(&[root, directory, "Chart.yaml"]);
+    if let Ok(metadata) = std::fs::metadata(&file)
+        && metadata.is_file()
+    {
+        if metadata.len() > MAXIMUM_INPUT_BYTES as u64 {
+            return Ok(None);
+        }
+        let contents = read_text(&file)?;
+        let parsed = parse_chart(&contents);
+        return Ok(parsed
+            .kube_versions
+            .first()
+            .and_then(|declared| newest_allowed(&declared.value)));
+    }
+    if directory == "." {
+        return Ok(None);
+    }
+    chart_target(root, &node_dirname(directory))
 }
 
-/// ```typescript
-/// chartTarget(root: string, directory: string): Promise<Release | undefined>
-/// ```
-pub fn chart_target(
-    _root_1: &str,
-    _directory_2: &str,
-) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "chartTarget")
-}
-
-/// ```typescript
-/// callback_84_39()
-/// ```
-pub fn chart_target_callback_84_39() -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_84_39")
-}
-
-/// ```typescript
-/// applyKubeTarget(root: string, findings: readonly Finding[], settings?: { readonly kubeVersion?: string | undefined }): Promise<Finding[]>
-/// ```
+/// Drops the findings for APIs that the targeted cluster version still serves.
 pub fn apply_kube_target(
-    _root_1: &str,
-    _findings_2: &[crate::types::Finding],
-    _settings_3: Option<&serde_json::Value>,
-) -> crate::StubResult<Vec<crate::types::Finding>> {
-    crate::stub(SOURCE, "applyKubeTarget")
+    root: &str,
+    findings: &[Finding],
+    settings: Option<&Value>,
+) -> CoreResult<Vec<Finding>> {
+    let matches_removed = |finding: &Finding| {
+        finding.detector == "kubernetes" && removed_in().is_match(&finding.summary)
+    };
+    if !findings.iter().any(matches_removed) {
+        return Ok(findings.to_vec());
+    }
+    let configured = configured_target(root, settings)?;
+    let mut charts: HashMap<String, Option<Release>> = HashMap::new();
+    let mut kept = Vec::with_capacity(findings.len());
+    for finding in findings {
+        let removed = if finding.detector == "kubernetes" {
+            removed_in().captures(&finding.summary).map(|captures| {
+                let major = captures
+                    .get(1)
+                    .and_then(|group| group.as_str().parse::<u32>().ok())
+                    .unwrap_or(0);
+                let minor = captures
+                    .get(2)
+                    .and_then(|group| group.as_str().parse::<u32>().ok())
+                    .unwrap_or(0);
+                (major, minor)
+            })
+        } else {
+            None
+        };
+        let Some(removed) = removed else {
+            kept.push(finding.clone());
+            continue;
+        };
+        let directory = node_dirname(&finding.location.path);
+        let target = match configured {
+            Some(release) => Some(release),
+            None => {
+                if let Some(cached) = charts.get(&directory) {
+                    *cached
+                } else {
+                    let value = chart_target(root, &directory)?;
+                    charts.insert(directory, value);
+                    value
+                }
+            }
+        };
+        if target.is_none_or(|release| compare(&removed, &release) <= 0) {
+            kept.push(finding.clone());
+        }
+    }
+    Ok(kept)
 }
 
-/// ```typescript
-/// callback_99_22({ detector, summary })
-/// ```
-pub fn apply_kube_target_callback_99_22(
-    _binding_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_99_22")
-}
+#[cfg(test)]
+mod tests {
+    use super::*;
 
-/// ```typescript
-/// callback_105_18(finding)
-/// ```
-pub fn apply_kube_target_callback_105_18(
-    _finding_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_105_18")
-}
+    #[test]
+    fn reads_chart_constraints_like_baseline() {
+        let cases: [(&str, Option<Release>); 10] = [
+            (">=1.19.0-0 <1.22.0-0", Some((1, 21))),
+            (">= 1.19, < 1.22.5", Some((1, 22))),
+            ("<=1.24", Some((1, 24))),
+            ("~1.21.0", Some((1, 21))),
+            ("1.20 - 1.23", Some((1, 23))),
+            ("<1.20 || >=1.22 <1.25", Some((1, 24))),
+            (">=1.19.0-0", None),
+            ("^1.19", None),
+            ("<1.20 || >=1.25", None),
+            ("latest", None),
+        ];
+        for (constraint, expected) in cases {
+            assert_eq!(newest_allowed(constraint), expected, "{constraint}");
+        }
+    }
 
-/// ```typescript
-/// callback_118_26(_, index)
-/// ```
-pub fn apply_kube_target_callback_118_26(
-    _unnamed_1: &serde_json::Value,
-    _index_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_118_26")
+    #[test]
+    fn compares_release_pairs() {
+        assert!(compare(&(1, 22), &(1, 21)) > 0);
+        assert_eq!(compare(&(1, 21), &(1, 21)), 0);
+        assert!(compare(&(1, 20), &(1, 21)) < 0);
+    }
 }

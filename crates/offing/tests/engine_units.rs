@@ -1,0 +1,580 @@
+use std::cell::RefCell;
+use std::path::PathBuf;
+use std::rc::Rc;
+use std::sync::atomic::{AtomicU64, Ordering};
+
+use offing::port::engine::detect::{
+    EngineDetector, build_repo_file_index, content_hashes_equal, default_confidence,
+    fingerprints_equal, should_disable_cache_for_detector,
+};
+use offing::port::engine::discover::build_scan_coverage;
+use offing::port::engine::index::{
+    ScanOptions, scan_projects, scan_repository, scan_repository_findings,
+};
+use offing::port::engine::report::render_multi_scan_text;
+use offing::port::required::CoreResult;
+use offing::port::scan_cache::ScanCache;
+use offing::types::{
+    Confidence, DetectorAnalysis, DetectorContext, DetectorFinding, DetectorInputs,
+    MigrationImpactLevel, ScanFileSystem, Severity,
+};
+use serde_json::json;
+
+static COUNTER: AtomicU64 = AtomicU64::new(0);
+
+struct Scratch {
+    root: PathBuf,
+}
+
+impl Scratch {
+    fn new(name: &str, files: &[(&str, &str)]) -> Self {
+        let id = COUNTER.fetch_add(1, Ordering::Relaxed);
+        let root = std::env::temp_dir().join(format!(
+            "offing-engine-rust-{name}-{}-{id}",
+            std::process::id()
+        ));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(&root).unwrap();
+        for (path, contents) in files {
+            let target = root.join(path);
+            if let Some(parent) = target.parent() {
+                std::fs::create_dir_all(parent).unwrap();
+            }
+            std::fs::write(target, contents).unwrap();
+        }
+        Self { root }
+    }
+
+    fn path(&self) -> &str {
+        self.root.to_str().unwrap()
+    }
+}
+
+impl Drop for Scratch {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.root);
+    }
+}
+
+type ScanFn = Box<dyn Fn(&DetectorContext) -> CoreResult<Vec<DetectorFinding>>>;
+type AnalyzeFn = Box<dyn Fn(&DetectorContext) -> CoreResult<DetectorAnalysis>>;
+
+struct StubDetector {
+    api_version: String,
+    id: String,
+    version: Option<String>,
+    code: String,
+    inputs: Option<DetectorInputs>,
+    scan: ScanFn,
+    analyze: Option<AnalyzeFn>,
+}
+
+impl StubDetector {
+    fn new(
+        id: &str,
+        scan: impl Fn(&DetectorContext) -> CoreResult<Vec<DetectorFinding>> + 'static,
+    ) -> Self {
+        Self {
+            api_version: "offing.detector.v1".into(),
+            id: id.into(),
+            version: None,
+            code: "function scan() {}".into(),
+            inputs: None,
+            scan: Box::new(scan),
+            analyze: None,
+        }
+    }
+
+    fn with_inputs(mut self, inputs: DetectorInputs) -> Self {
+        self.inputs = Some(inputs);
+        self
+    }
+
+    fn with_version(mut self, version: &str) -> Self {
+        self.version = Some(version.into());
+        self
+    }
+
+    fn with_analyze(
+        mut self,
+        analyze: impl Fn(&DetectorContext) -> CoreResult<DetectorAnalysis> + 'static,
+    ) -> Self {
+        self.analyze = Some(Box::new(analyze));
+        self
+    }
+}
+
+impl EngineDetector for StubDetector {
+    fn api_version(&self) -> &str {
+        &self.api_version
+    }
+    fn id(&self) -> &str {
+        &self.id
+    }
+    fn version(&self) -> Option<&str> {
+        self.version.as_deref()
+    }
+    fn code(&self) -> &str {
+        &self.code
+    }
+    fn inputs(&self) -> Option<&DetectorInputs> {
+        self.inputs.as_ref()
+    }
+    fn scan(&self, context: &DetectorContext) -> CoreResult<Vec<DetectorFinding>> {
+        (self.scan)(context)
+    }
+    fn analyze(&self, context: &DetectorContext) -> Option<CoreResult<DetectorAnalysis>> {
+        self.analyze.as_ref().map(|analyze| analyze(context))
+    }
+}
+
+fn inputs(file_names: &[&str]) -> DetectorInputs {
+    DetectorInputs {
+        file_names: Some(file_names.iter().map(|name| (*name).to_owned()).collect()),
+        extensions: None,
+        directories: None,
+        source_extensions: None,
+    }
+}
+
+fn detector_finding(path: &str) -> DetectorFinding {
+    serde_json::from_value(json!({
+        "id": format!("fixture:{path}"),
+        "ruleId": "fixture.rule",
+        "title": "Title",
+        "summary": "Summary",
+        "severity": "low",
+        "location": { "path": path },
+        "sources": [{ "title": "Source", "url": "https://example.com/source" }]
+    }))
+    .unwrap()
+}
+
+#[test]
+fn builds_repo_file_index_for_basenames_and_extensions() {
+    let index = build_repo_file_index(&[
+        "src/App.TS".into(),
+        "package.json".into(),
+        "lib/util.js".into(),
+        "Makefile".into(),
+        ".env".into(),
+        "a.b.c".into(),
+        "packages\\api\\package.json".into(),
+        "nested/util.js".into(),
+    ]);
+    assert_eq!(
+        index.by_base_name.get("package.json").unwrap(),
+        &vec![
+            "package.json".to_owned(),
+            "packages/api/package.json".to_owned()
+        ]
+    );
+    assert_eq!(
+        index.by_extension.get(".ts").unwrap(),
+        &vec!["src/App.TS".to_owned()]
+    );
+    assert_eq!(
+        index.by_extension.get(".js").unwrap(),
+        &vec!["lib/util.js".to_owned(), "nested/util.js".to_owned()]
+    );
+    assert_eq!(
+        index.by_extension.get(".c").unwrap(),
+        &vec!["a.b.c".to_owned()]
+    );
+    assert!(!index.by_extension.contains_key(".env"));
+    assert!(!index.by_extension.contains_key("makefile"));
+    assert_eq!(index.by_base_name.get("app.ts").unwrap().len(), 1);
+    assert_eq!(index.all.len(), 8);
+}
+
+#[test]
+fn compares_fingerprints_and_hashes_exactly() {
+    let live = vec![Some(json!({"path": "a.json", "size": 1, "mtimeMs": 10}))];
+    assert!(fingerprints_equal(
+        &[json!({"path": "a.json", "size": 1, "mtimeMs": 10})],
+        &live
+    ));
+    assert!(!fingerprints_equal(&[], &live));
+    assert!(!fingerprints_equal(
+        &[json!({"path": "a.json", "size": 2, "mtimeMs": 10})],
+        &live
+    ));
+    assert!(!fingerprints_equal(&[json!({"path": "a.json"})], &live));
+    assert!(!fingerprints_equal(
+        &[json!({"path": "a.json", "size": null, "mtimeMs": 10})],
+        &live
+    ));
+    assert!(!fingerprints_equal(
+        &[json!({"path": "a.json", "size": 1, "mtimeMs": 10})],
+        &[None]
+    ));
+
+    let hashes = vec![json!({"path": "a.json", "hash": "abc"})];
+    assert!(content_hashes_equal(
+        &[json!({"path": "a.json", "hash": "abc"})],
+        &hashes
+    ));
+    assert!(!content_hashes_equal(&[], &hashes));
+    assert!(!content_hashes_equal(
+        &[json!({"path": "a.json", "hash": "zzz"})],
+        &hashes
+    ));
+}
+
+#[test]
+fn classifies_lockfile_and_explicit_confidence() {
+    for path in [
+        "package-lock.json",
+        "npm-shrinkwrap.json",
+        "go.sum",
+        "pubspec.lock",
+        "packages.lock.json",
+        "gemfile.lock",
+        "composer.lock",
+        "cargo.lock",
+        "poetry.lock",
+        "uv.lock",
+        "pipfile.lock",
+        "yarn.lock",
+        "Gemfile.Lock",
+        "nested/dir/package-lock.json",
+        "foo-lock.json",
+        "foo.lock",
+        "foo.lockfile",
+        "foo.lock.js",
+        "lock",
+        "lock.json",
+    ] {
+        assert_eq!(
+            default_confidence(&detector_finding(path)).unwrap(),
+            Confidence::InferredFromLock,
+            "{path}"
+        );
+    }
+    for path in [
+        "package.json",
+        "requirements.txt",
+        "block.json",
+        "clock.json",
+        "locket.json",
+        "my_lock_file",
+        "foo.lockb",
+        "src/go.sum.bak",
+        "mygo.sum",
+        "README.md",
+    ] {
+        assert_eq!(
+            default_confidence(&detector_finding(path)).unwrap(),
+            Confidence::Exact,
+            "{path}"
+        );
+    }
+    let mut range = detector_finding("package-lock.json");
+    range.confidence = Some(Confidence::Range);
+    assert_eq!(default_confidence(&range).unwrap(), Confidence::Range);
+}
+
+#[test]
+fn disables_cache_for_missing_or_skipped_inputs() {
+    for directory in [
+        ".git",
+        ".hg",
+        ".venv",
+        "venv",
+        "node_modules",
+        "vendor",
+        "dist",
+        "build",
+        "target",
+        "coverage",
+        ".mypy_cache",
+        ".pytest_cache",
+        ".ruff_cache",
+        ".tox",
+    ] {
+        let with_slash =
+            StubDetector::new("fixture", |_| Ok(Vec::new())).with_inputs(DetectorInputs {
+                file_names: None,
+                extensions: None,
+                directories: Some(vec![format!("{directory}/")]),
+                source_extensions: None,
+            });
+        let detector =
+            StubDetector::new("fixture", |_| Ok(Vec::new())).with_inputs(DetectorInputs {
+                file_names: None,
+                extensions: None,
+                directories: Some(vec![directory.into()]),
+                source_extensions: None,
+            });
+        assert!(should_disable_cache_for_detector(&detector), "{directory}");
+        assert!(
+            should_disable_cache_for_detector(&with_slash),
+            "{directory}/"
+        );
+    }
+    let no_inputs = StubDetector::new("fixture", |_| Ok(Vec::new()));
+    assert!(should_disable_cache_for_detector(&no_inputs));
+    let empty = StubDetector::new("fixture", |_| Ok(Vec::new())).with_inputs(DetectorInputs {
+        file_names: None,
+        extensions: None,
+        directories: Some(Vec::new()),
+        source_extensions: None,
+    });
+    assert!(!should_disable_cache_for_detector(&empty));
+}
+
+#[test]
+fn scan_without_detectors_reports_no_data_or_coverage() {
+    let repo = Scratch::new("no-detectors", &[]);
+    let result = scan_repository(repo.path(), &[], None).unwrap();
+    assert!(result.findings.is_empty());
+    assert_eq!(result.diagnostics, vec!["No detectors are enabled."]);
+    assert!(result.data.is_none());
+    assert!(result.coverage.is_none());
+    assert!(result.selection.is_none());
+    assert_eq!(result.unclassified.unwrap().count, 0.0);
+}
+
+#[test]
+fn scan_attributes_confidences_sorts_findings_and_records_no_detector_cache_manifest() {
+    let repo = Scratch::new("no-inputs", &[("package-lock.json", "{}\n")]);
+    let detector = StubDetector::new("fixture", |_| {
+        Ok(vec![
+            detector_finding("scanned.txt"),
+            detector_finding("package-lock.json"),
+        ])
+    })
+    .with_version("2.0");
+    let mut options = ScanOptions {
+        scanned_at: Some("2026-01-02T03:04:05.000Z".into()),
+        no_cache: true,
+        data_version: Some("test-data".into()),
+        ..Default::default()
+    };
+    let result = scan_repository(repo.path(), &[&detector], Some(&mut options)).unwrap();
+    assert_eq!(result.scanned_at, "2026-01-02T03:04:05.000Z");
+    assert_eq!(
+        result
+            .findings
+            .iter()
+            .map(|finding| (
+                finding.detector.as_str(),
+                finding.location.path.as_str(),
+                finding.confidence
+            ))
+            .collect::<Vec<_>>(),
+        vec![
+            ("fixture", "package-lock.json", Confidence::InferredFromLock),
+            ("fixture", "scanned.txt", Confidence::Exact),
+        ]
+    );
+    assert!(result.diagnostics.is_empty());
+    let data = result.data.unwrap();
+    assert_eq!(data.source, velella_ebb::types::domain::DataOrigin::Bundled);
+}
+
+#[test]
+fn a_detector_with_inputs_matching_no_file_is_not_run() {
+    let repo = Scratch::new("no-match", &[("README.md", "readme\n")]);
+    let calls = Rc::new(RefCell::new(0usize));
+    let calls_clone = Rc::clone(&calls);
+    let cache = Scratch::new("no-match-cache", &[]);
+    let detector = StubDetector::new("fixture", move |_| {
+        *calls_clone.borrow_mut() += 1;
+        Ok(vec![detector_finding("package.json")])
+    })
+    .with_inputs(inputs(&["package.json"]));
+    let mut options = ScanOptions {
+        cache_directory: Some(cache.path().to_owned()),
+        data_version: Some("test-data".into()),
+        ..Default::default()
+    };
+    let result = scan_repository(repo.path(), &[&detector], Some(&mut options)).unwrap();
+    assert_eq!(*calls.borrow(), 0);
+    assert!(result.findings.is_empty());
+}
+
+#[test]
+fn a_cached_manifest_reuses_findings_without_running_the_detector() {
+    let repo = Scratch::new("manifest", &[("package.json", "{}\n")]);
+    let cache_dir = Scratch::new("manifest-cache", &[]);
+    let mut cache = ScanCache::new(cache_dir.path().to_owned());
+    let calls = Rc::new(RefCell::new(0usize));
+    let calls_clone = Rc::clone(&calls);
+    let detector = StubDetector::new("fixture", move |_| {
+        *calls_clone.borrow_mut() += 1;
+        Ok(vec![detector_finding("package.json")])
+    })
+    .with_inputs(inputs(&["package.json"]))
+    .with_version("1.0");
+    let mut options = ScanOptions {
+        data_version: Some("v1".into()),
+        cache: Some(&mut cache),
+        scanned_at: Some("2026-01-02T03:04:05.000Z".into()),
+        ..Default::default()
+    };
+    let first = scan_repository(repo.path(), &[&detector], Some(&mut options)).unwrap();
+    assert_eq!(*calls.borrow(), 1);
+    let second = scan_repository(repo.path(), &[&detector], Some(&mut options)).unwrap();
+    assert_eq!(*calls.borrow(), 1);
+    assert_eq!(second.findings, first.findings);
+    let third = {
+        let mut changed = ScanOptions {
+            data_version: Some("v2".into()),
+            cache: options.cache.take(),
+            ..Default::default()
+        };
+        let result = scan_repository(repo.path(), &[&detector], Some(&mut changed)).unwrap();
+        options.cache = changed.cache.take();
+        result
+    };
+    assert_eq!(*calls.borrow(), 2);
+    assert_eq!(third.findings.len(), 1);
+}
+
+#[test]
+fn no_cache_skips_cache_writes_and_reports_unclassified_references() {
+    let repo = Scratch::new("unclassified", &[("a.json", "{}\n")]);
+    let detector = StubDetector::new("fixture", |_| Ok(Vec::new())).with_analyze(|_| {
+        Ok(DetectorAnalysis {
+            findings: Vec::new(),
+            unclassified: vec![offing::types::DetectorUnclassifiedReference {
+                component: "owner/action".into(),
+                reference: "abc".into(),
+                reason: "unknown-sha".into(),
+                location: offing::types::SourceLocation {
+                    path: ".github/workflows/ci.yml".into(),
+                    line: Some(4.0),
+                    column: None,
+                    json_pointer: None,
+                },
+            }],
+        })
+    });
+    let mut options = ScanOptions {
+        no_cache: true,
+        ..Default::default()
+    };
+    let result = scan_repository(repo.path(), &[&detector], Some(&mut options)).unwrap();
+    let unclassified = result.unclassified.unwrap();
+    assert_eq!(unclassified.count, 1.0);
+    assert_eq!(unclassified.references[0].detector, "fixture");
+    assert_eq!(
+        unclassified.references[0].location.path,
+        ".github/workflows/ci.yml"
+    );
+}
+
+#[test]
+fn incompatible_detector_stops_before_scanning() {
+    let repo = Scratch::new("incompatible", &[]);
+    let mut detector = StubDetector::new("bad", |_| Ok(Vec::new()));
+    detector.api_version = "0".into();
+    let mut options = ScanOptions {
+        no_cache: true,
+        ..Default::default()
+    };
+    let error = scan_repository(repo.path(), &[&detector], Some(&mut options)).unwrap_err();
+    assert!(error.message.contains("Unsupported detector API"));
+}
+
+#[test]
+fn coverage_names_ecosystems_and_files_for_matching_inputs() {
+    let repo = Scratch::new(
+        "coverage",
+        &[("package.json", "{}\n"), ("go.mod", "module example\n")],
+    );
+    let npm = StubDetector::new("npm", |_| Ok(Vec::new())).with_inputs(inputs(&["package.json"]));
+    let go = StubDetector::new("go", |_| Ok(Vec::new())).with_inputs(inputs(&["go.mod"]));
+    let detectors: Vec<&dyn EngineDetector> = vec![&npm, &go];
+    let coverage = build_scan_coverage(
+        repo.path(),
+        &detectors,
+        &["Cargo.toml".into()],
+        None,
+        None::<&dyn ScanFileSystem>,
+    )
+    .unwrap();
+    assert_eq!(coverage.ecosystems, vec!["go", "npm"]);
+    assert_eq!(coverage.files_read, vec!["go.mod", "package.json"]);
+    assert_eq!(coverage.unsupported_files, vec!["Cargo.toml"]);
+    assert!(coverage.truncated.is_none());
+}
+
+#[test]
+fn scan_projects_scans_unique_paths_and_renders_counts() {
+    let first = Scratch::new("multi-first", &[]);
+    let second = Scratch::new("multi-second", &[]);
+    let detector = StubDetector::new("fixture", |_| Ok(vec![detector_finding("file.txt")]));
+    let mut options = ScanOptions {
+        no_cache: true,
+        ..Default::default()
+    };
+    let result = scan_projects(
+        &[
+            second.path().to_owned(),
+            first.path().to_owned(),
+            second.path().to_owned(),
+            first.path().to_owned(),
+        ],
+        &[&detector],
+        Some(&mut options),
+    )
+    .unwrap();
+    assert_eq!(result.projects.len(), 2);
+    let mut paths: Vec<&str> = result.projects.iter().map(|p| p.path.as_str()).collect();
+    paths.sort();
+    assert_eq!(paths, {
+        let mut expected = vec![first.path(), second.path()];
+        expected.sort();
+        expected
+    });
+    assert_eq!(result.total.projects, 2.0);
+    assert_eq!(result.total.findings, 2.0);
+
+    let empty = scan_projects(&[first.path().to_owned()], &[], Some(&mut options)).unwrap();
+    assert_eq!(empty.total.projects, 1.0);
+    assert_eq!(empty.total.findings, 0.0);
+    assert_eq!(
+        render_multi_scan_text(&empty),
+        format!(
+            "{}: 0 findings\n\nTotal: 0 findings across 1 project",
+            first.path()
+        )
+    );
+}
+
+#[test]
+fn repository_findings_scanner_returns_sorted_findings() {
+    let repo = Scratch::new("findings-only", &[("a.txt", "x\n")]);
+    let detector = StubDetector::new("fixture", |_| {
+        Ok(vec![
+            serde_json::from_value(json!({
+                "id": "fixture:two", "ruleId": "two", "title": "Second", "summary": "Second finding",
+                "severity": "low", "location": { "path": "b.txt" },
+                "sources": [{ "title": "Official source", "url": "https://example.com/two" }]
+            })).unwrap(),
+            serde_json::from_value(json!({
+                "id": "fixture:one", "ruleId": "one", "title": "First", "summary": "First finding",
+                "severity": "high", "location": { "path": "a.txt", "line": 4 },
+                "sources": [{ "title": "Official source", "url": "https://example.com/one" }],
+                "usages": [{
+                    "kind": "call", "language": "typescript", "symbol": "example.run",
+                    "location": { "path": "src/example.ts", "line": 3, "column": 1 },
+                    "excerpt": "example.run();"
+                }],
+                "impact": { "usageCount": 1, "affectedFiles": 1, "level": "low" }
+            })).unwrap(),
+        ])
+    });
+    let findings = scan_repository_findings(repo.path(), &[&detector]).unwrap();
+    assert_eq!(
+        findings.iter().map(|f| f.id.as_str()).collect::<Vec<_>>(),
+        vec!["fixture:one", "fixture:two"]
+    );
+    assert_eq!(findings[0].severity, Severity::High);
+    assert_eq!(
+        findings[0].impact.as_ref().unwrap().level,
+        MigrationImpactLevel::Low
+    );
+}
