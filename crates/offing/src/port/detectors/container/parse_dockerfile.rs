@@ -7,6 +7,7 @@ use regex::Regex;
 use serde::{Deserialize, Serialize};
 
 use crate::port::detectors::container::parse_image::{is_interpolated, parse_image_reference};
+use crate::port::offing_error::{js_trim, js_trim_end, js_trim_start};
 
 pub const MAXIMUM_INPUT_BYTES: usize = 1024 * 1024;
 pub const MAXIMUM_LINE_LENGTH: usize = 4096;
@@ -178,17 +179,17 @@ pub fn logical_lines(contents: &str) -> Vec<LogicalLine> {
             pending = None;
             continue;
         }
-        if raw.trim_start().starts_with('#') {
+        if js_trim_start(raw).starts_with('#') {
             continue;
         }
-        let trimmed_end = raw.trim_end();
+        let trimmed_end = js_trim_end(raw);
         let continued = trimmed_end.ends_with('\\');
         let piece = if continued {
             &trimmed_end[..trimmed_end.len() - 1]
         } else {
             raw
         };
-        let piece = piece.trim();
+        let piece = js_trim(piece);
         match pending.as_mut() {
             Some(current) => {
                 current.spans.push(LogicalSpan {
@@ -283,7 +284,7 @@ fn runtime_pins(logical: &LogicalLine) -> Vec<DockerfileDeclaration> {
     let Some(run) = captures.get(1) else {
         return Vec::new();
     };
-    if run.as_str().trim_start().starts_with('[') {
+    if js_trim_start(run.as_str()).starts_with('[') {
         return Vec::new();
     }
     let mut declarations = Vec::new();
@@ -345,7 +346,7 @@ fn legacy_instructions(logical: &LogicalLine) -> Vec<DockerfileDeclaration> {
     let instruction = captures.get(1).map(|m| m.as_str()).unwrap_or("");
     let rest = captures.get(2).map(|m| m.as_str()).unwrap_or("");
     if instruction.to_uppercase() == "MAINTAINER" {
-        let value = rest.trim();
+        let value = js_trim(rest);
         if value.is_empty() {
             return Vec::new();
         }
@@ -354,7 +355,7 @@ fn legacy_instructions(logical: &LogicalLine) -> Vec<DockerfileDeclaration> {
             line: logical.line,
         }];
     }
-    let mut words = rest.split_whitespace();
+    let mut words = js_trim(rest).split_whitespace();
     let Some(key) = words.next() else {
         return Vec::new();
     };
