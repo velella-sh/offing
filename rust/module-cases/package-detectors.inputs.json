@@ -3397,7 +3397,11 @@
     "input": {
       "op": "mentions",
       "fn": "scan",
-      "files": {
+      "names": [
+        "node-schedule",
+        "only-dep"
+      ],
+      "memoryFiles": {
         "package.json": "{\"dependencies\":{\"only-dep\":\"1\"},\"scripts\":{\"start\":\"node-schedule index.js\"}}\n",
         "src/use.ts": "const x = \"node-schedule\";\nconst y = 'node-schedule/sub';\n",
         "config.yml": "plugins:\n  - node-schedule\n",
@@ -3406,10 +3410,7 @@
         "yarn.lock": "node-schedule@1:\n  version \"1.0.0\"\n",
         "style.vue": "\"node-schedule\"\n"
       },
-      "names": [
-        "node-schedule",
-        "only-dep"
-      ]
+      "root": "/mem"
     }
   },
   {
@@ -3417,10 +3418,11 @@
     "input": {
       "op": "mentions",
       "fn": "scan",
-      "files": {
+      "names": [],
+      "memoryFiles": {
         "a.ts": "\"x\""
       },
-      "names": []
+      "root": "/mem"
     }
   },
   {
@@ -3428,16 +3430,17 @@
     "input": {
       "op": "mentions",
       "fn": "scan",
-      "files": {
-        "package.json": "{\"scripts\":{\"build\":\"a && b\"},\"name\":\"a\"}",
-        "a.py": "import b\n# \"a\"\n",
-        "b.yml": "uses: a\nb: c\n"
-      },
       "names": [
         "a",
         "b",
         "c"
-      ]
+      ],
+      "memoryFiles": {
+        "package.json": "{\"scripts\":{\"build\":\"a && b\"},\"name\":\"a\"}",
+        "a.py": "import b\n# \"a\"\n",
+        "b.yml": "uses: a\nb: c\n"
+      },
+      "root": "/mem"
     }
   },
   {
@@ -4273,11 +4276,12 @@
         "dup-pkg",
         "uni-pkg"
       ],
-      "files": {
+      "memoryFiles": {
         "src/a.ts": "const x = \"dup-pkg\";\n",
         "src/é.ts": "const y = \"uni-pkg\";\n",
         "src/z.ts": "const z = \"uni-pkg\";\n"
-      }
+      },
+      "root": "/mem"
     }
   },
   {
@@ -4900,9 +4904,10 @@
       "names": [
         "oldpkg"
       ],
-      "files": {
+      "memoryFiles": {
         "package.json": "{\"description\":\"\\ud800\",\"scripts\":{\"start\":\"oldpkg\"}}\n"
-      }
+      },
+      "root": "/mem"
     }
   },
   {
@@ -5077,6 +5082,266 @@
         null,
         null
       ]
+    }
+  },
+  {
+    "id": "0572:npm-lock-pnpm-anchor-alias",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "lockfileVersion: '9.0'\nsnapshots:\n  web-kit@1.0.0:\n    dependencies: &deps\n      request: 2.88.2\n  other-kit@1.0.0:\n    dependencies: *deps\n  request@2.88.2: {}\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0573:npm-analyze-pnpm-anchor-alias-dependency-path",
+    "input": {
+      "op": "npm.analyze",
+      "files": {
+        "package.json": "{\"dependencies\":{\"other-kit\":\"^1.0.0\"}}\n",
+        "pnpm-lock.yaml": "lockfileVersion: '9.0'\nsnapshots:\n  web-kit@1.0.0:\n    dependencies: &deps\n      request: 2.88.2\n  other-kit@1.0.0:\n    dependencies: *deps\n  request@2.88.2: {}\n"
+      }
+    }
+  },
+  {
+    "id": "0574:npm-lock-pnpm-document-undefined-alias-skipped",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "lockfileVersion: '9.0'\nsnapshots:\n  bad@1.0.0:\n    dependencies: *missing\n---\nlockfileVersion: '9.0'\nsnapshots:\n  good@1.0.0:\n    dependencies:\n      request: 2.88.2\n  request@2.88.2: {}\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0575:npm-analyze-engines-node-number",
+    "input": {
+      "op": "npm.analyze",
+      "files": {
+        "package.json": "{\"engines\":{\"node\":18}}\n"
+      }
+    }
+  },
+  {
+    "id": "0576:npm-analyze-engines-node-false",
+    "input": {
+      "op": "npm.analyze",
+      "files": {
+        "package.json": "{\"engines\":{\"node\":false}}\n"
+      }
+    }
+  },
+  {
+    "id": "0577:npm-analyze-engines-node-string",
+    "input": {
+      "op": "npm.analyze",
+      "files": {
+        "package.json": "{\"engines\":{\"node\":\"18\"}}\n"
+      }
+    }
+  },
+  {
+    "id": "0578:npm-analyze-volta-node-number",
+    "input": {
+      "op": "npm.analyze",
+      "files": {
+        "package.json": "{\"volta\":{\"node\":18}}\n"
+      }
+    }
+  },
+  {
+    "id": "0579:npm-analyze-volta-node-false",
+    "input": {
+      "op": "npm.analyze",
+      "files": {
+        "package.json": "{\"volta\":{\"node\":false}}\n"
+      }
+    }
+  },
+  {
+    "id": "0580:npm-analyze-volta-node-string",
+    "input": {
+      "op": "npm.analyze",
+      "files": {
+        "package.json": "{\"volta\":{\"node\":\"18\"}}\n"
+      }
+    }
+  },
+  {
+    "id": "0581:mentions-scan-injected-memory-order",
+    "input": {
+      "op": "mentions",
+      "fn": "scan",
+      "names": [
+        "node-schedule"
+      ],
+      "root": "/mem",
+      "memoryFiles": {
+        "z.ts": "const z = \"node-schedule\";\n",
+        "nested/b.ts": "import \"node-schedule\";\n",
+        "nested/a.ts": "import \"node-schedule\";\n",
+        "a.ts": "const a = 'node-schedule';\n"
+      }
+    }
+  },
+  {
+    "id": "0582:specifiers-masked-comments-strings",
+    "input": {
+      "op": "npm.specifiers",
+      "source": "import \"npm:request@2.88.0\";\n// import \"npm:node-sass@9.0.0\";\nconst text = 'require(\"npm:left-pad@1.3.0\")';\n/* block\nrequire(\"npm:old@1.0.0\") */\nconst real = require(\"npm:left-pad@1.3.1\");",
+      "language": "typescript",
+      "injected": {
+        "masking": {
+          "maskedByLanguage": {
+            "typescript": {
+              "import \"npm:request@2.88.0\";": "import                     ;",
+              "// import \"npm:node-sass@9.0.0\";": "                                ",
+              "const text = 'require(\"npm:left-pad@1.3.0\")';": "const text =                                ;",
+              "/* block": "        ",
+              "require(\"npm:old@1.0.0\") */": "                           ",
+              "const real = require(\"npm:left-pad@1.3.1\");": "const real = require(                    );",
+              "": ""
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "0583:npm-analyze-masked-scripts",
+    "input": {
+      "op": "npm.analyze",
+      "files": {
+        "package.json": "{\"dependencies\":{}}\n",
+        "src/app.ts": "import \"npm:request@2.88.0\";\n// import \"npm:node-sass@9.0.0\";\nconst text = 'require(\"npm:left-pad@1.3.0\")';\n/* block\nrequire(\"npm:old@1.0.0\") */\nconst real = require(\"npm:left-pad@1.3.1\");\n"
+      },
+      "injected": {
+        "masking": {
+          "maskedByLanguage": {
+            "typescript": {
+              "import \"npm:request@2.88.0\";": "import                     ;",
+              "// import \"npm:node-sass@9.0.0\";": "                                ",
+              "const text = 'require(\"npm:left-pad@1.3.0\")';": "const text =                                ;",
+              "/* block": "        ",
+              "require(\"npm:old@1.0.0\") */": "                           ",
+              "const real = require(\"npm:left-pad@1.3.1\");": "const real = require(                    );",
+              "": ""
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "0584:npm-analyze-source-usage-and-skips",
+    "input": {
+      "op": "npm.analyze",
+      "files": {
+        "package.json": "{\"dependencies\":{\"request\":\"^2.88.0\"}}\n",
+        "package-lock.json": "{\"lockfileVersion\":3,\"packages\":{\"node_modules/request\":{\"version\":\"2.88.2\"}}}\n",
+        "src/client.ts": "import request from \"request\";\nrequest.get(\"https://example.com\");\n// import request from \"request\";\nconst text = \"request.get()\";\n",
+        "explode.ts": "import request from \"request\";\nconst a0 = request;\nconst a1 = request;\nconst a2 = request;\nconst a3 = request;\nconst a4 = request;\nconst a5 = request;\nconst a6 = request;\nconst a7 = request;\nconst a8 = request;\nconst a9 = request;\nconst a10 = request;\nconst a11 = request;\nconst a12 = request;\nconst a13 = request;\nconst a14 = request;\nconst a15 = request;\nconst a16 = request;\nconst a17 = request;\nconst a18 = request;\nconst a19 = request;\nconst a20 = request;\nconst a21 = request;\nconst a22 = request;\nconst a23 = request;\nconst a24 = request;\nconst a25 = request;\nconst a26 = request;\nconst a27 = request;\nconst a28 = request;\nconst a29 = request;\nconst a30 = request;\nconst a31 = request;\nconst a32 = request;\nconst a33 = request;\nconst a34 = request;\nconst a35 = request;\nconst a36 = request;\nconst a37 = request;\nconst a38 = request;\nconst a39 = request;\nconst a40 = request;\nconst a41 = request;\nconst a42 = request;\nconst a43 = request;\nconst a44 = request;\nconst a45 = request;\nconst a46 = request;\nconst a47 = request;\nconst a48 = request;\nconst a49 = request;\nconst a50 = request;\nconst a51 = request;\nconst a52 = request;\nconst a53 = request;\nconst a54 = request;\nconst a55 = request;\nconst a56 = request;\nconst a57 = request;\nconst a58 = request;\nconst a59 = request;\nconst a60 = request;\nconst a61 = request;\nconst a62 = request;\nconst a63 = request;\nconst a64 = request;\nconst a65 = request;\nconst a66 = request;\nconst a67 = request;\nconst a68 = request;\nconst a69 = request;\nconst a70 = request;\nconst a71 = request;\nconst a72 = request;\nconst a73 = request;\nconst a74 = request;\nconst a75 = request;\nconst a76 = request;\nconst a77 = request;\nconst a78 = request;\nconst a79 = request;\nconst a80 = request;\nconst a81 = request;\nconst a82 = request;\nconst a83 = request;\nconst a84 = request;\nconst a85 = request;\nconst a86 = request;\nconst a87 = request;\nconst a88 = request;\nconst a89 = request;\nconst a90 = request;\nconst a91 = request;\nconst a92 = request;\nconst a93 = request;\nconst a94 = request;\nconst a95 = request;\nconst a96 = request;\nconst a97 = request;\nconst a98 = request;\nconst a99 = request;\nconst a100 = request;\nconst a101 = request;\nconst a102 = request;\nconst a103 = request;\nconst a104 = request;\nconst a105 = request;\nconst a106 = request;\nconst a107 = request;\nconst a108 = request;\nconst a109 = request;\nconst a110 = request;\nconst a111 = request;\nconst a112 = request;\nconst a113 = request;\nconst a114 = request;\nconst a115 = request;\nconst a116 = request;\nconst a117 = request;\nconst a118 = request;\nconst a119 = request;\nconst a120 = request;\nconst a121 = request;\nconst a122 = request;\nconst a123 = request;\nconst a124 = request;\nconst a125 = request;\nconst a126 = request;\nconst a127 = request;\nconst a128 = request;\nconst a129 = request;\nconst a130 = request;\nconst a131 = request;\nconst a132 = request;\nconst a133 = request;\nconst a134 = request;\nconst a135 = request;\nconst a136 = request;\nconst a137 = request;\nconst a138 = request;\nconst a139 = request;\nconst a140 = request;\nconst a141 = request;\nconst a142 = request;\nconst a143 = request;\nconst a144 = request;\nconst a145 = request;\nconst a146 = request;\nconst a147 = request;\nconst a148 = request;\nconst a149 = request;\nconst a150 = request;\nconst a151 = request;\nconst a152 = request;\nconst a153 = request;\nconst a154 = request;\nconst a155 = request;\nconst a156 = request;\nconst a157 = request;\nconst a158 = request;\nconst a159 = request;\nconst a160 = request;\nconst a161 = request;\nconst a162 = request;\nconst a163 = request;\nconst a164 = request;\nconst a165 = request;\nconst a166 = request;\nconst a167 = request;\nconst a168 = request;\nconst a169 = request;\nconst a170 = request;\nconst a171 = request;\nconst a172 = request;\nconst a173 = request;\nconst a174 = request;\nconst a175 = request;\nconst a176 = request;\nconst a177 = request;\nconst a178 = request;\nconst a179 = request;\nconst a180 = request;\nconst a181 = request;\nconst a182 = request;\nconst a183 = request;\nconst a184 = request;\nconst a185 = request;\nconst a186 = request;\nconst a187 = request;\nconst a188 = request;\nconst a189 = request;\nconst a190 = request;\nconst a191 = request;\nconst a192 = request;\nconst a193 = request;\nconst a194 = request;\nconst a195 = request;\nconst a196 = request;\nconst a197 = request;\nconst a198 = request;\nconst a199 = request;\nconst a200 = request;\nconst a201 = request;\nconst a202 = request;\nconst a203 = request;\nconst a204 = request;\nconst a205 = request;\nconst a206 = request;\nconst a207 = request;\nconst a208 = request;\nconst a209 = request;\nconst a210 = request;\nconst a211 = request;\nconst a212 = request;\nconst a213 = request;\nconst a214 = request;\nconst a215 = request;\nconst a216 = request;\nconst a217 = request;\nconst a218 = request;\nconst a219 = request;\nconst a220 = request;\nconst a221 = request;\nconst a222 = request;\nconst a223 = request;\nconst a224 = request;\nconst a225 = request;\nconst a226 = request;\nconst a227 = request;\nconst a228 = request;\nconst a229 = request;\nconst a230 = request;\nconst a231 = request;\nconst a232 = request;\nconst a233 = request;\nconst a234 = request;\nconst a235 = request;\nconst a236 = request;\nconst a237 = request;\nconst a238 = request;\nconst a239 = request;\nconst a240 = request;\nconst a241 = request;\nconst a242 = request;\nconst a243 = request;\nconst a244 = request;\nconst a245 = request;\nconst a246 = request;\nconst a247 = request;\nconst a248 = request;\nconst a249 = request;\nconst a250 = request;\nconst a251 = request;\nconst a252 = request;\nconst a253 = request;\nconst a254 = request;\nconst a255 = request;\nconst a256 = request;\nconst a257 = request;\nconst a258 = request;\nconst a259 = request;\nconst a260 = request;\nconst a261 = request;\nconst a262 = request;\nconst a263 = request;\nconst a264 = request;\nconst a265 = request;\nconst a266 = request;\nconst a267 = request;\nconst a268 = request;\nconst a269 = request;\nconst a270 = request;\nconst a271 = request;\nconst a272 = request;\nconst a273 = request;\nconst a274 = request;\nconst a275 = request;\nconst a276 = request;\nconst a277 = request;\nconst a278 = request;\nconst a279 = request;\nconst a280 = request;\nconst a281 = request;\nconst a282 = request;\nconst a283 = request;\nconst a284 = request;\nconst a285 = request;\nconst a286 = request;\nconst a287 = request;\nconst a288 = request;\nconst a289 = request;\nconst a290 = request;\nconst a291 = request;\nconst a292 = request;\nconst a293 = request;\nconst a294 = request;\nconst a295 = request;\nconst a296 = request;\nconst a297 = request;\nconst a298 = request;\nconst a299 = request;\nconst a300 = request;\nconst a301 = request;\nconst a302 = request;\nconst a303 = request;\nconst a304 = request;\nconst a305 = request;\nconst a306 = request;\nconst a307 = request;\nconst a308 = request;\nconst a309 = request;\nconst a310 = request;\nconst a311 = request;\nconst a312 = request;\nconst a313 = request;\nconst a314 = request;\nconst a315 = request;\nconst a316 = request;\nconst a317 = request;\nconst a318 = request;\nconst a319 = request;\nconst a320 = request;\nconst a321 = request;\nconst a322 = request;\nconst a323 = request;\nconst a324 = request;\nconst a325 = request;\nconst a326 = request;\nconst a327 = request;\nconst a328 = request;\nconst a329 = request;\nconst a330 = request;\nconst a331 = request;\nconst a332 = request;\nconst a333 = request;\nconst a334 = request;\nconst a335 = request;\nconst a336 = request;\nconst a337 = request;\nconst a338 = request;\nconst a339 = request;\nconst a340 = request;\nconst a341 = request;\nconst a342 = request;\nconst a343 = request;\nconst a344 = request;\nconst a345 = request;\nconst a346 = request;\nconst a347 = request;\nconst a348 = request;\nconst a349 = request;\nconst a350 = request;\nconst a351 = request;\nconst a352 = request;\nconst a353 = request;\nconst a354 = request;\nconst a355 = request;\nconst a356 = request;\nconst a357 = request;\nconst a358 = request;\nconst a359 = request;\nconst a360 = request;\nconst a361 = request;\nconst a362 = request;\nconst a363 = request;\nconst a364 = request;\nconst a365 = request;\nconst a366 = request;\nconst a367 = request;\nconst a368 = request;\nconst a369 = request;\nconst a370 = request;\nconst a371 = request;\nconst a372 = request;\nconst a373 = request;\nconst a374 = request;\nconst a375 = request;\nconst a376 = request;\nconst a377 = request;\nconst a378 = request;\nconst a379 = request;\nconst a380 = request;\nconst a381 = request;\nconst a382 = request;\nconst a383 = request;\nconst a384 = request;\nconst a385 = request;\nconst a386 = request;\nconst a387 = request;\nconst a388 = request;\nconst a389 = request;\nconst a390 = request;\nconst a391 = request;\nconst a392 = request;\nconst a393 = request;\nconst a394 = request;\nconst a395 = request;\nconst a396 = request;\nconst a397 = request;\nconst a398 = request;\nconst a399 = request;\nconst a400 = request;\nconst a401 = request;\nconst a402 = request;\nconst a403 = request;\nconst a404 = request;\nconst a405 = request;\nconst a406 = request;\nconst a407 = request;\nconst a408 = request;\nconst a409 = request;\nconst a410 = request;\nconst a411 = request;\nconst a412 = request;\nconst a413 = request;\nconst a414 = request;\nconst a415 = request;\nconst a416 = request;\nconst a417 = request;\nconst a418 = request;\nconst a419 = request;\nconst a420 = request;\nconst a421 = request;\nconst a422 = request;\nconst a423 = request;\nconst a424 = request;\nconst a425 = request;\nconst a426 = request;\nconst a427 = request;\nconst a428 = request;\nconst a429 = request;\nconst a430 = request;\nconst a431 = request;\nconst a432 = request;\nconst a433 = request;\nconst a434 = request;\nconst a435 = request;\nconst a436 = request;\nconst a437 = request;\nconst a438 = request;\nconst a439 = request;\nconst a440 = request;\nconst a441 = request;\nconst a442 = request;\nconst a443 = request;\nconst a444 = request;\nconst a445 = request;\nconst a446 = request;\nconst a447 = request;\nconst a448 = request;\nconst a449 = request;\nconst a450 = request;\nconst a451 = request;\nconst a452 = request;\nconst a453 = request;\nconst a454 = request;\nconst a455 = request;\nconst a456 = request;\nconst a457 = request;\nconst a458 = request;\nconst a459 = request;\nconst a460 = request;\nconst a461 = request;\nconst a462 = request;\nconst a463 = request;\nconst a464 = request;\nconst a465 = request;\nconst a466 = request;\nconst a467 = request;\nconst a468 = request;\nconst a469 = request;\nconst a470 = request;\nconst a471 = request;\nconst a472 = request;\nconst a473 = request;\nconst a474 = request;\nconst a475 = request;\nconst a476 = request;\nconst a477 = request;\nconst a478 = request;\nconst a479 = request;\nconst a480 = request;\nconst a481 = request;\nconst a482 = request;\nconst a483 = request;\nconst a484 = request;\nconst a485 = request;\nconst a486 = request;\nconst a487 = request;\nconst a488 = request;\nconst a489 = request;\nconst a490 = request;\nconst a491 = request;\nconst a492 = request;\nconst a493 = request;\nconst a494 = request;\nconst a495 = request;\nconst a496 = request;\nconst a497 = request;\nconst a498 = request;\nconst a499 = request;\nconst a500 = request;\nconst a501 = request;\nconst a502 = request;\nconst a503 = request;\nconst a504 = request;\nconst a505 = request;\nconst a506 = request;\nconst a507 = request;\nconst a508 = request;\nconst a509 = request;\nconst a510 = request;\nconst a511 = request;\nconst a512 = request;\nconst a513 = request;\nconst a514 = request;\nconst a515 = request;\nconst a516 = request;\nconst a517 = request;\nconst a518 = request;\nconst a519 = request;\nconst a520 = request;\nconst a521 = request;\nconst a522 = request;\nconst a523 = request;\nconst a524 = request;\nconst a525 = request;\nconst a526 = request;\nconst a527 = request;\nconst a528 = request;\nconst a529 = request;\nconst a530 = request;\nconst a531 = request;\nconst a532 = request;\nconst a533 = request;\nconst a534 = request;\nconst a535 = request;\nconst a536 = request;\nconst a537 = request;\nconst a538 = request;\nconst a539 = request;\nconst a540 = request;\nconst a541 = request;\nconst a542 = request;\nconst a543 = request;\nconst a544 = request;\nconst a545 = request;\nconst a546 = request;\nconst a547 = request;\nconst a548 = request;\nconst a549 = request;\nconst a550 = request;\nconst a551 = request;\nconst a552 = request;\nconst a553 = request;\nconst a554 = request;\nconst a555 = request;\nconst a556 = request;\nconst a557 = request;\nconst a558 = request;\nconst a559 = request;\nconst a560 = request;\nconst a561 = request;\nconst a562 = request;\nconst a563 = request;\nconst a564 = request;\nconst a565 = request;\nconst a566 = request;\nconst a567 = request;\nconst a568 = request;\nconst a569 = request;\nconst a570 = request;\nconst a571 = request;\nconst a572 = request;\nconst a573 = request;\nconst a574 = request;\nconst a575 = request;\nconst a576 = request;\nconst a577 = request;\nconst a578 = request;\nconst a579 = request;\nconst a580 = request;\nconst a581 = request;\nconst a582 = request;\nconst a583 = request;\nconst a584 = request;\nconst a585 = request;\nconst a586 = request;\nconst a587 = request;\nconst a588 = request;\nconst a589 = request;\nconst a590 = request;\nconst a591 = request;\nconst a592 = request;\nconst a593 = request;\nconst a594 = request;\nconst a595 = request;\nconst a596 = request;\nconst a597 = request;\nconst a598 = request;\nconst a599 = request;\nconst a600 = request;\nconst a601 = request;\nconst a602 = request;\nconst a603 = request;\nconst a604 = request;\nconst a605 = request;\nconst a606 = request;\nconst a607 = request;\nconst a608 = request;\nconst a609 = request;\nconst a610 = request;\nconst a611 = request;\nconst a612 = request;\nconst a613 = request;\nconst a614 = request;\nconst a615 = request;\nconst a616 = request;\nconst a617 = request;\nconst a618 = request;\nconst a619 = request;\nconst a620 = request;\nconst a621 = request;\nconst a622 = request;\nconst a623 = request;\nconst a624 = request;\nconst a625 = request;\nconst a626 = request;\nconst a627 = request;\nconst a628 = request;\nconst a629 = request;\nconst a630 = request;\nconst a631 = request;\nconst a632 = request;\nconst a633 = request;\nconst a634 = request;\nconst a635 = request;\nconst a636 = request;\nconst a637 = request;\nconst a638 = request;\nconst a639 = request;\nconst a640 = request;\nconst a641 = request;\nconst a642 = request;\nconst a643 = request;\nconst a644 = request;\nconst a645 = request;\nconst a646 = request;\nconst a647 = request;\nconst a648 = request;\nconst a649 = request;\nconst a650 = request;\nconst a651 = request;\nconst a652 = request;\nconst a653 = request;\nconst a654 = request;\nconst a655 = request;\nconst a656 = request;\nconst a657 = request;\nconst a658 = request;\nconst a659 = request;\nconst a660 = request;\nconst a661 = request;\nconst a662 = request;\nconst a663 = request;\nconst a664 = request;\nconst a665 = request;\nconst a666 = request;\nconst a667 = request;\nconst a668 = request;\nconst a669 = request;\nconst a670 = request;\nconst a671 = request;\nconst a672 = request;\nconst a673 = request;\nconst a674 = request;\nconst a675 = request;\nconst a676 = request;\nconst a677 = request;\nconst a678 = request;\nconst a679 = request;\nconst a680 = request;\nconst a681 = request;\nconst a682 = request;\nconst a683 = request;\nconst a684 = request;\nconst a685 = request;\nconst a686 = request;\nconst a687 = request;\nconst a688 = request;\nconst a689 = request;\nconst a690 = request;\nconst a691 = request;\nconst a692 = request;\nconst a693 = request;\nconst a694 = request;\nconst a695 = request;\nconst a696 = request;\nconst a697 = request;\nconst a698 = request;\nconst a699 = request;\nconst a700 = request;\nconst a701 = request;\nconst a702 = request;\nconst a703 = request;\nconst a704 = request;\nconst a705 = request;\nconst a706 = request;\nconst a707 = request;\nconst a708 = request;\nconst a709 = request;\nconst a710 = request;\nconst a711 = request;\nconst a712 = request;\nconst a713 = request;\nconst a714 = request;\nconst a715 = request;\nconst a716 = request;\nconst a717 = request;\nconst a718 = request;\nconst a719 = request;\nconst a720 = request;\nconst a721 = request;\nconst a722 = request;\nconst a723 = request;\nconst a724 = request;\nconst a725 = request;\nconst a726 = request;\nconst a727 = request;\nconst a728 = request;\nconst a729 = request;\nconst a730 = request;\nconst a731 = request;\nconst a732 = request;\nconst a733 = request;\nconst a734 = request;\nconst a735 = request;\nconst a736 = request;\nconst a737 = request;\nconst a738 = request;\nconst a739 = request;\nconst a740 = request;\nconst a741 = request;\nconst a742 = request;\nconst a743 = request;\nconst a744 = request;\nconst a745 = request;\nconst a746 = request;\nconst a747 = request;\nconst a748 = request;\nconst a749 = request;\nconst a750 = request;\nconst a751 = request;\nconst a752 = request;\nconst a753 = request;\nconst a754 = request;\nconst a755 = request;\nconst a756 = request;\nconst a757 = request;\nconst a758 = request;\nconst a759 = request;\nconst a760 = request;\nconst a761 = request;\nconst a762 = request;\nconst a763 = request;\nconst a764 = request;\nconst a765 = request;\nconst a766 = request;\nconst a767 = request;\nconst a768 = request;\nconst a769 = request;\nconst a770 = request;\nconst a771 = request;\nconst a772 = request;\nconst a773 = request;\nconst a774 = request;\nconst a775 = request;\nconst a776 = request;\nconst a777 = request;\nconst a778 = request;\nconst a779 = request;\nconst a780 = request;\nconst a781 = request;\nconst a782 = request;\nconst a783 = request;\nconst a784 = request;\nconst a785 = request;\nconst a786 = request;\nconst a787 = request;\nconst a788 = request;\nconst a789 = request;\nconst a790 = request;\nconst a791 = request;\nconst a792 = request;\nconst a793 = request;\nconst a794 = request;\nconst a795 = request;\nconst a796 = request;\nconst a797 = request;\nconst a798 = request;\nconst a799 = request;\nconst a800 = request;\nconst a801 = request;\nconst a802 = request;\nconst a803 = request;\nconst a804 = request;\nconst a805 = request;\nconst a806 = request;\nconst a807 = request;\nconst a808 = request;\nconst a809 = request;\nconst a810 = request;\nconst a811 = request;\nconst a812 = request;\nconst a813 = request;\nconst a814 = request;\nconst a815 = request;\nconst a816 = request;\nconst a817 = request;\nconst a818 = request;\nconst a819 = request;\nconst a820 = request;\nconst a821 = request;\nconst a822 = request;\nconst a823 = request;\nconst a824 = request;\nconst a825 = request;\nconst a826 = request;\nconst a827 = request;\nconst a828 = request;\nconst a829 = request;\nconst a830 = request;\nconst a831 = request;\nconst a832 = request;\nconst a833 = request;\nconst a834 = request;\nconst a835 = request;\nconst a836 = request;\nconst a837 = request;\nconst a838 = request;\nconst a839 = request;\nconst a840 = request;\nconst a841 = request;\nconst a842 = request;\nconst a843 = request;\nconst a844 = request;\nconst a845 = request;\nconst a846 = request;\nconst a847 = request;\nconst a848 = request;\nconst a849 = request;\nconst a850 = request;\nconst a851 = request;\nconst a852 = request;\nconst a853 = request;\nconst a854 = request;\nconst a855 = request;\nconst a856 = request;\nconst a857 = request;\nconst a858 = request;\nconst a859 = request;\nconst a860 = request;\nconst a861 = request;\nconst a862 = request;\nconst a863 = request;\nconst a864 = request;\nconst a865 = request;\nconst a866 = request;\nconst a867 = request;\nconst a868 = request;\nconst a869 = request;\nconst a870 = request;\nconst a871 = request;\nconst a872 = request;\nconst a873 = request;\nconst a874 = request;\nconst a875 = request;\nconst a876 = request;\nconst a877 = request;\nconst a878 = request;\nconst a879 = request;\nconst a880 = request;\nconst a881 = request;\nconst a882 = request;\nconst a883 = request;\nconst a884 = request;\nconst a885 = request;\nconst a886 = request;\nconst a887 = request;\nconst a888 = request;\nconst a889 = request;\nconst a890 = request;\nconst a891 = request;\nconst a892 = request;\nconst a893 = request;\nconst a894 = request;\nconst a895 = request;\nconst a896 = request;\nconst a897 = request;\nconst a898 = request;\nconst a899 = request;\nconst a900 = request;\nconst a901 = request;\nconst a902 = request;\nconst a903 = request;\nconst a904 = request;\nconst a905 = request;\nconst a906 = request;\nconst a907 = request;\nconst a908 = request;\nconst a909 = request;\nconst a910 = request;\nconst a911 = request;\nconst a912 = request;\nconst a913 = request;\nconst a914 = request;\nconst a915 = request;\nconst a916 = request;\nconst a917 = request;\nconst a918 = request;\nconst a919 = request;\nconst a920 = request;\nconst a921 = request;\nconst a922 = request;\nconst a923 = request;\nconst a924 = request;\nconst a925 = request;\nconst a926 = request;\nconst a927 = request;\nconst a928 = request;\nconst a929 = request;\nconst a930 = request;\nconst a931 = request;\nconst a932 = request;\nconst a933 = request;\nconst a934 = request;\nconst a935 = request;\nconst a936 = request;\nconst a937 = request;\nconst a938 = request;\nconst a939 = request;\nconst a940 = request;\nconst a941 = request;\nconst a942 = request;\nconst a943 = request;\nconst a944 = request;\nconst a945 = request;\nconst a946 = request;\nconst a947 = request;\nconst a948 = request;\nconst a949 = request;\nconst a950 = request;\nconst a951 = request;\nconst a952 = request;\nconst a953 = request;\nconst a954 = request;\nconst a955 = request;\nconst a956 = request;\nconst a957 = request;\nconst a958 = request;\nconst a959 = request;\nconst a960 = request;\nconst a961 = request;\nconst a962 = request;\nconst a963 = request;\nconst a964 = request;\nconst a965 = request;\nconst a966 = request;\nconst a967 = request;\nconst a968 = request;\nconst a969 = request;\nconst a970 = request;\nconst a971 = request;\nconst a972 = request;\nconst a973 = request;\nconst a974 = request;\nconst a975 = request;\nconst a976 = request;\nconst a977 = request;\nconst a978 = request;\nconst a979 = request;\nconst a980 = request;\nconst a981 = request;\nconst a982 = request;\nconst a983 = request;\nconst a984 = request;\nconst a985 = request;\nconst a986 = request;\nconst a987 = request;\nconst a988 = request;\nconst a989 = request;\nconst a990 = request;\nconst a991 = request;\nconst a992 = request;\nconst a993 = request;\nconst a994 = request;\nconst a995 = request;\nconst a996 = request;\nconst a997 = request;\nconst a998 = request;\nconst a999 = request;\nconst a1000 = request;\nconst a1001 = request;\nconst a1002 = request;\nconst a1003 = request;\nconst a1004 = request;\nconst a1005 = request;\nconst a1006 = request;\nconst a1007 = request;\nconst a1008 = request;\nconst a1009 = request;\nconst a1010 = request;\nconst a1011 = request;\nconst a1012 = request;\nconst a1013 = request;\nconst a1014 = request;\nconst a1015 = request;\nconst a1016 = request;\nconst a1017 = request;\nconst a1018 = request;\nconst a1019 = request;\nconst a1020 = request;\nconst a1021 = request;\nconst a1022 = request;\nconst a1023 = request;\nconst a1024 = request;\nconst a1025 = request;\nconst a1026 = request;\nconst a1027 = request;\nconst a1028 = request;\nconst a1029 = request;\nconst a1030 = request;\nconst a1031 = request;\nconst a1032 = request;\nconst a1033 = request;\nconst a1034 = request;\nconst a1035 = request;\nconst a1036 = request;\nconst a1037 = request;\nconst a1038 = request;\nconst a1039 = request;\nconst a1040 = request;\nconst a1041 = request;\nconst a1042 = request;\nconst a1043 = request;\nconst a1044 = request;\nconst a1045 = request;\nconst a1046 = request;\nconst a1047 = request;\nconst a1048 = request;\nconst a1049 = request;\nconst a1050 = request;\nconst a1051 = request;\nconst a1052 = request;\nconst a1053 = request;\nconst a1054 = request;\nconst a1055 = request;\nconst a1056 = request;\nconst a1057 = request;\nconst a1058 = request;\nconst a1059 = request;\nconst a1060 = request;\nconst a1061 = request;\nconst a1062 = request;\nconst a1063 = request;\nconst a1064 = request;\nconst a1065 = request;\nconst a1066 = request;\nconst a1067 = request;\nconst a1068 = request;\nconst a1069 = request;\nconst a1070 = request;\nconst a1071 = request;\nconst a1072 = request;\nconst a1073 = request;\nconst a1074 = request;\nconst a1075 = request;\nconst a1076 = request;\nconst a1077 = request;\nconst a1078 = request;\nconst a1079 = request;\nconst a1080 = request;\nconst a1081 = request;\nconst a1082 = request;\nconst a1083 = request;\nconst a1084 = request;\nconst a1085 = request;\nconst a1086 = request;\nconst a1087 = request;\nconst a1088 = request;\nconst a1089 = request;\nconst a1090 = request;\nconst a1091 = request;\nconst a1092 = request;\nconst a1093 = request;\nconst a1094 = request;\nconst a1095 = request;\nconst a1096 = request;\nconst a1097 = request;\nconst a1098 = request;\nconst a1099 = request;\n"
+      },
+      "injected": {
+        "sourceUsage": {
+          "analyses": [
+            {
+              "contractId": "npm.package.request.deprecated",
+              "usages": [
+                {
+                  "kind": "import",
+                  "language": "typescript",
+                  "symbol": "request",
+                  "location": {
+                    "path": "explode.ts",
+                    "line": 1,
+                    "column": 22
+                  },
+                  "excerpt": "import request from \"request\";"
+                },
+                {
+                  "kind": "import",
+                  "language": "typescript",
+                  "symbol": "request",
+                  "location": {
+                    "path": "src/client.ts",
+                    "line": 1,
+                    "column": 22
+                  },
+                  "excerpt": "import request from \"request\";"
+                },
+                {
+                  "kind": "call",
+                  "language": "typescript",
+                  "symbol": "request.get",
+                  "location": {
+                    "path": "src/client.ts",
+                    "line": 2,
+                    "column": 1
+                  },
+                  "excerpt": "request.get(\"https://example.com\");"
+                }
+              ],
+              "impact": {
+                "usageCount": 3,
+                "affectedFiles": 2,
+                "level": "low"
+              }
+            }
+          ],
+          "skips": [
+            "explode.ts: usage analysis capped so a minified or generated file cannot exhaust memory; import and call matches in this file may be incomplete"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "0585:python-analyze-notebook-injected-usage",
+    "input": {
+      "op": "python.analyze",
+      "files": {
+        "analysis.ipynb": "{\n \"cells\": [\n  {\n   \"cell_type\": \"markdown\",\n   \"metadata\": {},\n   \"source\": [\n    \"# Setup: `pip install nose` in prose is not read\"\n   ]\n  },\n  {\n   \"cell_type\": \"code\",\n   \"execution_count\": null,\n   \"metadata\": {},\n   \"outputs\": [],\n   \"source\": [\n    \"%pip install -q \\\\\\n\",\n    \"    django==3.2.1 \\\"requests>=2\\\"  # pinned\"\n   ]\n  },\n  {\n   \"cell_type\": \"code\",\n   \"execution_count\": null,\n   \"metadata\": {},\n   \"outputs\": [],\n   \"source\": [\n    \"import Crypto\\n\",\n    \"from django.conf import settings\"\n   ]\n  },\n  {\n   \"cell_type\": \"code\",\n   \"execution_count\": null,\n   \"metadata\": {},\n   \"outputs\": [],\n   \"source\": [\n    \"%conda install -c conda-forge pycrypto=2.6\"\n   ]\n  }\n ],\n \"metadata\": {\n  \"kernelspec\": {\n   \"display_name\": \"Python 3 (ipykernel)\",\n   \"language\": \"python\",\n   \"name\": \"python3\"\n  },\n  \"language_info\": {\n   \"name\": \"python\",\n   \"version\": \"3.8.10\"\n  }\n },\n \"nbformat\": 4,\n \"nbformat_minor\": 5\n}\n"
+      },
+      "injected": {
+        "python": {
+          "analysis.ipynb": {
+            "python.package.django-3.2.eol": [
+              {
+                "kind": "import",
+                "language": "python",
+                "symbol": "django",
+                "location": {
+                  "path": "analysis.ipynb",
+                  "line": 4,
+                  "column": 6
+                },
+                "excerpt": "from django.conf import settings"
+              }
+            ],
+            "python.package.pycrypto.obsolete": [
+              {
+                "kind": "import",
+                "language": "python",
+                "symbol": "Crypto",
+                "location": {
+                  "path": "analysis.ipynb",
+                  "line": 3,
+                  "column": 8
+                },
+                "excerpt": "import Crypto"
+              }
+            ]
+          }
+        }
+      }
     }
   }
 ]

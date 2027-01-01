@@ -14,6 +14,46 @@ function versionsJson(lock) {
   return { versions: mapToJson(lock.versions), graph: mapToJson(lock.graph) };
 }
 
+function memoryFileSystem(root, files) {
+  const entries = Object.entries(files);
+  const relative = (absolute) => {
+    const normalized = path.posix.normalize(absolute.replaceAll("\\", "/"));
+    const base = path.posix.normalize(root.replaceAll("\\", "/"));
+    if (normalized === base) return "";
+    return normalized.startsWith(`${base}/`) ? normalized.slice(base.length + 1) : normalized;
+  };
+  return {
+    async readDirectory(absolute) {
+      const directory = relative(absolute);
+      const prefix = directory === "" ? "" : `${directory}/`;
+      const children = new Map();
+      for (const [name] of entries) {
+        if (!name.startsWith(prefix)) continue;
+        const rest = name.slice(prefix.length);
+        if (!rest) continue;
+        const slash = rest.indexOf("/");
+        if (slash === -1) children.set(rest, children.get(rest) ?? false);
+        else children.set(rest.slice(0, slash), true);
+      }
+      return [...children].map(([name, isDirectory]) => ({
+        name,
+        isDirectory: () => isDirectory,
+        isFile: () => !isDirectory,
+      }));
+    },
+    async readText(absolute) {
+      const name = relative(absolute);
+      if (!Object.hasOwn(files, name)) throw new Error(`missing memory file ${name}`);
+      return files[name];
+    },
+    async size(absolute) {
+      const name = relative(absolute);
+      if (!Object.hasOwn(files, name)) throw new Error(`missing memory file ${name}`);
+      return Buffer.byteLength(files[name], "utf8");
+    },
+  };
+}
+
 async function withTempFiles(files, run) {
   const root = mkdtempSync(path.join(tmpdir(), "offing-package-fixture-"));
   try {
@@ -48,19 +88,21 @@ export async function run(input, importOriginal) {
       if (input.fn === "usageText") return mod.usageText(input.name, input.contents);
       if (input.fn === "pattern") return mod.mentionPattern(input.packageName, input.file).test(input.text);
       if (input.fn === "scan") {
-        return withTempFiles(input.files, async (root) => {
-          const mentions = await mod.packageMentions(root, new Set(input.names));
+        const remember = (mentions) => {
           const result = {};
           for (const [name, list] of mentions) {
-            result[name] = list
-              .map((entry) => ({ location: { path: entry.location.path } }))
-              .sort((left, right) => {
-                const a = left.location.path;
-                const b = right.location.path;
-                return a < b ? -1 : a > b ? 1 : 0;
-              });
+            result[name] = list.map((entry) => ({ location: { path: entry.location.path } }));
           }
           return result;
+        };
+        if (input.memoryFiles) {
+          const fileSystem = memoryFileSystem(input.root ?? "/mem", input.memoryFiles);
+          const mentions = await mod.packageMentions(input.root ?? "/mem", new Set(input.names), fileSystem);
+          return remember(mentions);
+        }
+        return withTempFiles(input.files, async (root) => {
+          const mentions = await mod.packageMentions(root, new Set(input.names));
+          return remember(mentions);
         });
       }
       throw new Error(`unknown mentions function ${input.fn}`);

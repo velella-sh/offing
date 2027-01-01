@@ -3,7 +3,8 @@ mod package_common;
 use offing::port::detectors::python;
 use offing::types::DetectorAnalysis;
 use package_common::{
-    TempRepo, TestBoundary, context, empty_boundary, summary_of, triple, usage_json,
+    TempRepo, TestBoundary, assert_detector_conformance, assert_deterministic_analysis, context,
+    empty_boundary, summary_of, triple, usage_json,
 };
 use serde_json::{Value, json};
 use std::path::Path;
@@ -742,6 +743,22 @@ fn python_pep723_scripts_find_runtime_and_package_dependencies() {
     assert_eq!(analysis.unclassified[0].component, "script");
     assert_eq!(analysis.unclassified[0].reason, "the metadata is not TOML");
     assert_eq!(analysis.unclassified[0].location.line, Some(2.0));
+}
+
+#[test]
+fn python_notebook_fixtures_satisfy_detector_conformance() {
+    let rules = python_rules();
+    for (label, path) in [
+        ("jupyter", "tests/fixtures/notebooks/jupyter"),
+        ("colab", "tests/fixtures/notebooks/colab"),
+        ("kaggle", "tests/fixtures/notebooks/kaggle"),
+    ] {
+        let repo = TempRepo::fixture(&format!("python-conformance-{label}"), path);
+        let first = analyze(repo.path(), &rules, &empty_boundary());
+        let second = analyze(repo.path(), &rules, &empty_boundary());
+        assert_detector_conformance(repo.path(), &first);
+        assert_deterministic_analysis(&first, &second);
+    }
 }
 
 #[test]

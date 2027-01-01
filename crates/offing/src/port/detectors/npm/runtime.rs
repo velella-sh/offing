@@ -6,11 +6,12 @@ use crate::port::detectors::npm::project::NpmProject;
 use crate::port::detectors::npm::runtime_rules::{RuntimeRuleContext, matching_runtime_rules};
 use crate::port::detectors::npm::semver_shim;
 use crate::port::detectors::package_support::{
-    js_number, mise_declarations_with, no_version_data_reference, optional_truthy, resolve_path,
+    js_number, json_truthy, mise_declarations_with, no_version_data_reference, optional_truthy,
+    resolve_path,
 };
 use crate::port::detectors::read_optional::read_optional;
 use crate::port::paths::relative_posix;
-use crate::port::required::{CoreResult, js_trim};
+use crate::port::required::{CoreResult, JsError, js_trim};
 use crate::port::version_files::mise::MISE_FILES;
 use crate::port::version_files::tool_versions::parse_tool_version_entries;
 use crate::types::{
@@ -42,28 +43,25 @@ fn manifest_runtime_declarations(
     manifest: &Value,
 ) -> CoreResult<Vec<RuntimeDeclaration>> {
     let mut declarations = Vec::new();
-    if let Some(node) = manifest
-        .pointer("/engines/node")
-        .and_then(Value::as_str)
-        .filter(|value| !value.is_empty())
-    {
+    for (section, field, kind) in [
+        ("engines", "node", "compatibility range"),
+        ("volta", "node", "pinned runtime"),
+    ] {
+        let pointer = format!("/{section}/{field}");
+        let Some(value) = manifest.pointer(&pointer) else {
+            continue;
+        };
+        if !json_truthy(Some(value)) {
+            continue;
+        }
+        let Value::String(node) = value else {
+            return Err(JsError::type_error("value.trim is not a function"));
+        };
         declarations.push(RuntimeDeclaration {
             path: path.to_owned(),
-            line: declaration_line(contents, "engines", "node")?,
-            value: node.to_owned(),
-            kind: "compatibility range",
-        });
-    }
-    if let Some(node) = manifest
-        .pointer("/volta/node")
-        .and_then(Value::as_str)
-        .filter(|value| !value.is_empty())
-    {
-        declarations.push(RuntimeDeclaration {
-            path: path.to_owned(),
-            line: declaration_line(contents, "volta", "node")?,
-            value: node.to_owned(),
-            kind: "pinned runtime",
+            line: declaration_line(contents, section, field)?,
+            value: node.clone(),
+            kind,
         });
     }
     Ok(declarations)

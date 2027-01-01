@@ -103,6 +103,84 @@ pub fn summary_of(finding: &DetectorFinding) -> &str {
     &finding.summary
 }
 
+/// The baseline conformance guarantees for package detector fixtures: well-formed findings,
+/// authoritative evidence, and bounded repository discovery.
+pub fn assert_detector_conformance(root: &str, analysis: &DetectorAnalysis) {
+    const VENDORED: [&str; 7] = [
+        ".venv",
+        "build",
+        "dist",
+        "node_modules",
+        "target",
+        "vendor",
+        "venv",
+    ];
+    for finding in &analysis.findings {
+        assert!(!finding.id.trim().is_empty(), "empty finding id");
+        assert!(!finding.rule_id.trim().is_empty(), "empty rule id");
+        assert!(!finding.title.trim().is_empty(), "empty title");
+        assert!(!finding.summary.trim().is_empty(), "empty summary");
+        let line = finding.location.line.unwrap_or(0.0);
+        assert!(
+            line >= 1.0 && line.fract() == 0.0,
+            "{} needs a 1-based line",
+            finding.id
+        );
+        assert!(
+            finding.sources.iter().any(|source| {
+                !source.title.trim().is_empty() && source.url.starts_with("https://")
+            }),
+            "{} links no authoritative HTTPS source",
+            finding.id
+        );
+        let path = Path::new(&finding.location.path);
+        assert!(path.is_relative(), "{} is not relative", finding.id);
+        let segments: Vec<&str> = finding
+            .location
+            .path
+            .split(['/', '\\'])
+            .filter(|segment| !segment.is_empty())
+            .collect();
+        assert!(
+            !segments.iter().any(|segment| VENDORED.contains(segment)),
+            "{} came from a vendored directory",
+            finding.id
+        );
+        let directories = segments.len().saturating_sub(1);
+        assert!(
+            directories <= 32,
+            "{} exceeds the directory depth limit",
+            finding.id
+        );
+        assert!(
+            !segments.contains(&".."),
+            "{} points outside the repository",
+            finding.id
+        );
+        let full = Path::new(root).join(path);
+        let metadata = std::fs::metadata(&full)
+            .unwrap_or_else(|error| panic!("{} points to a missing file: {error}", finding.id));
+        assert!(
+            metadata.is_file(),
+            "{} does not point to a file",
+            finding.id
+        );
+        assert!(
+            metadata.len() <= 1_000_000,
+            "{} came from a file larger than the limit",
+            finding.id
+        );
+    }
+}
+
+pub fn assert_deterministic_analysis(first: &DetectorAnalysis, second: &DetectorAnalysis) {
+    assert_eq!(
+        serde_json::to_value(first).unwrap(),
+        serde_json::to_value(second).unwrap(),
+        "two scans of the same fixture produced different ordered output"
+    );
+}
+
 pub fn analysis_triplets(analysis: &DetectorAnalysis) -> Vec<(String, String, f64)> {
     analysis
         .findings

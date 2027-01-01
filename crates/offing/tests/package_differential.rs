@@ -1,12 +1,13 @@
 mod package_common;
 
 use offing::differential::{Outcome, replay};
+use offing::port::detectors::package_support::RecordedMasking;
 use offing::port::detectors::{deno, go, npm, php, python, rust};
 use offing::port::required::{CoreResult, JsError};
 use offing::port::upgrade::{composer_lock, lock_graph};
 use offing::port::usage::mentions;
-use offing::types::SourceLanguage;
-use package_common::{TempRepo, TestBoundary, TestMasking, context, registry_rules};
+use offing::types::{SourceLanguage, SourceUsage};
+use package_common::{TempRepo, TestBoundary, context, registry_rules};
 use serde::Serialize;
 use serde_json::{Map, Value, json};
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -395,7 +396,6 @@ fn run_lockgraph(input: &Value) -> Result<Outcome, String> {
 fn run_mentions(input: &Value) -> Result<Outcome, String> {
     match text(input, "fn")? {
         "scan" => {
-            let repo = files_repo("mentions-scan", input);
             let names: Vec<String> = input
                 .get("names")
                 .and_then(Value::as_array)
@@ -404,22 +404,37 @@ fn run_mentions(input: &Value) -> Result<Outcome, String> {
                 .filter_map(Value::as_str)
                 .map(str::to_owned)
                 .collect();
-            let found = mentions::package_mentions_typed(repo.path(), &names, None)
+            let (root, memory);
+            let repo;
+            let file_system = if let Some(memory_files) = input
+                .get("memoryFiles")
+                .and_then(Value::as_object)
+                .filter(|entries| !entries.is_empty())
+            {
+                let root_text = input.get("root").and_then(Value::as_str).unwrap_or("/mem");
+                let prefix = root_text.trim_end_matches('/');
+                let mapped: Map<String, Value> = memory_files
+                    .iter()
+                    .map(|(path, contents)| {
+                        (
+                            format!("{prefix}/{}", path.trim_start_matches('/')),
+                            contents.clone(),
+                        )
+                    })
+                    .collect();
+                root = root_text.to_owned();
+                memory = Value::Object(mapped);
+                Some(&memory)
+            } else {
+                repo = files_repo("mentions-scan", input);
+                root = repo.path().to_owned();
+                None
+            };
+            let found = mentions::package_mentions_typed(&root, &names, file_system)
                 .map_err(|error| error.message)?;
             let mut map = Map::new();
             for name in &names {
-                let mut entries = found.get(name).cloned().unwrap_or_default();
-                entries.sort_by(|left, right| {
-                    let left = left
-                        .pointer("/location/path")
-                        .and_then(Value::as_str)
-                        .unwrap_or("");
-                    let right = right
-                        .pointer("/location/path")
-                        .and_then(Value::as_str)
-                        .unwrap_or("");
-                    left.encode_utf16().cmp(right.encode_utf16())
-                });
+                let entries = found.get(name).cloned().unwrap_or_default();
                 map.insert(name.clone(), Value::Array(entries));
             }
             Ok(Outcome::Value {
@@ -445,16 +460,63 @@ fn run_mentions(input: &Value) -> Result<Outcome, String> {
     }
 }
 
+fn masking_from_input(input: &Value) -> RecordedMasking {
+    RecordedMasking::from_value(
+        input
+            .get("injected")
+            .and_then(|injected| injected.get("masking"))
+            .unwrap_or(&Value::Null),
+    )
+}
+
+fn boundary_from_input(input: &Value) -> Result<TestBoundary, String> {
+    let mut boundary = TestBoundary::new();
+    let Some(injected) = input.get("injected").and_then(Value::as_object) else {
+        return Ok(boundary);
+    };
+    if let Some(source_usage) = injected.get("sourceUsage").and_then(Value::as_object) {
+        if let Some(analyses) = source_usage.get("analyses").and_then(Value::as_array) {
+            for analysis in analyses {
+                let Some(id) = analysis.get("contractId").and_then(Value::as_str) else {
+                    continue;
+                };
+                let Some(usages) = analysis.get("usages").and_then(Value::as_array) else {
+                    continue;
+                };
+                let parsed = usages
+                    .iter()
+                    .map(|usage| {
+                        serde_json::from_value::<SourceUsage>(usage.clone())
+                            .map_err(|error| error.to_string())
+                    })
+                    .collect::<Result<Vec<_>, _>>()?;
+                boundary.analyses.insert(id.to_owned(), parsed);
+            }
+        }
+        if let Some(skips) = source_usage.get("skips").and_then(Value::as_array) {
+            boundary.skips = skips
+                .iter()
+                .filter_map(Value::as_str)
+                .map(str::to_owned)
+                .collect();
+        }
+    }
+    if let Some(python) = injected.get("python").and_then(Value::as_object) {
+        for (path, map) in python {
+            boundary.python.insert(path.clone(), map.clone());
+        }
+    }
+    Ok(boundary)
+}
+
 fn run_specifiers(input: &Value) -> Result<Outcome, String> {
     let language: SourceLanguage =
         serde_json::from_value(Value::String(text(input, "language")?.to_owned()))
             .map_err(|error| error.to_string())?;
-    let specifiers = npm::specifiers::import_specifiers_with(
-        text(input, "source")?,
-        language,
-        &TestMasking::identity(),
-    )
-    .map_err(|error| error.message)?;
+    let masking = masking_from_input(input);
+    let specifiers =
+        npm::specifiers::import_specifiers_with(text(input, "source")?, language, &masking)
+            .map_err(|error| error.message)?;
     value_outcome(npm::specifiers::import_specifiers_to_value(&specifiers))
 }
 
@@ -470,7 +532,8 @@ fn analysis_outcome(
 fn run_analyze(input: &Value, op: &str) -> Result<Outcome, String> {
     let repo = files_repo("analyze", input);
     let ctx = context(repo.path());
-    let boundary = TestBoundary::new();
+    let boundary = boundary_from_input(input)?;
+    let masking = masking_from_input(input);
     match op {
         "deno.analyze" => analysis_outcome(deno::index::analyze_with_rules(
             &ctx,
@@ -498,7 +561,6 @@ fn run_analyze(input: &Value, op: &str) -> Result<Outcome, String> {
         }
         "npm.analyze" => {
             let rules = npm::index::load_all_rules().map_err(|error| error.message)?;
-            let masking = TestMasking::identity();
             analysis_outcome(npm::index::analyze_with_rules(
                 &ctx, &rules, &boundary, &masking,
             ))

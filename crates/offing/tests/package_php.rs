@@ -3,7 +3,8 @@ mod package_common;
 use offing::port::detectors::php;
 use offing::port::upgrade::composer_lock;
 use package_common::{
-    TempRepo, TestBoundary, analysis_triplets, context, empty_boundary, registry_rules, summary_of,
+    TempRepo, TestBoundary, analysis_triplets, assert_detector_conformance,
+    assert_deterministic_analysis, context, empty_boundary, registry_rules, summary_of,
     unclassified_paths, usage_json,
 };
 use serde_json::{Value, json};
@@ -80,6 +81,23 @@ fn php_detector_reports_positive_fixture_pins_and_scheduled_zero_findings() {
         let repo = TempRepo::fixture("php-clean", &format!("tests/fixtures/php/{directory}"));
         let analysis = php_analysis(repo.path(), &rules, &empty_boundary());
         assert!(analysis.findings.is_empty(), "{directory}");
+    }
+}
+
+#[test]
+fn php_fixtures_satisfy_detector_conformance() {
+    let rules = registry_rules("php");
+    for (label, path) in [
+        ("positive", "tests/fixtures/php/positive"),
+        ("zero", "tests/fixtures/php/zero"),
+        ("negative", "tests/fixtures/php/negative"),
+        ("malformed", "tests/fixtures/php/malformed"),
+    ] {
+        let repo = TempRepo::fixture(&format!("php-conformance-{label}"), path);
+        let first = php_analysis(repo.path(), &rules, &empty_boundary());
+        let second = php_analysis(repo.path(), &rules, &empty_boundary());
+        assert_detector_conformance(repo.path(), &first);
+        assert_deterministic_analysis(&first, &second);
     }
 }
 
@@ -315,6 +333,11 @@ fn php_nested_projects_skip_vendored_fixtures_and_missing_files_are_empty() {
             ),
             ("tests/fixtures/old/.php-version", "7.4.33\n"),
         ],
+    );
+    #[cfg(unix)]
+    let _ = std::os::unix::fs::symlink(
+        std::path::Path::new(repo.path()).join("apps"),
+        std::path::Path::new(repo.path()).join("linked"),
     );
     let analysis = php_analysis(repo.path(), &rules, &empty_boundary());
     assert_eq!(analysis.findings[0].location.path, "apps/api/.php-version");

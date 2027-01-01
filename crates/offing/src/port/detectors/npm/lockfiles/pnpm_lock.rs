@@ -5,6 +5,7 @@ use crate::port::detectors::npm::lockfiles::shared::{
 };
 use crate::port::detectors::npm::semver_shim;
 use serde_json::{Map, Value};
+use std::collections::HashMap;
 
 fn package_from_pnpm_key(raw_key: &str) -> Option<(String, String)> {
     let key = raw_key.strip_prefix('/').unwrap_or(raw_key);
@@ -757,7 +758,34 @@ fn scalar_after(after: &str) -> Option<Value> {
     }
 }
 
-fn parse_block(lines: &[Line], index: &mut usize, indent: usize, depth: usize) -> Option<Value> {
+fn parse_anchor_token(text: &str) -> Option<(String, String)> {
+    let rest = text.strip_prefix('&')?;
+    let end = rest
+        .find(|character: char| character.is_whitespace())
+        .unwrap_or(rest.len());
+    if end == 0 {
+        return None;
+    }
+    let name = rest[..end].to_owned();
+    let after = rest[end..].trim().to_owned();
+    Some((name, after))
+}
+
+fn alias_value(text: &str, anchors: &HashMap<String, Value>) -> Option<Value> {
+    let name = text.strip_prefix('*')?.trim();
+    if name.is_empty() || name.contains(char::is_whitespace) {
+        return None;
+    }
+    anchors.get(name).cloned()
+}
+
+fn parse_block(
+    lines: &[Line],
+    index: &mut usize,
+    indent: usize,
+    depth: usize,
+    anchors: &mut HashMap<String, Value>,
+) -> Option<Value> {
     if depth >= 512 {
         return None;
     }
@@ -766,13 +794,19 @@ fn parse_block(lines: &[Line], index: &mut usize, indent: usize, depth: usize) -
         return None;
     }
     if line.text == "-" || line.text.starts_with("- ") {
-        parse_sequence(lines, index, indent, depth)
+        parse_sequence(lines, index, indent, depth, anchors)
     } else {
-        parse_mapping(lines, index, indent, depth)
+        parse_mapping(lines, index, indent, depth, anchors)
     }
 }
 
-fn parse_sequence(lines: &[Line], index: &mut usize, indent: usize, depth: usize) -> Option<Value> {
+fn parse_sequence(
+    lines: &[Line],
+    index: &mut usize,
+    indent: usize,
+    depth: usize,
+    anchors: &mut HashMap<String, Value>,
+) -> Option<Value> {
     if depth >= 512 {
         return None;
     }
@@ -781,24 +815,32 @@ fn parse_sequence(lines: &[Line], index: &mut usize, indent: usize, depth: usize
         if line.indent != indent || !(line.text == "-" || line.text.starts_with("- ")) {
             break;
         }
-        let rest = line.text.strip_prefix('-').unwrap_or("").trim();
+        let mut rest = line.text.strip_prefix('-').unwrap_or("").trim().to_owned();
+        let anchor = if let Some((name, after)) = parse_anchor_token(&rest) {
+            rest = after;
+            Some(name)
+        } else {
+            None
+        };
         *index += 1;
-        let value = if rest.is_empty() {
+        let value = if rest.starts_with('*') {
+            alias_value(&rest, anchors)?
+        } else if rest.is_empty() {
             match lines.get(*index) {
                 Some(next) if next.indent > indent => {
-                    parse_block(lines, index, next.indent, depth + 1)?
+                    parse_block(lines, index, next.indent, depth + 1, anchors)?
                 }
                 _ => Value::Null,
             }
         } else if rest.starts_with(['{', '[']) {
-            scalar_after(rest)?
-        } else if looks_like_mapping(rest) {
-            let (key, after) = split_key(rest)?;
+            scalar_after(&rest)?
+        } else if looks_like_mapping(&rest) {
+            let (key, after) = split_key(&rest)?;
             let mut map = Map::new();
             let first = if after.is_empty() {
                 match lines.get(*index) {
                     Some(next) if next.indent > indent => {
-                        parse_block(lines, index, next.indent, depth + 1)?
+                        parse_block(lines, index, next.indent, depth + 1, anchors)?
                     }
                     _ => Value::Null,
                 }
@@ -812,7 +854,7 @@ fn parse_sequence(lines: &[Line], index: &mut usize, indent: usize, depth: usize
                 }
                 let before = *index;
                 let nested_indent = next.indent;
-                let more = parse_mapping(lines, index, nested_indent, depth + 1)?;
+                let more = parse_mapping(lines, index, nested_indent, depth + 1, anchors)?;
                 if *index == before {
                     return None;
                 }
@@ -827,9 +869,9 @@ fn parse_sequence(lines: &[Line], index: &mut usize, indent: usize, depth: usize
             }
             Value::Object(map)
         } else if rest.starts_with(['{', '[', '\'', '"']) {
-            scalar_after(rest)?
+            scalar_after(&rest)?
         } else {
-            let mut combined = rest.to_owned();
+            let mut combined = rest.clone();
             while let Some(next) = lines.get(*index) {
                 if next.indent <= indent
                     || next.text == "-"
@@ -846,12 +888,21 @@ fn parse_sequence(lines: &[Line], index: &mut usize, indent: usize, depth: usize
             }
             plain_scalar(&combined)
         };
+        if let Some(name) = anchor {
+            anchors.insert(name, value.clone());
+        }
         items.push(value);
     }
     Some(Value::Array(items))
 }
 
-fn parse_mapping(lines: &[Line], index: &mut usize, indent: usize, depth: usize) -> Option<Value> {
+fn parse_mapping(
+    lines: &[Line],
+    index: &mut usize,
+    indent: usize,
+    depth: usize,
+    anchors: &mut HashMap<String, Value>,
+) -> Option<Value> {
     if depth >= 512 {
         return None;
     }
@@ -867,17 +918,23 @@ fn parse_mapping(lines: &[Line], index: &mut usize, indent: usize, depth: usize)
             break;
         }
         let (key, after) = split_key(&line.text)?;
+        let (anchor, after) = match parse_anchor_token(&after) {
+            Some((name, rest)) => (Some(name), rest),
+            None => (None, after),
+        };
         *index += 1;
-        let value = if after.is_empty() {
+        let value = if after.starts_with('*') {
+            alias_value(&after, anchors)?
+        } else if after.is_empty() {
             match lines.get(*index) {
                 Some(next) if next.indent > indent => {
-                    parse_block(lines, index, next.indent, depth + 1)?
+                    parse_block(lines, index, next.indent, depth + 1, anchors)?
                 }
                 Some(next)
                     if next.indent == indent
                         && (next.text == "-" || next.text.starts_with("- ")) =>
                 {
-                    parse_sequence(lines, index, indent, depth + 1)?
+                    parse_sequence(lines, index, indent, depth + 1, anchors)?
                 }
                 _ => Value::Null,
             }
@@ -901,6 +958,9 @@ fn parse_mapping(lines: &[Line], index: &mut usize, indent: usize, depth: usize)
             }
             plain_scalar(&combined)
         };
+        if let Some(name) = anchor {
+            anchors.insert(name, value.clone());
+        }
         if map.contains_key(&key) {
             return None;
         }
@@ -916,7 +976,8 @@ fn parse_document(contents: &str) -> Option<Value> {
     }
     let mut index = 0;
     let indent = lines[0].indent;
-    let value = parse_block(&lines, &mut index, indent, 0)?;
+    let mut anchors = HashMap::new();
+    let value = parse_block(&lines, &mut index, indent, 0, &mut anchors)?;
     if index != lines.len() {
         return None;
     }
@@ -956,7 +1017,8 @@ mod tests {
     fn yaml_subset_flow_sequence_items_plain_brackets_and_folded_blocks() {
         let lines = preprocess("items:\n  - {a: 1}\n  - [x, y]\nbrackets: a[b]c\n").unwrap();
         let mut index = 0;
-        let value = parse_block(&lines, &mut index, 0, 0).unwrap();
+        let mut anchors = HashMap::new();
+        let value = parse_block(&lines, &mut index, 0, 0, &mut anchors).unwrap();
         assert_eq!(
             value,
             json!({

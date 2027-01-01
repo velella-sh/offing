@@ -71,6 +71,24 @@ fn mentions_scan_source_configuration_and_skip_declarations_and_ignored_files() 
 }
 
 #[test]
+fn mentions_scan_preserves_injected_filesystem_traversal_order() {
+    let memory = json!({
+        "/mem/z.ts": "const z = \"node-schedule\";\n",
+        "/mem/nested/b.ts": "import \"node-schedule\";\n",
+        "/mem/nested/a.ts": "import \"node-schedule\";\n",
+        "/mem/a.ts": "const a = 'node-schedule';\n"
+    });
+    let found =
+        mentions::package_mentions_typed("/mem", &["node-schedule".to_owned()], Some(&memory))
+            .unwrap();
+    let paths: Vec<&str> = found["node-schedule"]
+        .iter()
+        .map(|entry| entry["location"]["path"].as_str().unwrap())
+        .collect();
+    assert_eq!(paths, vec!["z.ts", "a.ts", "nested/b.ts", "nested/a.ts"]);
+}
+
+#[test]
 fn lock_graph_shortest_paths_labels_sections_and_defensive_helpers() {
     let graph = json!({
         "edges": {

@@ -3,8 +3,8 @@ mod package_common;
 use offing::port::detectors::npm;
 use offing::types::DetectorAnalysis;
 use package_common::{
-    TempRepo, TestBoundary, TestMasking, analysis_triplets, context, empty_boundary, summary_of,
-    triple, usage_json,
+    TempRepo, TestBoundary, TestMasking, analysis_triplets, assert_detector_conformance,
+    assert_deterministic_analysis, context, empty_boundary, summary_of, triple, usage_json,
 };
 use serde_json::json;
 
@@ -58,6 +58,33 @@ fn npm_reports_node_ranges_and_deprecated_packages_from_package_lock() {
         .find(|finding| finding.rule_id == "npm.package.node-sass.deprecated")
         .unwrap();
     assert!(summary_of(sass_deprecated).contains("resolved: 9.0.0"));
+}
+
+#[test]
+fn npm_fixtures_satisfy_detector_conformance() {
+    let rules = npm_rules();
+    for (label, path) in [
+        ("types-positive", "tests/fixtures/npm/types-stubs/positive"),
+        ("types-negative", "tests/fixtures/npm/types-stubs/negative"),
+        (
+            "sass-positive",
+            "tests/fixtures/npm/node-sass-deprecated/positive",
+        ),
+        (
+            "sass-negative",
+            "tests/fixtures/npm/node-sass-deprecated/negative",
+        ),
+        ("bun-match", "tests/fixtures/npm/bun-package-manager/match"),
+        ("bun-clean", "tests/fixtures/npm/bun-package-manager/clean"),
+        ("engines-positive", "tests/fixtures/nodejs/engines/positive"),
+        ("engines-negative", "tests/fixtures/nodejs/engines/negative"),
+    ] {
+        let repo = TempRepo::fixture(&format!("npm-conformance-{label}"), path);
+        let first = analyze(repo.path(), &rules, &empty_boundary());
+        let second = analyze(repo.path(), &rules, &empty_boundary());
+        assert_detector_conformance(repo.path(), &first);
+        assert_deterministic_analysis(&first, &second);
+    }
 }
 
 #[test]
@@ -912,6 +939,53 @@ fn npm_non_string_dependency_ranges_preserve_summary_and_skip_version_limited_ru
             .unwrap()
             .is_empty()
     );
+}
+
+#[test]
+fn npm_non_string_node_engines_match_the_oracle_error_and_falsy_values() {
+    let rules = npm_rules();
+    for field in ["engines", "volta"] {
+        let numeric = TempRepo::with_files(
+            "npm-node-number",
+            &[(
+                "package.json",
+                &format!("{{\"{field}\":{{\"node\":18}}}}\n"),
+            )],
+        );
+        let error = npm::index::analyze_with_rules(
+            &context(numeric.path()),
+            &rules,
+            &empty_boundary(),
+            &TestMasking::identity(),
+        )
+        .unwrap_err();
+        assert_eq!(error.name, "TypeError");
+        assert_eq!(error.message, "value.trim is not a function");
+
+        let falsy = TempRepo::with_files(
+            "npm-node-false",
+            &[(
+                "package.json",
+                &format!("{{\"{field}\":{{\"node\":false}}}}\n"),
+            )],
+        );
+        assert!(
+            analyze(falsy.path(), &rules, &empty_boundary())
+                .findings
+                .is_empty()
+        );
+
+        let string = TempRepo::with_files(
+            "npm-node-string",
+            &[(
+                "package.json",
+                &format!("{{\"{field}\":{{\"node\":\"18\"}}}}\n"),
+            )],
+        );
+        let analysis = analyze(string.path(), &rules, &empty_boundary());
+        assert_eq!(analysis.findings.len(), 1);
+        assert_eq!(analysis.findings[0].rule_id, "nodejs.runtime.eol-18");
+    }
 }
 
 #[test]

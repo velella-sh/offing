@@ -2,8 +2,9 @@ mod package_common;
 
 use offing::port::detectors::{deno, go, rust};
 use package_common::{
-    TempRepo, TestBoundary, analysis_triplets, context, empty_boundary, registry_rules, summary_of,
-    triple, usage_json,
+    TempRepo, TestBoundary, analysis_triplets, assert_detector_conformance,
+    assert_deterministic_analysis, context, empty_boundary, registry_rules, summary_of, triple,
+    usage_json,
 };
 use serde_json::json;
 
@@ -123,6 +124,68 @@ fn rust_detector_reports_positive_fixture_findings() {
     assert!(summary_of(failure).contains("failure 0.1.8"));
     assert_eq!(failure.usages.as_ref().map(Vec::len), Some(0));
     assert_eq!(analysis.findings[4].usages, None);
+}
+
+#[test]
+fn deno_rust_and_go_fixtures_satisfy_detector_conformance() {
+    let deno_rules = registry_rules("deno");
+    for (label, path) in [
+        ("deno-1", "tests/fixtures/deno/deno-1"),
+        ("tools", "tests/fixtures/deno/tool-versions"),
+        ("bun", "tests/fixtures/deno/bun-1"),
+        ("positive", "tests/fixtures/deno/positive"),
+        ("negative", "tests/fixtures/deno/negative"),
+        ("zero", "tests/fixtures/deno/zero"),
+        ("malformed", "tests/fixtures/deno/malformed"),
+    ] {
+        let source = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../..")
+            .join(path);
+        if !source.is_dir() {
+            continue;
+        }
+        let repo = TempRepo::fixture(&format!("deno-conformance-{label}"), path);
+        let first = deno::index::analyze_with_rules(&context(repo.path()), &deno_rules).unwrap();
+        let second = deno::index::analyze_with_rules(&context(repo.path()), &deno_rules).unwrap();
+        assert_detector_conformance(repo.path(), &first);
+        assert_deterministic_analysis(&first, &second);
+    }
+
+    let rust_rules = registry_rules("rust");
+    for (label, path) in [
+        ("positive", "tests/fixtures/rust/positive"),
+        ("negative", "tests/fixtures/rust/negative"),
+        ("zero", "tests/fixtures/rust/zero"),
+        ("malformed", "tests/fixtures/rust/malformed"),
+    ] {
+        let repo = TempRepo::fixture(&format!("rust-conformance-{label}"), path);
+        let first =
+            rust::index::analyze_with_rules(&context(repo.path()), &rust_rules, &empty_boundary())
+                .unwrap();
+        let second =
+            rust::index::analyze_with_rules(&context(repo.path()), &rust_rules, &empty_boundary())
+                .unwrap();
+        assert_detector_conformance(repo.path(), &first);
+        assert_deterministic_analysis(&first, &second);
+    }
+
+    let go_rules = registry_rules("go");
+    for (label, path) in [
+        ("positive", "tests/fixtures/go/positive"),
+        ("negative", "tests/fixtures/go/negative"),
+        ("zero", "tests/fixtures/go/zero"),
+        ("malformed", "tests/fixtures/go/malformed"),
+    ] {
+        let repo = TempRepo::fixture(&format!("go-conformance-{label}"), path);
+        let first =
+            go::index::analyze_with_rules(&context(repo.path()), &go_rules, &empty_boundary())
+                .unwrap();
+        let second =
+            go::index::analyze_with_rules(&context(repo.path()), &go_rules, &empty_boundary())
+                .unwrap();
+        assert_detector_conformance(repo.path(), &first);
+        assert_deterministic_analysis(&first, &second);
+    }
 }
 
 #[test]
@@ -309,6 +372,11 @@ fn rust_nested_crates_and_skipped_directories() {
                 "[dependencies]\nfailure = \"0.1\"\n",
             ),
         ],
+    );
+    #[cfg(unix)]
+    let _ = std::os::unix::fs::symlink(
+        std::path::Path::new(repo.path()).join("crates"),
+        std::path::Path::new(repo.path()).join("linked"),
     );
     let analysis =
         rust::index::analyze_with_rules(&context(repo.path()), &rules, &empty_boundary()).unwrap();
