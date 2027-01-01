@@ -135,13 +135,15 @@ fn mask_hcl(source: &str) -> Option<String> {
     Some(out)
 }
 
-fn blank_overlong_lines(text: &str) -> String {
-    text.split('\n')
-        .map(|line| {
-            if line.encode_utf16().count() > MAXIMUM_LINE_LENGTH {
-                " ".repeat(line.len())
+fn blank_overlong_lines(original: &str, masked: &str) -> String {
+    original
+        .split('\n')
+        .zip(masked.split('\n'))
+        .map(|(original_line, masked_line)| {
+            if original_line.encode_utf16().count() > MAXIMUM_LINE_LENGTH {
+                " ".repeat(masked_line.len())
             } else {
-                line.to_owned()
+                masked_line.to_owned()
             }
         })
         .collect::<Vec<_>>()
@@ -465,7 +467,7 @@ pub fn parse_tf(contents: &str) -> Vec<RuntimeDeclaration> {
     let Some(masked_raw) = mask_hcl(contents) else {
         return Vec::new();
     };
-    let masked = blank_overlong_lines(&masked_raw);
+    let masked = blank_overlong_lines(contents, &masked_raw);
     let mut declarations = Vec::new();
     for keyword in RESOURCE_KEYWORD.find_iter(&masked) {
         let Some(header) = resource_header(contents, keyword.end()) else {

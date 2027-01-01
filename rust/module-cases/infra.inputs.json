@@ -9056,5 +9056,355 @@
       "op": "serverless.tf",
       "text": "resource \"aws_lambda_function\" \"f\" {\n  runtime = \"nodejs18.x\"\n  description = \"éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé\"\n}\n"
     }
+  },
+  {
+    "id": "0811-more.kube.manifest.tag-api",
+    "input": {
+      "op": "kube.manifest",
+      "text": "apiVersion: !!str batch/v1beta1\nkind: CronJob\n"
+    }
+  },
+  {
+    "id": "0812-more.kube.manifest.tag-kind",
+    "input": {
+      "op": "kube.manifest",
+      "text": "apiVersion: batch/v1beta1\nkind: !!str CronJob\n"
+    }
+  },
+  {
+    "id": "0813-more.kube.manifest.custom-tag",
+    "input": {
+      "op": "kube.manifest",
+      "text": "apiVersion: !foo batch/v1beta1\nkind: CronJob\n"
+    }
+  },
+  {
+    "id": "0814-more.shell.workflow.tag",
+    "input": {
+      "op": "shell.workflow",
+      "text": "jobs:\n  test:\n    steps:\n      - shell: !!str bash\n        run: echo hi\n"
+    }
+  },
+  {
+    "id": "0815-more.serverless.yml.tag",
+    "input": {
+      "op": "serverless.yml",
+      "text": "provider:\n  runtime: !!str nodejs12.x\n"
+    }
+  },
+  {
+    "id": "0816-more.serverless.template.tag",
+    "input": {
+      "op": "serverless.template",
+      "text": "Resources:\n  Fn:\n    Type: AWS::Serverless::Function\n    Properties:\n      Runtime: !!str nodejs12.x\n"
+    }
+  },
+  {
+    "id": "0817-more.serverless.yml.custom-tag",
+    "input": {
+      "op": "serverless.yml",
+      "text": "provider:\n  runtime: !foo nodejs12.x\n"
+    }
+  },
+  {
+    "id": "0818-more.serverless.template.custom-tag",
+    "input": {
+      "op": "serverless.template",
+      "text": "Resources:\n  Fn:\n    Type: AWS::Serverless::Function\n    Properties:\n      Runtime: !foo nodejs12.x\n"
+    }
+  },
+  {
+    "id": "0819-more.serverless.tf.long-utf16-line",
+    "input": {
+      "op": "serverless.tf",
+      "text": "resource \"aws_lambda_function\" \"main\" {\n/* éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé */ runtime = \"nodejs12.x\"\n}\n"
+    }
+  },
+  {
+    "id": "0820-more.tf.prepareHcl.unicode-comment",
+    "input": {
+      "op": "tf.prepareHcl",
+      "text": "# é😀\n"
+    }
+  },
+  {
+    "id": "0821-more.tf.prepareHcl.unicode-string",
+    "input": {
+      "op": "tf.prepareHcl",
+      "text": "a = \"é😀\"\nb = 2\n"
+    }
+  },
+  {
+    "id": "0822-more.det.kubernetes.cron-tag",
+    "input": {
+      "op": "detector",
+      "detector": "kubernetes",
+      "method": "scan",
+      "files": {
+        "cron.yaml": "apiVersion: !!str batch/v1beta1\nkind: CronJob\n"
+      },
+      "rulesRef": "kubernetes"
+    }
+  },
+  {
+    "id": "0823-more.det.kubernetes.kind-tag",
+    "input": {
+      "op": "detector",
+      "detector": "kubernetes",
+      "method": "scan",
+      "files": {
+        "cron.yaml": "apiVersion: batch/v1beta1\nkind: !!str CronJob\n"
+      },
+      "rulesRef": "kubernetes"
+    }
+  },
+  {
+    "id": "0824-more.det.serverless.provider-tag",
+    "input": {
+      "op": "detector",
+      "detector": "serverless",
+      "method": "scan",
+      "files": {
+        "serverless.yml": "provider:\n  runtime: !!str nodejs12.x\n"
+      },
+      "rulesRef": "serverless"
+    }
+  },
+  {
+    "id": "0825-more.det.serverless.tf-long-line",
+    "input": {
+      "op": "detector",
+      "detector": "serverless",
+      "method": "scan",
+      "files": {
+        "main.tf": "resource \"aws_lambda_function\" \"main\" {\n/* éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé */ runtime = \"nodejs12.x\"\n}\n"
+      },
+      "rulesRef": "serverless"
+    }
+  },
+  {
+    "id": "0826-more.det.inputs.kubernetes",
+    "input": {
+      "op": "detector.inputs",
+      "detector": "kubernetes"
+    }
+  },
+  {
+    "id": "0827-more.det.inputs.terraform",
+    "input": {
+      "op": "detector.inputs",
+      "detector": "terraform"
+    }
+  },
+  {
+    "id": "0828-more.det.inputs.serverless",
+    "input": {
+      "op": "detector.inputs",
+      "detector": "serverless"
+    }
+  },
+  {
+    "id": "0829-more.det.inputs.shell",
+    "input": {
+      "op": "detector.inputs",
+      "detector": "shell"
+    }
+  },
+  {
+    "id": "0830-more.det.inputs.nix-bazel",
+    "input": {
+      "op": "detector.inputs",
+      "detector": "nix-bazel"
+    }
+  },
+  {
+    "id": "0831-more.kube.candidateFiles.coverage",
+    "input": {
+      "op": "kube.candidateFiles",
+      "files": {
+        "cron.yaml": "apiVersion: !!str batch/v1beta1\nkind: CronJob\n",
+        "kustomization.yaml": "resources:\n  - cron.yaml\napiVersion: kustomize.config.k8s.io/v1beta1\nkind: Kustomization\n",
+        "helmfile.yaml": "repositories: []\nreleases: []\n",
+        "helmfile.yaml.gotmpl": "repositories: []\n",
+        "dir.with.dot/values.yml": "apiVersion: v1\nkind: ConfigMap\n",
+        "not-yaml.txt": "apiVersion: batch/v1beta1\nkind: CronJob\n",
+        "node_modules/pkg/ignored.yaml": "apiVersion: batch/v1beta1\nkind: CronJob\n",
+        "fixtures/ignored.yaml": "apiVersion: batch/v1beta1\nkind: CronJob\n",
+        "testdata/ignored.yaml": "apiVersion: batch/v1beta1\nkind: CronJob\n",
+        ".git/ignored.yaml": "apiVersion: batch/v1beta1\nkind: CronJob\n",
+        "chart/Chart.yaml": "apiVersion: v2\nname: demo\nversion: 0.1.0\n",
+        "chart/Chart.lock": "dependencies: []\n",
+        "chart/values.yaml": "apiVersion: batch/v1beta1\nkind: CronJob\n",
+        "chart/templates/deploy.yaml": "apiVersion: batch/v1beta1\nkind: CronJob\n",
+        "chart/templates/sub/nested.yaml": "apiVersion: batch/v1beta1\nkind: CronJob\n",
+        "chart/charts/sub/Chart.yaml": "apiVersion: v2\nname: sub\nversion: 0.1.0\n",
+        "chart/charts/sub/templates/bad.yaml": "apiVersion: batch/v1beta1\nkind: CronJob\n",
+        "plain/readme.md": "hello\n"
+      }
+    }
+  },
+  {
+    "id": "0832-more.det.kubernetes.coverage",
+    "input": {
+      "op": "detector",
+      "detector": "kubernetes",
+      "method": "scan",
+      "files": {
+        "cron.yaml": "apiVersion: !!str batch/v1beta1\nkind: CronJob\n",
+        "ok.yaml": "apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: ok\n",
+        "ignored.txt": "apiVersion: batch/v1beta1\nkind: CronJob\n",
+        "node_modules/pkg/cron.yaml": "apiVersion: batch/v1beta1\nkind: !!str CronJob\n",
+        "fixtures/cron.yaml": "apiVersion: batch/v1beta1\nkind: !!str CronJob\n",
+        "testdata/cron.yaml": "apiVersion: batch/v1beta1\nkind: !!str CronJob\n"
+      },
+      "rulesRef": "kubernetes"
+    }
+  },
+  {
+    "id": "0833-more.det.kubernetes.coverage-empty",
+    "input": {
+      "op": "detector",
+      "detector": "kubernetes",
+      "method": "scan",
+      "files": {
+        "ok.yaml": "apiVersion: v1\nkind: ConfigMap\n",
+        "ignored.txt": "apiVersion: batch/v1beta1\nkind: CronJob\n",
+        "node_modules/cron.yaml": "apiVersion: !!str batch/v1beta1\nkind: CronJob\n",
+        "fixtures/cron.yaml": "apiVersion: !!str batch/v1beta1\nkind: CronJob\n"
+      },
+      "rulesRef": "kubernetes"
+    }
+  },
+  {
+    "id": "0834-more.det.serverless.coverage",
+    "input": {
+      "op": "detector",
+      "detector": "serverless",
+      "method": "scan",
+      "files": {
+        "main.tf": "resource \"aws_lambda_function\" \"main\" {\n/* éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé */ runtime = \"nodejs12.x\"\n}\n",
+        "serverless.yml": "provider:\n  runtime: !!str nodejs12.x\n",
+        "ok/serverless.yml": "service: ok\n",
+        "node_modules/pkg/serverless.yml": "provider:\n  runtime: nodejs12.x\n",
+        "fixtures/ignored.tf": "resource \"aws_lambda_function\" \"x\" {\n  runtime = \"nodejs12.x\"\n}\n",
+        "ignored.txt": "runtime = \"nodejs12.x\"\n",
+        "empty.tf": "",
+        "app.yaml": "runtime: unknown-runtime\n"
+      },
+      "rulesRef": "serverless"
+    }
+  },
+  {
+    "id": "0835-more.det.serverless.coverage-empty",
+    "input": {
+      "op": "detector",
+      "detector": "serverless",
+      "method": "scan",
+      "files": {
+        "serverless.yml": "service: ok\n",
+        "main.tf": "resource \"null_resource\" \"ok\" {}\n",
+        "node_modules/pkg/serverless.yml": "provider:\n  runtime: nodejs12.x\n",
+        "fixtures/ignored.tf": "resource \"aws_lambda_function\" \"x\" {\n  runtime = \"nodejs12.x\"\n}\n"
+      },
+      "rulesRef": "serverless"
+    }
+  },
+  {
+    "id": "0836-more.det.shell.coverage",
+    "input": {
+      "op": "detector",
+      "detector": "shell",
+      "method": "scan",
+      "files": {
+        ".github/workflows/ci.yml": "jobs:\n  test:\n    container:\n      image: mcr.microsoft.com/powershell:7.4-ubuntu-22.04\n    steps:\n      - shell: !!str bash\n        run: echo hi\n",
+        ".github/workflows/noop.yml": "jobs:\n  test:\n    steps:\n      - shell: !!str bash\n        run: echo hi\n",
+        "scripts/old.ps1": "#Requires -Version 7.2\n",
+        "scripts/noop.ps1": "Write-Host ok\n",
+        "node_modules/pkg/old.ps1": "#Requires -Version 7.2\n",
+        ".github/workflows/sub/ignored.yml": "jobs:\n  test:\n    container:\n      image: mcr.microsoft.com/powershell:7.4-ubuntu-22.04\n",
+        ".github/other/ignored.yml": "jobs:\n  test:\n    container:\n      image: mcr.microsoft.com/powershell:7.4-ubuntu-22.04\n",
+        "run.yml": "jobs:\n  test:\n    container:\n      image: mcr.microsoft.com/powershell:7.4-ubuntu-22.04\n",
+        ".github/workflows/notes.txt": "#Requires -Version 7.2\n"
+      },
+      "rulesRef": "shell"
+    }
+  },
+  {
+    "id": "0837-more.det.shell.coverage-empty",
+    "input": {
+      "op": "detector",
+      "detector": "shell",
+      "method": "scan",
+      "files": {
+        ".github/workflows/noop.yml": "jobs:\n  test:\n    steps:\n      - shell: !!str bash\n        run: echo hi\n",
+        ".github/workflows/latest.yml": "jobs:\n  test:\n    container:\n      image: mcr.microsoft.com/powershell:latest\n",
+        "scripts/noop.ps1": "Write-Host ok\n",
+        "node_modules/pkg/old.ps1": "#Requires -Version 7.2\n"
+      },
+      "rulesRef": "shell"
+    }
+  },
+  {
+    "id": "0838-more.det.terraform.coverage",
+    "input": {
+      "op": "detector",
+      "detector": "terraform",
+      "method": "scan",
+      "files": {
+        ".terraform-version": "1.12.3\n",
+        "main.tf": "resource \"null_resource\" \"ok\" {}\n",
+        "notes.json": "{\"terraform_version\":\"1.12.3\"}\n",
+        "node_modules/pkg/.terraform-version": "1.12.3\n",
+        "fixtures/ignored.tf": "terraform {\n  required_version = \"1.12.3\"\n}\n",
+        ".terraform/ignored.tf": "terraform {\n  required_version = \"1.12.3\"\n}\n",
+        "target/ignored.tf": "terraform {\n  required_version = \"1.12.3\"\n}\n"
+      },
+      "rulesRef": "terraform"
+    }
+  },
+  {
+    "id": "0839-more.det.terraform.coverage-empty",
+    "input": {
+      "op": "detector",
+      "detector": "terraform",
+      "method": "scan",
+      "files": {
+        ".terraform-version": "unknown-version\n",
+        "ok.tf": "resource \"null_resource\" \"x\" {}\n",
+        "node_modules/pkg/.terraform-version": "1.12.3\n"
+      },
+      "rulesRef": "terraform"
+    }
+  },
+  {
+    "id": "0840-more.det.nix.coverage",
+    "input": {
+      "op": "detector",
+      "detector": "nix-bazel",
+      "method": "scan",
+      "files": {
+        ".bazelversion": "7.0.0\n",
+        "MODULE.bazel": "module(name = \"ok\")\n",
+        "misc/ok.txt": "7.0.0\n",
+        "node_modules/pkg/.bazelversion": "7.0.0\n",
+        "fixtures/ignored/flake.lock": "{}\n",
+        "bazelversion": "7.0.0\n"
+      },
+      "rulesRef": "infrastructure"
+    }
+  },
+  {
+    "id": "0841-more.det.nix.coverage-empty",
+    "input": {
+      "op": "detector",
+      "detector": "nix-bazel",
+      "method": "scan",
+      "files": {
+        ".bazelversion": "not-a-version\n",
+        "MODULE.bazel": "module(name = \"ok\")\n",
+        "node_modules/.bazelversion": "7.0.0\n"
+      },
+      "rulesRef": "infrastructure"
+    }
   }
 ]

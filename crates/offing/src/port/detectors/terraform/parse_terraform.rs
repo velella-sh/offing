@@ -29,7 +29,7 @@ pub fn parse_terraform_file(contents: &str) -> Vec<TerraformDeclaration> {
         return Vec::new();
     };
     let mut declarations = Vec::new();
-    for block in direct_blocks(&hcl, 0, hcl.masked.len()) {
+    for block in direct_blocks(&hcl, 0, hcl.source.len()) {
         if block.name != "terraform" || !js_trim(&block.header).is_empty() {
             continue;
         }

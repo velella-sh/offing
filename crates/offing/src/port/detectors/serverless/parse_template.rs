@@ -40,8 +40,7 @@ fn literal(map: &Node, key: &str) -> Option<RuntimeDeclaration> {
     ) {
         return None;
     }
-    if scalar.scalar_type == ScalarType::Plain && raw.starts_with('!') && !raw.starts_with("!!str")
-    {
+    if yaml::scalar_tag(node).is_some_and(|tag| tag != "tag:yaml.org,2002:str") {
         return None;
     }
     let value = js_trim(raw);

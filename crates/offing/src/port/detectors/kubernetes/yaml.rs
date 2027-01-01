@@ -4,9 +4,14 @@
 //! GitHub Actions matrix code.  The infrastructure parsers need the same node model
 //! plus multi-document reads, alias detection and line-preserving alias masking.
 
+#[path = "yaml_tags.rs"]
+mod yaml_tags;
+
 use crate::port::detectors::github_actions_matrix::{
     Document, MapEntry, Node, NodeKind, Scalar, ScalarType, ScalarValue, map_get, parse_document,
 };
+
+pub use yaml_tags::scalar_tag;
 
 /// Private-use marker replacing a YAML alias token.  A real parsed document never
 /// treats a scalar starting with this character as a string literal.
@@ -235,11 +240,21 @@ fn parse_masked_single(text: &str) -> Result<Option<Document>, ()> {
     Ok(Some(document))
 }
 
+fn parse_with_tags(contents: &str) -> Result<Option<Document>, ()> {
+    let text = contents.strip_prefix('\u{feff}').unwrap_or(contents);
+    let (rewritten, sites) = yaml_tags::preprocess_tags(text)?;
+    let masked = mask_aliases(&rewritten);
+    let mut document = parse_masked_single(&masked)?;
+    if let Some(document) = &mut document {
+        yaml_tags::apply_tags(document, &sites, text);
+    }
+    Ok(document)
+}
+
 /// Parse one document.  `Err(())` means the input had a syntax error.
 #[allow(clippy::result_unit_err)]
 pub fn parse_single(contents: &str) -> Result<Option<Document>, ()> {
-    let masked = mask_aliases(contents);
-    parse_masked_single(&masked)
+    parse_with_tags(contents)
 }
 
 fn is_doc_marker(line: &str, marker: &str) -> bool {
@@ -341,9 +356,12 @@ pub fn parse_all(contents: &str) -> Vec<Result<Document, ()>> {
             } else {
                 text
             };
-            let masked = mask_aliases(&text);
+            let stripped = text.strip_prefix('\u{feff}').unwrap_or(&text);
+            let (rewritten, sites) = yaml_tags::preprocess_tags(stripped)?;
+            let masked = mask_aliases(&rewritten);
             let mut document = parse_masked_single(&masked)?;
             if let Some(document) = &mut document {
+                yaml_tags::apply_tags(document, &sites, stripped);
                 add_document_line_offset(document, start.saturating_sub(1));
             }
             Ok(document.unwrap_or_else(empty_document))

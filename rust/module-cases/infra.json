@@ -22022,6 +22022,1280 @@
           }
         ]
       }
+    },
+    {
+      "id": "0811-more.kube.manifest.tag-api",
+      "input": {
+        "op": "kube.manifest",
+        "text": "apiVersion: !!str batch/v1beta1\nkind: CronJob\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "api",
+            "value": "batch/v1beta1",
+            "group": "batch",
+            "version": "v1beta1",
+            "resource": "CronJob",
+            "line": 1,
+            "kindLine": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "0812-more.kube.manifest.tag-kind",
+      "input": {
+        "op": "kube.manifest",
+        "text": "apiVersion: batch/v1beta1\nkind: !!str CronJob\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "api",
+            "value": "batch/v1beta1",
+            "group": "batch",
+            "version": "v1beta1",
+            "resource": "CronJob",
+            "line": 1,
+            "kindLine": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "0813-more.kube.manifest.custom-tag",
+      "input": {
+        "op": "kube.manifest",
+        "text": "apiVersion: !foo batch/v1beta1\nkind: CronJob\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "api",
+            "value": "batch/v1beta1",
+            "group": "batch",
+            "version": "v1beta1",
+            "resource": "CronJob",
+            "line": 1,
+            "kindLine": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "0814-more.shell.workflow.tag",
+      "input": {
+        "op": "shell.workflow",
+        "text": "jobs:\n  test:\n    steps:\n      - shell: !!str bash\n        run: echo hi\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "shell",
+            "value": "bash",
+            "line": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "0815-more.serverless.yml.tag",
+      "input": {
+        "op": "serverless.yml",
+        "text": "provider:\n  runtime: !!str nodejs12.x\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "value": "nodejs12.x",
+            "line": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "0816-more.serverless.template.tag",
+      "input": {
+        "op": "serverless.template",
+        "text": "Resources:\n  Fn:\n    Type: AWS::Serverless::Function\n    Properties:\n      Runtime: !!str nodejs12.x\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "value": "nodejs12.x",
+            "line": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "0817-more.serverless.yml.custom-tag",
+      "input": {
+        "op": "serverless.yml",
+        "text": "provider:\n  runtime: !foo nodejs12.x\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "0818-more.serverless.template.custom-tag",
+      "input": {
+        "op": "serverless.template",
+        "text": "Resources:\n  Fn:\n    Type: AWS::Serverless::Function\n    Properties:\n      Runtime: !foo nodejs12.x\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "0819-more.serverless.tf.long-utf16-line",
+      "input": {
+        "op": "serverless.tf",
+        "text": "resource \"aws_lambda_function\" \"main\" {\n/* éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé */ runtime = \"nodejs12.x\"\n}\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "value": "nodejs12.x",
+            "line": 2,
+            "platform": "aws"
+          }
+        ]
+      }
+    },
+    {
+      "id": "0820-more.tf.prepareHcl.unicode-comment",
+      "input": {
+        "op": "tf.prepareHcl",
+        "text": "# é😀\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "source": "# é😀\n",
+          "masked": "     \n"
+        }
+      }
+    },
+    {
+      "id": "0821-more.tf.prepareHcl.unicode-string",
+      "input": {
+        "op": "tf.prepareHcl",
+        "text": "a = \"é😀\"\nb = 2\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "source": "a = \"é😀\"\nb = 2\n",
+          "masked": "a = \"   \"\nb = 2\n"
+        }
+      }
+    },
+    {
+      "id": "0822-more.det.kubernetes.cron-tag",
+      "input": {
+        "op": "detector",
+        "detector": "kubernetes",
+        "method": "scan",
+        "files": {
+          "cron.yaml": "apiVersion: !!str batch/v1beta1\nkind: CronJob\n"
+        },
+        "rulesRef": "kubernetes"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "id": "kubernetes.batch.cronjob.v1beta1.removed:cron.yaml:1",
+            "ruleId": "kubernetes.batch.cronjob.v1beta1.removed",
+            "title": "CronJob batch/v1beta1 is no longer served",
+            "summary": "cron.yaml declares batch/v1beta1 CronJob. The Kubernetes Deprecated API Migration Guide states that the batch/v1beta1 API version of CronJob is no longer served as of v1.25, which was released on 2022-08-23.",
+            "severity": "high",
+            "location": {
+              "path": "cron.yaml",
+              "line": 1
+            },
+            "replacement": "batch/v1 CronJob, available since v1.21",
+            "deadline": "2022-08-23",
+            "migration": {
+              "constraints": [
+                "Keep the schedule, job template, and concurrency and history settings unchanged.",
+                "The migration guide lists no notable changes between batch/v1beta1 and batch/v1 for CronJob."
+              ],
+              "steps": [
+                {
+                  "id": "update-api-version",
+                  "title": "Change the CronJob apiVersion",
+                  "instructions": "Change the reported `apiVersion` to `batch/v1` and adjust the fields below that differ between the two versions.",
+                  "targets": "declaration"
+                },
+                {
+                  "id": "align-other-manifests",
+                  "title": "Align other CronJob declarations",
+                  "instructions": "Update every other manifest, Helm template, and kustomize patch or target that names the old API version of CronJob, so the repository agrees.",
+                  "targets": "all"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "kubeconform -strict -summary <manifest-paths>",
+                  "purpose": "Validate the migrated manifests against the schemas of the target Kubernetes version."
+                },
+                {
+                  "command": "kubectl apply --dry-run=server -f <manifest-path>",
+                  "purpose": "Ask a cluster on the target version to accept the migrated manifest without applying it."
+                },
+                {
+                  "command": "helm template <chart-path> | kubeconform -strict -",
+                  "purpose": "For a Helm chart, render it and validate the output."
+                }
+              ]
+            },
+            "sources": [
+              {
+                "title": "Kubernetes Deprecated API Migration Guide",
+                "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
+                "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/a797bfdb122ccd7a941183f28f0663c77d21754e8e03c82257877f387379d441.snapshot",
+                "archivedAt": "2026-12-09",
+                "accessedAt": "2026-12-09"
+              },
+              {
+                "title": "Kubernetes v1.25: Combiner (release announcement, 2022-08-23)",
+                "url": "https://kubernetes.io/blog/2022/08/23/kubernetes-v1-25-release/",
+                "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/972c883bcbe6094cec975969426861699c2e76f24dfbc133396be2ccfe09488a.snapshot",
+                "archivedAt": "2026-12-09",
+                "accessedAt": "2026-12-09"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "0823-more.det.kubernetes.kind-tag",
+      "input": {
+        "op": "detector",
+        "detector": "kubernetes",
+        "method": "scan",
+        "files": {
+          "cron.yaml": "apiVersion: batch/v1beta1\nkind: !!str CronJob\n"
+        },
+        "rulesRef": "kubernetes"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "id": "kubernetes.batch.cronjob.v1beta1.removed:cron.yaml:1",
+            "ruleId": "kubernetes.batch.cronjob.v1beta1.removed",
+            "title": "CronJob batch/v1beta1 is no longer served",
+            "summary": "cron.yaml declares batch/v1beta1 CronJob. The Kubernetes Deprecated API Migration Guide states that the batch/v1beta1 API version of CronJob is no longer served as of v1.25, which was released on 2022-08-23.",
+            "severity": "high",
+            "location": {
+              "path": "cron.yaml",
+              "line": 1
+            },
+            "replacement": "batch/v1 CronJob, available since v1.21",
+            "deadline": "2022-08-23",
+            "migration": {
+              "constraints": [
+                "Keep the schedule, job template, and concurrency and history settings unchanged.",
+                "The migration guide lists no notable changes between batch/v1beta1 and batch/v1 for CronJob."
+              ],
+              "steps": [
+                {
+                  "id": "update-api-version",
+                  "title": "Change the CronJob apiVersion",
+                  "instructions": "Change the reported `apiVersion` to `batch/v1` and adjust the fields below that differ between the two versions.",
+                  "targets": "declaration"
+                },
+                {
+                  "id": "align-other-manifests",
+                  "title": "Align other CronJob declarations",
+                  "instructions": "Update every other manifest, Helm template, and kustomize patch or target that names the old API version of CronJob, so the repository agrees.",
+                  "targets": "all"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "kubeconform -strict -summary <manifest-paths>",
+                  "purpose": "Validate the migrated manifests against the schemas of the target Kubernetes version."
+                },
+                {
+                  "command": "kubectl apply --dry-run=server -f <manifest-path>",
+                  "purpose": "Ask a cluster on the target version to accept the migrated manifest without applying it."
+                },
+                {
+                  "command": "helm template <chart-path> | kubeconform -strict -",
+                  "purpose": "For a Helm chart, render it and validate the output."
+                }
+              ]
+            },
+            "sources": [
+              {
+                "title": "Kubernetes Deprecated API Migration Guide",
+                "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
+                "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/a797bfdb122ccd7a941183f28f0663c77d21754e8e03c82257877f387379d441.snapshot",
+                "archivedAt": "2026-12-09",
+                "accessedAt": "2026-12-09"
+              },
+              {
+                "title": "Kubernetes v1.25: Combiner (release announcement, 2022-08-23)",
+                "url": "https://kubernetes.io/blog/2022/08/23/kubernetes-v1-25-release/",
+                "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/972c883bcbe6094cec975969426861699c2e76f24dfbc133396be2ccfe09488a.snapshot",
+                "archivedAt": "2026-12-09",
+                "accessedAt": "2026-12-09"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "0824-more.det.serverless.provider-tag",
+      "input": {
+        "op": "detector",
+        "detector": "serverless",
+        "method": "scan",
+        "files": {
+          "serverless.yml": "provider:\n  runtime: !!str nodejs12.x\n"
+        },
+        "rulesRef": "serverless"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "id": "serverless.aws-lambda.nodejs12.x:serverless.yml:2",
+            "ruleId": "serverless.aws-lambda.nodejs12.x",
+            "title": "AWS Lambda Node.js 12 runtime is end-of-life",
+            "summary": "serverless.yml declares runtime nodejs12.x. The AWS Lambda runtimes table lists nodejs12.x under Deprecated runtimes with deprecation date 2023-03-31. AWS no longer applies security or other updates to that managed runtime.",
+            "severity": "high",
+            "location": {
+              "path": "serverless.yml",
+              "line": 2
+            },
+            "replacement": "nodejs24.x or nodejs22.x",
+            "deadline": "2023-03-31",
+            "migration": {
+              "constraints": [
+                "Keep provider.runtime, Globals.Function.Runtime, per-function Runtime, and Terraform aws_lambda_function.runtime on one AWS Lambda runtime identifier that AWS still supports.",
+                "Raising the managed runtime can require Node.js language and dependency changes; confirm handlers and native modules run on the replacement before deploying."
+              ],
+              "steps": [
+                {
+                  "id": "raise-lambda-runtime",
+                  "title": "Raise the AWS Lambda runtime",
+                  "instructions": "Change the reported Runtime (or provider.runtime / terraform runtime) from nodejs12.x to a supported AWS Lambda Node.js identifier (see the replacement).",
+                  "targets": "declaration"
+                },
+                {
+                  "id": "align-lambda-runtime-surfaces",
+                  "title": "Align other runtime surfaces",
+                  "instructions": "Update every other SAM/CloudFormation Globals or function Runtime, serverless.yml provider or function runtime, Terraform aws_lambda_function.runtime, and CI deploy config that still pins nodejs12.x.",
+                  "targets": "all"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "sam validate || serverless print || terraform validate",
+                  "purpose": "Validate the updated SAM, Serverless Framework, or Terraform declaration before deploy."
+                }
+              ]
+            },
+            "sources": [
+              {
+                "title": "AWS Lambda runtimes",
+                "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+                "accessedAt": "2026-12-22",
+                "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+                "archivedAt": "2026-11-29"
+              },
+              {
+                "title": "AWS Lambda runtime deprecation policy and deprecated runtimes",
+                "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+                "accessedAt": "2026-12-22",
+                "archiveUrl": "https://web.archive.org/web/20261127053250/https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+                "archivedAt": "2026-11-27"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "0825-more.det.serverless.tf-long-line",
+      "input": {
+        "op": "detector",
+        "detector": "serverless",
+        "method": "scan",
+        "files": {
+          "main.tf": "resource \"aws_lambda_function\" \"main\" {\n/* éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé */ runtime = \"nodejs12.x\"\n}\n"
+        },
+        "rulesRef": "serverless"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "id": "serverless.aws-lambda.nodejs12.x:main.tf:2",
+            "ruleId": "serverless.aws-lambda.nodejs12.x",
+            "title": "AWS Lambda Node.js 12 runtime is end-of-life",
+            "summary": "main.tf declares runtime nodejs12.x. The AWS Lambda runtimes table lists nodejs12.x under Deprecated runtimes with deprecation date 2023-03-31. AWS no longer applies security or other updates to that managed runtime.",
+            "severity": "high",
+            "location": {
+              "path": "main.tf",
+              "line": 2
+            },
+            "replacement": "nodejs24.x or nodejs22.x",
+            "deadline": "2023-03-31",
+            "migration": {
+              "constraints": [
+                "Keep provider.runtime, Globals.Function.Runtime, per-function Runtime, and Terraform aws_lambda_function.runtime on one AWS Lambda runtime identifier that AWS still supports.",
+                "Raising the managed runtime can require Node.js language and dependency changes; confirm handlers and native modules run on the replacement before deploying."
+              ],
+              "steps": [
+                {
+                  "id": "raise-lambda-runtime",
+                  "title": "Raise the AWS Lambda runtime",
+                  "instructions": "Change the reported Runtime (or provider.runtime / terraform runtime) from nodejs12.x to a supported AWS Lambda Node.js identifier (see the replacement).",
+                  "targets": "declaration"
+                },
+                {
+                  "id": "align-lambda-runtime-surfaces",
+                  "title": "Align other runtime surfaces",
+                  "instructions": "Update every other SAM/CloudFormation Globals or function Runtime, serverless.yml provider or function runtime, Terraform aws_lambda_function.runtime, and CI deploy config that still pins nodejs12.x.",
+                  "targets": "all"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "sam validate || serverless print || terraform validate",
+                  "purpose": "Validate the updated SAM, Serverless Framework, or Terraform declaration before deploy."
+                }
+              ]
+            },
+            "sources": [
+              {
+                "title": "AWS Lambda runtimes",
+                "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+                "accessedAt": "2026-12-22",
+                "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+                "archivedAt": "2026-11-29"
+              },
+              {
+                "title": "AWS Lambda runtime deprecation policy and deprecated runtimes",
+                "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+                "accessedAt": "2026-12-22",
+                "archiveUrl": "https://web.archive.org/web/20261127053250/https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+                "archivedAt": "2026-11-27"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "0826-more.det.inputs.kubernetes",
+      "input": {
+        "op": "detector.inputs",
+        "detector": "kubernetes"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "fileNames": [
+            "Kustomization",
+            "Chart.yaml"
+          ],
+          "extensions": [
+            ".yaml",
+            ".yml",
+            ".gotmpl"
+          ]
+        }
+      }
+    },
+    {
+      "id": "0827-more.det.inputs.terraform",
+      "input": {
+        "op": "detector.inputs",
+        "detector": "terraform"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "fileNames": [
+            ".terraform-version",
+            ".tool-versions",
+            "mise.toml",
+            ".mise.toml",
+            ".terraform.lock.hcl",
+            "*plan*.json",
+            "*.tfplan.json"
+          ],
+          "extensions": [
+            ".tf"
+          ]
+        }
+      }
+    },
+    {
+      "id": "0828-more.det.inputs.serverless",
+      "input": {
+        "op": "detector.inputs",
+        "detector": "serverless"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "fileNames": [
+            "template.yaml",
+            "template.yml",
+            "serverless.yml",
+            "app.yaml"
+          ],
+          "extensions": [
+            ".tf",
+            ".ts",
+            ".js",
+            ".mts",
+            ".cts",
+            ".mjs",
+            ".cjs",
+            ".py"
+          ]
+        }
+      }
+    },
+    {
+      "id": "0829-more.det.inputs.shell",
+      "input": {
+        "op": "detector.inputs",
+        "detector": "shell"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "extensions": [
+            ".ps1",
+            ".psm1",
+            ".psd1"
+          ],
+          "directories": [
+            ".github/workflows"
+          ]
+        }
+      }
+    },
+    {
+      "id": "0830-more.det.inputs.nix-bazel",
+      "input": {
+        "op": "detector.inputs",
+        "detector": "nix-bazel"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "fileNames": [
+            "flake.lock",
+            ".bazelversion",
+            "MODULE.bazel"
+          ]
+        }
+      }
+    },
+    {
+      "id": "0831-more.kube.candidateFiles.coverage",
+      "input": {
+        "op": "kube.candidateFiles",
+        "files": {
+          "cron.yaml": "apiVersion: !!str batch/v1beta1\nkind: CronJob\n",
+          "kustomization.yaml": "resources:\n  - cron.yaml\napiVersion: kustomize.config.k8s.io/v1beta1\nkind: Kustomization\n",
+          "helmfile.yaml": "repositories: []\nreleases: []\n",
+          "helmfile.yaml.gotmpl": "repositories: []\n",
+          "dir.with.dot/values.yml": "apiVersion: v1\nkind: ConfigMap\n",
+          "not-yaml.txt": "apiVersion: batch/v1beta1\nkind: CronJob\n",
+          "node_modules/pkg/ignored.yaml": "apiVersion: batch/v1beta1\nkind: CronJob\n",
+          "fixtures/ignored.yaml": "apiVersion: batch/v1beta1\nkind: CronJob\n",
+          "testdata/ignored.yaml": "apiVersion: batch/v1beta1\nkind: CronJob\n",
+          ".git/ignored.yaml": "apiVersion: batch/v1beta1\nkind: CronJob\n",
+          "chart/Chart.yaml": "apiVersion: v2\nname: demo\nversion: 0.1.0\n",
+          "chart/Chart.lock": "dependencies: []\n",
+          "chart/values.yaml": "apiVersion: batch/v1beta1\nkind: CronJob\n",
+          "chart/templates/deploy.yaml": "apiVersion: batch/v1beta1\nkind: CronJob\n",
+          "chart/templates/sub/nested.yaml": "apiVersion: batch/v1beta1\nkind: CronJob\n",
+          "chart/charts/sub/Chart.yaml": "apiVersion: v2\nname: sub\nversion: 0.1.0\n",
+          "chart/charts/sub/templates/bad.yaml": "apiVersion: batch/v1beta1\nkind: CronJob\n",
+          "plain/readme.md": "hello\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "file": "chart/Chart.yaml",
+            "kind": "chart"
+          },
+          {
+            "file": "chart/templates/deploy.yaml",
+            "kind": "template"
+          },
+          {
+            "file": "chart/values.yaml",
+            "kind": "manifest"
+          },
+          {
+            "file": "cron.yaml",
+            "kind": "manifest"
+          },
+          {
+            "file": "dir.with.dot/values.yml",
+            "kind": "manifest"
+          },
+          {
+            "file": "helmfile.yaml",
+            "kind": "manifest"
+          },
+          {
+            "file": "helmfile.yaml.gotmpl",
+            "kind": "manifest"
+          },
+          {
+            "file": "kustomization.yaml",
+            "kind": "kustomization"
+          }
+        ]
+      }
+    },
+    {
+      "id": "0832-more.det.kubernetes.coverage",
+      "input": {
+        "op": "detector",
+        "detector": "kubernetes",
+        "method": "scan",
+        "files": {
+          "cron.yaml": "apiVersion: !!str batch/v1beta1\nkind: CronJob\n",
+          "ok.yaml": "apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: ok\n",
+          "ignored.txt": "apiVersion: batch/v1beta1\nkind: CronJob\n",
+          "node_modules/pkg/cron.yaml": "apiVersion: batch/v1beta1\nkind: !!str CronJob\n",
+          "fixtures/cron.yaml": "apiVersion: batch/v1beta1\nkind: !!str CronJob\n",
+          "testdata/cron.yaml": "apiVersion: batch/v1beta1\nkind: !!str CronJob\n"
+        },
+        "rulesRef": "kubernetes"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "id": "kubernetes.batch.cronjob.v1beta1.removed:cron.yaml:1",
+            "ruleId": "kubernetes.batch.cronjob.v1beta1.removed",
+            "title": "CronJob batch/v1beta1 is no longer served",
+            "summary": "cron.yaml declares batch/v1beta1 CronJob. The Kubernetes Deprecated API Migration Guide states that the batch/v1beta1 API version of CronJob is no longer served as of v1.25, which was released on 2022-08-23.",
+            "severity": "high",
+            "location": {
+              "path": "cron.yaml",
+              "line": 1
+            },
+            "replacement": "batch/v1 CronJob, available since v1.21",
+            "deadline": "2022-08-23",
+            "migration": {
+              "constraints": [
+                "Keep the schedule, job template, and concurrency and history settings unchanged.",
+                "The migration guide lists no notable changes between batch/v1beta1 and batch/v1 for CronJob."
+              ],
+              "steps": [
+                {
+                  "id": "update-api-version",
+                  "title": "Change the CronJob apiVersion",
+                  "instructions": "Change the reported `apiVersion` to `batch/v1` and adjust the fields below that differ between the two versions.",
+                  "targets": "declaration"
+                },
+                {
+                  "id": "align-other-manifests",
+                  "title": "Align other CronJob declarations",
+                  "instructions": "Update every other manifest, Helm template, and kustomize patch or target that names the old API version of CronJob, so the repository agrees.",
+                  "targets": "all"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "kubeconform -strict -summary <manifest-paths>",
+                  "purpose": "Validate the migrated manifests against the schemas of the target Kubernetes version."
+                },
+                {
+                  "command": "kubectl apply --dry-run=server -f <manifest-path>",
+                  "purpose": "Ask a cluster on the target version to accept the migrated manifest without applying it."
+                },
+                {
+                  "command": "helm template <chart-path> | kubeconform -strict -",
+                  "purpose": "For a Helm chart, render it and validate the output."
+                }
+              ]
+            },
+            "sources": [
+              {
+                "title": "Kubernetes Deprecated API Migration Guide",
+                "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
+                "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/a797bfdb122ccd7a941183f28f0663c77d21754e8e03c82257877f387379d441.snapshot",
+                "archivedAt": "2026-12-09",
+                "accessedAt": "2026-12-09"
+              },
+              {
+                "title": "Kubernetes v1.25: Combiner (release announcement, 2022-08-23)",
+                "url": "https://kubernetes.io/blog/2022/08/23/kubernetes-v1-25-release/",
+                "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/972c883bcbe6094cec975969426861699c2e76f24dfbc133396be2ccfe09488a.snapshot",
+                "archivedAt": "2026-12-09",
+                "accessedAt": "2026-12-09"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "0833-more.det.kubernetes.coverage-empty",
+      "input": {
+        "op": "detector",
+        "detector": "kubernetes",
+        "method": "scan",
+        "files": {
+          "ok.yaml": "apiVersion: v1\nkind: ConfigMap\n",
+          "ignored.txt": "apiVersion: batch/v1beta1\nkind: CronJob\n",
+          "node_modules/cron.yaml": "apiVersion: !!str batch/v1beta1\nkind: CronJob\n",
+          "fixtures/cron.yaml": "apiVersion: !!str batch/v1beta1\nkind: CronJob\n"
+        },
+        "rulesRef": "kubernetes"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "0834-more.det.serverless.coverage",
+      "input": {
+        "op": "detector",
+        "detector": "serverless",
+        "method": "scan",
+        "files": {
+          "main.tf": "resource \"aws_lambda_function\" \"main\" {\n/* éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé */ runtime = \"nodejs12.x\"\n}\n",
+          "serverless.yml": "provider:\n  runtime: !!str nodejs12.x\n",
+          "ok/serverless.yml": "service: ok\n",
+          "node_modules/pkg/serverless.yml": "provider:\n  runtime: nodejs12.x\n",
+          "fixtures/ignored.tf": "resource \"aws_lambda_function\" \"x\" {\n  runtime = \"nodejs12.x\"\n}\n",
+          "ignored.txt": "runtime = \"nodejs12.x\"\n",
+          "empty.tf": "",
+          "app.yaml": "runtime: unknown-runtime\n"
+        },
+        "rulesRef": "serverless"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "id": "serverless.aws-lambda.nodejs12.x:main.tf:2",
+            "ruleId": "serverless.aws-lambda.nodejs12.x",
+            "title": "AWS Lambda Node.js 12 runtime is end-of-life",
+            "summary": "main.tf declares runtime nodejs12.x. The AWS Lambda runtimes table lists nodejs12.x under Deprecated runtimes with deprecation date 2023-03-31. AWS no longer applies security or other updates to that managed runtime.",
+            "severity": "high",
+            "location": {
+              "path": "main.tf",
+              "line": 2
+            },
+            "replacement": "nodejs24.x or nodejs22.x",
+            "deadline": "2023-03-31",
+            "migration": {
+              "constraints": [
+                "Keep provider.runtime, Globals.Function.Runtime, per-function Runtime, and Terraform aws_lambda_function.runtime on one AWS Lambda runtime identifier that AWS still supports.",
+                "Raising the managed runtime can require Node.js language and dependency changes; confirm handlers and native modules run on the replacement before deploying."
+              ],
+              "steps": [
+                {
+                  "id": "raise-lambda-runtime",
+                  "title": "Raise the AWS Lambda runtime",
+                  "instructions": "Change the reported Runtime (or provider.runtime / terraform runtime) from nodejs12.x to a supported AWS Lambda Node.js identifier (see the replacement).",
+                  "targets": "declaration"
+                },
+                {
+                  "id": "align-lambda-runtime-surfaces",
+                  "title": "Align other runtime surfaces",
+                  "instructions": "Update every other SAM/CloudFormation Globals or function Runtime, serverless.yml provider or function runtime, Terraform aws_lambda_function.runtime, and CI deploy config that still pins nodejs12.x.",
+                  "targets": "all"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "sam validate || serverless print || terraform validate",
+                  "purpose": "Validate the updated SAM, Serverless Framework, or Terraform declaration before deploy."
+                }
+              ]
+            },
+            "sources": [
+              {
+                "title": "AWS Lambda runtimes",
+                "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+                "accessedAt": "2026-12-22",
+                "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+                "archivedAt": "2026-11-29"
+              },
+              {
+                "title": "AWS Lambda runtime deprecation policy and deprecated runtimes",
+                "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+                "accessedAt": "2026-12-22",
+                "archiveUrl": "https://web.archive.org/web/20261127053250/https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+                "archivedAt": "2026-11-27"
+              }
+            ]
+          },
+          {
+            "id": "serverless.aws-lambda.nodejs12.x:serverless.yml:2",
+            "ruleId": "serverless.aws-lambda.nodejs12.x",
+            "title": "AWS Lambda Node.js 12 runtime is end-of-life",
+            "summary": "serverless.yml declares runtime nodejs12.x. The AWS Lambda runtimes table lists nodejs12.x under Deprecated runtimes with deprecation date 2023-03-31. AWS no longer applies security or other updates to that managed runtime.",
+            "severity": "high",
+            "location": {
+              "path": "serverless.yml",
+              "line": 2
+            },
+            "replacement": "nodejs24.x or nodejs22.x",
+            "deadline": "2023-03-31",
+            "migration": {
+              "constraints": [
+                "Keep provider.runtime, Globals.Function.Runtime, per-function Runtime, and Terraform aws_lambda_function.runtime on one AWS Lambda runtime identifier that AWS still supports.",
+                "Raising the managed runtime can require Node.js language and dependency changes; confirm handlers and native modules run on the replacement before deploying."
+              ],
+              "steps": [
+                {
+                  "id": "raise-lambda-runtime",
+                  "title": "Raise the AWS Lambda runtime",
+                  "instructions": "Change the reported Runtime (or provider.runtime / terraform runtime) from nodejs12.x to a supported AWS Lambda Node.js identifier (see the replacement).",
+                  "targets": "declaration"
+                },
+                {
+                  "id": "align-lambda-runtime-surfaces",
+                  "title": "Align other runtime surfaces",
+                  "instructions": "Update every other SAM/CloudFormation Globals or function Runtime, serverless.yml provider or function runtime, Terraform aws_lambda_function.runtime, and CI deploy config that still pins nodejs12.x.",
+                  "targets": "all"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "sam validate || serverless print || terraform validate",
+                  "purpose": "Validate the updated SAM, Serverless Framework, or Terraform declaration before deploy."
+                }
+              ]
+            },
+            "sources": [
+              {
+                "title": "AWS Lambda runtimes",
+                "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+                "accessedAt": "2026-12-22",
+                "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+                "archivedAt": "2026-11-29"
+              },
+              {
+                "title": "AWS Lambda runtime deprecation policy and deprecated runtimes",
+                "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+                "accessedAt": "2026-12-22",
+                "archiveUrl": "https://web.archive.org/web/20261127053250/https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+                "archivedAt": "2026-11-27"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "0835-more.det.serverless.coverage-empty",
+      "input": {
+        "op": "detector",
+        "detector": "serverless",
+        "method": "scan",
+        "files": {
+          "serverless.yml": "service: ok\n",
+          "main.tf": "resource \"null_resource\" \"ok\" {}\n",
+          "node_modules/pkg/serverless.yml": "provider:\n  runtime: nodejs12.x\n",
+          "fixtures/ignored.tf": "resource \"aws_lambda_function\" \"x\" {\n  runtime = \"nodejs12.x\"\n}\n"
+        },
+        "rulesRef": "serverless"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "0836-more.det.shell.coverage",
+      "input": {
+        "op": "detector",
+        "detector": "shell",
+        "method": "scan",
+        "files": {
+          ".github/workflows/ci.yml": "jobs:\n  test:\n    container:\n      image: mcr.microsoft.com/powershell:7.4-ubuntu-22.04\n    steps:\n      - shell: !!str bash\n        run: echo hi\n",
+          ".github/workflows/noop.yml": "jobs:\n  test:\n    steps:\n      - shell: !!str bash\n        run: echo hi\n",
+          "scripts/old.ps1": "#Requires -Version 7.2\n",
+          "scripts/noop.ps1": "Write-Host ok\n",
+          "node_modules/pkg/old.ps1": "#Requires -Version 7.2\n",
+          ".github/workflows/sub/ignored.yml": "jobs:\n  test:\n    container:\n      image: mcr.microsoft.com/powershell:7.4-ubuntu-22.04\n",
+          ".github/other/ignored.yml": "jobs:\n  test:\n    container:\n      image: mcr.microsoft.com/powershell:7.4-ubuntu-22.04\n",
+          "run.yml": "jobs:\n  test:\n    container:\n      image: mcr.microsoft.com/powershell:7.4-ubuntu-22.04\n",
+          ".github/workflows/notes.txt": "#Requires -Version 7.2\n"
+        },
+        "rulesRef": "shell"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "id": "shell.powershell.end-of-life-7.4:.github/workflows/ci.yml:4",
+            "ruleId": "shell.powershell.end-of-life-7.4",
+            "title": "PowerShell 7.4 (LTS) is no longer supported",
+            "summary": ".github/workflows/ci.yml runs mcr.microsoft.com/powershell:7.4-ubuntu-22.04. Microsoft's PowerShell support lifecycle lists 7.4 as retired: support ended on 2026-11-10, so it receives no further updates, including security updates.",
+            "severity": "high",
+            "location": {
+              "path": ".github/workflows/ci.yml",
+              "line": 4
+            },
+            "replacement": "PowerShell 7.6 (LTS) or later",
+            "deadline": "2026-11-10",
+            "migration": {
+              "constraints": [
+                "Raising a minimum version in `#Requires -Version` or `PowerShellVersion` stops the script or module from loading on any host that still runs PowerShell 7.4. Confirm every runner, container, and developer machine that executes it can run the target first.",
+                "PowerShell 7.6 (LTS) is built on .NET 10. Modules that ship compiled binaries for an older .NET runtime should be imported and tested on the target release before it replaces the old one.",
+                "Scripts written for Windows PowerShell 5.1 often rely on Windows-only modules and cmdlets. Test them on PowerShell 7 before dropping 5.1 support, and keep a separate minimum for modules that must still load on Windows PowerShell.",
+                "Update the declaration to a supported release from the replacement. These are suggested changes; nothing applies them automatically."
+              ],
+              "steps": [
+                {
+                  "id": "inventory-hosts",
+                  "title": "Find where the script runs",
+                  "instructions": "List the CI jobs, container images, scheduled tasks, and developer setups that execute the reported file, and note which of them still provide PowerShell 7.4.",
+                  "targets": "all"
+                },
+                {
+                  "id": "install-target",
+                  "title": "Install the target PowerShell",
+                  "instructions": "Install a supported PowerShell 7 release (the replacement) on those hosts, or change the pinned mcr.microsoft.com/powershell image tag in the workflow to a supported tag.",
+                  "targets": "all"
+                },
+                {
+                  "id": "raise-declared-version",
+                  "title": "Raise the declared version",
+                  "instructions": "Change `#Requires -Version` or `PowerShellVersion` on the reported line to the minimum release the code truly needs, and no lower than a supported release. Do this in every script, module manifest, and workflow image that states the old version.",
+                  "targets": "declaration"
+                },
+                {
+                  "id": "run-tests",
+                  "title": "Run the scripts and tests on the new release",
+                  "instructions": "Run the script, its Pester tests, and any module import on the target release, and fix breaking changes in cmdlet behavior or removed APIs.",
+                  "targets": "all"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "pwsh -NoProfile -Command \"$PSVersionTable\"",
+                  "purpose": "Show the PowerShell version and edition that will run the script, and confirm it is a supported release."
+                },
+                {
+                  "command": "pwsh -NoProfile -Command \"Get-Module -ListAvailable | Select-Object Name, Version, PowerShellVersion\"",
+                  "purpose": "List installed modules and the PowerShell versions they require, to confirm none still demands the old release."
+                }
+              ]
+            },
+            "sources": [
+              {
+                "title": "PowerShell support lifecycle",
+                "url": "https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://web.archive.org/web/20261110000000/https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle",
+                "archivedAt": "2026-11-10"
+              }
+            ]
+          },
+          {
+            "id": "shell.powershell.end-of-life-7.2:scripts/old.ps1:1",
+            "ruleId": "shell.powershell.end-of-life-7.2",
+            "title": "PowerShell 7.2 (LTS) is no longer supported",
+            "summary": "scripts/old.ps1 requires PowerShell 7.2. Microsoft's PowerShell support lifecycle lists 7.2 LTS (built on .NET 6.0) as retired: support ended on 2024-11-08, so it receives no further updates, including security updates. A script or manifest that requires 7.2 targets an unsupported release.",
+            "severity": "high",
+            "location": {
+              "path": "scripts/old.ps1",
+              "line": 1
+            },
+            "replacement": "PowerShell 7.6 (LTS) or later",
+            "deadline": "2024-11-08",
+            "migration": {
+              "constraints": [
+                "Raising a minimum version in `#Requires -Version` or `PowerShellVersion` stops the script or module from loading on any host that still runs PowerShell 7.2. Confirm every runner, container, and developer machine that executes it can run the target first.",
+                "Scripts written for Windows PowerShell 5.1 often rely on Windows-only modules and cmdlets. Test them on PowerShell 7 before dropping 5.1 support, and keep a separate minimum for modules that must still load on Windows PowerShell.",
+                "Update the declaration to a supported release from the replacement. These are suggested changes; nothing applies them automatically."
+              ],
+              "steps": [
+                {
+                  "id": "inventory-hosts",
+                  "title": "Find where the script runs",
+                  "instructions": "List the CI jobs, container images, scheduled tasks, and developer setups that execute the reported file, and note which of them still provide PowerShell 7.2.",
+                  "targets": "all"
+                },
+                {
+                  "id": "install-target",
+                  "title": "Install the target PowerShell",
+                  "instructions": "Install a supported PowerShell 7 release (the replacement) on those hosts, or change the pinned mcr.microsoft.com/powershell image tag in the workflow to a supported tag.",
+                  "targets": "all"
+                },
+                {
+                  "id": "raise-declared-version",
+                  "title": "Raise the declared version",
+                  "instructions": "Change `#Requires -Version` or `PowerShellVersion` on the reported line to the minimum release the code truly needs, and no lower than a supported release. Do this in every script, module manifest, and workflow image that states the old version.",
+                  "targets": "declaration"
+                },
+                {
+                  "id": "run-tests",
+                  "title": "Run the scripts and tests on the new release",
+                  "instructions": "Run the script, its Pester tests, and any module import on the target release, and fix breaking changes in cmdlet behavior or removed APIs.",
+                  "targets": "all"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "pwsh -NoProfile -Command \"$PSVersionTable\"",
+                  "purpose": "Show the PowerShell version and edition that will run the script, and confirm it is a supported release."
+                },
+                {
+                  "command": "pwsh -NoProfile -Command \"Get-Module -ListAvailable | Select-Object Name, Version, PowerShellVersion\"",
+                  "purpose": "List installed modules and the PowerShell versions they require, to confirm none still demands the old release."
+                }
+              ]
+            },
+            "sources": [
+              {
+                "title": "PowerShell support lifecycle",
+                "url": "https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle",
+                "accessedAt": "2026-12-06",
+                "archiveUrl": "https://web.archive.org/web/20261022000000/https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle",
+                "archivedAt": "2026-10-22"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "0837-more.det.shell.coverage-empty",
+      "input": {
+        "op": "detector",
+        "detector": "shell",
+        "method": "scan",
+        "files": {
+          ".github/workflows/noop.yml": "jobs:\n  test:\n    steps:\n      - shell: !!str bash\n        run: echo hi\n",
+          ".github/workflows/latest.yml": "jobs:\n  test:\n    container:\n      image: mcr.microsoft.com/powershell:latest\n",
+          "scripts/noop.ps1": "Write-Host ok\n",
+          "node_modules/pkg/old.ps1": "#Requires -Version 7.2\n"
+        },
+        "rulesRef": "shell"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "0838-more.det.terraform.coverage",
+      "input": {
+        "op": "detector",
+        "detector": "terraform",
+        "method": "scan",
+        "files": {
+          ".terraform-version": "1.12.3\n",
+          "main.tf": "resource \"null_resource\" \"ok\" {}\n",
+          "notes.json": "{\"terraform_version\":\"1.12.3\"}\n",
+          "node_modules/pkg/.terraform-version": "1.12.3\n",
+          "fixtures/ignored.tf": "terraform {\n  required_version = \"1.12.3\"\n}\n",
+          ".terraform/ignored.tf": "terraform {\n  required_version = \"1.12.3\"\n}\n",
+          "target/ignored.tf": "terraform {\n  required_version = \"1.12.3\"\n}\n"
+        },
+        "rulesRef": "terraform"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "id": "terraform.cli.end-of-support-1.12:.terraform-version:1",
+            "ruleId": "terraform.cli.end-of-support-1.12",
+            "title": "Terraform CLI 1.12 is no longer a supported release line",
+            "summary": ".terraform-version pins Terraform 1.12.3. HashiCorp supports the two most recent Terraform release lines. Terraform 1.12 (first released 2025-05-14) stopped being one of them when Terraform 1.14 was released on 2025-11-19. endoflife.date records 2025-11-19 as the end-of-life date for the 1.12 line. The HashiCorp support policy page could not be read when this rule was reviewed, so the support window is taken from the endoflife.date record and the dates of the hashicorp/terraform GitHub releases.",
+            "severity": "medium",
+            "location": {
+              "path": ".terraform-version",
+              "line": 1
+            },
+            "replacement": "Terraform 1.15 or later",
+            "deadline": "2025-11-19",
+            "migration": {
+              "constraints": [
+                "Keep required_version in *.tf, the pin in .terraform-version or .tool-versions, and the Terraform version installed in CI and by every teammate on one supported release line.",
+                "Terraform state written by a newer release may not be readable by an older one, so move every place that runs plan or apply together instead of one environment at a time.",
+                "Do not run terraform init -upgrade as part of this change unless provider upgrades are intended: it can change provider versions and rewrite .terraform.lock.hcl."
+              ],
+              "steps": [
+                {
+                  "id": "raise-cli-pin",
+                  "title": "Raise the Terraform CLI pin",
+                  "instructions": "Change the reported .terraform-version or terraform entry in .tool-versions to the release in the replacement.",
+                  "targets": "declaration"
+                },
+                {
+                  "id": "raise-required-version",
+                  "title": "Raise required_version",
+                  "instructions": "Raise the lower bound of required_version in the terraform block of each *.tf file so it admits only supported releases, and read the upgrade notes of every line you cross.",
+                  "targets": "all"
+                },
+                {
+                  "id": "align-ci-toolchain",
+                  "title": "Align CI and documentation",
+                  "instructions": "Update CI workflows, Docker images, and setup documentation that install Terraform (for example hashicorp/setup-terraform) so they match the new pin.",
+                  "targets": "all"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "terraform version",
+                  "purpose": "Confirm the active Terraform CLI is the intended release."
+                },
+                {
+                  "command": "terraform init -backend=false && terraform validate",
+                  "purpose": "Initialize without touching remote state and check that the configuration is valid on the new release."
+                },
+                {
+                  "command": "terraform plan",
+                  "purpose": "Review the plan and confirm the upgrade introduces no unexpected changes."
+                }
+              ]
+            },
+            "sources": [
+              {
+                "title": "endoflife.date: Terraform",
+                "url": "https://endoflife.date/terraform",
+                "accessedAt": "2026-11-28",
+                "archiveUrl": "https://web.archive.org/web/20261029131115/https://endoflife.date/terraform",
+                "archivedAt": "2026-10-29"
+              },
+              {
+                "title": "hashicorp/terraform release v1.14.0",
+                "url": "https://github.com/hashicorp/terraform/releases/tag/v1.14.0",
+                "accessedAt": "2026-11-28",
+                "archiveUrl": "https://web.archive.org/web/20261107103409/https://github.com/hashicorp/terraform/releases/tag/v1.14.0",
+                "archivedAt": "2026-11-07"
+              },
+              {
+                "title": "HashiCorp Terraform support policy",
+                "url": "https://support.hashicorp.com/hc/en-us/articles/360021185113",
+                "accessedAt": "2026-11-28",
+                "archiveUrl": "https://web.archive.org/web/20221203121248/https://support.hashicorp.com/hc/en-us/articles/360021185113",
+                "archivedAt": "2022-12-03"
+              },
+              {
+                "title": "HashiCorp Terraform current stable downloads",
+                "url": "https://developer.hashicorp.com/terraform/install",
+                "accessedAt": "2026-11-28",
+                "archiveUrl": "https://web.archive.org/web/20261130094716/https://developer.hashicorp.com/terraform/install",
+                "archivedAt": "2026-11-30"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "0839-more.det.terraform.coverage-empty",
+      "input": {
+        "op": "detector",
+        "detector": "terraform",
+        "method": "scan",
+        "files": {
+          ".terraform-version": "unknown-version\n",
+          "ok.tf": "resource \"null_resource\" \"x\" {}\n",
+          "node_modules/pkg/.terraform-version": "1.12.3\n"
+        },
+        "rulesRef": "terraform"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "0840-more.det.nix.coverage",
+      "input": {
+        "op": "detector",
+        "detector": "nix-bazel",
+        "method": "scan",
+        "files": {
+          ".bazelversion": "7.0.0\n",
+          "MODULE.bazel": "module(name = \"ok\")\n",
+          "misc/ok.txt": "7.0.0\n",
+          "node_modules/pkg/.bazelversion": "7.0.0\n",
+          "fixtures/ignored/flake.lock": "{}\n",
+          "bazelversion": "7.0.0\n"
+        },
+        "rulesRef": "infrastructure"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "id": "infrastructure.bazel.end-of-life-7:.bazelversion:1",
+            "ruleId": "infrastructure.bazel.end-of-life-7",
+            "title": "Bazel LTS 7 end of life",
+            "summary": ".bazelversion selects Bazel 7.0.0. The Bazel support matrix lists Dec 2026 as the end of support for LTS major 7.",
+            "severity": "low",
+            "location": {
+              "path": ".bazelversion",
+              "line": 1
+            },
+            "deadline": "2026-12-31",
+            "sources": [
+              {
+                "title": "Bazel release model and support matrix",
+                "url": "https://bazel.build/release",
+                "accessedAt": "2026-12-20",
+                "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/28fad9bb9c69a37517599fa3001b900b01e7eba4fc845a98c5b2b9b2b443ea80-6943ab93c4337ae177fcc42bbda1fd8e5cfba51429f30af9f2ed5248a174d63e",
+                "archivedAt": "2026-12-20"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "0841-more.det.nix.coverage-empty",
+      "input": {
+        "op": "detector",
+        "detector": "nix-bazel",
+        "method": "scan",
+        "files": {
+          ".bazelversion": "not-a-version\n",
+          "MODULE.bazel": "module(name = \"ok\")\n",
+          "node_modules/.bazelversion": "7.0.0\n"
+        },
+        "rulesRef": "infrastructure"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
     }
   ]
 }

@@ -33,8 +33,7 @@ fn scalar_literal(node: &Node) -> Option<&str> {
     ) {
         return None;
     }
-    if scalar.scalar_type == ScalarType::Plain && raw.starts_with('!') && !raw.starts_with("!!str")
-    {
+    if yaml::scalar_tag(node).is_some_and(|tag| tag != "tag:yaml.org,2002:str") {
         return None;
     }
     Some(raw)

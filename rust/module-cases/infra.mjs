@@ -1,7 +1,7 @@
 import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
 import { readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative, resolve, sep } from "node:path";
 
 const rules = JSON.parse(readFileSync(new URL("./infra-rules.json", import.meta.url), "utf8"));
 
@@ -120,6 +120,15 @@ async function runRaw(input, importOriginal) {
     case "kube.manifest": {
       const { parseManifest } = await load("detectors/kubernetes/parse-manifest.js");
       return parseManifest(input.text);
+    }
+    case "kube.candidateFiles": {
+      const { candidateFiles } = await load("detectors/kubernetes/index.js");
+      return withRoot(input, async (root) =>
+        (await candidateFiles(root)).map(({ file, kind }) => ({
+          file: relative(root, file).split(sep).join("/"),
+          kind,
+        })),
+      );
     }
     case "kube.kustomization": {
       const { parseKustomization } = await load("detectors/kubernetes/parse-kustomize.js");
@@ -288,6 +297,30 @@ async function runRaw(input, importOriginal) {
     case "nix.moduleBazel": {
       const { parseModuleBazel } = await load("detectors/nix-bazel/parse.js");
       return parseModuleBazel(input.text);
+    }
+    case "detector.inputs": {
+      const name = input.detector;
+      if (name === "terraform") {
+        const { terraformDetector } = await load("detectors/terraform/index.js");
+        return terraformDetector.inputs;
+      }
+      if (name === "serverless") {
+        const { serverlessDetector } = await load("detectors/serverless/index.js");
+        return serverlessDetector.inputs;
+      }
+      if (name === "shell") {
+        const { shellDetector } = await load("detectors/shell/index.js");
+        return shellDetector.inputs;
+      }
+      if (name === "kubernetes") {
+        const { kubernetesDetector } = await load("detectors/kubernetes/index.js");
+        return kubernetesDetector.inputs;
+      }
+      if (name === "nix-bazel") {
+        const { nixBazelDetector } = await load("detectors/nix-bazel.js");
+        return nixBazelDetector.inputs;
+      }
+      throw new Error(`unknown detector ${name}`);
     }
     case "detector":
       return detector(input, importOriginal);

@@ -149,7 +149,7 @@ pub fn parse_managed_kubernetes(contents: &str) -> Vec<ManagedKubernetesDeclarat
         return Vec::new();
     };
     let mut declarations = Vec::new();
-    for block in direct_blocks(&hcl, 0, hcl.masked.len()) {
+    for block in direct_blocks(&hcl, 0, hcl.source.len()) {
         let Some((block_type, name)) = block_identity(&block) else {
             continue;
         };

@@ -157,7 +157,7 @@ fn raw_attributes(hcl: &HclSource, start: usize, end: usize) -> Vec<RawAttribute
     let mut attributes = Vec::new();
     let mut depth = 0i64;
     let mut index = start;
-    let bytes = hcl.masked.as_bytes();
+    let bytes = hcl.aligned_masked.as_bytes();
     while index < end {
         let character = bytes[index];
         if matches!(character, b'{' | b'[' | b'(') {
@@ -172,26 +172,28 @@ fn raw_attributes(hcl: &HclSource, start: usize, end: usize) -> Vec<RawAttribute
         }
         if depth == 0
             && (character.is_ascii_alphabetic() || character == b'_')
-            && at_line_start(&hcl.masked, index, start)
+            && at_line_start(&hcl.aligned_masked, index, start)
         {
-            let slice_end = utf16_prefix_end(&hcl.masked[index..], MAXIMUM_LINE_LENGTH);
-            if let Some(captures) = ATTRIBUTE.captures(&hcl.masked[index..index + slice_end]) {
+            let slice_end = utf16_prefix_end(&hcl.aligned_masked[index..], MAXIMUM_LINE_LENGTH);
+            if let Some(captures) =
+                ATTRIBUTE.captures(&hcl.aligned_masked[index..index + slice_end])
+            {
                 let matched_end = captures.get(0).map(|group| group.end()).unwrap_or(0);
                 let open = index + matched_end;
                 let mut position = open;
                 while position < end
-                    && hcl.masked[position..]
+                    && hcl.aligned_masked[position..]
                         .chars()
                         .next()
                         .is_some_and(char::is_whitespace)
                 {
-                    position += hcl.masked[position..]
+                    position += hcl.aligned_masked[position..]
                         .chars()
                         .next()
                         .map(char::len_utf8)
                         .unwrap_or(1);
                 }
-                let close = expression_end(&hcl.masked, position, end);
+                let close = expression_end(&hcl.aligned_masked, position, end);
                 attributes.push(RawAttribute {
                     name: captures
                         .get(1)
@@ -204,7 +206,7 @@ fn raw_attributes(hcl: &HclSource, start: usize, end: usize) -> Vec<RawAttribute
                 continue;
             }
         }
-        index += hcl.masked[index..]
+        index += hcl.aligned_masked[index..]
             .chars()
             .next()
             .map(char::len_utf8)
@@ -410,7 +412,7 @@ pub fn parse_database_terraform(contents: &str) -> DatabaseTerraformParseResult 
     };
     let mut declarations = Vec::new();
     let mut unreadable = Vec::new();
-    for block in direct_blocks(&hcl, 0, hcl.masked.len()) {
+    for block in direct_blocks(&hcl, 0, hcl.aligned_masked.len()) {
         if block.name != "resource" {
             continue;
         }

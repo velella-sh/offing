@@ -18,19 +18,21 @@ use offing::port::detectors::kubernetes::helm_charts::{
     chart_publishers, chart_purl, chart_version, repository_address,
 };
 use offing::port::detectors::kubernetes::index::{
-    helm_repository_purl, kubernetes_detector_analyze_with_rules,
-    kubernetes_detector_scan_with_rules, looks_like_helm_template_output,
+    FileKind, KubernetesDetector, candidate_files, helm_repository_purl,
+    kubernetes_detector_analyze_with_rules, kubernetes_detector_scan_with_rules,
+    looks_like_helm_template_output,
 };
 use offing::port::detectors::kubernetes::parse_helm::{parse_chart, parse_template};
 use offing::port::detectors::kubernetes::parse_kustomize::parse_kustomization;
 use offing::port::detectors::kubernetes::parse_manifest::parse_manifest;
 use offing::port::detectors::kubernetes::parse_releases::{parse_argo, parse_helmfile};
-use offing::port::detectors::nix_bazel::nix_bazel_scan_with_rules;
 use offing::port::detectors::nix_bazel::parse::{
     parse_bazel_version, parse_flake_lock, parse_module_bazel,
 };
+use offing::port::detectors::nix_bazel::{NixBazelDetector, nix_bazel_scan_with_rules};
 use offing::port::detectors::serverless::index::{
-    candidate_purls, serverless_detector_analyze_with_rules, serverless_detector_scan_with_rules,
+    ServerlessDetector, candidate_purls, serverless_detector_analyze_with_rules,
+    serverless_detector_scan_with_rules,
 };
 use offing::port::detectors::serverless::parse_code::parse_code;
 use offing::port::detectors::serverless::parse_serverless_yml::{
@@ -41,7 +43,7 @@ use offing::port::detectors::serverless::parse_template::{
 };
 use offing::port::detectors::serverless::parse_tf::parse_tf;
 use offing::port::detectors::shell::index::{
-    shell_detector_analyze_with_rules, shell_detector_scan_with_rules,
+    ShellDetector, shell_detector_analyze_with_rules, shell_detector_scan_with_rules,
 };
 use offing::port::detectors::shell::parse_powershell::parse_power_shell;
 use offing::port::detectors::shell::parse_workflow::parse_workflow;
@@ -50,7 +52,7 @@ use offing::port::detectors::terraform::hcl::{
     line_at, prepare_hcl, string_attributes,
 };
 use offing::port::detectors::terraform::index::{
-    terraform_detector_analyze_with_rules, terraform_detector_scan_with_rules,
+    TerraformDetector, terraform_detector_analyze_with_rules, terraform_detector_scan_with_rules,
 };
 use offing::port::detectors::terraform::kubernetes::parse_managed_kubernetes;
 use offing::port::detectors::terraform::parse_lock::parse_terraform_lock;
@@ -253,6 +255,27 @@ fn adapter(input: &Value) -> Result<Outcome, String> {
         "ci.cloudbuild" => value(parse_cloud_build(text(input)?)),
         "ci.travis" => value(parse_travis(text(input)?)),
         "kube.manifest" => value(parse_manifest(text(input)?)),
+        "kube.candidateFiles" => {
+            let (directory, root) = temp_root(input)?;
+            let files = candidate_files(&root)
+                .into_iter()
+                .map(|candidate| {
+                    let relative = std::path::Path::new(&candidate.file)
+                        .strip_prefix(std::path::Path::new(&root))
+                        .map(|path| path.to_string_lossy().replace('\\', "/"))
+                        .unwrap_or_else(|_| candidate.file.clone());
+                    let kind = match candidate.kind {
+                        FileKind::Manifest => "manifest",
+                        FileKind::Template => "template",
+                        FileKind::Kustomization => "kustomization",
+                        FileKind::Chart => "chart",
+                    };
+                    json!({ "file": relative, "kind": kind })
+                })
+                .collect::<Vec<_>>();
+            let _ = fs::remove_dir_all(&directory);
+            value(files)
+        }
         "kube.kustomization" => value(parse_kustomization(text(input)?)),
         "kube.chart" => value(parse_chart(text(input)?)),
         "kube.template" => value(parse_template(text(input)?)),
@@ -335,7 +358,7 @@ fn adapter(input: &Value) -> Result<Outcome, String> {
                     .get("end")
                     .and_then(Value::as_u64)
                     .map(|value| value as usize)
-                    .unwrap_or(hcl.masked.len());
+                    .unwrap_or(hcl.source.len());
                 value(blocks_json(&hcl, start, end))
             }
         },
@@ -351,7 +374,7 @@ fn adapter(input: &Value) -> Result<Outcome, String> {
                     .get("end")
                     .and_then(Value::as_u64)
                     .map(|value| value as usize)
-                    .unwrap_or(hcl.masked.len());
+                    .unwrap_or(hcl.source.len());
                 let attributes: Vec<Value> = string_attributes(&hcl, start, end)
                     .into_iter()
                     .map(|attribute| {
@@ -377,7 +400,7 @@ fn adapter(input: &Value) -> Result<Outcome, String> {
                     .get("end")
                     .and_then(Value::as_u64)
                     .map(|value| value as usize)
-                    .unwrap_or(hcl.masked.len());
+                    .unwrap_or(hcl.source.len());
                 let attributes: Vec<Value> = attribute_values(&hcl, start, end)
                     .into_iter()
                     .map(|attribute| {
@@ -413,6 +436,20 @@ fn adapter(input: &Value) -> Result<Outcome, String> {
             let platform = input.get("platform").and_then(Value::as_str);
             let stack = input.get("stack").and_then(Value::as_str);
             value(candidate_purls(identifier, platform, stack))
+        }
+        "detector.inputs" => {
+            let name = input
+                .get("detector")
+                .and_then(Value::as_str)
+                .ok_or_else(|| "detector name is missing".to_owned())?;
+            match name {
+                "kubernetes" => value(KubernetesDetector::inputs()),
+                "terraform" => value(TerraformDetector::inputs()),
+                "serverless" => value(ServerlessDetector::inputs()),
+                "shell" => value(ShellDetector::inputs()),
+                "nix-bazel" => value(NixBazelDetector::inputs()),
+                _ => Err(format!("unknown detector {name}")),
+            }
         }
         "shell.powershell" => value(parse_power_shell(text(input)?)),
         "shell.workflow" => value(parse_workflow(text(input)?)),

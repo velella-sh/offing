@@ -12,7 +12,10 @@ pub const MAXIMUM_DECLARATIONS: usize = 5000;
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct HclSource {
     pub source: String,
+    /// Masked like the TypeScript oracle (UTF-16 code units per non-newline character).
     pub masked: String,
+    /// Byte-aligned masked text used for Rust source slicing; same byte length as `source`.
+    pub(crate) aligned_masked: String,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -42,13 +45,18 @@ fn utf16_len(text: &str) -> usize {
     text.encode_utf16().count()
 }
 
-fn blank(text: &str) -> String {
+fn blank(text: &str, utf16: bool) -> String {
     let mut out = String::with_capacity(text.len());
     for character in text.chars() {
         if character == '\n' {
             out.push('\n');
         } else {
-            for _ in 0..character.len_utf8() {
+            let count = if utf16 {
+                character.len_utf16()
+            } else {
+                character.len_utf8()
+            };
+            for _ in 0..count {
                 out.push(' ');
             }
         }
@@ -149,23 +157,23 @@ pub fn heredoc_end(text: &str, index: usize) -> Option<usize> {
     None
 }
 
-fn mask_block_comment(source: &str, index: usize) -> Option<(String, usize)> {
+fn mask_block_comment(source: &str, index: usize, utf16: bool) -> Option<(String, usize)> {
     let end = source.get(index + 2..)?.find("*/")? + index + 2;
-    Some((blank(&source[index..end + 2]), end + 2))
+    Some((blank(&source[index..end + 2], utf16), end + 2))
 }
 
-fn mask_line_comment(source: &str, index: usize) -> (String, usize) {
+fn mask_line_comment(source: &str, index: usize, utf16: bool) -> (String, usize) {
     let end = source[index..].find('\n').map(|offset| index + offset);
     let stop = end.unwrap_or(source.len());
-    (blank(&source[index..stop]), stop)
+    (blank(&source[index..stop], utf16), stop)
 }
 
-fn mask_heredoc(source: &str, index: usize) -> Option<(String, usize)> {
+fn mask_heredoc(source: &str, index: usize, utf16: bool) -> Option<(String, usize)> {
     let end = heredoc_end(source, index)?;
-    Some((blank(&source[index..end]), end))
+    Some((blank(&source[index..end], utf16), end))
 }
 
-fn mask_string(source: &str, index: usize) -> Option<(String, usize)> {
+fn mask_string(source: &str, index: usize, utf16: bool) -> Option<(String, usize)> {
     let bytes = source.as_bytes();
     let mut position = index + 1;
     loop {
@@ -181,32 +189,32 @@ fn mask_string(source: &str, index: usize) -> Option<(String, usize)> {
         }
     }
     let contents = safe_slice_to(source, index + 1, position);
-    Some((format!("\"{}\"", blank(contents)), position + 1))
+    Some((format!("\"{}\"", blank(contents, utf16)), position + 1))
 }
 
-fn mask_step(source: &str, index: usize) -> Option<(String, usize)> {
+fn mask_step(source: &str, index: usize, utf16: bool) -> Option<(String, usize)> {
     let character = source.get(index..)?.chars().next()?;
     if source.get(index..)?.starts_with("/*") {
-        return mask_block_comment(source, index);
+        return mask_block_comment(source, index, utf16);
     }
     if character == '#' || source.get(index..)?.starts_with("//") {
-        return Some(mask_line_comment(source, index));
+        return Some(mask_line_comment(source, index, utf16));
     }
     if is_heredoc_start(source, index) {
-        return mask_heredoc(source, index);
+        return mask_heredoc(source, index, utf16);
     }
     if character == '"' {
-        return mask_string(source, index);
+        return mask_string(source, index, utf16);
     }
     Some((character.to_string(), index + character.len_utf8()))
 }
 
 /// Blank comments, string contents, and heredocs.
-fn mask_hcl(source: &str) -> Option<String> {
+fn mask_hcl(source: &str, utf16: bool) -> Option<String> {
     let mut chunks = String::new();
     let mut index = 0usize;
     while index < source.len() {
-        let (text, next) = mask_step(source, index)?;
+        let (text, next) = mask_step(source, index, utf16)?;
         chunks.push_str(&text);
         index = next;
     }
@@ -231,8 +239,13 @@ pub fn prepare_hcl(contents: &str) -> Option<HclSource> {
         })
         .collect::<Vec<_>>()
         .join("\n");
-    let masked = mask_hcl(&source)?;
-    Some(HclSource { source, masked })
+    let masked = mask_hcl(&source, true)?;
+    let aligned_masked = mask_hcl(&source, false)?;
+    Some(HclSource {
+        source,
+        masked,
+        aligned_masked,
+    })
 }
 
 /// The 1-based line of a byte offset.
@@ -298,7 +311,7 @@ pub fn direct_blocks(hcl: &HclSource, start: usize, end: usize) -> Vec<HclBlock>
     let mut depth = 0i64;
     let mut index = start;
     while index < end {
-        let Some(rest) = hcl.masked.get(index..) else {
+        let Some(rest) = hcl.aligned_masked.get(index..) else {
             break;
         };
         let character = rest.chars().next().unwrap_or('\0');
@@ -313,14 +326,14 @@ pub fn direct_blocks(hcl: &HclSource, start: usize, end: usize) -> Vec<HclBlock>
         }
         if depth == 0
             && (character.is_ascii_alphabetic() || character == '_')
-            && at_line_start(&hcl.masked, index, start)
+            && at_line_start(&hcl.aligned_masked, index, start)
             && let Some(captures) =
-                BLOCK_OPENER.captures(safe_slice(&hcl.masked, index, MAXIMUM_LINE_LENGTH))
+                BLOCK_OPENER.captures(safe_slice(&hcl.aligned_masked, index, MAXIMUM_LINE_LENGTH))
         {
             let matched = captures.get(0).map(|group| group.end()).unwrap_or(0);
             let open_brace = index + matched - 1;
             if open_brace < end {
-                let close = closing_brace(&hcl.masked, open_brace);
+                let close = closing_brace(&hcl.aligned_masked, open_brace);
                 if let Some(close) = close
                     && close <= end
                 {
@@ -341,7 +354,7 @@ pub fn direct_blocks(hcl: &HclSource, start: usize, end: usize) -> Vec<HclBlock>
                 }
             }
         }
-        index += next_char_len(&hcl.masked, index);
+        index += next_char_len(&hcl.aligned_masked, index);
     }
     found
 }
@@ -352,7 +365,7 @@ pub fn string_attributes(hcl: &HclSource, start: usize, end: usize) -> Vec<Strin
     let mut depth = 0i64;
     let mut index = start;
     while index < end {
-        let Some(rest) = hcl.masked.get(index..) else {
+        let Some(rest) = hcl.aligned_masked.get(index..) else {
             break;
         };
         let character = rest.chars().next().unwrap_or('\0');
@@ -367,26 +380,29 @@ pub fn string_attributes(hcl: &HclSource, start: usize, end: usize) -> Vec<Strin
         }
         if depth == 0
             && (character.is_ascii_alphabetic() || character == '_')
-            && at_line_start(&hcl.masked, index, start)
-            && let Some(captures) =
-                ATTRIBUTE_QUOTE.captures(safe_slice(&hcl.masked, index, MAXIMUM_LINE_LENGTH))
+            && at_line_start(&hcl.aligned_masked, index, start)
+            && let Some(captures) = ATTRIBUTE_QUOTE.captures(safe_slice(
+                &hcl.aligned_masked,
+                index,
+                MAXIMUM_LINE_LENGTH,
+            ))
         {
             let matched = captures.get(0).map(|group| group.end()).unwrap_or(0);
             let open = index + matched - 1;
             if let Some(close_relative) = hcl
-                .masked
+                .aligned_masked
                 .get(open + 1..end)
                 .and_then(|text| text.find('"'))
             {
                 let close = open + 1 + close_relative;
                 let line_end = hcl
-                    .masked
+                    .aligned_masked
                     .get(close + 1..)
                     .and_then(|rest| rest.find('\n'))
                     .map(|offset| close + 1 + offset)
                     .filter(|line_end| *line_end <= end);
                 let rest_end = line_end.unwrap_or(end);
-                let rest = safe_slice_to(&hcl.masked, close + 1, rest_end);
+                let rest = safe_slice_to(&hcl.aligned_masked, close + 1, rest_end);
                 let trimmed = js_trim(rest);
                 if trimmed.is_empty() || trimmed.starts_with('}') {
                     let value = safe_slice_to(&hcl.source, open + 1, close);
@@ -410,7 +426,7 @@ pub fn string_attributes(hcl: &HclSource, start: usize, end: usize) -> Vec<Strin
                 }
             }
         }
-        index += next_char_len(&hcl.masked, index);
+        index += next_char_len(&hcl.aligned_masked, index);
     }
     found
 }
@@ -429,12 +445,12 @@ fn quoted_attribute(
     equals: usize,
     stop: usize,
 ) -> Option<(HclAttributeValue, usize)> {
-    let open = hcl.masked.get(equals..)?.find('"')? + equals;
-    let close = hcl.masked.get(open + 1..)?.find('"')? + open + 1;
+    let open = hcl.aligned_masked.get(equals..)?.find('"')? + equals;
+    let close = hcl.aligned_masked.get(open + 1..)?.find('"')? + open + 1;
     if close >= stop {
         return None;
     }
-    let rest = js_trim(safe_slice_to(&hcl.masked, close + 1, stop));
+    let rest = js_trim(safe_slice_to(&hcl.aligned_masked, close + 1, stop));
     if !rest.is_empty() && !rest.starts_with('}') {
         return None;
     }
@@ -461,7 +477,7 @@ pub fn attribute_values(hcl: &HclSource, start: usize, end: usize) -> Vec<HclAtt
     let mut depth = 0i64;
     let mut index = start;
     while index < end {
-        let Some(rest) = hcl.masked.get(index..) else {
+        let Some(rest) = hcl.aligned_masked.get(index..) else {
             break;
         };
         let character = rest.chars().next().unwrap_or('\0');
@@ -476,9 +492,12 @@ pub fn attribute_values(hcl: &HclSource, start: usize, end: usize) -> Vec<HclAtt
         }
         if depth == 0
             && (character.is_ascii_alphabetic() || character == '_')
-            && at_line_start(&hcl.masked, index, start)
-            && let Some(captures) =
-                ATTRIBUTE_START.captures(safe_slice(&hcl.masked, index, MAXIMUM_LINE_LENGTH))
+            && at_line_start(&hcl.aligned_masked, index, start)
+            && let Some(captures) = ATTRIBUTE_START.captures(safe_slice(
+                &hcl.aligned_masked,
+                index,
+                MAXIMUM_LINE_LENGTH,
+            ))
         {
             let matched = captures.get(0).map(|group| group.end()).unwrap_or(0);
             let name = captures
@@ -487,7 +506,7 @@ pub fn attribute_values(hcl: &HclSource, start: usize, end: usize) -> Vec<HclAtt
                 .unwrap_or_default();
             let equals = index + matched - 1;
             let line_end = hcl
-                .masked
+                .aligned_masked
                 .get(equals..)
                 .and_then(|text| text.find('\n'))
                 .map(|offset| equals + offset);
@@ -495,9 +514,9 @@ pub fn attribute_values(hcl: &HclSource, start: usize, end: usize) -> Vec<HclAtt
                 Some(line_end) if line_end <= end => line_end,
                 _ => end,
             };
-            let masked_value = js_trim(safe_slice_to(&hcl.masked, equals + 1, stop));
+            let masked_value = js_trim(safe_slice_to(&hcl.aligned_masked, equals + 1, stop));
             if masked_value.is_empty() {
-                index += next_char_len(&hcl.masked, index);
+                index += next_char_len(&hcl.aligned_masked, index);
                 continue;
             }
             if masked_value.starts_with('"') {
@@ -517,7 +536,7 @@ pub fn attribute_values(hcl: &HclSource, start: usize, end: usize) -> Vec<HclAtt
                 continue;
             }
         }
-        index += next_char_len(&hcl.masked, index);
+        index += next_char_len(&hcl.aligned_masked, index);
     }
     found
 }

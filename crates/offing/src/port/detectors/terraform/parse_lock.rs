@@ -31,7 +31,7 @@ pub fn parse_terraform_lock(contents: &str) -> Vec<TerraformLockedProvider> {
         return Vec::new();
     };
     let mut providers = Vec::new();
-    for block in direct_blocks(&hcl, 0, hcl.masked.len()) {
+    for block in direct_blocks(&hcl, 0, hcl.source.len()) {
         if block.name != "provider" {
             continue;
         }
