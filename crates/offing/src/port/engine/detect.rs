@@ -95,8 +95,12 @@ pub fn default_confidence(finding: &DetectorFinding) -> CoreResult<Confidence> {
     if let Some(confidence) = finding.confidence {
         return Ok(confidence);
     }
-    let path = finding.location.path.replace('\\', "/");
-    let base = path.rsplit('/').next().unwrap_or(&path);
+    let trimmed = finding.location.path.trim_end_matches('/');
+    let base = if trimmed.is_empty() {
+        ""
+    } else {
+        trimmed.rsplit_once('/').map_or(trimmed, |(_, base)| base)
+    };
     let inferred = lockfile_pattern().is_match(base).unwrap_or(false);
     Ok(if inferred {
         Confidence::InferredFromLock

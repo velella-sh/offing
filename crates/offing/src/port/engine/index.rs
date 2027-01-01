@@ -90,10 +90,44 @@ fn age_days(now_ms: i64, then_ms: i64) -> i64 {
     }
 }
 
+fn parse_js_int(value: &str) -> Option<i64> {
+    let trimmed = value.trim_start_matches(crate::port::usage::support::is_js_whitespace);
+    let mut chars = trimmed.chars().peekable();
+    let sign = match chars.peek() {
+        Some('-') => {
+            chars.next();
+            -1
+        }
+        Some('+') => {
+            chars.next();
+            1
+        }
+        _ => 1,
+    };
+    let mut digits = String::new();
+    while let Some(character) = chars.peek() {
+        if character.is_ascii_digit() {
+            digits.push(*character);
+            chars.next();
+        } else {
+            break;
+        }
+    }
+    if digits.is_empty() {
+        return None;
+    }
+    Some(match digits.parse::<i64>() {
+        Ok(number) => sign * number,
+        Err(_) if sign < 0 => i64::MIN,
+        Err(_) => i64::MAX,
+    })
+}
+
 fn stale_after_days() -> i64 {
     std::env::var("EBB_DATA_MAX_AGE_DAYS")
         .ok()
-        .and_then(|value| value.parse::<i64>().ok())
+        .filter(|value| !value.is_empty())
+        .and_then(|value| parse_js_int(&value))
         .filter(|value| *value >= 0)
         .unwrap_or(30)
 }
@@ -448,13 +482,14 @@ pub fn scan_repository_findings(
         .and_then(Value::as_str)
         .unwrap_or("bundled")
         .to_owned();
+    let no_cache = std::env::var("OFFING_NO_CACHE").as_deref() == Ok("1");
     let (analyses, _) = analyze_repository(
         &resolved_root,
         detectors,
         cache,
         &default_file_system,
         &version,
-        false,
+        no_cache,
         &context,
     )?;
     let findings = flatten_public_findings(&analyses)?;
@@ -577,4 +612,22 @@ pub fn scan_projects(
             findings: total_findings,
         },
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parses_javascript_integer_prefixes() {
+        assert_eq!(parse_js_int("45days"), Some(45));
+        assert_eq!(parse_js_int(" 10"), Some(10));
+        assert_eq!(parse_js_int(" -12x"), Some(-12));
+        assert_eq!(parse_js_int("+7"), Some(7));
+        assert_eq!(parse_js_int("0"), Some(0));
+        assert_eq!(parse_js_int("days"), None);
+        assert_eq!(parse_js_int(""), None);
+        assert_eq!(parse_js_int("\u{feff}5"), Some(5));
+        assert_eq!(parse_js_int("\u{85}5"), None);
+    }
 }

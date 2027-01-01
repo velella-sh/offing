@@ -241,6 +241,7 @@ fn classifies_lockfile_and_explicit_confidence() {
         "yarn.lock",
         "Gemfile.Lock",
         "nested/dir/package-lock.json",
+        "nested/go.sum/",
         "foo-lock.json",
         "foo.lock",
         "foo.lockfile",
@@ -264,6 +265,8 @@ fn classifies_lockfile_and_explicit_confidence() {
         "foo.lockb",
         "src/go.sum.bak",
         "mygo.sum",
+        "dir\\go.sum",
+        "dir\\npm-shrinkwrap.json",
         "README.md",
     ] {
         assert_eq!(
