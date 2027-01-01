@@ -27,20 +27,72 @@ fn native_used_bytes() -> Option<f64> {
 
 #[cfg(target_os = "macos")]
 fn native_used_bytes() -> Option<f64> {
-    let pid = std::process::id().to_string();
-    let output = std::process::Command::new("ps")
-        .args(["-o", "rss=", "-p", &pid])
-        .output()
-        .ok()?;
-    if !output.status.success() {
-        return None;
+    macos::resident_size_bytes()
+}
+
+#[cfg(target_os = "macos")]
+mod macos {
+    use std::mem::size_of;
+
+    #[repr(C)]
+    struct TimeValue {
+        seconds: i32,
+        microseconds: i32,
     }
-    let kilobytes = String::from_utf8(output.stdout)
-        .ok()?
-        .trim()
-        .parse::<f64>()
-        .ok()?;
-    Some(kilobytes * 1024.0)
+
+    #[repr(C)]
+    struct MachTaskBasicInfo {
+        virtual_size: u64,
+        resident_size: u64,
+        resident_size_max: u64,
+        user_time: TimeValue,
+        system_time: TimeValue,
+        policy: i32,
+        suspend_count: i32,
+    }
+
+    const MACH_TASK_BASIC_INFO: u32 = 20;
+    const KERN_SUCCESS: i32 = 0;
+
+    #[link(name = "System")]
+    unsafe extern "C" {
+        static mach_task_self_: u32;
+        fn task_info(
+            target_task: u32,
+            flavor: u32,
+            task_info_out: *mut i32,
+            task_info_out_cnt: *mut u32,
+        ) -> i32;
+    }
+
+    pub(super) fn resident_size_bytes() -> Option<f64> {
+        let mut info = MachTaskBasicInfo {
+            virtual_size: 0,
+            resident_size: 0,
+            resident_size_max: 0,
+            user_time: TimeValue {
+                seconds: 0,
+                microseconds: 0,
+            },
+            system_time: TimeValue {
+                seconds: 0,
+                microseconds: 0,
+            },
+            policy: 0,
+            suspend_count: 0,
+        };
+        let mut count = (size_of::<MachTaskBasicInfo>() / size_of::<u32>()) as u32;
+        // SAFETY: `info` is a writable buffer of the requested Mach struct size.
+        let result = unsafe {
+            task_info(
+                mach_task_self_,
+                MACH_TASK_BASIC_INFO,
+                &mut info as *mut MachTaskBasicInfo as *mut i32,
+                &mut count,
+            )
+        };
+        (result == KERN_SUCCESS).then_some(info.resident_size as f64)
+    }
 }
 
 #[cfg(target_os = "windows")]
