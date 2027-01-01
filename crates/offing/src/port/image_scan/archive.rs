@@ -266,7 +266,8 @@ fn decode_stream<'a, R: Read + 'a>(mut reader: R) -> PortResult<Box<dyn Read + '
             inner: stream,
             bytes: Rc::clone(&compressed),
         };
-        let decoder = MultiGzDecoder::new(counting);
+        let buffered = BufReader::with_capacity(128 * 1024, counting);
+        let decoder = MultiGzDecoder::new(buffered);
         Ok(Box::new(RatioLimitedReader {
             inner: decoder,
             compressed,

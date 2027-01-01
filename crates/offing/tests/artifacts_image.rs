@@ -52,6 +52,18 @@ fn gzip(data: &[u8]) -> Vec<u8> {
     gzip_with(data, Compression::default())
 }
 
+fn noise(length: usize) -> Vec<u8> {
+    let mut state: u32 = 0x1234_5678;
+    (0..length)
+        .map(|_| {
+            state ^= state << 13;
+            state ^= state >> 17;
+            state ^= state << 5;
+            (state & 0xff) as u8
+        })
+        .collect()
+}
+
 fn fixture(root: &TempDir) -> String {
     let request = br#"{"name":"request","version":"2.88.2"}"#.to_vec();
     let base = tar(vec![
@@ -418,6 +430,45 @@ fn archive_reader_streams_and_enforces_decompression_ratio() {
         "{}",
         error.message
     );
+}
+
+#[test]
+fn archive_reader_accepts_large_compressible_stream_with_incompressible_tail() {
+    let root = TempDir::new("image-ratio-window");
+    let layer_tar = tar(vec![
+        ("zeros", vec![0u8; 36 * 1024 * 1024], b'0'),
+        ("noise", noise(128 * 1024), b'0'),
+    ]);
+    let layer_gz = gzip_with(&layer_tar, Compression::best());
+
+    let outer = tar(vec![
+        (
+            "manifest.json",
+            br#"[{"Config":"config.json","Layers":["layer.tar"]}]"#.to_vec(),
+            b'0',
+        ),
+        ("config.json", br#"{"os":"linux"}"#.to_vec(), b'0'),
+        ("layer.tar", layer_tar, b'0'),
+    ]);
+    root.write_bytes("outer.tar.gz", &gzip_with(&outer, Compression::best()));
+    drop(outer);
+    let outer = root.path().join("outer.tar.gz");
+    let contents = read_archive(outer.to_str().unwrap()).unwrap();
+    assert_eq!(contents.config["os"], "linux");
+
+    let nested = tar(vec![
+        (
+            "manifest.json",
+            br#"[{"Config":"config.json","Layers":["layer.tar"]}]"#.to_vec(),
+            b'0',
+        ),
+        ("config.json", br#"{"os":"linux"}"#.to_vec(), b'0'),
+        ("layer.tar", layer_gz, b'0'),
+    ]);
+    root.write_bytes("nested.tar", &nested);
+    let nested = root.path().join("nested.tar");
+    let contents = read_archive(nested.to_str().unwrap()).unwrap();
+    assert_eq!(contents.config["os"], "linux");
 }
 
 #[test]
