@@ -6,7 +6,7 @@ use crate::port::detectors::dart::parse_fvm::{parse_fvm_config_json, parse_fvmrc
 use crate::port::detectors::dart::parse_pubspec::parse_pubspec;
 use crate::port::detectors::dart::parse_pubspec_lock::parse_pubspec_lock;
 use crate::port::detectors::special_support::{
-    DeferredSpecialUsage, SpecialUsageBoundary, unclassified_reference,
+    DefaultSpecialUsage, SpecialUsageBoundary, unclassified_reference,
 };
 use crate::port::ebb_data::load_data_file;
 use crate::port::paths::relative_posix;
@@ -384,7 +384,7 @@ pub fn analyze_with_rules(
     context: &DetectorContext,
     rules: &[Value],
 ) -> CoreResult<DetectorAnalysis> {
-    analyze_with_rules_and_usage(context, rules, &DeferredSpecialUsage)
+    analyze_with_rules_and_usage(context, rules, &DefaultSpecialUsage)
 }
 
 pub fn analyze(context: &DetectorContext) -> CoreResult<DetectorAnalysis> {
@@ -401,7 +401,7 @@ pub fn analyze(context: &DetectorContext) -> CoreResult<DetectorAnalysis> {
         .and_then(Value::as_array)
         .cloned()
         .unwrap_or_default();
-    analyze_files_with_rules_and_usage(context, files, &rules, &DeferredSpecialUsage)
+    analyze_files_with_rules_and_usage(context, files, &rules, &DefaultSpecialUsage)
 }
 
 pub fn scan(context: &DetectorContext) -> CoreResult<Vec<DetectorFinding>> {

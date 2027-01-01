@@ -2,7 +2,7 @@
 
 use crate::port::collation::locale_compare;
 use crate::port::detectors::special_support::{
-    DeferredSpecialUsage, SpecialUsageBoundary, unclassified_reference,
+    DefaultSpecialUsage, SpecialUsageBoundary, unclassified_reference,
 };
 use crate::port::detectors::swift::parse_package_resolved::parse_package_resolved;
 use crate::port::detectors::swift::parse_package_swift::parse_package_swift;
@@ -657,7 +657,7 @@ pub fn analyze_with_rules(
     context: &DetectorContext,
     rules: &[Value],
 ) -> CoreResult<DetectorAnalysis> {
-    analyze_with_rules_and_usage(context, rules, &DeferredSpecialUsage)
+    analyze_with_rules_and_usage(context, rules, &DefaultSpecialUsage)
 }
 
 pub fn analyze(context: &DetectorContext) -> CoreResult<DetectorAnalysis> {
@@ -674,7 +674,7 @@ pub fn analyze(context: &DetectorContext) -> CoreResult<DetectorAnalysis> {
         .and_then(Value::as_array)
         .cloned()
         .unwrap_or_default();
-    analyze_files_with_rules_and_usage(context, files, &rules, &DeferredSpecialUsage)
+    analyze_files_with_rules_and_usage(context, files, &rules, &DefaultSpecialUsage)
 }
 
 pub fn scan(context: &DetectorContext) -> CoreResult<Vec<DetectorFinding>> {

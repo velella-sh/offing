@@ -1237,3 +1237,88 @@ fn deferred_usage_boundary_attaches_usages_and_keeps_dynamic_references() {
         "Sources/Dynamic.swift"
     );
 }
+
+#[test]
+fn production_usage_boundary_uses_source_usage_for_dart_and_swift() {
+    let dart_repo = TempTree::new("dart-usage-production");
+    dart_repo.write(&[
+        (
+            "pubspec.yaml",
+            "dependencies:\n  example_widgets: ^2.1.0\n",
+        ),
+        (
+            "lib/main.dart",
+            "import 'package:example_widgets/example_widgets.dart' as ew;\nvoid main() { ew.fetch(url); }\n",
+        ),
+        (
+            "lib/dynamic.dart",
+            "void main() { Function.apply(callback, args); }\n",
+        ),
+    ]);
+    let dart_rule = rule(json!({
+        "id": "dart.package.example-widgets.discontinued",
+        "purl": "pkg:pub/example_widgets",
+        "usage": [
+            {"kind": "import", "language": "dart", "module": "example_widgets"},
+            {"kind": "call", "language": "dart", "module": "example_widgets", "targets": ["fetch"]}
+        ]
+    }));
+    let analysis = dart::index::analyze_with_rules(
+        &context(&dart_repo.root()),
+        std::slice::from_ref(&dart_rule),
+    )
+    .unwrap();
+    assert_eq!(analysis.findings.len(), 1);
+    let finding = &analysis.findings[0];
+    assert_eq!(finding.usages.as_ref().unwrap().len(), 2);
+    assert_eq!(finding.impact.as_ref().unwrap().usage_count, 2.0);
+    assert_eq!(analysis.unclassified.len(), 1);
+    assert_eq!(analysis.unclassified[0].component, "dart");
+    assert_eq!(analysis.unclassified[0].location.path, "lib/dynamic.dart");
+    assert_eq!(analysis.unclassified[0].location.column, Some(15.0));
+    assert!(
+        analysis.unclassified[0]
+            .reference
+            .contains("Function.apply(callback, args)")
+    );
+
+    let swift_repo = TempTree::new("swift-usage-production");
+    swift_repo.write(&[
+        (
+            "Package.resolved",
+            "{\"pins\":[{\"identity\":\"example-library\",\"location\":\"https://github.com/acme/example-library\",\"state\":{\"version\":\"1.4.0\"}}]}",
+        ),
+        (
+            "Sources/App.swift",
+            "import ExampleLibrary\nExampleLibrary.Client.request()\n",
+        ),
+        (
+            "Sources/Dynamic.swift",
+            "let type = NSClassFromString(runtimeName)\n",
+        ),
+    ]);
+    let swift_rule = rule(json!({
+        "id": "swift.package.example-library.deprecated",
+        "purl": "pkg:swift/github.com/acme/example-library",
+        "vers": "vers:semver/<2.0.0",
+        "usage": [{"kind": "import", "language": "swift", "module": "ExampleLibrary"}]
+    }));
+    let analysis = swift::index::analyze_with_rules(
+        &context(&swift_repo.root()),
+        std::slice::from_ref(&swift_rule),
+    )
+    .unwrap();
+    assert_eq!(analysis.findings.len(), 1);
+    assert_eq!(analysis.findings[0].usages.as_ref().unwrap().len(), 1);
+    assert_eq!(analysis.unclassified.len(), 1);
+    assert_eq!(analysis.unclassified[0].component, "swift");
+    assert_eq!(
+        analysis.unclassified[0].location.path,
+        "Sources/Dynamic.swift"
+    );
+    assert!(
+        analysis.unclassified[0]
+            .reference
+            .contains("NSClassFromString(runtimeName)")
+    );
+}

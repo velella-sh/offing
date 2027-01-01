@@ -1,8 +1,8 @@
 //! Package-local adapters for the Wave 2 Specialized Detectors package.
 //!
-//! The deferred Source Usage imports (`src/source-usage.ts` and the Dart/Swift dynamic
-//! reference scanners in `src/usage/dynamic-references.ts`) stay injectable until Source Usage
-//! lands; production wiring is left to the integration step.
+//! Source Usage (`src/source-usage.ts` and the Dart/Swift dynamic reference scanners in
+//! `src/usage/dynamic-references.ts`) is wired through `DefaultSpecialUsage`; the boundary stays
+//! injectable for recordings and tests.
 
 use crate::port::required::{CoreResult, JsError};
 use crate::types::{
@@ -82,10 +82,19 @@ pub trait SpecialUsageBoundary {
     fn find_swift_dynamic_references(&self, root: &str) -> CoreResult<Vec<Value>>;
 }
 
-/// Production entry point until the Source Usage package is wired in.
-pub struct DeferredSpecialUsage;
+fn dynamic_reference_values<T: serde::Serialize>(references: Vec<T>) -> CoreResult<Vec<Value>> {
+    references
+        .into_iter()
+        .map(|reference| {
+            serde_json::to_value(reference).map_err(|error| JsError::error(error.to_string()))
+        })
+        .collect()
+}
 
-impl SpecialUsageBoundary for DeferredSpecialUsage {
+/// Production Source Usage wiring for the Dart and Swift detectors.
+pub struct DefaultSpecialUsage;
+
+impl SpecialUsageBoundary for DefaultSpecialUsage {
     fn analyze(
         &self,
         root: &str,
@@ -93,17 +102,18 @@ impl SpecialUsageBoundary for DeferredSpecialUsage {
         options: Option<&Value>,
     ) -> CoreResult<Vec<SourceUsageAnalysis>> {
         crate::port::source_usage::analyze_source_usage(root, contracts, options)
-            .map_err(|error| JsError::error(error.to_string()))
     }
 
     fn find_dart_dynamic_references(&self, root: &str) -> CoreResult<Vec<Value>> {
-        crate::port::usage::dynamic_references::find_dart_dynamic_references(root, None)
-            .map_err(|error| JsError::error(error.to_string()))
+        let references =
+            crate::port::usage::dynamic_references::find_dart_dynamic_references(root, None)?;
+        dynamic_reference_values(references)
     }
 
     fn find_swift_dynamic_references(&self, root: &str) -> CoreResult<Vec<Value>> {
-        crate::port::usage::dynamic_references::find_swift_dynamic_references(root, None)
-            .map_err(|error| JsError::error(error.to_string()))
+        let references =
+            crate::port::usage::dynamic_references::find_swift_dynamic_references(root, None)?;
+        dynamic_reference_values(references)
     }
 }
 
