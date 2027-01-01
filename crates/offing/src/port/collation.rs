@@ -135,6 +135,17 @@ fn halfwidth_katakana_base(character: char) -> Option<char> {
         .nth((code - 0xFF66) as usize)
 }
 
+fn kana_mark_weight(character: char) -> Option<u32> {
+    // ICU root orders kana iteration and prolonged sound marks after `~` (1300) and before `$` (1310).
+    let base = ascii_weight('~').unwrap_or(0) + 6;
+    match character {
+        'ゝ' | 'ゞ' => Some(base),
+        'ー' | 'ｰ' => Some(base + 1),
+        'ヽ' | 'ヾ' => Some(base + 2),
+        _ => None,
+    }
+}
+
 fn symbol_weight(character: char) -> Option<u32> {
     let code = character as u32;
     let symbol = matches!(
@@ -262,15 +273,18 @@ fn collation_key(text: &str) -> CollationKey {
             }
             continue;
         }
-        if matches!(character, 'ー' | 'ｰ') {
-            // ICU root orders prolonged sound marks after symbols (1305) and before `$` (1310).
-            let weight = ascii_weight('~').unwrap_or(0) + 6;
-            let form = if character == 'ー' {
-                Form::Plain
-            } else {
+        if let Some(weight) = kana_mark_weight(character) {
+            let form = if character == 'ｰ' {
                 Form::Fullwidth
+            } else {
+                Form::Plain
             };
-            push_marks_unit(&mut key, weight, &[], (false, form), &mut pending_marks);
+            let marks: &[u32] = match character {
+                'ゝ' | 'ヽ' => &[1],
+                'ゞ' | 'ヾ' => &[2],
+                _ => &[],
+            };
+            push_marks_unit(&mut key, weight, marks, (false, form), &mut pending_marks);
             continue;
         }
         if let Some(base) = halfwidth_katakana_base(character) {
@@ -393,6 +407,37 @@ mod tests {
         assert_eq!(
             sorted(&["ｰ", "ー", "ｱ", "ア", "中文", "z", "Ω", "~", "😀", "$"]),
             ["~", "😀", "ー", "ｰ", "$", "z", "Ω", "ア", "ｱ", "中文"]
+        );
+    }
+
+    #[test]
+    fn matches_baseline_kana_iteration_mark_order() {
+        assert_eq!(sorted(&["ゝ", "ｰ"]), ["ゝ", "ｰ"]);
+        assert_eq!(
+            sorted(&["~", "$", "ヽ", "ヾ", "ｰ", "ー", "ゞ", "ゝ"]),
+            ["~", "ゝ", "ゞ", "ー", "ｰ", "ヽ", "ヾ", "$"]
+        );
+        assert_eq!(
+            sorted(&["かゝ", "かゞ", "かー", "かｰ", "カヽ", "カヾ"]),
+            ["かゝ", "かゞ", "かー", "かｰ", "カヽ", "カヾ"]
+        );
+        assert_eq!(
+            sorted(&[
+                "ゝ/.java-version",
+                "ゞ/.java-version",
+                "ゝ/global.json",
+                "ゞ/global.json",
+                "ｰ/.java-version",
+                "ｰ/global.json"
+            ]),
+            [
+                "ゝ/.java-version",
+                "ゞ/.java-version",
+                "ゝ/global.json",
+                "ゞ/global.json",
+                "ｰ/.java-version",
+                "ｰ/global.json"
+            ]
         );
     }
 
