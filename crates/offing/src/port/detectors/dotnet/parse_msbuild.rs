@@ -1,99 +1,141 @@
-//! Scaffold for `src/detectors/dotnet/parse-msbuild.ts`.
+//! Port of `src/detectors/dotnet/parse-msbuild.ts`.
 
-const SOURCE: &str = "src/detectors/dotnet/parse-msbuild.ts";
+use super::msbuild_xml::{XmlElement, js_trim, read_xml};
+use serde::Serialize;
 
-/// ```typescript
-/// conditioned(element: XmlElement): boolean
-/// ```
-pub fn conditioned(_element_1: &serde_json::Value) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "conditioned")
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct TargetDeclaration {
+    pub value: String,
+    pub line: u64,
 }
 
-/// ```typescript
-/// named(element: XmlElement, name: string): boolean
-/// ```
-pub fn named(_element_1: &serde_json::Value, _name_2: &str) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "named")
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct PackageDeclaration {
+    pub kind: String,
+    pub name: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub version: Option<String>,
+    pub line: u64,
 }
 
-/// ```typescript
-/// targetDeclarations(element: XmlElement): TargetDeclaration[]
-/// ```
-pub fn target_declarations(
-    _element_1: &serde_json::Value,
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "targetDeclarations")
+#[derive(Clone, Debug, Default, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MsbuildDeclarations {
+    pub targets: Vec<TargetDeclaration>,
+    pub packages: Vec<PackageDeclaration>,
+    pub central_package_management: bool,
 }
 
-/// ```typescript
-/// callback_57_10(part)
-/// ```
-pub fn target_declarations_callback_57_10(
-    _part_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_57_10")
+fn named(element: &XmlElement, name: &str) -> bool {
+    element.name.to_lowercase() == name
 }
 
-/// ```typescript
-/// callback_58_13(part)
-/// ```
-pub fn target_declarations_callback_58_13(
-    _part_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_58_13")
+fn target_declarations(element: &XmlElement) -> Vec<TargetDeclaration> {
+    element
+        .text
+        .split(';')
+        .map(js_trim)
+        .filter(|part| !part.is_empty())
+        .map(|value| TargetDeclaration {
+            value: value.to_owned(),
+            line: element.line,
+        })
+        .collect()
 }
 
-/// ```typescript
-/// callback_59_10(value)
-/// ```
-pub fn target_declarations_callback_59_10(
-    _value_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_59_10")
+fn package_declaration(element: &XmlElement, kind: &str) -> Option<PackageDeclaration> {
+    let name = element
+        .attributes
+        .get("include")
+        .map(|attribute| js_trim(&attribute.value))
+        .filter(|name| !name.is_empty())?
+        .to_owned();
+    let attribute = element.attributes.get("version");
+    let child = element.children.iter().find(|candidate| {
+        named(candidate, "version") && !candidate.attributes.contains_key("condition")
+    });
+    let attribute_value = attribute.map(|attribute| js_trim(&attribute.value));
+    let version = attribute_value
+        .filter(|value| !value.is_empty())
+        .map(str::to_owned)
+        .or_else(|| {
+            child
+                .map(|child| child.text.clone())
+                .filter(|text| !text.is_empty())
+        });
+    let Some(version) = version else {
+        return Some(PackageDeclaration {
+            kind: kind.to_owned(),
+            name,
+            version: None,
+            line: element.line,
+        });
+    };
+    let line = if attribute_value.is_some_and(|value| !value.is_empty()) {
+        attribute
+            .map(|attribute| attribute.line)
+            .unwrap_or(element.line)
+    } else {
+        child.map(|child| child.line).unwrap_or(element.line)
+    };
+    Some(PackageDeclaration {
+        kind: kind.to_owned(),
+        name,
+        version: Some(version),
+        line,
+    })
 }
 
-/// ```typescript
-/// packageDeclaration(element: XmlElement, kind: PackageDeclaration["kind"]): PackageDeclaration | undefined
-/// ```
-pub fn package_declaration(
-    _element_1: &serde_json::Value,
-    _kind_2: &serde_json::Value,
-) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "packageDeclaration")
+fn apply_property(declarations: &mut MsbuildDeclarations, element: &XmlElement) {
+    if named(element, "targetframework") || named(element, "targetframeworks") {
+        declarations.targets.extend(target_declarations(element));
+    } else if named(element, "managepackageversionscentrally")
+        && element.text.to_lowercase() == "true"
+    {
+        declarations.central_package_management = true;
+    }
 }
 
-/// ```typescript
-/// callback_68_5(candidate)
-/// ```
-pub fn package_declaration_callback_68_5(
-    _candidate_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_68_5")
+fn apply_item(declarations: &mut MsbuildDeclarations, element: &XmlElement) {
+    let reference = named(element, "packagereference");
+    if !reference && !named(element, "packageversion") {
+        return;
+    }
+    let kind = if reference { "reference" } else { "version" };
+    if let Some(declaration) = package_declaration(element, kind) {
+        declarations.packages.push(declaration);
+    }
 }
 
-/// ```typescript
-/// applyProperty(declarations: MsbuildDeclarations, element: XmlElement): void
-/// ```
-pub fn apply_property(
-    _declarations_1: &serde_json::Value,
-    _element_2: &serde_json::Value,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "applyProperty")
+fn visit(
+    element: &XmlElement,
+    parent_name: Option<&str>,
+    parent_conditioned: bool,
+    declarations: &mut MsbuildDeclarations,
+) {
+    let conditioned = parent_conditioned || element.attributes.contains_key("condition");
+    if let Some(parent) = parent_name
+        && !conditioned
+    {
+        if parent.eq_ignore_ascii_case("propertygroup") {
+            apply_property(declarations, element);
+        } else if parent.eq_ignore_ascii_case("itemgroup") {
+            apply_item(declarations, element);
+        }
+    }
+    for child in &element.children {
+        visit(child, Some(&element.name), conditioned, declarations);
+    }
 }
 
-/// ```typescript
-/// applyItem(declarations: MsbuildDeclarations, element: XmlElement): void
-/// ```
-pub fn apply_item(
-    _declarations_1: &serde_json::Value,
-    _element_2: &serde_json::Value,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "applyItem")
-}
-
-/// ```typescript
-/// parseMsbuild(contents: string): MsbuildDeclarations
-/// ```
-pub fn parse_msbuild(_contents_1: &str) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "parseMsbuild")
+pub fn parse_msbuild(contents: &str) -> MsbuildDeclarations {
+    let Some(root) = read_xml(contents) else {
+        return MsbuildDeclarations::default();
+    };
+    if !named(&root, "project") {
+        return MsbuildDeclarations::default();
+    }
+    let mut declarations = MsbuildDeclarations::default();
+    visit(&root, None, false, &mut declarations);
+    declarations
 }

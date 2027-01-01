@@ -1,284 +1,595 @@
-//! Scaffold for `src/detectors/ruby/index.ts`.
+//! Port of `src/detectors/ruby/index.ts`.
 
-const SOURCE: &str = "src/detectors/ruby/index.ts";
+use super::parse_gemfile::parse_gemfile;
+use super::parse_gemfile_lock::parse_gemfile_lock;
+use super::parse_ruby_requirement::allowed_ruby_lines;
+use super::parse_ruby_runtime::{
+    PINNED_RUBY_VERSION, js_trim, parse_ruby_version, parse_tool_versions,
+};
+use crate::port::detectors::java::parse_pins::mise_declarations_with_js;
+use crate::port::detectors::package_support::{
+    DeferredSourceUsage, SourceUsageBoundary, locale_cmp, resolve_path,
+};
+use crate::port::ebb_data::load_data_file;
+use crate::port::lifecycle_event::is_component_impact_rule;
+use crate::port::paths::relative_posix;
+use crate::port::required::{CoreResult, JsError};
+use crate::port::rule_finding::rule_finding;
+use crate::port::runtime_identity::detector_identity;
+use crate::port::verdict::rule_covers;
+use crate::port::version_files::mise::MISE_FILE_NAMES;
+use crate::types::{
+    DetectorAnalysis, DetectorContext, DetectorFinding, DetectorUnclassifiedReference,
+    SourceLocation, SourceUsageContract, UsageMatcher,
+};
+use indexmap::IndexMap;
+use serde_json::{Value, json};
+use std::collections::HashMap;
 
-/// ```typescript
-/// callback_59_5({ value, line }: { value: string; line: number })
-/// ```
-pub fn callback_59_5(_binding_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_59_5")
+const MAXIMUM_DEPTH: usize = 8;
+const MAXIMUM_FILES: usize = 500;
+const SKIPPED_DIRECTORIES: [&str; 11] = [
+    ".git",
+    "node_modules",
+    "vendor",
+    "dist",
+    "build",
+    "target",
+    ".venv",
+    "venv",
+    "fixtures",
+    "__fixtures__",
+    "testdata",
+];
+const RUNTIME_PURL: &str = "pkg:generic/ruby";
+const GEM_PURL_PREFIX: &str = "pkg:gem/";
+
+pub trait RubyUsageBoundary: SourceUsageBoundary {
+    fn find_ruby_dynamic_references(&self, root: &str) -> CoreResult<Vec<Value>>;
 }
 
-/// ```typescript
-/// rubyFiles(root: string): Promise<string[]>
-/// ```
-pub fn ruby_files(_root_1: &str) -> crate::StubResult<Vec<String>> {
-    crate::stub(SOURCE, "rubyFiles")
+impl RubyUsageBoundary for DeferredSourceUsage {
+    fn find_ruby_dynamic_references(&self, root: &str) -> CoreResult<Vec<Value>> {
+        crate::port::usage::dynamic_references::find_ruby_dynamic_references(root, None)
+            .map_err(|error| JsError::error(error.to_string()))?
+            .into_iter()
+            .map(|reference| {
+                serde_json::to_value(reference).map_err(|error| JsError::error(error.to_string()))
+            })
+            .collect()
+    }
 }
 
-/// ```typescript
-/// walk(directory: string, depth: number): Promise<void>
-/// ```
-pub fn ruby_files_walk(_directory_1: &str, _depth_2: f64) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "walk")
+fn is_ruby_file(name: &str) -> bool {
+    matches!(
+        name,
+        ".ruby-version" | ".tool-versions" | "Gemfile" | "Gemfile.lock"
+    ) || MISE_FILE_NAMES.contains(name)
 }
 
-/// ```typescript
-/// callback_75_38(left, right)
-/// ```
-pub fn ruby_files_walk_callback_75_38(
-    _left_1: &serde_json::Value,
-    _right_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_75_38")
+fn walk(files: &mut Vec<String>, directory: &str, depth: usize) {
+    if depth > MAXIMUM_DEPTH || files.len() >= MAXIMUM_FILES {
+        return;
+    }
+    let Ok(read) = std::fs::read_dir(directory) else {
+        return;
+    };
+    let mut entries = Vec::new();
+    for entry in read.flatten() {
+        let Ok(file_type) = entry.file_type() else {
+            continue;
+        };
+        entries.push((
+            entry.file_name().to_string_lossy().into_owned(),
+            file_type.is_dir(),
+            file_type.is_file(),
+            file_type.is_symlink(),
+        ));
+    }
+    entries.sort_by(|left, right| locale_cmp(&left.0, &right.0));
+    for (name, is_directory, is_file, is_symlink) in entries {
+        if is_symlink {
+            continue;
+        }
+        if is_directory {
+            if !SKIPPED_DIRECTORIES.contains(&name.as_str()) {
+                walk(files, &resolve_path(directory, &[&name]), depth + 1);
+            }
+        } else if is_file && is_ruby_file(&name) {
+            files.push(resolve_path(directory, &[&name]));
+        }
+    }
 }
 
-/// ```typescript
-/// runtimeVersion(value: string): string
-/// ```
-pub fn runtime_version(_value_1: &str) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "runtimeVersion")
+pub fn ruby_files(root: &str) -> CoreResult<Vec<String>> {
+    let mut files = Vec::new();
+    walk(&mut files, root, 0);
+    Ok(files)
 }
 
-/// ```typescript
-/// displayRuntimeVersion(value: string): string
-/// ```
-pub fn display_runtime_version(_value_1: &str) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "displayRuntimeVersion")
+pub fn runtime_version(value: &str) -> String {
+    let without_prefix = value.strip_prefix("ruby-").unwrap_or(value);
+    let bytes = without_prefix.as_bytes();
+    let mut index = bytes.len();
+    while index > 0 {
+        let position = index - 1;
+        if bytes[position] == b'p'
+            && position + 1 < bytes.len()
+            && bytes[position + 1..].iter().all(u8::is_ascii_digit)
+        {
+            return without_prefix[..position].to_owned();
+        }
+        index = position;
+    }
+    without_prefix.to_owned()
 }
 
-/// ```typescript
-/// firstMatchingRule(rules: readonly RegistryV2Rule[], version: string): RegistryV2Rule | undefined
-/// ```
-pub fn first_matching_rule(
-    _rules_1: &[serde_json::Value],
-    _version_2: &str,
-) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "firstMatchingRule")
+pub fn display_runtime_version(value: &str) -> String {
+    value.strip_prefix("ruby-").unwrap_or(value).to_owned()
 }
 
-/// ```typescript
-/// coversEveryVersion(rule: RegistryV2Rule): boolean
-/// ```
-pub fn covers_every_version(_rule_1: &serde_json::Value) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "coversEveryVersion")
+pub fn first_matching_rule(rules: &[Value], version: &str) -> CoreResult<Option<Value>> {
+    for rule in rules {
+        match rule_covers(rule, version) {
+            Ok(true) => return Ok(Some(rule.clone())),
+            _ => continue,
+        }
+    }
+    Ok(None)
 }
 
-/// ```typescript
-/// reportFinding(state: ScanState, rule: RegistryV2Rule, path: string, line: number, summary: string): void
-/// ```
-pub fn report_finding(
-    _state_1: &serde_json::Value,
-    _rule_2: &serde_json::Value,
-    _path_3: &str,
-    _line_4: f64,
-    _summary_5: &str,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "reportFinding")
+fn ebb_error(error: velella_ebb::errors::EbbError) -> JsError {
+    let name = match error.code.as_str() {
+        "invalid-version" => "VersError",
+        "invalid-purl" => "PurlError",
+        _ => "EbbError",
+    };
+    JsError::new(name, error.message).with_code(error.code.as_str())
 }
 
-/// ```typescript
-/// indexRules(rules: RuleList): {
-///   runtimeRules: RuleList;
-///   gemRules: Map<string, RegistryV2Rule[]>;
-/// }
-/// ```
-pub fn index_rules(_rules_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "indexRules")
+pub fn covers_every_version(rule: &Value) -> CoreResult<bool> {
+    let vers = rule.get("vers").and_then(Value::as_str).unwrap_or("");
+    let parsed = velella_ebb::vers::parse_vers_lenient(vers).map_err(ebb_error)?;
+    Ok(parsed.all)
 }
 
-/// ```typescript
-/// callback_154_32(rule)
-/// ```
-pub fn index_rules_callback_154_32(
-    _rule_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_154_32")
+struct ScanState {
+    findings: Vec<DetectorFinding>,
+    with_usage: Vec<(String, Value)>,
 }
 
-/// ```typescript
-/// endOfLifeCeiling(runtimeRules: RuleList, requirement: string): RegistryV2Rule | undefined
-/// ```
-pub fn end_of_life_ceiling(
-    _runtime_rules_1: &serde_json::Value,
-    _requirement_2: &str,
-) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "endOfLifeCeiling")
+impl ScanState {
+    fn report_finding(
+        &mut self,
+        rule: &Value,
+        path: &str,
+        line: f64,
+        summary: &str,
+    ) -> CoreResult<()> {
+        let finding = rule_finding(rule, path, line, summary)?;
+        let id = finding.id.clone();
+        self.findings.push(finding);
+        if rule
+            .get("usage")
+            .and_then(Value::as_array)
+            .is_some_and(|usage| !usage.is_empty())
+        {
+            self.with_usage.push((id, rule.clone()));
+        }
+        Ok(())
+    }
 }
 
-/// ```typescript
-/// callback_166_27(line)
-/// ```
-pub fn end_of_life_ceiling_callback_166_27(
-    _line_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_166_27")
+struct RuleIndex {
+    runtime_rules: Vec<Value>,
+    gem_rules: IndexMap<String, Vec<Value>>,
 }
 
-/// ```typescript
-/// callback_167_18(rule)
-/// ```
-pub fn end_of_life_ceiling_callback_167_18(
-    _rule_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_167_18")
+fn decode_uri_component(value: &str) -> Option<String> {
+    let bytes = value.as_bytes();
+    let mut output = Vec::with_capacity(bytes.len());
+    let mut index = 0;
+    while index < bytes.len() {
+        if bytes[index] == b'%' {
+            if index + 2 >= bytes.len() {
+                return None;
+            }
+            let high = char::from(bytes[index + 1]).to_digit(16)?;
+            let low = char::from(bytes[index + 2]).to_digit(16)?;
+            output.push((high * 16 + low) as u8);
+            index += 3;
+        } else {
+            output.push(bytes[index]);
+            index += 1;
+        }
+    }
+    String::from_utf8(output).ok()
 }
 
-/// ```typescript
-/// reportRuntime(state: ScanState, runtimeRules: RuleList, path: string, declaration: Declaration, verb: string): void
-/// ```
-pub fn report_runtime(
-    _state_1: &serde_json::Value,
-    _runtime_rules_2: &serde_json::Value,
-    _path_3: &str,
-    _declaration_4: &serde_json::Value,
-    _verb_5: &str,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "reportRuntime")
+fn index_rules(rules: &[Value]) -> CoreResult<RuleIndex> {
+    let mut gem_rules: IndexMap<String, Vec<Value>> = IndexMap::new();
+    for rule in rules {
+        let purl = rule.get("purl").and_then(Value::as_str).unwrap_or("");
+        let Some(rest) = purl.strip_prefix(GEM_PURL_PREFIX) else {
+            continue;
+        };
+        let name =
+            decode_uri_component(rest).ok_or_else(|| JsError::new("URIError", "URI malformed"))?;
+        gem_rules.entry(name).or_default().push(rule.clone());
+    }
+    let mut runtime_rules = Vec::new();
+    for rule in rules {
+        let purl = rule.get("purl").and_then(Value::as_str).unwrap_or("");
+        if detector_identity(purl)? == RUNTIME_PURL {
+            runtime_rules.push(rule.clone());
+        }
+    }
+    Ok(RuleIndex {
+        runtime_rules,
+        gem_rules,
+    })
 }
 
-/// ```typescript
-/// reportDeclaredGem(state: ScanState, gemRules: ReadonlyMap<string, RegistryV2Rule[]>, path: string, declaration: { name: string; value: string; line: number }): void
-/// ```
-pub fn report_declared_gem(
-    _state_1: &serde_json::Value,
-    _gem_rules_2: &serde_json::Value,
-    _path_3: &str,
-    _declaration_4: &serde_json::Value,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "reportDeclaredGem")
+fn end_of_life_ceiling(runtime_rules: &[Value], requirement: &str) -> CoreResult<Option<Value>> {
+    let parts: Vec<String> = requirement
+        .split(',')
+        .map(|part| js_trim(part).to_owned())
+        .collect();
+    let Some(lines) = allowed_ruby_lines(&parts) else {
+        return Ok(None);
+    };
+    let mut last = None;
+    for line in lines {
+        let Some(rule) = first_matching_rule(runtime_rules, &format!("{line}.0"))? else {
+            return Ok(None);
+        };
+        last = Some(rule);
+    }
+    Ok(last)
 }
 
-/// ```typescript
-/// reportResolvedGem(state: ScanState, gemRules: ReadonlyMap<string, RegistryV2Rule[]>, path: string, declaration: { name: string; value: string; line: number }): void
-/// ```
-pub fn report_resolved_gem(
-    _state_1: &serde_json::Value,
-    _gem_rules_2: &serde_json::Value,
-    _path_3: &str,
-    _declaration_4: &serde_json::Value,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "reportResolvedGem")
+fn declaration_parts(declaration: &Value) -> (&str, &str, f64) {
+    let value = declaration
+        .get("value")
+        .and_then(Value::as_str)
+        .unwrap_or("");
+    let name = declaration
+        .get("name")
+        .and_then(Value::as_str)
+        .unwrap_or("");
+    let line = declaration
+        .get("line")
+        .and_then(Value::as_f64)
+        .unwrap_or(0.0);
+    (name, value, line)
 }
 
-/// ```typescript
-/// scanGemfile(state: ScanState, runtimeRules: RuleList, gemRules: ReadonlyMap<string, RegistryV2Rule[]>, path: string, contents: string): void
-/// ```
-pub fn scan_gemfile(
-    _state_1: &serde_json::Value,
-    _runtime_rules_2: &serde_json::Value,
-    _gem_rules_3: &serde_json::Value,
-    _path_4: &str,
-    _contents_5: &str,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "scanGemfile")
+fn report_runtime(
+    state: &mut ScanState,
+    runtime_rules: &[Value],
+    path: &str,
+    declaration: &Value,
+    verb: &str,
+) -> CoreResult<()> {
+    let (_name, value, line) = declaration_parts(declaration);
+    let rule = match first_matching_rule(runtime_rules, &runtime_version(value))? {
+        Some(rule) => Some(rule),
+        None => end_of_life_ceiling(runtime_rules, value)?,
+    };
+    if let Some(rule) = rule {
+        let rule_summary = rule.get("summary").and_then(Value::as_str).unwrap_or("");
+        let summary = format!(
+            "{path} {verb} Ruby {}. {rule_summary}",
+            display_runtime_version(value)
+        );
+        state.report_finding(&rule, path, line, &summary)?;
+    }
+    Ok(())
 }
 
-/// ```typescript
-/// scanGemfileLock(state: ScanState, runtimeRules: RuleList, gemRules: ReadonlyMap<string, RegistryV2Rule[]>, path: string, contents: string): void
-/// ```
-pub fn scan_gemfile_lock(
-    _state_1: &serde_json::Value,
-    _runtime_rules_2: &serde_json::Value,
-    _gem_rules_3: &serde_json::Value,
-    _path_4: &str,
-    _contents_5: &str,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "scanGemfileLock")
+fn report_declared_gem(
+    state: &mut ScanState,
+    gem_rules: &IndexMap<String, Vec<Value>>,
+    path: &str,
+    declaration: &Value,
+) -> CoreResult<()> {
+    let (name, value, line) = declaration_parts(declaration);
+    let Some(rules) = gem_rules.get(name) else {
+        return Ok(());
+    };
+    for rule in rules {
+        if covers_every_version(rule)? {
+            let rule_summary = rule.get("summary").and_then(Value::as_str).unwrap_or("");
+            let summary = format!("{path} declares {name} {value}. {rule_summary}");
+            state.report_finding(rule, path, line, &summary)?;
+        }
+    }
+    Ok(())
 }
 
-/// ```typescript
-/// scanFile(state: ScanState, runtimeRules: RuleList, gemRules: ReadonlyMap<string, RegistryV2Rule[]>, name: string, path: string, contents: string): void
-/// ```
-pub fn scan_file(
-    _state_1: &serde_json::Value,
-    _runtime_rules_2: &serde_json::Value,
-    _gem_rules_3: &serde_json::Value,
-    _name_4: &str,
-    _path_5: &str,
-    _contents_6: &str,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "scanFile")
+fn report_resolved_gem(
+    state: &mut ScanState,
+    gem_rules: &IndexMap<String, Vec<Value>>,
+    path: &str,
+    declaration: &Value,
+) -> CoreResult<()> {
+    let (name, value, line) = declaration_parts(declaration);
+    let rules = gem_rules.get(name).map(Vec::as_slice).unwrap_or(&[]);
+    if let Some(rule) = first_matching_rule(rules, value)? {
+        let rule_summary = rule.get("summary").and_then(Value::as_str).unwrap_or("");
+        let summary = format!("{path} resolves {name} {value}. {rule_summary}");
+        state.report_finding(&rule, path, line, &summary)?;
+    }
+    Ok(())
 }
 
-/// ```typescript
-/// attachUsages(root: string, state: ScanState): Promise<DetectorUnclassifiedReference[]>
-/// ```
-pub fn attach_usages(
-    _root_1: &str,
-    _state_2: &serde_json::Value,
-) -> crate::StubResult<Vec<crate::types::DetectorUnclassifiedReference>> {
-    crate::stub(SOURCE, "attachUsages")
+fn scan_gemfile(
+    state: &mut ScanState,
+    runtime_rules: &[Value],
+    gem_rules: &IndexMap<String, Vec<Value>>,
+    path: &str,
+    contents: &str,
+) -> CoreResult<()> {
+    for declaration in parse_gemfile(contents) {
+        if declaration.get("kind").and_then(Value::as_str) == Some("ruby") {
+            report_runtime(state, runtime_rules, path, &declaration, "requires")?;
+        } else {
+            report_declared_gem(state, gem_rules, path, &declaration)?;
+        }
+    }
+    Ok(())
 }
 
-/// ```typescript
-/// callback_283_29(item)
-/// ```
-pub fn attach_usages_callback_283_29(
-    _item_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_283_29")
+fn scan_gemfile_lock(
+    state: &mut ScanState,
+    runtime_rules: &[Value],
+    gem_rules: &IndexMap<String, Vec<Value>>,
+    path: &str,
+    contents: &str,
+) -> CoreResult<()> {
+    for declaration in parse_gemfile_lock(contents) {
+        if declaration.get("kind").and_then(Value::as_str) == Some("ruby") {
+            report_runtime(state, runtime_rules, path, &declaration, "resolves")?;
+        } else {
+            report_resolved_gem(state, gem_rules, path, &declaration)?;
+        }
+    }
+    Ok(())
 }
 
-/// ```typescript
-/// callback_288_11(analysis)
-/// ```
-pub fn attach_usages_callback_288_11(
-    _analysis_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_288_11")
+fn scan_file(
+    state: &mut ScanState,
+    runtime_rules: &[Value],
+    gem_rules: &IndexMap<String, Vec<Value>>,
+    name: &str,
+    path: &str,
+    contents: &str,
+) -> CoreResult<()> {
+    if name == ".ruby-version" {
+        for declaration in parse_ruby_version(contents) {
+            report_runtime(state, runtime_rules, path, &declaration, "pins")?;
+        }
+    } else if name == ".tool-versions" {
+        for declaration in parse_tool_versions(contents)? {
+            report_runtime(state, runtime_rules, path, &declaration, "pins")?;
+        }
+    } else if name == "Gemfile" {
+        scan_gemfile(state, runtime_rules, gem_rules, path, contents)?;
+    } else if name == "Gemfile.lock" {
+        scan_gemfile_lock(state, runtime_rules, gem_rules, path, contents)?;
+    }
+    Ok(())
 }
 
-/// ```typescript
-/// callback_298_54(reference)
-/// ```
-pub fn attach_usages_callback_298_54(
-    _reference_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_298_54")
+fn usage_matchers(rule: &Value) -> CoreResult<Vec<UsageMatcher>> {
+    let Some(usage) = rule.get("usage").and_then(Value::as_array) else {
+        return Ok(Vec::new());
+    };
+    usage
+        .iter()
+        .cloned()
+        .map(|value| {
+            serde_json::from_value(value).map_err(|error| JsError::error(error.to_string()))
+        })
+        .collect()
 }
 
-/// ```typescript
-/// compareFindings(left: DetectorFinding, right: DetectorFinding): number
-/// ```
-pub fn compare_findings(
-    _left_1: &crate::types::DetectorFinding,
-    _right_2: &crate::types::DetectorFinding,
-) -> crate::StubResult<f64> {
-    crate::stub(SOURCE, "compareFindings")
+fn attach_usages(
+    root: &str,
+    state: &mut ScanState,
+    boundary: &dyn RubyUsageBoundary,
+) -> CoreResult<Vec<DetectorUnclassifiedReference>> {
+    if state.with_usage.is_empty() {
+        return Ok(Vec::new());
+    }
+    let contracts = state
+        .with_usage
+        .iter()
+        .map(|(id, rule)| {
+            Ok(SourceUsageContract {
+                id: id.clone(),
+                matchers: usage_matchers(rule)?,
+            })
+        })
+        .collect::<CoreResult<Vec<_>>>()?;
+    let mut analyses = HashMap::new();
+    for analysis in boundary.analyze(root, &contracts, None)? {
+        analyses.insert(analysis.contract_id.clone(), analysis);
+    }
+    for finding in &mut state.findings {
+        if let Some(analysis) = analyses.get(&finding.id) {
+            finding.usages = Some(analysis.usages.clone());
+            finding.impact = Some(analysis.impact.clone());
+        }
+    }
+    let dynamic = boundary.find_ruby_dynamic_references(root)?;
+    Ok(dynamic
+        .into_iter()
+        .map(|reference| {
+            let path = reference.get("path").and_then(Value::as_str).unwrap_or("");
+            let line = reference.get("line").and_then(Value::as_f64).unwrap_or(0.0);
+            let column = reference
+                .get("column")
+                .and_then(Value::as_f64)
+                .unwrap_or(0.0);
+            DetectorUnclassifiedReference {
+                component: "ruby".to_owned(),
+                reference: reference
+                    .get("reference")
+                    .and_then(Value::as_str)
+                    .unwrap_or("")
+                    .to_owned(),
+                reason: reference
+                    .get("reason")
+                    .and_then(Value::as_str)
+                    .unwrap_or("")
+                    .to_owned(),
+                location: SourceLocation {
+                    path: path.to_owned(),
+                    line: Some(line),
+                    column: Some(column),
+                    json_pointer: None,
+                },
+            }
+        })
+        .collect())
 }
 
-/// ```typescript
-/// new(private readonly loadRules: () => Promise<RegistryV2Rule[]> = async () =>
-///       validateRegistryV2(await loadDataFile("registry/ruby.json")).rules)
-/// ```
-pub fn ruby_detector_new(
-    _load_rules_1: Option<&serde_json::Value>,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "new")
+fn compare_findings(left: &DetectorFinding, right: &DetectorFinding) -> std::cmp::Ordering {
+    left.location
+        .path
+        .encode_utf16()
+        .cmp(right.location.path.encode_utf16())
+        .then_with(|| {
+            left.location
+                .line
+                .unwrap_or(0.0)
+                .partial_cmp(&right.location.line.unwrap_or(0.0))
+                .unwrap_or(std::cmp::Ordering::Equal)
+        })
+        .then_with(|| locale_cmp(&left.id, &right.id))
 }
 
-/// ```typescript
-/// callback_327_67()
-/// ```
-pub fn ruby_detector_new_callback_327_67() -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_327_67")
+pub fn analyze_with_rules(
+    context: &DetectorContext,
+    rules: &[Value],
+    boundary: &dyn RubyUsageBoundary,
+) -> CoreResult<DetectorAnalysis> {
+    let files = ruby_files(&context.root)?;
+    if files.is_empty() {
+        return Ok(DetectorAnalysis {
+            findings: Vec::new(),
+            unclassified: Vec::new(),
+        });
+    }
+    let mut filtered = Vec::new();
+    for rule in rules {
+        if is_component_impact_rule(rule)? {
+            filtered.push(rule.clone());
+        }
+    }
+    let index = index_rules(&filtered)?;
+    let mut state = ScanState {
+        findings: Vec::new(),
+        with_usage: Vec::new(),
+    };
+    let mut unclassified: Vec<DetectorUnclassifiedReference> = Vec::new();
+    for file in files {
+        let Ok(bytes) = std::fs::read(&file) else {
+            continue;
+        };
+        let contents = String::from_utf8_lossy(&bytes).into_owned();
+        let path = relative_posix(&context.root, &file)?;
+        let name = std::path::Path::new(&file)
+            .file_name()
+            .map(|name| name.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        if MISE_FILE_NAMES.contains(name.as_str()) {
+            let declarations = mise_declarations_with_js(
+                &path,
+                &contents,
+                |purl, value, line| {
+                    if purl != RUNTIME_PURL {
+                        return None;
+                    }
+                    Some(if PINNED_RUBY_VERSION.is_match(value) {
+                        vec![json!({"value": value, "line": line})]
+                    } else {
+                        Vec::new()
+                    })
+                },
+                &mut unclassified,
+            )?;
+            for declaration in declarations {
+                report_runtime(
+                    &mut state,
+                    &index.runtime_rules,
+                    &path,
+                    &declaration,
+                    "pins",
+                )?;
+            }
+            continue;
+        }
+        scan_file(
+            &mut state,
+            &index.runtime_rules,
+            &index.gem_rules,
+            &name,
+            &path,
+            &contents,
+        )?;
+    }
+    unclassified.extend(attach_usages(&context.root, &mut state, boundary)?);
+    state.findings.sort_by(compare_findings);
+    Ok(DetectorAnalysis {
+        findings: state.findings,
+        unclassified,
+    })
 }
 
-/// ```typescript
-/// scan(context: DetectorContext): Promise<DetectorFinding[]>
-/// ```
-pub fn ruby_detector_scan(
-    _context_1: &crate::types::DetectorContext,
-) -> crate::StubResult<Vec<crate::types::DetectorFinding>> {
-    crate::stub(SOURCE, "scan")
+fn rules_from_data() -> CoreResult<Vec<Value>> {
+    let data = load_data_file("registry/ruby.json")?;
+    Ok(data
+        .get("rules")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default())
 }
 
-/// ```typescript
-/// analyze(context: DetectorContext): Promise<DetectorAnalysis>
-/// ```
-pub fn ruby_detector_analyze(
-    _context_1: &crate::types::DetectorContext,
-) -> crate::StubResult<crate::types::DetectorAnalysis> {
-    crate::stub(SOURCE, "analyze")
+pub fn ruby_detector_scan(context: &DetectorContext) -> CoreResult<Vec<DetectorFinding>> {
+    Ok(ruby_detector_analyze(context)?.findings)
+}
+
+pub fn ruby_detector_analyze(context: &DetectorContext) -> CoreResult<DetectorAnalysis> {
+    if ruby_files(&context.root)?.is_empty() {
+        return Ok(DetectorAnalysis {
+            findings: Vec::new(),
+            unclassified: Vec::new(),
+        });
+    }
+    let rules = rules_from_data()?;
+    analyze_with_rules(context, &rules, &DeferredSourceUsage)
+}
+
+pub fn ruby_detector_inputs() -> Value {
+    json!({
+        "fileNames": [
+            ".ruby-version",
+            ".tool-versions",
+            "mise.toml",
+            ".mise.toml",
+            "Gemfile",
+            "Gemfile.lock",
+        ],
+        "sourceExtensions": [".rb", ".rake", ".ru"],
+    })
+}
+
+pub fn ruby_detector_new(_load_rules: Option<&Value>) -> CoreResult<Value> {
+    Ok(json!({
+        "apiVersion": crate::port::sdk::DETECTOR_API_VERSION,
+        "id": "ruby",
+        "inputs": ruby_detector_inputs(),
+    }))
 }
