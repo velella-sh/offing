@@ -26003,6 +26003,227 @@
         "kind": "value",
         "value": -1.0115343256884206e+307
       }
+    },
+    {
+      "id": "dotnet-review-hexAsInt",
+      "input": {
+        "op": "collect",
+        "runtime": "dotnet",
+        "files": {
+          ".github/workflows/ci.yml": "env:\n  BASE: &version \"20\"\n  TARGET: *version\njobs:\n  build:\n    strategy:\n      matrix:\n        target: [*version, \"22\"]\n    steps:\n      - uses: actions/setup-dotnet@v4\n        with:\n          dotnet-version: !!int 0x14\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "go-heredoc-normal-space",
+      "input": {
+        "op": "collect",
+        "runtime": "go",
+        "files": {
+          "Dockerfile": "FROM alpine:3.22\nRUN <<EOF\n  EOF\nFROM golang:1.22\nEOF\nFROM golang:1.23\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": "Dockerfile",
+            "line": 6,
+            "source": "Dockerfile FROM",
+            "raw": "1.23",
+            "kind": "pin",
+            "release": "1.23"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-heredoc-normal-tab",
+      "input": {
+        "op": "collect",
+        "runtime": "go",
+        "files": {
+          "Dockerfile": "FROM alpine:3.22\nRUN <<EOF\n\tEOF\nFROM golang:1.22\nEOF\nFROM golang:1.23\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": "Dockerfile",
+            "line": 6,
+            "source": "Dockerfile FROM",
+            "raw": "1.23",
+            "kind": "pin",
+            "release": "1.23"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-heredoc-dash-space",
+      "input": {
+        "op": "collect",
+        "runtime": "go",
+        "files": {
+          "Dockerfile": "FROM alpine:3.22\nRUN <<-EOF\n  EOF\nFROM golang:1.22\nEOF\nFROM golang:1.23\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": "Dockerfile",
+            "line": 6,
+            "source": "Dockerfile FROM",
+            "raw": "1.23",
+            "kind": "pin",
+            "release": "1.23"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rust-heredoc-normal-space",
+      "input": {
+        "op": "collect",
+        "runtime": "rust",
+        "files": {
+          "Dockerfile": "FROM alpine:3.22\nRUN <<EOF\n  EOF\nFROM rust:1.75\nEOF\nFROM rust:1.76\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": "Dockerfile",
+            "line": 6,
+            "source": "Dockerfile FROM",
+            "raw": "1.76",
+            "kind": "pin",
+            "release": "1.76"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rust-heredoc-normal-tab",
+      "input": {
+        "op": "collect",
+        "runtime": "rust",
+        "files": {
+          "Dockerfile": "FROM alpine:3.22\nRUN <<EOF\n\tEOF\nFROM rust:1.75\nEOF\nFROM rust:1.76\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": "Dockerfile",
+            "line": 6,
+            "source": "Dockerfile FROM",
+            "raw": "1.76",
+            "kind": "pin",
+            "release": "1.76"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rust-heredoc-dash-space",
+      "input": {
+        "op": "collect",
+        "runtime": "rust",
+        "files": {
+          "Dockerfile": "FROM alpine:3.22\nRUN <<-EOF\n  EOF\nFROM rust:1.75\nEOF\nFROM rust:1.76\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": "Dockerfile",
+            "line": 6,
+            "source": "Dockerfile FROM",
+            "raw": "1.76",
+            "kind": "pin",
+            "release": "1.76"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nodejs-heredoc-normal-space",
+      "input": {
+        "op": "collect",
+        "runtime": "nodejs",
+        "files": {
+          "Dockerfile": "FROM alpine:3.22\nRUN <<EOF\n  EOF\nFROM node:20\nEOF\nFROM node:22\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": "Dockerfile",
+            "line": 6,
+            "source": "Dockerfile FROM",
+            "raw": "22",
+            "kind": "pin",
+            "release": "22"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nodejs-heredoc-normal-tab",
+      "input": {
+        "op": "collect",
+        "runtime": "nodejs",
+        "files": {
+          "Dockerfile": "FROM alpine:3.22\nRUN <<EOF\n\tEOF\nFROM node:20\nEOF\nFROM node:22\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": "Dockerfile",
+            "line": 6,
+            "source": "Dockerfile FROM",
+            "raw": "22",
+            "kind": "pin",
+            "release": "22"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nodejs-heredoc-dash-space",
+      "input": {
+        "op": "collect",
+        "runtime": "nodejs",
+        "files": {
+          "Dockerfile": "FROM alpine:3.22\nRUN <<-EOF\n  EOF\nFROM node:20\nEOF\nFROM node:22\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": "Dockerfile",
+            "line": 6,
+            "source": "Dockerfile FROM",
+            "raw": "22",
+            "kind": "pin",
+            "release": "22"
+          }
+        ]
+      }
     }
   ]
 }

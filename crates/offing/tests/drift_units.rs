@@ -1074,6 +1074,28 @@ fn analyze_drift_prod_drift_fixtures() {
     }
 }
 
+#[test]
+fn heredoc_dash_matches_a_tab_indented_delimiter_only() {
+    let repo = TempRepo::with_files(
+        "heredoc-dash-tab",
+        &[(
+            "Dockerfile",
+            "FROM alpine:3.22\nRUN <<-EOF\n\tEOF\nFROM golang:1.23\n",
+        )],
+    );
+    assert_eq!(
+        serde_json::to_value(collect_go(repo.path()).unwrap()).unwrap(),
+        json!([{
+            "path": "Dockerfile",
+            "line": 4,
+            "source": "Dockerfile FROM",
+            "raw": "1.23",
+            "kind": "pin",
+            "release": "1.23"
+        }])
+    );
+}
+
 #[cfg(unix)]
 type UnreadableCase = (
     fn(&str) -> CoreResult<Vec<RuntimePin>>,

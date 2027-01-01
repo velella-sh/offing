@@ -393,14 +393,9 @@ pub fn workflow_document(contents: &str) -> Option<Document> {
         .flatten()
 }
 
-/// Parse Dockerfile declarations after applying JavaScript line-level whitespace trimming.
+/// Parse Dockerfile declarations while preserving heredoc bodies and line numbers.
 pub fn dockerfile_declarations(contents: &str) -> Vec<DockerfileDeclaration> {
-    let normalized = contents
-        .split('\n')
-        .map(|line| js_trim(line.strip_suffix('\r').unwrap_or(line)))
-        .collect::<Vec<_>>()
-        .join("\n");
-    parse_dockerfile(&normalized)
+    parse_dockerfile(contents)
 }
 
 pub fn node_text(node: &Node) -> Option<String> {
