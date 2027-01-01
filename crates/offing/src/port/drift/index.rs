@@ -1,90 +1,211 @@
-//! Scaffold for `src/drift/index.ts`.
+//! Port of `src/drift/index.ts`.
 
-const SOURCE: &str = "src/drift/index.ts";
+use std::cmp::Ordering;
 
-/// ```typescript
-/// compareReleases(a: string, b: string): number
-/// ```
-pub fn compare_releases(_a_1: &str, _b_2: &str) -> crate::StubResult<f64> {
-    crate::stub(SOURCE, "compareReleases")
+use crate::port::detectors::package_support::locale_cmp;
+use crate::port::drift::dotnet::DOTNET_COLLECTOR;
+use crate::port::drift::elixir::{ELIXIR_DRIFT_COLLECTOR, ERLANG_DRIFT_COLLECTOR};
+use crate::port::drift::go::GO_DRIFT_COLLECTOR;
+use crate::port::drift::java::JAVA_COLLECTOR;
+use crate::port::drift::nodejs::NODEJS_DRIFT_COLLECTOR;
+use crate::port::drift::php::PHP_DRIFT_COLLECTOR;
+use crate::port::drift::python::PYTHON_COLLECTOR;
+use crate::port::drift::ruby::RUBY_DRIFT_COLLECTOR;
+use crate::port::drift::rust::RUST_DRIFT_COLLECTOR;
+use crate::port::drift::terraform::TERRAFORM_COLLECTOR;
+use crate::port::drift::types::{
+    DriftCollector, DriftReport, DriftSource, PinKind, RuntimeDrift, RuntimePin,
+};
+use crate::port::required::CoreResult;
+
+/// Every built-in collector, one per runtime.
+pub const DRIFT_COLLECTORS: &[DriftCollector] = &[
+    GO_DRIFT_COLLECTOR,
+    PYTHON_COLLECTOR,
+    RUST_DRIFT_COLLECTOR,
+    DOTNET_COLLECTOR,
+    JAVA_COLLECTOR,
+    RUBY_DRIFT_COLLECTOR,
+    NODEJS_DRIFT_COLLECTOR,
+    TERRAFORM_COLLECTOR,
+    PHP_DRIFT_COLLECTOR,
+    ELIXIR_DRIFT_COLLECTOR,
+    ERLANG_DRIFT_COLLECTOR,
+];
+
+/// Compares dotted numeric releases such as `3.9` and `3.11`; non-numeric parts compare as text.
+pub fn compare_releases(a: &str, b: &str) -> f64 {
+    let left: Vec<&str> = a.split('.').collect();
+    let right: Vec<&str> = b.split('.').collect();
+    for index in 0..left.len().max(right.len()) {
+        let l = left.get(index).copied().unwrap_or("0");
+        let r = right.get(index).copied().unwrap_or("0");
+        let ln = js_number(l);
+        let rn = js_number(r);
+        let order = if is_integer(ln) && is_integer(rn) {
+            ln - rn
+        } else {
+            match locale_cmp(l, r) {
+                Ordering::Less => -1.0,
+                Ordering::Equal => 0.0,
+                Ordering::Greater => 1.0,
+            }
+        };
+        if order != 0.0 {
+            return order;
+        }
+    }
+    0.0
 }
 
-/// ```typescript
-/// byLocation(a: RuntimePin, b: RuntimePin): number
-/// ```
-pub fn by_location(_a_1: &serde_json::Value, _b_2: &serde_json::Value) -> crate::StubResult<f64> {
-    crate::stub(SOURCE, "byLocation")
+fn js_number(text: &str) -> f64 {
+    let trimmed = text.trim();
+    if trimmed.is_empty() {
+        return 0.0;
+    }
+    trimmed.parse::<f64>().unwrap_or(f64::NAN)
 }
 
-/// ```typescript
-/// scopeContains(scope: string, directory: string): boolean
-/// ```
-pub fn scope_contains(_scope_1: &str, _directory_2: &str) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "scopeContains")
+fn is_integer(value: f64) -> bool {
+    value.is_finite() && value.fract() == 0.0
 }
 
-/// ```typescript
-/// lowestInScope(directory: string | undefined, pins: readonly RuntimePin[]): string | undefined
-/// ```
-pub fn lowest_in_scope(
-    _directory_1: Option<&str>,
-    _pins_2: &[serde_json::Value],
-) -> crate::StubResult<Option<String>> {
-    crate::stub(SOURCE, "lowestInScope")
+fn by_location(a: &RuntimePin, b: &RuntimePin) -> Ordering {
+    locale_cmp(&a.path, &b.path)
+        .then_with(|| a.line.cmp(&b.line))
+        .then_with(|| locale_cmp(&a.source, &b.source))
 }
 
-/// ```typescript
-/// analyzeDrift(root: string, collectors: readonly DriftCollector[] = driftCollectors): Promise<DriftReport>
-/// ```
-pub fn analyze_drift(
-    _root_1: &str,
-    _collectors_2: Option<&[serde_json::Value]>,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "analyzeDrift")
+/// True when `directory` is `scope` itself or a subdirectory of it; the root scope contains every directory.
+pub fn scope_contains(scope: &str, directory: &str) -> bool {
+    scope == "." || directory == scope || directory.starts_with(&format!("{scope}/"))
 }
 
-/// ```typescript
-/// callback_84_32(pin)
-/// ```
-pub fn analyze_drift_callback_84_32(
-    _pin_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_84_32")
+/// The lowest release among the pins that apply to a floor's directory: the nearest scoped pin's releases when one
+/// applies, else repository-wide. An unscoped floor has no directory, so the caller falls back to every pin.
+pub fn lowest_in_scope(directory: Option<&str>, pins: &[RuntimePin]) -> Option<String> {
+    let directory = directory?;
+    let mut depth: i64 = -1;
+    let mut lowest: Option<String> = None;
+    for pin in pins {
+        let Some(scope) = pin.scope.as_deref() else {
+            continue;
+        };
+        let Some(release) = pin.release.as_deref() else {
+            continue;
+        };
+        if !scope_contains(scope, directory) {
+            continue;
+        }
+        let scope_depth = if scope == "." {
+            0
+        } else {
+            scope.split('/').count() as i64
+        };
+        if scope_depth < depth {
+            continue;
+        }
+        if scope_depth > depth {
+            depth = scope_depth;
+            lowest = None;
+        }
+        if lowest
+            .as_deref()
+            .is_none_or(|current| compare_releases(release, current) < 0.0)
+        {
+            lowest = Some(release.to_owned());
+        }
+    }
+    lowest
 }
 
-/// ```typescript
-/// callback_85_45(pin)
-/// ```
-pub fn analyze_drift_callback_85_45(
-    _pin_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_85_45")
+/// Runs every collector over a repository and reports, per runtime, whether its pins agree. Deterministic.
+pub fn analyze_drift(root: &str, collectors: Option<&[DriftCollector]>) -> CoreResult<DriftReport> {
+    let collectors = collectors.unwrap_or(DRIFT_COLLECTORS);
+    let mut runtimes = Vec::new();
+    for collector in collectors {
+        let mut pins = collector.collect(root)?;
+        pins.sort_by(by_location);
+        if pins.is_empty() {
+            continue;
+        }
+        let pinned: Vec<RuntimePin> = pins
+            .iter()
+            .filter(|pin| pin.kind == PinKind::Pin && pin.release.is_some())
+            .cloned()
+            .collect();
+        let mut releases: Vec<String> = Vec::new();
+        for pin in &pinned {
+            if let Some(release) = pin.release.as_ref()
+                && !releases.contains(release)
+            {
+                releases.push(release.clone());
+            }
+        }
+        releases.sort_by(|a, b| compare_releases(a, b).total_cmp(&0.0));
+        let mut groups: Vec<(String, Vec<String>)> = Vec::new();
+        for pin in &pinned {
+            let Some(release) = pin.release.as_ref() else {
+                continue;
+            };
+            let key = pin.group.clone().unwrap_or_else(|| {
+                format!(
+                    "{}\u{0}{}\u{0}{}\u{0}{}",
+                    pin.path, pin.line, pin.source, pin.raw
+                )
+            });
+            match groups.iter_mut().find(|(existing, _)| *existing == key) {
+                Some((_, alternatives)) => {
+                    if !alternatives.contains(release) {
+                        alternatives.push(release.clone());
+                    }
+                }
+                None => groups.push((key, vec![release.clone()])),
+            }
+        }
+        let mut common: Option<Vec<String>> = None;
+        for (_, alternatives) in &groups {
+            common = Some(match common {
+                None => alternatives.clone(),
+                Some(current) => current
+                    .into_iter()
+                    .filter(|release| alternatives.contains(release))
+                    .collect(),
+            });
+        }
+        let lowest = releases.first().cloned();
+        let floor_conflicts: Vec<RuntimePin> = match lowest.as_deref() {
+            None => Vec::new(),
+            Some(lowest) => pins
+                .iter()
+                .filter(|pin| {
+                    if pin.kind != PinKind::Floor {
+                        return false;
+                    }
+                    let Some(release) = pin.release.as_deref() else {
+                        return false;
+                    };
+                    let baseline = lowest_in_scope(pin.scope.as_deref(), &pinned)
+                        .unwrap_or_else(|| lowest.to_owned());
+                    compare_releases(release, &baseline) > 0.0
+                })
+                .cloned()
+                .collect(),
+        };
+        runtimes.push(RuntimeDrift {
+            runtime: collector.runtime.to_owned(),
+            pins,
+            releases,
+            floor_conflicts,
+            drifted: common.is_some_and(|common| common.is_empty()),
+        });
+    }
+    runtimes.sort_by(|a, b| locale_cmp(&a.runtime, &b.runtime));
+    Ok(DriftReport {
+        schema_version: "offing.drift.v1".to_owned(),
+        runtimes,
+    })
 }
 
-/// ```typescript
-/// callback_99_40(release)
-/// ```
-pub fn analyze_drift_callback_99_40(
-    _release_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_99_40")
-}
-
-/// ```typescript
-/// callback_106_13(pin)
-/// ```
-pub fn analyze_drift_callback_106_13(
-    _pin_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_106_13")
-}
-
-/// ```typescript
-/// callback_119_17(a, b)
-/// ```
-pub fn analyze_drift_callback_119_17(
-    _a_1: &serde_json::Value,
-    _b_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_119_17")
-}
+#[allow(dead_code)]
+fn _unused(_: fn(&str, Option<&[DriftCollector]>) -> CoreResult<DriftReport>) {}
