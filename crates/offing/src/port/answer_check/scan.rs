@@ -56,6 +56,9 @@ impl AnswerScanners {
     }
 
     pub fn default_scanners() -> Self {
+        let dependency = std::cell::RefCell::new(
+            None::<PortResult<crate::port::check_dependency::DependencyChecker>>,
+        );
         Self {
             // Deferred seam: the check-snippet module is owned by another port task.
             snippet: Box::new(|_input| {
@@ -63,9 +66,16 @@ impl AnswerScanners {
                     "checkSnippet is not wired into the Rust port yet",
                 ))
             }),
-            dependency: Box::new(|input| {
-                crate::port::check_dependency::check_dependency(input)
-                    .map_err(|error| PortError::plain(error.to_string()))
+            dependency: Box::new(move |input| {
+                let mut slot = dependency.borrow_mut();
+                if slot.is_none() {
+                    *slot = Some(crate::port::check_dependency::bundled_dependency_checker());
+                }
+                match slot.as_ref() {
+                    Some(Ok(checker)) => checker(input),
+                    Some(Err(error)) => Err(error.clone()),
+                    None => Err(PortError::plain("dependency checker unavailable")),
+                }
             }),
         }
     }

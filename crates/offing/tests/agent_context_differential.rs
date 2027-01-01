@@ -338,7 +338,7 @@ fn covers_every_recorded_operation() {
                 counts
             });
     assert_eq!(ops.get("events.isAgentEvent"), Some(&15));
-    assert_eq!(ops.get("answer.extract"), Some(&6));
+    assert_eq!(ops.get("answer.extract"), Some(&9));
     assert_eq!(ops.get("session.aggregate"), Some(&8));
     assert_eq!(ops.get("guard.parseInstall"), Some(&13));
     assert!(ops.contains_key("dependency.check"));

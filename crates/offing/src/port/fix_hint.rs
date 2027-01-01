@@ -324,16 +324,13 @@ pub fn fix_hint_lines(finding: &FixHint) -> Vec<String> {
 /// The same lines for a finding/hint object carried as JSON.
 pub fn fix_hint_lines_value(finding: &Value) -> Vec<String> {
     let mut lines = Vec::new();
-    if let Some(version) = finding
-        .get("suggestedVersion")
-        .filter(|value| !value.is_null())
-    {
+    if let Some(version) = finding.get("suggestedVersion") {
         lines.push(format!(
             "   Suggested version: {}",
             js_string(Some(version))
         ));
     }
-    if let Some(command) = finding.get("fixCommand").filter(|value| !value.is_null()) {
+    if let Some(command) = finding.get("fixCommand") {
         lines.push(format!("   Run: {}", js_string(Some(command))));
     }
     lines

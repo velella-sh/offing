@@ -870,6 +870,9 @@ fn parse_partial(raw: &str) -> Option<PartialVersion> {
     if is_wild(minor) && patch.is_some_and(|part| !matches!(part, Part::Wild)) {
         return None;
     }
+    if prerelease.is_some() && (parsed.len() != 3 || !matches!(patch, Some(Part::Number(_)))) {
+        return None;
+    }
     Some(PartialVersion {
         major,
         minor,

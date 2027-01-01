@@ -8846,6 +8846,79 @@
           }
         ]
       }
+    },
+    {
+      "id": "json.insert.duplicate.root",
+      "input": {
+        "op": "json.insert",
+        "text": "{\"hooks\":{\"PostToolUse\":[]},\"hooks\":{}}\n",
+        "spec": {
+          "event": "PostToolUse",
+          "entry": {
+            "matcher": "Write|Edit|MultiEdit",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "offing hook claude-code",
+                "timeout": 60
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "AgentFileError",
+        "message": "Could not locate the hooks in the JSON config, so it was not changed.",
+        "code": "invalid-agent-file"
+      }
+    },
+    {
+      "id": "json.insert.duplicate.nested",
+      "input": {
+        "op": "json.insert",
+        "text": "{\"a\":1,\"a\":2}\n",
+        "spec": {
+          "event": "PostToolUse",
+          "entry": {
+            "matcher": "Write|Edit|MultiEdit",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "offing hook claude-code",
+                "timeout": 60
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "AgentFileError",
+        "message": "Could not locate the hooks in the JSON config, so it was not changed.",
+        "code": "invalid-agent-file"
+      }
+    },
+    {
+      "id": "json.remove.duplicate.root",
+      "input": {
+        "op": "json.remove",
+        "text": "{\"hooks\":{\"afterFileEdit\":[]},\"hooks\":{}}\n",
+        "spec": {
+          "event": "afterFileEdit",
+          "versioned": true,
+          "entry": {
+            "command": "offing hook cursor",
+            "timeout": 60
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "AgentFileError",
+        "message": "Could not locate the hooks in the JSON config, so it was not changed.",
+        "code": "invalid-agent-file"
+      }
     }
   ]
 }

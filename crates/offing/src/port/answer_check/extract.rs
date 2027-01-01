@@ -199,7 +199,9 @@ fn inline_code_snippets(content: &str) -> Vec<&str> {
             snippets.push(&content[content_start..closing]);
             index = closing + run_length;
         } else {
-            index = closing;
+            // The regex engine retries a failed run one code unit later, where a shorter run can
+            // still match its own backreference.
+            index = run_start + 1;
         }
     }
     snippets

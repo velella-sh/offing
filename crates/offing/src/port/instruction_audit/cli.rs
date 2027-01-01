@@ -8,13 +8,26 @@ use std::io::Write;
 use super::index::audit_instructions;
 use super::report::render_instruction_audit;
 
-#[derive(Default)]
+#[derive(Debug, Default)]
 struct ParsedOptions {
     instructions: bool,
     json: bool,
     format: Option<String>,
     data_version: Option<String>,
     positionals: Vec<String>,
+}
+
+fn parse_args_error(code: &str, message: impl Into<String>) -> PortError {
+    PortError::named("TypeError", code, message)
+}
+
+fn unknown_option(argument: &str) -> PortError {
+    parse_args_error(
+        "ERR_PARSE_ARGS_UNKNOWN_OPTION",
+        format!(
+            "Unknown option '{argument}'. To specify a positional argument starting with a '-', place it at the end of the command after '--', as in '-- \"{argument}\"'"
+        ),
+    )
 }
 
 fn parse_args(args: &[String]) -> PortResult<ParsedOptions> {
@@ -43,30 +56,39 @@ fn parse_args(args: &[String]) -> PortResult<ParsedOptions> {
             None => (argument.as_str(), None),
         };
         match name {
-            "--instructions" => {
+            "--instructions" | "--json" => {
                 if inline_value.is_some() {
-                    return Err(PortError::plain(
-                        "Option '--instructions' does not take an argument.",
+                    return Err(parse_args_error(
+                        "ERR_PARSE_ARGS_INVALID_OPTION_VALUE",
+                        format!("Option '{name}' does not take an argument"),
                     ));
                 }
-                parsed.instructions = true;
-            }
-            "--json" => {
-                if inline_value.is_some() {
-                    return Err(PortError::plain(
-                        "Option '--json' does not take an argument.",
-                    ));
+                if name == "--instructions" {
+                    parsed.instructions = true;
+                } else {
+                    parsed.json = true;
                 }
-                parsed.json = true;
             }
             "--format" | "--data-version" => {
                 let value = match inline_value {
                     Some(value) => value,
                     None => {
+                        let Some(next) = args.get(index + 1) else {
+                            return Err(parse_args_error(
+                                "ERR_PARSE_ARGS_INVALID_OPTION_VALUE",
+                                format!("Option '{name} <value>' argument missing"),
+                            ));
+                        };
+                        if next.starts_with('-') && next != "-" {
+                            return Err(parse_args_error(
+                                "ERR_PARSE_ARGS_INVALID_OPTION_VALUE",
+                                format!(
+                                    "Option '{name}' argument is ambiguous.\nDid you forget to specify the option argument for '{name}'?\nTo specify an option argument starting with a dash use '{name}=-XYZ'."
+                                ),
+                            ));
+                        }
                         index += 1;
-                        args.get(index).cloned().ok_or_else(|| {
-                            PortError::plain(format!("Option '{name}' argument missing"))
-                        })?
+                        next.clone()
                     }
                 };
                 if name == "--format" {
@@ -75,11 +97,19 @@ fn parse_args(args: &[String]) -> PortResult<ParsedOptions> {
                     parsed.data_version = Some(value);
                 }
             }
-            _ => return Err(PortError::plain(format!("Unknown option '{name}'"))),
+            _ => return Err(unknown_option(argument)),
         }
         index += 1;
     }
     Ok(parsed)
+}
+
+fn pinned_version(parsed: &ParsedOptions) -> Option<String> {
+    let value = match &parsed.data_version {
+        Some(value) => value.clone(),
+        None => std::env::var("OFFING_DATA_VERSION").ok()?,
+    };
+    (!value.is_empty()).then_some(value)
 }
 
 pub fn run_instruction_audit(args: &[String]) -> PortResult<i64> {
@@ -89,7 +119,7 @@ pub fn run_instruction_audit(args: &[String]) -> PortResult<i64> {
             "Instruction audit takes one local repository root.",
         ));
     }
-    if let Some(format) = &parsed.format
+    if let Some(format) = parsed.format.as_deref().filter(|value| !value.is_empty())
         && format != "json"
         && format != "markdown"
     {
@@ -102,12 +132,7 @@ pub fn run_instruction_audit(args: &[String]) -> PortResult<i64> {
             "Choose one instruction audit output format.",
         ));
     }
-    let version = parsed.data_version.clone().or_else(|| {
-        std::env::var("OFFING_DATA_VERSION")
-            .ok()
-            .filter(|value| !value.is_empty())
-    });
-    if let Some(version) = version {
+    if let Some(version) = pinned_version(&parsed) {
         configure_active_data(Some(&json!({ "pinnedVersion": version })))
             .map_err(|error| PortError::plain(error.message))?;
     }
@@ -134,4 +159,88 @@ pub fn run_instruction_audit(args: &[String]) -> PortResult<i64> {
         return Ok(3);
     }
     Ok(0)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn args(values: &[&str]) -> Vec<String> {
+        values.iter().map(|value| (*value).to_owned()).collect()
+    }
+
+    #[test]
+    fn parse_args_matches_node_parse_args_errors_and_empty_values() {
+        let missing = parse_args(&args(&["--format"])).unwrap_err();
+        assert_eq!(missing.name, "TypeError");
+        assert_eq!(
+            missing.code.as_deref(),
+            Some("ERR_PARSE_ARGS_INVALID_OPTION_VALUE")
+        );
+        assert_eq!(
+            missing.message,
+            "Option '--format <value>' argument missing"
+        );
+
+        let missing_version = parse_args(&args(&["--data-version"])).unwrap_err();
+        assert_eq!(
+            missing_version.message,
+            "Option '--data-version <value>' argument missing"
+        );
+
+        let boolean = parse_args(&args(&["--json=true"])).unwrap_err();
+        assert_eq!(boolean.message, "Option '--json' does not take an argument");
+
+        let unknown = parse_args(&args(&["--bogus"])).unwrap_err();
+        assert_eq!(unknown.name, "TypeError");
+        assert_eq!(
+            unknown.code.as_deref(),
+            Some("ERR_PARSE_ARGS_UNKNOWN_OPTION")
+        );
+        assert_eq!(
+            unknown.message,
+            "Unknown option '--bogus'. To specify a positional argument starting with a '-', place it at the end of the command after '--', as in '-- \"--bogus\"'"
+        );
+
+        let ambiguous = parse_args(&args(&["--format", "--json"])).unwrap_err();
+        assert_eq!(
+            ambiguous.code.as_deref(),
+            Some("ERR_PARSE_ARGS_INVALID_OPTION_VALUE")
+        );
+        assert_eq!(
+            ambiguous.message,
+            "Option '--format' argument is ambiguous.\nDid you forget to specify the option argument for '--format'?\nTo specify an option argument starting with a dash use '--format=-XYZ'."
+        );
+
+        let dash = parse_args(&args(&["--format", "-"])).unwrap();
+        assert_eq!(dash.format.as_deref(), Some("-"));
+
+        let inline_empty = parse_args(&args(&["--format=", "--data-version="])).unwrap();
+        assert_eq!(inline_empty.format.as_deref(), Some(""));
+        assert_eq!(inline_empty.data_version.as_deref(), Some(""));
+        assert_eq!(pinned_version(&inline_empty), None);
+
+        let positional = parse_args(&args(&["-", "--", "--format"])).unwrap();
+        assert_eq!(positional.positionals, vec!["-", "--format"]);
+    }
+
+    #[test]
+    fn run_instruction_audit_keeps_usage_errors() {
+        let missing = run_instruction_audit(&args(&["--format"])).unwrap_err();
+        assert_eq!(
+            missing.message,
+            "Option '--format <value>' argument missing"
+        );
+        let roots = run_instruction_audit(&args(&["a", "b"])).unwrap_err();
+        assert_eq!(roots.name, "Error");
+        assert_eq!(
+            roots.message,
+            "Instruction audit takes one local repository root."
+        );
+        let format = run_instruction_audit(&args(&["--format", "xml"])).unwrap_err();
+        assert_eq!(
+            format.message,
+            "Instruction audit supports json and markdown formats."
+        );
+    }
 }

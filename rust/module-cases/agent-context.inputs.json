@@ -5353,5 +5353,72 @@
         "/repo"
       ]
     }
+  },
+  {
+    "id": "answer.extract.inline-nested-backticks",
+    "input": {
+      "op": "answer.extract",
+      "content": "Use ``npm install `x` `` now"
+    }
+  },
+  {
+    "id": "answer.extract.inline-unbalanced-backticks",
+    "input": {
+      "op": "answer.extract",
+      "content": "Use ``npm i a`b`` now"
+    }
+  },
+  {
+    "id": "answer.extract.inline-short-closing-run",
+    "input": {
+      "op": "answer.extract",
+      "content": "Use ```npm install request`` now"
+    }
+  },
+  {
+    "id": "fix.hintLines.nullable",
+    "input": {
+      "op": "fix.hintLines",
+      "finding": {
+        "ruleId": "npm.package.x",
+        "suggestedVersion": null,
+        "fixCommand": null
+      }
+    }
+  },
+  {
+    "id": "guard.npmPackage.pkg@1.2-beta",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "pkg@1.2-beta"
+    }
+  },
+  {
+    "id": "guard.npmPackage.pkg@~1.2-beta",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "pkg@~1.2-beta"
+    }
+  },
+  {
+    "id": "guard.npmPackage.pkg@>=1.2-beta",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "pkg@>=1.2-beta"
+    }
+  },
+  {
+    "id": "guard.npmPackage.pkg@1.2.3-beta",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "pkg@1.2.3-beta"
+    }
+  },
+  {
+    "id": "guard.npmPackage.pkg@^1.2.3-beta",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "pkg@^1.2.3-beta"
+    }
   }
 ]

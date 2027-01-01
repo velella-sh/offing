@@ -8,6 +8,7 @@ use crate::port::agent_instructions::agent_file_error;
 use crate::port::offing_error::{PortResult, js_json_parse};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
+use std::collections::HashSet;
 
 const ADDED_VERSION: &str = "\"version\" : 1";
 const UNLOCATABLE: &str = "Could not locate the hooks in the JSON config, so it was not changed.";
@@ -230,12 +231,16 @@ impl<'a> JsonScanner<'a> {
                 kind: JsonKind::Object(pairs),
             });
         }
+        let mut seen = HashSet::new();
         loop {
             self.skip_whitespace();
             let key_start = self.pos;
             let key_end = self.scan_string(key_start)?;
             let key_text = std::str::from_utf8(self.bytes.get(key_start..key_end)?).ok()?;
             let key: String = serde_json::from_str(key_text).ok()?;
+            if !seen.insert(key.clone()) {
+                return None;
+            }
             self.pos = key_end;
             self.skip_whitespace();
             if self.bytes.get(self.pos) != Some(&b':') {

@@ -275,8 +275,8 @@ fn covers_every_host_and_edit_path() {
     assert_eq!(count("findingsForEdit"), 3);
     assert_eq!(count("host.parse"), 49);
     assert_eq!(count("host.respond"), 35);
-    assert_eq!(count("json.insert"), 27);
-    assert_eq!(count("json.remove"), 6);
+    assert_eq!(count("json.insert"), 29);
+    assert_eq!(count("json.remove"), 7);
     assert_eq!(count("init.merge"), 24);
     assert_eq!(count("pending.patches"), 3);
 }

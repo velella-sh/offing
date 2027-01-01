@@ -33,19 +33,17 @@ impl AuditScanners {
         }
     }
 
-    pub fn default_scanners() -> Self {
-        Self {
+    pub fn default_scanners() -> PortResult<Self> {
+        let checker = crate::port::check_dependency::bundled_dependency_checker()?;
+        Ok(Self {
             // Deferred seam: the check-snippet module is owned by another port task.
             snippet: Box::new(|_input| {
                 Err(PortError::plain(
                     "checkSnippet is not wired into the Rust port yet",
                 ))
             }),
-            dependency: Box::new(|input| {
-                crate::port::check_dependency::check_dependency(input)
-                    .map_err(|error| PortError::plain(error.to_string()))
-            }),
-        }
+            dependency: Box::new(move |input| checker(input)),
+        })
     }
 }
 
@@ -254,7 +252,8 @@ pub fn read_file_candidates(
 }
 
 pub fn audit_instructions(target: &str) -> PortResult<InstructionReport> {
-    audit_instructions_with(target, &AuditScanners::default_scanners())
+    let scanners = AuditScanners::default_scanners()?;
+    audit_instructions_with(target, &scanners)
 }
 
 pub fn audit_instructions_with(

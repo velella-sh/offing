@@ -8468,6 +8468,165 @@
           "symbol": "--format"
         }
       }
+    },
+    {
+      "id": "answer.extract.inline-nested-backticks",
+      "input": {
+        "op": "answer.extract",
+        "content": "Use ``npm install `x` `` now"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "blocks": [
+            {
+              "number": 1,
+              "line": 1,
+              "contentLine": 1,
+              "sections": [],
+              "historical": false,
+              "kind": "inline",
+              "content": "npm install "
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "answer.extract.inline-unbalanced-backticks",
+      "input": {
+        "op": "answer.extract",
+        "content": "Use ``npm i a`b`` now"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "blocks": [
+            {
+              "number": 1,
+              "line": 1,
+              "contentLine": 1,
+              "sections": [],
+              "historical": false,
+              "kind": "inline",
+              "content": "npm i a"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "answer.extract.inline-short-closing-run",
+      "input": {
+        "op": "answer.extract",
+        "content": "Use ```npm install request`` now"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "blocks": [
+            {
+              "number": 1,
+              "line": 1,
+              "contentLine": 1,
+              "sections": [],
+              "historical": false,
+              "kind": "inline",
+              "content": "npm install request"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fix.hintLines.nullable",
+      "input": {
+        "op": "fix.hintLines",
+        "finding": {
+          "ruleId": "npm.package.x",
+          "suggestedVersion": null,
+          "fixCommand": null
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "   Suggested version: null",
+          "   Run: null"
+        ]
+      }
+    },
+    {
+      "id": "guard.npmPackage.pkg@1.2-beta",
+      "input": {
+        "op": "guard.parseNpmPackage",
+        "spec": "pkg@1.2-beta"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "purl": "pkg:npm/pkg",
+          "spec": "pkg@1.2-beta"
+        }
+      }
+    },
+    {
+      "id": "guard.npmPackage.pkg@~1.2-beta",
+      "input": {
+        "op": "guard.parseNpmPackage",
+        "spec": "pkg@~1.2-beta"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "purl": "pkg:npm/pkg",
+          "spec": "pkg@~1.2-beta"
+        }
+      }
+    },
+    {
+      "id": "guard.npmPackage.pkg@>=1.2-beta",
+      "input": {
+        "op": "guard.parseNpmPackage",
+        "spec": "pkg@>=1.2-beta"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "purl": "pkg:npm/pkg",
+          "spec": "pkg@>=1.2-beta"
+        }
+      }
+    },
+    {
+      "id": "guard.npmPackage.pkg@1.2.3-beta",
+      "input": {
+        "op": "guard.parseNpmPackage",
+        "spec": "pkg@1.2.3-beta"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "purl": "pkg:npm/pkg",
+          "version": "1.2.3-beta",
+          "spec": "pkg@1.2.3-beta"
+        }
+      }
+    },
+    {
+      "id": "guard.npmPackage.pkg@^1.2.3-beta",
+      "input": {
+        "op": "guard.parseNpmPackage",
+        "spec": "pkg@^1.2.3-beta"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "purl": "pkg:npm/pkg",
+          "version": "1.2.3-beta",
+          "spec": "pkg@^1.2.3-beta"
+        }
+      }
     }
   ]
 }
