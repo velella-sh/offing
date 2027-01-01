@@ -245,11 +245,7 @@ pub fn resolve_analyses(
     let with_advisories = with_advisories_value(&raw, &advisories)?;
     let mut findings = Vec::with_capacity(with_advisories.len());
     for value in with_advisories {
-        let public = public_finding(&value)?;
-        findings.push(
-            serde_json::from_value(public)
-                .map_err(|error| JsError::error(format!("invalid attributed finding: {error}")))?,
-        );
+        findings.push(public_typed_finding(&value)?);
     }
     let findings = sort_findings(&findings)?;
     let references: Vec<UnclassifiedReference> = analyses
