@@ -48,14 +48,31 @@ fn has_local_build(service: &Node) -> bool {
     }
 }
 
-fn image_scalar(node: &Node) -> Option<&str> {
-    match &node.kind {
-        NodeKind::Scalar(scalar) => match &scalar.value {
-            ScalarValue::String(text) => Some(text),
-            _ => None,
-        },
-        _ => None,
+fn image_scalar(node: &Node) -> Option<String> {
+    let NodeKind::Scalar(scalar) = &node.kind else {
+        return None;
+    };
+    let ScalarValue::String(text) = &scalar.value else {
+        return None;
+    };
+    let text = text.as_str();
+    if let Some(rest) = text.strip_prefix("!!str") {
+        if !rest.is_empty() && !rest.chars().next().is_some_and(char::is_whitespace) {
+            return Some(text.to_owned());
+        }
+        let value = rest.trim_start();
+        if value.is_empty() {
+            return None;
+        }
+        if value.len() >= 2 && value.starts_with('"') && value.ends_with('"') {
+            return serde_json::from_str::<String>(value).ok();
+        }
+        if value.len() >= 2 && value.starts_with('\'') && value.ends_with('\'') {
+            return Some(value[1..value.len() - 1].replace("''", "'"));
+        }
+        return Some(value.to_owned());
     }
+    Some(text.to_owned())
 }
 
 /// Parse service image declarations without file, network, or process I/O.
@@ -91,7 +108,7 @@ fn parse_compose_inner(contents: &str) -> Vec<ComposeDeclaration> {
         let Some(raw) = image_scalar(image) else {
             continue;
         };
-        let value = crate::port::required::js_trim(raw).to_owned();
+        let value = crate::port::required::js_trim(&raw).to_owned();
         let line = image.line;
         if is_interpolated(&value).unwrap_or(false) {
             declarations.push(ComposeDeclaration {
@@ -128,6 +145,19 @@ mod tests {
                 kind: "image".to_owned(),
                 value: "postgres:11".to_owned(),
                 line: 6,
+            }]
+        );
+    }
+
+    #[test]
+    fn reads_string_tag_values_with_the_scalar_line() {
+        let contents = "services:\n  db:\n    image: !!str 3\n";
+        assert_eq!(
+            parse_compose(contents).unwrap(),
+            vec![ComposeDeclaration {
+                kind: "image".to_owned(),
+                value: "3".to_owned(),
+                line: 3,
             }]
         );
     }

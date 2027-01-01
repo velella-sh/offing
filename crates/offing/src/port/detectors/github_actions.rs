@@ -168,6 +168,17 @@ pub fn find_workflow_files(root: &str) -> CoreResult<Vec<String>> {
     let entries = match std::fs::read_dir(&directory) {
         Ok(entries) => entries,
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
+        Err(error) if error.kind() == std::io::ErrorKind::NotADirectory => {
+            let mut js = JsError::new(
+                "Error",
+                format!(
+                    "ENOTDIR: not a directory, scandir '{}'",
+                    directory.display()
+                ),
+            );
+            js.code = Some("ENOTDIR".to_owned());
+            return Err(js);
+        }
         Err(error) => return Err(JsError::error(error.to_string())),
     };
     let mut files = Vec::new();

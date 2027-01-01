@@ -540,11 +540,18 @@ fn adapter(input: &Value) -> Result<Outcome, String> {
         }
         "githubActions.analyze" => {
             let repo = files_repo("actions", input);
+            let root = repo.path();
             let context = DetectorContext {
-                root: repo.path(),
+                root: root.clone(),
                 scanned_at: None,
             };
-            result_value(GitHubActionsDetector.analyze(&context))
+            match GitHubActionsDetector.analyze(&context) {
+                Ok(value) => value_outcome(value),
+                Err(error) => error_outcome(JsError {
+                    message: error.message.replace(&root, "<root>"),
+                    ..error
+                }),
+            }
         }
         "githubActions.parseActionReferences" => {
             value_outcome(parse_action_references(text(input, "text")?))

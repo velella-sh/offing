@@ -1,5 +1,7 @@
+use std::cell::Cell;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
+use std::rc::Rc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use flate2::Compression;
@@ -7,7 +9,7 @@ use flate2::write::GzEncoder;
 use offing::port::action_tree::{
     ActionTreeApi, ActionTreeSource, action_tree_detector_analyze, action_tree_detector_scan,
 };
-use offing::port::detectors::container::image_lifecycle::image_lifecycle;
+use offing::port::detectors::container::image_lifecycle::{image_lifecycle, load_image_rules};
 use offing::port::detectors::container::os_packages::{
     judge_installed_packages, load_distribution_data,
 };
@@ -16,6 +18,7 @@ use offing::port::detectors::container::package_database::{
 };
 use offing::port::detectors::container::parse_compose::parse_compose;
 use offing::port::detectors::container::parse_devcontainer::parse_devcontainer;
+use offing::port::detectors::container::parse_dockerfile::parse_dockerfile_build;
 use offing::port::detectors::container::parse_dockerfile::{MAXIMUM_INPUT_BYTES, parse_dockerfile};
 use offing::port::detectors::container::rootfs::{
     find_rootfs_snapshots, parse_java_release, parse_node_version_header, parse_os_release,
@@ -23,9 +26,18 @@ use offing::port::detectors::container::rootfs::{
 };
 use offing::port::detectors::container::rpmdb::parse_rpm_database;
 use offing::port::detectors::database::parse_compose::parse_database_compose;
-use offing::port::detectors::github_actions::GitHubActionsDetector;
+use offing::port::detectors::github_actions::{GitHubActionsDetector, find_workflow_files};
 use offing::port::job_deadlines::with_job_deadlines;
-use offing::port::lineage::index::{ImageChain, LineageLink, repository_lineage};
+use offing::port::lineage::index::{
+    ImageChain, LineageLink, build_image_lineage, repository_lineage,
+};
+use offing::port::lineage::inputs::{
+    ImageBuild, LineageDocument, LineageInputs, LineageRepository, read_lineage_inputs,
+};
+use offing::port::lineage::registry::{
+    MAXIMUM_BODY, REQUEST_TIMEOUT_MS, RedirectPolicy, RegistryClient, RegistryClock,
+    RegistryRequest, RegistryResponse, resolve_lineage_digests_with_clock,
+};
 use offing::port::lineage::render::{chain_evidence, render_lineage_mermaid, render_lineage_text};
 use offing::port::required::{CoreResult, JsError};
 use offing::types::DetectorContext;
@@ -827,4 +839,466 @@ fn chain_evidence_deduplicates_repeated_parent_edges() {
         chain_evidence(&chain, 1),
         "Image lineage: app:1.0 → FROM node:18 (Dockerfile:1); FROM node:18 (Dockerfile:1) → FROM node:20 (Dockerfile:2)."
     );
+}
+
+fn symlink_directory(target: &Path, link: &Path) {
+    #[cfg(unix)]
+    std::os::unix::fs::symlink(target, link).unwrap();
+    #[cfg(windows)]
+    std::os::windows::fs::symlink_dir(target, link).unwrap();
+}
+
+#[test]
+fn local_references_reject_junction_escape_cycles_and_depth_limit() {
+    let outside = PayRoot::new(
+        "local-outside",
+        &[(
+            "action.yml",
+            "runs:\n  using: composite\n  steps:\n    - uses: actions/checkout@v2\n",
+        )],
+    );
+    let root = PayRoot::new(
+        "local-escape",
+        &[
+            (
+                ".github/workflows/ci.yml",
+                "on: push\njobs:\n  a:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: ./a\n      - uses: ./d0\n      - uses: ./../escape\n      - uses: ./link\n      - uses: ./missing\n",
+            ),
+            (
+                "a/action.yml",
+                "runs:\n  using: composite\n  steps:\n    - uses: ./b\n",
+            ),
+            (
+                "b/action.yml",
+                "runs:\n  using: composite\n  steps:\n    - uses: ./a\n",
+            ),
+        ],
+    );
+    for index in 0..12 {
+        let directory = root.0.join(format!("d{index}"));
+        std::fs::create_dir_all(&directory).unwrap();
+        std::fs::write(
+            directory.join("action.yml"),
+            format!(
+                "runs:\n  using: composite\n  steps:\n    - uses: ./d{}\n",
+                index + 1
+            ),
+        )
+        .unwrap();
+    }
+    symlink_directory(&outside.0, &root.0.join("link"));
+    let analysis = GitHubActionsDetector
+        .analyze(&DetectorContext {
+            root: root.path().to_owned(),
+            scanned_at: None,
+        })
+        .unwrap();
+    assert!(analysis.findings.is_empty());
+    let mut details: Vec<String> = analysis
+        .unclassified
+        .iter()
+        .map(|entry| {
+            format!(
+                "{}: {}",
+                entry.reference,
+                entry.reason.split(" (").next().unwrap_or("")
+            )
+        })
+        .collect();
+    details.sort();
+    assert_eq!(
+        details,
+        vec![
+            "./../escape: the path leaves the repository",
+            "./a: the reference is part of a cycle",
+            "./d10: local references are nested more than 10 deep",
+            "./link: the path leaves the repository",
+            "./missing: no action.yml is at this path in the repository",
+        ]
+    );
+}
+
+#[test]
+fn workflow_lookup_reports_enotdir_and_preserves_missing_directory() {
+    let root = PayRoot::new(
+        "workflow-file",
+        &[(".github/workflows", "not a directory\n")],
+    );
+    let directory = root.0.join(".github").join("workflows");
+    let expected_message = format!(
+        "ENOTDIR: not a directory, scandir '{}'",
+        directory.display()
+    );
+    let error = find_workflow_files(root.path()).unwrap_err();
+    assert_eq!(error.name, "Error");
+    assert_eq!(error.code.as_deref(), Some("ENOTDIR"));
+    assert_eq!(error.message, expected_message);
+    let analyzed = GitHubActionsDetector
+        .analyze(&DetectorContext {
+            root: root.path().to_owned(),
+            scanned_at: None,
+        })
+        .unwrap_err();
+    assert_eq!(analyzed.name, "Error");
+    assert_eq!(analyzed.code.as_deref(), Some("ENOTDIR"));
+    assert_eq!(analyzed.message, expected_message);
+
+    let missing = PayRoot::new("workflow-missing", &[("README.md", "no workflows\n")]);
+    assert!(find_workflow_files(missing.path()).unwrap().is_empty());
+    let empty = GitHubActionsDetector
+        .analyze(&DetectorContext {
+            root: missing.path().to_owned(),
+            scanned_at: None,
+        })
+        .unwrap();
+    assert!(empty.findings.is_empty());
+    assert!(empty.unclassified.is_empty());
+}
+
+#[test]
+fn lineage_build_matches_ambiguous_and_committed_producers() {
+    let root = write_lineage_fixture();
+    let local = read_lineage_inputs(root.to_str().unwrap()).unwrap();
+    let rules = load_image_rules().unwrap();
+    let build = local.builds[0].clone();
+    let conflicted = LineageInputs {
+        builds: vec![
+            build.clone(),
+            ImageBuild {
+                stage: 1,
+                ..build.clone()
+            },
+        ],
+        ..local.clone()
+    };
+    let ambiguous = build_image_lineage(&[conflicted], &rules, None).unwrap();
+    let app_chain = ambiguous
+        .chains
+        .iter()
+        .find(|chain| chain.path == "app.Dockerfile")
+        .unwrap();
+    assert_eq!(app_chain.links.len(), 1);
+
+    let dynamic = parse_dockerfile_build(
+        "ARG NONE\nFROM node:${NONE}\nARG NONE=18\nFROM node:${NONE}",
+        true,
+    );
+    assert_eq!(
+        dynamic
+            .stages
+            .iter()
+            .map(|stage| stage.resolved.as_str())
+            .collect::<Vec<_>>(),
+        vec!["node:${NONE}", "node:${NONE}"]
+    );
+
+    let commit = "a".repeat(40);
+    let base_repo = LineageInputs {
+        builds: local.builds.clone(),
+        documents: local
+            .documents
+            .iter()
+            .filter(|document| document.path == "images/base.Dockerfile")
+            .cloned()
+            .collect(),
+        repository: Some(LineageRepository {
+            name: "acme/base".into(),
+            host: "https://github.com".into(),
+            commit: commit.clone(),
+        }),
+    };
+    let app_repo = LineageInputs {
+        builds: Vec::new(),
+        documents: local
+            .documents
+            .iter()
+            .filter(|document| document.path == "app.Dockerfile")
+            .cloned()
+            .collect(),
+        repository: Some(LineageRepository {
+            name: "acme/app".into(),
+            host: "https://github.com".into(),
+            commit: "b".repeat(40),
+        }),
+    };
+    let result = build_image_lineage(&[app_repo, base_repo], &rules, None).unwrap();
+    let chain = result
+        .chains
+        .iter()
+        .find(|chain| chain.repository.as_deref() == Some("acme/app"))
+        .unwrap();
+    let producer = chain.links[0].producer.as_ref().unwrap();
+    assert_eq!(producer.commit.as_deref(), Some(commit.as_str()));
+    assert_eq!(producer.repository.as_deref(), Some("acme/base"));
+    assert_eq!(chain.links[1].repository.as_deref(), Some("acme/base"));
+    assert_eq!(
+        chain.links[1].rule_id.as_deref(),
+        Some("container.debian.eol-11-and-older")
+    );
+    let _ = std::fs::remove_dir_all(root);
+}
+
+fn lineage_declarations(images: &[String]) -> LineageInputs {
+    let documents = images
+        .iter()
+        .enumerate()
+        .map(|(index, image)| {
+            let build = parse_dockerfile_build(&format!("FROM {image}"), true);
+            LineageDocument {
+                path: format!("Dockerfile.{index}"),
+                kind: "dockerfile".into(),
+                stages: build.stages,
+                declarations: build
+                    .declarations
+                    .into_iter()
+                    .map(|declaration| serde_json::to_value(declaration).unwrap())
+                    .collect(),
+            }
+        })
+        .collect();
+    LineageInputs {
+        documents,
+        builds: Vec::new(),
+        repository: None,
+    }
+}
+
+#[derive(Clone)]
+struct SharedClock(Rc<Cell<u64>>);
+
+impl SharedClock {
+    fn new() -> Self {
+        Self(Rc::new(Cell::new(0)))
+    }
+
+    fn advance(&self, milliseconds: u64) {
+        self.0.set(self.0.get() + milliseconds);
+    }
+
+    fn get(&self) -> u64 {
+        self.0.get()
+    }
+
+    fn view(&self) -> SharedClockView {
+        SharedClockView(self.clone())
+    }
+}
+
+struct SharedClockView(SharedClock);
+
+impl RegistryClock for SharedClockView {
+    fn now_ms(&mut self) -> u64 {
+        self.0.get()
+    }
+}
+
+struct TestTransport<F> {
+    clock: SharedClock,
+    requests: Vec<RegistryRequest>,
+    respond: F,
+}
+
+impl<F> RegistryClient for TestTransport<F>
+where
+    F: FnMut(&RegistryRequest, &SharedClock) -> Result<RegistryResponse, String>,
+{
+    fn request(&mut self, request: &RegistryRequest) -> Result<RegistryResponse, String> {
+        self.requests.push(request.clone());
+        (self.respond)(request, &self.clock)
+    }
+}
+
+fn json_response(value: serde_json::Value) -> RegistryResponse {
+    RegistryResponse {
+        ok: true,
+        status: 200,
+        headers: HashMap::new(),
+        body: Some(serde_json::to_vec(&value).unwrap()),
+    }
+}
+
+fn page_of(url: &str) -> u64 {
+    url.split("page=")
+        .nth(1)
+        .and_then(|rest| rest.split('&').next())
+        .and_then(|page| page.parse().ok())
+        .unwrap_or(1)
+}
+
+#[test]
+fn registry_lookup_stops_before_next_repository_after_twenty_seconds() {
+    let rules = load_image_rules().unwrap();
+    let digest_a = format!("sha256:{}", "a".repeat(64));
+    let digest_b = format!("sha256:{}", "b".repeat(64));
+    let sources = vec![lineage_declarations(&[
+        format!("node@{digest_a}"),
+        format!("redis@{digest_b}"),
+    ])];
+    let offline = build_image_lineage(&sources, &rules, None).unwrap();
+
+    let digest_a_response = digest_a.clone();
+    let shared = SharedClock::new();
+    let mut transport = TestTransport {
+        clock: shared.clone(),
+        requests: Vec::new(),
+        respond: move |request: &RegistryRequest, clock: &SharedClock| {
+            clock.advance(20_000);
+            assert_eq!(request.redirect, RedirectPolicy::Error);
+            if request.url.contains("/node/tags") {
+                let digest = digest_a_response.clone();
+                Ok(json_response(serde_json::json!({
+                    "next": null,
+                    "results": [{"name": "20", "digest": digest}]
+                })))
+            } else {
+                Err("unexpected repository request".into())
+            }
+        },
+    };
+    let mut clock = shared.view();
+    let tags = resolve_lineage_digests_with_clock(&offline, &mut transport, &mut clock).unwrap();
+    assert_eq!(transport.requests.len(), 1);
+    assert!(transport.requests[0].url.contains("/node/tags"));
+    assert_eq!(tags.len(), 1);
+    let (key, listing) = tags.first().unwrap();
+    assert!(key.starts_with("docker.io/library/node@"));
+    assert_eq!(listing.tags, vec!["20"]);
+    assert!(listing.complete);
+}
+
+#[test]
+fn registry_lookup_uses_remaining_budget_before_twenty_seconds() {
+    let rules = load_image_rules().unwrap();
+    let digest_a = format!("sha256:{}", "a".repeat(64));
+    let digest_b = format!("sha256:{}", "b".repeat(64));
+    let sources = vec![lineage_declarations(&[
+        format!("node@{digest_a}"),
+        format!("redis@{digest_b}"),
+    ])];
+    let offline = build_image_lineage(&sources, &rules, None).unwrap();
+    let digest_a_response = digest_a.clone();
+    let digest_b_response = digest_b.clone();
+    let shared = SharedClock::new();
+    let mut transport = TestTransport {
+        clock: shared.clone(),
+        requests: Vec::new(),
+        respond: move |request: &RegistryRequest, clock: &SharedClock| {
+            if request.url.contains("/node/tags") {
+                clock.advance(19_999);
+                let digest = digest_a_response.clone();
+                Ok(json_response(serde_json::json!({
+                    "next": null,
+                    "results": [{"name": "20", "digest": digest}]
+                })))
+            } else {
+                clock.advance(1);
+                let digest = digest_b_response.clone();
+                Ok(json_response(serde_json::json!({
+                    "next": null,
+                    "results": [{"name": "19", "digest": digest}]
+                })))
+            }
+        },
+    };
+    let mut clock = shared.view();
+    let tags = resolve_lineage_digests_with_clock(&offline, &mut transport, &mut clock).unwrap();
+    assert_eq!(transport.requests.len(), 2);
+    assert_eq!(
+        transport
+            .requests
+            .iter()
+            .map(|request| request.timeout_ms)
+            .collect::<Vec<_>>(),
+        vec![REQUEST_TIMEOUT_MS, 1]
+    );
+    assert_eq!(tags.len(), 2);
+}
+
+#[test]
+fn registry_transport_policy_is_visible_for_timeout_redirect_and_body_limit() {
+    let rules = load_image_rules().unwrap();
+    let digest_a = format!("sha256:{}", "a".repeat(64));
+    let sources = vec![lineage_declarations(&[format!("node@{digest_a}")])];
+    let offline = build_image_lineage(&sources, &rules, None).unwrap();
+    let digest_response = digest_a.clone();
+    let shared = SharedClock::new();
+    let mut transport = TestTransport {
+        clock: shared.clone(),
+        requests: Vec::new(),
+        respond: move |request: &RegistryRequest, clock: &SharedClock| {
+            assert_eq!(request.redirect, RedirectPolicy::Error);
+            assert_eq!(request.maximum_body_bytes, MAXIMUM_BODY);
+            assert!(request.timeout_ms <= REQUEST_TIMEOUT_MS);
+            clock.advance(4_000);
+            let digest = digest_response.clone();
+            if page_of(&request.url) < 5 {
+                Ok(json_response(serde_json::json!({
+                    "next": "more",
+                    "results": [{"name": "18", "digest": digest}]
+                })))
+            } else {
+                Ok(json_response(serde_json::json!({
+                    "next": null,
+                    "results": [{"name": "20", "digest": digest}]
+                })))
+            }
+        },
+    };
+    let mut clock = shared.view();
+    let tags = resolve_lineage_digests_with_clock(&offline, &mut transport, &mut clock).unwrap();
+    assert_eq!(
+        transport
+            .requests
+            .iter()
+            .map(|request| request.timeout_ms)
+            .collect::<Vec<_>>(),
+        vec![5_000, 5_000, 5_000, 5_000, 4_000]
+    );
+    assert!(transport.requests.iter().all(|request| {
+        request.redirect == RedirectPolicy::Error && request.maximum_body_bytes == MAXIMUM_BODY
+    }));
+    assert_eq!(
+        tags.first().map(|(_, listing)| listing.tags.clone()),
+        Some(vec!["18".to_owned(), "20".to_owned()])
+    );
+}
+
+#[test]
+fn registry_rejects_redirect_and_oversized_body_without_guessing() {
+    let rules = load_image_rules().unwrap();
+    let digest_a = format!("sha256:{}", "a".repeat(64));
+    let digest_b = format!("sha256:{}", "b".repeat(64));
+    let sources = vec![lineage_declarations(&[
+        format!("node@{digest_a}"),
+        format!("redis@{digest_b}"),
+    ])];
+    let offline = build_image_lineage(&sources, &rules, None).unwrap();
+    let shared = SharedClock::new();
+    let mut transport = TestTransport {
+        clock: shared.clone(),
+        requests: Vec::new(),
+        respond: |request: &RegistryRequest, _clock: &SharedClock| {
+            assert_eq!(request.redirect, RedirectPolicy::Error);
+            assert_eq!(request.maximum_body_bytes, MAXIMUM_BODY);
+            if request.url.contains("/node/tags") {
+                Ok(RegistryResponse {
+                    ok: true,
+                    status: 200,
+                    headers: HashMap::new(),
+                    body: Some(vec![b' '; MAXIMUM_BODY + 1]),
+                })
+            } else {
+                Ok(RegistryResponse {
+                    ok: false,
+                    status: 302,
+                    headers: HashMap::new(),
+                    body: None,
+                })
+            }
+        },
+    };
+    let mut clock = shared.view();
+    let tags = resolve_lineage_digests_with_clock(&offline, &mut transport, &mut clock).unwrap();
+    assert_eq!(transport.requests.len(), 2);
+    assert!(tags.is_empty());
 }

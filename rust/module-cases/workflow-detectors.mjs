@@ -75,6 +75,16 @@ function normalizeFinding(finding) {
   return value;
 }
 
+function normalizeRootError(error, root) {
+  if (error && typeof error === "object" && typeof error.message === "string") {
+    const normalized = new Error(error.message.split(root).join("<root>"));
+    if (typeof error.name === "string") normalized.name = error.name;
+    if (typeof error.code === "string") normalized.code = error.code;
+    return normalized;
+  }
+  return error;
+}
+
 function clean(value) {
   if (value === undefined) return undefined;
   if (Array.isArray(value)) return value.map((item) => (item === undefined ? null : clean(item)));
@@ -198,11 +208,15 @@ export async function run(input, importOriginal) {
     case "githubActions.analyze": {
       const mod = await load("detectors/github-actions.js");
       return withTempFiles(input.files, async (root) => {
-        const analysis = await new mod.GitHubActionsDetector().analyze({ root });
-        return {
-          findings: analysis.findings.map(normalizeFinding),
-          unclassified: analysis.unclassified ?? [],
-        };
+        try {
+          const analysis = await new mod.GitHubActionsDetector().analyze({ root });
+          return {
+            findings: analysis.findings.map(normalizeFinding),
+            unclassified: analysis.unclassified ?? [],
+          };
+        } catch (error) {
+          throw normalizeRootError(error, root);
+        }
       });
     }
     case "githubActions.parseActionReferences": {

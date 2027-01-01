@@ -2629,5 +2629,405 @@
         "diagnostics": []
       }
     }
+  },
+  {
+    "id": "job-deadlines-range-env-after-job",
+    "input": {
+      "op": "jobDeadlines",
+      "files": {
+        ".github/workflows/ci.yml": "jobs:\n  build:\n    runs-on: ubuntu-latest\nenv:\n    OLD: \"16\"\n"
+      },
+      "result": {
+        "schemaVersion": "offing.scan.v1",
+        "scannedAt": "2026-12-28T00:00:00.000Z",
+        "findings": [
+          {
+            "id": "Node 16",
+            "ruleId": "Node 16",
+            "detector": "github-actions",
+            "title": "Node 16",
+            "summary": "Node 16",
+            "severity": "high",
+            "confidence": "exact",
+            "location": {
+              "path": ".github/workflows/ci.yml",
+              "line": 5
+            },
+            "deadline": "2024-04-30",
+            "sources": [
+              {
+                "title": "source",
+                "url": "https://example.com/eol",
+                "accessedAt": "2026-12-01"
+              }
+            ]
+          }
+        ],
+        "diagnostics": []
+      }
+    }
+  },
+  {
+    "id": "job-deadlines-range-flow-jobs",
+    "input": {
+      "op": "jobDeadlines",
+      "files": {
+        ".github/workflows/ci.yml": "env:\n  OLD: \"16\"\njobs: {first: {runs-on: ubuntu-latest}, second: {env: {COPY: \"${{ env.OLD }}\"}}}\n"
+      },
+      "result": {
+        "schemaVersion": "offing.scan.v1",
+        "scannedAt": "2026-12-28T00:00:00.000Z",
+        "findings": [
+          {
+            "id": "Node 16",
+            "ruleId": "Node 16",
+            "detector": "github-actions",
+            "title": "Node 16",
+            "summary": "Node 16",
+            "severity": "high",
+            "confidence": "exact",
+            "location": {
+              "path": ".github/workflows/ci.yml",
+              "line": 2
+            },
+            "deadline": "2024-04-30",
+            "sources": [
+              {
+                "title": "source",
+                "url": "https://example.com/eol",
+                "accessedAt": "2026-12-01"
+              }
+            ]
+          }
+        ],
+        "diagnostics": []
+      }
+    }
+  },
+  {
+    "id": "job-deadlines-range-sibling-after-job",
+    "input": {
+      "op": "jobDeadlines",
+      "files": {
+        ".github/workflows/ci.yml": "env:\n  OLD: \"16\"\njobs:\n  build:\n    runs-on: ubuntu-latest\nother:\n    key: \"${{ env.OLD }}\"\n"
+      },
+      "result": {
+        "schemaVersion": "offing.scan.v1",
+        "scannedAt": "2026-12-28T00:00:00.000Z",
+        "findings": [
+          {
+            "id": "Node 16",
+            "ruleId": "Node 16",
+            "detector": "github-actions",
+            "title": "Node 16",
+            "summary": "Node 16",
+            "severity": "high",
+            "confidence": "exact",
+            "location": {
+              "path": ".github/workflows/ci.yml",
+              "line": 2
+            },
+            "deadline": "2024-04-30",
+            "sources": [
+              {
+                "title": "source",
+                "url": "https://example.com/eol",
+                "accessedAt": "2026-12-01"
+              }
+            ]
+          }
+        ],
+        "diagnostics": []
+      }
+    }
+  },
+  {
+    "id": "compose-image-tagged-string",
+    "input": {
+      "op": "parseCompose",
+      "text": "services:\n  db:\n    image: !!str 3\n"
+    }
+  },
+  {
+    "id": "actions-workflows-file-enotdir",
+    "input": {
+      "op": "githubActions.analyze",
+      "files": {
+        ".github/workflows": "not a directory\n"
+      }
+    }
+  },
+  {
+    "id": "lineage-build-two-repositories-commit",
+    "input": {
+      "op": "lineage.build",
+      "repositories": [
+        {
+          "builds": [],
+          "documents": [
+            {
+              "kind": "dockerfile",
+              "path": "app.Dockerfile",
+              "declarations": [
+                {
+                  "kind": "image",
+                  "value": "ghcr.io/acme/base:3",
+                  "line": 1
+                }
+              ],
+              "stages": [
+                {
+                  "name": "0",
+                  "reference": "ghcr.io/acme/base:3",
+                  "resolved": "ghcr.io/acme/base:3",
+                  "line": 1,
+                  "copies": [],
+                  "sourceLabels": []
+                }
+              ]
+            }
+          ],
+          "repository": {
+            "name": "acme/app",
+            "host": "https://github.com",
+            "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        },
+        {
+          "builds": [
+            {
+              "reference": "ghcr.io/acme/base:3",
+              "path": "images/base.Dockerfile",
+              "stage": 0,
+              "evidence": {
+                "path": ".github/workflows/base.yml",
+                "line": 8,
+                "source": "https://github.com/acme/base"
+              }
+            }
+          ],
+          "documents": [
+            {
+              "kind": "dockerfile",
+              "path": "images/base.Dockerfile",
+              "declarations": [
+                {
+                  "kind": "image",
+                  "value": "debian:buster",
+                  "line": 1
+                }
+              ],
+              "stages": [
+                {
+                  "name": "published",
+                  "reference": "debian:buster",
+                  "resolved": "debian:buster",
+                  "line": 1,
+                  "copies": [],
+                  "sourceLabels": [
+                    "https://github.com/acme/base"
+                  ]
+                },
+                {
+                  "name": "other",
+                  "reference": "scratch",
+                  "resolved": "scratch",
+                  "line": 3,
+                  "copies": [],
+                  "sourceLabels": []
+                }
+              ]
+            }
+          ],
+          "repository": {
+            "name": "acme/base",
+            "host": "https://github.com",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "lineage-build-ambiguous-producer",
+    "input": {
+      "op": "lineage.build",
+      "repositories": [
+        {
+          "documents": [
+            {
+              "kind": "devcontainer",
+              "path": ".devcontainer/devcontainer.json",
+              "stages": [],
+              "declarations": [
+                {
+                  "kind": "image",
+                  "value": "ghcr.io/acme/base:3",
+                  "line": 4
+                }
+              ]
+            },
+            {
+              "kind": "dockerfile",
+              "path": "app.Dockerfile",
+              "declarations": [
+                {
+                  "kind": "image",
+                  "value": "ghcr.io/acme/base:3",
+                  "line": 1
+                }
+              ],
+              "stages": [
+                {
+                  "name": "0",
+                  "reference": "ghcr.io/acme/base:3",
+                  "resolved": "ghcr.io/acme/base:3",
+                  "line": 1,
+                  "copies": [],
+                  "sourceLabels": []
+                }
+              ]
+            },
+            {
+              "kind": "compose",
+              "path": "compose.yaml",
+              "stages": [],
+              "declarations": [
+                {
+                  "kind": "dynamic",
+                  "value": "${IMAGE}",
+                  "line": 3
+                },
+                {
+                  "kind": "image",
+                  "value": "node@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "line": 5
+                },
+                {
+                  "kind": "image",
+                  "value": "node:18@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                  "line": 7
+                }
+              ]
+            },
+            {
+              "kind": "dockerfile",
+              "path": "Dockerfile",
+              "declarations": [
+                {
+                  "kind": "image",
+                  "value": "node:18",
+                  "line": 3
+                },
+                {
+                  "kind": "image",
+                  "value": "python:3.7",
+                  "line": 4
+                }
+              ],
+              "stages": [
+                {
+                  "name": "build",
+                  "reference": "${BASE}",
+                  "resolved": "node:18",
+                  "line": 3,
+                  "copies": [],
+                  "sourceLabels": []
+                },
+                {
+                  "name": "unused",
+                  "reference": "python:3.7",
+                  "resolved": "python:3.7",
+                  "line": 4,
+                  "copies": [],
+                  "sourceLabels": []
+                },
+                {
+                  "name": "empty",
+                  "reference": "scratch",
+                  "resolved": "scratch",
+                  "line": 5,
+                  "copies": [],
+                  "sourceLabels": []
+                },
+                {
+                  "name": "final",
+                  "reference": "empty",
+                  "resolved": "empty",
+                  "line": 6,
+                  "copies": [
+                    {
+                      "reference": "0",
+                      "line": 7,
+                      "stage": 0
+                    },
+                    {
+                      "reference": "build",
+                      "line": 8,
+                      "stage": 0
+                    }
+                  ],
+                  "sourceLabels": [],
+                  "parent": 2
+                }
+              ]
+            },
+            {
+              "kind": "dockerfile",
+              "path": "images/base.Dockerfile",
+              "declarations": [
+                {
+                  "kind": "image",
+                  "value": "debian:buster",
+                  "line": 1
+                }
+              ],
+              "stages": [
+                {
+                  "name": "published",
+                  "reference": "debian:buster",
+                  "resolved": "debian:buster",
+                  "line": 1,
+                  "copies": [],
+                  "sourceLabels": [
+                    "https://github.com/acme/base"
+                  ]
+                },
+                {
+                  "name": "other",
+                  "reference": "scratch",
+                  "resolved": "scratch",
+                  "line": 3,
+                  "copies": [],
+                  "sourceLabels": []
+                }
+              ]
+            }
+          ],
+          "builds": [
+            {
+              "reference": "ghcr.io/acme/base:3",
+              "path": "images/base.Dockerfile",
+              "stage": 0,
+              "evidence": {
+                "path": ".github/workflows/base.yml",
+                "line": 8,
+                "source": "https://github.com/acme/base"
+              }
+            },
+            {
+              "reference": "ghcr.io/acme/base:3",
+              "path": "images/base.Dockerfile",
+              "stage": 1,
+              "evidence": {
+                "path": ".github/workflows/base.yml",
+                "line": 8,
+                "source": "https://github.com/acme/base"
+              }
+            }
+          ]
+        }
+      ]
+    }
   }
 ]

@@ -8,7 +8,7 @@ use serde_json::Value;
 use crate::port::collation::locale_compare;
 use crate::port::detectors::github_actions::find_workflow_files;
 use crate::port::detectors::github_actions_matrix::{
-    key_text, map_get, parse_document, scalar_key_text,
+    Node, NodeKind, ScalarType, key_text, map_get, parse_document, scalar_key_text,
 };
 use crate::port::paths::relative_posix;
 use crate::port::required::{CoreResult, JsError};
@@ -39,21 +39,199 @@ impl WorkflowJob {
     }
 }
 
-fn leading_spaces(text: &str) -> usize {
-    text.chars().take_while(|ch| *ch == ' ').count()
+fn line_number_at(contents: &str, offset: usize) -> usize {
+    let offset = offset.min(contents.len());
+    1 + contents.as_bytes()[..offset]
+        .iter()
+        .filter(|byte| **byte == b'\n')
+        .count()
 }
 
-fn escaped_name(name: &str) -> String {
-    let mut out = String::new();
-    for ch in name.chars() {
-        if ch.is_ascii_alphanumeric() || ch == '_' || ch == '-' {
-            out.push(ch);
-        } else {
-            out.push('\\');
-            out.push(ch);
+fn end_of_line(contents: &str, line: usize) -> usize {
+    if line == 0 {
+        return 0;
+    }
+    let mut current = 1usize;
+    for (index, byte) in contents.bytes().enumerate() {
+        if byte == b'\n' {
+            if current == line {
+                return index + 1;
+            }
+            current += 1;
         }
     }
-    out
+    contents.len()
+}
+
+fn quoted_scalar_end(text: &str, quote: char) -> usize {
+    let mut chars = text.char_indices();
+    if chars.next().is_none() {
+        return 0;
+    }
+    let mut end = 0usize;
+    while let Some((index, ch)) = chars.next() {
+        end = index + ch.len_utf8();
+        if quote == '"' {
+            if ch == '\\' {
+                if let Some((next_index, next)) = chars.next() {
+                    end = next_index + next.len_utf8();
+                }
+            } else if ch == '"' {
+                break;
+            }
+        } else if ch == '\'' {
+            if let Some((next_index, next)) = chars.next() {
+                if next == '\'' {
+                    end = next_index + next.len_utf8();
+                } else {
+                    break;
+                }
+            } else {
+                break;
+            }
+        }
+    }
+    end
+}
+
+fn flow_end_offset(contents: &str, start: usize) -> usize {
+    let mut depth = 0i32;
+    let mut quote = '\0';
+    let mut chars = contents[start.min(contents.len())..].char_indices();
+    let mut end = start.min(contents.len());
+    while let Some((index, ch)) = chars.next() {
+        end = start + index + ch.len_utf8();
+        if quote != '\0' {
+            if quote == '"' && ch == '\\' {
+                if let Some((next_index, next)) = chars.next() {
+                    end = start + next_index + next.len_utf8();
+                }
+            } else if ch == quote {
+                quote = '\0';
+            }
+            continue;
+        }
+        match ch {
+            '"' | '\'' => quote = ch,
+            '{' | '[' => depth += 1,
+            '}' | ']' => {
+                depth -= 1;
+                if depth <= 0 {
+                    break;
+                }
+            }
+            _ => {}
+        }
+    }
+    end
+}
+
+fn is_flow_node(contents: &str, node: &Node) -> bool {
+    matches!(
+        contents
+            .get(node.offset..)
+            .and_then(|text| text.chars().next()),
+        Some('{' | '[')
+    )
+}
+
+fn block_scalar_last_line(contents: &str, node: &Node) -> usize {
+    let start = node.offset.min(contents.len());
+    let line_start = contents[..start].rfind('\n').map(|i| i + 1).unwrap_or(0);
+    let header_indent = contents[line_start..]
+        .bytes()
+        .take_while(|byte| *byte == b' ')
+        .count();
+    let mut cursor = end_of_line(contents, node.line);
+    let mut line = node.line + 1;
+    let mut last = node.line;
+    while cursor < contents.len() {
+        let next_end = contents[cursor..]
+            .find('\n')
+            .map(|i| cursor + i)
+            .unwrap_or(contents.len());
+        let raw = &contents[cursor..next_end];
+        let text = raw.strip_suffix('\r').unwrap_or(raw);
+        let next_cursor = if next_end < contents.len() {
+            next_end + 1
+        } else {
+            next_end
+        };
+        if text.trim().is_empty() {
+            cursor = next_cursor;
+            line += 1;
+            continue;
+        }
+        let indent = text.bytes().take_while(|byte| *byte == b' ').count();
+        if indent <= header_indent {
+            break;
+        }
+        last = line;
+        cursor = next_cursor;
+        line += 1;
+    }
+    last
+}
+
+fn node_last_line(contents: &str, node: &Node) -> usize {
+    match &node.kind {
+        NodeKind::Scalar(scalar) => match scalar.scalar_type {
+            ScalarType::BlockLiteral | ScalarType::BlockFolded => {
+                block_scalar_last_line(contents, node)
+            }
+            ScalarType::QuoteDouble | ScalarType::QuoteSingle => {
+                let quote = if scalar.scalar_type == ScalarType::QuoteDouble {
+                    '"'
+                } else {
+                    '\''
+                };
+                let end = node.offset.min(contents.len())
+                    + quoted_scalar_end(&contents[node.offset.min(contents.len())..], quote);
+                if end > node.offset.min(contents.len()) {
+                    line_number_at(contents, end - 1)
+                } else {
+                    node.line
+                }
+            }
+            ScalarType::Plain => node.line,
+        },
+        NodeKind::Map(entries) => {
+            if is_flow_node(contents, node) {
+                let end = flow_end_offset(contents, node.offset);
+                line_number_at(contents, end.saturating_sub(1))
+            } else {
+                entries
+                    .iter()
+                    .map(|entry| {
+                        node_last_line(contents, &entry.key)
+                            .max(node_last_line(contents, &entry.value))
+                    })
+                    .max()
+                    .unwrap_or(node.line)
+            }
+        }
+        NodeKind::Seq(items) => {
+            if is_flow_node(contents, node) {
+                let end = flow_end_offset(contents, node.offset);
+                line_number_at(contents, end.saturating_sub(1))
+            } else {
+                items
+                    .iter()
+                    .map(|item| node_last_line(contents, item))
+                    .max()
+                    .unwrap_or(node.line)
+            }
+        }
+        NodeKind::Alias(_) => node.line,
+    }
+}
+
+fn node_end_offset(contents: &str, node: &Node) -> usize {
+    if is_flow_node(contents, node) {
+        flow_end_offset(contents, node.offset)
+    } else {
+        end_of_line(contents, node_last_line(contents, node))
+    }
 }
 
 fn word_char(ch: char) -> bool {
@@ -108,13 +286,9 @@ fn workflow_jobs(contents: &str) -> Vec<WorkflowJob> {
             }
         }
     }
-    let lines: Vec<&str> = contents
-        .split('\n')
-        .map(|line| line.strip_suffix('\r').unwrap_or(line))
-        .collect();
     let entries = jobs.map_entries().unwrap_or(&[]);
     let mut result = Vec::new();
-    for (position, entry) in entries.iter().enumerate() {
+    for entry in entries {
         let Some(key_scalar) = entry.key.scalar() else {
             continue;
         };
@@ -122,31 +296,14 @@ fn workflow_jobs(contents: &str) -> Vec<WorkflowJob> {
             continue;
         }
         let id = key_scalar.value.as_js_string();
-        let first = entry.key.line;
-        let key_line = lines.get(first.saturating_sub(1)).copied().unwrap_or("");
-        let key_indent = leading_spaces(key_line);
-        let mut last = entries
-            .get(position + 1)
-            .map(|next| next.key.line.saturating_sub(1))
-            .unwrap_or(lines.len());
-        while last > first {
-            let text = lines.get(last - 1).copied().unwrap_or("");
-            let trimmed = text.trim();
-            if trimmed.is_empty() || trimmed.starts_with('#') || leading_spaces(text) <= key_indent
-            {
-                last -= 1;
-            } else {
-                break;
-            }
-        }
-        if last < first {
-            last = first;
-        }
-        let source = lines[first.saturating_sub(1)..last.min(lines.len())].join("\n");
-        let _ = escaped_name(&id);
+        let start = entry.key.offset;
+        let end = node_end_offset(contents, &entry.value);
+        let first = line_number_at(contents, start);
+        let last = line_number_at(contents, end.saturating_sub(1));
+        let source = contents.get(start..end).unwrap_or("");
         let named: Vec<usize> = shared
             .iter()
-            .filter(|(name, _)| contains_env(&source, name))
+            .filter(|(name, _)| contains_env(source, name))
             .map(|(_, line)| *line)
             .collect();
         result.push(WorkflowJob {

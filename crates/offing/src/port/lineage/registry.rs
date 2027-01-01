@@ -13,26 +13,44 @@ use crate::port::required::{CoreResult, JsError};
 
 const HUB: &str = "https://hub.docker.com";
 const GHCR: &str = "https://ghcr.io";
-const MAXIMUM_BODY: usize = 2 * 1024 * 1024;
+pub const REQUEST_TIMEOUT_MS: u64 = 5_000;
+pub const TOTAL_TIMEOUT_MS: u64 = 20_000;
+pub const MAXIMUM_BODY: usize = 2 * 1024 * 1024;
 const MAXIMUM_HUB_PAGES: usize = 10;
 const MAXIMUM_GHCR_TAGS: usize = 128;
 const MAXIMUM_REPOSITORIES: usize = 8;
 const ACCEPT_MANIFEST: &str = "application/vnd.oci.image.index.v1+json, application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.list.v2+json, application/vnd.docker.distribution.manifest.v2+json";
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RedirectPolicy {
+    Error,
+    Follow,
+}
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct RegistryRequest {
     pub url: String,
     pub method: String,
     pub headers: HashMap<String, String>,
+    pub redirect: RedirectPolicy,
+    pub timeout_ms: u64,
+    pub maximum_body_bytes: usize,
 }
 
 impl RegistryRequest {
-    pub fn get(url: impl Into<String>) -> Self {
+    pub fn new(url: impl Into<String>, method: &str, headers: HashMap<String, String>) -> Self {
         Self {
             url: url.into(),
-            method: "GET".into(),
-            headers: HashMap::new(),
+            method: method.to_owned(),
+            headers,
+            redirect: RedirectPolicy::Error,
+            timeout_ms: REQUEST_TIMEOUT_MS,
+            maximum_body_bytes: MAXIMUM_BODY,
         }
+    }
+
+    pub fn get(url: impl Into<String>) -> Self {
+        Self::new(url, "GET", HashMap::new())
     }
 }
 
@@ -53,11 +71,66 @@ impl RegistryResponse {
     }
 }
 
-/// The HTTP boundary injected by the caller. Implementations must match the baseline fetch policy: never follow
-/// redirects, enforce a 5 second per-request and 20 second overall timeout, and cancel reading as soon as a response
-/// body exceeds `MAXIMUM_BODY` (2 MiB), so GHCR authorization is not forwarded to a redirect and memory stays bounded.
+/// Monotonic milliseconds used by the lookup loop and by tests with a controlled clock.
+pub trait RegistryClock {
+    fn now_ms(&mut self) -> u64;
+}
+
+struct RealClock {
+    start: std::time::Instant,
+}
+
+impl RealClock {
+    fn new() -> Self {
+        Self {
+            start: std::time::Instant::now(),
+        }
+    }
+}
+
+impl RegistryClock for RealClock {
+    fn now_ms(&mut self) -> u64 {
+        self.start.elapsed().as_millis().min(u64::MAX as u128) as u64
+    }
+}
+
+/// The HTTP boundary injected by the caller. Implementations must match the baseline fetch policy:
+/// - honor `request.redirect == RedirectPolicy::Error` by rejecting redirects instead of following them, so GHCR
+///   authorization is never forwarded;
+/// - abort each request when `request.timeout_ms` expires (at most 5 seconds, or the remaining overall budget);
+/// - stop reading and return `Err("Registry response exceeds the limit.")` as soon as the streamed body exceeds
+///   `request.maximum_body_bytes` (2 MiB), without buffering the rest, so memory stays bounded.
+///
+/// The caller enforces the 20 second overall budget by not starting a new repository or request after it expires.
 pub trait RegistryClient {
     fn request(&mut self, request: &RegistryRequest) -> Result<RegistryResponse, String>;
+}
+
+struct RegistrySession<'a> {
+    client: &'a mut dyn RegistryClient,
+    clock: &'a mut dyn RegistryClock,
+    started_ms: u64,
+}
+
+impl RegistrySession<'_> {
+    fn elapsed_ms(&mut self) -> u64 {
+        self.clock.now_ms().saturating_sub(self.started_ms)
+    }
+
+    fn aborted(&mut self) -> bool {
+        self.elapsed_ms() >= TOTAL_TIMEOUT_MS
+    }
+
+    fn request(&mut self, mut request: RegistryRequest) -> Result<RegistryResponse, String> {
+        let elapsed = self.elapsed_ms();
+        if elapsed >= TOTAL_TIMEOUT_MS {
+            return Err("Registry request timed out.".into());
+        }
+        request.redirect = RedirectPolicy::Error;
+        request.timeout_ms = REQUEST_TIMEOUT_MS.min(TOTAL_TIMEOUT_MS - elapsed);
+        request.maximum_body_bytes = MAXIMUM_BODY;
+        self.client.request(&request)
+    }
 }
 
 #[derive(Clone, Debug, Default)]
@@ -90,7 +163,7 @@ fn add_tag(result: &mut Tags, repository: &str, name: &str, digest: &str) {
     }
 }
 
-fn hub_tags(repository: &str, client: &mut dyn RegistryClient) -> Result<Tags, String> {
+fn hub_tags(repository: &str, session: &mut RegistrySession<'_>) -> Result<Tags, String> {
     let mut result = Tags::default();
     let parts: Vec<&str> = repository.split('/').collect();
     if parts.len() != 2 || parts[0].is_empty() || parts[1].is_empty() {
@@ -102,7 +175,7 @@ fn hub_tags(repository: &str, client: &mut dyn RegistryClient) -> Result<Tags, S
         let request = RegistryRequest::get(format!(
             "{HUB}/v2/namespaces/{namespace}/repositories/{name}/tags?page_size=100&page={page}"
         ));
-        let response = client.request(&request)?;
+        let response = session.request(request)?;
         let body = parse_json(&response)?;
         let Some(results) = body.get("results").and_then(Value::as_array) else {
             return Ok(result);
@@ -143,10 +216,10 @@ fn encode_scope(value: &str) -> String {
     out
 }
 
-fn ghcr_token(repository: &str, client: &mut dyn RegistryClient) -> Result<String, String> {
+fn ghcr_token(repository: &str, session: &mut RegistrySession<'_>) -> Result<String, String> {
     let scope = encode_scope(&format!("repository:{repository}:pull"));
     let request = RegistryRequest::get(format!("{GHCR}/token?service=ghcr.io&scope={scope}"));
-    let response = client.request(&request)?;
+    let response = session.request(request)?;
     let token = parse_json(&response)?;
     let Some(token) = token.get("token").and_then(Value::as_str) else {
         return Err("Registry token unavailable.".into());
@@ -157,18 +230,18 @@ fn ghcr_token(repository: &str, client: &mut dyn RegistryClient) -> Result<Strin
     Ok(token.to_owned())
 }
 
-fn ghcr_tags(repository: &str, client: &mut dyn RegistryClient) -> Result<Tags, String> {
+fn ghcr_tags(repository: &str, session: &mut RegistrySession<'_>) -> Result<Tags, String> {
     let mut result = Tags::default();
-    let token = ghcr_token(repository, client)?;
+    let token = ghcr_token(repository, session)?;
     let mut headers = HashMap::new();
     headers.insert("Authorization".to_owned(), format!("Bearer {token}"));
     headers.insert("Accept".to_owned(), ACCEPT_MANIFEST.to_owned());
-    let request = RegistryRequest {
-        url: format!("{GHCR}/v2/{repository}/tags/list?n={MAXIMUM_GHCR_TAGS}"),
-        method: "GET".into(),
-        headers: headers.clone(),
-    };
-    let response = client.request(&request)?;
+    let request = RegistryRequest::new(
+        format!("{GHCR}/v2/{repository}/tags/list?n={MAXIMUM_GHCR_TAGS}"),
+        "GET",
+        headers.clone(),
+    );
+    let response = session.request(request)?;
     let body = parse_json(&response)?;
     let Some(tags) = body.get("tags").and_then(Value::as_array) else {
         return Ok(result);
@@ -182,12 +255,12 @@ fn ghcr_tags(repository: &str, client: &mut dyn RegistryClient) -> Result<Tags, 
         if parsed.as_ref().and_then(|image| image.tag.as_deref()) != Some(tag) {
             continue;
         }
-        let manifest_request = RegistryRequest {
-            url: format!("{GHCR}/v2/{repository}/manifests/{tag}"),
-            method: "HEAD".into(),
-            headers: headers.clone(),
-        };
-        let manifest = client.request(&manifest_request)?;
+        let manifest_request = RegistryRequest::new(
+            format!("{GHCR}/v2/{repository}/manifests/{tag}"),
+            "HEAD",
+            headers.clone(),
+        );
+        let manifest = session.request(manifest_request)?;
         let digest = manifest.header("docker-content-digest").map(str::to_owned);
         if manifest.ok
             && let Some(digest) = digest
@@ -238,6 +311,22 @@ pub fn resolve_lineage_digests(
     result: &ImageLineage,
     client: &mut dyn RegistryClient,
 ) -> CoreResult<IndexMap<String, DigestTags>> {
+    let mut clock = RealClock::new();
+    resolve_lineage_digests_with_clock(result, client, &mut clock)
+}
+
+/// The same lookup with an explicit monotonic clock, so timeout boundaries are testable.
+pub fn resolve_lineage_digests_with_clock(
+    result: &ImageLineage,
+    client: &mut dyn RegistryClient,
+    clock: &mut dyn RegistryClock,
+) -> CoreResult<IndexMap<String, DigestTags>> {
+    let started_ms = clock.now_ms();
+    let mut session = RegistrySession {
+        client,
+        clock,
+        started_ms,
+    };
     let mut cache: HashMap<String, Tags> = HashMap::new();
     let mut output = IndexMap::new();
     for (key, image) in scan_registries(result) {
@@ -246,10 +335,13 @@ pub fn resolve_lineage_digests(
             if cache.len() >= MAXIMUM_REPOSITORIES {
                 break;
             }
+            if session.aborted() {
+                break;
+            }
             let listing = if image.registry == "docker.io" {
-                hub_tags(&image.repository, client)
+                hub_tags(&image.repository, &mut session)
             } else {
-                ghcr_tags(&image.repository, client)
+                ghcr_tags(&image.repository, &mut session)
             }
             .unwrap_or_default();
             cache.insert(repository.clone(), listing);
@@ -273,4 +365,33 @@ pub fn resolve_lineage_digests(
     }
     let _ = JsError::error("");
     Ok(output)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parse_json_rejects_redirects_and_oversized_bodies() {
+        let oversized = RegistryResponse {
+            ok: true,
+            status: 200,
+            headers: HashMap::new(),
+            body: Some(vec![b' '; MAXIMUM_BODY + 1]),
+        };
+        assert_eq!(
+            parse_json(&oversized).unwrap_err(),
+            "Registry response exceeds the limit."
+        );
+        let redirected = RegistryResponse {
+            ok: false,
+            status: 302,
+            headers: HashMap::new(),
+            body: None,
+        };
+        assert_eq!(
+            parse_json(&redirected).unwrap_err(),
+            "Registry request failed."
+        );
+    }
 }
