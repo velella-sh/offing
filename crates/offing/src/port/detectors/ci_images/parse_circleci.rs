@@ -1,89 +1,212 @@
-//! Scaffold for `src/detectors/ci-images/parse-circleci.ts`.
+//! Port of `src/detectors/ci-images/parse-circleci.ts`.
 
-const SOURCE: &str = "src/detectors/ci-images/parse-circleci.ts";
+use serde::{Deserialize, Serialize};
 
-/// ```typescript
-/// parseCircleci(contents: string): CircleciParseResult
-/// ```
-pub fn parse_circleci(_contents_1: &str) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "parseCircleci")
+use crate::port::detectors::github_actions_matrix::Node;
+use crate::port::detectors::kubernetes::index::yaml;
+
+pub const MAXIMUM_INPUT_BYTES: usize = 1024 * 1024;
+pub const MAXIMUM_LINE_LENGTH: usize = 4096;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct CircleciImageReference {
+    pub value: String,
+    pub line: usize,
 }
 
-/// ```typescript
-/// collectOrbs(node: unknown, lineCounter: LineCounter, unclassified: CircleciUnclassifiedReference[]): void
-/// ```
-pub fn collect_orbs(
-    _node_1: &serde_json::Value,
-    _line_counter_2: &serde_json::Value,
-    _unclassified_3: &[serde_json::Value],
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "collectOrbs")
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct CircleciUnclassifiedReference {
+    pub value: String,
+    pub line: usize,
+    pub reason: String,
 }
 
-/// ```typescript
-/// collectExecutors(node: unknown, lineCounter: LineCounter, declarations: CircleciImageReference[], unclassified: CircleciUnclassifiedReference[]): void
-/// ```
-pub fn collect_executors(
-    _node_1: &serde_json::Value,
-    _line_counter_2: &serde_json::Value,
-    _declarations_3: &[serde_json::Value],
-    _unclassified_4: &[serde_json::Value],
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "collectExecutors")
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct CircleciParseResult {
+    pub declarations: Vec<CircleciImageReference>,
+    pub unclassified: Vec<CircleciUnclassifiedReference>,
 }
 
-/// ```typescript
-/// collectDocker(node: unknown, lineCounter: LineCounter, declarations: CircleciImageReference[], unclassified: CircleciUnclassifiedReference[]): void
-/// ```
-pub fn collect_docker(
-    _node_1: &serde_json::Value,
-    _line_counter_2: &serde_json::Value,
-    _declarations_3: &[serde_json::Value],
-    _unclassified_4: &[serde_json::Value],
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "collectDocker")
+impl CircleciParseResult {
+    pub fn empty() -> Self {
+        Self {
+            declarations: Vec::new(),
+            unclassified: Vec::new(),
+        }
+    }
 }
 
-/// ```typescript
-/// collectMachine(node: unknown, lineCounter: LineCounter, declarations: CircleciImageReference[], unclassified: CircleciUnclassifiedReference[]): void
-/// ```
-pub fn collect_machine(
-    _node_1: &serde_json::Value,
-    _line_counter_2: &serde_json::Value,
-    _declarations_3: &[serde_json::Value],
-    _unclassified_4: &[serde_json::Value],
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "collectMachine")
+fn matches_current_image(value: &str) -> bool {
+    let Some(rest) = value.strip_prefix("cimg/") else {
+        return false;
+    };
+    let Some(name) = rest.strip_suffix(":current") else {
+        return false;
+    };
+    !name.is_empty() && !name.contains(':')
 }
 
-/// ```typescript
-/// collectImage(node: unknown, lineCounter: LineCounter, declarations: CircleciImageReference[], unclassified: CircleciUnclassifiedReference[]): void
-/// ```
-pub fn collect_image(
-    _node_1: &serde_json::Value,
-    _line_counter_2: &serde_json::Value,
-    _declarations_3: &[serde_json::Value],
-    _unclassified_4: &[serde_json::Value],
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "collectImage")
+fn classify_exact(value: &str) -> Option<&'static str> {
+    if value.contains('$') || value.contains("<<") {
+        return Some("dynamic");
+    }
+    if value == "latest"
+        || value.ends_with("-latest")
+        || value.ends_with(":latest")
+        || matches_current_image(value)
+    {
+        return Some("floating");
+    }
+    None
 }
 
-/// ```typescript
-/// addReference(value: string, offset: number, lineCounter: LineCounter, reason: "orb-not-resolved", unclassified: CircleciUnclassifiedReference[]): void
-/// ```
-pub fn add_reference(
-    _value_1: &str,
-    _offset_2: f64,
-    _line_counter_3: &serde_json::Value,
-    _reason_4: &str,
-    _unclassified_5: &[serde_json::Value],
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "addReference")
+fn collect_image(
+    node: Option<&Node>,
+    declarations: &mut Vec<CircleciImageReference>,
+    unclassified: &mut Vec<CircleciUnclassifiedReference>,
+) {
+    let Some(node) = node else { return };
+    let Some(scalar) = node.scalar() else {
+        return;
+    };
+    let crate::port::detectors::github_actions_matrix::ScalarValue::String(value) = &scalar.value
+    else {
+        return;
+    };
+    if yaml::is_alias_scalar(node) {
+        return;
+    }
+    if value.encode_utf16().count() > MAXIMUM_LINE_LENGTH {
+        return;
+    }
+    let line = node.line;
+    if let Some(reason) = classify_exact(value) {
+        unclassified.push(CircleciUnclassifiedReference {
+            value: value.clone(),
+            line,
+            reason: reason.to_owned(),
+        });
+    } else {
+        declarations.push(CircleciImageReference {
+            value: value.clone(),
+            line,
+        });
+    }
 }
 
-/// ```typescript
-/// classify(value: string): "dynamic" | "floating" | undefined
-/// ```
-pub fn classify(_value_1: &str) -> crate::StubResult<Option<String>> {
-    crate::stub(SOURCE, "classify")
+fn collect_docker(
+    node: Option<&Node>,
+    declarations: &mut Vec<CircleciImageReference>,
+    unclassified: &mut Vec<CircleciUnclassifiedReference>,
+) {
+    let Some(node) = node else { return };
+    let Some(items) = node.seq_items() else {
+        return;
+    };
+    for item in items {
+        if !item.is_map() {
+            continue;
+        }
+        collect_image(
+            yaml::map_get_node(item, "image"),
+            declarations,
+            unclassified,
+        );
+    }
+}
+
+fn collect_machine(
+    node: Option<&Node>,
+    declarations: &mut Vec<CircleciImageReference>,
+    unclassified: &mut Vec<CircleciUnclassifiedReference>,
+) {
+    let Some(node) = node else { return };
+    if !node.is_map() {
+        return;
+    }
+    collect_image(
+        yaml::map_get_node(node, "image"),
+        declarations,
+        unclassified,
+    );
+}
+
+fn collect_executors(
+    node: Option<&Node>,
+    declarations: &mut Vec<CircleciImageReference>,
+    unclassified: &mut Vec<CircleciUnclassifiedReference>,
+) {
+    let Some(node) = node else { return };
+    let Some(entries) = node.map_entries() else {
+        return;
+    };
+    for item in entries {
+        if !item.value.is_map() {
+            continue;
+        }
+        collect_docker(
+            yaml::map_get_node(&item.value, "docker"),
+            declarations,
+            unclassified,
+        );
+        collect_machine(
+            yaml::map_get_node(&item.value, "machine"),
+            declarations,
+            unclassified,
+        );
+    }
+}
+
+fn collect_orbs(node: Option<&Node>, unclassified: &mut Vec<CircleciUnclassifiedReference>) {
+    let Some(node) = node else { return };
+    let Some(entries) = node.map_entries() else {
+        return;
+    };
+    for item in entries {
+        let Some(scalar) = item.value.scalar() else {
+            continue;
+        };
+        let crate::port::detectors::github_actions_matrix::ScalarValue::String(value) =
+            &scalar.value
+        else {
+            continue;
+        };
+        if yaml::is_alias_scalar(&item.value) {
+            continue;
+        }
+        if value.encode_utf16().count() <= MAXIMUM_LINE_LENGTH {
+            unclassified.push(CircleciUnclassifiedReference {
+                value: value.clone(),
+                line: item.value.line,
+                reason: "orb-not-resolved".to_owned(),
+            });
+        }
+    }
+}
+
+/// Pure, bounded parser for local CircleCI executor images and orb references.
+pub fn parse_circleci(contents: &str) -> CircleciParseResult {
+    let mut result = CircleciParseResult::empty();
+    if contents.len() > MAXIMUM_INPUT_BYTES {
+        return result;
+    }
+    let Ok(Some(document)) = yaml::parse_single(contents) else {
+        return result;
+    };
+    if !document.contents.is_map() {
+        return result;
+    }
+    let root = &document.contents;
+    collect_orbs(yaml::map_get_node(root, "orbs"), &mut result.unclassified);
+    collect_executors(
+        yaml::map_get_node(root, "jobs"),
+        &mut result.declarations,
+        &mut result.unclassified,
+    );
+    collect_executors(
+        yaml::map_get_node(root, "executors"),
+        &mut result.declarations,
+        &mut result.unclassified,
+    );
+    result
 }

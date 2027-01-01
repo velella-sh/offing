@@ -1,189 +1,261 @@
-//! Scaffold for `src/detectors/ci-images/parse-yaml-ci.ts`.
+//! Port of `src/detectors/ci-images/parse-yaml-ci.ts`.
 
-const SOURCE: &str = "src/detectors/ci-images/parse-yaml-ci.ts";
+use regex::Regex;
+use std::sync::LazyLock;
 
-/// ```typescript
-/// parseWith(contents: string, collect: (root: unknown, add: Add) => void): CiParseResult
-/// ```
-pub fn parse_with(
-    _contents_1: &str,
-    _collect_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "parseWith")
+use crate::port::detectors::ci_images::reference::{
+    CiParseResult, CiReference, MAXIMUM_INPUT_BYTES, classify_references,
+};
+use crate::port::detectors::github_actions_matrix::{Node, ScalarValue};
+use crate::port::detectors::kubernetes::index::yaml;
+
+fn add_node(node: &Node, runtime: Option<&str>, references: &mut Vec<CiReference>) {
+    let Some(scalar) = node.scalar() else { return };
+    if yaml::is_alias_scalar(node) {
+        return;
+    }
+    let value = match &scalar.value {
+        ScalarValue::Number(_) => scalar.source.clone(),
+        ScalarValue::String(text) => Some(text.clone()),
+        _ => None,
+    };
+    let Some(value) = value else { return };
+    let line = node.line;
+    if let Some(runtime) = runtime {
+        references.push(runtime_reference(runtime, &value, line));
+    } else {
+        references.push(CiReference {
+            value,
+            line,
+            image: None,
+        });
+    }
 }
 
-/// ```typescript
-/// callback_18_24(document)
-/// ```
-pub fn parse_with_callback_18_24(
-    _document_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_18_24")
+fn runtime_reference(runtime: &str, version: &str, line: usize) -> CiReference {
+    let floating = matches!(
+        version,
+        "node" | "stable" | "lts/*" | "latest" | "nightly" | "tip" | "master"
+    );
+    let tag = if floating {
+        "latest".to_owned()
+    } else {
+        let mut tag = version.strip_prefix("ruby-").unwrap_or(version);
+        while let Some(without) = tag.strip_suffix(".x") {
+            tag = without;
+        }
+        tag.to_owned()
+    };
+    CiReference {
+        value: format!("{runtime} {version}"),
+        line,
+        image: Some(format!("{runtime}:{tag}")),
+    }
 }
 
-/// ```typescript
-/// add(node, runtime)
-/// ```
-pub fn parse_with_add(
-    _node_1: &serde_json::Value,
-    _runtime_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "add")
+fn parse_with(
+    contents: &str,
+    mut collect: impl FnMut(&Node, &mut dyn FnMut(&Node, Option<&str>)),
+) -> CiParseResult {
+    if contents.len() > MAXIMUM_INPUT_BYTES {
+        return CiParseResult::empty();
+    }
+    let docs = yaml::parse_all(contents);
+    if docs.iter().any(Result::is_err) {
+        return CiParseResult::empty();
+    }
+    let mut references: Vec<CiReference> = Vec::new();
+    for doc in docs.into_iter().flatten() {
+        collect(&doc.contents, &mut |node, runtime| {
+            add_node(node, runtime, &mut references);
+        });
+    }
+    classify_references(&references)
 }
 
-/// ```typescript
-/// runtimeReference(runtime: string, version: string, line: number): CiReference
-/// ```
-pub fn runtime_reference(
-    _runtime_1: &str,
-    _version_2: &str,
-    _line_3: f64,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "runtimeReference")
+fn child<'a>(node: &'a Node, key: &str) -> Option<&'a Node> {
+    if node.is_map() {
+        yaml::map_get_node(node, key)
+    } else {
+        None
+    }
 }
 
-/// ```typescript
-/// child(node: unknown, key: string): unknown
-/// ```
-pub fn child(_node_1: &serde_json::Value, _key_2: &str) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "child")
+fn entries(node: Option<&Node>) -> Vec<&Node> {
+    let Some(node) = node else {
+        return Vec::new();
+    };
+    if let Some(items) = node.seq_items() {
+        return items.iter().collect();
+    }
+    if let Some(entries) = node.map_entries() {
+        return entries.iter().map(|entry| &entry.value).collect();
+    }
+    Vec::new()
 }
 
-/// ```typescript
-/// entries(node: unknown): unknown[]
-/// ```
-pub fn entries(_node_1: &serde_json::Value) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "entries")
+fn every_image<'a>(node: Option<&'a Node>, add: &mut dyn FnMut(&'a Node, Option<&str>)) {
+    let Some(node) = node else { return };
+    if let Some(items) = node.seq_items() {
+        for item in items {
+            every_image(Some(item), add);
+        }
+    }
+    let Some(entries) = node.map_entries() else {
+        return;
+    };
+    for entry in entries {
+        let Some(key) = entry.key.scalar() else {
+            continue;
+        };
+        if matches!(&key.value, ScalarValue::String(text) if text == "image") {
+            let value = if entry.value.is_map() {
+                child(&entry.value, "name")
+            } else {
+                Some(&entry.value)
+            };
+            if let Some(value) = value {
+                add(value, None);
+            }
+        } else {
+            every_image(Some(&entry.value), add);
+        }
+    }
 }
 
-/// ```typescript
-/// callback_49_39(item)
-/// ```
-pub fn entries_callback_49_39(_item_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_49_39")
+pub fn parse_bitbucket_pipelines(contents: &str) -> CiParseResult {
+    parse_with(contents, |root, add| {
+        let image = child(root, "image");
+        if let Some(image) = image {
+            let target = if image.is_map() {
+                child(image, "name")
+            } else {
+                Some(image)
+            };
+            if let Some(target) = target {
+                add(target, None);
+            }
+        }
+        every_image(child(root, "definitions"), &mut |node, runtime| {
+            add(node, runtime)
+        });
+        every_image(child(root, "pipelines"), &mut |node, runtime| {
+            add(node, runtime)
+        });
+    })
 }
 
-/// ```typescript
-/// everyImage(node: unknown, add: Add): void
-/// ```
-pub fn every_image(
-    _node_1: &serde_json::Value,
-    _add_2: &serde_json::Value,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "everyImage")
+/// Woodpecker and Drone share one shape: named or listed containers, each with an `image`.
+pub fn parse_container_steps(contents: &str) -> CiParseResult {
+    parse_with(contents, |root, add| {
+        for key in ["clone", "steps", "pipeline", "services"] {
+            for step in entries(child(root, key)) {
+                if let Some(image) = child(step, "image") {
+                    add(image, None);
+                }
+            }
+        }
+    })
 }
 
-/// ```typescript
-/// parseBitbucketPipelines(contents: string): CiParseResult
-/// ```
-pub fn parse_bitbucket_pipelines(_contents_1: &str) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "parseBitbucketPipelines")
+static DOCKER_PLUGIN: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?:^|/)docker(?:-buildkite-plugin)?(?:\.git)?(?:#|$)")
+        .expect("docker plugin regex")
+});
+
+fn is_docker_plugin(text: &str) -> bool {
+    DOCKER_PLUGIN.is_match(text)
 }
 
-/// ```typescript
-/// callback_63_30(root, add)
-/// ```
-pub fn parse_bitbucket_pipelines_callback_63_30(
-    _root_1: &serde_json::Value,
-    _add_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_63_30")
+fn docker_plugin(node: Option<&Node>, add: &mut dyn FnMut(&Node, Option<&str>)) {
+    let Some(node) = node else { return };
+    let Some(entries) = node.map_entries() else {
+        return;
+    };
+    for entry in entries {
+        let Some(key) = entry.key.scalar() else {
+            continue;
+        };
+        if is_docker_plugin(&key.value.as_js_string())
+            && let Some(image) = child(&entry.value, "image")
+        {
+            add(image, None);
+        }
+    }
 }
 
-/// ```typescript
-/// parseContainerSteps(contents: string): CiParseResult
-/// ```
-pub fn parse_container_steps(_contents_1: &str) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "parseContainerSteps")
+fn buildkite_steps(node: Option<&Node>, add: &mut dyn FnMut(&Node, Option<&str>)) {
+    for step in entries(node) {
+        if let Some(image) = child(step, "image") {
+            add(image, None);
+        }
+        let plugins = child(step, "plugins");
+        if let Some(items) = plugins.and_then(Node::seq_items) {
+            for plugin in items {
+                docker_plugin(Some(plugin), add);
+            }
+        } else {
+            docker_plugin(plugins, add);
+        }
+        buildkite_steps(child(step, "steps"), add);
+    }
 }
 
-/// ```typescript
-/// callback_73_30(root, add)
-/// ```
-pub fn parse_container_steps_callback_73_30(
-    _root_1: &serde_json::Value,
-    _add_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_73_30")
+pub fn parse_buildkite(contents: &str) -> CiParseResult {
+    parse_with(contents, |root, add| {
+        if let Some(image) = child(root, "image") {
+            add(image, None);
+        }
+        let steps = if root.seq_items().is_some() {
+            Some(root)
+        } else {
+            child(root, "steps")
+        };
+        buildkite_steps(steps, add);
+    })
 }
 
-/// ```typescript
-/// dockerPlugin(node: unknown, add: Add): void
-/// ```
-pub fn docker_plugin(
-    _node_1: &serde_json::Value,
-    _add_2: &serde_json::Value,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "dockerPlugin")
+pub fn parse_cloud_build(contents: &str) -> CiParseResult {
+    parse_with(contents, |root, add| {
+        for step in entries(child(root, "steps")) {
+            if let Some(name) = child(step, "name") {
+                add(name, None);
+            }
+        }
+    })
 }
 
-/// ```typescript
-/// buildkiteSteps(node: unknown, add: Add): void
-/// ```
-pub fn buildkite_steps(
-    _node_1: &serde_json::Value,
-    _add_2: &serde_json::Value,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "buildkiteSteps")
+const TRAVIS_RUNTIMES: [(&str, &str); 7] = [
+    ("node_js", "node"),
+    ("python", "python"),
+    ("rvm", "ruby"),
+    ("php", "php"),
+    ("go", "golang"),
+    ("jdk", "jdk"),
+    ("dist", "ubuntu"),
+];
+
+fn travis_versions(job: &Node, add: &mut dyn FnMut(&Node, Option<&str>)) {
+    for (key, runtime) in TRAVIS_RUNTIMES {
+        let node = child(job, key);
+        if let Some(items) = node.and_then(Node::seq_items) {
+            for item in items {
+                add(item, Some(runtime));
+            }
+        } else if let Some(item) = node {
+            add(item, Some(runtime));
+        }
+    }
 }
 
-/// ```typescript
-/// parseBuildkite(contents: string): CiParseResult
-/// ```
-pub fn parse_buildkite(_contents_1: &str) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "parseBuildkite")
-}
-
-/// ```typescript
-/// callback_100_30(root, add)
-/// ```
-pub fn parse_buildkite_callback_100_30(
-    _root_1: &serde_json::Value,
-    _add_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_100_30")
-}
-
-/// ```typescript
-/// parseCloudBuild(contents: string): CiParseResult
-/// ```
-pub fn parse_cloud_build(_contents_1: &str) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "parseCloudBuild")
-}
-
-/// ```typescript
-/// callback_107_30(root, add)
-/// ```
-pub fn parse_cloud_build_callback_107_30(
-    _root_1: &serde_json::Value,
-    _add_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_107_30")
-}
-
-/// ```typescript
-/// travisVersions(job: unknown, add: Add): void
-/// ```
-pub fn travis_versions(
-    _job_1: &serde_json::Value,
-    _add_2: &serde_json::Value,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "travisVersions")
-}
-
-/// ```typescript
-/// parseTravis(contents: string): CiParseResult
-/// ```
-pub fn parse_travis(_contents_1: &str) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "parseTravis")
-}
-
-/// ```typescript
-/// callback_130_30(root, add)
-/// ```
-pub fn parse_travis_callback_130_30(
-    _root_1: &serde_json::Value,
-    _add_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_130_30")
+pub fn parse_travis(contents: &str) -> CiParseResult {
+    parse_with(contents, |root, add| {
+        travis_versions(root, add);
+        for key in ["jobs", "matrix"] {
+            let include = child(root, key).and_then(|node| child(node, "include"));
+            for job in entries(include) {
+                travis_versions(job, add);
+            }
+        }
+    })
 }
