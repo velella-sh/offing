@@ -52,6 +52,8 @@ pub mod ruby;
 
 pub mod rust;
 
+pub mod support;
+
 pub mod symbols;
 
 pub mod tree_sitter;

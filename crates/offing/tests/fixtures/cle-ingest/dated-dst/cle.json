@@ -1,0 +1,15 @@
+{
+  "$schema": "https://tc54.org/schemas/cle/cle-1.0.0.schema.json",
+  "identifier": "pkg:npm/dst-widget",
+  "updatedAt": "2024-01-01T00:00:00Z",
+  "events": [
+    {
+      "id": 1,
+      "type": "endOfLife",
+      "effective": "2027-03-14T08:00:00Z",
+      "published": "2024-01-01T00:00:00Z",
+      "versions": [{ "range": "vers:npm/*" }],
+      "description": "DST CLE event."
+    }
+  ]
+}

@@ -1,0 +1,1994 @@
+{
+  "baseline": "52da4272b3bb7ca75d0ce2c981af70c2c40c07d2",
+  "contracts": [
+    {
+      "id": "nodejs.module.linklist.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "_linklist"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "_linklist"
+        }
+      ]
+    },
+    {
+      "id": "nodejs.module.stream-wrap.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "_stream_wrap"
+        },
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "node:_stream_wrap"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "_stream_wrap"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "node:_stream_wrap"
+        }
+      ]
+    },
+    {
+      "id": "nodejs.module.stream-internals.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "_stream_duplex"
+        },
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "node:_stream_duplex"
+        },
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "_stream_passthrough"
+        },
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "node:_stream_passthrough"
+        },
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "_stream_readable"
+        },
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "node:_stream_readable"
+        },
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "_stream_transform"
+        },
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "node:_stream_transform"
+        },
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "_stream_writable"
+        },
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "node:_stream_writable"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "_stream_duplex"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "node:_stream_duplex"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "_stream_passthrough"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "node:_stream_passthrough"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "_stream_readable"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "node:_stream_readable"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "_stream_transform"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "node:_stream_transform"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "_stream_writable"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "node:_stream_writable"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.request.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "request"
+        },
+        {
+          "kind": "call",
+          "language": "javascript",
+          "module": "request",
+          "targets": [
+            "default",
+            "get",
+            "post",
+            "put",
+            "delete",
+            "head",
+            "patch"
+          ]
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "request"
+        },
+        {
+          "kind": "call",
+          "language": "typescript",
+          "module": "request",
+          "targets": [
+            "default",
+            "get",
+            "post",
+            "put",
+            "delete",
+            "head",
+            "patch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "npm.package.node-sass.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "node-sass"
+        },
+        {
+          "kind": "call",
+          "language": "javascript",
+          "module": "node-sass",
+          "targets": [
+            "render",
+            "renderSync"
+          ]
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "node-sass"
+        },
+        {
+          "kind": "call",
+          "language": "typescript",
+          "module": "node-sass",
+          "targets": [
+            "render",
+            "renderSync"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "npm.package.left-pad.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "left-pad"
+        },
+        {
+          "kind": "call",
+          "language": "javascript",
+          "module": "left-pad",
+          "targets": [
+            "default"
+          ]
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "left-pad"
+        },
+        {
+          "kind": "call",
+          "language": "typescript",
+          "module": "left-pad",
+          "targets": [
+            "default"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "npm.package.hapi.joi.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "@hapi/joi"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "@hapi/joi"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.babel-preset-es2015.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "babel-preset-es2015"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "babel-preset-es2015"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.boom.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "boom"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "boom"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.cryptiles.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "cryptiles"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "cryptiles"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.gulp-util.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "gulp-util"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "gulp-util"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.har-validator.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "har-validator"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "har-validator"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.inflight.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "inflight"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "inflight"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.istanbul.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "istanbul"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "istanbul"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.jade.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "jade"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "jade"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.karma-phantomjs-launcher.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "karma-phantomjs-launcher"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "karma-phantomjs-launcher"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.natives.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "natives"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "natives"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.node-pre-gyp.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "node-pre-gyp"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "node-pre-gyp"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.node-sass.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "node-sass"
+        },
+        {
+          "kind": "call",
+          "language": "javascript",
+          "module": "node-sass",
+          "targets": [
+            "render",
+            "renderSync"
+          ]
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "node-sass"
+        },
+        {
+          "kind": "call",
+          "language": "typescript",
+          "module": "node-sass",
+          "targets": [
+            "render",
+            "renderSync"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "npm.package.nomnom.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "nomnom"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "nomnom"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.popper.js.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "popper.js"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "popper.js"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.protractor.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "protractor"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "protractor"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.querystring.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "querystring"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "querystring"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.request-promise.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "request-promise"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "request-promise"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.request-promise-native.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "request-promise-native"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "request-promise-native"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.rollup-plugin-babel.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "rollup-plugin-babel"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "rollup-plugin-babel"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.sntp.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "sntp"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "sntp"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.stable.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "stable"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "stable"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.abab.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "abab"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "abab"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.domexception.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "domexception"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "domexception"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.w3c-hr-time.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "w3c-hr-time"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "w3c-hr-time"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.sourcemap-codec.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "sourcemap-codec"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "sourcemap-codec"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.humanwhocodes-config-array.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "@humanwhocodes/config-array"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "@humanwhocodes/config-array"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.humanwhocodes-object-schema.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "@humanwhocodes/object-schema"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "@humanwhocodes/object-schema"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.q.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "q"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "q"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.lodash-get.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "lodash.get"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "lodash.get"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.lodash-isequal.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "lodash.isequal"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "lodash.isequal"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.npmlog.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "npmlog"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "npmlog"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.are-we-there-yet.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "are-we-there-yet"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "are-we-there-yet"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.gauge.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "gauge"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "gauge"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.osenv.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "osenv"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "osenv"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.read-package-json.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "read-package-json"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "read-package-json"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.npmcli-move-file.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "@npmcli/move-file"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "@npmcli/move-file"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.figgy-pudding.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "figgy-pudding"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "figgy-pudding"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.fstream.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "fstream"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "fstream"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.source-map-url.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "source-map-url"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "source-map-url"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.resolve-url.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "resolve-url"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "resolve-url"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.babel-eslint.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "babel-eslint"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "babel-eslint"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.tslint.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "tslint"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "tslint"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.uglify-es.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "uglify-es"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "uglify-es"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.crypto-js.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "crypto-js"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "crypto-js"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.eslint-plugin-nuxt.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "eslint-plugin-nuxt"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "eslint-plugin-nuxt"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.i18next-parser.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "i18next-parser"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "i18next-parser"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.koa-router.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "koa-router"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "koa-router"
+        },
+        {
+          "kind": "call",
+          "language": "javascript",
+          "module": "koa-router",
+          "targets": [
+            "default"
+          ]
+        },
+        {
+          "kind": "call",
+          "language": "typescript",
+          "module": "koa-router",
+          "targets": [
+            "default"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "npm.package.nuxt.types.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "@nuxt/types"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "@nuxt/types"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.nuxt.typescript-build.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "@nuxt/typescript-build"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "@nuxt/typescript-build"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.react-beautiful-dnd.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "react-beautiful-dnd"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "react-beautiful-dnd"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.rollup-plugin-terser.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "rollup-plugin-terser"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "rollup-plugin-terser"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.socket.io-redis.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "socket.io-redis"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "socket.io-redis"
+        },
+        {
+          "kind": "call",
+          "language": "javascript",
+          "module": "socket.io-redis",
+          "targets": [
+            "default"
+          ]
+        },
+        {
+          "kind": "call",
+          "language": "typescript",
+          "module": "socket.io-redis",
+          "targets": [
+            "default"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "npm.package.vue2-script-setup-transform.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "vue2-script-setup-transform"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "vue2-script-setup-transform"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.react-native.0.77-to-0.84.end-of-support",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "react-native"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "react-native"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.vue.eol-2",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "vue"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "vue"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.angular.core.v22.scheduled-end-of-life",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "@angular/core"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "@angular/core"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.angular.core.v21.scheduled-end-of-life",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "@angular/core"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "@angular/core"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.angular.core.v20.scheduled-end-of-life",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "@angular/core"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "@angular/core"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.angular.core.v19.end-of-support",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "@angular/core"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "@angular/core"
+        }
+      ]
+    },
+    {
+      "id": "npm.package.angular.core.v18-and-older.end-of-support",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "javascript",
+          "module": "@angular/core"
+        },
+        {
+          "kind": "import",
+          "language": "typescript",
+          "module": "@angular/core"
+        }
+      ]
+    },
+    {
+      "id": "python.package.nose.maintenance-only",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "nose"
+        },
+        {
+          "kind": "call",
+          "language": "python",
+          "module": "nose",
+          "targets": [
+            "run",
+            "main"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python.package.django-nose.maintenance-only",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "django_nose"
+        },
+        {
+          "kind": "call",
+          "language": "python",
+          "module": "django_nose",
+          "targets": [
+            "NoseTestSuiteRunner"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python.package.pycrypto.obsolete",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "Crypto"
+        }
+      ]
+    },
+    {
+      "id": "python.package.sklearn.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "sklearn"
+        }
+      ]
+    },
+    {
+      "id": "python.package.pep8.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "pep8"
+        }
+      ]
+    },
+    {
+      "id": "python.package.pyinj.archived",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "pyinj"
+        }
+      ]
+    },
+    {
+      "id": "python.package.ipaddr.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "ipaddr"
+        }
+      ]
+    },
+    {
+      "id": "python.package.django-celery.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "djcelery"
+        }
+      ]
+    },
+    {
+      "id": "python.package.datacommons.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "datacommons"
+        }
+      ]
+    },
+    {
+      "id": "python.package.vsdeband.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "vsdeband"
+        }
+      ]
+    },
+    {
+      "id": "python.package.multimodal-timesfm.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "multimodal_timesfm"
+        }
+      ]
+    },
+    {
+      "id": "python.package.saroku.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "saroku"
+        }
+      ]
+    },
+    {
+      "id": "python.package.superlinked-server.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "superlinked_server"
+        }
+      ]
+    },
+    {
+      "id": "python.package.imagej.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "imagej"
+        }
+      ]
+    },
+    {
+      "id": "python.package.api-shield.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "shield"
+        }
+      ]
+    },
+    {
+      "id": "python.package.asyncio-requests.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "asyncio_requests"
+        }
+      ]
+    },
+    {
+      "id": "python.package.opennms-api-wrapper.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "opennms_api_wrapper"
+        }
+      ]
+    },
+    {
+      "id": "python.package.ghops.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "ghops"
+        }
+      ]
+    },
+    {
+      "id": "python.package.mondobrain.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "mondobrain"
+        }
+      ]
+    },
+    {
+      "id": "python.package.vsscale.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "vsscale"
+        }
+      ]
+    },
+    {
+      "id": "python.package.batchnotebook.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "batchnotebook"
+        }
+      ]
+    },
+    {
+      "id": "python.package.superlinked.deprecated",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "superlinked"
+        }
+      ]
+    },
+    {
+      "id": "python.package.cmip-ref.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "cmip_ref"
+        }
+      ]
+    },
+    {
+      "id": "python.package.agentops-toolkit.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "agentops"
+        }
+      ]
+    },
+    {
+      "id": "python.package.aiohttp-valera-validator.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "aiohttp_valera_validator"
+        }
+      ]
+    },
+    {
+      "id": "python.package.django-1.3.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "django"
+        }
+      ]
+    },
+    {
+      "id": "python.package.django-1.4.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "django"
+        }
+      ]
+    },
+    {
+      "id": "python.package.django-1.5.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "django"
+        }
+      ]
+    },
+    {
+      "id": "python.package.django-1.6.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "django"
+        }
+      ]
+    },
+    {
+      "id": "python.package.django-1.7.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "django"
+        }
+      ]
+    },
+    {
+      "id": "python.package.django-1.8.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "django"
+        }
+      ]
+    },
+    {
+      "id": "python.package.django-1.9.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "django"
+        }
+      ]
+    },
+    {
+      "id": "python.package.django-1.10.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "django"
+        }
+      ]
+    },
+    {
+      "id": "python.package.django-1.11.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "django"
+        }
+      ]
+    },
+    {
+      "id": "python.package.django-2.0.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "django"
+        }
+      ]
+    },
+    {
+      "id": "python.package.django-2.1.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "django"
+        }
+      ]
+    },
+    {
+      "id": "python.package.django-2.2.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "django"
+        }
+      ]
+    },
+    {
+      "id": "python.package.django-3.0.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "django"
+        }
+      ]
+    },
+    {
+      "id": "python.package.django-3.1.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "django"
+        }
+      ]
+    },
+    {
+      "id": "python.package.django-3.2.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "django"
+        }
+      ]
+    },
+    {
+      "id": "python.package.django-4.0.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "django"
+        }
+      ]
+    },
+    {
+      "id": "python.package.django-4.1.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "django"
+        }
+      ]
+    },
+    {
+      "id": "python.package.django-4.2.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "django"
+        }
+      ]
+    },
+    {
+      "id": "python.package.django-5.0.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "django"
+        }
+      ]
+    },
+    {
+      "id": "python.package.django-5.1.eol",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "django"
+        }
+      ]
+    },
+    {
+      "id": "python.module.distutils.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "distutils"
+        }
+      ]
+    },
+    {
+      "id": "python.module.asynchat.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "asynchat"
+        }
+      ]
+    },
+    {
+      "id": "python.module.asyncore.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "asyncore"
+        }
+      ]
+    },
+    {
+      "id": "python.module.smtpd.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "smtpd"
+        }
+      ]
+    },
+    {
+      "id": "python.module.imp.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "imp"
+        }
+      ]
+    },
+    {
+      "id": "python.module.aifc.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "aifc"
+        }
+      ]
+    },
+    {
+      "id": "python.module.audioop.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "audioop"
+        }
+      ]
+    },
+    {
+      "id": "python.module.cgi.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "cgi"
+        }
+      ]
+    },
+    {
+      "id": "python.module.cgitb.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "cgitb"
+        }
+      ]
+    },
+    {
+      "id": "python.module.chunk.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "chunk"
+        }
+      ]
+    },
+    {
+      "id": "python.module.crypt.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "crypt"
+        }
+      ]
+    },
+    {
+      "id": "python.module.imghdr.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "imghdr"
+        }
+      ]
+    },
+    {
+      "id": "python.module.mailcap.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "mailcap"
+        }
+      ]
+    },
+    {
+      "id": "python.module.msilib.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "msilib"
+        }
+      ]
+    },
+    {
+      "id": "python.module.nis.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "nis"
+        }
+      ]
+    },
+    {
+      "id": "python.module.nntplib.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "nntplib"
+        }
+      ]
+    },
+    {
+      "id": "python.module.ossaudiodev.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "ossaudiodev"
+        }
+      ]
+    },
+    {
+      "id": "python.module.pipes.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "pipes"
+        }
+      ]
+    },
+    {
+      "id": "python.module.sndhdr.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "sndhdr"
+        }
+      ]
+    },
+    {
+      "id": "python.module.spwd.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "spwd"
+        }
+      ]
+    },
+    {
+      "id": "python.module.sunau.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "sunau"
+        }
+      ]
+    },
+    {
+      "id": "python.module.telnetlib.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "telnetlib"
+        }
+      ]
+    },
+    {
+      "id": "python.module.uu.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "uu"
+        }
+      ]
+    },
+    {
+      "id": "python.module.xdrlib.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "xdrlib"
+        }
+      ]
+    },
+    {
+      "id": "python.module.lib2to3.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "lib2to3"
+        }
+      ]
+    },
+    {
+      "id": "python.module.binhex.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "binhex"
+        }
+      ]
+    },
+    {
+      "id": "python.module.tkinter.tix.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "tkinter.tix"
+        }
+      ]
+    },
+    {
+      "id": "python.module.typing.io-re.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "typing.io"
+        },
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "typing.re"
+        }
+      ]
+    },
+    {
+      "id": "python.module.sre.removed",
+      "matchers": [
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "sre_compile"
+        },
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "sre_constants"
+        },
+        {
+          "kind": "import",
+          "language": "python",
+          "module": "sre_parse"
+        }
+      ]
+    }
+  ]
+}

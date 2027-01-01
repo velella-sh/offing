@@ -1,0 +1,534 @@
+{
+  "schema": 1,
+  "baseline": "52da4272b3bb7ca75d0ce2c981af70c2c40c07d2",
+  "cases": [
+    {
+      "id": "engine-scan-order-findings-unclassified",
+      "input": {
+        "op": "engine.scanRepository",
+        "files": {
+          "package.json": "{}\n",
+          "go.mod": "module example\n",
+          "README.md": "readme\n"
+        },
+        "scannedAt": "2026-01-02T03:04:05.000Z",
+        "noCache": true,
+        "dataVersion": "fixture",
+        "detectors": [
+          {
+            "id": "zeta",
+            "version": "1.0",
+            "inputs": {
+              "fileNames": [
+                "package.json"
+              ]
+            },
+            "mode": "analyze",
+            "findings": [
+              {
+                "id": "zeta:two",
+                "ruleId": "zeta.rule",
+                "title": "Second",
+                "summary": "Second finding",
+                "severity": "low",
+                "location": {
+                  "path": "package.json",
+                  "line": 2
+                },
+                "sources": [
+                  {
+                    "title": "Source",
+                    "url": "https://example.com/zeta-two"
+                  }
+                ]
+              },
+              {
+                "id": "zeta:one",
+                "ruleId": "zeta.rule",
+                "title": "First",
+                "summary": "First finding",
+                "severity": "high",
+                "location": {
+                  "path": "package.json",
+                  "line": 1
+                },
+                "sources": [
+                  {
+                    "title": "Source",
+                    "url": "https://example.com/zeta-one"
+                  }
+                ]
+              }
+            ],
+            "unclassified": [
+              {
+                "component": "owner/tool",
+                "reference": "bbb",
+                "reason": "unknown-sha",
+                "location": {
+                  "path": ".github/workflows/ci.yml",
+                  "line": 4
+                }
+              },
+              {
+                "component": "owner/tool",
+                "reference": "aaa",
+                "reason": "unknown-sha",
+                "location": {
+                  "path": ".github/workflows/ci.yml",
+                  "line": 2
+                }
+              }
+            ]
+          },
+          {
+            "id": "alpha",
+            "version": "2.0",
+            "inputs": {
+              "fileNames": [
+                "go.mod"
+              ]
+            },
+            "mode": "scan",
+            "findings": [
+              {
+                "id": "alpha:one",
+                "ruleId": "alpha.rule",
+                "title": "Alpha",
+                "summary": "Alpha finding",
+                "severity": "low",
+                "location": {
+                  "path": "go.mod",
+                  "line": 1
+                },
+                "sources": [
+                  {
+                    "title": "Source",
+                    "url": "https://example.com/alpha"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "schemaVersion": "offing.scan.v1",
+          "root": "<root>",
+          "scannedAt": "2026-01-02T03:04:05.000Z",
+          "findings": [
+            {
+              "id": "alpha:one",
+              "ruleId": "alpha.rule",
+              "title": "Alpha",
+              "summary": "Alpha finding",
+              "severity": "low",
+              "location": {
+                "path": "go.mod",
+                "line": 1
+              },
+              "sources": [
+                {
+                  "title": "Source",
+                  "url": "https://example.com/alpha"
+                }
+              ],
+              "detector": "alpha",
+              "confidence": "exact"
+            },
+            {
+              "id": "zeta:one",
+              "ruleId": "zeta.rule",
+              "title": "First",
+              "summary": "First finding",
+              "severity": "high",
+              "location": {
+                "path": "package.json",
+                "line": 1
+              },
+              "sources": [
+                {
+                  "title": "Source",
+                  "url": "https://example.com/zeta-one"
+                }
+              ],
+              "detector": "zeta",
+              "confidence": "exact"
+            },
+            {
+              "id": "zeta:two",
+              "ruleId": "zeta.rule",
+              "title": "Second",
+              "summary": "Second finding",
+              "severity": "low",
+              "location": {
+                "path": "package.json",
+                "line": 2
+              },
+              "sources": [
+                {
+                  "title": "Source",
+                  "url": "https://example.com/zeta-two"
+                }
+              ],
+              "detector": "zeta",
+              "confidence": "exact"
+            }
+          ],
+          "unclassified": {
+            "count": 2,
+            "references": [
+              {
+                "component": "owner/tool",
+                "reference": "aaa",
+                "reason": "unknown-sha",
+                "location": {
+                  "path": ".github/workflows/ci.yml",
+                  "line": 2
+                },
+                "detector": "zeta"
+              },
+              {
+                "component": "owner/tool",
+                "reference": "bbb",
+                "reason": "unknown-sha",
+                "location": {
+                  "path": ".github/workflows/ci.yml",
+                  "line": 4
+                },
+                "detector": "zeta"
+              }
+            ]
+          },
+          "diagnostics": [],
+          "coverage": {
+            "ecosystems": [
+              "alpha",
+              "zeta"
+            ],
+            "filesRead": [
+              "go.mod",
+              "package.json",
+              "README.md"
+            ],
+            "unsupportedFiles": [
+              ".github/workflows/ci.yml"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "engine-scan-coverage-empty",
+      "input": {
+        "op": "engine.scanRepository",
+        "files": {
+          "package.json": "{}\n",
+          "go.mod": "module example\n",
+          "notes.txt": "notes\n"
+        },
+        "scannedAt": "2026-01-02T03:04:05.000Z",
+        "noCache": true,
+        "dataVersion": "fixture",
+        "detectors": [
+          {
+            "id": "npm",
+            "inputs": {
+              "fileNames": [
+                "package.json"
+              ]
+            },
+            "mode": "analyze",
+            "findings": [],
+            "unclassified": []
+          },
+          {
+            "id": "go",
+            "inputs": {
+              "fileNames": [
+                "go.mod"
+              ]
+            },
+            "mode": "analyze",
+            "findings": [],
+            "unclassified": [
+              {
+                "component": "app",
+                "reference": "x",
+                "reason": "missing rule",
+                "location": {
+                  "path": "mystery.txt",
+                  "line": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "ignored",
+            "inputs": {
+              "fileNames": [
+                "missing.json"
+              ]
+            },
+            "mode": "scan",
+            "findings": []
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "schemaVersion": "offing.scan.v1",
+          "root": "<root>",
+          "scannedAt": "2026-01-02T03:04:05.000Z",
+          "findings": [],
+          "unclassified": {
+            "count": 1,
+            "references": [
+              {
+                "component": "app",
+                "reference": "x",
+                "reason": "missing rule",
+                "location": {
+                  "path": "mystery.txt",
+                  "line": 1
+                },
+                "detector": "go"
+              }
+            ]
+          },
+          "diagnostics": [],
+          "coverage": {
+            "ecosystems": [
+              "go",
+              "npm"
+            ],
+            "filesRead": [
+              "go.mod",
+              "package.json"
+            ],
+            "unsupportedFiles": [
+              "mystery.txt"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "engine-scan-projects-order-and-dedup",
+      "input": {
+        "op": "engine.scanProjects",
+        "projects": [
+          {
+            "name": "zeta",
+            "files": {
+              "package.json": "{\"name\":\"zeta\"}\n"
+            }
+          },
+          {
+            "name": "alpha",
+            "files": {
+              "package.json": "{\"name\":\"alpha\"}\n"
+            }
+          }
+        ],
+        "order": [
+          "zeta",
+          "alpha",
+          "zeta"
+        ],
+        "scannedAt": "2026-01-02T03:04:05.000Z",
+        "noCache": true,
+        "dataVersion": "fixture",
+        "detectors": [
+          {
+            "id": "fixture",
+            "inputs": {
+              "fileNames": [
+                "package.json"
+              ]
+            },
+            "mode": "scan",
+            "findings": [
+              {
+                "id": "fixture:one",
+                "ruleId": "fixture.rule",
+                "title": "Fixture",
+                "summary": "Fixture finding",
+                "severity": "low",
+                "location": {
+                  "path": "package.json",
+                  "line": 1
+                },
+                "sources": [
+                  {
+                    "title": "Source",
+                    "url": "https://example.com/fixture"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "schemaVersion": "offing.multi-scan.v1",
+          "projects": [
+            {
+              "path": "<root>/alpha",
+              "findings": 1,
+              "result": {
+                "schemaVersion": "offing.scan.v1",
+                "root": "<root>/alpha",
+                "scannedAt": "2026-01-02T03:04:05.000Z",
+                "findings": [
+                  {
+                    "id": "fixture:one",
+                    "ruleId": "fixture.rule",
+                    "title": "Fixture",
+                    "summary": "Fixture finding",
+                    "severity": "low",
+                    "location": {
+                      "path": "package.json",
+                      "line": 1
+                    },
+                    "sources": [
+                      {
+                        "title": "Source",
+                        "url": "https://example.com/fixture"
+                      }
+                    ],
+                    "detector": "fixture",
+                    "confidence": "exact"
+                  }
+                ],
+                "unclassified": {
+                  "count": 0,
+                  "references": []
+                },
+                "diagnostics": [],
+                "coverage": {
+                  "ecosystems": [
+                    "fixture"
+                  ],
+                  "filesRead": [
+                    "package.json"
+                  ],
+                  "unsupportedFiles": []
+                }
+              }
+            },
+            {
+              "path": "<root>/zeta",
+              "findings": 1,
+              "result": {
+                "schemaVersion": "offing.scan.v1",
+                "root": "<root>/zeta",
+                "scannedAt": "2026-01-02T03:04:05.000Z",
+                "findings": [
+                  {
+                    "id": "fixture:one",
+                    "ruleId": "fixture.rule",
+                    "title": "Fixture",
+                    "summary": "Fixture finding",
+                    "severity": "low",
+                    "location": {
+                      "path": "package.json",
+                      "line": 1
+                    },
+                    "sources": [
+                      {
+                        "title": "Source",
+                        "url": "https://example.com/fixture"
+                      }
+                    ],
+                    "detector": "fixture",
+                    "confidence": "exact"
+                  }
+                ],
+                "unclassified": {
+                  "count": 0,
+                  "references": []
+                },
+                "diagnostics": [],
+                "coverage": {
+                  "ecosystems": [
+                    "fixture"
+                  ],
+                  "filesRead": [
+                    "package.json"
+                  ],
+                  "unsupportedFiles": []
+                }
+              }
+            }
+          ],
+          "total": {
+            "projects": 2,
+            "findings": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "engine-error-incompatible-detector-scan",
+      "input": {
+        "op": "engine.scanRepository",
+        "files": {},
+        "scannedAt": "2026-01-02T03:04:05.000Z",
+        "noCache": true,
+        "dataVersion": "fixture",
+        "detectors": [
+          {
+            "id": "bad",
+            "apiVersion": "0",
+            "mode": "scan",
+            "findings": []
+          }
+        ]
+      },
+      "expected": {
+        "kind": "error",
+        "name": "DetectorCompatibilityError",
+        "message": "Unsupported detector API: 0; expected offing.detector.v1."
+      }
+    },
+    {
+      "id": "engine-error-incompatible-detector-projects",
+      "input": {
+        "op": "engine.scanProjects",
+        "projects": [
+          {
+            "name": "alpha",
+            "files": {
+              "package.json": "{}\n"
+            }
+          }
+        ],
+        "order": [
+          "alpha"
+        ],
+        "scannedAt": "2026-01-02T03:04:05.000Z",
+        "noCache": true,
+        "dataVersion": "fixture",
+        "detectors": [
+          {
+            "id": "bad",
+            "apiVersion": "0",
+            "mode": "scan",
+            "findings": []
+          }
+        ]
+      },
+      "expected": {
+        "kind": "error",
+        "name": "DetectorCompatibilityError",
+        "message": "Unsupported detector API: 0; expected offing.detector.v1."
+      }
+    }
+  ]
+}
