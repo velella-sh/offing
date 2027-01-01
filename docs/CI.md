@@ -107,9 +107,9 @@ for the Mizzen site, and build the site instead.
 
 **Rust-only pull requests.** When every changed file is under `crates/` or `rust/`, or is `Cargo.toml`,
 `Cargo.lock`, or `rust-toolchain.toml`, only the `changes` checks and the Rust jobs run: format, clippy,
-tests, and a compile check for macOS on Linux, and the tests on Windows. Any other path runs the full code
-lane, and the Rust jobs are skipped when no Rust path changed. Nothing counts as Rust while the repository
-has no `Cargo.toml`.
+and tests on Linux, and tests on Windows. Native macOS clippy and tests run in `macos.yml` nightly and for
+a release, not on pull requests. Any other path runs the full code lane, and the Rust jobs are skipped
+when no Rust path changed. Nothing counts as Rust while the repository has no `Cargo.toml`.
 
 **When site files change** (`docs/` site sources, theme config, and Lighthouse config).
 

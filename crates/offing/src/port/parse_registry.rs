@@ -1,10 +1,11 @@
-//! Scaffold for `src/parse-registry.ts`.
+//! Port of `src/parse-registry.ts`.
 
-const SOURCE: &str = "src/parse-registry.ts";
+use crate::port::required::{CoreResult, JsError};
+use velella_ebb::packed::compact_registry::decode_registry;
 
-/// ```typescript
-/// parseRegistry(text: string): unknown
-/// ```
-pub fn parse_registry(_text_1: &str) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "parseRegistry")
+/// Ebb packs npm registries, while editable registries and fixtures use plain JSON.
+pub fn parse_registry(text: &str) -> CoreResult<serde_json::Value> {
+    let value: serde_json::Value =
+        serde_json::from_str(text).map_err(|error| JsError::syntax_error(error.to_string()))?;
+    decode_registry(&value).map_err(|error| JsError::error(error.message))
 }

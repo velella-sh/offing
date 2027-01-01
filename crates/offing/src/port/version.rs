@@ -1,1 +1,3 @@
-//! Scaffold for `src/version.ts`.
+//! Port of `src/version.ts`.
+
+pub const VERSION: &str = "0.1.9";

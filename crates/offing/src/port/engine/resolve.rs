@@ -1,136 +1,167 @@
-//! Scaffold for `src/engine/resolve.ts`.
+//! Port of `src/engine/resolve.ts`.
 
-const SOURCE: &str = "src/engine/resolve.ts";
+use crate::port::collation::locale_compare;
+use serde_json::Value;
 
-/// ```typescript
-/// scanSelectorMatches(value: string, detector: string, ruleId: string): boolean
-/// ```
-pub fn scan_selector_matches(
-    _value_1: &str,
-    _detector_2: &str,
-    _rule_id_3: &str,
-) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "scanSelectorMatches")
+use crate::port::forecast_version::public_finding;
+use crate::port::required::{CoreResult, js_number};
+use crate::types::{
+    Finding, ScanResult, ScanSelection, UnclassifiedReference, UnclassifiedSummary,
+};
+
+/// Whether `value` (an ecosystem id or a rule-id prefix like `npm.package.request`) matches a rule:
+/// it is the ecosystem itself, the full rule id, or a dotted prefix of it.
+pub fn scan_selector_matches(value: &str, detector: &str, rule_id: &str) -> CoreResult<bool> {
+    Ok(value == detector || rule_id == value || rule_id.starts_with(&format!("{value}.")))
 }
 
-/// ```typescript
-/// applyScanSelection(result: ScanResult, selection: ScanSelection): ScanResult
-/// ```
+/// Keeps only the findings and unclassified references the `--only`/`--exclude` selectors allow.
 pub fn apply_scan_selection(
-    _result_1: &crate::types::ScanResult,
-    _selection_2: &crate::types::ScanSelection,
-) -> crate::StubResult<crate::types::ScanResult> {
-    crate::stub(SOURCE, "applyScanSelection")
+    result: &ScanResult,
+    selection: &ScanSelection,
+) -> CoreResult<ScanResult> {
+    let only = selection.only.clone().unwrap_or_default();
+    let exclude = selection.exclude.clone().unwrap_or_default();
+    let included = |rule_id: &str, detector: &str| -> CoreResult<bool> {
+        let allowed = only.is_empty()
+            || only
+                .iter()
+                .any(|value| scan_selector_matches(value, detector, rule_id).unwrap_or(false));
+        let blocked = !exclude.is_empty()
+            && exclude
+                .iter()
+                .any(|value| scan_selector_matches(value, detector, rule_id).unwrap_or(false));
+        Ok(allowed && !blocked)
+    };
+    let mut findings = Vec::new();
+    for finding in &result.findings {
+        if included(&finding.rule_id, &finding.detector)? {
+            findings.push(finding.clone());
+        }
+    }
+    let mut references: Vec<UnclassifiedReference> = Vec::new();
+    if let Some(unclassified) = &result.unclassified {
+        for reference in &unclassified.references {
+            let rule_id = format!("{}.{}", reference.detector, reference.component);
+            if included(&rule_id, &reference.detector)? {
+                references.push(reference.clone());
+            }
+        }
+    }
+    let mut output = result.clone();
+    output.findings = findings;
+    if result.unclassified.is_some() {
+        output.unclassified = Some(UnclassifiedSummary {
+            count: references.len() as f64,
+            references,
+        });
+    }
+    if !only.is_empty() || !exclude.is_empty() {
+        output.selection = Some(selection.clone());
+    }
+    Ok(output)
 }
 
-/// ```typescript
-/// included(ruleId: string, detector: string): boolean
-/// ```
-pub fn apply_scan_selection_included(
-    _rule_id_1: &str,
-    _detector_2: &str,
-) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "included")
+fn reference_key_text(reference: &UnclassifiedReference) -> String {
+    let line = reference
+        .location
+        .line
+        .map(js_number)
+        .unwrap_or_else(|| "0".to_owned());
+    [
+        reference.detector.clone(),
+        reference.component.clone(),
+        reference.location.path.clone(),
+        line,
+        reference.reference.clone(),
+    ]
+    .join(":")
 }
 
-/// ```typescript
-/// callback_20_37(value)
-/// ```
-pub fn apply_scan_selection_included_callback_20_37(
-    _value_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_20_37")
+/// A stable sort key for an unclassified reference.
+pub fn reference_key(reference: &UnclassifiedReference) -> CoreResult<String> {
+    Ok(reference_key_text(reference))
 }
 
-/// ```typescript
-/// callback_21_44(value)
-/// ```
-pub fn apply_scan_selection_included_callback_21_44(
-    _value_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_21_44")
-}
-
-/// ```typescript
-/// callback_22_43(finding)
-/// ```
-pub fn apply_scan_selection_callback_22_43(
-    _finding_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_22_43")
-}
-
-/// ```typescript
-/// callback_23_69(reference)
-/// ```
-pub fn apply_scan_selection_callback_23_69(
-    _reference_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_23_69")
-}
-
-/// ```typescript
-/// referenceKey(reference: UnclassifiedReference): string
-/// ```
-pub fn reference_key(
-    _reference_1: &crate::types::UnclassifiedReference,
-) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "referenceKey")
-}
-
-/// ```typescript
-/// sortReferences(references: readonly UnclassifiedReference[]): UnclassifiedReference[]
-/// ```
+/// Sorts unclassified references by detector, component, path, line, and reference.
 pub fn sort_references(
-    _references_1: &[crate::types::UnclassifiedReference],
-) -> crate::StubResult<Vec<crate::types::UnclassifiedReference>> {
-    crate::stub(SOURCE, "sortReferences")
+    references: &[UnclassifiedReference],
+) -> CoreResult<Vec<UnclassifiedReference>> {
+    let mut sorted: Vec<(String, UnclassifiedReference)> = references
+        .iter()
+        .map(|reference| (reference_key_text(reference), reference.clone()))
+        .collect();
+    sorted.sort_by(|left, right| locale_compare(&left.0, &right.0));
+    Ok(sorted.into_iter().map(|(_, reference)| reference).collect())
 }
 
-/// ```typescript
-/// callback_47_31(left, right)
-/// ```
-pub fn sort_references_callback_47_31(
-    _left_1: &serde_json::Value,
-    _right_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_47_31")
+fn advisory_values(value: &Value) -> Option<Vec<String>> {
+    let items = value.as_array()?;
+    Some(
+        items
+            .iter()
+            .map(|item| item.as_str().unwrap_or_default().to_owned())
+            .collect(),
+    )
 }
 
-/// ```typescript
-/// withAdvisories(findings: readonly Finding[], advisories: ReadonlyMap<string, readonly string[]>): Finding[]
-/// ```
-pub fn with_advisories(
-    _findings_1: &[crate::types::Finding],
-    _advisories_2: &serde_json::Value,
-) -> crate::StubResult<Vec<crate::types::Finding>> {
-    crate::stub(SOURCE, "withAdvisories")
+fn advisories_for(advisories: &Value, rule_id: &str) -> Option<Vec<String>> {
+    match advisories {
+        Value::Object(map) => map.get(rule_id).and_then(advisory_values),
+        Value::Array(entries) => entries.iter().find_map(|entry| {
+            let pair = entry.as_array()?;
+            if pair.len() < 2 || pair[0].as_str() != Some(rule_id) {
+                return None;
+            }
+            advisory_values(&pair[1])
+        }),
+        _ => None,
+    }
 }
 
-/// ```typescript
-/// callback_55_23(finding)
-/// ```
-pub fn with_advisories_callback_55_23(
-    _finding_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_55_23")
+/// Adds the advisory ids declared for each finding's rule, when the rule has any.
+pub fn with_advisories(findings: &[Finding], advisories: &Value) -> CoreResult<Vec<Finding>> {
+    let mut output = Vec::with_capacity(findings.len());
+    for finding in findings {
+        let ids = advisories_for(advisories, &finding.rule_id).filter(|ids| !ids.is_empty());
+        match ids {
+            Some(ids) => {
+                let mut updated = finding.clone();
+                updated.advisory_ids = Some(ids);
+                output.push(updated);
+            }
+            None => output.push(finding.clone()),
+        }
+    }
+    Ok(output)
 }
 
-/// ```typescript
-/// sortFindings(findings: readonly Finding[]): Finding[]
-/// ```
-pub fn sort_findings(
-    _findings_1: &[crate::types::Finding],
-) -> crate::StubResult<Vec<crate::types::Finding>> {
-    crate::stub(SOURCE, "sortFindings")
+/// Sorts findings by their stable id so output is deterministic.
+pub fn sort_findings(findings: &[Finding]) -> CoreResult<Vec<Finding>> {
+    let mut output = Vec::with_capacity(findings.len());
+    for finding in findings {
+        output.push(public_finding(finding)?);
+    }
+    output.sort_by(|left, right| locale_compare(&left.id, &right.id));
+    Ok(output)
 }
 
-/// ```typescript
-/// callback_63_43(left, right)
-/// ```
-pub fn sort_findings_callback_63_43(
-    _left_1: &serde_json::Value,
-    _right_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_63_43")
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn selectors_and_advisories_match_the_baseline() {
+        assert!(scan_selector_matches("npm.package", "npm", "npm.package.x").unwrap());
+        assert!(!scan_selector_matches("np", "npm", "npm.package.x").unwrap());
+        let mut finding: Finding = serde_json::from_value(json!({
+            "id": "a", "ruleId": "npm.x", "detector": "npm", "title": "T", "summary": "S",
+            "severity": "low", "confidence": "exact", "location": {"path": "a"}, "sources": []
+        }))
+        .unwrap();
+        finding.advisory_ids = None;
+        let result = with_advisories(&[finding], &json!([["npm.x", ["GHSA-1"]]])).unwrap();
+        assert_eq!(result[0].advisory_ids, Some(vec!["GHSA-1".to_owned()]));
+    }
 }

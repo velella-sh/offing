@@ -1,0 +1,5383 @@
+{
+  "schema": 1,
+  "baseline": "52da4272b3bb7ca75d0ce2c981af70c2c40c07d2",
+  "cases": [
+    {
+      "id": "version-value",
+      "input": {
+        "op": "version"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "0.1.9"
+      }
+    },
+    {
+      "id": "jsonc-comments-and-commas",
+      "input": {
+        "op": "jsonc.strip",
+        "text": "{\n  // note\n  \"a\": 1, /* c */\n  \"b\": [1, 2,],\n}"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "{\n  \n  \"a\": 1, \n  \"b\": [1, 2 ] \n}"
+      }
+    },
+    {
+      "id": "jsonc-string-hash",
+      "input": {
+        "op": "jsonc.strip",
+        "text": "\"// not a comment\""
+      },
+      "expected": {
+        "kind": "value",
+        "value": "\"// not a comment\""
+      }
+    },
+    {
+      "id": "jsonc-crlf",
+      "input": {
+        "op": "jsonc.strip",
+        "text": "{\r\n// x\r\n\"a\":1,\r\n}"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "{\r\n\r\n\"a\":1 \r\n}"
+      }
+    },
+    {
+      "id": "paths-posix",
+      "input": {
+        "op": "paths.toPosix",
+        "path": ".github\\workflows\\ci.yml",
+        "separator": "\\"
+      },
+      "expected": {
+        "kind": "value",
+        "value": ".github/workflows/ci.yml"
+      }
+    },
+    {
+      "id": "paths-posix-slash",
+      "input": {
+        "op": "paths.toPosix",
+        "path": ".github/workflows/ci.yml",
+        "separator": "/"
+      },
+      "expected": {
+        "kind": "value",
+        "value": ".github/workflows/ci.yml"
+      }
+    },
+    {
+      "id": "paths-child",
+      "input": {
+        "op": "paths.child",
+        "prefix": ".github",
+        "name": "workflows"
+      },
+      "expected": {
+        "kind": "value",
+        "value": ".github/workflows"
+      }
+    },
+    {
+      "id": "paths-relative",
+      "input": {
+        "op": "paths.relative",
+        "root": "some/repo",
+        "target": "some/repo/.github/workflows/ci.yml"
+      },
+      "expected": {
+        "kind": "value",
+        "value": ".github/workflows/ci.yml"
+      }
+    },
+    {
+      "id": "image-docker-short",
+      "input": {
+        "op": "image.parse",
+        "value": "node:24"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "registry": "docker.io",
+          "repository": "library/node",
+          "tag": "24"
+        }
+      }
+    },
+    {
+      "id": "image-docker-hub",
+      "input": {
+        "op": "image.parse",
+        "value": "index.docker.io/library/node:22@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "registry": "docker.io",
+          "repository": "library/node",
+          "tag": "22",
+          "digest": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        }
+      }
+    },
+    {
+      "id": "image-localhost",
+      "input": {
+        "op": "image.parse",
+        "value": "localhost:5000/acme/app:1.0"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "registry": "localhost:5000",
+          "repository": "acme/app",
+          "tag": "1.0"
+        }
+      }
+    },
+    {
+      "id": "image-registry-upper",
+      "input": {
+        "op": "image.parse",
+        "value": "Registry.Example/ns/app:tag"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "registry": "registry.example",
+          "repository": "ns/app",
+          "tag": "tag"
+        }
+      }
+    },
+    {
+      "id": "image-interpolated",
+      "input": {
+        "op": "image.parse",
+        "value": "node:${TAG}"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "image-bad-digest",
+      "input": {
+        "op": "image.parse",
+        "value": "node@sha256:xyz"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "image-bad-tag",
+      "input": {
+        "op": "image.parse",
+        "value": "node:-bad"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "vcpkg-valid",
+      "input": {
+        "op": "vcpkg.parse",
+        "text": "{\n  \"builtin-baseline\": \"abc123\",\n  \"dependencies\": [\n    \"fmt\",\n    { \"name\": \"zlib\", \"version>=\": \"1.2.13\" },\n    { \"name\": \"openssl\" }\n  ]\n}"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "vcpkg-baseline",
+            "value": "abc123",
+            "line": 2
+          },
+          {
+            "kind": "vcpkg-dependency",
+            "name": "fmt",
+            "line": 4
+          },
+          {
+            "kind": "vcpkg-dependency",
+            "name": "zlib",
+            "value": "1.2.13",
+            "line": 5
+          },
+          {
+            "kind": "vcpkg-dependency",
+            "name": "openssl",
+            "line": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "vcpkg-trailing-comma",
+      "input": {
+        "op": "vcpkg.parse",
+        "text": "{\"dependencies\":[\"fmt\",]}"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "jdk-parse",
+      "input": {
+        "op": "jdk",
+        "mode": "parse",
+        "text": "1.8"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "major": 8
+        }
+      }
+    },
+    {
+      "id": "jdk-parse-vendor",
+      "input": {
+        "op": "jdk",
+        "mode": "parse",
+        "text": "temurin-18.0.2-tem"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "major": 18
+        }
+      }
+    },
+    {
+      "id": "jdk-parse-too-new",
+      "input": {
+        "op": "jdk",
+        "mode": "parse",
+        "text": "1.4"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "jdk-dynamic",
+      "input": {
+        "op": "jdk",
+        "mode": "dynamic",
+        "text": " ${JAVA_VERSION} "
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "jdk-rule",
+      "input": {
+        "op": "jdk",
+        "mode": "rule",
+        "major": 22
+      },
+      "expected": {
+        "kind": "value",
+        "value": "22.0.0"
+      }
+    },
+    {
+      "id": "jdk-declaration-dynamic",
+      "input": {
+        "op": "jdk",
+        "mode": "declaration",
+        "role": "pin",
+        "text": "lts",
+        "line": 4
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "kind": "dynamic",
+          "role": "pin",
+          "value": "lts",
+          "line": 4
+        }
+      }
+    },
+    {
+      "id": "go-mod-mixed",
+      "input": {
+        "op": "goMod.parse",
+        "text": "module example.com/demo\n\ngo 1.22.1\ntoolchain go1.23.0\nrequire (\n  golang.org/x/text v0.14.0\n  golang.org/x/net v0.25.0 // indirect\n)\nrequire github.com/a/b v1.2.3 // comment\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "go",
+            "value": "1.22.1",
+            "line": 3
+          },
+          {
+            "kind": "toolchain",
+            "value": "go1.23.0",
+            "line": 4
+          },
+          {
+            "kind": "require",
+            "module": "golang.org/x/text",
+            "value": "v0.14.0",
+            "line": 6
+          },
+          {
+            "kind": "require",
+            "module": "github.com/a/b",
+            "value": "v1.2.3",
+            "line": 9
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-mod-malformed-block",
+      "input": {
+        "op": "goMod.parse",
+        "text": "module example.com/demo\ngo 1.22\nrequire (\n  golang.org/x/text v0.14.0\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "go-work-mixed",
+      "input": {
+        "op": "goWork.parse",
+        "text": "go 1.22\ntoolchain go1.23.0\nuse (\n  ./a\n)\nreplace example.com/x => ../x\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "go",
+            "value": "1.22",
+            "line": 1
+          },
+          {
+            "kind": "toolchain",
+            "value": "go1.23.0",
+            "line": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-work-malformed",
+      "input": {
+        "op": "goWork.parse",
+        "text": "go 1.22\nuse (\n  use (\n)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "go-work-uses",
+      "input": {
+        "op": "goWork.uses",
+        "text": "use ./a // comment\nuse (\n  \"./b\"\n  ./c\n)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "./b",
+          "./c",
+          "./a"
+        ]
+      }
+    },
+    {
+      "id": "api-version-core",
+      "input": {
+        "op": "apiVersion",
+        "mode": "split",
+        "value": "v1"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "group": "",
+          "version": "v1"
+        }
+      }
+    },
+    {
+      "id": "api-version-group",
+      "input": {
+        "op": "apiVersion",
+        "mode": "split",
+        "value": "networking.k8s.io/v1"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "group": "networking.k8s.io",
+          "version": "v1"
+        }
+      }
+    },
+    {
+      "id": "api-version-bad",
+      "input": {
+        "op": "apiVersion",
+        "mode": "split",
+        "value": "Networking/v1"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "api-kind",
+      "input": {
+        "op": "apiVersion",
+        "mode": "kind",
+        "value": "Deployment"
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "api-rule-version",
+      "input": {
+        "op": "apiVersion",
+        "mode": "rule",
+        "value": "v1beta1"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "1.0.0-beta.1"
+      }
+    },
+    {
+      "id": "api-rule-version-alpha",
+      "input": {
+        "op": "apiVersion",
+        "mode": "rule",
+        "value": "v2alpha3"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "2.0.0-alpha.3"
+      }
+    },
+    {
+      "id": "toml-strip",
+      "input": {
+        "op": "tomlLines",
+        "mode": "strip",
+        "text": "key = \"a # b\" # comment"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "key = \"a # b\" "
+      }
+    },
+    {
+      "id": "toml-string",
+      "input": {
+        "op": "tomlLines",
+        "mode": "string",
+        "value": "'hello\\nworld'"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "hello\\nworld"
+      }
+    },
+    {
+      "id": "toml-lines",
+      "input": {
+        "op": "tomlLines",
+        "mode": "lines",
+        "text": "title = \"x\"\n\n[tools]\nnode = \"20\" # c\narr = [\n  \"a\",\n]\n[[bin]]\nname = \"x\"\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "line": 1,
+            "table": "",
+            "arrayTable": false,
+            "key": "title",
+            "value": "\"x\""
+          },
+          {
+            "line": 3,
+            "table": "tools",
+            "arrayTable": false,
+            "header": "tools"
+          },
+          {
+            "line": 4,
+            "table": "tools",
+            "arrayTable": false,
+            "key": "node",
+            "value": "\"20\""
+          },
+          {
+            "line": 5,
+            "table": "tools",
+            "arrayTable": false,
+            "key": "arr"
+          },
+          {
+            "line": 8,
+            "table": "bin",
+            "arrayTable": true,
+            "header": "bin"
+          },
+          {
+            "line": 9,
+            "table": "bin",
+            "arrayTable": false,
+            "key": "name",
+            "value": "\"x\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "toml-lines-unclosed",
+      "input": {
+        "op": "tomlLines",
+        "mode": "lines",
+        "text": "[tools\nnode = \"20\"\n"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "terraform-file",
+      "input": {
+        "op": "terraform",
+        "mode": "file",
+        "text": "﻿# pin\n1.9.8\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "value": "1.9.8",
+            "line": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "terraform-file-two",
+      "input": {
+        "op": "terraform",
+        "mode": "file",
+        "text": "1.9.8\n1.10.0\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "terraform-tool-versions",
+      "input": {
+        "op": "terraform",
+        "mode": "tools",
+        "text": "terraform 1.9.8 1.10.0\nterraformer 1.2.3\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "value": "1.9.8",
+            "line": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "tool-versions-crlf",
+      "input": {
+        "op": "toolVersions.parse",
+        "text": "# comment\r\n\r\n  ruby 3.2.2  3.3.0 # fallback\r\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "tool": "ruby",
+            "versions": [
+              "3.2.2",
+              "3.3.0"
+            ],
+            "tail": "3.2.2  3.3.0 # fallback",
+            "line": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "tool-versions-spaced-comments",
+      "input": {
+        "op": "toolVersions.parse",
+        "text": "node 20 # inline\npython#notcomment\n",
+        "options": {
+          "spacedComments": true
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "tool": "node",
+            "versions": [
+              "20"
+            ],
+            "tail": "20 # inline",
+            "line": 1
+          },
+          {
+            "tool": "python#notcomment",
+            "versions": [],
+            "tail": "",
+            "line": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "npm-manifest-declared",
+      "input": {
+        "op": "npmManifest",
+        "mode": "declared",
+        "manifest": {
+          "dependencies": {
+            "a": "^1",
+            "b": "2"
+          },
+          "devDependencies": {
+            "b": "^3"
+          },
+          "peerDependencies": {
+            "c": "1"
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "a": {
+            "range": "^1",
+            "section": "dependencies"
+          },
+          "b": {
+            "range": "^3",
+            "section": "devDependencies"
+          }
+        }
+      }
+    },
+    {
+      "id": "npm-manifest-line",
+      "input": {
+        "op": "npmManifest",
+        "mode": "line",
+        "text": "{\n  \"overrides\": {\"b\": \"1\"},\n  \"dependencies\": {\n    \"a\": \"^1\",\n    \"b\": \"2\"\n  },\n  \"devDependencies\": {\"b\": \"3\"}\n}",
+        "section": "dependencies",
+        "name": "b"
+      },
+      "expected": {
+        "kind": "value",
+        "value": 5
+      }
+    },
+    {
+      "id": "npm-manifest-parse-error",
+      "input": {
+        "op": "npmManifest",
+        "mode": "parse",
+        "text": "[]"
+      },
+      "expected": {
+        "kind": "error",
+        "name": "SyntaxError",
+        "message": "package.json must contain a JSON object"
+      }
+    },
+    {
+      "id": "json-lines-strict",
+      "input": {
+        "op": "jsonLines.read",
+        "text": "﻿{\n  // comments are rejected\n  \"a\": 1\n}",
+        "comments": false
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "json-lines-comments",
+      "input": {
+        "op": "jsonLines.read",
+        "text": "﻿{\n  /* c */\n  \"a\": 1, \"b\": true, \"c\": null, \"d\": -1.5e2\n}",
+        "comments": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "kind": "object",
+          "line": 1,
+          "members": [
+            {
+              "key": "a",
+              "keyLine": 3,
+              "value": {
+                "kind": "other",
+                "line": 3,
+                "raw": "1"
+              }
+            },
+            {
+              "key": "b",
+              "keyLine": 3,
+              "value": {
+                "kind": "boolean",
+                "line": 3,
+                "value": true
+              }
+            },
+            {
+              "key": "c",
+              "keyLine": 3,
+              "value": {
+                "kind": "other",
+                "line": 3,
+                "raw": "null"
+              }
+            },
+            {
+              "key": "d",
+              "keyLine": 3,
+              "value": {
+                "kind": "other",
+                "line": 3,
+                "raw": "-1.5e2"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "json-lines-member",
+      "input": {
+        "op": "jsonLines.read",
+        "text": "{\"a\":1,\"a\":2}",
+        "comments": false,
+        "key": "a"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "key": "a",
+          "keyLine": 1,
+          "value": {
+            "kind": "other",
+            "line": 1,
+            "raw": "2"
+          }
+        }
+      }
+    },
+    {
+      "id": "sdk-rule-valid",
+      "input": {
+        "op": "sdk",
+        "mode": "rule",
+        "value": {
+          "id": "x",
+          "ecosystem": "npm",
+          "title": "T",
+          "summary": "S",
+          "severity": "high",
+          "sources": [
+            {
+              "title": "Source",
+              "url": "https://example.com"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "sdk-rule-missing-sources",
+      "input": {
+        "op": "sdk",
+        "mode": "rule",
+        "value": {
+          "id": "x",
+          "ecosystem": "npm",
+          "title": "T",
+          "summary": "S",
+          "severity": "high",
+          "sources": []
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": false
+      }
+    },
+    {
+      "id": "sdk-assert-missing",
+      "input": {
+        "op": "sdk",
+        "mode": "assert",
+        "value": {}
+      },
+      "expected": {
+        "kind": "error",
+        "name": "DetectorCompatibilityError",
+        "message": "Unsupported detector API: missing; expected offing.detector.v1."
+      }
+    },
+    {
+      "id": "sdk-assert-bad-id",
+      "input": {
+        "op": "sdk",
+        "mode": "assert",
+        "value": {
+          "apiVersion": "offing.detector.v1",
+          "id": "Bad",
+          "scan": {}
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "DetectorCompatibilityError",
+        "message": "Detector id must contain lowercase letters, numbers, and single hyphens."
+      }
+    },
+    {
+      "id": "cache-darwin",
+      "input": {
+        "op": "cachePaths",
+        "mode": "cache",
+        "env": {},
+        "platform": "darwin",
+        "home": "/Users/me"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "/Users/me/Library/Caches/offing"
+      }
+    },
+    {
+      "id": "cache-linux-xdg",
+      "input": {
+        "op": "cachePaths",
+        "mode": "cache",
+        "env": {
+          "XDG_CACHE_HOME": "/xdg"
+        },
+        "platform": "linux",
+        "home": "/home/me"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "/xdg/offing"
+      }
+    },
+    {
+      "id": "cache-win-local",
+      "input": {
+        "op": "cachePaths",
+        "mode": "cache",
+        "env": {
+          "LOCALAPPDATA": "C:\\Users\\me\\AppData\\Local"
+        },
+        "platform": "win32",
+        "home": "C:\\Users\\me"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "C:/Users/me/AppData/Local/offing/Cache"
+      }
+    },
+    {
+      "id": "cache-scan-dir",
+      "input": {
+        "op": "cachePaths",
+        "mode": "scan",
+        "env": {
+          "OFFING_CACHE_DIR": "/c",
+          "OFFING_DATA_DIR": "/d"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": "/c"
+      }
+    },
+    {
+      "id": "cache-manifest-file",
+      "input": {
+        "op": "cachePaths",
+        "mode": "scanFile",
+        "directory": "/cache",
+        "root": "/repo"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "/cache/scans/816fc349d3faebf805d1bed70fce7e14754cad5251c77dda31c414ee961a0bdd.json"
+      }
+    },
+    {
+      "id": "data-text-stale",
+      "input": {
+        "op": "dataText",
+        "mode": "stale",
+        "info": {
+          "ageDays": 31
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": "The lifecycle data is 31 days old (stale after 30). Findings may be missing recent changes; run \"offing data update\"."
+      }
+    },
+    {
+      "id": "data-text-status-bundled",
+      "input": {
+        "op": "dataText",
+        "mode": "status",
+        "status": {
+          "source": "bundled",
+          "version": "0.3.4",
+          "createdAt": null,
+          "reviewedThrough": "2026-10-16",
+          "ageDays": 1,
+          "ageBasis": "reviewedThrough",
+          "stale": false,
+          "staleAfterDays": 30,
+          "cacheDirectory": "/cache",
+          "warnings": []
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": "Offing lifecycle data\nSource: bundled (shipped with this Offing release)\nVersion: 0.3.4 (Ebb) — https://github.com/velella-sh/ebb\nBuilt: not recorded for bundled data\nEvidence reviewed through: 2026-10-16\nAge: 1 day since the evidence was last reviewed\nSignature: not applicable (bundled data ships inside the installed package)\nCache directory: /cache"
+      }
+    },
+    {
+      "id": "data-text-status-cache",
+      "input": {
+        "op": "dataText",
+        "mode": "status",
+        "status": {
+          "source": "cache",
+          "version": "2026.10.01",
+          "createdAt": "2026-10-01T06:00:00Z",
+          "contentDigest": "sha256:abc",
+          "reviewedThrough": "2026-10-16",
+          "ageDays": 15,
+          "ageBasis": "createdAt",
+          "stale": true,
+          "staleAfterDays": 30,
+          "signer": {
+            "identity": "id",
+            "issuer": "iss"
+          },
+          "cacheDirectory": "/cache",
+          "warnings": [
+            "warn"
+          ]
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": "Offing lifecycle data\nSource: cache\nVersion: 2026.10.01 (Ebb) — https://github.com/velella-sh/ebb\nBuilt: 2026-10-01T06:00:00Z\nEvidence reviewed through: 2026-10-16\nAge: 15 days since the bundle was built — older than 30 days, so it is stale\nContent digest: sha256:abc\nSigned by: id\nIssuer: iss\nCache directory: /cache\n\nWarning: warn\n\nUpdate with: offing data update"
+      }
+    },
+    {
+      "id": "data-text-update",
+      "input": {
+        "op": "dataText",
+        "mode": "update",
+        "result": {
+          "status": "updated",
+          "from": {
+            "version": "0.3.3",
+            "source": "bundled"
+          },
+          "to": {
+            "version": "2026.10.01",
+            "source": "cache"
+          },
+          "rules": {
+            "npm": {
+              "before": 10,
+              "after": 12
+            },
+            "go": {
+              "before": 5,
+              "after": 5
+            },
+            "ruby": {
+              "before": null,
+              "after": 3
+            }
+          },
+          "cacheDirectory": "/cache"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": "Updated lifecycle data: 0.3.3 (bundled) → 2026.10.01 (cache).\nRules: npm: 10 → 12 rules; ruby: 3 rules (new).\nStored in: /cache"
+      }
+    },
+    {
+      "id": "baseline-issues",
+      "input": {
+        "op": "baseline",
+        "mode": "issues",
+        "entry": {
+          "owner": " ",
+          "reason": "why",
+          "created": "2026-10-01",
+          "expires": "2026-09-01"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "owner must be a non-empty string of at most 500 characters",
+          "expires must not be before created"
+        ]
+      }
+    },
+    {
+      "id": "baseline-days",
+      "input": {
+        "op": "baseline",
+        "mode": "days",
+        "from": "2026-10-01",
+        "to": "2026-10-31"
+      },
+      "expected": {
+        "kind": "value",
+        "value": 30
+      }
+    },
+    {
+      "id": "baseline-append",
+      "input": {
+        "op": "baseline",
+        "mode": "append",
+        "history": [
+          {
+            "at": "2026-01-01T00:00:00Z",
+            "count": 2
+          }
+        ],
+        "entry": {
+          "at": "2026-02-01T00:00:00Z",
+          "count": 1
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "at": "2026-01-01T00:00:00Z",
+            "count": 2
+          },
+          {
+            "at": "2026-02-01T00:00:00Z",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "baseline-trend-fell",
+      "input": {
+        "op": "baseline",
+        "mode": "trend",
+        "history": [
+          {
+            "at": "2026-01-01",
+            "count": 5
+          },
+          {
+            "at": "2026-02-01",
+            "count": 3
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": "Debt fell by 2 (5 to 3) since 2026-01-01: better."
+      }
+    },
+    {
+      "id": "baseline-trend-none",
+      "input": {
+        "op": "baseline",
+        "mode": "trend",
+        "history": [
+          {
+            "at": "2026-01-01",
+            "count": 5
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": "No earlier baseline to compare with."
+      }
+    },
+    {
+      "id": "baseline-fingerprint",
+      "input": {
+        "op": "baseline",
+        "mode": "fingerprint",
+        "finding": {
+          "ruleId": "npm.x",
+          "summary": "S",
+          "location": {
+            "path": "package.json"
+          },
+          "usages": [
+            {
+              "kind": "call",
+              "language": "typescript",
+              "location": {
+                "path": "a.js"
+              },
+              "symbol": "foo",
+              "excerpt": "x"
+            },
+            {
+              "kind": "import",
+              "language": "typescript",
+              "location": {
+                "path": "b.js"
+              },
+              "symbol": "bar",
+              "excerpt": "y"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": "2f8a842b78b150983850036a22ca245f26bbdb5d48edc5880c7ccf1171fdc248"
+      }
+    },
+    {
+      "id": "baseline-merge",
+      "input": {
+        "op": "baseline",
+        "mode": "merge",
+        "baselines": [
+          {
+            "createdAt": "2026-02-01",
+            "findings": [
+              {
+                "fingerprint": "a"
+              }
+            ]
+          },
+          {
+            "createdAt": "2026-01-01",
+            "findings": [
+              {
+                "fingerprint": "b"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "schemaVersion": "offing.baseline.v1",
+          "createdAt": "2026-01-01",
+          "findings": [
+            {
+              "fingerprint": "a"
+            },
+            {
+              "fingerprint": "b"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "baseline-expired-fail",
+      "input": {
+        "op": "baseline",
+        "mode": "expiredFail",
+        "policy": "fail",
+        "expired": [
+          {
+            "ruleId": "x"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "baseline-expiring",
+      "input": {
+        "op": "baseline",
+        "mode": "expiring",
+        "matched": [
+          {
+            "ruleId": "b",
+            "path": "z",
+            "expires": "2026-10-05"
+          },
+          {
+            "ruleId": "a",
+            "path": "y",
+            "expires": "2026-10-05"
+          },
+          {
+            "ruleId": "c",
+            "path": "x",
+            "expires": "2026-11-01"
+          }
+        ],
+        "today": "2026-10-01",
+        "warnWithinDays": 14
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "ruleId": "a",
+            "path": "y",
+            "expires": "2026-10-05",
+            "daysLeft": 4
+          },
+          {
+            "ruleId": "b",
+            "path": "z",
+            "expires": "2026-10-05",
+            "daysLeft": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "plan-touch-npm",
+      "input": {
+        "op": "planTouch",
+        "finding": {
+          "location": {
+            "path": "packages/a/package.json"
+          },
+          "usages": [
+            {
+              "kind": "call",
+              "language": "javascript",
+              "location": {
+                "path": "packages/a/src/x.js"
+              },
+              "symbol": "x",
+              "excerpt": "x"
+            }
+          ]
+        },
+        "context": {
+          "files": [
+            "packages/a/package.json",
+            "packages/a/src/x.js",
+            "pnpm-lock.yaml"
+          ]
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "packages/a/package.json",
+          "packages/a/src/x.js",
+          "pnpm-lock.yaml"
+        ]
+      }
+    },
+    {
+      "id": "plan-touch-lock",
+      "input": {
+        "op": "planTouch",
+        "finding": {
+          "location": {
+            "path": "Cargo.lock"
+          }
+        },
+        "context": {
+          "files": [
+            "Cargo.toml",
+            "Cargo.lock"
+          ]
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "Cargo.lock",
+          "Cargo.toml"
+        ]
+      }
+    },
+    {
+      "id": "rule-resources-doc",
+      "input": {
+        "op": "ruleResources",
+        "mode": "doc",
+        "rule": {
+          "id": "npm.x",
+          "ecosystem": "npm",
+          "purl": "pkg:npm/x",
+          "vers": "vers:npm/<1",
+          "event": "end-of-active-support",
+          "severity": "high",
+          "title": "T",
+          "summary": "S",
+          "sources": [],
+          "provenance": {
+            "observedAt": "2026-01-01",
+            "reviewedAt": "2026-02-01",
+            "reviewer": "r",
+            "method": "manual"
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "schemaVersion": "ebb.rule.v1",
+          "id": "npm.x",
+          "ecosystem": "npm",
+          "purl": "pkg:npm/x",
+          "affectedVersions": "vers:npm/<1",
+          "event": "end-of-support",
+          "severity": "high",
+          "title": "T",
+          "summary": "S",
+          "sources": [],
+          "provenance": {
+            "observedAt": "2026-01-01",
+            "reviewedAt": "2026-02-01",
+            "reviewer": "r"
+          }
+        }
+      }
+    },
+    {
+      "id": "rule-uri",
+      "input": {
+        "op": "ruleResources",
+        "mode": "uri",
+        "id": "npm.x"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "offing://rules/npm.x"
+      }
+    },
+    {
+      "id": "forecast-timeline-buckets",
+      "input": {
+        "op": "forecastTimeline",
+        "mode": "buckets",
+        "forecast": {
+          "today": "2026-10-16",
+          "until": "2027-10-16",
+          "months": 12,
+          "total": 2,
+          "groups": [
+            {
+              "month": "2027-01",
+              "events": [
+                {
+                  "date": "2027-01-05",
+                  "ruleId": "npm.b",
+                  "ecosystem": "npm",
+                  "title": "B",
+                  "severity": "high",
+                  "source": "https://x",
+                  "findings": [
+                    {
+                      "id": "1",
+                      "path": "package.json",
+                      "line": 1
+                    }
+                  ]
+                },
+                {
+                  "date": "2027-01-05",
+                  "ruleId": "npm.a",
+                  "ecosystem": "npm",
+                  "title": "A",
+                  "severity": "low",
+                  "source": "https://x",
+                  "findings": []
+                }
+              ]
+            }
+          ]
+        },
+        "predictions": [
+          {
+            "date": "2027-01-10",
+            "purl": "pkg:npm/x",
+            "interval": {
+              "earliest": "2027-01-01",
+              "latest": "2027-02-01"
+            },
+            "confidence": "medium"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "from": 0,
+            "to": 3,
+            "until": "2027-01-16",
+            "label": "0-3 months",
+            "total": 2,
+            "affecting": 1,
+            "events": [
+              {
+                "date": "2027-01-05",
+                "ruleId": "npm.b",
+                "ecosystem": "npm",
+                "title": "B",
+                "severity": "high",
+                "source": "https://x",
+                "findings": [
+                  {
+                    "id": "1",
+                    "path": "package.json",
+                    "line": 1
+                  }
+                ]
+              }
+            ],
+            "predictions": [
+              {
+                "date": "2027-01-10",
+                "purl": "pkg:npm/x",
+                "interval": {
+                  "earliest": "2027-01-01",
+                  "latest": "2027-02-01"
+                },
+                "confidence": "medium"
+              }
+            ]
+          },
+          {
+            "from": 3,
+            "to": 6,
+            "until": "2027-04-16",
+            "label": "3-6 months",
+            "total": 0,
+            "affecting": 0,
+            "events": []
+          },
+          {
+            "from": 6,
+            "to": 12,
+            "until": "2027-10-16",
+            "label": "6-12 months",
+            "total": 0,
+            "affecting": 0,
+            "events": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "forecast-timeline-render",
+      "input": {
+        "op": "forecastTimeline",
+        "mode": "render",
+        "forecast": {
+          "today": "2026-10-16",
+          "until": "2027-01-16",
+          "months": 3,
+          "total": 2,
+          "groups": [
+            {
+              "month": "2026-11",
+              "events": [
+                {
+                  "date": "2026-11-05",
+                  "ruleId": "npm.b",
+                  "ecosystem": "npm",
+                  "title": "B",
+                  "severity": "high",
+                  "source": "https://x",
+                  "findings": [
+                    {
+                      "id": "1",
+                      "path": "package.json",
+                      "line": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "predictions": [
+            {
+              "date": "2026-12-10",
+              "purl": "pkg:npm/x",
+              "interval": {
+                "earliest": "2026-12-01",
+                "latest": "2027-01-01"
+              },
+              "confidence": "medium"
+            }
+          ]
+        },
+        "options": {
+          "width": 40
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": "Forecast from 2026-10-16 to 2027-01-16 (3 months)\n\n2026-10  |\n2026-11  |########  1 event  ! 1 finding\n2026-12  |\n         2026-12-10  pkg:npm/x [predicted, medium confidence, 2026-12-01 to 2027-01-01]\n2027-01  |"
+      }
+    },
+    {
+      "id": "forecast-weather",
+      "input": {
+        "op": "forecastCore",
+        "mode": "weather",
+        "events": [
+          {
+            "severity": "low"
+          }
+        ],
+        "hasNoData": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": "cloudy"
+      }
+    },
+    {
+      "id": "forecast-single-line",
+      "input": {
+        "op": "forecastCore",
+        "mode": "singleLine",
+        "text": "a\nb c\u0000d"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "a\\u000ab\\u2028c\\u0000d"
+      }
+    },
+    {
+      "id": "forecast-location",
+      "input": {
+        "op": "forecastCore",
+        "mode": "location",
+        "location": {
+          "path": "a\nb",
+          "line": 3
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": "a\\u000ab:3"
+      }
+    },
+    {
+      "id": "forecast-ebb-request",
+      "input": {
+        "op": "forecastCore",
+        "mode": "render",
+        "forecast": {
+          "today": "2026-10-01",
+          "until": "2026-11-01",
+          "months": 1,
+          "total": 0,
+          "buckets": [],
+          "groups": [],
+          "affecting": 0,
+          "noData": [
+            {
+              "component": "pkg:npm/foo",
+              "reference": "1.2.3",
+              "reason": "no data",
+              "location": {
+                "path": "package.json",
+                "line": 2
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": "Weather: cloudy\nForecast from 2026-10-01 to 2026-11-01 (1 month)\n\nNo data\n  pkg:npm/foo (1.2.3) at package.json:2: no data\n    Request a rule in Ebb: https://github.com/velella-sh/ebb/issues/new?template=new-product.yml&title=data%3A+add+foo&purl=pkg%3Anpm%2Ffoo"
+      }
+    },
+    {
+      "id": "mermaid-escape",
+      "input": {
+        "op": "mermaid",
+        "mode": "escape",
+        "value": " a:b#c;d  e "
+      },
+      "expected": {
+        "kind": "value",
+        "value": "a#58;b#35;c#59;d e"
+      }
+    },
+    {
+      "id": "mermaid-label",
+      "input": {
+        "op": "mermaid",
+        "mode": "label",
+        "value": "a<b>c&d"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "a#60;b#62;c#38;d"
+      }
+    },
+    {
+      "id": "mermaid-scan",
+      "input": {
+        "op": "mermaid",
+        "mode": "scan",
+        "asOf": "2026-10-01",
+        "result": {
+          "findings": [
+            {
+              "ruleId": "npm.package.a",
+              "detector": "npm",
+              "title": "A: title",
+              "deadline": "2026-10-15"
+            },
+            {
+              "ruleId": "npm.package.a",
+              "detector": "npm",
+              "title": "duplicate",
+              "deadline": "2026-10-20"
+            },
+            {
+              "ruleId": "python.x",
+              "detector": "python",
+              "title": "Py",
+              "deadline": "2026-12-01"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": "```mermaid\ngantt\n    title Offing support windows\n    dateFormat YYYY-MM-DD\n    axisFormat %Y-%m\n    todayMarker off\n\n    section npm\n    A#58; title :crit, bar0, 2026-10-01, 2026-10-15\n\n    section python\n    Py :bar1, 2026-10-01, 2026-12-01\n\n    section today\n    today 2026-10-01 : milestone, marker, 2026-10-01, 0d\n```"
+      }
+    },
+    {
+      "id": "mermaid-forecast",
+      "input": {
+        "op": "mermaid",
+        "mode": "forecast",
+        "forecast": {
+          "today": "2026-10-01",
+          "groups": [
+            {
+              "month": "2026-10",
+              "events": [
+                {
+                  "date": "2026-10-01",
+                  "title": "Now",
+                  "ecosystem": "npm"
+                },
+                {
+                  "date": "2026-10-10",
+                  "title": "Soon",
+                  "ecosystem": "npm"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": "```mermaid\ngantt\n    title Offing support windows\n    dateFormat YYYY-MM-DD\n    axisFormat %Y-%m\n    todayMarker off\n\n    section npm\n    Now :crit, milestone, bar0, 2026-10-01, 0d\n    Soon :crit, bar1, 2026-10-01, 2026-10-10\n\n    section today\n    today 2026-10-01 : milestone, marker, 2026-10-01, 0d\n```"
+      }
+    },
+    {
+      "id": "sarif-render",
+      "input": {
+        "op": "sarif.render",
+        "result": {
+          "data": {
+            "source": "bundled",
+            "version": "0.3.4",
+            "reviewedThrough": "2026-10-16",
+            "ageDays": 0,
+            "stale": false
+          },
+          "findings": [
+            {
+              "id": "npm.x:package.json:1",
+              "ruleId": "npm.x",
+              "detector": "npm",
+              "title": "X",
+              "summary": "X summary",
+              "severity": "high",
+              "confidence": "exact",
+              "location": {
+                "path": "package.json",
+                "line": 1
+              },
+              "replacement": "Y",
+              "deadline": "2026-12-01",
+              "sources": [
+                {
+                  "title": "Source",
+                  "url": "https://example.com"
+                }
+              ]
+            }
+          ]
+        },
+        "options": {
+          "sarifCategory": "test",
+          "predictions": []
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": "{\n  \"$schema\": \"https://json.schemastore.org/sarif-2.1.0.json\",\n  \"version\": \"2.1.0\",\n  \"runs\": [\n    {\n      \"tool\": {\n        \"driver\": {\n          \"name\": \"Offing\",\n          \"version\": \"0.1.9\",\n          \"informationUri\": \"https://github.com/velella-sh/offing\",\n          \"rules\": [\n            {\n              \"id\": \"npm.x\",\n              \"name\": \"npm.x\",\n              \"shortDescription\": {\n                \"text\": \"X\"\n              },\n              \"help\": {\n                \"text\": \"X\\n\\nReplacement: Y\\n\\nDeadline: 2026-12-01\\n\\nSources:\\n- Source: https://example.com\",\n                \"markdown\": \"**X**\\n\\n**Replacement:** Y\\n\\n**Deadline:** 2026-12-01\\n\\n**Sources**\\n\\n- [Source](https://example.com)\"\n              },\n              \"helpUri\": \"https://example.com\",\n              \"defaultConfiguration\": {\n                \"level\": \"error\"\n              },\n              \"properties\": {\n                \"tags\": [\n                  \"lifecycle\",\n                  \"npm\"\n                ],\n                \"security-severity\": \"7.0\",\n                \"offingLifecycle\": {\n                  \"severity\": \"high\",\n                  \"endOfLifeDate\": \"2026-12-01\",\n                  \"source\": \"https://example.com\",\n                  \"replacement\": \"Y\"\n                }\n              }\n            }\n          ]\n        }\n      },\n      \"automationDetails\": {\n        \"id\": \"test/\"\n      },\n      \"properties\": {\n        \"offingSarifProfile\": \"offing.sarif.v1\",\n        \"offingData\": {\n          \"source\": \"bundled\",\n          \"version\": \"0.3.4\",\n          \"reviewedThrough\": \"2026-10-16\"\n        }\n      },\n      \"results\": [\n        {\n          \"ruleId\": \"npm.x\",\n          \"ruleIndex\": 0,\n          \"level\": \"error\",\n          \"message\": {\n            \"text\": \"X summary\"\n          },\n          \"locations\": [\n            {\n              \"physicalLocation\": {\n                \"artifactLocation\": {\n                  \"uri\": \"package.json\",\n                  \"uriBaseId\": \"%SRCROOT%\"\n                },\n                \"region\": {\n                  \"startLine\": 1\n                }\n              }\n            }\n          ],\n          \"partialFingerprints\": {\n            \"offingFindingId/v1\": \"npm.x:package.json:1\"\n          },\n          \"properties\": {\n            \"confidence\": \"exact\",\n            \"security-severity\": \"7.0\",\n            \"offingLifecycle\": {\n              \"severity\": \"high\",\n              \"endOfLifeDate\": \"2026-12-01\",\n              \"source\": \"https://example.com\",\n              \"replacement\": \"Y\"\n            }\n          }\n        }\n      ]\n    }\n  ]\n}"
+      }
+    },
+    {
+      "id": "verdict-overlaps",
+      "input": {
+        "op": "verdict.overlaps",
+        "range": ">=0.1.0-beta2 || >=1",
+        "rule": {
+          "vers": "vers:npm/>=1.0.0"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "version-ceiling",
+      "input": {
+        "op": "versionCeiling",
+        "mode": "ceiling",
+        "rules": [
+          {
+            "id": "a",
+            "vers": "vers:npm/>=18.0.0"
+          },
+          {
+            "id": "b",
+            "vers": "vers:npm/>=20.0.0"
+          }
+        ],
+        "constraint": ">=18.0.0 <20.5.0",
+        "segment": 0,
+        "step": 1
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "id": "b",
+          "vers": "vers:npm/>=20.0.0"
+        }
+      }
+    },
+    {
+      "id": "version-ceiling-wildcard",
+      "input": {
+        "op": "versionCeiling",
+        "mode": "ceiling",
+        "rules": [
+          {
+            "id": "a",
+            "vers": "vers:npm/>=18.0.0"
+          },
+          {
+            "id": "b",
+            "vers": "vers:npm/>=20.0.0"
+          }
+        ],
+        "constraint": "^20.1.0",
+        "segment": 0,
+        "step": 1
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "id": "b",
+          "vers": "vers:npm/>=20.0.0"
+        }
+      }
+    },
+    {
+      "id": "version-containing",
+      "input": {
+        "op": "versionCeiling",
+        "mode": "containing",
+        "rules": [
+          {
+            "id": "a",
+            "vers": "vers:npm/>=18.0.0|<19.0.0"
+          }
+        ],
+        "exact": "18.5.0"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "id": "a",
+          "vers": "vers:npm/>=18.0.0|<19.0.0"
+        }
+      }
+    },
+    {
+      "id": "resolve-selection",
+      "input": {
+        "op": "resolve",
+        "mode": "selection",
+        "result": {
+          "schemaVersion": "offing.scan.v1",
+          "root": "/fixture",
+          "scannedAt": "2026-10-01T00:00:00.000Z",
+          "diagnostics": [],
+          "findings": [
+            {
+              "id": "npm.a:a:1",
+              "ruleId": "npm.a",
+              "detector": "npm",
+              "title": "A",
+              "summary": "S",
+              "severity": "high",
+              "confidence": "exact",
+              "location": {
+                "path": "a"
+              },
+              "sources": []
+            },
+            {
+              "id": "python.b:b:1",
+              "ruleId": "python.b",
+              "detector": "python",
+              "title": "B",
+              "summary": "S",
+              "severity": "low",
+              "confidence": "exact",
+              "location": {
+                "path": "b"
+              },
+              "sources": []
+            }
+          ],
+          "unclassified": {
+            "count": 2,
+            "references": [
+              {
+                "detector": "npm",
+                "component": "pkg:npm/x",
+                "reference": "1",
+                "reason": "r",
+                "location": {
+                  "path": "a"
+                }
+              },
+              {
+                "detector": "python",
+                "component": "x",
+                "reference": "1",
+                "reason": "r",
+                "location": {
+                  "path": "b"
+                }
+              }
+            ]
+          }
+        },
+        "selection": {
+          "only": [
+            "npm"
+          ]
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "schemaVersion": "offing.scan.v1",
+          "root": "/fixture",
+          "scannedAt": "2026-10-01T00:00:00.000Z",
+          "diagnostics": [],
+          "findings": [
+            {
+              "id": "npm.a:a:1",
+              "ruleId": "npm.a",
+              "detector": "npm",
+              "title": "A",
+              "summary": "S",
+              "severity": "high",
+              "confidence": "exact",
+              "location": {
+                "path": "a"
+              },
+              "sources": []
+            }
+          ],
+          "unclassified": {
+            "count": 1,
+            "references": [
+              {
+                "detector": "npm",
+                "component": "pkg:npm/x",
+                "reference": "1",
+                "reason": "r",
+                "location": {
+                  "path": "a"
+                }
+              }
+            ]
+          },
+          "selection": {
+            "only": [
+              "npm"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "resolve-matches",
+      "input": {
+        "op": "resolve",
+        "mode": "matches",
+        "value": "npm.package",
+        "detector": "npm",
+        "ruleId": "npm.package.x"
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "resolve-advisories",
+      "input": {
+        "op": "resolve",
+        "mode": "advisories",
+        "findings": [
+          {
+            "id": "a",
+            "ruleId": "npm.x",
+            "detector": "npm",
+            "title": "X",
+            "summary": "S",
+            "severity": "high",
+            "confidence": "exact",
+            "location": {
+              "path": "a"
+            },
+            "sources": []
+          },
+          {
+            "id": "b",
+            "ruleId": "npm.y",
+            "detector": "npm",
+            "title": "Y",
+            "summary": "S",
+            "severity": "low",
+            "confidence": "exact",
+            "location": {
+              "path": "b"
+            },
+            "sources": []
+          }
+        ],
+        "advisories": [
+          [
+            "npm.x",
+            [
+              "GHSA-1"
+            ]
+          ]
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "id": "a",
+            "ruleId": "npm.x",
+            "detector": "npm",
+            "title": "X",
+            "summary": "S",
+            "severity": "high",
+            "confidence": "exact",
+            "location": {
+              "path": "a"
+            },
+            "sources": [],
+            "advisoryIds": [
+              "GHSA-1"
+            ]
+          },
+          {
+            "id": "b",
+            "ruleId": "npm.y",
+            "detector": "npm",
+            "title": "Y",
+            "summary": "S",
+            "severity": "low",
+            "confidence": "exact",
+            "location": {
+              "path": "b"
+            },
+            "sources": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "resolve-sort-references",
+      "input": {
+        "op": "resolve",
+        "mode": "sortReferences",
+        "references": [
+          {
+            "detector": "b",
+            "component": "c",
+            "reference": "r",
+            "reason": "x",
+            "location": {
+              "path": "a",
+              "line": 2
+            }
+          },
+          {
+            "detector": "a",
+            "component": "c",
+            "reference": "r",
+            "reason": "x",
+            "location": {
+              "path": "a"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "detector": "a",
+            "component": "c",
+            "reference": "r",
+            "reason": "x",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "detector": "b",
+            "component": "c",
+            "reference": "r",
+            "reason": "x",
+            "location": {
+              "path": "a",
+              "line": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "usage-log-path-off",
+      "input": {
+        "op": "usageLog",
+        "mode": "path",
+        "env": {
+          "OFFING_USAGE_LOG": "off"
+        }
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "usage-log-path-file",
+      "input": {
+        "op": "usageLog",
+        "mode": "path",
+        "env": {
+          "OFFING_USAGE_LOG": " /tmp/x.jsonl "
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": "/tmp/x.jsonl"
+      }
+    },
+    {
+      "id": "usage-log-render",
+      "input": {
+        "op": "usageLog",
+        "mode": "render",
+        "summary": {
+          "schemaVersion": "offing.usage.v1",
+          "file": "/tmp/usage.jsonl",
+          "checks": 3,
+          "firstAt": "2026-10-01T00:00:00.000Z",
+          "lastAt": "2026-10-02T00:00:00.000Z",
+          "byStatus": {
+            "affected": 2,
+            "version-dependent": 1,
+            "not-affected": 0,
+            "no-data": 0
+          },
+          "blocked": [
+            {
+              "purl": "pkg:npm/x",
+              "count": 2,
+              "severity": "high",
+              "ruleIds": [
+                "npm.a",
+                "npm.b"
+              ]
+            }
+          ],
+          "skipped": 1
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": "Offing usage from /tmp/usage.jsonl\nChecks: 3 (2026-10-01T00:00:00.000Z to 2026-10-02T00:00:00.000Z)\n  blocked (affected): 2\n  version-dependent:  1\n  not-affected:       0\n  no-data:            0\n\nBlocked packages:\n  pkg:npm/x x2 (high): npm.a, npm.b\n\nSkipped 1 unreadable line."
+      }
+    },
+    {
+      "id": "package-files-bounded",
+      "input": {
+        "op": "packageFiles",
+        "text": "{\"a\": [1, {\"b\": 2}]}"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "value": {
+            "a": [
+              1,
+              {
+                "b": 2
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "package-files-malformed",
+      "input": {
+        "op": "packageFiles",
+        "text": "{bad"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "package-files-too-deep",
+      "input": {
+        "op": "packageFiles",
+        "text": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "skipped": {
+            "reason": "nesting-too-deep",
+            "detail": "JSON nesting is 66 levels deep, above the 64-level limit"
+          }
+        }
+      }
+    },
+    {
+      "id": "source-files-language-tsx",
+      "input": {
+        "op": "sourceFiles.language",
+        "path": "src/App.TSX"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "typescript"
+      }
+    },
+    {
+      "id": "source-files-language-unknown",
+      "input": {
+        "op": "sourceFiles.language",
+        "path": "README.md"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "workspaces-glob-star",
+      "input": {
+        "op": "workspaces",
+        "mode": "glob",
+        "pattern": "packages/*",
+        "actual": "packages/a"
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "workspaces-glob-deep",
+      "input": {
+        "op": "workspaces",
+        "mode": "glob",
+        "pattern": "packages/*",
+        "actual": "packages/a/b"
+      },
+      "expected": {
+        "kind": "value",
+        "value": false
+      }
+    },
+    {
+      "id": "workspaces-glob-double",
+      "input": {
+        "op": "workspaces",
+        "mode": "glob",
+        "pattern": "packages/**",
+        "actual": "packages/a/b"
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "workspaces-glob-question",
+      "input": {
+        "op": "workspaces",
+        "mode": "glob",
+        "pattern": "pkg-?",
+        "actual": "pkg-a"
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "workspaces-patterns",
+      "input": {
+        "op": "workspaces",
+        "mode": "npmPatterns",
+        "manifest": "{\"workspaces\":{\"packages\":[\"packages/*\",\"!\"]}}",
+        "pnpm": "packages:\n  - apps/*\n  - '!apps/old'\n",
+        "lerna": "{\"packages\":[\"libs/*\"]}"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "packages/*",
+          "!",
+          "apps/*",
+          "!apps/old",
+          "libs/*"
+        ]
+      }
+    },
+    {
+      "id": "github-runners",
+      "input": {
+        "op": "githubActions",
+        "mode": "runners",
+        "text": "name: ci\nenv:\n  OS: ubuntu-22.04\njobs:\n  build:\n    runs-on: ${{ matrix.os }}\n    strategy:\n      matrix:\n        os: [ubuntu-22.04, windows-2022]\n        node: [20, 22]\n    steps:\n      - run: echo hi\n  own:\n    runs-on: [self-hosted, linux]\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "value": "ubuntu-22.04",
+            "line": 9,
+            "expression": false,
+            "combinations": [
+              "os=ubuntu-22.04, node=20",
+              "os=ubuntu-22.04, node=22"
+            ]
+          },
+          {
+            "value": "windows-2022",
+            "line": 9,
+            "expression": false,
+            "combinations": [
+              "os=windows-2022, node=20",
+              "os=windows-2022, node=22"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "github-runners-declared",
+      "input": {
+        "op": "githubActions",
+        "mode": "runners",
+        "text": "jobs:\n  a:\n    runs-on: my-runner\n",
+        "declared": [
+          "my-runner"
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "github-runners-malformed",
+      "input": {
+        "op": "githubActions",
+        "mode": "runners",
+        "text": "jobs: [\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "github-matrix",
+      "input": {
+        "op": "githubActions",
+        "mode": "matrix",
+        "text": "jobs:\n  build:\n    strategy:\n      matrix:\n        include:\n          - os: ubuntu-latest\n            node: 20\n          - os: ubuntu-latest\n            node: 22\n            experimental: true\n          - os: windows-latest\n            node: 20\n        exclude:\n          - os: windows-latest\n          - os: ubuntu-latest\n            node: 22\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "dynamic": false,
+          "combinations": [
+            {
+              "os": "ubuntu-latest",
+              "node": 20
+            },
+            {
+              "os": "ubuntu-latest",
+              "node": 22,
+              "experimental": true
+            },
+            {
+              "os": "windows-latest",
+              "node": 20
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "github-matrix-limit",
+      "input": {
+        "op": "githubActions",
+        "mode": "matrix",
+        "text": "jobs:\n  build:\n    strategy:\n      matrix:\n        a: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]\n        b: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "dynamic": true,
+          "combinations": []
+        }
+      }
+    },
+    {
+      "id": "github-matrix-note",
+      "input": {
+        "op": "githubActions",
+        "mode": "matrixNote",
+        "combinations": [
+          "a=1",
+          "a=2",
+          "a=3",
+          "a=4"
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": " (matrix: a=1; a=2; a=3; and 1 more)"
+      }
+    },
+    {
+      "id": "github-dotnet",
+      "input": {
+        "op": "githubActions",
+        "mode": "dotnet",
+        "text": "env:\n  DOTNET: 8.0.x\njobs:\n  build:\n    strategy:\n      matrix:\n        dotnet: [6.0.x, '8.0.100']\n    steps:\n      - uses: actions/setup-dotnet@v4\n        with:\n          dotnet-version: ${{ matrix.dotnet }}\n      - uses: actions/setup-dotnet@v4\n        with:\n          dotnet-version: |\n            6.0.x\n            8.0.x\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "value": "6.0.x",
+            "line": 7,
+            "expression": false,
+            "combinations": [
+              "dotnet=6.0.x"
+            ],
+            "job": "build"
+          },
+          {
+            "value": "8.0.100",
+            "line": 7,
+            "expression": false,
+            "combinations": [
+              "dotnet=8.0.100"
+            ],
+            "job": "build"
+          },
+          {
+            "value": "6.0.x",
+            "line": 15,
+            "expression": false,
+            "job": "build"
+          },
+          {
+            "value": "8.0.x",
+            "line": 16,
+            "expression": false,
+            "job": "build"
+          }
+        ]
+      }
+    },
+    {
+      "id": "github-dotnet-classify",
+      "input": {
+        "op": "githubActions",
+        "mode": "classify",
+        "value": "6.0.4xx"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "kind": "versions",
+          "lowest": "6.0.0",
+          "highest": "6.0.999999"
+        }
+      }
+    },
+    {
+      "id": "github-dotnet-classify-bad",
+      "input": {
+        "op": "githubActions",
+        "mode": "classify",
+        "value": "latest"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "kind": "unclassified",
+          "reason": "\"latest\" is not a plain version, so Offing does not read it"
+        }
+      }
+    },
+    {
+      "id": "helm-chart",
+      "input": {
+        "op": "helm",
+        "mode": "chart",
+        "text": "apiVersion: v2\nname: demo\nkubeVersion: \">=1.19.0-0 <1.22.0-0\"\ndependencies:\n  - name: redis\n    version: 1.2.3\n    repository: https://charts.example.com\n  - name: local\n    version: 0.1.0\n    repository: file://../local\n  - name: templated\n    version: \"{{ .Values.version }}\"\n    repository: https://charts.example.com\n  - name: alias\n    version: 1.0.0\n    repository: '@stable'\n  - version: 1.0.0\n    repository: https://charts.example.com\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "kubeVersions": [
+            {
+              "kind": "kubeVersion",
+              "value": ">=1.19.0-0 <1.22.0-0",
+              "line": 3
+            }
+          ],
+          "dependencies": [
+            {
+              "kind": "dependency",
+              "name": "redis",
+              "version": "1.2.3",
+              "repository": "https://charts.example.com",
+              "line": 5
+            },
+            {
+              "kind": "dependency",
+              "name": "local",
+              "version": "0.1.0",
+              "repository": "file://../local",
+              "line": 8
+            }
+          ],
+          "unclassified": [
+            {
+              "value": "{{ .Values.version }}",
+              "line": 12,
+              "reason": "the dependency field is a Helm template action, which Offing does not evaluate"
+            },
+            {
+              "value": "@stable",
+              "line": 16,
+              "reason": "Helm repository aliases are not resolved"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "helm-template",
+      "input": {
+        "op": "helm",
+        "mode": "template",
+        "text": "{{- if .Capabilities.APIVersions.Has \"networking.k8s.io/v1\" }}\napiVersion: networking.k8s.io/v1\nkind: Ingress\n{{- else }}\napiVersion: extensions/v1beta1\nkind: Ingress\n{{- end }}\n---\n{{ if .Values.enabled }}\napiVersion: apps/v1\nkind: Deployment\n{{ end }}\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "api",
+            "value": "apps/v1",
+            "group": "apps",
+            "version": "v1",
+            "resource": "Deployment",
+            "line": 10,
+            "kindLine": 11
+          }
+        ]
+      }
+    },
+    {
+      "id": "helm-template-dynamic",
+      "input": {
+        "op": "helm",
+        "mode": "template",
+        "text": "apiVersion: {{ .Values.apiVersion }}\nkind: Deployment\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "helm-template-duplicate",
+      "input": {
+        "op": "helm",
+        "mode": "template",
+        "text": "apiVersion: v1\napiVersion: v1\nkind: Pod\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "helm-visible",
+      "input": {
+        "op": "helm",
+        "mode": "visible",
+        "text": "{{- define \"x\" }}\napiVersion: v1\n{{- end }}\napiVersion: apps/v1\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "{{- define \"x\" }}",
+          "",
+          "",
+          "apiVersion: apps/v1",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "conda-simple",
+      "input": {
+        "op": "conda.parse",
+        "text": "dependencies:\n  - python=3.8\n  - python >=3.8, <3.11\n  - pip:\n      - nose==1.3.7\n      - sphinx-toggleprompt\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "python": [
+            {
+              "raw": "python=3.8",
+              "line": 2,
+              "version": "3.8",
+              "operator": "="
+            },
+            {
+              "raw": "python >=3.8, <3.11",
+              "line": 3,
+              "version": "3.8,<3.11",
+              "operator": ">="
+            }
+          ],
+          "pip": [
+            {
+              "raw": "nose==1.3.7",
+              "line": 5
+            },
+            {
+              "raw": "sphinx-toggleprompt",
+              "line": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mise-pins",
+      "input": {
+        "op": "mise.parse",
+        "text": "[env]\nnode = \"not a tool\"\n[\"tools\"]\n'nodejs' = [\n  \"18.20.8\",\n  { version = \"20.18.0\", option = \"value # with hash\" },\n]\n\"npm:node\" = \"16\"\n[tasks.check]\nnode = \"16\"\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "tool": "nodejs",
+            "purl": "pkg:generic/nodejs",
+            "value": "18.20.8",
+            "line": 4
+          },
+          {
+            "tool": "nodejs",
+            "purl": "pkg:generic/nodejs",
+            "value": "20.18.0",
+            "line": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "paid-support-apply",
+      "input": {
+        "op": "paidSupport",
+        "finding": {
+          "id": "x",
+          "ruleId": "npm.x",
+          "title": "X",
+          "summary": "S",
+          "severity": "medium",
+          "detector": "npm",
+          "confidence": "exact",
+          "location": {
+            "path": "package.json",
+            "line": 1
+          },
+          "deadline": "2026-10-01",
+          "sources": [
+            {
+              "title": "S",
+              "url": "https://example.com"
+            }
+          ]
+        },
+        "support": {
+          "dated": true,
+          "options": [
+            {
+              "provider": "Acme",
+              "plan": "Pro",
+              "distribution": "nodejs",
+              "release": "18",
+              "until": "2027-01-01"
+            }
+          ]
+        },
+        "declarations": [
+          {
+            "provider": "Acme",
+            "plan": "Pro",
+            "entitlement": "active"
+          }
+        ],
+        "today": "2026-10-16"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "id": "x",
+            "ruleId": "npm.x",
+            "title": "X",
+            "summary": "S This result relies on Acme Pro support until 2027-01-01.",
+            "severity": "low",
+            "detector": "npm",
+            "confidence": "exact",
+            "location": {
+              "path": "package.json",
+              "line": 1
+            },
+            "deadline": "2027-01-01",
+            "sources": [
+              {
+                "title": "S",
+                "url": "https://example.com"
+              }
+            ],
+            "support": {
+              "provider": "Acme",
+              "plan": "Pro"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "forecast-version-roundtrip",
+      "input": {
+        "op": "forecastVersion",
+        "finding": {
+          "id": "npm.x:package.json:1",
+          "ruleId": "npm.x",
+          "detector": "npm",
+          "title": "X",
+          "summary": "S",
+          "severity": "medium",
+          "confidence": "exact",
+          "location": {
+            "path": "package.json",
+            "line": 1
+          },
+          "sources": [
+            {
+              "title": "S",
+              "url": "https://example.com"
+            }
+          ]
+        },
+        "version": "1.2.3",
+        "public": false
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "result": {
+            "id": "npm.x:package.json:1",
+            "ruleId": "npm.x",
+            "detector": "npm",
+            "title": "X",
+            "summary": "S",
+            "severity": "medium",
+            "confidence": "exact",
+            "location": {
+              "path": "package.json",
+              "line": 1
+            },
+            "sources": [
+              {
+                "title": "S",
+                "url": "https://example.com"
+              }
+            ],
+            "offingForecastVersion": "1.2.3"
+          },
+          "version": "1.2.3"
+        }
+      }
+    },
+    {
+      "id": "forecast-version-public",
+      "input": {
+        "op": "forecastVersion",
+        "finding": {
+          "id": "npm.x:package.json:1",
+          "ruleId": "npm.x",
+          "detector": "npm",
+          "title": "X",
+          "summary": "S",
+          "severity": "medium",
+          "confidence": "exact",
+          "location": {
+            "path": "package.json",
+            "line": 1
+          },
+          "sources": [
+            {
+              "title": "S",
+              "url": "https://example.com"
+            }
+          ]
+        },
+        "version": "1.2.3",
+        "public": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "result": {
+            "id": "npm.x:package.json:1",
+            "ruleId": "npm.x",
+            "detector": "npm",
+            "title": "X",
+            "summary": "S",
+            "severity": "medium",
+            "confidence": "exact",
+            "location": {
+              "path": "package.json",
+              "line": 1
+            },
+            "sources": [
+              {
+                "title": "S",
+                "url": "https://example.com"
+              }
+            ]
+          },
+          "version": "1.2.3"
+        }
+      }
+    },
+    {
+      "id": "paths-relative-dot",
+      "input": {
+        "op": "paths.relative",
+        "root": "a",
+        "target": "./a/x"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "x"
+      }
+    },
+    {
+      "id": "paths-relative-parent",
+      "input": {
+        "op": "paths.relative",
+        "root": "some/repo",
+        "target": "some/repo/../other"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "../other"
+      }
+    },
+    {
+      "id": "sdk-rule-migration-empty-steps",
+      "input": {
+        "op": "sdk",
+        "mode": "rule",
+        "value": {
+          "id": "npm.package.foo",
+          "title": "Foo",
+          "severity": "high",
+          "sources": [
+            {
+              "title": "Source",
+              "url": "https://example.com"
+            }
+          ],
+          "ecosystem": "npm",
+          "summary": "Summary",
+          "migration": {
+            "constraints": [
+              "Keep behavior."
+            ],
+            "steps": [],
+            "verification": [
+              {
+                "command": "npm test",
+                "purpose": "Check."
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": false
+      }
+    },
+    {
+      "id": "sdk-rule-migration-empty-verification",
+      "input": {
+        "op": "sdk",
+        "mode": "rule",
+        "value": {
+          "id": "npm.package.foo",
+          "title": "Foo",
+          "severity": "high",
+          "sources": [
+            {
+              "title": "Source",
+              "url": "https://example.com"
+            }
+          ],
+          "ecosystem": "npm",
+          "summary": "Summary",
+          "migration": {
+            "constraints": [
+              "Keep behavior."
+            ],
+            "steps": [
+              {
+                "id": "one",
+                "title": "One",
+                "instructions": "Do it.",
+                "targets": "declaration"
+              }
+            ],
+            "verification": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": false
+      }
+    },
+    {
+      "id": "sdk-rule-migration-valid",
+      "input": {
+        "op": "sdk",
+        "mode": "rule",
+        "value": {
+          "id": "npm.package.foo",
+          "title": "Foo",
+          "severity": "high",
+          "sources": [
+            {
+              "title": "Source",
+              "url": "https://example.com"
+            }
+          ],
+          "ecosystem": "npm",
+          "summary": "Summary",
+          "migration": {
+            "constraints": [
+              "Keep behavior."
+            ],
+            "steps": [
+              {
+                "id": "one",
+                "title": "One",
+                "instructions": "Do it.",
+                "targets": "declaration"
+              }
+            ],
+            "verification": [
+              {
+                "command": "npm test",
+                "purpose": "Check."
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "sdk-assert-scan-string",
+      "input": {
+        "op": "sdk",
+        "mode": "assert",
+        "value": {
+          "apiVersion": "offing.detector.v1",
+          "id": "x",
+          "scan": "not-a-function"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "DetectorCompatibilityError",
+        "message": "Detector scan must be a function."
+      }
+    },
+    {
+      "id": "sdk-assert-scan-zero",
+      "input": {
+        "op": "sdk",
+        "mode": "assert",
+        "value": {
+          "apiVersion": "offing.detector.v1",
+          "id": "x",
+          "scan": 0
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "DetectorCompatibilityError",
+        "message": "Detector scan must be a function."
+      }
+    },
+    {
+      "id": "sdk-assert-scan-function",
+      "input": {
+        "op": "sdk",
+        "mode": "assert",
+        "value": {
+          "apiVersion": "offing.detector.v1",
+          "id": "x",
+          "scan": {
+            "$function": true
+          }
+        }
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "rule-finding-requires",
+      "input": {
+        "op": "ruleFinding",
+        "rule": {
+          "id": "npm.package.foo",
+          "title": "Foo",
+          "severity": "high",
+          "sources": [
+            {
+              "title": "Source",
+              "url": "https://example.com"
+            }
+          ],
+          "requires": {
+            "node": "18.0.0"
+          },
+          "replacement": "bar",
+          "deadline": "2026-01-01"
+        },
+        "path": "package.json",
+        "line": 12,
+        "summary": "Summary"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "id": "npm.package.foo:package.json:12",
+          "ruleId": "npm.package.foo",
+          "title": "Foo",
+          "summary": "Summary",
+          "severity": "high",
+          "location": {
+            "path": "package.json",
+            "line": 12
+          },
+          "replacement": "bar",
+          "deadline": "2026-01-01",
+          "sources": [
+            {
+              "title": "Source",
+              "url": "https://example.com"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rule-finding-empty-optionals",
+      "input": {
+        "op": "ruleFinding",
+        "rule": {
+          "id": "npm.package.foo",
+          "title": "Foo",
+          "severity": "high",
+          "sources": [
+            {
+              "title": "Source",
+              "url": "https://example.com"
+            }
+          ],
+          "replacement": "",
+          "deadline": ""
+        },
+        "path": "package.json",
+        "line": 1,
+        "summary": "Summary"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "id": "npm.package.foo:package.json:1",
+          "ruleId": "npm.package.foo",
+          "title": "Foo",
+          "summary": "Summary",
+          "severity": "high",
+          "location": {
+            "path": "package.json",
+            "line": 1
+          },
+          "sources": [
+            {
+              "title": "Source",
+              "url": "https://example.com"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rule-finding-sort-collation",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "a_b",
+            "location": {
+              "path": "a",
+              "line": 1
+            }
+          },
+          {
+            "id": "a:b",
+            "location": {
+              "path": "a",
+              "line": 1
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "a_b",
+          "a:b"
+        ]
+      }
+    },
+    {
+      "id": "define-covers-wildcard",
+      "input": {
+        "op": "define",
+        "mode": "covers",
+        "definition": {
+          "id": "x",
+          "rules": [
+            "npm.package.*"
+          ]
+        },
+        "finding": {
+          "ruleId": "npm.package.x",
+          "detector": "npm"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "define-covers-automates",
+      "input": {
+        "op": "define",
+        "mode": "covers",
+        "definition": {
+          "id": "x",
+          "rules": [
+            "npm.package.*"
+          ],
+          "automates": [
+            "npm.package.x"
+          ]
+        },
+        "finding": {
+          "ruleId": "npm.package.y",
+          "detector": "npm"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": false
+      }
+    },
+    {
+      "id": "define-plan-refuses-changed-replacement",
+      "input": {
+        "op": "define",
+        "plan": "filtered",
+        "definition": {
+          "id": "x",
+          "rules": [
+            {
+              "id": "npm.package.x",
+              "replacement": "next",
+              "reason": "Use next."
+            }
+          ]
+        },
+        "root": "/r",
+        "findings": [
+          {
+            "ruleId": "npm.package.x",
+            "replacement": "old"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "result": {
+            "root": "/r",
+            "findings": []
+          },
+          "refusals": [
+            {
+              "ruleId": "npm.package.x",
+              "reason": "Use next."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "define-plan-keeps-expected-replacement",
+      "input": {
+        "op": "define",
+        "plan": "filtered",
+        "definition": {
+          "id": "x",
+          "rules": [
+            {
+              "id": "npm.package.x",
+              "replacement": "next"
+            }
+          ]
+        },
+        "root": "/r",
+        "findings": [
+          {
+            "ruleId": "npm.package.x",
+            "replacement": "next"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "result": {
+            "root": "/r",
+            "findings": [
+              {
+                "ruleId": "npm.package.x",
+                "replacement": "next"
+              }
+            ]
+          },
+          "refusals": []
+        }
+      }
+    },
+    {
+      "id": "define-plan-empty-patches",
+      "input": {
+        "op": "define",
+        "plan": "empty",
+        "definition": {
+          "id": "x",
+          "rules": [
+            {
+              "id": "npm.package.x",
+              "replacement": "next"
+            }
+          ]
+        },
+        "root": "/r",
+        "findings": [
+          {
+            "ruleId": "npm.package.x",
+            "replacement": "old"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "result": [],
+          "refusals": [
+            {
+              "ruleId": "npm.package.x",
+              "reason": "The rule no longer names the replacement this codemod expects."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "python-stdlib-analyze",
+      "input": {
+        "op": "pythonStdlib",
+        "mode": "analyze",
+        "text": "from datetime import datetime\nvalue = datetime.utcnow()\n",
+        "version": "3.12",
+        "analyses": [
+          {
+            "contractId": "python.symbol.datetime.utcnow",
+            "usages": [
+              {
+                "kind": "symbol",
+                "language": "python",
+                "symbol": "datetime.datetime.utcnow",
+                "location": {
+                  "path": "app.py",
+                  "line": 2
+                },
+                "excerpt": "value = datetime.utcnow()"
+              }
+            ],
+            "impact": {
+              "usageCount": 1,
+              "affectedFiles": 1,
+              "level": "none"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "analyzer": "python-stdlib",
+            "level": "warning",
+            "subject": "datetime.datetime.utcnow",
+            "path": "app.py",
+            "line": 2,
+            "reason": "Python 3.12 deprecates datetime.datetime.utcnow() and says to use timezone-aware objects to represent datetimes in UTC.",
+            "evidence": {
+              "kind": "rule",
+              "value": "python.symbol.datetime.utcnow"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "lifecycle-support-phase",
+      "input": {
+        "op": "lifecycleEvent",
+        "mode": "support",
+        "event": "end-of-active-support"
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "lifecycle-component-impact",
+      "input": {
+        "op": "lifecycleEvent",
+        "mode": "impact",
+        "rule": {
+          "event": "end-of-life"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": true
+      }
+    },
+    {
+      "id": "lifecycle-source-rule",
+      "input": {
+        "op": "lifecycleEvent",
+        "mode": "impact",
+        "rule": {
+          "event": "end-of-life",
+          "usageScope": "source"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": false
+      }
+    },
+    {
+      "id": "lifecycle-report",
+      "input": {
+        "op": "lifecycleEvent",
+        "mode": "report",
+        "event": "end-of-extended-support"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "end-of-support"
+      }
+    },
+    {
+      "id": "tree-sitter-grammar-tsx",
+      "input": {
+        "op": "treeSitterHelpers",
+        "mode": "grammar",
+        "language": "typescript",
+        "path": "A.TSX"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "tsx"
+      }
+    },
+    {
+      "id": "tree-sitter-grammar-ruby",
+      "input": {
+        "op": "treeSitterHelpers",
+        "mode": "grammar",
+        "language": "ruby",
+        "path": "a.rb"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "tree-sitter-locate-negative",
+      "input": {
+        "op": "treeSitterHelpers",
+        "mode": "locate",
+        "source": "alpha\nbeta",
+        "offset": -1
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "line": 1,
+          "column": 0
+        }
+      }
+    },
+    {
+      "id": "tree-sitter-locate-fraction",
+      "input": {
+        "op": "treeSitterHelpers",
+        "mode": "locate",
+        "source": "alpha\nbeta",
+        "offset": 1.5
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "line": 1,
+          "column": 2.5
+        }
+      }
+    },
+    {
+      "id": "tree-sitter-excerpt-fraction",
+      "input": {
+        "op": "treeSitterHelpers",
+        "mode": "excerpt",
+        "lines": [
+          "alpha"
+        ],
+        "line": 1.5
+      },
+      "expected": {
+        "kind": "error",
+        "name": "Error",
+        "message": "missing the source line"
+      }
+    },
+    {
+      "id": "github-actions-multiline-flow",
+      "input": {
+        "op": "githubActions",
+        "mode": "runners",
+        "text": "name: ci\non: push\njobs:\n  build:\n    runs-on: [\n      ubuntu-20.04,\n      macos-12\n    ]\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "value": "ubuntu-20.04",
+            "line": 6,
+            "expression": false
+          },
+          {
+            "value": "macos-12",
+            "line": 7,
+            "expression": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "github-actions-multiline-quoted",
+      "input": {
+        "op": "githubActions",
+        "mode": "runners",
+        "text": "name: \"first\n  second\"\njobs:\n  build:\n    runs-on: ubuntu-20.04\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "value": "ubuntu-20.04",
+            "line": 5,
+            "expression": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "conda-multiline-flow",
+      "input": {
+        "op": "conda.parse",
+        "text": "name: x\ndependencies: [\n  python=3.8,\n]\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "python": [
+            {
+              "raw": "python=3.8",
+              "line": 3,
+              "version": "3.8",
+              "operator": "="
+            }
+          ],
+          "pip": []
+        }
+      }
+    },
+    {
+      "id": "workspaces-pnpm-multiline-flow",
+      "input": {
+        "op": "workspaces",
+        "mode": "npmPatterns",
+        "pnpm": "packages: [\n  'packages/*',\n  '!packages/b'\n]\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "packages/*",
+          "!packages/b"
+        ]
+      }
+    },
+    {
+      "id": "scan-cache-get-injected-fs",
+      "input": {
+        "op": "scanCache",
+        "mode": "get",
+        "directory": "cache",
+        "files": {
+          "cache/entries/0ba02e44401374667836b82db99d2d86d42de8e004a94949a14ca50707301611.json": "{\"filePath\":\"src/a.ts\",\"fileHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"detectorId\":\"d\",\"detectorVersion\":\"1\",\"dataVersion\":\"2\",\"findings\":[],\"unclassified\":[]}"
+        },
+        "entry": {
+          "filePath": "src/a.ts",
+          "fileHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "detectorId": "d",
+          "detectorVersion": "1",
+          "dataVersion": "2",
+          "findings": [],
+          "unclassified": []
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "filePath": "src/a.ts",
+          "fileHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "detectorId": "d",
+          "detectorVersion": "1",
+          "dataVersion": "2",
+          "findings": [],
+          "unclassified": []
+        }
+      }
+    },
+    {
+      "id": "scan-cache-miss",
+      "input": {
+        "op": "scanCache",
+        "mode": "get-miss",
+        "directory": "cache",
+        "files": {
+          "cache/entries/0ba02e44401374667836b82db99d2d86d42de8e004a94949a14ca50707301611.json": "{\"filePath\":\"src/a.ts\",\"fileHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"detectorId\":\"d\",\"detectorVersion\":\"1\",\"dataVersion\":\"2\",\"findings\":[],\"unclassified\":[]}"
+        },
+        "entry": {
+          "filePath": "src/a.ts",
+          "fileHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "detectorId": "d",
+          "detectorVersion": "1",
+          "dataVersion": "2",
+          "findings": [],
+          "unclassified": []
+        }
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "scan-cache-set-get",
+      "input": {
+        "op": "scanCache",
+        "mode": "set-get",
+        "directory": "cache",
+        "files": {},
+        "entry": {
+          "filePath": "src/a.ts",
+          "fileHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "detectorId": "d",
+          "detectorVersion": "1",
+          "dataVersion": "2",
+          "findings": [],
+          "unclassified": []
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "filePath": "src/a.ts",
+          "fileHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "detectorId": "d",
+          "detectorVersion": "1",
+          "dataVersion": "2",
+          "findings": [],
+          "unclassified": []
+        }
+      }
+    },
+    {
+      "id": "scan-cache-invalidate",
+      "input": {
+        "op": "scanCache",
+        "mode": "invalidate",
+        "directory": "cache",
+        "files": {},
+        "entry": {
+          "filePath": "src/a.ts",
+          "fileHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "detectorId": "d",
+          "detectorVersion": "1",
+          "dataVersion": "2",
+          "findings": [],
+          "unclassified": []
+        }
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "source-files-walk-memory-fs",
+      "input": {
+        "op": "sourceFiles",
+        "root": "/repo",
+        "files": {
+          "/repo/app.py": "print(1)\n",
+          "/repo/README.md": "readme\n",
+          "/repo/node_modules/dep/index.js": "export {};\n",
+          "/repo/src/a.ts": "export const a = 1;\n"
+        },
+        "include": [
+          "typescript",
+          "python"
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": "app.py",
+            "language": "python"
+          },
+          {
+            "path": "src/a.ts",
+            "language": "typescript"
+          }
+        ]
+      }
+    },
+    {
+      "id": "source-files-stop-at-first",
+      "input": {
+        "op": "sourceFiles",
+        "root": "/repo",
+        "files": {
+          "/repo/app.py": "print(1)\n",
+          "/repo/README.md": "readme\n",
+          "/repo/node_modules/dep/index.js": "export {};\n",
+          "/repo/src/a.ts": "export const a = 1;\n"
+        },
+        "include": [
+          "typescript",
+          "python"
+        ],
+        "stopAtFirst": true
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": "app.py",
+            "language": "python"
+          }
+        ]
+      }
+    },
+    {
+      "id": "source-files-has-language",
+      "input": {
+        "op": "sourceFiles",
+        "mode": "has",
+        "root": "/repo",
+        "files": {
+          "/repo/app.py": "print(1)\n",
+          "/repo/README.md": "readme\n",
+          "/repo/node_modules/dep/index.js": "export {};\n",
+          "/repo/src/a.ts": "export const a = 1;\n"
+        },
+        "language": "ruby"
+      },
+      "expected": {
+        "kind": "value",
+        "value": false
+      }
+    },
+    {
+      "id": "runtime-schedule-node",
+      "input": {
+        "op": "runtimeSchedule",
+        "key": "node",
+        "asOf": "2026-01-01"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "lines": [
+            {
+              "line": "0.8",
+              "vers": "vers:semver/>=0.8.0|<0.9.0",
+              "end": "2014-07-31",
+              "status": "ended",
+              "ruleId": "nodejs.runtime.legacy"
+            },
+            {
+              "line": "0.10",
+              "vers": "vers:semver/>=0.10.0|<0.11.0",
+              "end": "2016-10-31",
+              "status": "ended",
+              "ruleId": "nodejs.runtime.legacy"
+            },
+            {
+              "line": "0.12",
+              "vers": "vers:semver/>=0.12.0|<0.13.0",
+              "end": "2016-12-31",
+              "status": "ended",
+              "ruleId": "nodejs.runtime.legacy"
+            },
+            {
+              "line": "4",
+              "vers": "vers:semver/>=4.0.0|<5.0.0",
+              "end": "2018-04-30",
+              "status": "ended",
+              "ruleId": "nodejs.runtime.legacy"
+            },
+            {
+              "line": "5",
+              "vers": "vers:semver/>=5.0.0|<6.0.0",
+              "end": "2016-06-30",
+              "status": "ended",
+              "ruleId": "nodejs.runtime.legacy"
+            },
+            {
+              "line": "6",
+              "vers": "vers:semver/>=6.0.0|<7.0.0",
+              "end": "2019-04-30",
+              "status": "ended",
+              "ruleId": "nodejs.runtime.legacy"
+            },
+            {
+              "line": "7",
+              "vers": "vers:semver/>=7.0.0|<8.0.0",
+              "end": "2017-06-30",
+              "status": "ended",
+              "ruleId": "nodejs.runtime.legacy"
+            },
+            {
+              "line": "8",
+              "vers": "vers:semver/>=8.0.0|<9.0.0",
+              "end": "2019-12-31",
+              "status": "ended",
+              "ruleId": "nodejs.runtime.legacy"
+            },
+            {
+              "line": "9",
+              "vers": "vers:semver/>=9.0.0|<10.0.0",
+              "end": "2018-06-30",
+              "status": "ended",
+              "ruleId": "nodejs.runtime.legacy"
+            },
+            {
+              "line": "10",
+              "vers": "vers:semver/>=10.0.0|<11.0.0",
+              "end": "2021-04-30",
+              "status": "ended",
+              "ruleId": "nodejs.runtime.legacy"
+            },
+            {
+              "line": "11",
+              "vers": "vers:semver/>=11.0.0|<12.0.0",
+              "end": "2019-06-01",
+              "status": "ended",
+              "ruleId": "nodejs.runtime.legacy"
+            },
+            {
+              "line": "12",
+              "vers": "vers:semver/>=12.0.0|<13.0.0",
+              "end": "2022-04-30",
+              "status": "ended",
+              "ruleId": "nodejs.runtime.legacy"
+            },
+            {
+              "line": "13",
+              "vers": "vers:semver/>=13.0.0|<14.0.0",
+              "end": "2020-06-01",
+              "status": "ended",
+              "ruleId": "nodejs.runtime.legacy"
+            },
+            {
+              "line": "14",
+              "vers": "vers:semver/>=14.0.0|<15.0.0",
+              "end": "2023-04-30",
+              "status": "ended",
+              "ruleId": "nodejs.runtime.legacy"
+            },
+            {
+              "line": "15",
+              "vers": "vers:semver/>=15.0.0|<16.0.0",
+              "end": "2021-06-01",
+              "status": "ended",
+              "ruleId": "nodejs.runtime.legacy"
+            },
+            {
+              "line": "16",
+              "vers": "vers:semver/>=16.0.0|<17.0.0",
+              "end": "2023-09-11",
+              "status": "ended",
+              "ruleId": "nodejs.runtime.legacy"
+            },
+            {
+              "line": "17",
+              "vers": "vers:semver/>=17.0.0|<18.0.0",
+              "end": "2022-06-01",
+              "status": "ended",
+              "ruleId": "nodejs.runtime.legacy"
+            },
+            {
+              "line": "18",
+              "vers": "vers:semver/>=18.0.0|<19.0.0",
+              "start": "2022-04-19",
+              "end": "2025-04-30",
+              "lts": true,
+              "status": "ended",
+              "ruleId": "nodejs.runtime.eol-18"
+            },
+            {
+              "line": "19",
+              "vers": "vers:semver/>=19.0.0|<20.0.0",
+              "start": "2022-10-18",
+              "end": "2023-06-01",
+              "status": "ended",
+              "ruleId": "nodejs.runtime.eol-19"
+            },
+            {
+              "line": "20",
+              "vers": "vers:semver/>=20.0.0|<21.0.0",
+              "start": "2023-04-18",
+              "end": "2026-04-30",
+              "lts": true,
+              "status": "ending",
+              "ruleId": "nodejs.runtime.eol-20"
+            },
+            {
+              "line": "21",
+              "vers": "vers:semver/>=21.0.0|<22.0.0",
+              "start": "2023-10-17",
+              "end": "2024-06-01",
+              "status": "ended",
+              "ruleId": "nodejs.runtime.eol-21"
+            },
+            {
+              "line": "22",
+              "vers": "vers:semver/>=22.0.0|<23.0.0",
+              "start": "2024-04-24",
+              "end": "2027-04-30",
+              "lts": true,
+              "status": "ending",
+              "ruleId": "nodejs.runtime.eol-22"
+            },
+            {
+              "line": "23",
+              "vers": "vers:semver/>=23.0.0|<24.0.0",
+              "start": "2024-10-16",
+              "end": "2025-06-01",
+              "status": "ended",
+              "ruleId": "nodejs.runtime.eol-23"
+            },
+            {
+              "line": "24",
+              "vers": "vers:semver/>=24.0.0|<25.0.0",
+              "start": "2025-05-06",
+              "end": "2028-04-30",
+              "lts": true,
+              "status": "ending",
+              "ruleId": "nodejs.runtime.eol-24"
+            },
+            {
+              "line": "25",
+              "vers": "vers:semver/>=25.0.0|<26.0.0",
+              "start": "2025-10-15",
+              "end": "2026-06-01",
+              "status": "ending",
+              "ruleId": "nodejs.runtime.eol-25"
+            }
+          ],
+          "recommended": "24"
+        }
+      }
+    },
+    {
+      "id": "runtime-schedule-python",
+      "input": {
+        "op": "runtimeSchedule",
+        "key": "python",
+        "asOf": "2026-01-01"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "lines": [
+            {
+              "line": "2.6",
+              "vers": "vers:pypi/>=2.6.0|<2.7.0",
+              "end": "2013-10-29",
+              "status": "ended",
+              "ruleId": "python.runtime.eol-3.10-and-older"
+            },
+            {
+              "line": "2.7",
+              "vers": "vers:pypi/>=2.7.0|<2.8.0",
+              "end": "2020-01-01",
+              "status": "ended",
+              "ruleId": "python.runtime.eol-3.10-and-older"
+            },
+            {
+              "line": "3.0",
+              "vers": "vers:pypi/>=3.0.0|<3.1.0",
+              "end": "2009-06-27",
+              "status": "ended",
+              "ruleId": "python.runtime.eol-3.10-and-older"
+            },
+            {
+              "line": "3.1",
+              "vers": "vers:pypi/>=3.1.0|<3.2.0",
+              "end": "2012-04-09",
+              "status": "ended",
+              "ruleId": "python.runtime.eol-3.10-and-older"
+            },
+            {
+              "line": "3.2",
+              "vers": "vers:pypi/>=3.2.0|<3.3.0",
+              "end": "2016-02-20",
+              "status": "ended",
+              "ruleId": "python.runtime.eol-3.10-and-older"
+            },
+            {
+              "line": "3.3",
+              "vers": "vers:pypi/>=3.3.0|<3.4.0",
+              "end": "2017-09-29",
+              "status": "ended",
+              "ruleId": "python.runtime.eol-3.10-and-older"
+            },
+            {
+              "line": "3.4",
+              "vers": "vers:pypi/>=3.4.0|<3.5.0",
+              "end": "2019-03-18",
+              "status": "ended",
+              "ruleId": "python.runtime.eol-3.10-and-older"
+            },
+            {
+              "line": "3.5",
+              "vers": "vers:pypi/>=3.5.0|<3.6.0",
+              "end": "2020-09-30",
+              "status": "ended",
+              "ruleId": "python.runtime.eol-3.10-and-older"
+            },
+            {
+              "line": "3.6",
+              "vers": "vers:pypi/>=3.6.0|<3.7.0",
+              "end": "2021-12-23",
+              "status": "ended",
+              "ruleId": "python.runtime.eol-3.10-and-older"
+            },
+            {
+              "line": "3.7",
+              "vers": "vers:pypi/>=3.7.0|<3.8.0",
+              "end": "2023-06-27",
+              "status": "ended",
+              "ruleId": "python.runtime.eol-3.10-and-older"
+            },
+            {
+              "line": "3.8",
+              "vers": "vers:pypi/>=3.8.0|<3.9.0",
+              "end": "2024-10-07",
+              "status": "ended",
+              "ruleId": "python.runtime.eol-3.10-and-older"
+            },
+            {
+              "line": "3.9",
+              "vers": "vers:pypi/>=3.9.0|<3.10.0",
+              "end": "2025-10-31",
+              "status": "ended",
+              "ruleId": "python.runtime.eol-3.10-and-older"
+            },
+            {
+              "line": "3.10",
+              "vers": "vers:pypi/>=3.10.0|<3.11.0",
+              "start": "2021-10-04",
+              "end": "2026-10-01",
+              "status": "ending",
+              "ruleId": "python.runtime.eol-3.10-and-older"
+            },
+            {
+              "line": "3.11",
+              "vers": "vers:pypi/>=3.11|<3.12",
+              "start": "2022-10-24",
+              "end": "2027-10-31",
+              "status": "ending",
+              "ruleId": "python.runtime.eol-3.11"
+            },
+            {
+              "line": "3.12",
+              "vers": "vers:pypi/>=3.12|<3.13",
+              "start": "2023-10-02",
+              "end": "2028-10-31",
+              "status": "ending",
+              "ruleId": "python.runtime.eol-3.12"
+            },
+            {
+              "line": "3.13",
+              "vers": "vers:pypi/>=3.13|<3.14",
+              "start": "2024-10-07",
+              "end": "2029-10-31",
+              "status": "ending",
+              "ruleId": "python.runtime.eol-3.13"
+            },
+            {
+              "line": "3.14",
+              "vers": "vers:pypi/>=3.14|<3.15",
+              "start": "2025-10-07",
+              "end": "2030-10-31",
+              "status": "ending",
+              "ruleId": "python.runtime.eol-3.14"
+            }
+          ],
+          "recommended": "3.14"
+        }
+      }
+    },
+    {
+      "id": "cache-empty-xdg",
+      "input": {
+        "op": "cachePaths",
+        "mode": "cache",
+        "env": {
+          "XDG_CACHE_HOME": ""
+        },
+        "platform": "linux",
+        "home": "/home/me"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "offing"
+      }
+    },
+    {
+      "id": "cache-empty-local",
+      "input": {
+        "op": "cachePaths",
+        "mode": "cache",
+        "env": {
+          "LOCALAPPDATA": ""
+        },
+        "platform": "win32",
+        "home": "C:\\\\Users\\\\me"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "offing/Cache"
+      }
+    },
+    {
+      "id": "mise-bom",
+      "input": {
+        "op": "mise.parse",
+        "text": "﻿[tools]\nnode = \"20\"\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "tool": "node",
+            "purl": "pkg:generic/nodejs",
+            "value": "20",
+            "line": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "github-actions-yaml-surrogate",
+      "input": {
+        "op": "githubActions",
+        "mode": "runners",
+        "text": "jobs:\n  build:\n    runs-on: \"\\uD83D\\uDE00\"\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "value": "😀",
+            "line": 3,
+            "expression": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "mise-date-time",
+      "input": {
+        "op": "mise.parse",
+        "text": "published = 1979-05-27 07:32:00\n[tools]\nnode = \"20\"\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "tool": "node",
+            "purl": "pkg:generic/nodejs",
+            "value": "20",
+            "line": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "mise-duplicate-tools",
+      "input": {
+        "op": "mise.parse",
+        "text": "[tools]\nnode = \"20\"\n[tools]\npython = \"3.12\"\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "workspaces-pnpm-multiline-plain",
+      "input": {
+        "op": "workspaces",
+        "mode": "npmPatterns",
+        "pnpm": "packages: [some\n  workspace/*]\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "some workspace/*"
+        ]
+      }
+    },
+    {
+      "id": "paths-relative-root-cwd",
+      "input": {
+        "op": "paths.relative",
+        "root": "/",
+        "target": "./src",
+        "cwd": "/work"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "work/src"
+      }
+    },
+    {
+      "id": "paths-relative-absolute-cwd",
+      "input": {
+        "op": "paths.relative",
+        "root": "/",
+        "target": "/work/src",
+        "cwd": "/work"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "work/src"
+      }
+    },
+    {
+      "id": "rule-finding-sort-non-ascii",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "a_b",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "a:b",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "a-ä",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "a_z",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "a-Ä",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "aé",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "npm.ä",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "npm.a",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "npm.z",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "😀",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "1",
+            "location": {
+              "path": "a"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "😀",
+          "1",
+          "a_b",
+          "a_z",
+          "a-ä",
+          "a-Ä",
+          "a:b",
+          "aé",
+          "npm.a",
+          "npm.ä",
+          "npm.z"
+        ]
+      }
+    },
+    {
+      "id": "sdk-define-callable",
+      "input": {
+        "op": "sdk",
+        "mode": "define",
+        "value": {
+          "apiVersion": "offing.detector.v1",
+          "id": "valid-detector",
+          "scan": {
+            "$function": true
+          }
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "apiVersion": "offing.detector.v1",
+          "id": "valid-detector",
+          "scan": "function"
+        }
+      }
+    },
+    {
+      "id": "define-plan-first-rule-priority",
+      "input": {
+        "op": "define",
+        "plan": "filtered",
+        "definition": {
+          "id": "x",
+          "rules": [
+            {
+              "id": "npm.*",
+              "replacement": "first",
+              "reason": "First rule."
+            },
+            {
+              "id": "npm.x",
+              "replacement": "second",
+              "reason": "Second rule."
+            }
+          ]
+        },
+        "root": "/r",
+        "findings": [
+          {
+            "ruleId": "npm.x",
+            "replacement": "second"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "result": {
+            "root": "/r",
+            "findings": []
+          },
+          "refusals": [
+            {
+              "ruleId": "npm.x",
+              "reason": "First rule."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "define-plan-refusal-order",
+      "input": {
+        "op": "define",
+        "plan": "empty",
+        "definition": {
+          "id": "x",
+          "rules": [
+            {
+              "id": "npm.*",
+              "replacement": "next",
+              "reason": "Use next."
+            }
+          ]
+        },
+        "root": "/r",
+        "findings": [
+          {
+            "ruleId": "npm.b",
+            "replacement": "old"
+          },
+          {
+            "ruleId": "npm.a",
+            "replacement": "old"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "result": [],
+          "refusals": [
+            {
+              "ruleId": "npm.b",
+              "reason": "Use next."
+            },
+            {
+              "ruleId": "npm.a",
+              "reason": "Use next."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "define-independent-fixers",
+      "input": {
+        "op": "define",
+        "mode": "independent",
+        "definitions": [
+          {
+            "definition": {
+              "id": "first",
+              "rules": [
+                {
+                  "id": "npm.first",
+                  "replacement": "next",
+                  "reason": "Now next."
+                }
+              ]
+            },
+            "plan": "filtered",
+            "root": "/first",
+            "findings": [
+              {
+                "ruleId": "npm.first",
+                "replacement": "old"
+              }
+            ]
+          },
+          {
+            "definition": {
+              "id": "second",
+              "rules": [
+                "python.second"
+              ]
+            },
+            "plan": "empty",
+            "root": "/second",
+            "findings": [
+              {
+                "ruleId": "python.second"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "result": {
+              "root": "/first",
+              "findings": []
+            },
+            "refusals": [
+              {
+                "ruleId": "npm.first",
+                "reason": "Now next."
+              }
+            ]
+          },
+          {
+            "result": [],
+            "refusals": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "version-ceiling-prerelease-or",
+      "input": {
+        "op": "versionCeiling",
+        "mode": "ceiling",
+        "rules": [
+          {
+            "id": "a",
+            "vers": "vers:npm/>=0.0.1"
+          },
+          {
+            "id": "b",
+            "vers": "vers:npm/>=1.0.0"
+          }
+        ],
+        "constraint": "0.1.0-beta2 || >=1",
+        "segment": 0,
+        "step": 1
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "version-ceiling-wildcard-eq",
+      "input": {
+        "op": "versionCeiling",
+        "mode": "ceiling",
+        "rules": [
+          {
+            "id": "a",
+            "vers": "vers:semver/>=3.8.0"
+          },
+          {
+            "id": "b",
+            "vers": "vers:semver/>=3.9.0"
+          },
+          {
+            "id": "c",
+            "vers": "vers:semver/>=3.10.0"
+          }
+        ],
+        "constraint": "<=3.9",
+        "segment": 1,
+        "step": 1
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "id": "b",
+          "vers": "vers:semver/>=3.9.0"
+        }
+      }
+    },
+    {
+      "id": "version-ceiling-pessimistic",
+      "input": {
+        "op": "versionCeiling",
+        "mode": "ceiling",
+        "rules": [
+          {
+            "id": "a",
+            "vers": "vers:semver/>=3.8.0"
+          },
+          {
+            "id": "b",
+            "vers": "vers:semver/>=3.9.0"
+          }
+        ],
+        "constraint": "~=3.9.0",
+        "segment": 1,
+        "step": 1
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "version-ceiling-two-clauses",
+      "input": {
+        "op": "versionCeiling",
+        "mode": "ceiling",
+        "rules": [
+          {
+            "id": "a",
+            "vers": "vers:semver/>=1.8.0"
+          },
+          {
+            "id": "b",
+            "vers": "vers:semver/>=1.9.0"
+          },
+          {
+            "id": "c",
+            "vers": "vers:semver/>=1.10.0"
+          }
+        ],
+        "constraint": "1.9.8 1.8.0",
+        "segment": 1,
+        "step": 1
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "id": "a",
+          "vers": "vers:semver/>=1.8.0"
+        }
+      }
+    },
+    {
+      "id": "version-containing-wildcard-eq",
+      "input": {
+        "op": "versionCeiling",
+        "mode": "containing",
+        "rules": [
+          {
+            "id": "r",
+            "vers": "vers:semver/==3.9.*"
+          }
+        ],
+        "exact": "3.9.4"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "version-containing-upper-short",
+      "input": {
+        "op": "versionCeiling",
+        "mode": "containing",
+        "rules": [
+          {
+            "id": "r",
+            "vers": "vers:semver/<=3.9"
+          }
+        ],
+        "exact": "3.9.18"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "version-containing-prerelease-range",
+      "input": {
+        "op": "versionCeiling",
+        "mode": "containing",
+        "rules": [
+          {
+            "id": "r",
+            "vers": "vers:npm/>=0.77.0-0|<0.85.0-0"
+          }
+        ],
+        "exact": "0.80.0"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "id": "r",
+          "vers": "vers:npm/>=0.77.0-0|<0.85.0-0"
+        }
+      }
+    },
+    {
+      "id": "mise-array-table-scope",
+      "input": {
+        "op": "mise.parse",
+        "text": "[tools]\nnode = \"20\"\n[[tasks]]\n[tasks.options]\nflag = true\n[[tasks]]\n[tasks.options]\nflag = false\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "tool": "node",
+            "purl": "pkg:generic/nodejs",
+            "value": "20",
+            "line": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "mise-invalid-time",
+      "input": {
+        "op": "mise.parse",
+        "text": "published = 1979-05-27 07:32oops\n[tools]\nnode = \"20\"\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "rule-finding-sort-unicode-extra",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "a_b",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "a:b",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "a-ä",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "a_z",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "a-Ä",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "aé",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "npm.ä",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "npm.a",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "npm.z",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "😀",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "1",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "ﬁ",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "z",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "ä́",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "á",
+            "location": {
+              "path": "a"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "😀",
+          "1",
+          "á",
+          "ä́",
+          "a_b",
+          "a_z",
+          "a-ä",
+          "a-Ä",
+          "a:b",
+          "aé",
+          "ﬁ",
+          "npm.a",
+          "npm.ä",
+          "npm.z",
+          "z"
+        ]
+      }
+    },
+    {
+      "id": "mise-date-rollover",
+      "input": {
+        "op": "mise.parse",
+        "text": "published = 1979-02-29\n[tools]\nnode = \"20\"\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "tool": "node",
+            "purl": "pkg:generic/nodejs",
+            "value": "20",
+            "line": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "mise-time-offset-only",
+      "input": {
+        "op": "mise.parse",
+        "text": "published = 07:32:00Z\n[tools]\nnode = \"20\"\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "mise-time-fraction-without-seconds",
+      "input": {
+        "op": "mise.parse",
+        "text": "published = 07:32.5\n[tools]\nnode = \"20\"\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "mise-array-table-to-table",
+      "input": {
+        "op": "mise.parse",
+        "text": "[tools]\nnode = \"20\"\n[[tasks]]\n[tasks]\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": []
+      }
+    },
+    {
+      "id": "rule-finding-sort-superscript",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "²",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "z",
+            "location": {
+              "path": "a"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "²",
+          "z"
+        ]
+      }
+    },
+    {
+      "id": "rule-finding-sort-fullwidth",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "ｆ",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "g",
+            "location": {
+              "path": "a"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "ｆ",
+          "g"
+        ]
+      }
+    },
+    {
+      "id": "rule-finding-sort-combining-class-order",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "á̧",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "á̧",
+            "location": {
+              "path": "a"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "á̧",
+          "á̧"
+        ]
+      }
+    },
+    {
+      "id": "rule-finding-sort-combining-class-order-reverse",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "á̧",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "á̧",
+            "location": {
+              "path": "a"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "á̧",
+          "á̧"
+        ]
+      }
+    },
+    {
+      "id": "rule-finding-sort-leading-combining",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "́a",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "a",
+            "location": {
+              "path": "a"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "a",
+          "́a"
+        ]
+      }
+    },
+    {
+      "id": "rule-finding-sort-accent-fullwidth",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "é",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "ｅ",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "e",
+            "location": {
+              "path": "a"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "e",
+          "ｅ",
+          "é"
+        ]
+      }
+    },
+    {
+      "id": "rule-finding-sort-combining-superscript",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "2́",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "²",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "2",
+            "location": {
+              "path": "a"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "2",
+          "²",
+          "2́"
+        ]
+      }
+    },
+    {
+      "id": "rule-finding-sort-circled-digit",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "①",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "1",
+            "location": {
+              "path": "a"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "1",
+          "①"
+        ]
+      }
+    },
+    {
+      "id": "rule-finding-sort-arabic-indic",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "١",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "1",
+            "location": {
+              "path": "a"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "١",
+          "1"
+        ]
+      }
+    },
+    {
+      "id": "rule-finding-sort-arabic-indic-reverse",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "1",
+            "location": {
+              "path": "a"
+            }
+          },
+          {
+            "id": "١",
+            "location": {
+              "path": "a"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "1",
+          "١"
+        ]
+      }
+    },
+    {
+      "id": "rule-finding-sort-ligature-accents",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "æ",
+            "location": {
+              "path": "a",
+              "line": 1
+            }
+          },
+          {
+            "id": "aé",
+            "location": {
+              "path": "a",
+              "line": 1
+            }
+          },
+          {
+            "id": "ae",
+            "location": {
+              "path": "a",
+              "line": 1
+            }
+          },
+          {
+            "id": "œ",
+            "location": {
+              "path": "a",
+              "line": 1
+            }
+          },
+          {
+            "id": "oé",
+            "location": {
+              "path": "a",
+              "line": 1
+            }
+          },
+          {
+            "id": "oe",
+            "location": {
+              "path": "a",
+              "line": 1
+            }
+          },
+          {
+            "id": "ß",
+            "location": {
+              "path": "a",
+              "line": 1
+            }
+          },
+          {
+            "id": "sś",
+            "location": {
+              "path": "a",
+              "line": 1
+            }
+          },
+          {
+            "id": "ss",
+            "location": {
+              "path": "a",
+              "line": 1
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "ae",
+          "aé",
+          "æ",
+          "oe",
+          "oé",
+          "œ",
+          "ss",
+          "sś",
+          "ß"
+        ]
+      }
+    },
+    {
+      "id": "rule-finding-sort-fullwidth-case",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "Ａ",
+            "location": {
+              "path": "a",
+              "line": 1
+            }
+          },
+          {
+            "id": "a",
+            "location": {
+              "path": "a",
+              "line": 1
+            }
+          },
+          {
+            "id": "A",
+            "location": {
+              "path": "a",
+              "line": 1
+            }
+          },
+          {
+            "id": "ａ",
+            "location": {
+              "path": "a",
+              "line": 1
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "a",
+          "ａ",
+          "A",
+          "Ａ"
+        ]
+      }
+    },
+    {
+      "id": "rule-finding-sort-digit-forms",
+      "input": {
+        "op": "ruleFinding",
+        "mode": "sort",
+        "findings": [
+          {
+            "id": "②",
+            "location": {
+              "path": "a",
+              "line": 1
+            }
+          },
+          {
+            "id": "2́",
+            "location": {
+              "path": "a",
+              "line": 1
+            }
+          },
+          {
+            "id": "²",
+            "location": {
+              "path": "a",
+              "line": 1
+            }
+          },
+          {
+            "id": "2",
+            "location": {
+              "path": "a",
+              "line": 1
+            }
+          },
+          {
+            "id": "₂",
+            "location": {
+              "path": "a",
+              "line": 1
+            }
+          },
+          {
+            "id": "２",
+            "location": {
+              "path": "a",
+              "line": 1
+            }
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "2",
+          "２",
+          "②",
+          "²",
+          "₂",
+          "2́"
+        ]
+      }
+    }
+  ]
+}
