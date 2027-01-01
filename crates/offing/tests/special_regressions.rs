@@ -714,6 +714,14 @@ fn swift_package_urls_match_whatwg_and_detector_identity() {
             "https://xn--a.example/acme/Example-Library.git",
             "pkg:swift/xn--a.example/acme/example-library",
         ),
+        (
+            "https://%78n--a.example/acme/Example-Library.git",
+            "pkg:swift/xn--a.example/acme/example-library",
+        ),
+        (
+            "https://xn--a.example/acme/a^b.git",
+            "pkg:swift/xn--a.example/acme/a%5eb",
+        ),
     ] {
         assert_eq!(
             swift::index::package_key(url),
@@ -725,6 +733,7 @@ fn swift_package_urls_match_whatwg_and_detector_identity() {
         "https://[invalid]/acme/demo.git",
         "https://256.1/acme/demo.git",
         "https://0x10000000000000000/acme/Example-Library.git",
+        "https://xn--a.example.127/acme/Example-Library.git",
     ] {
         assert_eq!(swift::index::package_key(url), None, "{url}");
     }
@@ -764,6 +773,14 @@ fn swift_package_urls_match_whatwg_and_detector_identity() {
             "https://xn--a.example/acme/Example-Library.git",
             "pkg:swift/xn--a.example/acme/example-library",
         ),
+        (
+            "https://%78n--a.example/acme/Example-Library.git",
+            "pkg:swift/xn--a.example/acme/example-library",
+        ),
+        (
+            "https://xn--a.example/acme/a^b.git",
+            "pkg:swift/xn--a.example/acme/a%5Eb",
+        ),
     ] {
         let rule = rule(json!({
             "id": "swift.package.example-library.deprecated",
@@ -796,6 +813,10 @@ fn swift_package_urls_match_whatwg_and_detector_identity() {
         (
             "https://0x10000000000000000/acme/Example-Library.git",
             "pkg:swift/0x10000000000000000/acme/example-library",
+        ),
+        (
+            "https://xn--a.example.127/acme/Example-Library.git",
+            "pkg:swift/xn--a.example.127/acme/example-library",
         ),
     ] {
         let invalid_rule = rule(json!({

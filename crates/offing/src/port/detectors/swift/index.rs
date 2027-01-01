@@ -23,7 +23,6 @@ use serde_json::{Map, Value, json};
 use std::path::Path;
 use std::sync::LazyLock;
 use velella_ebb::purl::purl_identity;
-use velella_ebb::validate::js::url as parse_js_url;
 
 const MAXIMUM_DEPTH: usize = 8;
 const MAXIMUM_FILES: usize = 500;
@@ -103,50 +102,104 @@ fn strip_git_suffix(text: &str) -> String {
     GIT_SUFFIX.replace(text, "").into_owned()
 }
 
-fn ascii_xn_authority(url: &str) -> bool {
-    let Some((_, rest)) = url.split_once(':') else {
-        return false;
-    };
-    let rest = rest.trim_start_matches(['/', '\\']);
-    let end = rest.find(['/', '\\', '?', '#']).unwrap_or(rest.len());
-    let authority = &rest[..end];
-    let host = authority
-        .rsplit_once('@')
-        .map_or(authority, |(_, host)| host);
-    if !host.is_ascii() {
-        return false;
+fn decode_host_percent(text: &str) -> Option<String> {
+    let bytes = text.as_bytes();
+    let mut output = Vec::with_capacity(bytes.len());
+    let mut index = 0;
+    while index < bytes.len() {
+        if bytes[index] == b'%' {
+            let high = char::from(*bytes.get(index + 1)?).to_digit(16)?;
+            let low = char::from(*bytes.get(index + 2)?).to_digit(16)?;
+            output.push((high * 16 + low) as u8);
+            index += 3;
+        } else {
+            output.push(bytes[index]);
+            index += 1;
+        }
     }
-    host.split(':')
-        .next()
-        .unwrap_or(host)
-        .split('.')
+    if !output.is_ascii() {
+        return None;
+    }
+    String::from_utf8(output).ok()
+}
+
+fn sanitize_ascii_xn_url(url: &str) -> Option<(String, String)> {
+    let cleaned: String = url
+        .chars()
+        .filter(|character| !matches!(character, '\t' | '\n' | '\r'))
+        .collect();
+    let candidate = cleaned.trim_matches(|character: char| character <= ' ');
+    let colon = candidate.find(':')?;
+    let rest = &candidate[colon + 1..];
+    let rest_start = colon + 1;
+    let after_slashes = rest.trim_start_matches(['/', '\\']);
+    let authority_start = rest_start + (rest.len() - after_slashes.len());
+    let authority_end = after_slashes
+        .find(['/', '\\', '?', '#'])
+        .unwrap_or(after_slashes.len());
+    let authority = &after_slashes[..authority_end];
+    let host_offset_in_authority = authority.rfind('@').map_or(0, |index| index + 1);
+    let host_port = &authority[host_offset_in_authority..];
+    if host_port.starts_with('[') {
+        return None;
+    }
+    let raw_host = match host_port.rsplit_once(':') {
+        Some((host, _)) if !host.contains(':') => host,
+        _ => host_port,
+    };
+    let host = decode_host_percent(raw_host)?;
+    let labels: Vec<&str> = host.split('.').collect();
+    if !labels
+        .iter()
         .any(|label| label.to_ascii_lowercase().starts_with("xn--"))
+    {
+        return None;
+    }
+    let safe_host = labels
+        .iter()
+        .map(|label| {
+            if label.to_ascii_lowercase().starts_with("xn--") {
+                "example"
+            } else {
+                label
+            }
+        })
+        .collect::<Vec<_>>()
+        .join(".");
+    let host_start = authority_start + host_offset_in_authority;
+    let host_end = host_start + raw_host.len();
+    let sanitized = format!(
+        "{}{}{}",
+        &candidate[..host_start],
+        safe_host,
+        &candidate[host_end..]
+    );
+    Some((sanitized, host.to_ascii_lowercase()))
 }
 
 /// Parse the SwiftPM package URL semantics the baseline reads through `new URL` and `packageKey`.
 pub fn package_key(url: &str) -> Option<String> {
-    let (host, path) = match url::Url::parse(url) {
-        Ok(parsed) => {
-            if parsed.scheme() != "https" && parsed.scheme() != "http" {
-                return None;
-            }
-            let mut host = parsed.host_str()?.to_owned();
-            if let Some(port) = parsed.port() {
-                host.push_str(&format!(":{port}"));
-            }
-            (host, parsed.path().to_owned())
-        }
-        Err(url::ParseError::IdnaError) if ascii_xn_authority(url) => {
+    let (parsed, original_host) = match url::Url::parse(url) {
+        Ok(parsed) => (parsed, None),
+        Err(url::ParseError::IdnaError) => {
             // Node 24 (ada 4) accepts ASCII `xn--` labels without punycode validation.
-            let parsed = parse_js_url(url)?;
-            if parsed.protocol != "https:" && parsed.protocol != "http:" {
-                return None;
-            }
-            (parsed.host, parsed.path)
+            let (sanitized, host) = sanitize_ascii_xn_url(url)?;
+            let parsed = url::Url::parse(&sanitized).ok()?;
+            (parsed, Some(host))
         }
         Err(_) => return None,
     };
-    let path = strip_git_suffix(path.trim_end_matches('/'));
+    if parsed.scheme() != "https" && parsed.scheme() != "http" {
+        return None;
+    }
+    let mut host = match original_host {
+        Some(host) => host,
+        None => parsed.host_str()?.to_owned(),
+    };
+    if let Some(port) = parsed.port() {
+        host.push_str(&format!(":{port}"));
+    }
+    let path = strip_git_suffix(parsed.path().trim_end_matches('/'));
     if path.is_empty() {
         return None;
     }
