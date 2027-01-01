@@ -64,6 +64,8 @@ pub mod nix_bazel;
 
 pub mod npm;
 
+pub mod package_support;
+
 pub mod php;
 
 pub mod python;

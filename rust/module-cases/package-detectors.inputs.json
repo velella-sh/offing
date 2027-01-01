@@ -1,0 +1,5082 @@
+[
+  {
+    "id": "0001:deno-json:tests/fixtures/deno/deno-1/deno.json",
+    "input": {
+      "op": "deno.parse",
+      "fn": "parseDenoJson",
+      "text": "{\n  \"deno\": \"1.38.0\"\n}\n"
+    }
+  },
+  {
+    "id": "0002:deno-json:tests/fixtures/deno/negative/deno.json",
+    "input": {
+      "op": "deno.parse",
+      "fn": "parseDenoJson",
+      "text": "{\n  \"deno\": \"^1.38.0\",\n  \"engines\": {\n    \"deno\": \">=1.0.0\"\n  }\n}\n"
+    }
+  },
+  {
+    "id": "0003:deno-bunfig:tests/fixtures/deno/negative/bunfig.toml",
+    "input": {
+      "op": "deno.parse",
+      "fn": "parseBunfig",
+      "text": "version = \"^1.1.0\"\n"
+    }
+  },
+  {
+    "id": "0004:deno-bun:tests/fixtures/deno/negative/.bun-version",
+    "input": {
+      "op": "deno.parse",
+      "fn": "parseBunVersion",
+      "text": "latest\n"
+    }
+  },
+  {
+    "id": "0005:deno-json:tests/fixtures/deno/malformed/deno.json",
+    "input": {
+      "op": "deno.parse",
+      "fn": "parseDenoJson",
+      "text": "{{{invalid json\n"
+    }
+  },
+  {
+    "id": "0006:deno-bunfig:tests/fixtures/deno/malformed/bunfig.toml",
+    "input": {
+      "op": "deno.parse",
+      "fn": "parseBunfig",
+      "text": "[[[invalid toml\n"
+    }
+  },
+  {
+    "id": "0007:deno-json:tests/fixtures/deno/zero/deno.json",
+    "input": {
+      "op": "deno.parse",
+      "fn": "parseDenoJson",
+      "text": "{\n  \"deno\": \"2.0.0\"\n}\n"
+    }
+  },
+  {
+    "id": "0008:deno-bun:tests/fixtures/deno/zero/.bun-version",
+    "input": {
+      "op": "deno.parse",
+      "fn": "parseBunVersion",
+      "text": "1.1.20\n"
+    }
+  },
+  {
+    "id": "0009:deno-tool:tests/fixtures/deno/tool-versions/.tool-versions",
+    "input": {
+      "op": "deno.parse",
+      "fn": "parseToolVersions",
+      "text": "# Managed runtimes for this project.\nnodejs 20.11.0\ndeno 1.46.2\nbun 1.0.29 0.8.1\n"
+    }
+  },
+  {
+    "id": "0010:deno-tool:tests/fixtures/deno/negative/.tool-versions",
+    "input": {
+      "op": "deno.parse",
+      "fn": "parseToolVersions",
+      "text": "deno system\nbun latest\ndeno ^1.46.2\nbun >=1.0.0\ndeno 1.46.x\nbun $BUN_VERSION\n"
+    }
+  },
+  {
+    "id": "0011:deno-tool:tests/fixtures/deno/zero/.tool-versions",
+    "input": {
+      "op": "deno.parse",
+      "fn": "parseToolVersions",
+      "text": "deno 2.3.1\nbun 1.2.4\nnodejs 22.11.0\n"
+    }
+  },
+  {
+    "id": "0012:deno-exact:0",
+    "input": {
+      "op": "deno.parse",
+      "fn": "exactVersionPin",
+      "text": "1.38.0"
+    }
+  },
+  {
+    "id": "0013:deno-exact:1",
+    "input": {
+      "op": "deno.parse",
+      "fn": "exactVersionPin",
+      "text": "v1.40.1"
+    }
+  },
+  {
+    "id": "0014:deno-exact:2",
+    "input": {
+      "op": "deno.parse",
+      "fn": "exactVersionPin",
+      "text": "bun-v1.1.20"
+    }
+  },
+  {
+    "id": "0015:deno-exact:3",
+    "input": {
+      "op": "deno.parse",
+      "fn": "exactVersionPin",
+      "text": "bun-1.0.0"
+    }
+  },
+  {
+    "id": "0016:deno-exact:4",
+    "input": {
+      "op": "deno.parse",
+      "fn": "exactVersionPin",
+      "text": "deno-v2.0.0"
+    }
+  },
+  {
+    "id": "0017:deno-exact:5",
+    "input": {
+      "op": "deno.parse",
+      "fn": "exactVersionPin",
+      "text": "^1.0.0"
+    }
+  },
+  {
+    "id": "0018:deno-exact:6",
+    "input": {
+      "op": "deno.parse",
+      "fn": "exactVersionPin",
+      "text": "~1.1.0"
+    }
+  },
+  {
+    "id": "0019:deno-exact:7",
+    "input": {
+      "op": "deno.parse",
+      "fn": "exactVersionPin",
+      "text": ">=1.0.0"
+    }
+  },
+  {
+    "id": "0020:deno-exact:8",
+    "input": {
+      "op": "deno.parse",
+      "fn": "exactVersionPin",
+      "text": "1.x"
+    }
+  },
+  {
+    "id": "0021:deno-exact:9",
+    "input": {
+      "op": "deno.parse",
+      "fn": "exactVersionPin",
+      "text": "1.0.*"
+    }
+  },
+  {
+    "id": "0022:deno-exact:10",
+    "input": {
+      "op": "deno.parse",
+      "fn": "exactVersionPin",
+      "text": "latest"
+    }
+  },
+  {
+    "id": "0023:deno-exact:11",
+    "input": {
+      "op": "deno.parse",
+      "fn": "exactVersionPin",
+      "text": "$BUN_VERSION"
+    }
+  },
+  {
+    "id": "0024:deno-exact:12",
+    "input": {
+      "op": "deno.parse",
+      "fn": "exactVersionPin",
+      "text": ""
+    }
+  },
+  {
+    "id": "0025:deno-bun-inline:0",
+    "input": {
+      "op": "deno.parse",
+      "fn": "parseBunVersion",
+      "text": "1.1.20\n"
+    }
+  },
+  {
+    "id": "0026:deno-bun-inline:1",
+    "input": {
+      "op": "deno.parse",
+      "fn": "parseBunVersion",
+      "text": "# bun version\n  v1.0.0 \n"
+    }
+  },
+  {
+    "id": "0027:deno-bun-inline:2",
+    "input": {
+      "op": "deno.parse",
+      "fn": "parseBunVersion",
+      "text": "^1.0.0\n"
+    }
+  },
+  {
+    "id": "0028:deno-bun-inline:3",
+    "input": {
+      "op": "deno.parse",
+      "fn": "parseBunVersion",
+      "text": "latest\n"
+    }
+  },
+  {
+    "id": "0029:deno-bun-inline:4",
+    "input": {
+      "op": "deno.parse",
+      "fn": "parseBunVersion",
+      "text": ""
+    }
+  },
+  {
+    "id": "0030:deno-bunfig-inline",
+    "input": {
+      "op": "deno.parse",
+      "fn": "parseBunfig",
+      "text": "\n# config\nversion = \"1.1.20\"\n[runtime]\nbun = \"1.0.0\"\n"
+    }
+  },
+  {
+    "id": "0031:deno-bunfig-range",
+    "input": {
+      "op": "deno.parse",
+      "fn": "parseBunfig",
+      "text": "version = \"^1.1.0\"\n"
+    }
+  },
+  {
+    "id": "0032:deno-json-inline",
+    "input": {
+      "op": "deno.parse",
+      "fn": "parseDenoJson",
+      "text": "\n// deno config\n{\n  \"deno\": \"1.38.0\",\n  \"engines\": {\n    \"deno\": \"1.40.0\",\n    \"bun\": \"1.0.0\"\n  }\n}\n"
+    }
+  },
+  {
+    "id": "0033:deno-json-range",
+    "input": {
+      "op": "deno.parse",
+      "fn": "parseDenoJson",
+      "text": "{\"deno\":\"^1.38.0\",\"engines\":{\"deno\":\">=1.0.0\"}}"
+    }
+  },
+  {
+    "id": "0034:rust-toml:tests/fixtures/rust/positive/Cargo.toml.fixture",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseCargoToml",
+      "text": "[package]\nname = \"positive\"\nversion = \"0.1.0\"\nedition = \"2021\"\nrust-version = \"1.70\"\n\n[dependencies]\nfailure = \"0.1.8\"\ntempdir = { version = \"0.3\", optional = true }\nserde = { version = \"1.0\", features = [\"derive\"] }\nconsole = { package = \"atty\", version = \"0.2.14\" }\n\n[dev-dependencies]\nansi_term = \"0.12\"\n\n[build-dependencies]\ncc = \"1.0\"\n\n[target.'cfg(unix)'.dependencies]\nlibc = \"0.2\"\n"
+    }
+  },
+  {
+    "id": "0035:rust-lock:tests/fixtures/rust/positive/Cargo.lock.fixture",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseCargoLock",
+      "text": "# This file is automatically @generated by Cargo.\n# It is not intended for manual editing.\nversion = 3\n\n[[package]]\nname = \"failure\"\nversion = \"0.1.8\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"d32e9bcbec8e8d4cdb2c0a5d8ab3ef1d2c1c4a1b0b3b1d1b0d4a1e5f3f1a2b3c\"\n\n[[package]]\nname = \"positive\"\nversion = \"0.1.0\"\ndependencies = [\n \"failure\",\n \"serde\",\n]\n\n[[package]]\nname = \"serde\"\nversion = \"1.0.197\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"3fb1c873e1b9b056a4dc4c0c198b24c3ffa059243875552b2bd0933b1aee4ce2\"\n"
+    }
+  },
+  {
+    "id": "0036:rust-toolchain:tests/fixtures/rust/positive/rust-toolchain.toml",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseRustToolchain",
+      "text": "[toolchain]\nchannel = \"1.70.0\"\ncomponents = [\"rustfmt\", \"clippy\"]\n"
+    }
+  },
+  {
+    "id": "0037:rust-toml:tests/fixtures/rust/positive/workspace/Cargo.toml.fixture",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseCargoToml",
+      "text": "[workspace]\nmembers = [\"crates/*\"]\n\n[workspace.package]\nedition = \"2018\"\n\n[workspace.dependencies]\nfailure = \"0.1\"\nserde = \"1\"\n"
+    }
+  },
+  {
+    "id": "0038:rust-toml:tests/fixtures/rust/negative/Cargo.toml.fixture",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseCargoToml",
+      "text": "# failure = \"0.1.8\"\n[package]\nname = \"negative\"\nversion = \"0.1.0\"\nedition = \"2021\"\ndescription = \"uses failure = \\\"0.1\\\" and tempdir = \\\"0.3\\\" in prose only\"\n\n[features]\nfailure = []\n\n[dependencies]\nserde = \"1.0\"\nlocal = { path = \"../local\" }\nfork = { git = \"https://example.com/fork.git\" }\ninherited = { workspace = true }\ndynamic = \"${CRATE_VERSION}\"\n\n[package.metadata.docs]\ntempdir = \"0.3\"\n"
+    }
+  },
+  {
+    "id": "0039:rust-lock:tests/fixtures/rust/negative/Cargo.lock.fixture",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseCargoLock",
+      "text": "# failure 0.1.8 is only mentioned in a comment\nversion = 3\n\n[[package]]\nname = \"serde\"\nversion = \"1.0.197\"\n"
+    }
+  },
+  {
+    "id": "0040:rust-toolchain:tests/fixtures/rust/negative/rust-toolchain.toml",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseRustToolchain",
+      "text": "# channel = \"1.60.0\"\n[toolchain]\nchannel = \"stable\"\n"
+    }
+  },
+  {
+    "id": "0041:rust-toml:tests/fixtures/rust/zero/Cargo.toml.fixture",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseCargoToml",
+      "text": "[package]\nname = \"zero\"\nversion = \"0.1.0\"\nedition = \"2024\"\n\n[dependencies]\nserde = \"1.0\"\n"
+    }
+  },
+  {
+    "id": "0042:rust-toolchain:tests/fixtures/rust/zero/rust-toolchain.toml",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseRustToolchain",
+      "text": "[toolchain]\nchannel = \"stable\"\n"
+    }
+  },
+  {
+    "id": "0043:rust-toml:tests/fixtures/rust/malformed/Cargo.toml.fixture",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseCargoToml",
+      "text": "[package\nname = \"broken\"\n[dependencies\nfailure = "
+    }
+  },
+  {
+    "id": "0044:rust-lock:tests/fixtures/rust/malformed/Cargo.lock.fixture",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseCargoLock",
+      "text": "[[package]]\nname = \"failure\"\nversion = \n"
+    }
+  },
+  {
+    "id": "0045:rust-toolchain:tests/fixtures/rust/malformed/rust-toolchain.toml",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseRustToolchain",
+      "text": "[toolchain\nchannel = "
+    }
+  },
+  {
+    "id": "0046:rust-legacy",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseRustToolchain",
+      "text": "1.65.0\n"
+    }
+  },
+  {
+    "id": "0047:rust-toml-inline:0",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseCargoToml",
+      "text": "[dependencies.failure]\nversion = \"0.1\"\n\n[dependencies.console]\npackage = \"atty\"\nversion = \"0.2\"\n\n[dependencies]\ninherited.workspace = true\ndotted.version = \"3\"\n\n[dependencies.local]\npath = \"../local\""
+    }
+  },
+  {
+    "id": "0048:rust-toml-inline:1",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseCargoToml",
+      "text": "[dependencies]\r\nfailure = '0.1' # old\r\nserde = { version = \"1\", optional = true } # keep\r\n"
+    }
+  },
+  {
+    "id": "0049:rust-toml-inline:2",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseCargoToml",
+      "text": "[dependencies]\nserde = { version = \"1\", features = [\n  \"derive\",\n] }\nfailure = \"0.1\"\n\n[package]\nedition = \"2021\"\n"
+    }
+  },
+  {
+    "id": "0050:rust-toml-inline:3",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseCargoToml",
+      "text": "[dependencies]\nbytes = { path = '../bytes' }\nserde = { git = 'https://x' }\nfoo = { workspace = true }\nbar = \"${V}\"\n"
+    }
+  },
+  {
+    "id": "0051:rust-lock-inline:0",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseCargoLock",
+      "text": "[[package]]\nname = \"a\"\nversion = \"1.0.0\"\nsource = \"git+https://example.com/a#abc\"\n\n[[package]]\nname = \"b\"\nversion = \"2.0.0\"\nsource = \"sparse+https://index.crates.io/\""
+    }
+  },
+  {
+    "id": "0052:rust-lock-inline:1",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseCargoLock",
+      "text": "[[package]]\nname = \"a\"\nversion = \"1.0.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\ndependencies = [\n \"b\",\n]"
+    }
+  },
+  {
+    "id": "0053:rust-lock-inline:2",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseCargoLock",
+      "text": "\u0000"
+    }
+  },
+  {
+    "id": "0054:rust-lock-inline:3",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseCargoLock",
+      "text": ""
+    }
+  },
+  {
+    "id": "0055:rust-lock-inline:4",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseCargoLock",
+      "text": "version = 3\n"
+    }
+  },
+  {
+    "id": "0056:rust-toolchain-inline:0",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseRustToolchain",
+      "text": "# a comment\n\n1.60.0 # pinned\n"
+    }
+  },
+  {
+    "id": "0057:rust-toolchain-inline:1",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseRustToolchain",
+      "text": "[toolchain]\r\nchannel = '1.75.0'\r\n"
+    }
+  },
+  {
+    "id": "0058:rust-toolchain-inline:2",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseRustToolchain",
+      "text": "[toolchain]\nchannel = 'nightly-2024-01-01'\n"
+    }
+  },
+  {
+    "id": "0059:rust-toolchain-inline:3",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseRustToolchain",
+      "text": "[toolchain]\ncomponents = [\"clippy\"]\n"
+    }
+  },
+  {
+    "id": "0060:rust-toolchain-inline:4",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseRustToolchain",
+      "text": "[toolchain]\nchannel = 17\n"
+    }
+  },
+  {
+    "id": "0061:rust-toolchain-inline:5",
+    "input": {
+      "op": "rust.parse",
+      "fn": "parseRustToolchain",
+      "text": ""
+    }
+  },
+  {
+    "id": "0062:php-composer-json:tests/fixtures/php/positive/composer.json.fixture",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "{\n  \"name\": \"offing/php-positive\",\n  \"require\": {\n    \"php\": \">=7.4\",\n    \"monolog/monolog\": \"2.9.1\",\n    \"symfony/http-foundation\": \"5.4.0\"\n  },\n  \"require-dev\": {\n    \"phpunit/phpunit\": \"9.6.0\"\n  },\n  \"config\": {\n    \"platform\": {\n      \"php\": \"7.4.33\"\n    }\n  }\n}\n"
+    }
+  },
+  {
+    "id": "0063:php-composer-lock:tests/fixtures/php/positive/composer.lock.fixture",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerLock",
+      "text": "{\n  \"packages\": [\n    {\n      \"name\": \"monolog/monolog\",\n      \"version\": \"2.9.1\",\n      \"abandoned\": false\n    },\n    {\n      \"name\": \"old/abandoned\",\n      \"version\": \"1.0.0\",\n      \"abandoned\": \"new/replacement\"\n    },\n    {\n      \"name\": \"symfony/http-foundation\",\n      \"version\": \"5.4.0\"\n    }\n  ],\n  \"packages-dev\": [\n    {\n      \"name\": \"phpunit/phpunit\",\n      \"version\": \"9.6.0\"\n    }\n  ],\n  \"platform\": {\n    \"php\": \"7.4.33\"\n  },\n  \"platform-dev\": [],\n  \"plugin-api-version\": \"2.3.0\"\n}\n"
+    }
+  },
+  {
+    "id": "0064:php-version:tests/fixtures/php/positive/.php-version",
+    "input": {
+      "op": "php.parse",
+      "fn": "parsePhpVersion",
+      "text": "7.4.33\n"
+    }
+  },
+  {
+    "id": "0065:php-tool-versions:tests/fixtures/php/positive/.tool-versions",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseToolVersions",
+      "text": "nodejs 20.11.0\nphp 7.4.33\n"
+    }
+  },
+  {
+    "id": "0066:php-composer-json:tests/fixtures/php/negative/composer.json.fixture",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "{\n  \"name\": \"offing/php-negative\",\n  \"description\": \"Mentions php 7.4.33 in prose only\",\n  \"require\": {\n    \"ext-json\": \"*\",\n    \"monolog/monolog\": \"${MONOLOG_VERSION}\",\n    \"symfony/http-foundation\": \"*\"\n  },\n  \"extra\": {\n    \"php\": \"7.4.33\"\n  },\n  \"config\": {\n    \"sort-packages\": true,\n    \"platform\": {\n      \"ext-gd\": \"1\"\n    }\n  }\n}\n"
+    }
+  },
+  {
+    "id": "0067:php-composer-lock:tests/fixtures/php/negative/composer.lock.fixture",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerLock",
+      "text": "{\n  \"packages\": [],\n  \"packages-dev\": [],\n  \"platform\": {\n    \"ext-json\": \"*\"\n  },\n  \"platform-dev\": {\n    \"php\": \"${PHP_VERSION}\"\n  },\n  \"plugin-api-version\": \"2.3.0\"\n}\n"
+    }
+  },
+  {
+    "id": "0068:php-version:tests/fixtures/php/negative/.php-version",
+    "input": {
+      "op": "php.parse",
+      "fn": "parsePhpVersion",
+      "text": "# 7.4.33\nsystem\n"
+    }
+  },
+  {
+    "id": "0069:php-tool-versions:tests/fixtures/php/negative/.tool-versions",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseToolVersions",
+      "text": "# php 7.4.33\nnodejs 20.11.0\nphp latest\nphp ${PHP_VERSION}\n"
+    }
+  },
+  {
+    "id": "0070:php-composer-json:tests/fixtures/php/zero/composer.json.fixture",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "{\n  \"name\": \"offing/php-zero\",\n  \"require\": {\n    \"php\": \">=8.3\",\n    \"monolog/monolog\": \"3.8.0\"\n  },\n  \"config\": {\n    \"platform\": {\n      \"php\": \"8.3.12\"\n    }\n  }\n}\n"
+    }
+  },
+  {
+    "id": "0071:php-composer-lock:tests/fixtures/php/zero/composer.lock.fixture",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerLock",
+      "text": "{\n  \"packages\": [\n    {\n      \"name\": \"monolog/monolog\",\n      \"version\": \"3.8.0\",\n      \"abandoned\": false\n    }\n  ],\n  \"packages-dev\": [],\n  \"platform\": {\n    \"php\": \"8.3.12\"\n  },\n  \"platform-dev\": [],\n  \"plugin-api-version\": \"2.6.0\"\n}\n"
+    }
+  },
+  {
+    "id": "0072:php-version:tests/fixtures/php/zero/.php-version",
+    "input": {
+      "op": "php.parse",
+      "fn": "parsePhpVersion",
+      "text": "8.3.12\n"
+    }
+  },
+  {
+    "id": "0073:php-tool-versions:tests/fixtures/php/zero/.tool-versions",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseToolVersions",
+      "text": "nodejs 22.11.0\nphp 8.3.12\n"
+    }
+  },
+  {
+    "id": "0074:php-composer-json:tests/fixtures/php/malformed/composer.json.fixture",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "{\n  \"name\": \"offing/php-malformed\",\n  \"require\": {\n    \"php\": \">=7.4\",\n    \"monolog/monolog\": \"2.9.1\n}\n"
+    }
+  },
+  {
+    "id": "0075:php-composer-lock:tests/fixtures/php/malformed/composer.lock.fixture",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerLock",
+      "text": "{\n  \"packages\": [\n    {\n      \"name\": \"monolog/monolog\",\n      \"version\": \"2.9.1\",\n      \"abandoned\":\n"
+    }
+  },
+  {
+    "id": "0076:php-version:tests/fixtures/php/malformed/.php-version",
+    "input": {
+      "op": "php.parse",
+      "fn": "parsePhpVersion",
+      "text": ""
+    }
+  },
+  {
+    "id": "0077:php-tool-versions:tests/fixtures/php/malformed/.tool-versions",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseToolVersions",
+      "text": "php\n"
+    }
+  },
+  {
+    "id": "0078:php-composer-json-inline:0",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "{\"require\":{\"php\":\"\"}}\n"
+    }
+  },
+  {
+    "id": "0079:php-composer-json-inline:1",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "{\"require\":{\"php\":\"*\"}}\n"
+    }
+  },
+  {
+    "id": "0080:php-composer-json-inline:2",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "{\"require\":{\"php\":\"${PHP_VERSION}\"}}\n"
+    }
+  },
+  {
+    "id": "0081:php-composer-json-inline:3",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "{\"require\":{\"php\":7.4}}\n"
+    }
+  },
+  {
+    "id": "0082:php-composer-json-inline:4",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "{\"require\":{\"monolog/monolog\":\"*\"}}\n"
+    }
+  },
+  {
+    "id": "0083:php-composer-json-inline:5",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "{\"require\":{\"monolog/monolog\":\"${V}\"}}\n"
+    }
+  },
+  {
+    "id": "0084:php-composer-json-inline:6",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "{\"require\":{\"ext-json\":\"*\"}}\n"
+    }
+  },
+  {
+    "id": "0085:php-composer-json-inline:7",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "{\"require\":{\"not-a-package\":\"1.0.0\"}}\n"
+    }
+  },
+  {
+    "id": "0086:php-composer-json-inline:8",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "{\"extra\":{\"php\":\"7.4.33\"}}\n"
+    }
+  },
+  {
+    "id": "0087:php-composer-json-inline:9",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "{\"config\":{\"platform\":{\"ext-gd\":\"1\"}}}\n"
+    }
+  },
+  {
+    "id": "0088:php-composer-json-inline:10",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "{\"config\":{\"platform\":{\"php\":\"*\"}}}\n"
+    }
+  },
+  {
+    "id": "0089:php-composer-json-inline:11",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "{\"config\":{\"platform\":{\"php\":\"${PHP_VERSION}\"}}}\n"
+    }
+  },
+  {
+    "id": "0090:php-composer-json-inline:12",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "{\"require\":{\"php\":\">=7.4\",}}\n"
+    }
+  },
+  {
+    "id": "0091:php-composer-json-inline:13",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "{\"require\":{\"php\":\">=7.4\""
+    }
+  },
+  {
+    "id": "0092:php-composer-json-inline:14",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "{"
+    }
+  },
+  {
+    "id": "0093:php-composer-json-inline:15",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "}"
+    }
+  },
+  {
+    "id": "0094:php-composer-json-inline:16",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "\u0000\u0001"
+    }
+  },
+  {
+    "id": "0095:php-composer-json-inline:17",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "}}}\n"
+    }
+  },
+  {
+    "id": "0096:php-composer-json-inline:18",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "\r\n\r\n"
+    }
+  },
+  {
+    "id": "0097:php-composer-json-inline:19",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "{\r\n  \"require\": {\r\n    \"php\": \">=8.2\",\r\n\r\n    \"monolog/monolog\": \"3.0.0\"\r\n  },\r\n  \"config\": {\r\n    \"platform\": {\r\n      \"php\": \"8.2.0\"\r\n    }\r\n  }\r\n}\r\n"
+    }
+  },
+  {
+    "id": "0098:php-composer-json-inline:20",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "{\"require\":{\"a/b\":\"1.0.0\",\n\"a/b\":\"2.0.0\"}}\n"
+    }
+  },
+  {
+    "id": "0099:php-composer-json-inline:21",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "{\"require-dev\":{\"a/b\":\"1.0.0\",\n\"a/b\":\"2.0.0\"}}\n"
+    }
+  },
+  {
+    "id": "0100:php-composer-json-inline:22",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "{\"require\":{\"a/b\":\"1.0.0\",\"c/d\":\"2.0.0\",\"a/b\":\"3.0.0\"}}\n"
+    }
+  },
+  {
+    "id": "0101:php-composer-json-inline:23",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "{ // c\n \"require\": {\"php\": \"^8.1\"} }"
+    }
+  },
+  {
+    "id": "0102:php-composer-json-inline:24",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "{ /* c */ \"require\": {\"php\": \"^8.1\"} }"
+    }
+  },
+  {
+    "id": "0103:php-composer-json-inline:25",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "{\"require\":{\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\":\"1.0.0\"}}\n"
+    }
+  },
+  {
+    "id": "0104:php-composer-json-inline:26",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerJson",
+      "text": "{\"require\":{\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\":\"1.0.0\"}}\n"
+    }
+  },
+  {
+    "id": "0105:php-composer-lock-inline:0",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerLock",
+      "text": "{\"packages\":[{\"name\":\"a/b\",\"version\":\"\"}]}\n"
+    }
+  },
+  {
+    "id": "0106:php-composer-lock-inline:1",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerLock",
+      "text": "{\"packages\":[{\"name\":\"a/b\",\"version\":\"*\"}]}\n"
+    }
+  },
+  {
+    "id": "0107:php-composer-lock-inline:2",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerLock",
+      "text": "{\"packages\":[{\"name\":\"a/b\",\"version\":\"${V}\"}]}\n"
+    }
+  },
+  {
+    "id": "0108:php-composer-lock-inline:3",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerLock",
+      "text": "{\"packages\":[{\"name\":\"a/b\",\"version\":1}]}\n"
+    }
+  },
+  {
+    "id": "0109:php-composer-lock-inline:4",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerLock",
+      "text": "{\"packages\":[{\"name\":\"not-a-package\",\"version\":\"1.0.0\"}]}\n"
+    }
+  },
+  {
+    "id": "0110:php-composer-lock-inline:5",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerLock",
+      "text": "{\"packages\":[{\"name\":\"ext-json\",\"version\":\"1.0.0\"}]}\n"
+    }
+  },
+  {
+    "id": "0111:php-composer-lock-inline:6",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerLock",
+      "text": "{\"packages\":[{\"version\":\"1.0.0\"}]}\n"
+    }
+  },
+  {
+    "id": "0112:php-composer-lock-inline:7",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerLock",
+      "text": "{\"packages\":[{\"name\":\"a/b\"}]}\n"
+    }
+  },
+  {
+    "id": "0113:php-composer-lock-inline:8",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerLock",
+      "text": "{\"platform\":{\"ext-json\":\"*\"}}\n"
+    }
+  },
+  {
+    "id": "0114:php-composer-lock-inline:9",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerLock",
+      "text": "{\"platform\":{\"php\":\"*\"}}\n"
+    }
+  },
+  {
+    "id": "0115:php-composer-lock-inline:10",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerLock",
+      "text": "{\"platform\":{\"php\":\"${PHP_VERSION}\"}}\n"
+    }
+  },
+  {
+    "id": "0116:php-composer-lock-inline:11",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerLock",
+      "text": "{\"platform-dev\":{\"php\":\"8.3.12\"}}\n"
+    }
+  },
+  {
+    "id": "0117:php-composer-lock-inline:12",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerLock",
+      "text": "{\"plugin-api-version\":\"2.3.0\"}\n"
+    }
+  },
+  {
+    "id": "0118:php-composer-lock-inline:13",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerLock",
+      "text": "{\"packages\":[{\"name\":\"a/b\",\"version\":\"1.0.0\",}]}\n"
+    }
+  },
+  {
+    "id": "0119:php-composer-lock-inline:14",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerLock",
+      "text": "{\"packages\":[{\"name\":\"a/b\",\"version\":\"1.0.0\""
+    }
+  },
+  {
+    "id": "0120:php-composer-lock-inline:15",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerLock",
+      "text": "{"
+    }
+  },
+  {
+    "id": "0121:php-composer-lock-inline:16",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerLock",
+      "text": "}"
+    }
+  },
+  {
+    "id": "0122:php-composer-lock-inline:17",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerLock",
+      "text": "\r\n\r\n"
+    }
+  },
+  {
+    "id": "0123:php-composer-lock-inline:18",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerLock",
+      "text": "{\r\n  \"packages\": [\r\n    {\r\n      \"name\": \"old/pkg\",\r\n      \"version\": \"1.0.0\",\r\n      \"abandoned\": true\r\n    }\r\n  ],\r\n  \"platform\": {\r\n    \"php\": \"8.2.0\"\r\n  }\r\n}\r\n"
+    }
+  },
+  {
+    "id": "0124:php-composer-lock-inline:19",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerLock",
+      "text": "{ // c\n \"packages\": [{\"name\":\"a/b\",\"version\":\"1.0.0\"}] }"
+    }
+  },
+  {
+    "id": "0125:php-composer-lock-inline:20",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseComposerLock",
+      "text": "{\"packages\":[{\"name\":\"a/b\",\"version\":\"1.0.0\",\"abandoned\":\"  \"}],\"platform\":{\"php\":\"8.3.0\"}}\n"
+    }
+  },
+  {
+    "id": "0126:php-version-inline:0",
+    "input": {
+      "op": "php.parse",
+      "fn": "parsePhpVersion",
+      "text": "8.3.12\r\n"
+    }
+  },
+  {
+    "id": "0127:php-version-inline:1",
+    "input": {
+      "op": "php.parse",
+      "fn": "parsePhpVersion",
+      "text": "\n# pinned\n  8.3.12  \n"
+    }
+  },
+  {
+    "id": "0128:php-version-inline:2",
+    "input": {
+      "op": "php.parse",
+      "fn": "parsePhpVersion",
+      "text": "8.3.12\n8.2.0\n"
+    }
+  },
+  {
+    "id": "0129:php-version-inline:3",
+    "input": {
+      "op": "php.parse",
+      "fn": "parsePhpVersion",
+      "text": "8.3.12\nsystem\n"
+    }
+  },
+  {
+    "id": "0130:php-version-inline:4",
+    "input": {
+      "op": "php.parse",
+      "fn": "parsePhpVersion",
+      "text": "8.3\n"
+    }
+  },
+  {
+    "id": "0131:php-version-inline:5",
+    "input": {
+      "op": "php.parse",
+      "fn": "parsePhpVersion",
+      "text": "php-8.3.12\n"
+    }
+  },
+  {
+    "id": "0132:php-version-inline:6",
+    "input": {
+      "op": "php.parse",
+      "fn": "parsePhpVersion",
+      "text": "8.3.12RC1\n"
+    }
+  },
+  {
+    "id": "0133:php-version-inline:7",
+    "input": {
+      "op": "php.parse",
+      "fn": "parsePhpVersion",
+      "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n8.3.12\n"
+    }
+  },
+  {
+    "id": "0134:php-version-inline:8",
+    "input": {
+      "op": "php.parse",
+      "fn": "parsePhpVersion",
+      "text": "8.3.12\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n"
+    }
+  },
+  {
+    "id": "0135:php-tool-inline:0",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseToolVersions",
+      "text": "nodejs 20.11.0\r\nphp 8.3.12\r\n"
+    }
+  },
+  {
+    "id": "0136:php-tool-inline:1",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseToolVersions",
+      "text": "# php 8.3.12\n  php\t8.3.12 # pinned\n"
+    }
+  },
+  {
+    "id": "0137:php-tool-inline:2",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseToolVersions",
+      "text": "php 8.3.12 8.2.0\n"
+    }
+  },
+  {
+    "id": "0138:php-tool-inline:3",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseToolVersions",
+      "text": "php 8.3.12 ${PHP_VERSION}\n"
+    }
+  },
+  {
+    "id": "0139:php-tool-inline:4",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseToolVersions",
+      "text": "php\n"
+    }
+  },
+  {
+    "id": "0140:php-tool-inline:5",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseToolVersions",
+      "text": "php latest\n"
+    }
+  },
+  {
+    "id": "0141:php-tool-inline:6",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseToolVersions",
+      "text": "php system\n"
+    }
+  },
+  {
+    "id": "0142:php-tool-inline:7",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseToolVersions",
+      "text": "php 8.3\n"
+    }
+  },
+  {
+    "id": "0143:php-tool-inline:8",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseToolVersions",
+      "text": "php php-8.3.12\n"
+    }
+  },
+  {
+    "id": "0144:php-tool-inline:9",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseToolVersions",
+      "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nphp 8.3.12\n"
+    }
+  },
+  {
+    "id": "0145:php-drupal:0",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseDrupalInfo",
+      "text": "core_version_requirement: ^9 || ^10\n"
+    }
+  },
+  {
+    "id": "0146:php-drupal:1",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseDrupalInfo",
+      "text": "core: 8.x\n"
+    }
+  },
+  {
+    "id": "0147:php-drupal:2",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseDrupalInfo",
+      "text": "core = 7.x\n"
+    }
+  },
+  {
+    "id": "0148:php-drupal:3",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseDrupalInfo",
+      "text": "core_version_requirement: '^9'\ncore: 8.x\n"
+    }
+  },
+  {
+    "id": "0149:php-drupal:4",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseDrupalInfo",
+      "text": "name: test\ncore_version_requirement: ^10.1 # comment\n"
+    }
+  },
+  {
+    "id": "0150:php-drupal:5",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseDrupalInfo",
+      "text": "core_version_requirement: \"\"\ncore: 8.x\n"
+    }
+  },
+  {
+    "id": "0151:php-wp:0",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseWordPressReadme",
+      "text": "=== Plugin ===\nRequires PHP: 7.4\nTested up to: 6.2\n"
+    }
+  },
+  {
+    "id": "0152:php-wp:1",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseWordPressReadme",
+      "text": "﻿=== Plugin ===\nRequires PHP: 8.0\n"
+    }
+  },
+  {
+    "id": "0153:php-wp:2",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseWordPressPlugin",
+      "text": "Plugin Name: Test\nRequires PHP: 7.4\nTested up to: 6.2.1\n"
+    }
+  },
+  {
+    "id": "0154:php-wp:3",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseWordPressPlugin",
+      "text": "<?php\n/** Plugin Name: Test\n * Requires PHP: 7.4\n * Tested up to: 6.2\n */\n"
+    }
+  },
+  {
+    "id": "0155:php-wp:4",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseWordPressVersion",
+      "text": "<?php\n$wp_version = '6.4.2';\n"
+    }
+  },
+  {
+    "id": "0156:php-wp:5",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseWordPressVersion",
+      "text": "$wp_version = \"6.5\";\n"
+    }
+  },
+  {
+    "id": "0157:php-wp:6",
+    "input": {
+      "op": "php.parse",
+      "fn": "parseWordPressVersion",
+      "text": "<?php\n$wp_version = '6.4-rc1';\n"
+    }
+  },
+  {
+    "id": "0158:php-constraint:^7.3",
+    "input": {
+      "op": "php.constraint",
+      "constraint": "^7.3"
+    }
+  },
+  {
+    "id": "0159:php-constraint:~7.2",
+    "input": {
+      "op": "php.constraint",
+      "constraint": "~7.2"
+    }
+  },
+  {
+    "id": "0160:php-constraint:~7.2.5",
+    "input": {
+      "op": "php.constraint",
+      "constraint": "~7.2.5"
+    }
+  },
+  {
+    "id": "0161:php-constraint:7.4.*",
+    "input": {
+      "op": "php.constraint",
+      "constraint": "7.4.*"
+    }
+  },
+  {
+    "id": "0162:php-constraint:7.4.33",
+    "input": {
+      "op": "php.constraint",
+      "constraint": "7.4.33"
+    }
+  },
+  {
+    "id": "0163:php-constraint:>=7.0 <7.3",
+    "input": {
+      "op": "php.constraint",
+      "constraint": ">=7.0 <7.3"
+    }
+  },
+  {
+    "id": "0164:php-constraint:>=7.1,<8",
+    "input": {
+      "op": "php.constraint",
+      "constraint": ">=7.1,<8"
+    }
+  },
+  {
+    "id": "0165:php-constraint:7.0 - 7.2",
+    "input": {
+      "op": "php.constraint",
+      "constraint": "7.0 - 7.2"
+    }
+  },
+  {
+    "id": "0166:php-constraint:^7.1 || ^7.4",
+    "input": {
+      "op": "php.constraint",
+      "constraint": "^7.1 || ^7.4"
+    }
+  },
+  {
+    "id": "0167:php-constraint:^8.0 || ^7.4",
+    "input": {
+      "op": "php.constraint",
+      "constraint": "^8.0 || ^7.4"
+    }
+  },
+  {
+    "id": "0168:php-constraint:>=7.4",
+    "input": {
+      "op": "php.constraint",
+      "constraint": ">=7.4"
+    }
+  },
+  {
+    "id": "0169:php-constraint:*",
+    "input": {
+      "op": "php.constraint",
+      "constraint": "*"
+    }
+  },
+  {
+    "id": "0170:php-constraint:^7.3 || >=8.0",
+    "input": {
+      "op": "php.constraint",
+      "constraint": "^7.3 || >=8.0"
+    }
+  },
+  {
+    "id": "0171:php-constraint:dev-main",
+    "input": {
+      "op": "php.constraint",
+      "constraint": "dev-main"
+    }
+  },
+  {
+    "id": "0172:php-constraint:^7.3 as 7.4",
+    "input": {
+      "op": "php.constraint",
+      "constraint": "^7.3 as 7.4"
+    }
+  },
+  {
+    "id": "0173:php-constraint:not-a-version",
+    "input": {
+      "op": "php.constraint",
+      "constraint": "not-a-version"
+    }
+  },
+  {
+    "id": "0174:php-constraint:empty",
+    "input": {
+      "op": "php.constraint",
+      "constraint": ""
+    }
+  },
+  {
+    "id": "0175:composer-match:0",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "^1.2.3",
+      "version": "1.2.3"
+    }
+  },
+  {
+    "id": "0176:composer-match:1",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "^1.2.3",
+      "version": "1.2.4"
+    }
+  },
+  {
+    "id": "0177:composer-match:2",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "^1.2.3",
+      "version": "1.2.2"
+    }
+  },
+  {
+    "id": "0178:composer-match:3",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "^1.2.3",
+      "version": "2.0.0"
+    }
+  },
+  {
+    "id": "0179:composer-match:4",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "^1.2",
+      "version": "1.9.9"
+    }
+  },
+  {
+    "id": "0180:composer-match:5",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "^0.3",
+      "version": "0.3.9"
+    }
+  },
+  {
+    "id": "0181:composer-match:6",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "^0.3",
+      "version": "0.4.0"
+    }
+  },
+  {
+    "id": "0182:composer-match:7",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "^0.0.3",
+      "version": "0.0.4"
+    }
+  },
+  {
+    "id": "0183:composer-match:8",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "~1.2",
+      "version": "1.9.0"
+    }
+  },
+  {
+    "id": "0184:composer-match:9",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "~1.2",
+      "version": "2.0.0"
+    }
+  },
+  {
+    "id": "0185:composer-match:10",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "~1.2.3",
+      "version": "1.2.9"
+    }
+  },
+  {
+    "id": "0186:composer-match:11",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "~1.2.3",
+      "version": "1.3.0"
+    }
+  },
+  {
+    "id": "0187:composer-match:12",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": ">=1.0",
+      "version": "1.0.0"
+    }
+  },
+  {
+    "id": "0188:composer-match:13",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": ">=1.0",
+      "version": "0.9.9"
+    }
+  },
+  {
+    "id": "0189:composer-match:14",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": ">1.0",
+      "version": "1.0.0"
+    }
+  },
+  {
+    "id": "0190:composer-match:15",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "<2.0",
+      "version": "1.9.9"
+    }
+  },
+  {
+    "id": "0191:composer-match:16",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "<2.0",
+      "version": "2.0.0"
+    }
+  },
+  {
+    "id": "0192:composer-match:17",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "<=2.0",
+      "version": "2.0.0"
+    }
+  },
+  {
+    "id": "0193:composer-match:18",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "!=1.0.0",
+      "version": "1.0.0"
+    }
+  },
+  {
+    "id": "0194:composer-match:19",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "!=1.0.0",
+      "version": "1.0.1"
+    }
+  },
+  {
+    "id": "0195:composer-match:20",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "<>8.1",
+      "version": "8.1.0"
+    }
+  },
+  {
+    "id": "0196:composer-match:21",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "<>8.1",
+      "version": "8.0.0"
+    }
+  },
+  {
+    "id": "0197:composer-match:22",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "<>8.1",
+      "version": "8.2.0"
+    }
+  },
+  {
+    "id": "0198:composer-match:23",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "1.0.*",
+      "version": "1.0.9"
+    }
+  },
+  {
+    "id": "0199:composer-match:24",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "1.0.*",
+      "version": "1.1.0"
+    }
+  },
+  {
+    "id": "0200:composer-match:25",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "1.0.x",
+      "version": "1.0.5"
+    }
+  },
+  {
+    "id": "0201:composer-match:26",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "*",
+      "version": "8.4.0"
+    }
+  },
+  {
+    "id": "0202:composer-match:27",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "1.0 - 2.0",
+      "version": "1.0.0"
+    }
+  },
+  {
+    "id": "0203:composer-match:28",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "1.0 - 2.0",
+      "version": "2.0.9"
+    }
+  },
+  {
+    "id": "0204:composer-match:29",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "1.0 - 2.0",
+      "version": "2.1.0"
+    }
+  },
+  {
+    "id": "0205:composer-match:30",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "1.0.0 - 2.1.0",
+      "version": "2.1.0"
+    }
+  },
+  {
+    "id": "0206:composer-match:31",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "^1.0 || ^2.0",
+      "version": "2.5.0"
+    }
+  },
+  {
+    "id": "0207:composer-match:32",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "^1.0 || ^2.0",
+      "version": "3.0.0"
+    }
+  },
+  {
+    "id": "0208:composer-match:33",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "^1.0 | ^2.0",
+      "version": "1.5.0"
+    }
+  },
+  {
+    "id": "0209:composer-match:34",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": ">=1.0 <2.0",
+      "version": "1.5.0"
+    }
+  },
+  {
+    "id": "0210:composer-match:35",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": ">=1.0, <2.0",
+      "version": "2.0.0"
+    }
+  },
+  {
+    "id": "0211:composer-match:36",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "8.4.*",
+      "version": "8.4.17"
+    }
+  },
+  {
+    "id": "0212:composer-match:37",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "<8.5",
+      "version": "8.4.99"
+    }
+  },
+  {
+    "id": "0213:composer-match:38",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": ">=8.5",
+      "version": "8.4.99"
+    }
+  },
+  {
+    "id": "0214:composer-match:39",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "^8.1",
+      "version": "8.4.0"
+    }
+  },
+  {
+    "id": "0215:composer-match:40",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "~8.4.0",
+      "version": "8.5.0"
+    }
+  },
+  {
+    "id": "0216:composer-match:41",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "8.4.0RC1",
+      "version": "8.4.0"
+    }
+  },
+  {
+    "id": "0217:composer-match:42",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "8.4.0RC1",
+      "version": "8.4.0RC1"
+    }
+  },
+  {
+    "id": "0218:composer-match:43",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "not-a-constraint",
+      "version": "8.4.0"
+    }
+  },
+  {
+    "id": "0219:composer-match:44",
+    "input": {
+      "op": "composer",
+      "fn": "matches",
+      "constraint": "^8.4 ||",
+      "version": "8.4.0"
+    }
+  },
+  {
+    "id": "0220:composer-version:8.4",
+    "input": {
+      "op": "composer",
+      "fn": "parsePhpVersion",
+      "text": "8.4"
+    }
+  },
+  {
+    "id": "0221:composer-version:8.4.0",
+    "input": {
+      "op": "composer",
+      "fn": "parsePhpVersion",
+      "text": "8.4.0"
+    }
+  },
+  {
+    "id": "0222:composer-version:8.4.0RC1",
+    "input": {
+      "op": "composer",
+      "fn": "parsePhpVersion",
+      "text": "8.4.0RC1"
+    }
+  },
+  {
+    "id": "0223:composer-version:v6.2.7",
+    "input": {
+      "op": "composer",
+      "fn": "parsePhpVersion",
+      "text": "v6.2.7"
+    }
+  },
+  {
+    "id": "0224:composer-version:8.4.0-p1",
+    "input": {
+      "op": "composer",
+      "fn": "parsePhpVersion",
+      "text": "8.4.0-p1"
+    }
+  },
+  {
+    "id": "0225:composer-version:not-a-version",
+    "input": {
+      "op": "composer",
+      "fn": "parsePhpVersion",
+      "text": "not-a-version"
+    }
+  },
+  {
+    "id": "0226:composer-version: 8.4.0 ",
+    "input": {
+      "op": "composer",
+      "fn": "parsePhpVersion",
+      "text": " 8.4.0 "
+    }
+  },
+  {
+    "id": "0227:composer-version:",
+    "input": {
+      "op": "composer",
+      "fn": "parsePhpVersion",
+      "text": ""
+    }
+  },
+  {
+    "id": "0228:py-normalize:0",
+    "input": {
+      "op": "python",
+      "fn": "normalizePackageName",
+      "value": "Django_Rest.Framework"
+    }
+  },
+  {
+    "id": "0229:py-normalize:1",
+    "input": {
+      "op": "python",
+      "fn": "normalizePackageName",
+      "value": "  Foo--Bar  "
+    }
+  },
+  {
+    "id": "0230:py-normalize:2",
+    "input": {
+      "op": "python",
+      "fn": "normalizePackageName",
+      "value": "a_b.c-"
+    }
+  },
+  {
+    "id": "0231:py-normalize:3",
+    "input": {
+      "op": "python",
+      "fn": "normalizePackageName",
+      "value": "Already-Dashed"
+    }
+  },
+  {
+    "id": "0232:py-line:0",
+    "input": {
+      "op": "python",
+      "fn": "lineContaining",
+      "contents": "a\nb\nc",
+      "needle": "B"
+    }
+  },
+  {
+    "id": "0233:py-line:1",
+    "input": {
+      "op": "python",
+      "fn": "lineContaining",
+      "contents": "a\nb",
+      "needle": "z"
+    }
+  },
+  {
+    "id": "0234:py-line:2",
+    "input": {
+      "op": "python",
+      "fn": "lineContaining",
+      "contents": "Line One\r\nLine Two\n",
+      "needle": "two"
+    }
+  },
+  {
+    "id": "0235:py-line:3",
+    "input": {
+      "op": "python",
+      "fn": "lineContaining",
+      "contents": "",
+      "needle": "x"
+    }
+  },
+  {
+    "id": "0236:py-key-line:0",
+    "input": {
+      "op": "python",
+      "fn": "keyDeclarationLine",
+      "contents": "[project]\nrequires-python = \">=3.9\"\n",
+      "key": "requires-python"
+    }
+  },
+  {
+    "id": "0237:py-key-line:1",
+    "input": {
+      "op": "python",
+      "fn": "keyDeclarationLine",
+      "contents": "a\npython = \"^3.8\"\n",
+      "key": "python"
+    }
+  },
+  {
+    "id": "0238:py-key-line:2",
+    "input": {
+      "op": "python",
+      "fn": "keyDeclarationLine",
+      "contents": "'name' = \"x\"\n",
+      "key": "name"
+    }
+  },
+  {
+    "id": "0239:py-key-line:3",
+    "input": {
+      "op": "python",
+      "fn": "keyDeclarationLine",
+      "contents": "no key here\n",
+      "key": "nothing"
+    }
+  },
+  {
+    "id": "0240:py-key-line:4",
+    "input": {
+      "op": "python",
+      "fn": "keyDeclarationLine",
+      "contents": "Name = \"x\"\n",
+      "key": "name"
+    }
+  },
+  {
+    "id": "0241:py-req:0",
+    "input": {
+      "op": "python",
+      "fn": "parseRequirement",
+      "value": "Django>=3.2,<4.0"
+    }
+  },
+  {
+    "id": "0242:py-req:1",
+    "input": {
+      "op": "python",
+      "fn": "parseRequirement",
+      "value": "django[argon2]>=4.2; python_version >= '3.8'"
+    }
+  },
+  {
+    "id": "0243:py-req:2",
+    "input": {
+      "op": "python",
+      "fn": "parseRequirement",
+      "value": "# comment"
+    }
+  },
+  {
+    "id": "0244:py-req:3",
+    "input": {
+      "op": "python",
+      "fn": "parseRequirement",
+      "value": "-r requirements.txt"
+    }
+  },
+  {
+    "id": "0245:py-req:4",
+    "input": {
+      "op": "python",
+      "fn": "parseRequirement",
+      "value": "https://example.com/a.whl"
+    }
+  },
+  {
+    "id": "0246:py-req:5",
+    "input": {
+      "op": "python",
+      "fn": "parseRequirement",
+      "value": "git+https://example.com/repo"
+    }
+  },
+  {
+    "id": "0247:py-req:6",
+    "input": {
+      "op": "python",
+      "fn": "parseRequirement",
+      "value": "foo @ https://x/y.whl"
+    }
+  },
+  {
+    "id": "0248:py-req:7",
+    "input": {
+      "op": "python",
+      "fn": "parseRequirement",
+      "value": ""
+    }
+  },
+  {
+    "id": "0249:py-req:8",
+    "input": {
+      "op": "python",
+      "fn": "parseRequirement",
+      "value": "  "
+    }
+  },
+  {
+    "id": "0250:py-req:9",
+    "input": {
+      "op": "python",
+      "fn": "parseRequirement",
+      "value": "valid-name===1.0.0"
+    }
+  },
+  {
+    "id": "0251:py-req:10",
+    "input": {
+      "op": "python",
+      "fn": "parseRequirement",
+      "value": "name\ncontinued"
+    }
+  },
+  {
+    "id": "0252:py-req:11",
+    "input": {
+      "op": "python",
+      "fn": "parseRequirement",
+      "value": "Django"
+    }
+  },
+  {
+    "id": "0253:py-toml:0",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "[project]\nname = \"legacy-app\"\nrequires-python = \">=3.9\"\ndependencies = [\n  \"nose==1.3.7\",\n  \"pycrypto>=2.6.1\",\n]\n\n[project.optional-dependencies]\ntest = [\"django_nose>=1.4\"]\n"
+    }
+  },
+  {
+    "id": "0254:py-pyproject-runtime:0",
+    "input": {
+      "op": "python",
+      "fn": "parsePyprojectRuntime",
+      "path": "pyproject.toml",
+      "text": "[project]\nname = \"legacy-app\"\nrequires-python = \">=3.9\"\ndependencies = [\n  \"nose==1.3.7\",\n  \"pycrypto>=2.6.1\",\n]\n\n[project.optional-dependencies]\ntest = [\"django_nose>=1.4\"]\n"
+    }
+  },
+  {
+    "id": "0255:py-pyproject-deps:0",
+    "input": {
+      "op": "python",
+      "fn": "parsePyprojectDependencies",
+      "path": "pyproject.toml",
+      "text": "[project]\nname = \"legacy-app\"\nrequires-python = \">=3.9\"\ndependencies = [\n  \"nose==1.3.7\",\n  \"pycrypto>=2.6.1\",\n]\n\n[project.optional-dependencies]\ntest = [\"django_nose>=1.4\"]\n"
+    }
+  },
+  {
+    "id": "0256:py-toml:1",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "[project]\nname = \"bfast-like\"\nrequires-python = \">=3.8\"\ndependencies = [\"pydantic>=2.0\"]\n\n[project.optional-dependencies]\ndjango = [\n    \"django>=4.2\",\n    \"django-ninja>=1.0\",\n]\nall = [\n    \"django>=4.2\",\n]\n\n[dependency-groups]\ndev = [\n    \"django>=4.2\",\n]\n"
+    }
+  },
+  {
+    "id": "0257:py-pyproject-runtime:1",
+    "input": {
+      "op": "python",
+      "fn": "parsePyprojectRuntime",
+      "path": "pyproject.toml",
+      "text": "[project]\nname = \"bfast-like\"\nrequires-python = \">=3.8\"\ndependencies = [\"pydantic>=2.0\"]\n\n[project.optional-dependencies]\ndjango = [\n    \"django>=4.2\",\n    \"django-ninja>=1.0\",\n]\nall = [\n    \"django>=4.2\",\n]\n\n[dependency-groups]\ndev = [\n    \"django>=4.2\",\n]\n"
+    }
+  },
+  {
+    "id": "0258:py-pyproject-deps:1",
+    "input": {
+      "op": "python",
+      "fn": "parsePyprojectDependencies",
+      "path": "pyproject.toml",
+      "text": "[project]\nname = \"bfast-like\"\nrequires-python = \">=3.8\"\ndependencies = [\"pydantic>=2.0\"]\n\n[project.optional-dependencies]\ndjango = [\n    \"django>=4.2\",\n    \"django-ninja>=1.0\",\n]\nall = [\n    \"django>=4.2\",\n]\n\n[dependency-groups]\ndev = [\n    \"django>=4.2\",\n]\n"
+    }
+  },
+  {
+    "id": "0259:py-toml:2",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "[tool.poetry]\nname = \"legacy-app\"\n\n[tool.poetry.dependencies]\npython = \"^3.8\"\ndjango-nose = \"^1.4\"\nrequests = { version = \"^2.31\", optional = true }\n\n[tool.poetry.group.dev.dependencies]\nnose = \"1.3.7\"\n\n[tool.poetry.dev-dependencies]\npytest = \"^7.0\"\n"
+    }
+  },
+  {
+    "id": "0260:py-pyproject-runtime:2",
+    "input": {
+      "op": "python",
+      "fn": "parsePyprojectRuntime",
+      "path": "pyproject.toml",
+      "text": "[tool.poetry]\nname = \"legacy-app\"\n\n[tool.poetry.dependencies]\npython = \"^3.8\"\ndjango-nose = \"^1.4\"\nrequests = { version = \"^2.31\", optional = true }\n\n[tool.poetry.group.dev.dependencies]\nnose = \"1.3.7\"\n\n[tool.poetry.dev-dependencies]\npytest = \"^7.0\"\n"
+    }
+  },
+  {
+    "id": "0261:py-pyproject-deps:2",
+    "input": {
+      "op": "python",
+      "fn": "parsePyprojectDependencies",
+      "path": "pyproject.toml",
+      "text": "[tool.poetry]\nname = \"legacy-app\"\n\n[tool.poetry.dependencies]\npython = \"^3.8\"\ndjango-nose = \"^1.4\"\nrequests = { version = \"^2.31\", optional = true }\n\n[tool.poetry.group.dev.dependencies]\nnose = \"1.3.7\"\n\n[tool.poetry.dev-dependencies]\npytest = \"^7.0\"\n"
+    }
+  },
+  {
+    "id": "0262:py-toml:3",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "[project]\nname = \"bad\"\nrequires-python = \">=3.9\"\ndependencies = [\"incomplete"
+    }
+  },
+  {
+    "id": "0263:py-pyproject-runtime:3",
+    "input": {
+      "op": "python",
+      "fn": "parsePyprojectRuntime",
+      "path": "pyproject.toml",
+      "text": "[project]\nname = \"bad\"\nrequires-python = \">=3.9\"\ndependencies = [\"incomplete"
+    }
+  },
+  {
+    "id": "0264:py-pyproject-deps:3",
+    "input": {
+      "op": "python",
+      "fn": "parsePyprojectDependencies",
+      "path": "pyproject.toml",
+      "text": "[project]\nname = \"bad\"\nrequires-python = \">=3.9\"\ndependencies = [\"incomplete"
+    }
+  },
+  {
+    "id": "0265:py-classifiers:0",
+    "input": {
+      "op": "python",
+      "fn": "parsedClassifierLists",
+      "text": "[project]\nname = \"legacy-app\"\nrequires-python = \">=3.9\"\ndependencies = [\n  \"nose==1.3.7\",\n  \"pycrypto>=2.6.1\",\n]\n\n[project.optional-dependencies]\ntest = [\"django_nose>=1.4\"]\n"
+    }
+  },
+  {
+    "id": "0266:py-classifiers:1",
+    "input": {
+      "op": "python",
+      "fn": "parsedClassifierLists",
+      "text": "[project]\nname = \"bfast-like\"\nrequires-python = \">=3.8\"\ndependencies = [\"pydantic>=2.0\"]\n\n[project.optional-dependencies]\ndjango = [\n    \"django>=4.2\",\n    \"django-ninja>=1.0\",\n]\nall = [\n    \"django>=4.2\",\n]\n\n[dependency-groups]\ndev = [\n    \"django>=4.2\",\n]\n"
+    }
+  },
+  {
+    "id": "0267:py-classifiers:2",
+    "input": {
+      "op": "python",
+      "fn": "parsedClassifierLists",
+      "text": "[tool.poetry]\nname = \"legacy-app\"\n\n[tool.poetry.dependencies]\npython = \"^3.8\"\ndjango-nose = \"^1.4\"\nrequests = { version = \"^2.31\", optional = true }\n\n[tool.poetry.group.dev.dependencies]\nnose = \"1.3.7\"\n\n[tool.poetry.dev-dependencies]\npytest = \"^7.0\"\n"
+    }
+  },
+  {
+    "id": "0268:py-classifiers:3",
+    "input": {
+      "op": "python",
+      "fn": "parsedClassifierLists",
+      "text": "[project]\nname = \"bad\"\nrequires-python = \">=3.9\"\ndependencies = [\"incomplete"
+    }
+  },
+  {
+    "id": "0269:py-classifiers-1",
+    "input": {
+      "op": "python",
+      "fn": "parsedClassifierLists",
+      "text": "[project]\nclassifiers = [\n  \"Programming Language :: Python :: 3.8\",\n  \"Programming Language :: Python :: 3.9\",\n]\n"
+    }
+  },
+  {
+    "id": "0270:py-classifiers-2",
+    "input": {
+      "op": "python",
+      "fn": "parsedClassifierLists",
+      "text": "[project]\nclassifiers = [\"Programming Language :: Python :: 3.9\", \n  \"Programming Language :: Python :: 3.10\",]\n"
+    }
+  },
+  {
+    "id": "0271:py-classifier-version:0",
+    "input": {
+      "op": "python",
+      "fn": "pythonClassifierVersion",
+      "value": "Programming Language :: Python :: 3.9"
+    }
+  },
+  {
+    "id": "0272:py-classifier-version:1",
+    "input": {
+      "op": "python",
+      "fn": "pythonClassifierVersion",
+      "value": "Programming Language :: Python :: 3.10"
+    }
+  },
+  {
+    "id": "0273:py-classifier-version:2",
+    "input": {
+      "op": "python",
+      "fn": "pythonClassifierVersion",
+      "value": "Programming Language :: Python :: 3"
+    }
+  },
+  {
+    "id": "0274:py-classifier-version:3",
+    "input": {
+      "op": "python",
+      "fn": "pythonClassifierVersion",
+      "value": "Other"
+    }
+  },
+  {
+    "id": "0275:py-tox-versions:0",
+    "input": {
+      "op": "python",
+      "fn": "toxPythonVersions",
+      "value": "py39"
+    }
+  },
+  {
+    "id": "0276:py-tox-versions:1",
+    "input": {
+      "op": "python",
+      "fn": "toxPythonVersions",
+      "value": "py{39,310}-lint, py312"
+    }
+  },
+  {
+    "id": "0277:py-tox-versions:2",
+    "input": {
+      "op": "python",
+      "fn": "toxPythonVersions",
+      "value": "lint-py38, docs, pypy39, py3"
+    }
+  },
+  {
+    "id": "0278:py-tox-versions:3",
+    "input": {
+      "op": "python",
+      "fn": "toxPythonVersions",
+      "value": "py27"
+    }
+  },
+  {
+    "id": "0279:py-tox-versions:4",
+    "input": {
+      "op": "python",
+      "fn": "toxPythonVersions",
+      "value": "{env:EXTRA:py38}"
+    }
+  },
+  {
+    "id": "0280:py-tox-versions:5",
+    "input": {
+      "op": "python",
+      "fn": "toxPythonVersions",
+      "value": "py39-unit, py39-integration, py317"
+    }
+  },
+  {
+    "id": "0281:py-tox-versions:6",
+    "input": {
+      "op": "python",
+      "fn": "toxPythonVersions",
+      "value": "py{09,310}"
+    }
+  },
+  {
+    "id": "0282:py-ini:0",
+    "input": {
+      "op": "python",
+      "fn": "collectIniRuntime",
+      "path": "/tmp/setup.cfg",
+      "name": "setup.cfg",
+      "contents": "[metadata]\nname = app\n[options]\npython_requires = >=3.9,<4\n"
+    }
+  },
+  {
+    "id": "0283:py-ini:1",
+    "input": {
+      "op": "python",
+      "fn": "collectIniRuntime",
+      "path": "/tmp/setup.cfg",
+      "name": "setup.cfg",
+      "contents": "[options]\npython_requires =\n    >=3.9,<4\n"
+    }
+  },
+  {
+    "id": "0284:py-ini:2",
+    "input": {
+      "op": "python",
+      "fn": "collectIniRuntime",
+      "path": "/tmp/setup.cfg",
+      "name": "setup.cfg",
+      "contents": "# python_requires = >=3.8\n[metadata]\npython_requires = >=3.8\n[options]\npython_requires = >=3.12\n"
+    }
+  },
+  {
+    "id": "0285:py-ini:3",
+    "input": {
+      "op": "python",
+      "fn": "collectIniRuntime",
+      "path": "/tmp/tox.ini",
+      "name": "tox.ini",
+      "contents": "[tox]\nenvlist = py39\n"
+    }
+  },
+  {
+    "id": "0286:py-ini:4",
+    "input": {
+      "op": "python",
+      "fn": "collectIniRuntime",
+      "path": "/tmp/tox.ini",
+      "name": "tox.ini",
+      "contents": "[tox]\nenvlist =\n    py{39,310}-unit, py317\n    lint-py38, docs, pypy39, py3\n[testenv]\nenvlist = py27\n"
+    }
+  },
+  {
+    "id": "0287:py-ini:5",
+    "input": {
+      "op": "python",
+      "fn": "collectIniRuntime",
+      "path": "/tmp/tox.ini",
+      "name": "tox.ini",
+      "contents": "[tox]\n# envlist = py27\nenv_list = py39-unit, py39-integration, py317 # py27\n    {env:EXTRA:py38}\n"
+    }
+  },
+  {
+    "id": "0288:py-ini:6",
+    "input": {
+      "op": "python",
+      "fn": "collectIniRuntime",
+      "path": "/tmp/tox.ini",
+      "name": "tox.ini",
+      "contents": "[testenv]\nenvlist = py38\n[other]\nenvlist = py39\n"
+    }
+  },
+  {
+    "id": "0289:py-script:0",
+    "input": {
+      "op": "python",
+      "fn": "scriptBlock",
+      "text": "# /// script\n# dependencies = [\"requests>=2\"]\n# ///\n"
+    }
+  },
+  {
+    "id": "0290:py-script:1",
+    "input": {
+      "op": "python",
+      "fn": "scriptBlock",
+      "text": "# /// script\n# requires-python = \">=3.9\"\n# dependencies = [\"requests\"]\n# ///\nimport requests\n"
+    }
+  },
+  {
+    "id": "0291:py-script:2",
+    "input": {
+      "op": "python",
+      "fn": "scriptBlock",
+      "text": "#!/usr/bin/env python\n# /// script\n# dependencies = []\n# ///\n"
+    }
+  },
+  {
+    "id": "0292:py-script:3",
+    "input": {
+      "op": "python",
+      "fn": "scriptBlock",
+      "text": "# /// script\n# dependencies = []\n# ///\n# /// script\n# dependencies = []\n# ///\n"
+    }
+  },
+  {
+    "id": "0293:py-script:4",
+    "input": {
+      "op": "python",
+      "fn": "scriptBlock",
+      "text": "# /// script\n# not toml [\n# ///\n"
+    }
+  },
+  {
+    "id": "0294:py-notebook:0",
+    "input": {
+      "op": "python",
+      "fn": "parseNotebook",
+      "text": "{\"cells\":[{\"cell_type\":\"code\",\"source\":[\"import numpy\\n\",\"numpy.array([1])\"],\"outputs\":[]}],\"metadata\":{\"language_info\":{\"name\":\"python\",\"version\":\"3.9.18\"}},\"nbformat\":4}"
+    }
+  },
+  {
+    "id": "0295:py-notebook:1",
+    "input": {
+      "op": "python",
+      "fn": "parseNotebook",
+      "text": "{\"cells\":[{\"cell_type\":\"code\",\"source\":[\"%pip install requests==2.31.0\\n\",\"!pip install 'numpy>=1.2' --quiet\\n\",\"%%bash\\necho hi\\n\"]}],\"metadata\":{\"language_info\":{\"name\":\"python\",\"version\":\"3.11\"}},\"nbformat\":4}"
+    }
+  },
+  {
+    "id": "0296:py-notebook:2",
+    "input": {
+      "op": "python",
+      "fn": "parseNotebook",
+      "text": "{\"cells\":[{\"cell_type\":\"code\",\"source\":[\"print('''\\n\",\"%pip install bad\\n\",\"''')\\n\",\"!conda install python=3.10 numpy=1.24\\n\"]}],\"metadata\":{},\"nbformat\":4}"
+    }
+  },
+  {
+    "id": "0297:py-notebook:3",
+    "input": {
+      "op": "python",
+      "fn": "parseNotebook",
+      "text": "{\"cells\":[{\"cell_type\":\"markdown\",\"source\":[\"# x\"]},{\"cell_type\":\"code\",\"source\":\"x = 1\\n%pip install django_nose>=1.4\\n\"}],\"metadata\":{\"language_info\":{\"name\":\"python\",\"version\":\"3.12\"}},\"nbformat\":4}"
+    }
+  },
+  {
+    "id": "0298:py-notebook:4",
+    "input": {
+      "op": "python",
+      "fn": "parseNotebook",
+      "text": "{\"cells\": [{\"cell_type\": \"code\", \"source\": \"x\""
+    }
+  },
+  {
+    "id": "0299:py-notebook:5",
+    "input": {
+      "op": "python",
+      "fn": "parseNotebook",
+      "text": "{\"cells\":{\"not\":\"array\"},\"metadata\":{},\"nbformat\":4}"
+    }
+  },
+  {
+    "id": "0300:py-requirements:0",
+    "input": {
+      "op": "python",
+      "fn": "collectRequirements",
+      "path": "requirements.txt",
+      "text": "nose==1.3.7\npycrypto>=2.6\n"
+    }
+  },
+  {
+    "id": "0301:py-requirements:1",
+    "input": {
+      "op": "python",
+      "fn": "collectRequirements",
+      "path": "requirements-dev.txt",
+      "text": "# comment\nDjango>=3.2,<4.0 # trailing\n-r base.txt\nfoo==1.0  # x\n"
+    }
+  },
+  {
+    "id": "0302:py-toml-lock:0",
+    "input": {
+      "op": "python.collectLockfiles",
+      "files": {
+        "uv.lock": "[[package]]\nname = \"nose\"\nversion = \"1.3.7\"\n"
+      }
+    }
+  },
+  {
+    "id": "0303:py-toml-lock:1",
+    "input": {
+      "op": "python.collectLockfiles",
+      "files": {
+        "uv.lock": "version = 1\n[[package]]\nname = \"django\"\nversion = \"4.2.30\"\n"
+      }
+    }
+  },
+  {
+    "id": "0304:py-toml-lock:2",
+    "input": {
+      "op": "python.collectLockfiles",
+      "files": {
+        "uv.lock": "[[package]]\nname = \"bad\"\nversion = 3\n"
+      }
+    }
+  },
+  {
+    "id": "0305:py-pipfile-lock:0",
+    "input": {
+      "op": "python.collectLockfiles",
+      "files": {
+        "Pipfile.lock": "{\"default\":{\"nose\":{\"version\":\"==1.3.7\"}},\"develop\":{\"pycrypto\":{\"version\":\"==2.6.1\"}}}"
+      }
+    }
+  },
+  {
+    "id": "0306:py-pipfile-lock:1",
+    "input": {
+      "op": "python.collectLockfiles",
+      "files": {
+        "Pipfile.lock": "{bad"
+      }
+    }
+  },
+  {
+    "id": "0307:py-locks-all",
+    "input": {
+      "op": "python.collectLockfiles",
+      "files": {
+        "uv.lock": "version = 1\n[[package]]\nname = \"django\"\nversion = \"4.2.30\"\n",
+        "poetry.lock": "[[package]]\nname = \"nose\"\nversion = \"1.3.7\"\n",
+        "pdm.lock": "[[package]]\nname = \"pydantic\"\nversion = \"2.9.0\"\n",
+        "Pipfile.lock": "{\"default\":{\"requests\":{\"version\":\"==2.31.0\"}},\"develop\":{\"pytest\":{\"version\":\"==8.0.0\"}}}"
+      }
+    }
+  },
+  {
+    "id": "0308:npm-lock:0",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        "{\"lockfileVersion\":3,\"packages\":{\"\":{\"dependencies\":{\"web-kit\":\"^1.0.0\"}},\"node_modules/web-kit\":{\"version\":\"1.0.0\",\"dependencies\":{\"http-layer\":\"^2.0.0\",\"other-layer\":\"^1.0.0\"}},\"node_modules/http-layer\":{\"version\":\"2.0.0\",\"dependencies\":{\"request\":\"^2.88.0\"}},\"node_modules/other-layer\":{\"version\":\"1.0.0\",\"dependencies\":{\"http-layer\":\"^2.0.0\"}},\"node_modules/request\":{\"version\":\"2.88.2\"}}}",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0309:npm-lock:1",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        "{\"lockfileVersion\":2,\"dependencies\":{\"request\":{\"version\":\"2.88.2\",\"requires\":{\"qs\":\"~6.5.2\"},\"dependencies\":{\"qs\":{\"version\":\"6.5.2\"}}}}}",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0310:npm-lock:2",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "lockfileVersion: '9.0'\npackages:\n  request@2.88.2: {}\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0311:npm-lock:3",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "lockfileVersion: '9.0'\nsnapshots:\n  web-kit@1.0.0:\n    dependencies:\n      http-layer: 2.0.0\n  http-layer@2.0.0:\n    dependencies:\n      request: 2.88.2\n  request@2.88.2: {}\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0312:npm-lock:4",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "lockfileVersion: '6.0'\npackages:\n  /a@1.0.0:\n    engines: {node: '>=20'}\n---\nlockfileVersion: [\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0313:npm-lock:5",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "lockfileVersion: '9.0'\npackages:\n  /foo@1.0.0:\n    dependencies:\n      bar: 2.0.0\n    optionalDependencies:\n      'baz': 3.0.0\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0314:npm-lock:6",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        null,
+        "\"web-kit@^1.0.0\":\n  version \"1.0.0\"\n  dependencies:\n    http-layer \"^2.0.0\"\n\n\"http-layer@^2.0.0\":\n  version \"2.0.0\"\n  dependencies:\n    request \"^2.88.0\"\n\n\"request@^2.88.0\":\n  version \"2.88.2\"\n",
+        null
+      ]
+    }
+  },
+  {
+    "id": "0315:npm-lock:7",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        null,
+        "",
+        null
+      ]
+    }
+  },
+  {
+    "id": "0316:npm-lock:8",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        null,
+        null,
+        "{\n  // comment\n  \"lockfileVersion\": 1,\n  \"packages\": {\n    \"request\": [\n      \"request@2.88.2\",\n      \"\",\n      { \"dependencies\": { \"qs\": \"~6.5.2\" } },\n      \"sha512-test\",\n    ],\n  },\n}\n"
+      ]
+    }
+  },
+  {
+    "id": "0317:npm-lock:9",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        null,
+        null,
+        "{\"lockfileVersion\":1,\"packages\":{\"web-kit\":[\"web-kit@1.0.0(peer@1.0.0)\",\"\",{\"dependencies\":{\"http-layer\":\"^2.0.0\"}},\"sha512-a\"],\"http-layer\":[\"alias@npm:http-layer@2.0.0\",\"\",{\"dependencies\":{\"request\":\"^2.88.0\"}},\"sha512-b\"],\"request@2.88.2\":[7,\"\"],\"unparsable\":[\"unparsable\",\"\"],\"empty\":[],\"not-an-array\":\"request@2.88.2\"}}"
+      ]
+    }
+  },
+  {
+    "id": "0318:npm-lock:10",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        null,
+        null,
+        "{\"packages\":{\"web-kit\":[\"web-kit@npm:1.0.0\",\"\",{\"dependencies\":{\"http-layer\":\"^2.0.0\"}}],\"http-layer\":[\"npm:http-layer@2.0.0\",\"\",{\"dependencies\":{\"request\":\"^2.88.0\"}}],\"request\":[\"request@2.88.2\",\"\",{}]}}"
+      ]
+    }
+  },
+  {
+    "id": "0319:npm-lock:11",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        null,
+        null,
+        "not valid json {"
+      ]
+    }
+  },
+  {
+    "id": "0320:npm-lock:12",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        null,
+        null,
+        "null"
+      ]
+    }
+  },
+  {
+    "id": "0321:npm-lock:13",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        null,
+        null,
+        "{}"
+      ]
+    }
+  },
+  {
+    "id": "0322:npm-lock:14",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        null,
+        null,
+        "{\"packages\":1}"
+      ]
+    }
+  },
+  {
+    "id": "0323:npm-lock:15",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        null,
+        null,
+        "{\"packages\":{\"request\":[\"request@2.88.2\"]}}"
+      ]
+    }
+  },
+  {
+    "id": "0324:npm-lock:16",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "lockfileVersion: '9.0'\nimporters:\n  .:\n    dependencies:\n      prod-pkg:\n        version: 1.0.0\npackages:\n  /prod-pkg@1.0.0:\n    engines: {node: '>=20'}\n  /bad@not-version:\n    engines: {node: '>=20'}\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0325:npm-lock-file:tests/fixtures/npm/types-stubs/positive/package-lock.json.fixture",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        "{\n  \"name\": \"types-stubs-positive\",\n  \"lockfileVersion\": 3,\n  \"requires\": true,\n  \"packages\": {\n    \"\": {\n      \"name\": \"types-stubs-positive\",\n      \"dependencies\": {\n        \"@types/glob\": \"^9.0.0\"\n      }\n    },\n    \"node_modules/@types/glob\": {\n      \"version\": \"9.0.0\"\n    }\n  }\n}\n",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0326:npm-lock-file:tests/fixtures/npm/types-stubs/negative/package-lock.json.fixture",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        "{\n  \"name\": \"types-stubs-negative\",\n  \"lockfileVersion\": 3,\n  \"requires\": true,\n  \"packages\": {\n    \"\": {\n      \"name\": \"types-stubs-negative\",\n      \"dependencies\": {\n        \"@types/node\": \"^22.0.0\",\n        \"@acme/widgets\": \"^1.0.0\"\n      }\n    },\n    \"node_modules/@types/node\": {\n      \"version\": \"22.10.0\"\n    },\n    \"node_modules/@acme/widgets\": {\n      \"version\": \"1.0.0\"\n    }\n  }\n}\n",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0327:npm-lock-file:tests/fixtures/npm/node-sass-deprecated/positive/package-lock.json.fixture",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        "{\n  \"name\": \"node-sass-deprecated-positive\",\n  \"lockfileVersion\": 3,\n  \"requires\": true,\n  \"packages\": {\n    \"\": {\n      \"name\": \"node-sass-deprecated-positive\",\n      \"dependencies\": {\n        \"node-sass\": \"^9.0.0\"\n      }\n    },\n    \"node_modules/node-sass\": {\n      \"version\": \"9.0.0\"\n    }\n  }\n}\n",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0328:npm-lock-file:tests/fixtures/npm/node-sass-deprecated/negative/package-lock.json.fixture",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        "{\n  \"name\": \"node-sass-deprecated-negative\",\n  \"lockfileVersion\": 3,\n  \"requires\": true,\n  \"packages\": {\n    \"\": {\n      \"name\": \"node-sass-deprecated-negative\",\n      \"dependencies\": {\n        \"sass\": \"^1.77.0\"\n      }\n    },\n    \"node_modules/sass\": {\n      \"version\": \"1.77.0\"\n    }\n  }\n}\n",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0329:semver:0",
+    "input": {
+      "op": "npm.semver",
+      "fn": "valid",
+      "value": "1.2.3"
+    }
+  },
+  {
+    "id": "0330:semver:1",
+    "input": {
+      "op": "npm.semver",
+      "fn": "valid",
+      "value": "v1.2.3"
+    }
+  },
+  {
+    "id": "0331:semver:2",
+    "input": {
+      "op": "npm.semver",
+      "fn": "valid",
+      "value": "=1.2.3"
+    }
+  },
+  {
+    "id": "0332:semver:3",
+    "input": {
+      "op": "npm.semver",
+      "fn": "valid",
+      "value": " 1.2.3 "
+    }
+  },
+  {
+    "id": "0333:semver:4",
+    "input": {
+      "op": "npm.semver",
+      "fn": "valid",
+      "value": "1.2.3+build"
+    }
+  },
+  {
+    "id": "0334:semver:5",
+    "input": {
+      "op": "npm.semver",
+      "fn": "valid",
+      "value": "1.2"
+    }
+  },
+  {
+    "id": "0335:semver:6",
+    "input": {
+      "op": "npm.semver",
+      "fn": "valid",
+      "value": "01.2.3"
+    }
+  },
+  {
+    "id": "0336:semver:7",
+    "input": {
+      "op": "npm.semver",
+      "fn": "valid",
+      "value": "1.2.3-rc.1"
+    }
+  },
+  {
+    "id": "0337:semver:8",
+    "input": {
+      "op": "npm.semver",
+      "fn": "valid",
+      "value": "1.2.3.4"
+    }
+  },
+  {
+    "id": "0338:semver:9",
+    "input": {
+      "op": "npm.semver",
+      "fn": "valid",
+      "value": "latest"
+    }
+  },
+  {
+    "id": "0339:semver:10",
+    "input": {
+      "op": "npm.semver",
+      "fn": "validRange",
+      "value": ""
+    }
+  },
+  {
+    "id": "0340:semver:11",
+    "input": {
+      "op": "npm.semver",
+      "fn": "validRange",
+      "value": "*"
+    }
+  },
+  {
+    "id": "0341:semver:12",
+    "input": {
+      "op": "npm.semver",
+      "fn": "validRange",
+      "value": ">=24"
+    }
+  },
+  {
+    "id": "0342:semver:13",
+    "input": {
+      "op": "npm.semver",
+      "fn": "validRange",
+      "value": ">=not-a-version"
+    }
+  },
+  {
+    "id": "0343:semver:14",
+    "input": {
+      "op": "npm.semver",
+      "fn": "validRange",
+      "value": "workspace:*"
+    }
+  },
+  {
+    "id": "0344:semver:15",
+    "input": {
+      "op": "npm.semver",
+      "fn": "validRange",
+      "value": "^20 || ^22"
+    }
+  },
+  {
+    "id": "0345:semver:16",
+    "input": {
+      "op": "npm.semver",
+      "fn": "validRange",
+      "value": ">=22.0.0 <23"
+    }
+  },
+  {
+    "id": "0346:semver:17",
+    "input": {
+      "op": "npm.semver",
+      "fn": "validRange",
+      "value": "22.x"
+    }
+  },
+  {
+    "id": "0347:semver:18",
+    "input": {
+      "op": "npm.semver",
+      "fn": "validRange",
+      "value": "22"
+    }
+  },
+  {
+    "id": "0348:semver:19",
+    "input": {
+      "op": "npm.semver",
+      "fn": "validRange",
+      "value": "^22.1.0"
+    }
+  },
+  {
+    "id": "0349:semver:20",
+    "input": {
+      "op": "npm.semver",
+      "fn": "validRange",
+      "value": "~22.4.0"
+    }
+  },
+  {
+    "id": "0350:semver:21",
+    "input": {
+      "op": "npm.semver",
+      "fn": "satisfies",
+      "version": "2.88.2",
+      "range": "^2.88.0"
+    }
+  },
+  {
+    "id": "0351:semver:22",
+    "input": {
+      "op": "npm.semver",
+      "fn": "satisfies",
+      "version": "8.1.0",
+      "range": "^9.0.0"
+    }
+  },
+  {
+    "id": "0352:semver:23",
+    "input": {
+      "op": "npm.semver",
+      "fn": "satisfies",
+      "version": "9.0.0",
+      "range": "^9.0.0"
+    }
+  },
+  {
+    "id": "0353:semver:24",
+    "input": {
+      "op": "npm.semver",
+      "fn": "satisfies",
+      "version": "9.0.0",
+      "range": "*"
+    }
+  },
+  {
+    "id": "0354:semver:25",
+    "input": {
+      "op": "npm.semver",
+      "fn": "satisfies",
+      "version": "9.0.0",
+      "range": "workspace:*"
+    }
+  },
+  {
+    "id": "0355:semver:26",
+    "input": {
+      "op": "npm.semver",
+      "fn": "satisfies",
+      "version": "9.0.0",
+      "range": "^8.0.0 || ^9.0.0"
+    }
+  },
+  {
+    "id": "0356:semver:27",
+    "input": {
+      "op": "npm.semver",
+      "fn": "satisfies",
+      "version": "1.2.3-rc.1",
+      "range": "^1.2.0"
+    }
+  },
+  {
+    "id": "0357:semver:28",
+    "input": {
+      "op": "npm.semver",
+      "fn": "satisfies",
+      "version": "v1.2.3",
+      "range": "^1.0.0"
+    }
+  },
+  {
+    "id": "0358:semver:29",
+    "input": {
+      "op": "npm.semver",
+      "fn": "compare",
+      "left": "1.2.3",
+      "right": "1.2.2"
+    }
+  },
+  {
+    "id": "0359:semver:30",
+    "input": {
+      "op": "npm.semver",
+      "fn": "compare",
+      "left": "1.2.3",
+      "right": "1.2.3"
+    }
+  },
+  {
+    "id": "0360:semver:31",
+    "input": {
+      "op": "npm.semver",
+      "fn": "compare",
+      "left": "2.88.2",
+      "right": "2.88.10"
+    }
+  },
+  {
+    "id": "0361:semver:32",
+    "input": {
+      "op": "npm.semver",
+      "fn": "compare",
+      "left": "1.0.0-alpha",
+      "right": "1.0.0"
+    }
+  },
+  {
+    "id": "0362:semver:33",
+    "input": {
+      "op": "npm.semver",
+      "fn": "compare",
+      "left": "v1.2.3",
+      "right": "1.2.3+build"
+    }
+  },
+  {
+    "id": "0363:semver:34",
+    "input": {
+      "op": "npm.semver",
+      "fn": "minVersion",
+      "range": ">=22"
+    }
+  },
+  {
+    "id": "0364:semver:35",
+    "input": {
+      "op": "npm.semver",
+      "fn": "minVersion",
+      "range": ">=22.0.0"
+    }
+  },
+  {
+    "id": "0365:semver:36",
+    "input": {
+      "op": "npm.semver",
+      "fn": "minVersion",
+      "range": "^22.1.0"
+    }
+  },
+  {
+    "id": "0366:semver:37",
+    "input": {
+      "op": "npm.semver",
+      "fn": "minVersion",
+      "range": "~22.4.0"
+    }
+  },
+  {
+    "id": "0367:semver:38",
+    "input": {
+      "op": "npm.semver",
+      "fn": "minVersion",
+      "range": "22"
+    }
+  },
+  {
+    "id": "0368:semver:39",
+    "input": {
+      "op": "npm.semver",
+      "fn": "minVersion",
+      "range": "22.x"
+    }
+  },
+  {
+    "id": "0369:semver:40",
+    "input": {
+      "op": "npm.semver",
+      "fn": "minVersion",
+      "range": "^20 || ^22"
+    }
+  },
+  {
+    "id": "0370:semver:41",
+    "input": {
+      "op": "npm.semver",
+      "fn": "minVersion",
+      "range": "*"
+    }
+  },
+  {
+    "id": "0371:semver:42",
+    "input": {
+      "op": "npm.semver",
+      "fn": "minVersion",
+      "range": ">=22.0.0 <23"
+    }
+  },
+  {
+    "id": "0372:semver:43",
+    "input": {
+      "op": "npm.semver",
+      "fn": "intersects",
+      "left": ">=22.0.0 <23",
+      "right": "22.x"
+    }
+  },
+  {
+    "id": "0373:semver:44",
+    "input": {
+      "op": "npm.semver",
+      "fn": "intersects",
+      "left": ">=23.0.0",
+      "right": "22.x"
+    }
+  },
+  {
+    "id": "0374:semver:45",
+    "input": {
+      "op": "npm.semver",
+      "fn": "intersects",
+      "left": ">=23.0.0",
+      "right": "23.x"
+    }
+  },
+  {
+    "id": "0375:semver:46",
+    "input": {
+      "op": "npm.semver",
+      "fn": "intersects",
+      "left": ">=22",
+      "right": ">=23.0.0"
+    }
+  },
+  {
+    "id": "0376:semver:47",
+    "input": {
+      "op": "npm.semver",
+      "fn": "intersects",
+      "left": "^20 || ^22",
+      "right": "22.x"
+    }
+  },
+  {
+    "id": "0377:semver:48",
+    "input": {
+      "op": "npm.semver",
+      "fn": "intersects",
+      "left": ">=22.0.0 <23",
+      "right": "23.x"
+    }
+  },
+  {
+    "id": "0378:semver:49",
+    "input": {
+      "op": "npm.semver",
+      "fn": "intersects",
+      "left": ">=22.0.0",
+      "right": "18.x"
+    }
+  },
+  {
+    "id": "0379:semver:50",
+    "input": {
+      "op": "npm.semver",
+      "fn": "intersects",
+      "left": ">=23",
+      "right": "23.x"
+    }
+  },
+  {
+    "id": "0380:lockgraph-object-null",
+    "input": {
+      "op": "lockgraph",
+      "fn": "object",
+      "value": null
+    }
+  },
+  {
+    "id": "0381:lockgraph-object-array",
+    "input": {
+      "op": "lockgraph",
+      "fn": "object",
+      "value": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "id": "0382:lockgraph-object-map",
+    "input": {
+      "op": "lockgraph",
+      "fn": "object",
+      "value": {
+        "a": 1
+      }
+    }
+  },
+  {
+    "id": "0383:lockgraph-list-array",
+    "input": {
+      "op": "lockgraph",
+      "fn": "list",
+      "value": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "id": "0384:lockgraph-list-map",
+    "input": {
+      "op": "lockgraph",
+      "fn": "list",
+      "value": {
+        "a": 1
+      }
+    }
+  },
+  {
+    "id": "0385:lockgraph-sections",
+    "input": {
+      "op": "lockgraph",
+      "fn": "sections",
+      "entry": {
+        "require": {
+          "a": 1,
+          "b": 2
+        },
+        "require-dev": {
+          "b": 3,
+          "c": 4
+        },
+        "other": {
+          "d": 5
+        }
+      },
+      "names": [
+        "require",
+        "require-dev"
+      ]
+    }
+  },
+  {
+    "id": "0387:lockgraph-locked",
+    "input": {
+      "op": "lockgraph",
+      "fn": "lockedChain",
+      "graph": {
+        "edges": {
+          "a": [
+            "c",
+            "b"
+          ],
+          "b": [
+            "d"
+          ],
+          "c": [
+            "d"
+          ],
+          "d": [],
+          "zed": [
+            "d"
+          ]
+        },
+        "roots": [
+          "a",
+          "zed"
+        ],
+        "labels": {
+          "d": "D label"
+        }
+      },
+      "id": "d"
+    }
+  },
+  {
+    "id": "0388:lockgraph-locked-labels",
+    "input": {
+      "op": "lockgraph",
+      "fn": "lockedChain",
+      "graph": {
+        "edges": {
+          "a": [
+            "b"
+          ],
+          "b": []
+        },
+        "roots": [
+          "a"
+        ],
+        "labels": {
+          "b": "Bee"
+        }
+      },
+      "id": "b"
+    }
+  },
+  {
+    "id": "0389:lockgraph-locked-missing",
+    "input": {
+      "op": "lockgraph",
+      "fn": "lockedChain",
+      "graph": {
+        "edges": {
+          "a": [
+            "b"
+          ]
+        },
+        "roots": [
+          "a"
+        ],
+        "labels": {}
+      },
+      "id": "missing"
+    }
+  },
+  {
+    "id": "0390:lockgraph-locked-self",
+    "input": {
+      "op": "lockgraph",
+      "fn": "lockedChain",
+      "graph": {
+        "edges": {
+          "a": []
+        },
+        "roots": [
+          "a"
+        ],
+        "labels": {}
+      },
+      "id": "a"
+    }
+  },
+  {
+    "id": "0409:mentions-scan",
+    "input": {
+      "op": "mentions",
+      "fn": "scan",
+      "files": {
+        "package.json": "{\"dependencies\":{\"only-dep\":\"1\"},\"scripts\":{\"start\":\"node-schedule index.js\"}}\n",
+        "src/use.ts": "const x = \"node-schedule\";\nconst y = 'node-schedule/sub';\n",
+        "config.yml": "plugins:\n  - node-schedule\n",
+        "node_modules/dep/index.js": "\"node-schedule\"\n",
+        "dist/bundle.js": "\"node-schedule\"\n",
+        "yarn.lock": "node-schedule@1:\n  version \"1.0.0\"\n",
+        "style.vue": "\"node-schedule\"\n"
+      },
+      "names": [
+        "node-schedule",
+        "only-dep"
+      ]
+    }
+  },
+  {
+    "id": "0410:mentions-scan-empty",
+    "input": {
+      "op": "mentions",
+      "fn": "scan",
+      "files": {
+        "a.ts": "\"x\""
+      },
+      "names": []
+    }
+  },
+  {
+    "id": "0411:mentions-scan-many",
+    "input": {
+      "op": "mentions",
+      "fn": "scan",
+      "files": {
+        "package.json": "{\"scripts\":{\"build\":\"a && b\"},\"name\":\"a\"}",
+        "a.py": "import b\n# \"a\"\n",
+        "b.yml": "uses: a\nb: c\n"
+      },
+      "names": [
+        "a",
+        "b",
+        "c"
+      ]
+    }
+  },
+  {
+    "id": "0412:specifiers-ts",
+    "input": {
+      "op": "npm.specifiers",
+      "source": "import Router from \"npm:koa-router@>=10.0.0\";\nexport * from \"jsr:@std/path@1.0.0\";\nconst lazy = await import(\"npm:/@scope/name@^1/sub\");\nconst built = await import(`npm:left-pad@${version}`);\nconst joined = require(\"npm:\" + name);\nimport x from \"npm:left-pad@1.3.1\";\nimport 'npm:plain';\nimport { x } from \"npm:@scope/pkg@\";\nrequire(  \"npm:spaced@1.2.3\"  );",
+      "language": "typescript"
+    }
+  },
+  {
+    "id": "0413:specifiers-js",
+    "input": {
+      "op": "npm.specifiers",
+      "source": "const a = require(\"npm:a@1\");\nimport \"jsr:@x/y@2\";\n",
+      "language": "javascript"
+    }
+  },
+  {
+    "id": "0414:specifiers-empty",
+    "input": {
+      "op": "npm.specifiers",
+      "source": "",
+      "language": "typescript"
+    }
+  },
+  {
+    "id": "0415:specifiers-invalid",
+    "input": {
+      "op": "npm.specifiers",
+      "source": "import x from \"npm:\";\nimport y from \"npm:@scope/\";\nimport z from \"npm:a@1/sub\";",
+      "language": "typescript"
+    }
+  },
+  {
+    "id": "0416:deno-analyze-deno1",
+    "input": {
+      "op": "deno.analyze",
+      "files": {
+        "deno.json": "{\n  \"deno\": \"1.38.0\"\n}\n"
+      }
+    }
+  },
+  {
+    "id": "0417:deno-analyze-tools",
+    "input": {
+      "op": "deno.analyze",
+      "files": {
+        ".tool-versions": "# Managed runtimes for this project.\nnodejs 20.11.0\ndeno 1.46.2\nbun 1.0.29 0.8.1\n"
+      }
+    }
+  },
+  {
+    "id": "0418:deno-analyze-bun1",
+    "input": {
+      "op": "deno.analyze",
+      "files": {
+        ".bun-version": "1.0.0\n",
+        "bunfig.toml": "version = \"0.8.0\"\n"
+      }
+    }
+  },
+  {
+    "id": "0419:deno-analyze-negative",
+    "input": {
+      "op": "deno.analyze",
+      "files": {
+        ".bun-version": "latest\n",
+        ".tool-versions": "deno system\nbun latest\ndeno ^1.46.2\nbun >=1.0.0\ndeno 1.46.x\nbun $BUN_VERSION\n",
+        "bunfig.toml": "version = \"^1.1.0\"\n",
+        "deno.json": "{\n  \"deno\": \"^1.38.0\",\n  \"engines\": {\n    \"deno\": \">=1.0.0\"\n  }\n}\n"
+      }
+    }
+  },
+  {
+    "id": "0420:rust-analyze-positive",
+    "input": {
+      "op": "rust.analyze",
+      "files": {
+        "Cargo.lock": "# This file is automatically @generated by Cargo.\n# It is not intended for manual editing.\nversion = 3\n\n[[package]]\nname = \"failure\"\nversion = \"0.1.8\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"d32e9bcbec8e8d4cdb2c0a5d8ab3ef1d2c1c4a1b0b3b1d1b0d4a1e5f3f1a2b3c\"\n\n[[package]]\nname = \"positive\"\nversion = \"0.1.0\"\ndependencies = [\n \"failure\",\n \"serde\",\n]\n\n[[package]]\nname = \"serde\"\nversion = \"1.0.197\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"3fb1c873e1b9b056a4dc4c0c198b24c3ffa059243875552b2bd0933b1aee4ce2\"\n",
+        "Cargo.toml": "[package]\nname = \"positive\"\nversion = \"0.1.0\"\nedition = \"2021\"\nrust-version = \"1.70\"\n\n[dependencies]\nfailure = \"0.1.8\"\ntempdir = { version = \"0.3\", optional = true }\nserde = { version = \"1.0\", features = [\"derive\"] }\nconsole = { package = \"atty\", version = \"0.2.14\" }\n\n[dev-dependencies]\nansi_term = \"0.12\"\n\n[build-dependencies]\ncc = \"1.0\"\n\n[target.'cfg(unix)'.dependencies]\nlibc = \"0.2\"\n",
+        "legacy/rust-toolchain": "1.65.0\n",
+        "rust-toolchain.toml": "[toolchain]\nchannel = \"1.70.0\"\ncomponents = [\"rustfmt\", \"clippy\"]\n",
+        "workspace/Cargo.toml": "[workspace]\nmembers = [\"crates/*\"]\n\n[workspace.package]\nedition = \"2018\"\n\n[workspace.dependencies]\nfailure = \"0.1\"\nserde = \"1\"\n"
+      }
+    }
+  },
+  {
+    "id": "0421:rust-analyze-negative",
+    "input": {
+      "op": "rust.analyze",
+      "files": {
+        "Cargo.lock": "# failure 0.1.8 is only mentioned in a comment\nversion = 3\n\n[[package]]\nname = \"serde\"\nversion = \"1.0.197\"\n",
+        "Cargo.toml": "# failure = \"0.1.8\"\n[package]\nname = \"negative\"\nversion = \"0.1.0\"\nedition = \"2021\"\ndescription = \"uses failure = \\\"0.1\\\" and tempdir = \\\"0.3\\\" in prose only\"\n\n[features]\nfailure = []\n\n[dependencies]\nserde = \"1.0\"\nlocal = { path = \"../local\" }\nfork = { git = \"https://example.com/fork.git\" }\ninherited = { workspace = true }\ndynamic = \"${CRATE_VERSION}\"\n\n[package.metadata.docs]\ntempdir = \"0.3\"\n",
+        "rust-toolchain.toml": "# channel = \"1.60.0\"\n[toolchain]\nchannel = \"stable\"\n"
+      }
+    }
+  },
+  {
+    "id": "0422:rust-analyze-channels",
+    "input": {
+      "op": "rust.analyze",
+      "files": {
+        "Cargo.toml": "[package]\nname = \"a\"\nedition = \"2015\"\nrust-version = \"1.30\"\n",
+        "rust-toolchain.toml": "[toolchain]\nchannel = \"nightly-2022-01-01\"\n",
+        "stable/rust-toolchain.toml": "[toolchain]\nchannel = \"stable\"\n",
+        "beta/rust-toolchain": "beta\n"
+      }
+    }
+  },
+  {
+    "id": "0423:go-analyze-positive",
+    "input": {
+      "op": "go.analyze",
+      "files": {
+        "go.mod": "module example.com/offing/positive\n\ngo 1.22.4\n\ntoolchain go1.23.1\n\nrequire example.com/direct/single v1.2.3\n\nrequire (\n\texample.com/direct/block v2.3.4\n\texample.com/indirect v3.4.5 // indirect\n)\n\n",
+        "go.work": "go 1.22.4\n\ntoolchain go1.23.1\n\nuse (\n\t./app\n\t./tools\n)\n\n"
+      }
+    }
+  },
+  {
+    "id": "0424:go-analyze-negative",
+    "input": {
+      "op": "go.analyze",
+      "files": {
+        "go.mod": "module example.com/go/1.99.0\n\n// go 1.99.0\n// toolchain go1.99.0\n// require example.com/commented v9.9.9\n\nreplace example.com/original v1.0.0 => example.com/replacement v2.0.0\nexclude example.com/excluded v3.0.0\n\ngo ${GO_VERSION}\ntoolchain go${TOOLCHAIN_VERSION}\nrequire example.com/dynamic ${MODULE_VERSION}\nrequire example.com/indirect v4.0.0 // indirect\n\n",
+        "go.work": "// go 1.99.0\n// toolchain go1.99.0\n\nuse ./go1.98.0/toolchain-go1.97.0\nreplace example.com/old v1.0.0 => example.com/new v2.0.0\n\ngo ${GO_VERSION}\ntoolchain go${TOOLCHAIN_VERSION}\n\n"
+      }
+    }
+  },
+  {
+    "id": "0425:go-analyze-nested",
+    "input": {
+      "op": "go.analyze",
+      "files": {
+        "go.mod": "module a\n\ngo 1.26\n",
+        "services/api/go.mod": "module b\n\ngo 1.22.0\n",
+        "vendor/x/go.mod": "module c\n\ngo 1.21\n",
+        "tests/fixtures/old/go.mod": "module d\n\ngo 1.21\n"
+      }
+    }
+  },
+  {
+    "id": "0426:php-analyze-positive",
+    "input": {
+      "op": "php.analyze",
+      "files": {
+        ".php-version": "7.4.33\n",
+        ".tool-versions": "nodejs 20.11.0\nphp 7.4.33\n",
+        "composer.json": "{\n  \"name\": \"offing/php-positive\",\n  \"require\": {\n    \"php\": \">=7.4\",\n    \"monolog/monolog\": \"2.9.1\",\n    \"symfony/http-foundation\": \"5.4.0\"\n  },\n  \"require-dev\": {\n    \"phpunit/phpunit\": \"9.6.0\"\n  },\n  \"config\": {\n    \"platform\": {\n      \"php\": \"7.4.33\"\n    }\n  }\n}\n",
+        "composer.lock": "{\n  \"packages\": [\n    {\n      \"name\": \"monolog/monolog\",\n      \"version\": \"2.9.1\",\n      \"abandoned\": false\n    },\n    {\n      \"name\": \"old/abandoned\",\n      \"version\": \"1.0.0\",\n      \"abandoned\": \"new/replacement\"\n    },\n    {\n      \"name\": \"symfony/http-foundation\",\n      \"version\": \"5.4.0\"\n    }\n  ],\n  \"packages-dev\": [\n    {\n      \"name\": \"phpunit/phpunit\",\n      \"version\": \"9.6.0\"\n    }\n  ],\n  \"platform\": {\n    \"php\": \"7.4.33\"\n  },\n  \"platform-dev\": [],\n  \"plugin-api-version\": \"2.3.0\"\n}\n"
+      }
+    }
+  },
+  {
+    "id": "0427:php-analyze-zero",
+    "input": {
+      "op": "php.analyze",
+      "files": {
+        ".php-version": "8.3.12\n",
+        ".tool-versions": "nodejs 22.11.0\nphp 8.3.12\n",
+        "composer.json": "{\n  \"name\": \"offing/php-zero\",\n  \"require\": {\n    \"php\": \">=8.3\",\n    \"monolog/monolog\": \"3.8.0\"\n  },\n  \"config\": {\n    \"platform\": {\n      \"php\": \"8.3.12\"\n    }\n  }\n}\n",
+        "composer.lock": "{\n  \"packages\": [\n    {\n      \"name\": \"monolog/monolog\",\n      \"version\": \"3.8.0\",\n      \"abandoned\": false\n    }\n  ],\n  \"packages-dev\": [],\n  \"platform\": {\n    \"php\": \"8.3.12\"\n  },\n  \"platform-dev\": [],\n  \"plugin-api-version\": \"2.6.0\"\n}\n"
+      }
+    }
+  },
+  {
+    "id": "0428:php-analyze-drupal",
+    "input": {
+      "op": "php.analyze",
+      "files": {
+        "composer.json": "{\n  \"require\": {\n    \"drupal/core-recommended\": \"^9.5\"\n  }\n}\n",
+        "contrib/other/other.info.yml": "name: Vendored\ncore: 8.x\n",
+        "legacy.info": "name = Legacy\ncore = 7.x\n",
+        "modules/custom/site/site.info.yml": "name: Site\ntype: module\ncore_version_requirement: ^8.8 || ^9\n"
+      }
+    }
+  },
+  {
+    "id": "0429:php-analyze-wordpress",
+    "input": {
+      "op": "php.analyze",
+      "files": {
+        "composer.json": "{\n  \"require\": {\n    \"magento/product-community-edition\": \"2.3.7\"\n  }\n}\n",
+        "plugin/plugin.php": "<?php\n/**\n * Plugin Name: Old\n * Requires PHP: 7.4\n */\n",
+        "plugin/readme.txt": "=== Old ===\nRequires at least: 5.0\nTested up to: 6.4\n",
+        "wordpress/wp-includes/version.php": "<?php\n$wp_version = '4.6.1';\n"
+      }
+    }
+  },
+  {
+    "id": "0430:php-analyze-laravel10",
+    "input": {
+      "op": "php.analyze",
+      "files": {
+        "composer.lock": "{\n  \"packages\": [\n    {\n      \"name\": \"laravel/framework\",\n      \"version\": \"v10.48.29\"\n    }\n  ]\n}\n"
+      }
+    }
+  },
+  {
+    "id": "0431:python-analyze-pep621",
+    "input": {
+      "op": "python.analyze",
+      "files": {
+        "pyproject.toml": "[project]\nname = \"legacy-app\"\nrequires-python = \">=3.9\"\ndependencies = [\n  \"nose==1.3.7\",\n  \"pycrypto>=2.6.1\",\n]\n\n[project.optional-dependencies]\ntest = [\"django_nose>=1.4\"]\n",
+        "uv.lock": "version = 1\n[[package]]\nname = \"nose\"\nversion = \"1.3.7\"\n",
+        "poetry.lock": "[[package]]\nname = \"pycrypto\"\nversion = \"2.6.1\"\n",
+        "pdm.lock": "[[package]]\nname = \"django-nose\"\nversion = \"1.4.7\"\n"
+      }
+    }
+  },
+  {
+    "id": "0432:python-analyze-django",
+    "input": {
+      "op": "python.analyze",
+      "files": {
+        "requirements.txt": "Django==3.2.25\n",
+        "requirements-empty.txt": "# nothing\n"
+      }
+    }
+  },
+  {
+    "id": "0433:python-analyze-poetry",
+    "input": {
+      "op": "python.analyze",
+      "files": {
+        "pyproject.toml": "[tool.poetry]\nname = \"legacy-app\"\n\n[tool.poetry.dependencies]\npython = \"^3.8\"\ndjango-nose = \"^1.4\"\n\n[tool.poetry.group.dev.dependencies]\nnose = \"1.3.7\"\n",
+        ".tool-versions": "nodejs 22.20.0\npython 3.9.25\n"
+      }
+    }
+  },
+  {
+    "id": "0434:python-analyze-tox",
+    "input": {
+      "op": "python.analyze",
+      "files": {
+        "tox.ini": "[tox]\nenvlist =\n    py{39,310}-unit, py317\n    lint-py38, docs, pypy39, py3\n[testenv]\nenvlist = py27\n"
+      }
+    }
+  },
+  {
+    "id": "0435:npm-analyze-basic",
+    "input": {
+      "op": "npm.analyze",
+      "files": {
+        "package.json": "{\n  \"engines\": { \"node\": \"^20.0.0\" },\n  \"dependencies\": { \"request\": \"^2.88.0\" },\n  \"devDependencies\": { \"node-sass\": \"^9.0.0\" }\n}\n",
+        "package-lock.json": "{\n  \"lockfileVersion\": 3,\n  \"packages\": {\n    \"node_modules/request\": { \"version\": \"2.88.2\" },\n    \"node_modules/node-sass\": { \"version\": \"9.0.0\" }\n  }\n}\n"
+      }
+    }
+  },
+  {
+    "id": "0436:npm-analyze-pins",
+    "input": {
+      "op": "npm.analyze",
+      "files": {
+        "package.json": "{ \"volta\": { \"node\": \"18.20.0\" } }\n",
+        ".nvmrc": "20\n"
+      }
+    }
+  },
+  {
+    "id": "0437:npm-analyze-type-stubs",
+    "input": {
+      "op": "npm.analyze",
+      "files": {
+        "package-lock.json": "{\n  \"name\": \"types-stubs-positive\",\n  \"lockfileVersion\": 3,\n  \"requires\": true,\n  \"packages\": {\n    \"\": {\n      \"name\": \"types-stubs-positive\",\n      \"dependencies\": {\n        \"@types/glob\": \"^9.0.0\"\n      }\n    },\n    \"node_modules/@types/glob\": {\n      \"version\": \"9.0.0\"\n    }\n  }\n}\n",
+        "package.json": "{\n  \"name\": \"types-stubs-positive\",\n  \"private\": true,\n  \"dependencies\": {\n    \"@types/glob\": \"^9.0.0\"\n  }\n}\n"
+      }
+    }
+  },
+  {
+    "id": "0438:npm-analyze-node-sass",
+    "input": {
+      "op": "npm.analyze",
+      "files": {
+        "package-lock.json": "{\n  \"name\": \"node-sass-deprecated-positive\",\n  \"lockfileVersion\": 3,\n  \"requires\": true,\n  \"packages\": {\n    \"\": {\n      \"name\": \"node-sass-deprecated-positive\",\n      \"dependencies\": {\n        \"node-sass\": \"^9.0.0\"\n      }\n    },\n    \"node_modules/node-sass\": {\n      \"version\": \"9.0.0\"\n    }\n  }\n}\n",
+        "package.json": "{\n  \"name\": \"node-sass-deprecated-positive\",\n  \"private\": true,\n  \"dependencies\": {\n    \"node-sass\": \"^9.0.0\"\n  }\n}\n"
+      }
+    }
+  },
+  {
+    "id": "0439:npm-analyze-engines",
+    "input": {
+      "op": "npm.analyze",
+      "files": {
+        "package.json": "{\n  \"name\": \"engines-eol-pin\",\n  \"private\": true,\n  \"engines\": {\n    \"node\": \"18\"\n  }\n}\n"
+      }
+    }
+  },
+  {
+    "id": "0440:npm-analyze-transitive",
+    "input": {
+      "op": "npm.analyze",
+      "files": {
+        "package.json": "{\"dependencies\":{\"web-kit\":\"^1.0.0\"}}\n",
+        "package-lock.json": "{\n  \"lockfileVersion\": 3,\n  \"packages\": {\n    \"\": {\"dependencies\":{\"web-kit\":\"^1.0.0\"}},\n    \"node_modules/web-kit\": {\"version\":\"1.0.0\",\"dependencies\":{\"http-layer\":\"^2.0.0\",\"other-layer\":\"^1.0.0\"}},\n    \"node_modules/http-layer\": {\"version\":\"2.0.0\",\"dependencies\":{\"request\":\"^2.88.0\"}},\n    \"node_modules/other-layer\": {\"version\":\"1.0.0\",\"dependencies\":{\"http-layer\":\"^2.0.0\"}},\n    \"node_modules/request\": {\"version\":\"2.88.2\"}\n  }\n}\n"
+      }
+    }
+  },
+  {
+    "id": "0441:npm-analyze-scheduled",
+    "input": {
+      "op": "npm.analyze",
+      "files": {
+        "package.json": "{\"engines\":{\"node\":\">=23\"}}\n"
+      }
+    }
+  },
+  {
+    "id": "0442:npm-analyze-mention",
+    "input": {
+      "op": "npm.analyze",
+      "files": {
+        "package.json": "{\"dependencies\":{\"request\":\"^2.88.0\"}}\n",
+        "package-lock.json": "{\"lockfileVersion\":3,\"packages\":{\"node_modules/request\":{\"version\":\"2.88.2\"}}}\n",
+        "mention.ts": "const label = \"request\";\n"
+      }
+    }
+  },
+  {
+    "id": "0443:npm-analyze-bun-manager",
+    "input": {
+      "op": "npm.analyze",
+      "files": {
+        "package.json": "{\n  \"name\": \"bun-pin\",\n  \"packageManager\": \"bun@1.0.0\"\n}\n"
+      }
+    }
+  },
+  {
+    "id": "0444:npm-analyze-dev-engines",
+    "input": {
+      "op": "npm.analyze",
+      "files": {
+        "package.json": "{\n  \"overrides\": { \"devEngines\": { \"runtime\": \"decoy\" } },\n  \"devEngines\": {\n    \"runtime\": [null, { \"name\": \"node\", \"version\": \"18.x\" }, { \"name\": \"node\", \"version\": \"lts\" }],\n    \"packageManager\": { \"name\": \"bun\", \"version\": \"1.0.29\" }\n  }\n}\n"
+      }
+    }
+  },
+  {
+    "id": "0445:npm-analyze-bun-lock",
+    "input": {
+      "op": "npm.analyze",
+      "files": {
+        "package.json": "{\"dependencies\":{\"request\":\"^2.88.0\"}}\n",
+        "bun.lock": "{\n  \"packages\": {\n    \"my-wrapper\": [\"my-wrapper@1.0.0\", \"\", {\"dependencies\":{\"request\":\"^2.88.0\"}}],\n    \"request\": [\"request@2.88.2\", \"\", {}]\n  }\n}\n"
+      }
+    }
+  },
+  {
+    "id": "0446:composer-analyze-blocked",
+    "input": {
+      "op": "composer.analyze",
+      "files": {
+        "composer.json": "{\n    \"name\": \"acme/app\",\n    \"require\": {\n        \"php\": \"^8.1\",\n        \"acme/http-client\": \"^2.0\"\n    }\n}\n",
+        "composer.lock": "{\n    \"_readme\": [\n        \"Fixture: a production package, a dev package, and platform pins that exclude PHP 8.4.\"\n    ],\n    \"packages\": [\n        {\n            \"name\": \"acme/http-client\",\n            \"version\": \"2.1.0\",\n            \"require\": {\n                \"php\": \"^7.4\",\n                \"psr/http-client\": \"^1.0\"\n            }\n        }\n    ],\n    \"packages-dev\": [\n        {\n            \"name\": \"acme/test-helper\",\n            \"version\": \"3.0.0\",\n            \"require\": {\n                \"php\": \">=8.5\"\n            }\n        }\n    ],\n    \"platform\": {\n        \"php\": \">=8.5\"\n    },\n    \"platform-overrides\": {\n        \"php\": \"8.5.0\"\n    },\n    \"plugin-api-version\": \"2.6.0\"\n}\n"
+      },
+      "target": {
+        "runtime": "php",
+        "version": "8.4"
+      }
+    }
+  },
+  {
+    "id": "0447:composer-analyze-ready",
+    "input": {
+      "op": "composer.analyze",
+      "files": {
+        "composer.json": "{\n    \"name\": \"acme/app\",\n    \"require\": {\n        \"php\": \"^8.1\"\n    }\n}\n",
+        "composer.lock": "{\n    \"packages\": [\n        {\n            \"name\": \"acme/http-client\",\n            \"version\": \"2.1.0\",\n            \"require\": {\n                \"php\": \"^8.1\"\n            }\n        }\n    ],\n    \"platform\": {\n        \"php\": \">=8.1\"\n    }\n}\n"
+      },
+      "target": {
+        "runtime": "php",
+        "version": "8.4"
+      }
+    }
+  },
+  {
+    "id": "0448:composer-analyze-manifest",
+    "input": {
+      "op": "composer.analyze",
+      "files": {
+        "composer.json": "{\n    \"name\": \"acme/app\",\n    \"require\": {\n        \"php\": \"~8.3.0\"\n    }\n}\n",
+        "composer.lock": "{\n    \"packages\": [],\n    \"platform\": {\n        \"php\": \">=8.1\"\n    }\n}\n"
+      },
+      "target": {
+        "runtime": "php",
+        "version": "8.4"
+      }
+    }
+  },
+  {
+    "id": "0449:composer-analyze-unknown",
+    "input": {
+      "op": "composer.analyze",
+      "files": {
+        "composer.lock": "{\n    \"packages\": [\n        {\n            \"name\": \"acme/http-client\",\n            \"version\": \"2.1.0\",\n            \"require\": {\n                \"php\": \"^8.4 ||\"\n            }\n        }\n    ]\n}\n"
+      },
+      "target": {
+        "runtime": "php",
+        "version": "8.4"
+      }
+    }
+  },
+  {
+    "id": "0450:composer-analyze-target",
+    "input": {
+      "op": "composer.analyze",
+      "files": {
+        "composer.lock": "{\n    \"packages\": [\n        {\n            \"name\": \"acme/http-client\",\n            \"version\": \"2.1.0\",\n            \"require\": {\n                \"php\": \">=8.4.50\"\n            }\n        }\n    ]\n}\n"
+      },
+      "target": {
+        "runtime": "php",
+        "version": "8.4"
+      }
+    }
+  },
+  {
+    "id": "0451:toml-hex-oct-bin",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = 0x10\nb = 0o10\nc = 0b10\n"
+    }
+  },
+  {
+    "id": "0452:toml-numbers",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = +99\nb = 1_000\nc = -0\nd = 1.0\ne = -0.0\nf = 1e3\ng = 1.5\nh = 1e-3\n"
+    }
+  },
+  {
+    "id": "0453:toml-invalid-number-leading-zero",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = 01\n"
+    }
+  },
+  {
+    "id": "0454:toml-invalid-hex-underscore",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = 0x_10\n"
+    }
+  },
+  {
+    "id": "0455:toml-invalid-uppercase-hex",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = 0X10\n"
+    }
+  },
+  {
+    "id": "0456:toml-invalid-trailing-dot",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = 1.\n"
+    }
+  },
+  {
+    "id": "0457:toml-invalid-leading-dot",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = .5\n"
+    }
+  },
+  {
+    "id": "0458:toml-multiline-quotes",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = \"\"\"x\"\"\"\"\nb = \"\"\"\"x\"\"\"\nc = \"\"\"x\"\"y\"\"\"\nd = '''x''''\n"
+    }
+  },
+  {
+    "id": "0459:toml-continuation-spaces",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = \"\"\"hello \\   \n  world\"\"\"\nb = \"\"\"hello \\\t\n\tworld\"\"\"\n"
+    }
+  },
+  {
+    "id": "0460:toml-dates-valid",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = 1979-05-27\nb = 1979-05-27T07:32:00Z\nc = 1979-05-27T07:32:00+07:30\nd = 1979-05-27T07:32:00.123456Z\ne = 1979-05-27 07:32:00\nf = 07:32:00\ng = 1979-02-29\nh = 1979-04-31\ni = 1979-05-27T07:32:00+00:00\nj = 07:32\n"
+    }
+  },
+  {
+    "id": "0461:toml-date-month-invalid",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = 1979-13-27\n"
+    }
+  },
+  {
+    "id": "0462:toml-date-day-invalid",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = 1979-01-32\n"
+    }
+  },
+  {
+    "id": "0463:toml-date-minute-invalid",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = 1979-05-27T07:60:00Z\n"
+    }
+  },
+  {
+    "id": "0464:toml-local-time-offset-invalid",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = 07:32:00Z\n"
+    }
+  },
+  {
+    "id": "0465:toml-datetime-offset-invalid",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = 1979-05-27T07:32:00+24:00\n"
+    }
+  },
+  {
+    "id": "0466:toml-dotted-then-table-invalid",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a.b = 1\n[a]\nc = 2\n"
+    }
+  },
+  {
+    "id": "0467:toml-dotted-then-subtable-valid",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a.b = 1\n[a.c]\nd = 2\n"
+    }
+  },
+  {
+    "id": "0468:toml-inline-then-table-invalid",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = { b = 1 }\n[a]\n"
+    }
+  },
+  {
+    "id": "0469:toml-inline-then-subtable-invalid",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = { b = 1 }\n[a.b]\n"
+    }
+  },
+  {
+    "id": "0470:toml-duplicate-table-invalid",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "[a]\nb = 1\n[a]\nc = 2\n"
+    }
+  },
+  {
+    "id": "0471:toml-super-table-valid",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "[a.b]\n[a]\nc = 1\n"
+    }
+  },
+  {
+    "id": "0472:toml-escape-e",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = \"\\e\"\n"
+    }
+  },
+  {
+    "id": "0473:toml-duplicate-key-inline-invalid",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = { b = 1, b = 2 }\n"
+    }
+  },
+  {
+    "id": "0474:toml-inline-dotted-redefine-invalid",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "[a]\nb.c = 1\n[a.b]\n"
+    }
+  },
+  {
+    "id": "0475:pnpm-comment-apostrophe",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "lockfileVersion: '9.0' # don't\npackages:\n  request@2.88.2: {}\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0476:pnpm-tab-comment-and-quote",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "lockfileVersion: '9.0'\npackages:\n  request@2.88.2:\n    dependencies:\n      foo: \"bar\tbaz\" # tab\there\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0477:pnpm-multiline-flow-map",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "lockfileVersion: '9.0'\npackages:\n  foo@1.0.0:\n    dependencies: { bar: ^1.0.0,\n      baz: ^2.0.0 }\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0478:pnpm-block-scalar",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "lockfileVersion: '9.0'\npackages:\n  foo@1.0.0:\n    description: |\n      hello\n      world\n    dependencies:\n      bar: ^1.0.0\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0479:pnpm-block-scalar-folded",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "packages:\n  foo@1.0.0:\n    description: >\n      hello\n      world\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0480:pnpm-duplicate-key",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "lockfileVersion: '9.0'\npackages:\n  foo@1.0.0: {}\n  foo@1.0.0: {}\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0481:pnpm-peer-suffixes",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "packages:\n  foo@1.0.0(peer-a@1.0.0)(peer-b@2.0.0): {}\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0482:package-lock-primitive-metadata",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        "{\"lockfileVersion\":3,\"packages\":{\"node_modules/foo\":\"bad\"}}",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0483:package-lock-array-string-edges",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        "{\"lockfileVersion\":3,\"packages\":{\"node_modules/foo\":{\"version\":\"1.0.0\",\"dependencies\":[\"a\",\"b\"],\"optionalDependencies\":\"xy\"}}}",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0484:package-lock-array-dependencies",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        "{\"lockfileVersion\":2,\"dependencies\":{\"foo\":{\"version\":\"1.0.0\",\"requires\":[\"a\"],\"dependencies\":[{\"version\":\"2.0.0\"}]},\"bar\":[{\"version\":\"1.0.0\"}]}}",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0485:notebook-duplicate-property-first-wins",
+    "input": {
+      "op": "python",
+      "fn": "parseNotebook",
+      "text": "{\"nbformat\":4,\"nbformat_minor\":5,\"cells\":[{\"cell_type\":\"markdown\",\"cell_type\":\"code\",\"source\":[\"%pip install oldpackage\\n\"]}]}"
+    }
+  },
+  {
+    "id": "0486:notebook-duplicate-cells-first-wins",
+    "input": {
+      "op": "python",
+      "fn": "parseNotebook",
+      "text": "{\"nbformat\":4,\"cells\":[{\"cell_type\":\"code\",\"source\":[\"%pip install first\\n\"]}],\"cells\":[{\"cell_type\":\"code\",\"source\":[\"%pip install second\\n\"]}]}"
+    }
+  },
+  {
+    "id": "0487:semver-valid-long-before-trim",
+    "input": {
+      "op": "npm.semver",
+      "fn": "valid",
+      "value": "1.2.3                                                                                                                                                                                                                                                                 "
+    }
+  },
+  {
+    "id": "0488:semver-compare-invalid",
+    "input": {
+      "op": "npm.semver",
+      "fn": "compare",
+      "left": "bad",
+      "right": "1.2.3"
+    }
+  },
+  {
+    "id": "0489:semver-minversion-invalid",
+    "input": {
+      "op": "npm.semver",
+      "fn": "minVersion",
+      "range": "bad"
+    }
+  },
+  {
+    "id": "0490:semver-intersects-invalid",
+    "input": {
+      "op": "npm.semver",
+      "fn": "intersects",
+      "left": "bad",
+      "right": "1.x"
+    }
+  },
+  {
+    "id": "0491:lockgraph-sections-string",
+    "input": {
+      "op": "lockgraph",
+      "fn": "sections",
+      "entry": "abc",
+      "names": [
+        "0",
+        "length"
+      ]
+    }
+  },
+  {
+    "id": "0492:lockgraph-sections-array-object",
+    "input": {
+      "op": "lockgraph",
+      "fn": "sections",
+      "entry": [
+        {
+          "a": 1
+        }
+      ],
+      "names": [
+        "0"
+      ]
+    }
+  },
+  {
+    "id": "0493:lockgraph-sections-null",
+    "input": {
+      "op": "lockgraph",
+      "fn": "sections",
+      "entry": null,
+      "names": [
+        "x"
+      ]
+    }
+  },
+  {
+    "id": "0494:mentions-duplicate-names-and-nonascii-paths",
+    "input": {
+      "op": "mentions",
+      "fn": "scan",
+      "names": [
+        "dup-pkg",
+        "dup-pkg",
+        "uni-pkg"
+      ],
+      "files": {
+        "src/a.ts": "const x = \"dup-pkg\";\n",
+        "src/é.ts": "const y = \"uni-pkg\";\n",
+        "src/z.ts": "const z = \"uni-pkg\";\n"
+      }
+    }
+  },
+  {
+    "id": "0495:package-lock-null-packages-metadata",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        "{\"lockfileVersion\":3,\"packages\":{\"node_modules/foo\":null}}",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0496:package-lock-null-dependency-metadata",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        "{\"lockfileVersion\":2,\"dependencies\":{\"foo\":null}}",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0497:toml-multiline-inline-table",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = {\n  b = 1,\n  c = { d = 2 }\n}\n"
+    }
+  },
+  {
+    "id": "0498:toml-array-trailing-comma",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = [1, 2,]\n"
+    }
+  },
+  {
+    "id": "0499:deno-exact-version-nonascii-digits",
+    "input": {
+      "op": "deno.parse",
+      "fn": "exactVersionPin",
+      "text": "١.٢.٣"
+    }
+  },
+  {
+    "id": "0500:toml-escape-x-valid",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = \"\\x41\\x7f\\x80\"\n"
+    }
+  },
+  {
+    "id": "0501:toml-escape-x-invalid",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = \"\\x4\"\n"
+    }
+  },
+  {
+    "id": "0502:toml-inline-key-newline-invalid",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = { b\n = 1 }\n"
+    }
+  },
+  {
+    "id": "0503:toml-inline-expansion-invalid",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = { b = { x = 1 }, b.y = 2 }\n"
+    }
+  },
+  {
+    "id": "0504:toml-inline-multiline-comment-valid",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = { b = 1 # c\n, c = { d = 2 }, e.f = 3, e.g = 4 }\n"
+    }
+  },
+  {
+    "id": "0505:toml-integers-safe",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = 9007199254740991\nb = -9007199254740991\nc = 0x1FFFFFFFFFFFFF\n"
+    }
+  },
+  {
+    "id": "0506:toml-integer-too-large",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = 9007199254740992\n"
+    }
+  },
+  {
+    "id": "0507:toml-hex-too-large",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = 0x20000000000000\n"
+    }
+  },
+  {
+    "id": "0508:toml-raw-del-invalid",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = \"\"\n"
+    }
+  },
+  {
+    "id": "0509:toml-lone-cr-multiline-invalid",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = \"\"\"x\ry\"\"\"\n"
+    }
+  },
+  {
+    "id": "0510:pnpm-block-scalar-doc-markers",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "packages:\n  foo@1.0.0:\n    description: |\n      hello\n      ---\n      ...\n    dependencies:\n      bar: ^1.0.0\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0511:pnpm-multiline-quoted-scalar",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "packages:\n  foo@1.0.0:\n    description: \"hello\n      world\"\n    dependencies:\n      bar: ^1.0.0\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0512:pnpm-scalar-dependency-types",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "packages:\n  a@1.0.0:\n    dependencies: null\n  b@1.0.0:\n    dependencies: true\n  c@1.0.0:\n    dependencies: 42\n  d@1.0.0:\n    dependencies: \"ab\"\n  e@1.0.0:\n    dependencies: [x, y]\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0513:pnpm-plain-apostrophe",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "packages:\n  foo@1.0.0:\n    description: it's fine\n    dependencies:\n      bar: ^1.0.0\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0514:notebook-metadata-lone-surrogate",
+    "input": {
+      "op": "python",
+      "fn": "parseNotebook",
+      "text": "{\"nbformat\":4,\"metadata\":{\"x\":\"\\ud800\",\"y\":\"\\udc00\"},\"cells\":[{\"cell_type\":\"code\",\"source\":[\"%pip install first\\n\"]}]}"
+    }
+  },
+  {
+    "id": "0515:semver-valid-numeric-prerelease-large",
+    "input": {
+      "op": "npm.semver",
+      "fn": "valid",
+      "value": "1.2.3-9007199254740992"
+    }
+  },
+  {
+    "id": "0516:semver-compare-long",
+    "input": {
+      "op": "npm.semver",
+      "fn": "compare",
+      "left": "1.2.3                                                                                                                                                                                                                                                                 ",
+      "right": "1.2.3"
+    }
+  },
+  {
+    "id": "0517:semver-minversion-invalid-group",
+    "input": {
+      "op": "npm.semver",
+      "fn": "minVersion",
+      "range": "1.x bad"
+    }
+  },
+  {
+    "id": "0518:semver-intersects-invalid-group",
+    "input": {
+      "op": "npm.semver",
+      "fn": "intersects",
+      "left": "1.x",
+      "right": ">=1.0.0 bad"
+    }
+  },
+  {
+    "id": "0519:semver-valid-range-double-star",
+    "input": {
+      "op": "npm.semver",
+      "fn": "validRange",
+      "value": "**"
+    }
+  },
+  {
+    "id": "0520:semver-minversion-invalid-caret",
+    "input": {
+      "op": "npm.semver",
+      "fn": "minVersion",
+      "range": "^bad"
+    }
+  },
+  {
+    "id": "0521:lockgraph-sections-array-leading-zero",
+    "input": {
+      "op": "lockgraph",
+      "fn": "sections",
+      "entry": [
+        {
+          "first": 1
+        },
+        {
+          "second": 2
+        }
+      ],
+      "names": [
+        "00",
+        "1"
+      ]
+    }
+  },
+  {
+    "id": "0522:pnpm-plain-scalar-quote-apostrophe",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "packages:\n  foo@1.0.0:\n    description: foo 'bar # c\n    dependencies:\n      bar: ^1.0.0\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0523:pnpm-numeric-scalar-types",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "packages:\n  a@1.0.0:\n    dependencies: 0x10\n  b@1.0.0:\n    dependencies: 0o10\n  c@1.0.0:\n    dependencies: .inf\n  d@1.0.0:\n    dependencies: .nan\n  e@1.0.0:\n    dependencies: 0b10\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0524:pnpm-document-markers-comments-bom",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "﻿--- # intro\npackages:\n  foo@1.0.0: {}\n... # end\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0525:pnpm-plain-multiline-scalar",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "packages:\n  foo@1.0.0:\n    description: hello\n      world\n    dependencies:\n      bar: ^1.0.0\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0526:pnpm-block-scalar-invalid-indent",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "packages:\n  foo@1.0.0:\n    description: |\n        first\n      second\n    dependencies:\n      bar: ^1.0.0\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0527:pnpm-block-scalar-more-indented",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "packages:\n  foo@1.0.0:\n    description: >\n      first\n        indented\n      last\n    dependencies:\n      bar: ^1.0.0\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0528:pnpm-multiline-quoted-blank-and-continuation",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "packages:\n  foo@1.0.0:\n    description: \"hello\n      world\n\n      again\"\n    note: \"joined\\\n      together\"\n    dependencies:\n      bar: ^1.0.0\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0529:package-lock-array-name",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        "{\"lockfileVersion\":3,\"packages\":{\"node_modules/a\":{\"name\":[],\"version\":\"1.0.0\"},\"node_modules/b\":{\"name\":[\"\"],\"version\":\"1.0.0\"},\"node_modules/c\":{\"name\":[null],\"version\":\"1.0.0\"}}}",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0530:bun-lock-packages-array",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        null,
+        null,
+        "{\"packages\":[[\"foo@1.0.0\",\"\",{\"dependencies\":{\"bar\":\"^1.0.0\"}}],[\"baz@2.0.0\",\"\",{}]]}"
+      ]
+    }
+  },
+  {
+    "id": "0531:lockgraph-locked-chain-number-label",
+    "input": {
+      "op": "lockgraph",
+      "fn": "lockedChain",
+      "graph": {
+        "edges": {
+          "a": []
+        },
+        "roots": [
+          "a"
+        ],
+        "labels": {
+          "a": 7
+        }
+      },
+      "id": "a"
+    }
+  },
+  {
+    "id": "0532:lockgraph-locked-chain-no-edges",
+    "input": {
+      "op": "lockgraph",
+      "fn": "lockedChain",
+      "graph": {
+        "roots": [
+          "a"
+        ],
+        "labels": {}
+      },
+      "id": "a"
+    }
+  },
+  {
+    "id": "0533:toml-comment-del-invalid",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = 1 # \n"
+    }
+  },
+  {
+    "id": "0534:toml-lone-cr-outside-invalid",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "a = 1\rb = 2\n"
+    }
+  },
+  {
+    "id": "0535:toml-dotted-explicit-table-invalid",
+    "input": {
+      "op": "python",
+      "fn": "parseTomlDocument",
+      "text": "[a.b]\nx = 1\n[a]\nb.y = 2\n"
+    }
+  },
+  {
+    "id": "0536:toml-date-poetry-constraint",
+    "input": {
+      "op": "python",
+      "fn": "parsePyprojectDependencies",
+      "path": "pyproject.toml",
+      "text": "[tool.poetry.dependencies]\nfoo = 1979-05-27\n"
+    }
+  },
+  {
+    "id": "0537:toml-date-dependency-array",
+    "input": {
+      "op": "python",
+      "fn": "parsePyprojectDependencies",
+      "path": "pyproject.toml",
+      "text": "[project]\ndependencies = [1979-05-27]\n"
+    }
+  },
+  {
+    "id": "0538:toml-classifier-lists-depth-over-32",
+    "input": {
+      "op": "python",
+      "fn": "parsedClassifierLists",
+      "text": "deep = [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]\n[project]\nclassifiers = [\"Programming Language :: Python :: 3.9\"]\n"
+    }
+  },
+  {
+    "id": "0539:toml-classifier-lists-unsafe-key",
+    "input": {
+      "op": "python",
+      "fn": "parsedClassifierLists",
+      "text": "constructor = 1\n[project]\nclassifiers = [\"Programming Language :: Python :: 3.9\"]\n"
+    }
+  },
+  {
+    "id": "0540:semver-valid-huge-numeric-prerelease",
+    "input": {
+      "op": "npm.semver",
+      "fn": "valid",
+      "value": "1.2.3-99999999999999999999999999999999999999999999999999"
+    }
+  },
+  {
+    "id": "0541:semver-compare-unsafe-prerelease-rounding",
+    "input": {
+      "op": "npm.semver",
+      "fn": "compare",
+      "left": "1.2.3-9007199254740992",
+      "right": "1.2.3-9007199254740993"
+    }
+  },
+  {
+    "id": "0542:semver-satisfies-unsafe-prerelease",
+    "input": {
+      "op": "npm.semver",
+      "fn": "satisfies",
+      "version": "1.2.3-9007199254740993",
+      "range": "1.2.3-9007199254740992"
+    }
+  },
+  {
+    "id": "0543:semver-intersects-prerelease-any",
+    "input": {
+      "op": "npm.semver",
+      "fn": "intersects",
+      "left": "1.2.3-alpha",
+      "right": "*"
+    }
+  },
+  {
+    "id": "0544:semver-intersects-prerelease-floor",
+    "input": {
+      "op": "npm.semver",
+      "fn": "intersects",
+      "left": "1.2.3-alpha",
+      "right": ">=1.0.0"
+    }
+  },
+  {
+    "id": "0545:semver-intersects-prerelease-exact",
+    "input": {
+      "op": "npm.semver",
+      "fn": "intersects",
+      "left": "1.2.3-alpha",
+      "right": "1.2.3-alpha"
+    }
+  },
+  {
+    "id": "0546:semver-minversion-operator-space-bad",
+    "input": {
+      "op": "npm.semver",
+      "fn": "minVersion",
+      "range": "1.x > bad"
+    }
+  },
+  {
+    "id": "0547:semver-minversion-ge-space-bad",
+    "input": {
+      "op": "npm.semver",
+      "fn": "minVersion",
+      "range": "1.x >= bad"
+    }
+  },
+  {
+    "id": "0548:semver-minversion-ge-valid-space",
+    "input": {
+      "op": "npm.semver",
+      "fn": "minVersion",
+      "range": ">= 1.0.0"
+    }
+  },
+  {
+    "id": "0549:semver-minversion-major-too-large",
+    "input": {
+      "op": "npm.semver",
+      "fn": "minVersion",
+      "range": ">=9007199254740992.0.0"
+    }
+  },
+  {
+    "id": "0550:semver-minversion-minor-too-large",
+    "input": {
+      "op": "npm.semver",
+      "fn": "minVersion",
+      "range": ">=1.9007199254740992.0"
+    }
+  },
+  {
+    "id": "0551:semver-minversion-patch-too-large",
+    "input": {
+      "op": "npm.semver",
+      "fn": "minVersion",
+      "range": ">=1.2.9007199254740992"
+    }
+  },
+  {
+    "id": "0552:package-lock-lone-surrogate-metadata",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        "{\"lockfileVersion\":3,\"packages\":{\"node_modules/foo\":{\"version\":\"1.0.0\",\"description\":\"\\ud800\"}}}",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0553:bun-lock-lone-surrogate-metadata",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        null,
+        null,
+        "{\"packages\":{\"foo@1.0.0\":[\"foo@1.0.0\",\"\",{\"description\":\"\\ud800\"}]}}"
+      ]
+    }
+  },
+  {
+    "id": "0554:npm-analyze-lone-surrogate-manifest",
+    "input": {
+      "op": "npm.analyze",
+      "files": {
+        "package.json": "{\"description\":\"\\ud800\",\"engines\":{\"node\":\"18\"}}\n"
+      }
+    }
+  },
+  {
+    "id": "0555:python-lockfiles-lone-surrogate-pipfile",
+    "input": {
+      "op": "python.collectLockfiles",
+      "files": {
+        "Pipfile.lock": "{\"_meta\":{\"x\":\"\\ud800\"},\"default\":{\"foo\":{\"version\":\"==1.0.0\"}}}"
+      }
+    }
+  },
+  {
+    "id": "0556:mentions-lone-surrogate-manifest",
+    "input": {
+      "op": "mentions",
+      "fn": "scan",
+      "names": [
+        "oldpkg"
+      ],
+      "files": {
+        "package.json": "{\"description\":\"\\ud800\",\"scripts\":{\"start\":\"oldpkg\"}}\n"
+      }
+    }
+  },
+  {
+    "id": "0557:package-lock-numeric-key-order",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        "{\"lockfileVersion\":3,\"packages\":{\"2\":{\"name\":\"b\",\"version\":\"2.0.0\"},\"1\":{\"name\":\"a\",\"version\":\"1.0.0\"}}}",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0558:lockgraph-sections-numeric-key-order",
+    "input": {
+      "op": "lockgraph",
+      "fn": "sections",
+      "entry": {
+        "s": {
+          "1": 1,
+          "2": 2
+        }
+      },
+      "names": [
+        "s"
+      ]
+    }
+  },
+  {
+    "id": "0559:pnpm-invalid-block-scalar-utf8",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "packages:\n  foo@1.0.0:\n    description: |é\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0560:pnpm-malformed-sequence-map",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "packages:\n  - foo@1.0.0: {}\n    - bar\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0561:pnpm-folded-blank-line-value",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "packages:\n  foo@1.0.0:\n    dependencies: >\n      ab\n\n      cd\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0562:semver-validrange-null-set-trailing-invalid",
+    "input": {
+      "op": "npm.semver",
+      "fn": "validRange",
+      "value": "<0.0.0-0 bad"
+    }
+  },
+  {
+    "id": "0563:semver-minversion-null-set-trailing-invalid",
+    "input": {
+      "op": "npm.semver",
+      "fn": "minVersion",
+      "range": "<0.0.0-0 bad"
+    }
+  },
+  {
+    "id": "0564:semver-minversion-null-set-trailing-caret",
+    "input": {
+      "op": "npm.semver",
+      "fn": "minVersion",
+      "range": "<0.0.0-0 ^bad"
+    }
+  },
+  {
+    "id": "0565:semver-intersects-null-set-trailing-invalid",
+    "input": {
+      "op": "npm.semver",
+      "fn": "intersects",
+      "left": "<0.0.0-0 bad",
+      "right": "1.x"
+    }
+  },
+  {
+    "id": "0566:semver-minversion-long-comparator",
+    "input": {
+      "op": "npm.semver",
+      "fn": "minVersion",
+      "range": ">=1.2.3-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  {
+    "id": "0567:package-lock-empty-derived-name",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        "{\"lockfileVersion\":3,\"packages\":{\"node_modules/\":{\"version\":\"1.0.0\"},\"\":{\"version\":\"2.0.0\"}}}",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0568:pnpm-plain-bracket-scalar",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "packages:\n  foo@1.0.0:\n    description: a[b\n    dependencies:\n      bar: ^1.0.0\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0569:pnpm-plain-closing-bracket-scalar",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "packages:\n  foo@1.0.0:\n    description: ]\n    dependencies:\n      bar: ^1.0.0\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0570:pnpm-folded-more-indented-blank",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "packages:\n  foo@1.0.0:\n    dependencies: >\n      a\n        bb\n\n      cc\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0571:pnpm-document-marker-no-separator",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "packages:\n  foo@1.0.0: {}\n---#bad\n  bar@2.0.0: {}\n",
+        null,
+        null
+      ]
+    }
+  }
+]

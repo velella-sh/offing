@@ -28,4 +28,6 @@ pub mod scripts;
 
 pub mod shared;
 
+pub mod toml_parser;
+
 pub mod types;

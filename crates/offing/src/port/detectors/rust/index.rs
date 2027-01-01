@@ -1,261 +1,568 @@
-//! Scaffold for `src/detectors/rust/index.ts`.
+//! Port of `src/detectors/rust/index.ts`.
 
-const SOURCE: &str = "src/detectors/rust/index.ts";
+use crate::port::detectors::package_support::{
+    DeferredSourceUsage, SourceUsageBoundary, js_dirname, locale_cmp, resolve_path,
+};
+use crate::port::detectors::rust::parse_cargo_lock::parse_cargo_lock;
+use crate::port::detectors::rust::parse_cargo_toml::parse_cargo_toml;
+use crate::port::detectors::rust::parse_rust_toolchain::parse_rust_toolchain;
+use crate::port::ebb_data::load_data_file;
+use crate::port::paths::relative_posix;
+use crate::port::required::{CoreResult, JsError};
+use crate::port::rule_finding::rule_finding;
+use crate::port::verdict::rule_covers;
+use crate::types::{
+    DetectorAnalysis, DetectorContext, DetectorFinding, DetectorUnclassifiedReference,
+    SourceUsageContract,
+};
+use regex::Regex;
+use serde_json::{Value, json};
+use std::collections::{HashMap, HashSet};
+use std::sync::LazyLock;
 
-/// ```typescript
-/// rustFiles(root: string): Promise<string[]>
-/// ```
-pub fn rust_files(_root_1: &str) -> crate::StubResult<Vec<String>> {
-    crate::stub(SOURCE, "rustFiles")
+const MAXIMUM_DEPTH: usize = 8;
+const MAXIMUM_FILES: usize = 500;
+const SKIPPED_DIRECTORIES: [&str; 11] = [
+    ".git",
+    "node_modules",
+    "vendor",
+    "dist",
+    "build",
+    "target",
+    ".venv",
+    "venv",
+    "fixtures",
+    "__fixtures__",
+    "testdata",
+];
+const TOOLCHAIN_PURL: &str = "pkg:generic/rust";
+const CRATE_PURL_PREFIX: &str = "pkg:cargo/";
+static RELEASE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^1\.([0-9]+)(?:\.([0-9]+))?$").expect("release"));
+
+fn wanted_name(name: &str) -> bool {
+    matches!(
+        name,
+        "Cargo.toml" | "Cargo.lock" | "rust-toolchain.toml" | "rust-toolchain"
+    )
 }
 
-/// ```typescript
-/// walk(directory: string, depth: number): Promise<void>
-/// ```
-pub fn rust_files_walk(_directory_1: &str, _depth_2: f64) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "walk")
+fn walk(files: &mut Vec<String>, directory: &str, depth: usize) {
+    if depth > MAXIMUM_DEPTH || files.len() >= MAXIMUM_FILES {
+        return;
+    }
+    let Ok(read) = std::fs::read_dir(directory) else {
+        return;
+    };
+    let mut entries = Vec::new();
+    for entry in read.flatten() {
+        let Ok(file_type) = entry.file_type() else {
+            continue;
+        };
+        entries.push((
+            entry.file_name().to_string_lossy().into_owned(),
+            file_type.is_dir(),
+            file_type.is_file(),
+        ));
+    }
+    entries.sort_by(|left, right| locale_cmp(&left.0, &right.0));
+    for (name, is_directory, is_file) in entries {
+        if is_directory {
+            if !SKIPPED_DIRECTORIES.contains(&name.as_str()) {
+                walk(files, &resolve_path(directory, &[&name]), depth + 1);
+            }
+        } else if is_file && wanted_name(&name) {
+            files.push(resolve_path(directory, &[&name]));
+        }
+    }
 }
 
-/// ```typescript
-/// callback_58_38(left, right)
-/// ```
-pub fn rust_files_walk_callback_58_38(
-    _left_1: &serde_json::Value,
-    _right_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_58_38")
+pub fn rust_files(root: &str) -> CoreResult<Vec<String>> {
+    let mut files = Vec::new();
+    walk(&mut files, root, 0);
+    Ok(files)
 }
 
-/// ```typescript
-/// releaseVersion(channel: string): string | undefined
-/// ```
-pub fn release_version(_channel_1: &str) -> crate::StubResult<Option<String>> {
-    crate::stub(SOURCE, "releaseVersion")
+pub fn release_version(channel: &str) -> CoreResult<Option<String>> {
+    let Some(found) = RELEASE.captures(channel) else {
+        return Ok(None);
+    };
+    let minor = found.get(1).map(|value| value.as_str()).unwrap_or("0");
+    let patch = found.get(2).map(|value| value.as_str()).unwrap_or("0");
+    Ok(Some(format!("1.{minor}.{patch}")))
 }
 
-/// ```typescript
-/// coversEveryVersion(rule: RegistryV2Rule): boolean
-/// ```
-pub fn covers_every_version(_rule_1: &serde_json::Value) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "coversEveryVersion")
+pub fn covers_every_version(rule: &Value) -> CoreResult<bool> {
+    let vers = rule.get("vers").and_then(Value::as_str).unwrap_or("");
+    let parsed = velella_ebb::vers::parse_vers_lenient(vers)
+        .map_err(|error| JsError::error(error.message))?;
+    Ok(parsed.all)
 }
 
-/// ```typescript
-/// pushFinding(findings: DetectorFinding[], rule: RegistryV2Rule, path: string, line: number, summary: string): DetectorFinding
-/// ```
-pub fn push_finding(
-    _findings_1: &[crate::types::DetectorFinding],
-    _rule_2: &serde_json::Value,
-    _path_3: &str,
-    _line_4: f64,
-    _summary_5: &str,
-) -> crate::StubResult<crate::types::DetectorFinding> {
-    crate::stub(SOURCE, "pushFinding")
+fn percent_decode(text: &str) -> String {
+    let bytes = text.as_bytes();
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut index = 0;
+    while index < bytes.len() {
+        if bytes[index] == b'%'
+            && index + 2 < bytes.len()
+            && let (Some(high), Some(low)) = (
+                char::from(bytes[index + 1]).to_digit(16),
+                char::from(bytes[index + 2]).to_digit(16),
+            )
+        {
+            out.push((high * 16 + low) as u8);
+            index += 3;
+            continue;
+        }
+        out.push(bytes[index]);
+        index += 1;
+    }
+    String::from_utf8_lossy(&out).into_owned()
 }
 
-/// ```typescript
-/// indexCrateRules(rules: readonly RegistryV2Rule[]): CrateRules
-/// ```
-pub fn index_crate_rules(_rules_1: &[serde_json::Value]) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "indexCrateRules")
+pub fn index_crate_rules(rules: &[Value]) -> CoreResult<HashMap<String, Vec<Value>>> {
+    let mut by_crate: HashMap<String, Vec<Value>> = HashMap::new();
+    for rule in rules {
+        let Some(purl) = rule.get("purl").and_then(Value::as_str) else {
+            continue;
+        };
+        let Some(rest) = purl.strip_prefix(CRATE_PURL_PREFIX) else {
+            continue;
+        };
+        let name = percent_decode(rest);
+        by_crate.entry(name).or_default().push(rule.clone());
+    }
+    Ok(by_crate)
 }
 
-/// ```typescript
-/// abandonedSummary(path: string, dependency: CargoDependencyDeclaration, rule: RegistryV2Rule): string
-/// ```
-pub fn abandoned_summary(
-    _path_1: &str,
-    _dependency_2: &serde_json::Value,
-    _rule_3: &serde_json::Value,
-) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "abandonedSummary")
+pub fn abandoned_summary(path: &str, dependency: &Value, rule: &Value) -> String {
+    let crate_name = dependency
+        .get("crate")
+        .and_then(Value::as_str)
+        .unwrap_or("");
+    let name = dependency.get("name").and_then(Value::as_str).unwrap_or("");
+    let value = dependency
+        .get("value")
+        .and_then(Value::as_str)
+        .unwrap_or("");
+    let section = dependency
+        .get("section")
+        .and_then(Value::as_str)
+        .unwrap_or("");
+    let alias = if name != crate_name {
+        format!(" (as {name})")
+    } else {
+        String::new()
+    };
+    let summary = rule.get("summary").and_then(Value::as_str).unwrap_or("");
+    format!("{path} declares {crate_name} {value}{alias} in {section}. {summary}")
 }
 
-/// ```typescript
-/// scanManifest(state: ScanState, crateRules: CrateRules, path: string, contents: string): void
-/// ```
-pub fn scan_manifest(
-    _state_1: &serde_json::Value,
-    _crate_rules_2: &serde_json::Value,
-    _path_3: &str,
-    _contents_4: &str,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "scanManifest")
+struct ManifestRecord {
+    directory: String,
+    dependencies: Vec<Value>,
 }
 
-/// ```typescript
-/// callback_154_5(declaration): declaration is CargoDependencyDeclaration
-/// ```
-pub fn scan_manifest_callback_154_5(_declaration_1: &serde_json::Value) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "callback_154_5")
+struct LockRecord {
+    directory: String,
+    path: String,
+    packages: Vec<Value>,
 }
 
-/// ```typescript
-/// scanToolchain(state: ScanState, toolchainRules: RegistryV2Rule[], path: string, contents: string): void
-/// ```
-pub fn scan_toolchain(
-    _state_1: &serde_json::Value,
-    _toolchain_rules_2: &[serde_json::Value],
-    _path_3: &str,
-    _contents_4: &str,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "scanToolchain")
+struct AbandonedFinding {
+    rule: Value,
+    path: String,
+    line: f64,
+    summary: String,
 }
 
-/// ```typescript
-/// callback_185_38(item)
-/// ```
-pub fn scan_toolchain_callback_185_38(
-    _item_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_185_38")
+#[derive(Default)]
+struct ScanState {
+    findings: Vec<DetectorFinding>,
+    unclassified: Vec<DetectorUnclassifiedReference>,
+    abandoned: Vec<AbandonedFinding>,
+    manifests: Vec<ManifestRecord>,
+    locks: Vec<LockRecord>,
 }
 
-/// ```typescript
-/// scanFile(state: ScanState, crateRules: CrateRules, toolchainRules: RegistryV2Rule[], name: string, path: string, contents: string): void
-/// ```
-pub fn scan_file(
-    _state_1: &serde_json::Value,
-    _crate_rules_2: &serde_json::Value,
-    _toolchain_rules_3: &[serde_json::Value],
-    _name_4: &str,
-    _path_5: &str,
-    _contents_6: &str,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "scanFile")
+fn push_finding(
+    findings: &mut Vec<DetectorFinding>,
+    rule: &Value,
+    path: &str,
+    line: f64,
+    summary: &str,
+) -> CoreResult<DetectorFinding> {
+    let finding = rule_finding(rule, path, line, summary)?;
+    findings.push(finding.clone());
+    Ok(finding)
 }
 
-/// ```typescript
-/// declaredCrates(manifests: readonly ManifestRecord[], lockDirectory: string): Set<string>
-/// ```
-pub fn declared_crates(
-    _manifests_1: &[serde_json::Value],
-    _lock_directory_2: &str,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "declaredCrates")
+fn scan_manifest(
+    state: &mut ScanState,
+    crate_rules: &HashMap<String, Vec<Value>>,
+    path: &str,
+    contents: &str,
+) -> CoreResult<()> {
+    let dependencies: Vec<Value> = parse_cargo_toml(contents)?
+        .into_iter()
+        .filter(|declaration| declaration.get("kind").and_then(Value::as_str) == Some("dependency"))
+        .collect();
+    state.manifests.push(ManifestRecord {
+        directory: js_dirname(path),
+        dependencies: dependencies.clone(),
+    });
+    for dependency in &dependencies {
+        let Some(crate_name) = dependency.get("crate").and_then(Value::as_str) else {
+            continue;
+        };
+        for rule in crate_rules
+            .get(crate_name)
+            .map(Vec::as_slice)
+            .unwrap_or(&[])
+        {
+            if covers_every_version(rule)? {
+                state.abandoned.push(AbandonedFinding {
+                    rule: rule.clone(),
+                    path: path.to_owned(),
+                    line: dependency
+                        .get("line")
+                        .and_then(Value::as_f64)
+                        .unwrap_or(0.0),
+                    summary: abandoned_summary(path, dependency, rule),
+                });
+            }
+        }
+    }
+    Ok(())
 }
 
-/// ```typescript
-/// callback_221_9(manifest)
-/// ```
-pub fn declared_crates_callback_221_9(
-    _manifest_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_221_9")
+fn scan_toolchain(
+    state: &mut ScanState,
+    toolchain_rules: &[Value],
+    path: &str,
+    contents: &str,
+) -> CoreResult<()> {
+    for declaration in parse_rust_toolchain(contents)? {
+        let value = declaration
+            .get("value")
+            .and_then(Value::as_str)
+            .unwrap_or("");
+        let line = declaration
+            .get("line")
+            .and_then(Value::as_f64)
+            .unwrap_or(0.0);
+        if value == "stable" {
+            continue;
+        }
+        let Some(version) = release_version(value)? else {
+            state.unclassified.push(DetectorUnclassifiedReference {
+                component: "rust".to_owned(),
+                reference: value.to_owned(),
+                reason: "the channel is not an exact release, so Offing does not judge it"
+                    .to_owned(),
+                location: crate::types::SourceLocation {
+                    path: path.to_owned(),
+                    line: Some(line),
+                    column: None,
+                    json_pointer: None,
+                },
+            });
+            continue;
+        };
+        for rule in toolchain_rules {
+            if rule_covers(rule, &version)? {
+                let summary = rule.get("summary").and_then(Value::as_str).unwrap_or("");
+                push_finding(
+                    &mut state.findings,
+                    rule,
+                    path,
+                    line,
+                    &format!("{path} pins Rust {value}. {summary}"),
+                )?;
+                break;
+            }
+        }
+    }
+    Ok(())
 }
 
-/// ```typescript
-/// callback_226_16(manifest)
-/// ```
-pub fn declared_crates_callback_226_16(
-    _manifest_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_226_16")
+fn scan_file(
+    state: &mut ScanState,
+    crate_rules: &HashMap<String, Vec<Value>>,
+    toolchain_rules: &[Value],
+    name: &str,
+    path: &str,
+    contents: &str,
+) -> CoreResult<()> {
+    if name == "Cargo.toml" {
+        scan_manifest(state, crate_rules, path, contents)?;
+    } else if name == "Cargo.lock" {
+        state.locks.push(LockRecord {
+            directory: js_dirname(path),
+            path: path.to_owned(),
+            packages: parse_cargo_lock(contents)?,
+        });
+    } else {
+        scan_toolchain(state, toolchain_rules, path, contents)?;
+    }
+    Ok(())
 }
 
-/// ```typescript
-/// callback_226_56(dependency)
-/// ```
-pub fn declared_crates_callback_226_16_callback_226_56(
-    _dependency_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_226_56")
+fn declared_crates(manifests: &[ManifestRecord], lock_directory: &str) -> HashSet<String> {
+    let mut declared = HashSet::new();
+    for manifest in manifests {
+        if lock_directory == "."
+            || manifest.directory == lock_directory
+            || manifest
+                .directory
+                .starts_with(&format!("{lock_directory}/"))
+        {
+            for dependency in &manifest.dependencies {
+                if let Some(name) = dependency.get("crate").and_then(Value::as_str) {
+                    declared.insert(name.to_owned());
+                }
+            }
+        }
+    }
+    declared
 }
 
-/// ```typescript
-/// reportYanked(state: ScanState, crateRules: CrateRules): void
-/// ```
-pub fn report_yanked(
-    _state_1: &serde_json::Value,
-    _crate_rules_2: &serde_json::Value,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "reportYanked")
+fn report_yanked(
+    state: &mut ScanState,
+    crate_rules: &HashMap<String, Vec<Value>>,
+) -> CoreResult<()> {
+    let locks: Vec<(String, String, Vec<Value>)> = state
+        .locks
+        .iter()
+        .map(|lock| {
+            (
+                lock.directory.clone(),
+                lock.path.clone(),
+                lock.packages.clone(),
+            )
+        })
+        .collect();
+    for (directory, path, packages) in locks {
+        let declared = declared_crates(&state.manifests, &directory);
+        for package in packages {
+            let Some(crate_name) = package.get("crate").and_then(Value::as_str) else {
+                continue;
+            };
+            if !declared.contains(crate_name) {
+                continue;
+            }
+            let value = package.get("value").and_then(Value::as_str).unwrap_or("");
+            let line = package.get("line").and_then(Value::as_f64).unwrap_or(0.0);
+            for rule in crate_rules
+                .get(crate_name)
+                .map(Vec::as_slice)
+                .unwrap_or(&[])
+            {
+                if !covers_every_version(rule)?
+                    && rule.get("event").and_then(Value::as_str) == Some("removed")
+                    && rule_covers(rule, value)?
+                {
+                    let summary = rule.get("summary").and_then(Value::as_str).unwrap_or("");
+                    push_finding(
+                        &mut state.findings,
+                        rule,
+                        &path,
+                        line,
+                        &format!(
+                            "{path} resolves {crate_name} {value}, which is yanked. {summary}"
+                        ),
+                    )?;
+                }
+            }
+        }
+    }
+    Ok(())
 }
 
-/// ```typescript
-/// reportAbandoned(root: string, state: ScanState): Promise<void>
-/// ```
-pub fn report_abandoned(_root_1: &str, _state_2: &serde_json::Value) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "reportAbandoned")
+fn usage_matchers(rule: &Value) -> CoreResult<Vec<crate::types::UsageMatcher>> {
+    let Some(usage) = rule.get("usage").and_then(Value::as_array) else {
+        return Ok(Vec::new());
+    };
+    usage
+        .iter()
+        .cloned()
+        .map(|value| {
+            serde_json::from_value(value).map_err(|error| JsError::error(error.to_string()))
+        })
+        .collect()
 }
 
-/// ```typescript
-/// callback_253_44(item)
-/// ```
-pub fn report_abandoned_callback_253_44(
-    _item_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_253_44")
+fn report_abandoned(
+    root: &str,
+    state: &mut ScanState,
+    boundary: &dyn SourceUsageBoundary,
+) -> CoreResult<()> {
+    let with_usage: Vec<usize> = state
+        .abandoned
+        .iter()
+        .enumerate()
+        .filter(|(_, item)| {
+            item.rule
+                .get("usage")
+                .and_then(Value::as_array)
+                .is_some_and(|usage| !usage.is_empty())
+        })
+        .map(|(index, _)| index)
+        .collect();
+    let mut analyses = HashMap::new();
+    if !with_usage.is_empty() {
+        let contracts: Vec<SourceUsageContract> = with_usage
+            .iter()
+            .map(|index| {
+                let item = &state.abandoned[*index];
+                let id = format!(
+                    "{}:{}:{}",
+                    item.rule.get("id").and_then(Value::as_str).unwrap_or(""),
+                    item.path,
+                    crate::port::required::js_number(item.line)
+                );
+                Ok(SourceUsageContract {
+                    id,
+                    matchers: usage_matchers(&item.rule)?,
+                })
+            })
+            .collect::<CoreResult<Vec<_>>>()?;
+        let result = boundary.analyze(root, &contracts, None)?;
+        for analysis in result {
+            analyses.insert(analysis.contract_id.clone(), analysis);
+        }
+    }
+    let abandoned = std::mem::take(&mut state.abandoned);
+    for item in abandoned {
+        let mut finding = push_finding(
+            &mut state.findings,
+            &item.rule,
+            &item.path,
+            item.line,
+            &item.summary,
+        )?;
+        let key = format!(
+            "{}:{}:{}",
+            item.rule.get("id").and_then(Value::as_str).unwrap_or(""),
+            item.path,
+            crate::port::required::js_number(item.line)
+        );
+        if let Some(analysis) = analyses.get(&key) {
+            finding.usages = Some(analysis.usages.clone());
+            finding.impact = Some(analysis.impact.clone());
+        }
+        if let Some(last) = state.findings.last_mut() {
+            *last = finding;
+        }
+    }
+    Ok(())
 }
 
-/// ```typescript
-/// callback_258_23(item)
-/// ```
-pub fn report_abandoned_callback_258_23(
-    _item_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_258_23")
+pub fn compare_findings(left: &DetectorFinding, right: &DetectorFinding) -> CoreResult<f64> {
+    let path = locale_cmp(&left.location.path, &right.location.path);
+    if path != std::cmp::Ordering::Equal {
+        return Ok(if path.is_lt() { -1.0 } else { 1.0 });
+    }
+    let line = left.location.line.unwrap_or(0.0) - right.location.line.unwrap_or(0.0);
+    if line != 0.0 {
+        return Ok(line);
+    }
+    let id = locale_cmp(&left.id, &right.id);
+    Ok(if id.is_lt() {
+        -1.0
+    } else if id.is_gt() {
+        1.0
+    } else {
+        0.0
+    })
 }
 
-/// ```typescript
-/// callback_263_11(analysis)
-/// ```
-pub fn report_abandoned_callback_263_11(
-    _analysis_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_263_11")
+pub fn analyze_with_rules(
+    context: &DetectorContext,
+    rules: &[Value],
+    boundary: &dyn SourceUsageBoundary,
+) -> CoreResult<DetectorAnalysis> {
+    let files = rust_files(&context.root)?;
+    if files.is_empty() {
+        return Ok(DetectorAnalysis {
+            findings: Vec::new(),
+            unclassified: Vec::new(),
+        });
+    }
+    let toolchain_rules: Vec<Value> = rules
+        .iter()
+        .filter(|rule| rule.get("purl").and_then(Value::as_str) == Some(TOOLCHAIN_PURL))
+        .cloned()
+        .collect();
+    let crate_rules = index_crate_rules(rules)?;
+    let mut state = ScanState::default();
+    for file in files {
+        let Ok(bytes) = std::fs::read(&file) else {
+            continue;
+        };
+        let contents = String::from_utf8_lossy(&bytes).into_owned();
+        let name = std::path::Path::new(&file)
+            .file_name()
+            .map(|name| name.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        let path = relative_posix(&context.root, &file)?;
+        scan_file(
+            &mut state,
+            &crate_rules,
+            &toolchain_rules,
+            &name,
+            &path,
+            &contents,
+        )?;
+    }
+    report_yanked(&mut state, &crate_rules)?;
+    report_abandoned(&context.root, &mut state, boundary)?;
+    state.findings.sort_by(|left, right| {
+        compare_findings(left, right)
+            .unwrap_or(0.0)
+            .partial_cmp(&0.0)
+            .unwrap_or(std::cmp::Ordering::Equal)
+    });
+    Ok(DetectorAnalysis {
+        findings: state.findings,
+        unclassified: state.unclassified,
+    })
 }
 
-/// ```typescript
-/// compareFindings(left: DetectorFinding, right: DetectorFinding): number
-/// ```
-pub fn compare_findings(
-    _left_1: &crate::types::DetectorFinding,
-    _right_2: &crate::types::DetectorFinding,
-) -> crate::StubResult<f64> {
-    crate::stub(SOURCE, "compareFindings")
+fn rules_from_data() -> CoreResult<Vec<Value>> {
+    let data = load_data_file("registry/rust.json")?;
+    Ok(data
+        .get("rules")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default())
 }
 
-/// ```typescript
-/// new(private readonly loadRules: () => Promise<RegistryV2Rule[]> = async () =>
-///       validateRegistryV2(await loadDataFile("registry/rust.json")).rules)
-/// ```
-pub fn rust_detector_new(
-    _load_rules_1: Option<&serde_json::Value>,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "new")
+pub fn rust_detector_scan(context: &DetectorContext) -> CoreResult<Vec<DetectorFinding>> {
+    Ok(rust_detector_analyze(context)?.findings)
 }
 
-/// ```typescript
-/// callback_296_67()
-/// ```
-pub fn rust_detector_new_callback_296_67() -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_296_67")
+pub fn rust_detector_analyze(context: &DetectorContext) -> CoreResult<DetectorAnalysis> {
+    let rules = rules_from_data()?;
+    analyze_with_rules(context, &rules, &DeferredSourceUsage)
 }
 
-/// ```typescript
-/// scan(context: DetectorContext): Promise<DetectorFinding[]>
-/// ```
-pub fn rust_detector_scan(
-    _context_1: &crate::types::DetectorContext,
-) -> crate::StubResult<Vec<crate::types::DetectorFinding>> {
-    crate::stub(SOURCE, "scan")
+pub fn rust_detector_new(load_rules: Option<&Value>) -> CoreResult<Value> {
+    let _ = load_rules;
+    Ok(json!({
+        "apiVersion": crate::port::sdk::DETECTOR_API_VERSION,
+        "id": "rust",
+        "inputs": {
+            "fileNames": ["Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "rust-toolchain"],
+            "sourceExtensions": [".rs"],
+        }
+    }))
 }
 
-/// ```typescript
-/// analyze(context: DetectorContext): Promise<DetectorAnalysis>
-/// ```
-pub fn rust_detector_analyze(
-    _context_1: &crate::types::DetectorContext,
-) -> crate::StubResult<crate::types::DetectorAnalysis> {
-    crate::stub(SOURCE, "analyze")
-}
-
-/// ```typescript
-/// callback_309_41(rule)
-/// ```
-pub fn rust_detector_analyze_callback_309_41(
-    _rule_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_309_41")
+pub fn rust_detector_inputs() -> Value {
+    json!({
+        "fileNames": ["Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "rust-toolchain"],
+        "sourceExtensions": [".rs"],
+    })
 }

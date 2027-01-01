@@ -1,0 +1,1 @@
+- Port the Wave 2 Package Detectors modules to Rust with baseline module recordings.
