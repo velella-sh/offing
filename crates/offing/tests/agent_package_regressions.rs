@@ -114,6 +114,14 @@ fn npm_hyphen_ranges_accept_leading_equals_prefixes() {
         ("demo@=1.2 - =2", "1.2.0"),
         ("demo@= 1.2 - 2", "1.2.0"),
         ("demo@==1.2 - 2", "1.2.0"),
+        ("demo@=1.x.3 - 2", "1.0.0"),
+        ("demo@1 - =2.3.4-beta", "1.0.0"),
+        ("demo@1 - =2", "1.0.0"),
+        ("demo@1.2 - =2.3", "1.2.0"),
+        ("demo@1.2.3 - =2.3.4-beta", "1.2.3"),
+        ("demo@1.2.3 - v2.3.4", "1.2.3"),
+        ("demo@1.2.3+meta - 2", "1.2.3"),
+        ("demo@v1.2.3-beta - 2", "1.2.3-beta"),
     ] {
         let package = parse_npm_package(spec).unwrap();
         assert_eq!(package.version.as_deref(), Some(version), "{spec}");
@@ -125,6 +133,16 @@ fn npm_hyphen_ranges_accept_leading_equals_prefixes() {
         "demo@= - 2",
         "demo@1.2 - =",
         "demo@1.2 - 2.3 - 3",
+        "demo@=1.2.3 - 2",
+        "demo@1 - =2.3.4",
+        "demo@vv1.2.3 - 2",
+        "demo@=1.2.3-beta - 2",
+        "demo@= 1.2.3 - 2",
+        "demo@1 - vv2.3.4",
+        "demo@=1.2.3 - =2",
+        "demo@=1.2.3+meta - 2",
+        "demo@1 - =2.3.4+meta",
+        "demo@=1.2.3-beta - =2.0.0",
     ] {
         let package = parse_npm_package(spec).unwrap();
         assert_eq!(package.version, None, "{spec}");

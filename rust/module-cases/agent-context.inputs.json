@@ -6827,5 +6827,146 @@
         "demo@=* - 2"
       ]
     }
+  },
+  {
+    "id": "guard.npmPackage.demo@=1.2.3 - 2",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "demo@=1.2.3 - 2"
+    }
+  },
+  {
+    "id": "guard.npmPackage.demo@1 - =2.3.4",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "demo@1 - =2.3.4"
+    }
+  },
+  {
+    "id": "guard.npmPackage.demo@vv1.2.3 - 2",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "demo@vv1.2.3 - 2"
+    }
+  },
+  {
+    "id": "guard.npmPackage.demo@=1.2.3-beta - 2",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "demo@=1.2.3-beta - 2"
+    }
+  },
+  {
+    "id": "guard.npmPackage.demo@= 1.2.3 - 2",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "demo@= 1.2.3 - 2"
+    }
+  },
+  {
+    "id": "guard.npmPackage.demo@1 - vv2.3.4",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "demo@1 - vv2.3.4"
+    }
+  },
+  {
+    "id": "guard.npmPackage.demo@=1.2.3 - =2",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "demo@=1.2.3 - =2"
+    }
+  },
+  {
+    "id": "guard.npmPackage.demo@=1.2.3+meta - 2",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "demo@=1.2.3+meta - 2"
+    }
+  },
+  {
+    "id": "guard.npmPackage.demo@1 - =2.3.4+meta",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "demo@1 - =2.3.4+meta"
+    }
+  },
+  {
+    "id": "guard.npmPackage.demo@=1.2.3-beta - =2.0.0",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "demo@=1.2.3-beta - =2.0.0"
+    }
+  },
+  {
+    "id": "guard.npmPackage.demo@1 - =2.3.4-beta",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "demo@1 - =2.3.4-beta"
+    }
+  },
+  {
+    "id": "guard.npmPackage.demo@1 - =2",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "demo@1 - =2"
+    }
+  },
+  {
+    "id": "guard.npmPackage.demo@1.2 - =2.3",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "demo@1.2 - =2.3"
+    }
+  },
+  {
+    "id": "guard.npmPackage.demo@1.2.3 - =2.3.4-beta",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "demo@1.2.3 - =2.3.4-beta"
+    }
+  },
+  {
+    "id": "guard.npmPackage.demo@1.2.3 - v2.3.4",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "demo@1.2.3 - v2.3.4"
+    }
+  },
+  {
+    "id": "guard.npmPackage.demo@1.2.3+meta - 2",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "demo@1.2.3+meta - 2"
+    }
+  },
+  {
+    "id": "guard.npmPackage.demo@v1.2.3-beta - 2",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "demo@v1.2.3-beta - 2"
+    }
+  },
+  {
+    "id": "guard.parseInstall.npm.demo@=1.2.3_-_2",
+    "input": {
+      "op": "guard.parseInstall",
+      "command": "npm",
+      "args": [
+        "install",
+        "demo@=1.2.3 - 2"
+      ]
+    }
+  },
+  {
+    "id": "guard.parseInstall.npm.demo@1_-_=2.3.4-beta",
+    "input": {
+      "op": "guard.parseInstall",
+      "command": "npm",
+      "args": [
+        "install",
+        "demo@1 - =2.3.4-beta"
+      ]
+    }
   }
 ]

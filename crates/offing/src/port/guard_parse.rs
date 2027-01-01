@@ -1334,9 +1334,22 @@ fn parse_range_part(range: &str) -> Option<Vec<Comparator>> {
         return Some(vec![Comparator::any()]);
     }
     if let Some(captures) = hyphen_regex().captures(trimmed) {
-        let left = parse_hyphen_partial(&captures[1]);
-        let right = parse_hyphen_partial(&captures[2]);
+        let left_raw = &captures[1];
+        let right_raw = &captures[2];
+        let left = parse_hyphen_partial(left_raw);
+        let right = parse_hyphen_partial(right_raw);
         if let (Some(left), Some(right)) = (left, right) {
+            let full = |partial: &PartialVersion| {
+                !is_wild(partial.major) && !is_wild(partial.minor) && !is_wild(partial.patch)
+            };
+            // Node keeps the raw endpoint in `>=from` / `<=to` unless it rebuilds from groups.
+            if (full(&left) && parse_partial(left_raw).is_none())
+                || (full(&right)
+                    && right.prerelease.is_none()
+                    && parse_partial(right_raw).is_none())
+            {
+                return None;
+            }
             return hyphen_comparators(&left, &right).filter(|result| valid_comparators(result));
         }
     }
