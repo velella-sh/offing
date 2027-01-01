@@ -124,11 +124,11 @@ fn env_kube_version() -> Option<String> {
 /// ```
 pub fn compare(left: &Release, right: &Release) -> i32 {
     let difference = if left.0 != right.0 {
-        left.0 - right.0
+        i128::from(left.0) - i128::from(right.0)
     } else {
-        left.1 - right.1
+        i128::from(left.1) - i128::from(right.1)
     };
-    difference.clamp(i64::from(i32::MIN), i64::from(i32::MAX)) as i32
+    difference.clamp(i128::from(i32::MIN), i128::from(i32::MAX)) as i32
 }
 
 /// The newest release one comparator allows, or `None` when it sets no upper bound.
@@ -325,7 +325,7 @@ mod tests {
 
     #[test]
     fn reads_chart_constraints_like_baseline() {
-        let cases: [(&str, Option<Release>); 20] = [
+        let cases: [(&str, Option<Release>); 21] = [
             (">=1.19.0-0 <1.22.0-0", Some((1, 21))),
             (">= 1.19, < 1.22.5", Some((1, 22))),
             ("<=1.24", Some((1, 24))),
@@ -337,6 +337,7 @@ mod tests {
             ("<1.20 || >=1.25", None),
             ("latest", None),
             ("<1.0", Some((1, -1))),
+            ("<1.0 <=1.9223372036854775807", Some((1, -1))),
             ("<1.0.0", Some((1, -1))),
             ("<1.0.1", Some((1, 0))),
             ("<2", Some((2, -1))),
@@ -358,6 +359,8 @@ mod tests {
         assert_eq!(compare(&(1, 21), &(1, 21)), 0);
         assert!(compare(&(1, 20), &(1, 21)) < 0);
         assert!(compare(&(1, 0), &(1, -1)) > 0);
+        assert_eq!(compare(&(1, i64::MAX), &(1, -1)), i32::MAX);
+        assert_eq!(compare(&(1, -1), &(1, i64::MAX)), i32::MIN);
         assert_eq!(upper_bound("*"), None);
         assert_eq!(upper_bound("1.x"), Some((1, MAX_SAFE_MINOR)));
         assert_eq!(upper_bound("<1.0"), Some((1, -1)));

@@ -788,6 +788,57 @@ fn custom_filesystem_without_cache_does_not_touch_the_host_cache() {
     assert_eq!(std::fs::read_dir(cache_dir.path()).unwrap().count(), 0);
 }
 
+#[test]
+fn custom_filesystem_with_explicit_cache_enabled_still_avoids_the_host_cache() {
+    let repo = Scratch::new("custom-fs-no-cache-repo", &[("package.json", "{}\n")]);
+    let repo_cache = Scratch::new("custom-fs-no-cache-repo-cache", &[]);
+    let first = Scratch::new(
+        "custom-fs-no-cache-project-one",
+        &[("package.json", "{\"name\":\"one\"}\n")],
+    );
+    let second = Scratch::new(
+        "custom-fs-no-cache-project-two",
+        &[("package.json", "{\"name\":\"two\"}\n")],
+    );
+    let project_cache = Scratch::new("custom-fs-no-cache-project-cache", &[]);
+    let calls = Rc::new(RefCell::new(0usize));
+    let calls_clone = Rc::clone(&calls);
+    let detector = StubDetector::new("fixture", move |_| {
+        *calls_clone.borrow_mut() += 1;
+        Ok(vec![detector_finding("package.json")])
+    })
+    .with_inputs(inputs(&["package.json"]))
+    .with_version("1.0");
+    let file_system = PassthroughFileSystem;
+    let mut repository_options = ScanOptions {
+        no_cache: Some(false),
+        cache_directory: Some(repo_cache.path().to_owned()),
+        data_version: Some("v1".into()),
+        file_system: Some(&file_system),
+        ..Default::default()
+    };
+    let result = scan_repository(repo.path(), &[&detector], Some(&mut repository_options)).unwrap();
+    assert_eq!(result.findings.len(), 1);
+    assert_eq!(std::fs::read_dir(repo_cache.path()).unwrap().count(), 0);
+    scan_repository(repo.path(), &[&detector], Some(&mut repository_options)).unwrap();
+    assert_eq!(*calls.borrow(), 2);
+    assert_eq!(std::fs::read_dir(repo_cache.path()).unwrap().count(), 0);
+
+    let paths = vec![first.path().to_owned(), second.path().to_owned()];
+    let mut project_options = ScanOptions {
+        no_cache: Some(false),
+        cache_directory: Some(project_cache.path().to_owned()),
+        data_version: Some("v1".into()),
+        file_system: Some(&file_system),
+        ..Default::default()
+    };
+    scan_projects(&paths, &[&detector], Some(&mut project_options)).unwrap();
+    assert_eq!(std::fs::read_dir(project_cache.path()).unwrap().count(), 0);
+    scan_projects(&paths, &[&detector], Some(&mut project_options)).unwrap();
+    assert_eq!(*calls.borrow(), 6);
+    assert_eq!(std::fs::read_dir(project_cache.path()).unwrap().count(), 0);
+}
+
 fn support_declaration() -> serde_json::Value {
     json!({
         "provider": "ubuntu-pro",

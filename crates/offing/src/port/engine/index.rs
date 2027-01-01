@@ -41,6 +41,7 @@ pub use crate::port::engine::resolve::{apply_scan_selection, scan_selector_match
 #[derive(Default)]
 pub struct ScanOptions<'a> {
     /// `Some(false)` keeps the cache even when `OFFING_NO_CACHE=1`; `None` follows the environment.
+    /// A custom filesystem without an injected `ScanCache` always avoids the host cache.
     pub no_cache: Option<bool>,
     pub cache_directory: Option<String>,
     pub file_system: Option<&'a dyn ScanFileSystem>,
@@ -77,12 +78,12 @@ fn parse_scanned_at(scanned_at: Option<&str>) -> String {
 }
 
 fn no_cache_setting(explicit: Option<bool>, custom_file_system_without_cache: bool) -> bool {
+    if custom_file_system_without_cache {
+        return true;
+    }
     match explicit {
         Some(value) => value,
-        None => {
-            custom_file_system_without_cache
-                || std::env::var("OFFING_NO_CACHE").as_deref() == Ok("1")
-        }
+        None => std::env::var("OFFING_NO_CACHE").as_deref() == Ok("1"),
     }
 }
 

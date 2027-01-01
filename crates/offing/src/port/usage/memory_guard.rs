@@ -42,11 +42,24 @@ fn native_memory_limit() -> f64 {
         .unwrap_or(DEFAULT_NATIVE_LIMIT_BYTES)
 }
 
+#[cfg(any(target_os = "linux", test))]
+fn parse_proc_status_rss(status: &str) -> Option<f64> {
+    status.lines().find_map(|line| {
+        let kilobytes = line
+            .strip_prefix("VmRSS:")?
+            .trim()
+            .strip_suffix("kB")?
+            .trim()
+            .parse::<f64>()
+            .ok()?;
+        kilobytes.is_finite().then_some(kilobytes * 1024.0)
+    })
+}
+
 #[cfg(target_os = "linux")]
 fn native_used_bytes() -> Option<f64> {
-    let statm = std::fs::read_to_string("/proc/self/statm").ok()?;
-    let resident_pages = statm.split_whitespace().nth(1)?.parse::<f64>().ok()?;
-    Some(resident_pages * 4096.0)
+    let status = std::fs::read_to_string("/proc/self/status").ok()?;
+    parse_proc_status_rss(&status)
 }
 
 #[cfg(target_os = "macos")]
@@ -182,6 +195,21 @@ mod tests {
             "{}",
             error.message
         );
+    }
+
+    #[test]
+    fn reads_linux_rss_from_status_kilobytes_without_page_size() {
+        let status = "Name:\tfixture\nVmRSS:\t   2048 kB\n";
+        assert_eq!(parse_proc_status_rss(status), Some(2048.0 * 1024.0));
+        assert_eq!(parse_proc_status_rss("Name:\tfixture\n"), None);
+        assert_eq!(parse_proc_status_rss("VmRSS:\t NaN kB\n"), None);
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn linux_reads_current_process_rss_from_proc_status() {
+        let used = native_used_bytes().expect("Linux process status reports VmRSS");
+        assert!(used > 0.0, "RSS must be positive, got {used}");
     }
 
     #[test]

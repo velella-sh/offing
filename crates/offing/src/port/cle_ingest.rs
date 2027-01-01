@@ -96,6 +96,15 @@ fn days_in_month(year: i32, month: u32) -> u32 {
     }
 }
 
+fn local_timestamp(value: chrono::NaiveDateTime) -> Option<i64> {
+    use chrono::{Local, LocalResult, TimeZone};
+    match Local.from_local_datetime(&value) {
+        LocalResult::Single(value) => Some(value.timestamp_millis()),
+        LocalResult::Ambiguous(earliest, _) => Some(earliest.timestamp_millis()),
+        LocalResult::None => None,
+    }
+}
+
 fn parse_js_date(text: &str) -> Option<i64> {
     let text = js_trim(text);
     if text.is_empty() {
@@ -117,15 +126,11 @@ fn parse_js_date(text: &str) -> Option<i64> {
     if let Ok(value) = chrono::DateTime::parse_from_str(&normalized, "%Y-%m-%dT%H:%M:%S%.f%z") {
         return Some(value.timestamp_millis());
     }
-    if let Ok(value) = chrono::NaiveDateTime::parse_from_str(&normalized, "%Y-%m-%dT%H:%M:%S%.f")
-        && let Some(local) = value.and_local_timezone(chrono::Utc).single()
-    {
-        return Some(local.timestamp_millis());
+    if let Ok(value) = chrono::NaiveDateTime::parse_from_str(&normalized, "%Y-%m-%dT%H:%M:%S%.f") {
+        return local_timestamp(value);
     }
-    if let Ok(value) = chrono::NaiveDateTime::parse_from_str(&normalized, "%Y-%m-%dT%H:%M")
-        && let Some(local) = value.and_local_timezone(chrono::Utc).single()
-    {
-        return Some(local.timestamp_millis());
+    if let Ok(value) = chrono::NaiveDateTime::parse_from_str(&normalized, "%Y-%m-%dT%H:%M") {
+        return local_timestamp(value);
     }
     if let Ok(value) = chrono::DateTime::parse_from_rfc2822(text) {
         return Some(value.timestamp_millis());

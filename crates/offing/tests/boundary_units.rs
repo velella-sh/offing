@@ -163,8 +163,29 @@ fn package_with_cle(effective: &str) -> Tree {
     repo
 }
 
+#[cfg(unix)]
 #[test]
 fn cle_scheduled_uses_time_of_day_when_scan_timestamp_has_no_seconds() {
+    const CHILD: &str = "OFFING_CLE_UTC_DETAILS_CHILD";
+    if std::env::var(CHILD).as_deref() != Ok("1") {
+        let output = Command::new(std::env::current_exe().unwrap())
+            .args([
+                "--exact",
+                "cle_scheduled_uses_time_of_day_when_scan_timestamp_has_no_seconds",
+                "--nocapture",
+            ])
+            .env(CHILD, "1")
+            .env("TZ", "UTC")
+            .output()
+            .unwrap();
+        assert!(
+            output.status.success(),
+            "TZ=UTC: stdout={} stderr={}",
+            String::from_utf8_lossy(&output.stdout),
+            String::from_utf8_lossy(&output.stderr)
+        );
+        return;
+    }
     let fixture =
         Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/cle-ingest/dated-scheduled");
     let repo = Tree::new("cle-dated-scheduled", &[]);
@@ -224,6 +245,63 @@ fn cle_scheduled_uses_time_of_day_when_scan_timestamp_has_no_seconds() {
         assert_eq!(finding.title, title, "{scan_at}");
         assert_eq!(finding.summary, summary, "{scan_at}");
         assert_eq!(scheduled, title.contains("scheduled"), "{scan_at}");
+    }
+}
+
+#[test]
+fn cle_scan_timestamp_without_offset_uses_the_local_timezone() {
+    const CHILD: &str = "OFFING_CLE_TIMEZONE_CHILD";
+    const EXPECTED: &str = "OFFING_CLE_TIMEZONE_EXPECTED";
+    if std::env::var(CHILD).as_deref() == Ok("1") {
+        let expected = match std::env::var(EXPECTED).as_deref() {
+            Ok("low") => Severity::Low,
+            Ok("high") => Severity::High,
+            other => panic!("invalid expected severity: {other:?}"),
+        };
+        let fixture =
+            Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/cle-ingest/dated-scheduled");
+        let repo = Tree::new("cle-timezone-child", &[]);
+        copy_dir(
+            &fixture,
+            &repo.root.join("node_modules").join("dated-widget"),
+        );
+        let findings = ingest_cle(
+            repo.path(),
+            &CleIngestOptions {
+                scanned_at: "2027-01-01T09:30".to_owned(),
+            },
+        )
+        .unwrap();
+        assert_eq!(findings.len(), 1);
+        assert_eq!(findings[0].severity, expected);
+        assert_eq!(
+            findings[0].title.contains("scheduled"),
+            expected == Severity::Low
+        );
+        return;
+    }
+    #[cfg(unix)]
+    let cases = [("UTC", "low"), ("America/New_York", "high")];
+    #[cfg(not(unix))]
+    let cases: [(&str, &str); 0] = [];
+    for (timezone, expected) in cases {
+        let output = Command::new(std::env::current_exe().unwrap())
+            .args([
+                "--exact",
+                "cle_scan_timestamp_without_offset_uses_the_local_timezone",
+                "--nocapture",
+            ])
+            .env(CHILD, "1")
+            .env("TZ", timezone)
+            .env(EXPECTED, expected)
+            .output()
+            .unwrap();
+        assert!(
+            output.status.success(),
+            "{timezone}: stdout={} stderr={}",
+            String::from_utf8_lossy(&output.stdout),
+            String::from_utf8_lossy(&output.stderr)
+        );
     }
 }
 
