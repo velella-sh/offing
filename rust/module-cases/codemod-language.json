@@ -16862,6 +16862,225 @@
           }
         ]
       }
+    },
+    {
+      "id": "k8s-doc-end-no-separation",
+      "input": {
+        "op": "shared.kubernetes",
+        "text": "apiVersion: extensions/v1beta1\nkind: Deployment\nmetadata:\n  annotations:\n    kompose.cmd: kompose convert -f docker-compose.yml\n    kompose.version: 1.18.0 ()\n  creationTimestamp: null\n  labels:\n    io.kompose.service: backend\n  name: backend\nspec:\n  replicas: 1\n  strategy:\n    type: Recreate\n  template:\n    metadata:\n      creationTimestamp: null\n      labels:\n        io.kompose.service: backend\n    spec:\n      containers:\n        - name: backend\n          image: example/backend\n...# note\n",
+        "line": 1,
+        "api": {
+          "kind": "Deployment",
+          "from": "extensions/v1beta1",
+          "to": "apps/v1"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "reason": "The Kubernetes resource at the finding no longer matches the parsed API version and kind."
+        }
+      }
+    },
+    {
+      "id": "k8s-bom-without-document-end",
+      "input": {
+        "op": "shared.kubernetes",
+        "text": "---\nfoo: bar\n﻿---\napiVersion: extensions/v1beta1\nkind: Deployment\nmetadata:\n  annotations:\n    kompose.cmd: kompose convert -f docker-compose.yml\n    kompose.version: 1.18.0 ()\n  creationTimestamp: null\n  labels:\n    io.kompose.service: backend\n  name: backend\nspec:\n  replicas: 1\n  strategy:\n    type: Recreate\n  template:\n    metadata:\n      creationTimestamp: null\n      labels:\n        io.kompose.service: backend\n    spec:\n      containers:\n        - name: backend\n          image: example/backend\n",
+        "line": 4,
+        "api": {
+          "kind": "Deployment",
+          "from": "extensions/v1beta1",
+          "to": "apps/v1"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "reason": "The Kubernetes resource at the finding no longer matches the parsed API version and kind."
+        }
+      }
+    },
+    {
+      "id": "runner-labels-leading-empty-document",
+      "input": {
+        "op": "shared.runnerLabels",
+        "contents": "---\n---\njobs:\n  one:\n    runs-on: ubuntu-20.04 # pinned\n    steps: []\n  two:\n    runs-on: [\"ubuntu-20.04\", large]\n    steps: []\n  three:\n    runs-on:\n      group: big\n      labels: 'ubuntu-20.04'\n    steps: []\n",
+        "findings": [
+          {
+            "id": "github-actions.runner.ubuntu-20-04:.github/workflows/ci.yml:11",
+            "ruleId": "github-actions.runner.ubuntu-20-04",
+            "detector": "github-actions",
+            "title": "GitHub Actions runner ubuntu-20.04 is retired",
+            "summary": ".github/workflows/ci.yml runs a job on ubuntu-20.04. GitHub's announcement dates the retirement of the ubuntu-20.04 hosted runner label to 2025-04-15.",
+            "severity": "high",
+            "confidence": "exact",
+            "location": {
+              "path": ".github/workflows/ci.yml",
+              "line": 13
+            },
+            "sources": [],
+            "replacement": "ubuntu-24.04"
+          },
+          {
+            "id": "github-actions.runner.ubuntu-20-04:.github/workflows/ci.yml:3",
+            "ruleId": "github-actions.runner.ubuntu-20-04",
+            "detector": "github-actions",
+            "title": "GitHub Actions runner ubuntu-20.04 is retired",
+            "summary": ".github/workflows/ci.yml runs a job on ubuntu-20.04. GitHub's announcement dates the retirement of the ubuntu-20.04 hosted runner label to 2025-04-15.",
+            "severity": "high",
+            "confidence": "exact",
+            "location": {
+              "path": ".github/workflows/ci.yml",
+              "line": 5
+            },
+            "sources": [],
+            "replacement": "ubuntu-24.04"
+          },
+          {
+            "id": "github-actions.runner.ubuntu-20-04:.github/workflows/ci.yml:6",
+            "ruleId": "github-actions.runner.ubuntu-20-04",
+            "detector": "github-actions",
+            "title": "GitHub Actions runner ubuntu-20.04 is retired",
+            "summary": ".github/workflows/ci.yml runs a job on ubuntu-20.04. GitHub's announcement dates the retirement of the ubuntu-20.04 hosted runner label to 2025-04-15.",
+            "severity": "high",
+            "confidence": "exact",
+            "location": {
+              "path": ".github/workflows/ci.yml",
+              "line": 8
+            },
+            "sources": [],
+            "replacement": "ubuntu-24.04"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "edits": [],
+          "refusals": [
+            {
+              "id": "github-actions.runner.ubuntu-20-04:.github/workflows/ci.yml:11",
+              "ruleId": "github-actions.runner.ubuntu-20-04",
+              "detector": "github-actions",
+              "title": "GitHub Actions runner ubuntu-20.04 is retired",
+              "summary": ".github/workflows/ci.yml runs a job on ubuntu-20.04. GitHub's announcement dates the retirement of the ubuntu-20.04 hosted runner label to 2025-04-15.",
+              "severity": "high",
+              "confidence": "exact",
+              "location": {
+                "path": ".github/workflows/ci.yml",
+                "line": 13
+              },
+              "reason": "The line does not write the runner label as a literal value that Offing can rewrite."
+            },
+            {
+              "id": "github-actions.runner.ubuntu-20-04:.github/workflows/ci.yml:3",
+              "ruleId": "github-actions.runner.ubuntu-20-04",
+              "detector": "github-actions",
+              "title": "GitHub Actions runner ubuntu-20.04 is retired",
+              "summary": ".github/workflows/ci.yml runs a job on ubuntu-20.04. GitHub's announcement dates the retirement of the ubuntu-20.04 hosted runner label to 2025-04-15.",
+              "severity": "high",
+              "confidence": "exact",
+              "location": {
+                "path": ".github/workflows/ci.yml",
+                "line": 5
+              },
+              "reason": "The line does not write the runner label as a literal value that Offing can rewrite."
+            },
+            {
+              "id": "github-actions.runner.ubuntu-20-04:.github/workflows/ci.yml:6",
+              "ruleId": "github-actions.runner.ubuntu-20-04",
+              "detector": "github-actions",
+              "title": "GitHub Actions runner ubuntu-20.04 is retired",
+              "summary": ".github/workflows/ci.yml runs a job on ubuntu-20.04. GitHub's announcement dates the retirement of the ubuntu-20.04 hosted runner label to 2025-04-15.",
+              "severity": "high",
+              "confidence": "exact",
+              "location": {
+                "path": ".github/workflows/ci.yml",
+                "line": 8
+              },
+              "reason": "The line does not write the runner label as a literal value that Offing can rewrite."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "runner-labels-trailing-empty-document",
+      "input": {
+        "op": "shared.runnerLabels",
+        "contents": "jobs:\n  one:\n    runs-on: ubuntu-20.04 # pinned\n    steps: []\n  two:\n    runs-on: [\"ubuntu-20.04\", large]\n    steps: []\n  three:\n    runs-on:\n      group: big\n      labels: 'ubuntu-20.04'\n    steps: []\n---\n",
+        "findings": [
+          {
+            "id": "github-actions.runner.ubuntu-20-04:.github/workflows/ci.yml:11",
+            "ruleId": "github-actions.runner.ubuntu-20-04",
+            "detector": "github-actions",
+            "title": "GitHub Actions runner ubuntu-20.04 is retired",
+            "summary": ".github/workflows/ci.yml runs a job on ubuntu-20.04. GitHub's announcement dates the retirement of the ubuntu-20.04 hosted runner label to 2025-04-15.",
+            "severity": "high",
+            "confidence": "exact",
+            "location": {
+              "path": ".github/workflows/ci.yml",
+              "line": 11
+            },
+            "sources": [],
+            "replacement": "ubuntu-24.04"
+          },
+          {
+            "id": "github-actions.runner.ubuntu-20-04:.github/workflows/ci.yml:3",
+            "ruleId": "github-actions.runner.ubuntu-20-04",
+            "detector": "github-actions",
+            "title": "GitHub Actions runner ubuntu-20.04 is retired",
+            "summary": ".github/workflows/ci.yml runs a job on ubuntu-20.04. GitHub's announcement dates the retirement of the ubuntu-20.04 hosted runner label to 2025-04-15.",
+            "severity": "high",
+            "confidence": "exact",
+            "location": {
+              "path": ".github/workflows/ci.yml",
+              "line": 3
+            },
+            "sources": [],
+            "replacement": "ubuntu-24.04"
+          },
+          {
+            "id": "github-actions.runner.ubuntu-20-04:.github/workflows/ci.yml:6",
+            "ruleId": "github-actions.runner.ubuntu-20-04",
+            "detector": "github-actions",
+            "title": "GitHub Actions runner ubuntu-20.04 is retired",
+            "summary": ".github/workflows/ci.yml runs a job on ubuntu-20.04. GitHub's announcement dates the retirement of the ubuntu-20.04 hosted runner label to 2025-04-15.",
+            "severity": "high",
+            "confidence": "exact",
+            "location": {
+              "path": ".github/workflows/ci.yml",
+              "line": 6
+            },
+            "sources": [],
+            "replacement": "ubuntu-24.04"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "edits": [
+            {
+              "start": 173,
+              "end": 187,
+              "replacement": "'ubuntu-24.04'"
+            },
+            {
+              "start": 26,
+              "end": 38,
+              "replacement": "ubuntu-24.04"
+            },
+            {
+              "start": 83,
+              "end": 97,
+              "replacement": "\"ubuntu-24.04\""
+            }
+          ],
+          "refusals": []
+        }
+      }
     }
   ]
 }
