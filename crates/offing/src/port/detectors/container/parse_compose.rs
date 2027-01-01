@@ -5,7 +5,7 @@ use serde_json::Value;
 
 use crate::port::detectors::container::parse_image::{is_interpolated, parse_image_reference};
 use crate::port::detectors::github_actions_matrix::{
-    Node, NodeKind, ScalarValue, map_get, parse_document,
+    Node, NodeKind, Scalar, ScalarType, ScalarValue, map_get, parse_document,
 };
 use crate::port::required::CoreResult;
 
@@ -48,23 +48,92 @@ fn has_local_build(service: &Node) -> bool {
     }
 }
 
-fn image_value_start(line: &str) -> Option<usize> {
-    let indent = line.bytes().take_while(|byte| *byte == b' ').count();
-    let rest = &line[indent..];
-    let after = rest.strip_prefix("image")?;
-    let colon = after.find(':')?;
-    if after[..colon]
-        .bytes()
-        .any(|byte| !matches!(byte, b' ' | b'\t'))
-    {
+fn skip_spaces(text: &str, from: usize) -> usize {
+    let bytes = text.as_bytes();
+    let mut index = from;
+    while index < bytes.len() && matches!(bytes[index], b' ' | b'\t') {
+        index += 1;
+    }
+    index
+}
+
+fn rest_is_empty_or_comment(rest: &str) -> bool {
+    let trimmed = rest.trim_start_matches([' ', '\t']);
+    trimmed.is_empty() || trimmed.starts_with('#')
+}
+
+fn find_mapping_colon(text: &str, start: usize) -> Option<usize> {
+    let mut quote: Option<char> = None;
+    let mut depth = 0usize;
+    let mut chars = text[start..].char_indices().peekable();
+    while let Some((offset, character)) = chars.next() {
+        let index = start + offset;
+        if let Some(active) = quote {
+            if active == '"' && character == '\\' {
+                chars.next();
+            } else if character == active {
+                quote = None;
+            }
+            continue;
+        }
+        if character == '#'
+            && text[..index]
+                .chars()
+                .next_back()
+                .is_none_or(char::is_whitespace)
+        {
+            return None;
+        }
+        match character {
+            '"' | '\'' => quote = Some(character),
+            '[' | '{' => depth += 1,
+            ']' | '}' => depth = depth.saturating_sub(1),
+            ':' if depth == 0 => match text[index + 1..].chars().next() {
+                None => return Some(index),
+                Some(next) if next == ' ' || next == '\t' => return Some(index),
+                _ => {}
+            },
+            _ => {}
+        }
+    }
+    None
+}
+
+fn is_seq_indicator_at(text: &str, col: usize) -> bool {
+    let Some(rest) = text.get(col..) else {
+        return false;
+    };
+    if !rest.starts_with('-') {
+        return false;
+    }
+    match rest[1..].chars().next() {
+        None => true,
+        Some(character) => character == ' ' || character == '\t',
+    }
+}
+
+fn line_node_start(line: &str, indent: usize) -> Option<(usize, usize)> {
+    let rest = line.get(indent..)?;
+    if rest.trim().is_empty() || rest.starts_with('#') {
         return None;
     }
-    let mut col = indent + 5 + colon + 1;
-    let bytes = line.as_bytes();
-    while col < bytes.len() && matches!(bytes[col], b' ' | b'\t') {
-        col += 1;
+    if is_seq_indicator_at(line, indent) {
+        let item_col = skip_spaces(line, indent + 1);
+        if rest_is_empty_or_comment(&line[item_col..]) {
+            return None;
+        }
+        if let Some(colon) = find_mapping_colon(line, item_col) {
+            let value_col = skip_spaces(line, colon + 1);
+            return (!rest_is_empty_or_comment(&line[value_col..]))
+                .then_some((value_col, item_col));
+        }
+        return Some((item_col, indent));
     }
-    Some(col)
+    if let Some(colon) = find_mapping_colon(line, indent) {
+        let value_col = skip_spaces(line, colon + 1);
+        return (!rest_is_empty_or_comment(&line[value_col..])).then_some((value_col, indent));
+    }
+    Some((indent, indent))
 }
 
 fn parse_tag_token(line: &str, start: usize) -> Option<(&str, usize)> {
@@ -144,56 +213,61 @@ fn double_quoted_scalar_valid(text: &str) -> bool {
     false
 }
 
-fn preprocess_image_tags(contents: &str) -> (String, Vec<usize>, bool) {
+fn strip_string_tag(
+    cleaned: &mut [u8],
+    line: &str,
+    line_start: usize,
+    value_col: usize,
+    tagged_offsets: &mut Vec<usize>,
+) -> usize {
+    let Some((tag, end)) = parse_tag_token(line, value_col) else {
+        return value_col;
+    };
+    if !tagged_string(tag) {
+        return value_col;
+    }
+    let scalar_col = skip_spaces(line, end);
+    if scalar_col >= line.len() {
+        return value_col;
+    }
+    for byte in &mut cleaned[line_start + value_col..line_start + end] {
+        *byte = b' ';
+    }
+    tagged_offsets.push(line_start + scalar_col);
+    scalar_col
+}
+
+fn preprocess_image_tags(contents: &str) -> (String, Vec<usize>) {
     let mut cleaned = contents.as_bytes().to_vec();
     let mut tagged_offsets = Vec::new();
-    let mut invalid = false;
     let mut block_indent: Option<usize> = None;
     let mut line_start = 0usize;
     for raw_line in contents.split_inclusive('\n') {
         let line_end = line_start + raw_line.len();
         let line = raw_line.strip_suffix('\n').unwrap_or(raw_line);
         let line = line.strip_suffix('\r').unwrap_or(line);
-        if let Some(indent) = block_indent {
+        let indent = line.bytes().take_while(|byte| *byte == b' ').count();
+        if let Some(active) = block_indent {
             if line.trim().is_empty() {
                 line_start = line_end;
                 continue;
             }
-            let current = line.bytes().take_while(|byte| *byte == b' ').count();
-            if current > indent {
+            if indent > active {
                 line_start = line_end;
                 continue;
             }
             block_indent = None;
         }
-        if let Some(mut col) = image_value_start(line) {
-            let indent = line.bytes().take_while(|byte| *byte == b' ').count();
-            if line.as_bytes().get(col) == Some(&b'!')
-                && let Some((tag, end)) = parse_tag_token(line, col)
-                && tagged_string(tag)
-            {
-                let mut scalar_col = end;
-                while line
-                    .as_bytes()
-                    .get(scalar_col)
-                    .is_some_and(|byte| matches!(byte, b' ' | b'\t'))
-                {
-                    scalar_col += 1;
-                }
-                if scalar_col < line.len() {
-                    tagged_offsets.push(line_start + scalar_col);
-                    for byte in &mut cleaned[line_start + col..line_start + end] {
-                        *byte = b' ';
-                    }
-                    col = scalar_col;
-                }
-            }
-            let rest = &line[col..];
-            if rest.starts_with('|') || rest.starts_with('>') {
-                block_indent = Some(indent);
-            }
-            if rest.starts_with('"') && !double_quoted_scalar_valid(&contents[line_start + col..]) {
-                invalid = true;
+        if let Some((value_col, parent_indent)) = line_node_start(line, indent) {
+            let scalar_col = strip_string_tag(
+                &mut cleaned,
+                line,
+                line_start,
+                value_col,
+                &mut tagged_offsets,
+            );
+            if matches!(line.as_bytes().get(scalar_col), Some(b'|') | Some(b'>')) {
+                block_indent = Some(parent_indent);
             }
         }
         line_start = line_end;
@@ -201,15 +275,39 @@ fn preprocess_image_tags(contents: &str) -> (String, Vec<usize>, bool) {
     (
         String::from_utf8(cleaned).unwrap_or_default(),
         tagged_offsets,
-        invalid,
     )
 }
 
-fn image_scalar(node: &Node, tagged_string: bool) -> Option<String> {
-    let NodeKind::Scalar(scalar) = &node.kind else {
-        return None;
-    };
+fn strip_plain_comment(text: &str) -> &str {
+    let mut previous_whitespace = true;
+    for (index, character) in text.char_indices() {
+        if character == '#' && previous_whitespace {
+            return &text[..index];
+        }
+        previous_whitespace = character.is_whitespace();
+    }
+    text
+}
+
+fn plain_scalar_text(contents: &str, offset: usize) -> Option<String> {
+    let line = contents.get(offset..)?.split('\n').next()?;
+    let line = line.strip_suffix('\r').unwrap_or(line);
+    let line = strip_plain_comment(line);
+    Some(crate::port::required::js_trim(line).to_owned())
+}
+
+fn image_scalar(
+    contents: &str,
+    node: &Node,
+    scalar: &Scalar,
+    tagged_string: bool,
+) -> Option<String> {
     if tagged_string {
+        if scalar.scalar_type == ScalarType::Plain
+            && let Some(text) = plain_scalar_text(contents, node.offset)
+        {
+            return Some(text);
+        }
         return Some(scalar.value.as_js_string());
     }
     let ScalarValue::String(text) = &scalar.value else {
@@ -228,10 +326,7 @@ fn parse_compose_inner(contents: &str) -> Vec<ComposeDeclaration> {
     if contents.len() > MAXIMUM_INPUT_BYTES {
         return Vec::new();
     }
-    let (cleaned, tagged_offsets, invalid) = preprocess_image_tags(contents);
-    if invalid {
-        return Vec::new();
-    }
+    let (cleaned, tagged_offsets) = preprocess_image_tags(contents);
     let Some(document) = parse_document(&cleaned) else {
         return Vec::new();
     };
@@ -252,8 +347,16 @@ fn parse_compose_inner(contents: &str) -> Vec<ComposeDeclaration> {
         let Some(image) = map_get(&service.value, "image") else {
             continue;
         };
+        let Some(scalar) = image.scalar() else {
+            continue;
+        };
         let tagged_string = tagged_offsets.contains(&image.offset);
-        let Some(raw) = image_scalar(image, tagged_string) else {
+        if scalar.scalar_type == ScalarType::QuoteDouble
+            && !double_quoted_scalar_valid(&cleaned[image.offset..])
+        {
+            return Vec::new();
+        }
+        let Some(raw) = image_scalar(contents, image, scalar, tagged_string) else {
             continue;
         };
         let value = crate::port::required::js_trim(&raw).to_owned();
@@ -374,5 +477,32 @@ mod tests {
                 }]
             );
         }
+        assert_eq!(
+            parse_compose("services:\n  db:\n    image: !!str 03\n").unwrap(),
+            vec![ComposeDeclaration {
+                kind: "image".to_owned(),
+                value: "03".to_owned(),
+                line: 3,
+            }]
+        );
+        assert_eq!(
+            parse_compose("services:\n  db:\n    'image': !!str 3\n").unwrap(),
+            vec![ComposeDeclaration {
+                kind: "image".to_owned(),
+                value: "3".to_owned(),
+                line: 3,
+            }]
+        );
+        assert_eq!(
+            parse_compose(
+                "x-notes: |\n  image: \"plain text\nservices:\n  db:\n    image: postgres:16\n"
+            )
+            .unwrap(),
+            vec![ComposeDeclaration {
+                kind: "image".to_owned(),
+                value: "postgres:16".to_owned(),
+                line: 5,
+            }]
+        );
     }
 }

@@ -19815,6 +19815,57 @@
           }
         ]
       }
+    },
+    {
+      "id": "compose-tagged-string-preserves-leading-zero",
+      "input": {
+        "op": "parseCompose",
+        "text": "services:\n  db:\n    image: !!str 03\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "image",
+            "value": "03",
+            "line": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "compose-tagged-string-under-quoted-image-key",
+      "input": {
+        "op": "parseCompose",
+        "text": "services:\n  db:\n    'image': !!str 3\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "image",
+            "value": "3",
+            "line": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "compose-ignores-image-like-text-in-unrelated-block-scalar",
+      "input": {
+        "op": "parseCompose",
+        "text": "x-notes: |\n  image: \"plain text\nservices:\n  db:\n    image: postgres:16\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "image",
+            "value": "postgres:16",
+            "line": 5
+          }
+        ]
+      }
     }
   ]
 }
