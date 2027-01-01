@@ -1,7 +1,7 @@
 use offing::port::agent_hooks::json_edit::{HookJson, insert_hook, remove_hook};
 use offing::port::answer_check::extract::extract_answer;
 use offing::port::fix_hint::fix_hint_lines_value;
-use offing::port::guard_parse::parse_npm_package;
+use offing::port::guard_parse::{parse_install, parse_npm_package};
 use offing::port::instruction_audit::cli::run_instruction_audit;
 use serde_json::json;
 
@@ -48,6 +48,61 @@ fn duplicate_json_keys_are_refused_like_the_baseline_yaml_parse() {
         error.message,
         "Could not locate the hooks in the JSON config, so it was not changed."
     );
+}
+
+#[test]
+fn json_remove_keeps_signed_zero_and_sibling_bytes_like_node() {
+    let spec: HookJson = serde_json::from_value(json!({
+        "event": "PreToolUse",
+        "entry": { "n": 0 }
+    }))
+    .unwrap();
+    assert_eq!(
+        remove_hook(r#"{"hooks":{"PreToolUse":[{"n":-0},{"n":0}]}}"#, &spec).unwrap(),
+        r#"{"hooks":{"PreToolUse":[{"n":-0}]}}"#
+    );
+    let claude: HookJson = serde_json::from_value(json!({
+        "event": "PostToolUse",
+        "entry": {
+            "matcher": "Write|Edit|MultiEdit",
+            "hooks": [{ "type": "command", "command": "offing hook claude-code", "timeout": 60 }]
+        }
+    }))
+    .unwrap();
+    let text = "{\n  \"hooks\": {\n    \"PostToolUse\": [\n      {\n        \"matcher\": \"Read\",\n        \"hooks\": [{\"type\": \"command\", \"command\": \"echo read\", \"timeout\": 5}]\n      },\n      {\n        \"matcher\": \"Write|Edit|MultiEdit\",\n        \"hooks\": [{\"type\": \"command\", \"command\": \"npx --no-install offing hook claude-code\", \"timeout\": 60}]\n      }\n    ],\n    \"PreToolUse\": []\n  }\n}\n";
+    assert_eq!(
+        remove_hook(text, &claude).unwrap(),
+        "{\n  \"hooks\": {\n    \"PostToolUse\": [\n      {\n        \"matcher\": \"Read\",\n        \"hooks\": [{\"type\": \"command\", \"command\": \"echo read\", \"timeout\": 5}]\n      }\n    ],\n    \"PreToolUse\": []\n  }\n}\n"
+    );
+}
+
+#[test]
+fn npm_ranges_accept_wildcard_patch_and_reject_unsafe_integers() {
+    for (spec, version) in [
+        ("demo@~1.x.3", "1.0.0"),
+        ("demo@^1.x.3", "1.0.0"),
+        ("demo@1.x.3", "1.0.0"),
+        ("demo@~1.X.3", "1.0.0"),
+        ("demo@^1.*.3", "1.0.0"),
+        ("demo@9007199254740991.0.0", "9007199254740991.0.0"),
+    ] {
+        let package = parse_npm_package(spec).unwrap();
+        let expected = if spec == "demo@1.x.3" {
+            None
+        } else {
+            Some(version)
+        };
+        assert_eq!(package.version.as_deref(), expected, "{spec}");
+    }
+    assert_eq!(
+        parse_npm_package("demo@9007199254740992.0.0")
+            .unwrap()
+            .version,
+        None
+    );
+    let request = parse_install("npm", &["install".to_owned(), "demo@~1.x.3".to_owned()]).unwrap();
+    let package = request.arguments[1].package.as_ref().unwrap();
+    assert_eq!(package.version.as_deref(), Some("1.0.0"));
 }
 
 #[test]

@@ -1,5 +1,117 @@
 // Trusted adapter for the v0.1.9 recording of the agent-hooks and init-agents package.
-// Exercises pure protocol parsing, response bytes, hook JSON edits, patch previews and settings merges.
+// Exercises pure protocol parsing, response bytes, hook JSON edits, patch previews and settings merges,
+// plus fixture-cache session-start output and deterministic pre-write responses.
+import { spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+
+const originalCli = resolve(import.meta.dirname, "../.original/dist/src/cli.js");
+const sessionFixtures = new Map();
+const temporaryRoots = [];
+process.once("exit", () => {
+  for (const root of temporaryRoots) {
+    try {
+      rmSync(root, { recursive: true, force: true });
+    } catch {
+      // Best effort cleanup for recording scratch directories.
+    }
+  }
+});
+
+function sessionEnvironment(cache, version) {
+  return {
+    ...process.env,
+    OFFING_CACHE_DIR: cache,
+    OFFING_DATA_VERSION: version,
+    OFFING_NO_CACHE: "0",
+  };
+}
+
+function ensureSessionFixture(kind) {
+  if (sessionFixtures.has(kind)) return sessionFixtures.get(kind);
+  const root = mkdtempSync(join(tmpdir(), `offing-record-session-${kind}-`));
+  temporaryRoots.push(root);
+  const cache = join(root, "cache");
+  const clock = join(root, "clock.mjs");
+  writeFileSync(
+    clock,
+    'const fixed = Date.parse("2026-12-29T12:00:00.000Z");\n' +
+      "const RealDate = Date;\n" +
+      "globalThis.Date = class extends RealDate {\n" +
+      "  constructor(...args) { super(...(args.length ? args : [fixed])); }\n" +
+      "  static now() { return fixed; }\n" +
+      "};\n",
+  );
+  if (kind === "cache") {
+    writeFileSync(join(root, ".nvmrc"), "18\n");
+    const scan = spawnSync(
+      process.execPath,
+      ["--import", clock, originalCli, "scan", ".", "--json"],
+      { cwd: root, env: sessionEnvironment(cache, "bundled"), encoding: "utf8" },
+    );
+    if (scan.status !== 0) throw new Error(`session fixture scan failed: ${scan.stderr}`);
+  }
+  const fixture = { root, cache, clock };
+  sessionFixtures.set(kind, fixture);
+  return fixture;
+}
+
+function runSessionStartCase(input) {
+  const kind = input.fixture === "invalid-data" ? "cache" : input.fixture;
+  const fixture = ensureSessionFixture(kind);
+  const version = input.fixture === "invalid-data" ? "invalid-dataset" : "bundled";
+  const args = Array.isArray(input.args) ? input.args : [];
+  const result = spawnSync(
+    process.execPath,
+    ["--import", fixture.clock, originalCli, "hook", "session-start", ...args],
+    {
+      cwd: fixture.root,
+      env: sessionEnvironment(fixture.cache, version),
+      input: "{}\n",
+      encoding: "utf8",
+    },
+  );
+  if (result.error) throw result.error;
+  return { stdout: result.stdout, stderr: result.stderr, exitCode: result.status ?? 1 };
+}
+
+function replaceRoot(value, root) {
+  if (typeof value === "string") return value.replaceAll("$ROOT", root);
+  if (Array.isArray(value)) return value.map((item) => replaceRoot(item, root));
+  if (value && typeof value === "object") {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, item]) => [key, replaceRoot(item, root)]),
+    );
+  }
+  return value;
+}
+
+async function runPrewriteResponse(input, importOriginal) {
+  const { preWriteResponse } = await importOriginal("agent-hooks/pre-write.js");
+  const root = mkdtempSync(join(tmpdir(), "offing-record-prewrite-"));
+  temporaryRoots.push(root);
+  try {
+    for (const [name, content] of Object.entries(input.files ?? {})) {
+      const file = join(root, name);
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, content);
+    }
+    const payload = replaceRoot(input.payload, root);
+    const env = replaceRoot(input.env ?? {}, root);
+    process.env.OFFING_DATA_VERSION = "bundled";
+    const response = await preWriteResponse(
+      input.host,
+      payload,
+      env,
+      input.gate ?? "medium",
+    );
+    return { stdout: response.stdout, stderr: response.stderr, exitCode: response.exitCode };
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+}
+
 const hostModules = {
   "claude-code": "agent-hooks/claude-code.js",
   cline: "agent-hooks/cline.js",
@@ -92,6 +204,10 @@ export async function run(input, importOriginal) {
       for (const key of input.keys) result[key] = mod[key];
       return result;
     }
+    case "session.start":
+      return runSessionStartCase(input);
+    case "prewrite.response":
+      return runPrewriteResponse(input, importOriginal);
     default:
       throw new Error(`unknown agent-hooks adapter op ${JSON.stringify(input.op)}`);
   }

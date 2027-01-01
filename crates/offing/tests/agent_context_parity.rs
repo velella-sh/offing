@@ -432,6 +432,8 @@ fn agent_hooks_record_session_end_hook_outcomes_and_pending_markers() {
         now: Some(fixed_now()),
     };
     enable_memory(&root, Some(&env)).unwrap();
+    record_session_end(&json!({"invalid": true}), &root, &options).unwrap();
+    assert_eq!(read_events(&root, &options).unwrap().events.len(), 0);
     let payload = json!({"session_id": "s1", "tool_use_id": "tool-1"});
     let ids = correlation(&payload).unwrap();
     assert_eq!(ids.session_id, "s1");

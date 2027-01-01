@@ -2842,3 +2842,137 @@ fn new_json_host_files_are_created_pretty_and_idempotent() {
         "unchanged"
     );
 }
+
+#[test]
+fn baseline_settings_dry_runs_for_copilot_gemini_and_devin_keep_bytes() {
+    type InitFn = fn(&SetupOptions) -> PortResult<init_agents::InitAgentsResult>;
+    let cases: [(&str, &str, &str, InitFn); 3] = [
+        (
+            init_agents::COPILOT_HOOKS_FILE,
+            "copilot/hooks-with-existing.json",
+            "hook copilot",
+            init_agents::init_copilot_hooks,
+        ),
+        (
+            init_agents::GEMINI_SETTINGS_FILE,
+            "gemini/settings-with-existing.json",
+            "hook gemini",
+            init_agents::init_gemini_hooks,
+        ),
+        (
+            init_agents::DEVIN_HOOKS_FILE,
+            "devin/hooks-with-existing.json",
+            "hook devin",
+            init_agents::init_devin_hooks,
+        ),
+    ];
+    for (file, fixture_name, command, init) in cases {
+        let (group, name) = fixture_name.split_once('/').unwrap();
+        let (_temp, root) = repository(&[(file, &fixture(group, name))]);
+        let before = fs::read_to_string(Path::new(&root).join(file)).unwrap();
+        let result = init(&InitClaudeHooksOptions {
+            root: root.clone(),
+            dry_run: true,
+            remove: false,
+        })
+        .unwrap();
+        assert_eq!((result.change.as_str(), result.written), ("updated", false));
+        assert!(
+            result
+                .diff
+                .starts_with(&format!("--- a/{file}\n+++ b/{file}"))
+        );
+        assert!(result.diff.contains(command), "{file}");
+        assert_eq!(
+            fs::read_to_string(Path::new(&root).join(file)).unwrap(),
+            before
+        );
+    }
+}
+
+#[test]
+fn baseline_init_agents_crlf_refresh_and_damaged_markers_are_preserved() {
+    let (_crlf_temp, crlf_root) = repository(&[("AGENTS.md", "# Rules\r\n\r\nText\r\n")]);
+    let added = init_agents::init_agents(&InitAgentsOptions {
+        root: crlf_root.clone(),
+        file: None,
+        dry_run: false,
+    })
+    .unwrap();
+    assert_eq!(added.change, "added");
+    let crlf_text = fs::read_to_string(Path::new(&crlf_root).join("AGENTS.md")).unwrap();
+    assert!(
+        !crlf_text
+            .char_indices()
+            .any(|(index, character)| character == '\n'
+                && (index == 0 || !crlf_text[..index].ends_with('\r')))
+    );
+    assert_eq!(
+        init_agents::init_agents(&InitAgentsOptions {
+            root: crlf_root.clone(),
+            file: None,
+            dry_run: false,
+        })
+        .unwrap()
+        .change,
+        "unchanged"
+    );
+
+    let stale = format!("# Rules\r\n{SECTION_BEGIN}\r\nold\r\n{SECTION_END}\r\nafter\r\n");
+    let (_stale_temp, stale_root) = repository(&[("AGENTS.md", &stale)]);
+    let dry = init_agents::init_agents(&InitAgentsOptions {
+        root: stale_root.clone(),
+        file: None,
+        dry_run: true,
+    })
+    .unwrap();
+    assert_eq!((dry.change.as_str(), dry.written), ("updated", false));
+    assert!(dry.diff.contains("-old"));
+    assert!(dry.diff.contains("+## Offing dependency check"));
+    let refreshed = init_agents::init_agents(&InitAgentsOptions {
+        root: stale_root.clone(),
+        file: None,
+        dry_run: false,
+    })
+    .unwrap();
+    let refreshed_text = fs::read_to_string(Path::new(&stale_root).join("AGENTS.md")).unwrap();
+    assert!(refreshed_text.starts_with("# Rules\r\n"));
+    assert!(refreshed_text.ends_with("\r\nafter\r\n"));
+    assert!(refreshed_text.contains("## Offing dependency check"));
+    assert!(!refreshed_text.replace("\r\n", "").contains('\n'));
+    assert_eq!(refreshed.diff, dry.diff);
+
+    for damaged in [
+        format!("# Rules\n{SECTION_END}\n"),
+        format!("{}\n\n{}\n", agent_section(), agent_section()),
+        format!("{SECTION_END}\n{SECTION_BEGIN}\n"),
+    ] {
+        let (_bad_temp, bad_root) = repository(&[("AGENTS.md", &damaged)]);
+        let error = init_agents::init_agents(&InitAgentsOptions {
+            root: bad_root.clone(),
+            file: None,
+            dry_run: false,
+        })
+        .unwrap_err();
+        assert_eq!(error.name, "AgentFileError");
+        assert!(error.message.contains("Nothing was changed"));
+        assert_eq!(
+            fs::read_to_string(Path::new(&bad_root).join("AGENTS.md")).unwrap(),
+            damaged
+        );
+    }
+
+    let (_dir_temp, dir_root) = repository(&[("file.txt", "x")]);
+    let sub = Path::new(&dir_root).join("sub");
+    fs::create_dir_all(&sub).unwrap();
+    let result = init_agents::init_agents(&InitAgentsOptions {
+        root: sub.to_string_lossy().into_owned(),
+        file: None,
+        dry_run: false,
+    })
+    .unwrap();
+    assert_eq!(
+        (result.file.as_str(), result.change.as_str()),
+        ("AGENTS.md", "created")
+    );
+}

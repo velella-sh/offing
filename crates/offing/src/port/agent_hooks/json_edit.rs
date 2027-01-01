@@ -455,12 +455,63 @@ pub(crate) fn json_deep_equal(left: &Value, right: &Value) -> bool {
     }
 }
 
-fn matches(text: &str, start: usize, end: usize, entry: &Map<String, Value>) -> bool {
-    let Ok(value) = js_json_parse(&text[start..end]) else {
+fn number_matches(source: &str, target: &Value) -> bool {
+    let Value::Number(number) = target else {
         return false;
     };
+    let Some(expected) = number.as_f64() else {
+        return false;
+    };
+    let Ok(actual) = source.parse::<f64>() else {
+        return false;
+    };
+    if actual == 0.0 && expected == 0.0 {
+        actual.is_sign_negative() == expected.is_sign_negative()
+    } else {
+        actual == expected
+    }
+}
+
+fn node_matches_value(text: &str, node: &JsonNode, target: &Value) -> bool {
+    match (&node.kind, target) {
+        (JsonKind::Object(pairs), Value::Object(values)) => {
+            pairs.len() == values.len()
+                && pairs.iter().all(|pair| {
+                    values
+                        .get(&pair.key)
+                        .is_some_and(|value| node_matches_value(text, &pair.value, value))
+                })
+        }
+        (JsonKind::Array(items), Value::Array(values)) => {
+            items.len() == values.len()
+                && items
+                    .iter()
+                    .zip(values)
+                    .all(|(item, value)| node_matches_value(text, item, value))
+        }
+        (JsonKind::Scalar, Value::Null) => &text[node.start..node.end] == "null",
+        (JsonKind::Scalar, Value::Bool(value)) => {
+            &text[node.start..node.end] == if *value { "true" } else { "false" }
+        }
+        (JsonKind::Scalar, Value::String(value)) => {
+            matches!(js_json_parse(&text[node.start..node.end]), Ok(Value::String(parsed)) if parsed == *value)
+        }
+        (JsonKind::Scalar, Value::Number(_)) => number_matches(&text[node.start..node.end], target),
+        _ => false,
+    }
+}
+
+fn source_matches_value(text: &str, start: usize, end: usize, target: &Value) -> bool {
+    let source = &text[start..end];
+    let Some(node) = scan_json(source) else {
+        return false;
+    };
+    node_matches_value(source, &node, target)
+}
+
+fn matches(text: &str, start: usize, end: usize, entry: &Map<String, Value>) -> bool {
     let target = Value::Object(entry.clone());
-    if json_deep_equal(&value, &target) {
+    if source_matches_value(text, start, end, &target) {
         return true;
     }
     let serialized = json_string(&target).replacen(
@@ -471,7 +522,7 @@ fn matches(text: &str, start: usize, end: usize, entry: &Map<String, Value>) -> 
     let Ok(legacy) = js_json_parse(&serialized) else {
         return false;
     };
-    json_deep_equal(&value, &legacy)
+    source_matches_value(text, start, end, &legacy)
 }
 
 fn remove_entry(text: &str, spec: &HookJson) -> PortResult<String> {

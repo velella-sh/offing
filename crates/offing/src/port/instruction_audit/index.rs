@@ -36,7 +36,7 @@ impl AuditScanners {
     pub fn default_scanners() -> PortResult<Self> {
         let checker = crate::port::check_dependency::bundled_dependency_checker()?;
         Ok(Self {
-            // Deferred seam: the check-snippet module is owned by another port task.
+            // Deferred seam: check-snippet.ts is owned by artifacts (wave 3).
             snippet: Box::new(|_input| {
                 Err(PortError::plain(
                     "checkSnippet is not wired into the Rust port yet",

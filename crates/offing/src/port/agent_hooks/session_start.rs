@@ -1,7 +1,7 @@
 //! Port of `src/agent-hooks/session-start.ts`.
 //!
-//! `stack-context-local.readStackContext` is not ported yet; the session-start logic takes an injected stack
-//! context provider so its envelopes and messages can be exercised independently.
+//! Deferred seam: `stack-context-local.readStackContext` is owned by servers (wave 4). Session-start takes
+//! an injected stack context provider so its envelopes and messages are exercised before that owner lands.
 
 use crate::port::agent_hooks::types::HookResponse;
 use crate::port::offing_error::{PortError, PortResult};

@@ -9,7 +9,11 @@ use offing::port::agent_hooks::gemini::{gemini_response, parse_gemini_payload};
 use offing::port::agent_hooks::index::findings_for_edit;
 use offing::port::agent_hooks::json_edit::{HookJson, insert_hook, remove_hook};
 use offing::port::agent_hooks::pending_patch::{FilePatch, pending_patches, preview_patch};
+use offing::port::agent_hooks::pre_write::{
+    SnippetAssessment, SnippetEvaluator, pre_write_response_with, snippet_input_problem,
+};
 use offing::port::agent_hooks::registry::built_in_host_hooks;
+use offing::port::agent_hooks::session_start::run_session_start_with;
 use offing::port::agent_hooks::setup_report::hooks_file_report;
 use offing::port::agent_hooks::types::{HookEdit, HookFinding, HookResponse};
 use offing::port::init_agents::{
@@ -20,6 +24,174 @@ use offing::port::init_agents::{
 use offing::port::offing_error::{PortError, PortResult};
 use serde::Serialize;
 use serde_json::{Map, Number, Value, json};
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::time::{SystemTime, UNIX_EPOCH};
+
+struct TempDir {
+    path: PathBuf,
+}
+
+impl TempDir {
+    fn new(prefix: &str) -> Self {
+        static COUNTER: AtomicU64 = AtomicU64::new(0);
+        let nanos = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map(|duration| duration.as_nanos())
+            .unwrap_or(0);
+        let path = std::env::temp_dir().join(format!(
+            "offing-{prefix}-{}-{nanos}-{}",
+            std::process::id(),
+            COUNTER.fetch_add(1, Ordering::Relaxed)
+        ));
+        fs::create_dir_all(&path).unwrap();
+        Self { path }
+    }
+
+    fn path(&self) -> &Path {
+        &self.path
+    }
+}
+
+impl Drop for TempDir {
+    fn drop(&mut self) {
+        let _ = fs::remove_dir_all(&self.path);
+    }
+}
+
+fn strings(value: Option<&Value>) -> Vec<String> {
+    value
+        .and_then(Value::as_array)
+        .map(|items| {
+            items
+                .iter()
+                .map(|item| item.as_str().unwrap_or("").to_owned())
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+fn replace_root(value: Value, root: &str) -> Value {
+    match value {
+        Value::String(text) => Value::String(text.replace("$ROOT", root)),
+        Value::Array(items) => Value::Array(
+            items
+                .into_iter()
+                .map(|item| replace_root(item, root))
+                .collect(),
+        ),
+        Value::Object(map) => Value::Object(
+            map.into_iter()
+                .map(|(key, item)| (key, replace_root(item, root)))
+                .collect(),
+        ),
+        other => other,
+    }
+}
+
+fn write_files(root: &Path, files: Option<&Value>) -> Result<(), String> {
+    let Some(Value::Object(files)) = files else {
+        return Ok(());
+    };
+    for (name, content) in files {
+        let content = content
+            .as_str()
+            .ok_or_else(|| format!("fixture file {name} must be a string"))?;
+        let path = root.join(name);
+        if let Some(parent) = path.parent() {
+            fs::create_dir_all(parent)
+                .map_err(|error| format!("mkdir {}: {error}", parent.display()))?;
+        }
+        fs::write(&path, content).map_err(|error| format!("write {}: {error}", path.display()))?;
+    }
+    Ok(())
+}
+
+struct RecordedAssessment {
+    path: String,
+    content: String,
+    findings: Vec<HookFinding>,
+}
+
+struct RecordedEvaluator {
+    entries: Vec<RecordedAssessment>,
+}
+
+impl SnippetEvaluator for RecordedEvaluator {
+    fn input_problem(&self, path: &str, content: &str) -> Option<String> {
+        snippet_input_problem(path, content)
+    }
+
+    fn assess(&self, path: &str, content: &str, _gate: &str) -> PortResult<SnippetAssessment> {
+        let entry = self
+            .entries
+            .iter()
+            .find(|entry| entry.path == path && entry.content == content)
+            .ok_or_else(|| PortError::plain(format!("missing recorded assessment for {path}")))?;
+        Ok(SnippetAssessment {
+            decision: if entry.findings.is_empty() {
+                "allow".to_owned()
+            } else {
+                "block".to_owned()
+            },
+            findings: entry.findings.clone(),
+        })
+    }
+}
+
+fn recorded_evaluator(input: &Value) -> Result<RecordedEvaluator, String> {
+    let mut entries = Vec::new();
+    if let Some(items) = input.get("assessments").and_then(Value::as_array) {
+        for item in items {
+            let path = item
+                .get("path")
+                .and_then(Value::as_str)
+                .ok_or_else(|| "assessment path must be a string".to_owned())?;
+            let content = item
+                .get("content")
+                .and_then(Value::as_str)
+                .ok_or_else(|| "assessment content must be a string".to_owned())?;
+            let findings = item
+                .get("findings")
+                .and_then(Value::as_array)
+                .cloned()
+                .unwrap_or_default()
+                .into_iter()
+                .map(|finding| {
+                    serde_json::from_value(finding)
+                        .map_err(|error| format!("invalid assessment finding: {error}"))
+                })
+                .collect::<Result<Vec<HookFinding>, String>>()?;
+            entries.push(RecordedAssessment {
+                path: path.to_owned(),
+                content: content.to_owned(),
+                findings,
+            });
+        }
+    }
+    Ok(RecordedEvaluator { entries })
+}
+
+fn prewrite_outcome(input: &Value) -> Result<Outcome, String> {
+    let temp = TempDir::new("prewrite");
+    write_files(temp.path(), input.get("files"))?;
+    let root = temp.path().to_string_lossy().into_owned();
+    let payload = replace_root(input.get("payload").cloned().unwrap_or(Value::Null), &root);
+    let env = replace_root(
+        input.get("env").cloned().unwrap_or_else(|| json!({})),
+        &root,
+    );
+    let evaluator = recorded_evaluator(input)?;
+    let host = input.get("host").and_then(Value::as_str).unwrap_or("");
+    let gate = input
+        .get("gate")
+        .and_then(Value::as_str)
+        .unwrap_or("medium");
+    result_outcome(pre_write_response_with(
+        host, &payload, &env, gate, None, &evaluator,
+    ))
+}
 
 const HOOKS: &str = include_str!("../../../rust/module-cases/agent-hooks.json");
 
@@ -265,6 +437,33 @@ fn hooks_adapter(input: &Value) -> Result<Outcome, String> {
                 value: Value::Object(output),
             })
         }
+        "session.start" => {
+            let args = strings(input.get("args"));
+            let read_error = input
+                .get("read_error")
+                .and_then(Value::as_bool)
+                .unwrap_or(false);
+            let mut read = || {
+                if read_error {
+                    Err(PortError::plain("stdin read failed"))
+                } else {
+                    Ok("{}\n".to_owned())
+                }
+            };
+            let provider_result = input
+                .get("provider_result")
+                .and_then(Value::as_str)
+                .unwrap_or("none");
+            let provider_value = input.get("provider").cloned();
+            let mut provider = || match provider_result {
+                "value" => Ok(provider_value.clone()),
+                "none" => Ok(None),
+                "error" => Err(PortError::plain("stack context failed")),
+                other => Err(PortError::plain(format!("unknown provider_result {other}"))),
+            };
+            value_outcome(run_session_start_with(&args, &mut read, &mut provider))
+        }
+        "prewrite.response" => prewrite_outcome(input),
         _ => Err(format!("unknown agent-hooks adapter op {op}")),
     }
 }
@@ -296,7 +495,9 @@ fn covers_every_host_and_edit_path() {
     assert_eq!(count("host.parse"), 49);
     assert_eq!(count("host.respond"), 35);
     assert_eq!(count("json.insert"), 29);
-    assert_eq!(count("json.remove"), 7);
+    assert_eq!(count("json.remove"), 9);
     assert_eq!(count("init.merge"), 24);
     assert_eq!(count("pending.patches"), 3);
+    assert_eq!(count("session.start"), 21);
+    assert_eq!(count("prewrite.response"), 9);
 }

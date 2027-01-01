@@ -15,7 +15,8 @@ use offing::port::guard::{
     parse_npm_install, parse_npm_package, run_guard,
 };
 use offing::port::guard_parse::{
-    GuardRequest, parse_install, parse_install_with_env, parse_python_package,
+    GuardRequest, parse_install, parse_install_with_env, parse_install_with_requirement_parser,
+    parse_python_package,
 };
 use offing::port::offing_error::PortError;
 use serde_json::{Value, json};
@@ -349,6 +350,37 @@ fn reads_requirements_files_with_includes_extras_pins_and_hashes() {
     assert_eq!(remote.message, "Expected a local requirements file.");
     let empty = parse_install_with_env("pip", &strings(&["install", "-r"]), None).unwrap_err();
     assert_eq!(empty.message, "Expected a local requirements file.");
+}
+
+#[test]
+fn python_shared_seam_accepts_valid_injected_requirement_answers() {
+    let calls = std::cell::RefCell::new(Vec::new());
+    let parser = |value: &str| {
+        calls.borrow_mut().push(value.to_owned());
+        match value {
+            "Custom_Name[extra]>=1.2" => Some(("custom-name".to_owned(), ">=1.2".to_owned())),
+            "Pinned==2.0.1" => Some(("pinned".to_owned(), "==2.0.1".to_owned())),
+            _ => None,
+        }
+    };
+    let request = parse_install_with_requirement_parser(
+        "pip",
+        &strings(&["install", "Custom_Name[extra]>=1.2", "Pinned==2.0.1"]),
+        None,
+        &parser,
+    )
+    .unwrap();
+    assert_eq!(
+        calls.into_inner(),
+        strings(&["Custom_Name[extra]>=1.2", "Pinned==2.0.1"])
+    );
+    assert_eq!(
+        packages_from_request(&request),
+        vec![
+            ("pkg:pypi/custom-name".to_owned(), None),
+            ("pkg:pypi/pinned".to_owned(), Some("2.0.1".to_owned())),
+        ]
+    );
 }
 
 #[test]

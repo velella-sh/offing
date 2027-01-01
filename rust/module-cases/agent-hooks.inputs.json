@@ -7335,5 +7335,1081 @@
         }
       }
     }
+  },
+  {
+    "id": "json.remove.negative-zero.claude",
+    "input": {
+      "op": "json.remove",
+      "text": "{\"hooks\":{\"PreToolUse\":[{\"n\":-0},{\"n\":0}]}}",
+      "spec": {
+        "event": "PreToolUse",
+        "entry": {
+          "n": 0
+        }
+      }
+    }
+  },
+  {
+    "id": "json.remove.keeps-sibling-old-hook.claude",
+    "input": {
+      "op": "json.remove",
+      "text": "{\n  \"hooks\": {\n    \"PostToolUse\": [\n      {\n        \"matcher\": \"Read\",\n        \"hooks\": [{\"type\": \"command\", \"command\": \"echo read\", \"timeout\": 5}]\n      },\n      {\n        \"matcher\": \"Write|Edit|MultiEdit\",\n        \"hooks\": [{\"type\": \"command\", \"command\": \"npx --no-install offing hook claude-code\", \"timeout\": 60}]\n      }\n    ],\n    \"PreToolUse\": []\n  }\n}\n",
+      "spec": {
+        "event": "PostToolUse",
+        "entry": {
+          "matcher": "Write|Edit|MultiEdit",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "offing hook claude-code",
+              "timeout": 60
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "session.start.claude-code.cache",
+    "input": {
+      "op": "session.start",
+      "args": [
+        "claude-code"
+      ],
+      "fixture": "cache",
+      "read_error": false,
+      "provider_result": "value",
+      "provider": {
+        "schemaVersion": "offing.stack-context.v1",
+        "asOf": "2026-12-29",
+        "dataDate": "2026-12-30",
+        "status": "known",
+        "components": [
+          {
+            "kind": "runtime",
+            "component": "nodejs",
+            "inUse": "18",
+            "status": "known",
+            "endOfLife": "2025-04-30",
+            "ruleId": "nodejs.runtime.eol-18",
+            "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+            "supportedVersions": [
+              {
+                "version": "22",
+                "endOfLife": "2027-04-30",
+                "ruleId": "nodejs.runtime.eol-22",
+                "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+              },
+              {
+                "version": "24",
+                "endOfLife": "2028-04-30",
+                "ruleId": "nodejs.runtime.eol-24",
+                "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+              },
+              {
+                "version": "26",
+                "endOfLife": "2029-04-30",
+                "ruleId": "nodejs.runtime.eol-26",
+                "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+              }
+            ]
+          }
+        ],
+        "avoid": [],
+        "omitted": 0
+      }
+    }
+  },
+  {
+    "id": "session.start.claude-code.empty-cache",
+    "input": {
+      "op": "session.start",
+      "args": [
+        "claude-code"
+      ],
+      "fixture": "empty",
+      "read_error": false,
+      "provider_result": "none"
+    }
+  },
+  {
+    "id": "session.start.claude-code.read-error",
+    "input": {
+      "op": "session.start",
+      "args": [
+        "claude-code"
+      ],
+      "fixture": "invalid-data",
+      "read_error": false,
+      "provider_result": "error"
+    }
+  },
+  {
+    "id": "session.start.codex.cache",
+    "input": {
+      "op": "session.start",
+      "args": [
+        "codex"
+      ],
+      "fixture": "cache",
+      "read_error": false,
+      "provider_result": "value",
+      "provider": {
+        "schemaVersion": "offing.stack-context.v1",
+        "asOf": "2026-12-29",
+        "dataDate": "2026-12-30",
+        "status": "known",
+        "components": [
+          {
+            "kind": "runtime",
+            "component": "nodejs",
+            "inUse": "18",
+            "status": "known",
+            "endOfLife": "2025-04-30",
+            "ruleId": "nodejs.runtime.eol-18",
+            "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+            "supportedVersions": [
+              {
+                "version": "22",
+                "endOfLife": "2027-04-30",
+                "ruleId": "nodejs.runtime.eol-22",
+                "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+              },
+              {
+                "version": "24",
+                "endOfLife": "2028-04-30",
+                "ruleId": "nodejs.runtime.eol-24",
+                "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+              },
+              {
+                "version": "26",
+                "endOfLife": "2029-04-30",
+                "ruleId": "nodejs.runtime.eol-26",
+                "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+              }
+            ]
+          }
+        ],
+        "avoid": [],
+        "omitted": 0
+      }
+    }
+  },
+  {
+    "id": "session.start.codex.empty-cache",
+    "input": {
+      "op": "session.start",
+      "args": [
+        "codex"
+      ],
+      "fixture": "empty",
+      "read_error": false,
+      "provider_result": "none"
+    }
+  },
+  {
+    "id": "session.start.codex.read-error",
+    "input": {
+      "op": "session.start",
+      "args": [
+        "codex"
+      ],
+      "fixture": "invalid-data",
+      "read_error": false,
+      "provider_result": "error"
+    }
+  },
+  {
+    "id": "session.start.cursor.cache",
+    "input": {
+      "op": "session.start",
+      "args": [
+        "cursor"
+      ],
+      "fixture": "cache",
+      "read_error": false,
+      "provider_result": "value",
+      "provider": {
+        "schemaVersion": "offing.stack-context.v1",
+        "asOf": "2026-12-29",
+        "dataDate": "2026-12-30",
+        "status": "known",
+        "components": [
+          {
+            "kind": "runtime",
+            "component": "nodejs",
+            "inUse": "18",
+            "status": "known",
+            "endOfLife": "2025-04-30",
+            "ruleId": "nodejs.runtime.eol-18",
+            "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+            "supportedVersions": [
+              {
+                "version": "22",
+                "endOfLife": "2027-04-30",
+                "ruleId": "nodejs.runtime.eol-22",
+                "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+              },
+              {
+                "version": "24",
+                "endOfLife": "2028-04-30",
+                "ruleId": "nodejs.runtime.eol-24",
+                "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+              },
+              {
+                "version": "26",
+                "endOfLife": "2029-04-30",
+                "ruleId": "nodejs.runtime.eol-26",
+                "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+              }
+            ]
+          }
+        ],
+        "avoid": [],
+        "omitted": 0
+      }
+    }
+  },
+  {
+    "id": "session.start.cursor.empty-cache",
+    "input": {
+      "op": "session.start",
+      "args": [
+        "cursor"
+      ],
+      "fixture": "empty",
+      "read_error": false,
+      "provider_result": "none"
+    }
+  },
+  {
+    "id": "session.start.cursor.read-error",
+    "input": {
+      "op": "session.start",
+      "args": [
+        "cursor"
+      ],
+      "fixture": "invalid-data",
+      "read_error": false,
+      "provider_result": "error"
+    }
+  },
+  {
+    "id": "session.start.copilot.cache",
+    "input": {
+      "op": "session.start",
+      "args": [
+        "copilot"
+      ],
+      "fixture": "cache",
+      "read_error": false,
+      "provider_result": "value",
+      "provider": {
+        "schemaVersion": "offing.stack-context.v1",
+        "asOf": "2026-12-29",
+        "dataDate": "2026-12-30",
+        "status": "known",
+        "components": [
+          {
+            "kind": "runtime",
+            "component": "nodejs",
+            "inUse": "18",
+            "status": "known",
+            "endOfLife": "2025-04-30",
+            "ruleId": "nodejs.runtime.eol-18",
+            "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+            "supportedVersions": [
+              {
+                "version": "22",
+                "endOfLife": "2027-04-30",
+                "ruleId": "nodejs.runtime.eol-22",
+                "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+              },
+              {
+                "version": "24",
+                "endOfLife": "2028-04-30",
+                "ruleId": "nodejs.runtime.eol-24",
+                "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+              },
+              {
+                "version": "26",
+                "endOfLife": "2029-04-30",
+                "ruleId": "nodejs.runtime.eol-26",
+                "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+              }
+            ]
+          }
+        ],
+        "avoid": [],
+        "omitted": 0
+      }
+    }
+  },
+  {
+    "id": "session.start.copilot.empty-cache",
+    "input": {
+      "op": "session.start",
+      "args": [
+        "copilot"
+      ],
+      "fixture": "empty",
+      "read_error": false,
+      "provider_result": "none"
+    }
+  },
+  {
+    "id": "session.start.copilot.read-error",
+    "input": {
+      "op": "session.start",
+      "args": [
+        "copilot"
+      ],
+      "fixture": "invalid-data",
+      "read_error": false,
+      "provider_result": "error"
+    }
+  },
+  {
+    "id": "session.start.gemini.cache",
+    "input": {
+      "op": "session.start",
+      "args": [
+        "gemini"
+      ],
+      "fixture": "cache",
+      "read_error": false,
+      "provider_result": "value",
+      "provider": {
+        "schemaVersion": "offing.stack-context.v1",
+        "asOf": "2026-12-29",
+        "dataDate": "2026-12-30",
+        "status": "known",
+        "components": [
+          {
+            "kind": "runtime",
+            "component": "nodejs",
+            "inUse": "18",
+            "status": "known",
+            "endOfLife": "2025-04-30",
+            "ruleId": "nodejs.runtime.eol-18",
+            "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+            "supportedVersions": [
+              {
+                "version": "22",
+                "endOfLife": "2027-04-30",
+                "ruleId": "nodejs.runtime.eol-22",
+                "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+              },
+              {
+                "version": "24",
+                "endOfLife": "2028-04-30",
+                "ruleId": "nodejs.runtime.eol-24",
+                "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+              },
+              {
+                "version": "26",
+                "endOfLife": "2029-04-30",
+                "ruleId": "nodejs.runtime.eol-26",
+                "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+              }
+            ]
+          }
+        ],
+        "avoid": [],
+        "omitted": 0
+      }
+    }
+  },
+  {
+    "id": "session.start.gemini.empty-cache",
+    "input": {
+      "op": "session.start",
+      "args": [
+        "gemini"
+      ],
+      "fixture": "empty",
+      "read_error": false,
+      "provider_result": "none"
+    }
+  },
+  {
+    "id": "session.start.gemini.read-error",
+    "input": {
+      "op": "session.start",
+      "args": [
+        "gemini"
+      ],
+      "fixture": "invalid-data",
+      "read_error": false,
+      "provider_result": "error"
+    }
+  },
+  {
+    "id": "session.start.devin.cache",
+    "input": {
+      "op": "session.start",
+      "args": [
+        "devin"
+      ],
+      "fixture": "cache",
+      "read_error": false,
+      "provider_result": "value",
+      "provider": {
+        "schemaVersion": "offing.stack-context.v1",
+        "asOf": "2026-12-29",
+        "dataDate": "2026-12-30",
+        "status": "known",
+        "components": [
+          {
+            "kind": "runtime",
+            "component": "nodejs",
+            "inUse": "18",
+            "status": "known",
+            "endOfLife": "2025-04-30",
+            "ruleId": "nodejs.runtime.eol-18",
+            "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+            "supportedVersions": [
+              {
+                "version": "22",
+                "endOfLife": "2027-04-30",
+                "ruleId": "nodejs.runtime.eol-22",
+                "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+              },
+              {
+                "version": "24",
+                "endOfLife": "2028-04-30",
+                "ruleId": "nodejs.runtime.eol-24",
+                "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+              },
+              {
+                "version": "26",
+                "endOfLife": "2029-04-30",
+                "ruleId": "nodejs.runtime.eol-26",
+                "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+              }
+            ]
+          }
+        ],
+        "avoid": [],
+        "omitted": 0
+      }
+    }
+  },
+  {
+    "id": "session.start.devin.empty-cache",
+    "input": {
+      "op": "session.start",
+      "args": [
+        "devin"
+      ],
+      "fixture": "empty",
+      "read_error": false,
+      "provider_result": "none"
+    }
+  },
+  {
+    "id": "session.start.devin.read-error",
+    "input": {
+      "op": "session.start",
+      "args": [
+        "devin"
+      ],
+      "fixture": "invalid-data",
+      "read_error": false,
+      "provider_result": "error"
+    }
+  },
+  {
+    "id": "session.start.cline.cache",
+    "input": {
+      "op": "session.start",
+      "args": [
+        "cline"
+      ],
+      "fixture": "cache",
+      "read_error": false,
+      "provider_result": "value",
+      "provider": {
+        "schemaVersion": "offing.stack-context.v1",
+        "asOf": "2026-12-29",
+        "dataDate": "2026-12-30",
+        "status": "known",
+        "components": [
+          {
+            "kind": "runtime",
+            "component": "nodejs",
+            "inUse": "18",
+            "status": "known",
+            "endOfLife": "2025-04-30",
+            "ruleId": "nodejs.runtime.eol-18",
+            "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+            "supportedVersions": [
+              {
+                "version": "22",
+                "endOfLife": "2027-04-30",
+                "ruleId": "nodejs.runtime.eol-22",
+                "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+              },
+              {
+                "version": "24",
+                "endOfLife": "2028-04-30",
+                "ruleId": "nodejs.runtime.eol-24",
+                "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+              },
+              {
+                "version": "26",
+                "endOfLife": "2029-04-30",
+                "ruleId": "nodejs.runtime.eol-26",
+                "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+              }
+            ]
+          }
+        ],
+        "avoid": [],
+        "omitted": 0
+      }
+    }
+  },
+  {
+    "id": "session.start.cline.empty-cache",
+    "input": {
+      "op": "session.start",
+      "args": [
+        "cline"
+      ],
+      "fixture": "empty",
+      "read_error": false,
+      "provider_result": "none"
+    }
+  },
+  {
+    "id": "session.start.cline.read-error",
+    "input": {
+      "op": "session.start",
+      "args": [
+        "cline"
+      ],
+      "fixture": "invalid-data",
+      "read_error": false,
+      "provider_result": "error"
+    }
+  },
+  {
+    "id": "prewrite.response.multiedit-python",
+    "input": {
+      "op": "prewrite.response",
+      "id": "prewrite.response.multiedit-python",
+      "host": "claude-code",
+      "gate": "medium",
+      "files": {
+        "app.py": "import imp\nload = None\n"
+      },
+      "payload": {
+        "hook_event_name": "PreToolUse",
+        "cwd": "$ROOT",
+        "tool_name": "MultiEdit",
+        "tool_input": {
+          "file_path": "$ROOT/app.py",
+          "edits": [
+            {
+              "old_string": "import imp",
+              "new_string": "import imp as loader"
+            },
+            {
+              "old_string": "None",
+              "new_string": "loader.find_module(\"demo\")"
+            }
+          ]
+        }
+      },
+      "assessments": [
+        {
+          "path": "app.py",
+          "content": "import imp as loader\nload = loader.find_module(\"demo\")\n",
+          "findings": [
+            {
+              "id": "python.module.imp.removed:app.py:1:8",
+              "ruleId": "python.module.imp.removed",
+              "detector": "python",
+              "title": "The imp module was removed in Python 3.12",
+              "summary": "Python 3.12 removed the imp module, so importing it raises ModuleNotFoundError; use importlib.",
+              "severity": "high",
+              "confidence": "exact",
+              "location": {
+                "path": "app.py",
+                "line": 1,
+                "column": 8
+              },
+              "sources": [
+                {
+                  "title": "What's New in Python 3.12",
+                  "url": "https://docs.python.org/3/whatsnew/3.12.html"
+                },
+                {
+                  "title": "Python 3.11 documentation: imp — Access the import internals",
+                  "url": "https://docs.python.org/3.11/library/imp.html"
+                },
+                {
+                  "title": "PEP 693 release schedule",
+                  "url": "https://peps.python.org/pep-0693/"
+                }
+              ],
+              "replacement": "importlib"
+            },
+            {
+              "id": "python.symbol.imp.find-module:app.py:2:8",
+              "ruleId": "python.symbol.imp.find-module",
+              "detector": "python",
+              "title": "Imp.find_module has been removed",
+              "summary": "Python 3.12 removed imp.find_module, so using it raises an error.",
+              "severity": "high",
+              "confidence": "exact",
+              "location": {
+                "path": "app.py",
+                "line": 2,
+                "column": 8
+              },
+              "sources": [
+                {
+                  "title": "What's New in Python 3.12",
+                  "url": "https://docs.python.org/3/whatsnew/3.12.html"
+                },
+                {
+                  "title": "CPython removal of the imp module",
+                  "url": "https://github.com/python/cpython/blob/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst"
+                },
+                {
+                  "title": "PEP 693 release schedule",
+                  "url": "https://peps.python.org/pep-0693/"
+                }
+              ],
+              "replacement": "importlib.util.find_spec()"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "prewrite.response.replace-all-medium",
+    "input": {
+      "op": "prewrite.response",
+      "id": "prewrite.response.replace-all-medium",
+      "host": "claude-code",
+      "gate": "medium",
+      "files": {
+        "app.js": "const a = Buffer.alloc(8);\nconst b = Buffer.alloc(8);\n"
+      },
+      "payload": {
+        "hook_event_name": "PreToolUse",
+        "cwd": "$ROOT",
+        "tool_name": "Edit",
+        "tool_input": {
+          "file_path": "app.js",
+          "old_string": "Buffer.alloc",
+          "new_string": "new Buffer",
+          "replace_all": true
+        }
+      },
+      "assessments": [
+        {
+          "path": "app.js",
+          "content": "const a = new Buffer(8);\nconst b = new Buffer(8);\n",
+          "findings": [
+            {
+              "id": "nodejs.symbol.buffer.constructor:app.js:1:15",
+              "ruleId": "nodejs.symbol.buffer.constructor",
+              "detector": "npm",
+              "title": "The Buffer() constructor is deprecated",
+              "summary": "Node.js deprecates calling Buffer() or new Buffer() in application code (DEP0005): documentation-only since v6.0.0, runtime warning since v10.0.0.",
+              "severity": "medium",
+              "confidence": "exact",
+              "location": {
+                "path": "app.js",
+                "line": 1,
+                "column": 15
+              },
+              "sources": [
+                {
+                  "title": "Node.js deprecations: DEP0005 Buffer() constructor",
+                  "url": "https://nodejs.org/api/deprecations.html"
+                },
+                {
+                  "title": "Node.js release index",
+                  "url": "https://nodejs.org/download/release/index.json"
+                }
+              ],
+              "replacement": "Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from()"
+            },
+            {
+              "id": "nodejs.symbol.buffer.constructor:app.js:2:15",
+              "ruleId": "nodejs.symbol.buffer.constructor",
+              "detector": "npm",
+              "title": "The Buffer() constructor is deprecated",
+              "summary": "Node.js deprecates calling Buffer() or new Buffer() in application code (DEP0005): documentation-only since v6.0.0, runtime warning since v10.0.0.",
+              "severity": "medium",
+              "confidence": "exact",
+              "location": {
+                "path": "app.js",
+                "line": 2,
+                "column": 15
+              },
+              "sources": [
+                {
+                  "title": "Node.js deprecations: DEP0005 Buffer() constructor",
+                  "url": "https://nodejs.org/api/deprecations.html"
+                },
+                {
+                  "title": "Node.js release index",
+                  "url": "https://nodejs.org/download/release/index.json"
+                }
+              ],
+              "replacement": "Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from()"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "prewrite.response.replace-all-high",
+    "input": {
+      "op": "prewrite.response",
+      "id": "prewrite.response.replace-all-high",
+      "host": "claude-code",
+      "gate": "high",
+      "files": {
+        "app.js": "const a = Buffer.alloc(8);\nconst b = Buffer.alloc(8);\n"
+      },
+      "payload": {
+        "hook_event_name": "PreToolUse",
+        "cwd": "$ROOT",
+        "tool_name": "Edit",
+        "tool_input": {
+          "file_path": "app.js",
+          "old_string": "Buffer.alloc",
+          "new_string": "new Buffer",
+          "replace_all": true
+        }
+      },
+      "assessments": [
+        {
+          "path": "app.js",
+          "content": "const a = new Buffer(8);\nconst b = new Buffer(8);\n",
+          "findings": [
+            {
+              "id": "nodejs.symbol.buffer.constructor:app.js:1:15",
+              "ruleId": "nodejs.symbol.buffer.constructor",
+              "detector": "npm",
+              "title": "The Buffer() constructor is deprecated",
+              "summary": "Node.js deprecates calling Buffer() or new Buffer() in application code (DEP0005): documentation-only since v6.0.0, runtime warning since v10.0.0.",
+              "severity": "medium",
+              "confidence": "exact",
+              "location": {
+                "path": "app.js",
+                "line": 1,
+                "column": 15
+              },
+              "sources": [
+                {
+                  "title": "Node.js deprecations: DEP0005 Buffer() constructor",
+                  "url": "https://nodejs.org/api/deprecations.html"
+                },
+                {
+                  "title": "Node.js release index",
+                  "url": "https://nodejs.org/download/release/index.json"
+                }
+              ],
+              "replacement": "Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from()"
+            },
+            {
+              "id": "nodejs.symbol.buffer.constructor:app.js:2:15",
+              "ruleId": "nodejs.symbol.buffer.constructor",
+              "detector": "npm",
+              "title": "The Buffer() constructor is deprecated",
+              "summary": "Node.js deprecates calling Buffer() or new Buffer() in application code (DEP0005): documentation-only since v6.0.0, runtime warning since v10.0.0.",
+              "severity": "medium",
+              "confidence": "exact",
+              "location": {
+                "path": "app.js",
+                "line": 2,
+                "column": 15
+              },
+              "sources": [
+                {
+                  "title": "Node.js deprecations: DEP0005 Buffer() constructor",
+                  "url": "https://nodejs.org/api/deprecations.html"
+                },
+                {
+                  "title": "Node.js release index",
+                  "url": "https://nodejs.org/download/release/index.json"
+                }
+              ],
+              "replacement": "Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from()"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "prewrite.response.replace-all-none",
+    "input": {
+      "op": "prewrite.response",
+      "id": "prewrite.response.replace-all-none",
+      "host": "claude-code",
+      "gate": "none",
+      "files": {
+        "app.js": "const a = Buffer.alloc(8);\nconst b = Buffer.alloc(8);\n"
+      },
+      "payload": {
+        "hook_event_name": "PreToolUse",
+        "cwd": "$ROOT",
+        "tool_name": "Edit",
+        "tool_input": {
+          "file_path": "app.js",
+          "old_string": "Buffer.alloc",
+          "new_string": "new Buffer",
+          "replace_all": true
+        }
+      },
+      "assessments": [
+        {
+          "path": "app.js",
+          "content": "const a = new Buffer(8);\nconst b = new Buffer(8);\n",
+          "findings": [
+            {
+              "id": "nodejs.symbol.buffer.constructor:app.js:1:15",
+              "ruleId": "nodejs.symbol.buffer.constructor",
+              "detector": "npm",
+              "title": "The Buffer() constructor is deprecated",
+              "summary": "Node.js deprecates calling Buffer() or new Buffer() in application code (DEP0005): documentation-only since v6.0.0, runtime warning since v10.0.0.",
+              "severity": "medium",
+              "confidence": "exact",
+              "location": {
+                "path": "app.js",
+                "line": 1,
+                "column": 15
+              },
+              "sources": [
+                {
+                  "title": "Node.js deprecations: DEP0005 Buffer() constructor",
+                  "url": "https://nodejs.org/api/deprecations.html"
+                },
+                {
+                  "title": "Node.js release index",
+                  "url": "https://nodejs.org/download/release/index.json"
+                }
+              ],
+              "replacement": "Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from()"
+            },
+            {
+              "id": "nodejs.symbol.buffer.constructor:app.js:2:15",
+              "ruleId": "nodejs.symbol.buffer.constructor",
+              "detector": "npm",
+              "title": "The Buffer() constructor is deprecated",
+              "summary": "Node.js deprecates calling Buffer() or new Buffer() in application code (DEP0005): documentation-only since v6.0.0, runtime warning since v10.0.0.",
+              "severity": "medium",
+              "confidence": "exact",
+              "location": {
+                "path": "app.js",
+                "line": 2,
+                "column": 15
+              },
+              "sources": [
+                {
+                  "title": "Node.js deprecations: DEP0005 Buffer() constructor",
+                  "url": "https://nodejs.org/api/deprecations.html"
+                },
+                {
+                  "title": "Node.js release index",
+                  "url": "https://nodejs.org/download/release/index.json"
+                }
+              ],
+              "replacement": "Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from()"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "prewrite.response.edit-not-matched",
+    "input": {
+      "op": "prewrite.response",
+      "id": "prewrite.response.edit-not-matched",
+      "host": "claude-code",
+      "gate": "medium",
+      "files": {
+        "app.js": "const a = Buffer.alloc(8);\nconst b = Buffer.alloc(8);\n"
+      },
+      "payload": {
+        "hook_event_name": "PreToolUse",
+        "cwd": "$ROOT",
+        "tool_name": "Edit",
+        "tool_input": {
+          "file_path": "app.js",
+          "old_string": "never matched",
+          "new_string": "new Buffer"
+        }
+      },
+      "assessments": []
+    }
+  },
+  {
+    "id": "prewrite.response.codex-multifile",
+    "input": {
+      "op": "prewrite.response",
+      "id": "prewrite.response.codex-multifile",
+      "host": "codex",
+      "gate": "medium",
+      "files": {
+        "app.js": "\nfunction allocate() {\n    return Buffer.alloc(8);\n}\n"
+      },
+      "payload": {
+        "hook_event_name": "PreToolUse",
+        "cwd": "$ROOT",
+        "tool_name": "apply_patch",
+        "tool_input": {
+          "command": "*** Begin Patch\n*** Delete File: old.js\n*** Update File: app.js\n*** Move to: lib/app.ts\n@@ function allocate() {\n-    return Buffer.alloc(8);\n+    return new Buffer(8);\n }\n*** End of File\n*** Add File: clean.js\n+console.log('hello');\n*** End Patch\n"
+        }
+      },
+      "assessments": [
+        {
+          "path": "lib/app.ts",
+          "content": "\nfunction allocate() {\n    return new Buffer(8);\n}\n",
+          "findings": [
+            {
+              "id": "nodejs.symbol.buffer.constructor:lib/app.ts:3:16",
+              "ruleId": "nodejs.symbol.buffer.constructor",
+              "detector": "npm",
+              "title": "The Buffer() constructor is deprecated",
+              "summary": "Node.js deprecates calling Buffer() or new Buffer() in application code (DEP0005): documentation-only since v6.0.0, runtime warning since v10.0.0.",
+              "severity": "medium",
+              "confidence": "exact",
+              "location": {
+                "path": "lib/app.ts",
+                "line": 3,
+                "column": 16
+              },
+              "sources": [
+                {
+                  "title": "Node.js deprecations: DEP0005 Buffer() constructor",
+                  "url": "https://nodejs.org/api/deprecations.html"
+                },
+                {
+                  "title": "Node.js release index",
+                  "url": "https://nodejs.org/download/release/index.json"
+                }
+              ],
+              "replacement": "Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from()"
+            }
+          ]
+        },
+        {
+          "path": "clean.js",
+          "content": "console.log('hello');\n",
+          "findings": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "prewrite.response.cursor-write",
+    "input": {
+      "op": "prewrite.response",
+      "id": "prewrite.response.cursor-write",
+      "host": "cursor",
+      "gate": "medium",
+      "files": {},
+      "payload": {
+        "hook_event_name": "preToolUse",
+        "cwd": "$ROOT",
+        "tool_name": "Write",
+        "tool_input": {
+          "file_path": "app.js",
+          "content": "new Buffer(8);\n"
+        }
+      },
+      "assessments": [
+        {
+          "path": "app.js",
+          "content": "new Buffer(8);\n",
+          "findings": [
+            {
+              "id": "nodejs.symbol.buffer.constructor:app.js:1:5",
+              "ruleId": "nodejs.symbol.buffer.constructor",
+              "detector": "npm",
+              "title": "The Buffer() constructor is deprecated",
+              "summary": "Node.js deprecates calling Buffer() or new Buffer() in application code (DEP0005): documentation-only since v6.0.0, runtime warning since v10.0.0.",
+              "severity": "medium",
+              "confidence": "exact",
+              "location": {
+                "path": "app.js",
+                "line": 1,
+                "column": 5
+              },
+              "sources": [
+                {
+                  "title": "Node.js deprecations: DEP0005 Buffer() constructor",
+                  "url": "https://nodejs.org/api/deprecations.html"
+                },
+                {
+                  "title": "Node.js release index",
+                  "url": "https://nodejs.org/download/release/index.json"
+                }
+              ],
+              "replacement": "Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from()"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "prewrite.response.traversal-skipped",
+    "input": {
+      "op": "prewrite.response",
+      "id": "prewrite.response.traversal-skipped",
+      "host": "claude-code",
+      "gate": "medium",
+      "files": {},
+      "payload": {
+        "hook_event_name": "PreToolUse",
+        "cwd": "$ROOT",
+        "tool_name": "Write",
+        "tool_input": {
+          "file_path": "../outside.js",
+          "content": "new Buffer(8);\n"
+        }
+      },
+      "assessments": []
+    }
+  },
+  {
+    "id": "prewrite.response.clean-write",
+    "input": {
+      "op": "prewrite.response",
+      "id": "prewrite.response.clean-write",
+      "host": "claude-code",
+      "gate": "medium",
+      "files": {},
+      "payload": {
+        "hook_event_name": "PreToolUse",
+        "cwd": "$ROOT",
+        "tool_name": "Write",
+        "tool_input": {
+          "file_path": "app.js",
+          "content": "const x = 1;\n"
+        }
+      },
+      "assessments": [
+        {
+          "path": "app.js",
+          "content": "const x = 1;\n",
+          "findings": []
+        }
+      ]
+    }
   }
 ]

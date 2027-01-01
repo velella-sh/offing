@@ -1,8 +1,9 @@
 //! Port of `src/agent-hooks/pre-write.ts`.
 //!
-//! `agent-guard.assessGuardSnippet` and `check-snippet.snippetInputProblem` are not ported yet. The pure
-//! path/preview logic lives here, and the guard boundary is an injected [`SnippetEvaluator`]. The local
-//! severity helper mirrors `agent-guard.meetsGuardThreshold` until that module is available.
+//! Deferred seams: `agent-guard.ts` (owner: servers, wave 4) and `check-snippet.ts` (owner: artifacts,
+//! wave 3). The pure path/preview logic lives here, and the guard boundary is an injected
+//! [`SnippetEvaluator`]. Production wiring joins those owners after their gates pass; the local severity
+//! and input-validation helpers mirror the baseline until then.
 
 use crate::port::agent_hooks::codex::codex_feedback_text;
 use crate::port::agent_hooks::index::fail_open;

@@ -357,7 +357,8 @@ fn normalize_python_name(value: &str) -> String {
 }
 
 /// Package-local adapter for `parseRequirement` in `src/detectors/python/shared.ts`.
-/// The shared detector parser is a deferred stub; this keeps guard parsing self-contained.
+/// The shared detector parser is a deferred stub owned by package-detectors; production wiring joins
+/// these two packages after their gates pass, and this adapter keeps guard parsing self-contained.
 fn parse_requirement(value: &str) -> Option<(String, String)> {
     let clean = js_trim(value);
     if clean.is_empty() || clean.starts_with('#') || clean.starts_with('-') {
@@ -387,7 +388,10 @@ fn parse_requirement(value: &str) -> Option<(String, String)> {
     Some((normalize_python_name(raw_name), constraint))
 }
 
-pub fn parse_python_package(spec: &str) -> Option<GuardPackage> {
+pub fn parse_python_package_with(
+    spec: &str,
+    parse_requirement: &dyn Fn(&str) -> Option<(String, String)>,
+) -> Option<GuardPackage> {
     let (name, constraint) = parse_requirement(spec)?;
     if !constraint.is_empty() && !python_constraint_regex().is_match(&constraint) {
         return None;
@@ -401,6 +405,10 @@ pub fn parse_python_package(spec: &str) -> Option<GuardPackage> {
         version,
         spec: spec.to_owned(),
     })
+}
+
+pub fn parse_python_package(spec: &str) -> Option<GuardPackage> {
+    parse_python_package_with(spec, &parse_requirement)
 }
 
 fn requirement_operand(argument: &str) -> Option<String> {
@@ -515,6 +523,7 @@ fn requirement_lines(path: &str) -> PortResult<Vec<String>> {
 fn read_requirements_inner(
     path: &str,
     seen: &mut HashSet<String>,
+    parse_requirement: &dyn Fn(&str) -> Option<(String, String)>,
 ) -> PortResult<Vec<GuardPackage>> {
     if !seen.insert(path.to_owned()) {
         return Ok(Vec::new());
@@ -523,19 +532,22 @@ fn read_requirements_inner(
     for line in requirement_lines(path)? {
         if let Some(include) = requirement_operand(&line) {
             let target = requirement_file(&include, &dirname(path))?;
-            packages.extend(read_requirements_inner(&target, seen)?);
+            packages.extend(read_requirements_inner(&target, seen, parse_requirement)?);
             continue;
         }
         let without_hash = hash_regex().replace(&line, "");
-        if let Some(entry) = parse_python_package(js_trim(&without_hash)) {
+        if let Some(entry) = parse_python_package_with(js_trim(&without_hash), parse_requirement) {
             packages.push(entry);
         }
     }
     Ok(packages)
 }
 
-fn read_requirements(path: &str) -> PortResult<Vec<GuardPackage>> {
-    read_requirements_inner(path, &mut HashSet::new())
+fn read_requirements_with(
+    path: &str,
+    parse_requirement: &dyn Fn(&str) -> Option<(String, String)>,
+) -> PortResult<Vec<GuardPackage>> {
+    read_requirements_inner(path, &mut HashSet::new(), parse_requirement)
 }
 
 fn flag_args(
@@ -544,6 +556,7 @@ fn flag_args(
     python: bool,
     takes_value: bool,
     base: &str,
+    parse_requirement: &dyn Fn(&str) -> Option<(String, String)>,
 ) -> PortResult<Vec<GuardArgument>> {
     if python && let Some(operand) = requirement_operand(flag) {
         let target_operand = if operand.is_empty() {
@@ -555,7 +568,7 @@ fn flag_args(
         let entry = GuardArgument {
             value: flag.to_owned(),
             package: None,
-            requirements: Some(read_requirements(&path)?),
+            requirements: Some(read_requirements_with(&path, parse_requirement)?),
         };
         if operand.is_empty() && following.is_some() {
             return Ok(vec![entry, GuardArgument::plain(following.unwrap_or(""))]);
@@ -625,6 +638,16 @@ pub fn parse_install_with_env(
     args: &[String],
     uv_working_dir: Option<&str>,
 ) -> PortResult<GuardRequest> {
+    parse_install_with_requirement_parser(command, args, uv_working_dir, &parse_requirement)
+}
+
+/// Installation parser with the deferred `src/detectors/python/shared.ts` seam supplied by the caller.
+pub fn parse_install_with_requirement_parser(
+    command: &str,
+    args: &[String],
+    uv_working_dir: Option<&str>,
+    parse_requirement: &dyn Fn(&str) -> Option<(String, String)>,
+) -> PortResult<GuardRequest> {
     let expected = match command {
         "npm" => "install",
         "pnpm" => "add",
@@ -661,6 +684,7 @@ pub fn parse_install_with_env(
                 python && verb.is_some(),
                 manager_flag_takes_value(command, value),
                 &base,
+                parse_requirement,
             )?;
             index += consumed.len();
             arguments.extend(consumed);
@@ -673,7 +697,7 @@ pub fn parse_install_with_env(
             index += 1;
         } else {
             let entry = if python {
-                parse_python_package(value)
+                parse_python_package_with(value, parse_requirement)
             } else {
                 parse_npm_package(value)
             };
@@ -821,8 +845,12 @@ fn parse_prerelease(raw: &str) -> Option<Vec<Identifier>> {
             if part.len() > 1 && part.starts_with('0') {
                 return None;
             }
-            let number = part.parse::<u64>().ok()?;
-            identifiers.push(Identifier::Number(number));
+            let number = part.parse::<u64>().ok();
+            if let Some(number) = number.filter(|number| *number < MAX_SAFE_INTEGER) {
+                identifiers.push(Identifier::Number(number));
+            } else {
+                identifiers.push(Identifier::Text(part.to_owned()));
+            }
         } else {
             identifiers.push(Identifier::Text(part.to_owned()));
         }
@@ -830,11 +858,10 @@ fn parse_prerelease(raw: &str) -> Option<Vec<Identifier>> {
     Some(identifiers)
 }
 
+const MAX_SAFE_INTEGER: u64 = 9_007_199_254_740_991;
+
 fn parse_partial(raw: &str) -> Option<PartialVersion> {
-    let trimmed = raw
-        .strip_prefix('v')
-        .or_else(|| raw.strip_prefix('V'))
-        .unwrap_or(raw);
+    let trimmed = raw.strip_prefix('v').unwrap_or(raw);
     if trimmed.is_empty() {
         return None;
     }
@@ -855,7 +882,11 @@ fn parse_partial(raw: &str) -> Option<PartialVersion> {
             if component.len() > 1 && component.starts_with('0') {
                 return None;
             }
-            parsed.push(Part::Number(component.parse::<u64>().ok()?));
+            let number = component.parse::<u64>().ok()?;
+            if number > MAX_SAFE_INTEGER {
+                return None;
+            }
+            parsed.push(Part::Number(number));
         } else {
             return None;
         }
@@ -865,9 +896,6 @@ fn parse_partial(raw: &str) -> Option<PartialVersion> {
     let minor = pick(1);
     let patch = pick(2);
     if is_wild(major) && minor.is_some_and(|part| !matches!(part, Part::Wild)) {
-        return None;
-    }
-    if is_wild(minor) && patch.is_some_and(|part| !matches!(part, Part::Wild)) {
         return None;
     }
     if prerelease.is_some() && parsed.len() != 3 {
@@ -926,7 +954,22 @@ fn prerelease_zero() -> Vec<Identifier> {
 }
 
 fn plus_one(value: u64) -> u64 {
-    value.saturating_add(1)
+    value + 1
+}
+
+fn valid_comparator_version(version: &SemVer) -> bool {
+    version.major <= MAX_SAFE_INTEGER
+        && version.minor <= MAX_SAFE_INTEGER
+        && version.patch <= MAX_SAFE_INTEGER
+}
+
+fn valid_comparators(comparators: &[Comparator]) -> bool {
+    comparators.iter().all(|comparator| {
+        comparator
+            .version
+            .as_ref()
+            .is_none_or(valid_comparator_version)
+    })
 }
 
 fn expand_full(operator: Operator, partial: &PartialVersion) -> Option<Comparator> {
@@ -1039,6 +1082,10 @@ fn expand_comparator(operator_text: &str, partial: &PartialVersion) -> Option<Ve
         "^" => return expand_caret(partial),
         "~" | "~>" => return expand_tilde(partial),
         _ => {}
+    }
+    // Node's XRANGE keeps `1.x.3` unparsed, while caret, tilde and hyphen ranges expand it.
+    if is_wild(partial.minor) && matches!(partial.patch, Some(Part::Number(_))) {
+        return None;
     }
     let operator = match operator_text {
         "" | "=" => None,
@@ -1241,7 +1288,7 @@ fn parse_range_part(range: &str) -> Option<Vec<Comparator>> {
         let left = parse_partial(&captures[1]);
         let right = parse_partial(&captures[2]);
         if let (Some(left), Some(right)) = (left, right) {
-            return hyphen_comparators(&left, &right);
+            return hyphen_comparators(&left, &right).filter(|result| valid_comparators(result));
         }
     }
     let normalized = collapse_whitespace(trimmed);
@@ -1267,7 +1314,8 @@ fn parse_range_part(range: &str) -> Option<Vec<Comparator>> {
         return Some(vec![Comparator::any()]);
     }
     if let Some(null_set) = comparators.iter().find(|c| is_null_comparator(c)) {
-        return Some(vec![(*null_set).clone()]);
+        return valid_comparators(std::slice::from_ref(null_set))
+            .then(|| vec![(*null_set).clone()]);
     }
     if comparators
         .iter()
@@ -1275,7 +1323,7 @@ fn parse_range_part(range: &str) -> Option<Vec<Comparator>> {
     {
         comparators.retain(|comparator| comparator.version.is_some());
     }
-    Some(comparators)
+    valid_comparators(&comparators).then_some(comparators)
 }
 
 fn parse_semver_range(range: &str) -> Option<Vec<Vec<Comparator>>> {

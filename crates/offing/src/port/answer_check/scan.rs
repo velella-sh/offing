@@ -60,7 +60,7 @@ impl AnswerScanners {
             None::<PortResult<crate::port::check_dependency::DependencyChecker>>,
         );
         Self {
-            // Deferred seam: the check-snippet module is owned by another port task.
+            // Deferred seam: check-snippet.ts is owned by artifacts (wave 3).
             snippet: Box::new(|_input| {
                 Err(PortError::plain(
                     "checkSnippet is not wired into the Rust port yet",
