@@ -425,12 +425,13 @@ impl CampaignForge {
                 RequestOptions::default(),
             ),
         ];
-        let mut answers = self.http.request_all(&requests).into_iter();
+        let answers = self.http.request_all(&requests)?;
+        let mut answers = answers.into_iter();
         let mut next = || -> CoreResult<Value> {
-            let answer = answers
+            Ok(answers
                 .next()
-                .ok_or_else(|| JsError::error("missing forge response"))??;
-            Ok(answer.unwrap_or(Value::Null))
+                .ok_or_else(|| JsError::error("missing forge response"))?
+                .unwrap_or(Value::Null))
         };
         let checks = next()?;
         let statuses = next()?;
@@ -944,6 +945,81 @@ mod tests {
                 "/commits/abc/check-runs?filter=latest&per_page=100",
                 "/commits/abc/status",
                 "/pulls/9/reviews?per_page=100",
+                "/commits/abc/check-runs?filter=latest&per_page=100"
+            ]
+        );
+    }
+
+    #[test]
+    fn github_signals_retries_run_concurrently() {
+        let identity = json!({
+            "id": 42,
+            "full_name": "example/service",
+            "default_branch": "main",
+            "archived": false
+        });
+        let user = json!({"id": 86});
+        let statuses = json!({"total_count": 0, "state": "pending"});
+        let reviews = json!([]);
+        let checks = json!({"total_count": 0, "check_runs": []});
+        let wait: Arc<WaitFn> = Arc::new(|ms| {
+            std::thread::sleep(std::time::Duration::from_millis(ms.max(0.0) as u64));
+        });
+        let responses = vec![
+            Ok(json_response(identity)),
+            Ok(json_response(user)),
+            Ok(HttpResponse::new(429)
+                .header("retry-after", "0.2")
+                .body("{}".to_owned())),
+            Ok(HttpResponse::new(429)
+                .header("retry-after", "0")
+                .body("{}".to_owned())),
+            Ok(json_response(reviews)),
+            Ok(json_response(statuses)),
+            Ok(json_response(checks)),
+        ];
+        let calls: Arc<Mutex<Vec<String>>> = Arc::new(Mutex::new(Vec::new()));
+        let queue = Arc::new(Mutex::new(std::collections::VecDeque::from(responses)));
+        let recorded = Arc::clone(&calls);
+        let request: Arc<crate::port::campaign::host_http::CampaignTransport> =
+            Arc::new(move |url, _| {
+                recorded.lock().unwrap().push(url.to_owned());
+                let mut queue = queue.lock().unwrap();
+                queue
+                    .pop_front()
+                    .unwrap_or_else(|| Ok(HttpResponse::new(500)))
+            });
+        let forge = open_forge(
+            &target(false),
+            HostHttpOptions {
+                request: Some(request),
+                wait: Some(wait),
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        assert_eq!(
+            forge.signals(9.0, "abc", &json!({})).unwrap(),
+            json!({"checks": "unknown", "review": "pending"})
+        );
+        let paths: Vec<String> = calls
+            .lock()
+            .unwrap()
+            .iter()
+            .skip(2)
+            .map(|url| {
+                url.strip_prefix("https://api.github.com/repos/example/service")
+                    .unwrap()
+                    .to_owned()
+            })
+            .collect();
+        assert_eq!(
+            paths,
+            vec![
+                "/commits/abc/check-runs?filter=latest&per_page=100",
+                "/commits/abc/status",
+                "/pulls/9/reviews?per_page=100",
+                "/commits/abc/status",
                 "/commits/abc/check-runs?filter=latest&per_page=100"
             ]
         );

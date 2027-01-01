@@ -175,7 +175,6 @@ struct WatchState {
     last_digest: Option<String>,
     summaries: Option<IndexMap<String, WatchProjectSummary>>,
     order: Vec<String>,
-    extra: Map<String, Value>,
 }
 
 impl WatchState {
@@ -186,7 +185,6 @@ impl WatchState {
             last_digest: None,
             summaries: None,
             order: vec!["projects".into(), "seen".into()],
-            extra: Map::new(),
         }
     }
 }
@@ -341,18 +339,12 @@ fn read_state(env: &Value) -> CoreResult<WatchState> {
         .get("lastDigest")
         .and_then(Value::as_str)
         .map(str::to_owned);
-    let mut order = Vec::new();
-    let mut extra = Map::new();
-    if let Some(object) = parsed.as_object() {
-        for (key, value) in object {
-            order.push(key.clone());
-            if !matches!(
-                key.as_str(),
-                "projects" | "seen" | "lastDigest" | "summaries"
-            ) {
-                extra.insert(key.clone(), value.clone());
-            }
-        }
+    let mut order = vec!["projects".to_owned(), "seen".to_owned()];
+    if last_digest.is_some() {
+        order.push("lastDigest".to_owned());
+    }
+    if summaries.is_some() {
+        order.push("summaries".to_owned());
     }
     Ok(WatchState {
         projects,
@@ -360,7 +352,6 @@ fn read_state(env: &Value) -> CoreResult<WatchState> {
         last_digest,
         summaries,
         order,
-        extra,
     })
 }
 
@@ -391,11 +382,7 @@ fn state_value(state: &WatchState, writes: &[&str]) -> Value {
                 object.insert(key.to_owned(), value);
             }
         }
-        _ => {
-            if let Some(value) = state.extra.get(key) {
-                object.insert(key.to_owned(), value.clone());
-            }
-        }
+        _ => {}
     };
     for key in &state.order {
         put(&mut object, key);
@@ -624,7 +611,6 @@ pub fn run_watch_with(
         last_digest: Some(now.to_rfc3339_opts(SecondsFormat::Millis, true)),
         summaries: Some(summaries),
         order: state.order.clone(),
-        extra: state.extra.clone(),
     };
     write_state(env, &next_state, &["seen", "lastDigest", "summaries"])?;
     Ok(WatchDigest {
@@ -1025,6 +1011,35 @@ mod tests {
         let parsed: Value = serde_json::from_str(&fs::read_to_string(&file).unwrap()).unwrap();
         let keys: Vec<String> = parsed.as_object().unwrap().keys().cloned().collect();
         assert_eq!(keys, vec!["projects", "seen", "summaries", "lastDigest"]);
+        run_watch_with(&scanner, &[], &options).unwrap();
+        let parsed: Value = serde_json::from_str(&fs::read_to_string(&file).unwrap()).unwrap();
+        let keys: Vec<String> = parsed.as_object().unwrap().keys().cloned().collect();
+        assert_eq!(keys, vec!["projects", "seen", "lastDigest", "summaries"]);
+        let _ = fs::remove_dir_all(&home);
+    }
+
+    #[test]
+    fn normalizes_existing_state_fields_and_drops_unknown_entries() {
+        let (home, env) = temp_env();
+        let file = watch_state_file(Some(&env));
+        fs::create_dir_all(Path::new(&file).parent().unwrap()).unwrap();
+        fs::write(&file, "{\"summaries\":{}}").unwrap();
+        let options = WatchOptions::default().with_env(env.clone());
+        write_watch_summaries(&IndexMap::new(), &options).unwrap();
+        let parsed: Value = serde_json::from_str(&fs::read_to_string(&file).unwrap()).unwrap();
+        let keys: Vec<String> = parsed.as_object().unwrap().keys().cloned().collect();
+        assert_eq!(keys, vec!["projects", "seen", "summaries"]);
+        fs::write(
+            &file,
+            "{\"seen\":[\"x\"],\"projects\":[],\"extra\":1,\"summaries\":{}}",
+        )
+        .unwrap();
+        let project = home.clone();
+        assert!(add_watched(&project, &options).unwrap());
+        let parsed: Value = serde_json::from_str(&fs::read_to_string(&file).unwrap()).unwrap();
+        let keys: Vec<String> = parsed.as_object().unwrap().keys().cloned().collect();
+        assert_eq!(keys, vec!["projects", "seen", "summaries"]);
+        assert_eq!(parsed.get("extra"), None);
         let _ = fs::remove_dir_all(&home);
     }
 }

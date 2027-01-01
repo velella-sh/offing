@@ -1,6 +1,6 @@
 //! Port of `src/campaign/host-http.ts`.
 
-use std::sync::Arc;
+use std::sync::{Arc, mpsc};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use serde_json::Value;
@@ -151,6 +151,7 @@ struct PreparedRequest {
     unavailable: bool,
 }
 
+#[derive(Clone)]
 pub struct CampaignHttp {
     base: url::Url,
     authorization: Vec<(String, String)>,
@@ -266,27 +267,46 @@ impl CampaignHttp {
     pub fn request_all(
         &self,
         endpoints: &[(String, RequestOptions)],
-    ) -> Vec<CoreResult<Option<Value>>> {
-        let prepared: Vec<CoreResult<PreparedRequest>> = endpoints
-            .iter()
-            .map(|(endpoint, options)| self.prepare(endpoint, options.clone()))
-            .collect();
-        let first: Vec<Option<Result<HttpResponse, String>>> = prepared
-            .iter()
-            .map(|item| match item {
-                Ok(prepared) => Some((self.transport)(&prepared.url, &prepared.request)),
-                Err(_) => None,
-            })
-            .collect();
-        prepared
-            .into_iter()
-            .zip(first)
-            .map(|(item, first)| match (item, first) {
-                (Err(error), _) => Err(error),
-                (Ok(prepared), Some(first)) => self.finish(&prepared, first),
-                (Ok(_), None) => Err(JsError::error("missing prepared request")),
-            })
-            .collect()
+    ) -> CoreResult<Vec<Option<Value>>> {
+        let mut prepared = Vec::with_capacity(endpoints.len());
+        let mut first_errors = Vec::new();
+        for (index, (endpoint, options)) in endpoints.iter().enumerate() {
+            match self.prepare(endpoint, options.clone()) {
+                Ok(prepared_request) => {
+                    let first = (self.transport)(&prepared_request.url, &prepared_request.request);
+                    prepared.push((index, prepared_request, first));
+                }
+                Err(error) => {
+                    if first_errors.is_empty() {
+                        first_errors.push(error);
+                    }
+                }
+            }
+        }
+        if !first_errors.is_empty() {
+            return Err(first_errors.remove(0));
+        }
+        let (sender, receiver) = mpsc::channel();
+        let total = prepared.len();
+        for (index, prepared_request, first) in prepared {
+            let sender = sender.clone();
+            let http = self.clone();
+            std::thread::spawn(move || {
+                let result = http.finish(&prepared_request, first);
+                let _ = sender.send((index, result));
+            });
+        }
+        let mut values: Vec<Option<Value>> = vec![None; total];
+        let mut received = 0usize;
+        while received < total {
+            let (index, result) = receiver
+                .recv()
+                .map_err(|_| JsError::error("campaign request worker stopped"))?;
+            let value = result?;
+            values[index] = value;
+            received += 1;
+        }
+        Ok(values)
     }
     pub fn get(&self, endpoint: &str) -> CoreResult<Option<Value>> {
         self.request(endpoint, RequestOptions::default())

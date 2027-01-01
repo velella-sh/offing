@@ -95,6 +95,10 @@ impl ReplaySignal {
     }
 }
 
+/// Synchronous scan seam. A budget timer aborts the [`ReplaySignal`] while the scan runs; an
+/// implementation must poll [`ReplaySignal::is_aborted`] (or use cancellable I/O) so a timed-out
+/// scan returns promptly. A scan that blocks without observing the signal cannot be preempted in
+/// safe Rust; its late result is still discarded without a duration or cache update.
 pub trait ReplayScan<Scan> {
     fn scan(
         &self,
@@ -1043,6 +1047,36 @@ mod tests {
         assert_eq!(run.stop_reason, ReplayStopReason::Complete);
         assert_eq!(run.timing.scanned, 1);
         assert_eq!(run.timing.cache_hits, 1);
+    }
+
+    #[test]
+    fn blocking_scan_is_discarded_when_it_returns_past_the_budget() {
+        let provenance = provenance();
+        let policies = vec![json!({"id": "observe", "mode": "observe"})];
+        let cache = MemoryCache::new();
+        let scan = |_revisions: &ReplayRevisions,
+                    _provenance: &Value,
+                    _signal: &ReplaySignal|
+         -> CoreResult<Scanned<Value>> {
+            std::thread::sleep(Duration::from_millis(40));
+            Ok(Scanned::Scanned(json!({"late": true})))
+        };
+        let evaluate = |_scan: &Value,
+                        _policy: &Value,
+                        _provenance: &Value,
+                        _revisions: &ReplayRevisions|
+         -> CoreResult<Value> { Ok(json!(true)) };
+        let samples = vec![ready("s1", &"a".repeat(40), &"b".repeat(40))];
+        let options =
+            ReplayRunOptions::new(&provenance, &policies, 5.0, 1.0, &cache, &scan, &evaluate)
+                .with_runner(json!({"platform": "linux", "arch": "x64", "node": "v24"}));
+        let started = std::time::Instant::now();
+        let run = run_replay(&samples, &options).unwrap();
+        assert!(started.elapsed() >= Duration::from_millis(30));
+        assert_eq!(run.stop_reason, ReplayStopReason::TimeBudget);
+        assert_eq!(run.outcomes[0].state(), "pending");
+        assert_eq!(run.timing.scanned, 0);
+        assert!(cache.get("missing").is_none());
     }
 
     #[test]
