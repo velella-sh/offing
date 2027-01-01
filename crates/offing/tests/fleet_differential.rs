@@ -1042,10 +1042,23 @@ fn run(input: &Value) -> Result<Outcome, String> {
             let driver = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
                 .join("../../docs/spec/agent-driver/example/driver.mjs");
             let command = format!("node \"{}\"", driver.to_string_lossy());
-            let agent = CommandAgent::create(&json!({
-                "command": command,
-                "requireResult": input.get("requireResult").and_then(Value::as_bool) == Some(true),
-            }));
+            let captured = Arc::new(Mutex::new(Value::Null));
+            let captured_runner = captured.clone();
+            let runner: Arc<offing::port::agent_drivers::command::ProcessRunner> =
+                Arc::new(move |command, options| {
+                    let result = offing::port::agent_drivers::process::run_shell(command, options);
+                    if let Ok(output) = &result {
+                        *captured_runner.lock().unwrap() = output.clone();
+                    }
+                    result
+                });
+            let agent = CommandAgent::create_with(
+                &json!({
+                    "command": command,
+                    "requireResult": input.get("requireResult").and_then(Value::as_bool) == Some(true),
+                }),
+                Some(runner),
+            );
             let run_input = json!({
                 "worktreePath": cwd.to_string_lossy(),
                 "allowedPaths": input.get("allowedPaths").cloned().unwrap_or_else(|| json!([])),
@@ -1065,7 +1078,13 @@ fn run(input: &Value) -> Result<Outcome, String> {
                 .collect::<Result<Vec<_>, _>>()?;
             entries.sort();
             let _ = std::fs::remove_dir_all(&root);
-            let output = outcome.map_err(|error| error.message)?;
+            let output = match outcome {
+                Ok(output) => output,
+                Err(error) => {
+                    let driver_output = captured.lock().unwrap().clone();
+                    return Err(format!("{}; driver output: {driver_output}", error.message));
+                }
+            };
             value_outcome(json!({"output": output, "file": file, "entries": entries}))
         }
         "forecastRepository" => {
