@@ -9497,5 +9497,31 @@
       "op": "shell.workflow",
       "text": "jobs:\n  test:\n    steps:\n      - shell: !foo bash\n        run: echo hi\n"
     }
+  },
+  {
+    "id": "0855-more.shell.workflow.sequence-mapping-tag",
+    "input": {
+      "op": "shell.workflow",
+      "text": "jobs:\n  test:\n    steps:\n      - name: x\n        shell: !!str bash\n        run: echo hi\n"
+    }
+  },
+  {
+    "id": "0856-more.kube.manifest.list-item-tag",
+    "input": {
+      "op": "kube.manifest",
+      "text": "apiVersion: v1\nkind: List\nitems:\n  - name: x\n    apiVersion: !!str batch/v1beta1\n    kind: CronJob\n"
+    }
+  },
+  {
+    "id": "0857-more.det.kubernetes.cron-tag-list",
+    "input": {
+      "op": "detector",
+      "detector": "kubernetes",
+      "method": "scan",
+      "files": {
+        "cron.yaml": "apiVersion: v1\nkind: List\nitems:\n  - name: x\n    apiVersion: !!str batch/v1beta1\n    kind: CronJob\n"
+      },
+      "rulesRef": "kubernetes"
+    }
   }
 ]

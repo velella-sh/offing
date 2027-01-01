@@ -143,9 +143,12 @@ pub(super) fn preprocess_tags(text: &str) -> Result<(String, Vec<TagSite>), ()> 
             plain_parent = None;
         }
 
+        let line_out_start = out.len();
         let mut index = 0usize;
         let mut in_quote = quote.take();
         let mut in_plain = false;
+        let mut node_col: Option<usize> = None;
+        let mut plain_parent_col = leading_spaces(original);
         // `in_plain` only becomes meaningful after the first scalar character;
         // otherwise the line starts at a node boundary.
         let mut at_node_start = in_quote.is_none();
@@ -201,6 +204,9 @@ pub(super) fn preprocess_tags(text: &str) -> Result<(String, Vec<TagSite>), ()> 
                     continue;
                 }
                 if character == ':' && is_mapping_colon(original, index) {
+                    if let Some(column) = node_col.take() {
+                        plain_parent_col = column;
+                    }
                     out.push(':');
                     index += 1;
                     while index < original.len()
@@ -312,6 +318,7 @@ pub(super) fn preprocess_tags(text: &str) -> Result<(String, Vec<TagSite>), ()> 
                     continue;
                 }
                 if character == '\'' || character == '"' {
+                    node_col = Some(out.len() - line_out_start);
                     out.push(character);
                     index += character.len_utf8();
                     in_quote = Some(character);
@@ -344,6 +351,7 @@ pub(super) fn preprocess_tags(text: &str) -> Result<(String, Vec<TagSite>), ()> 
                     break;
                 }
                 if character == '[' || character == '{' {
+                    node_col = Some(out.len() - line_out_start);
                     out.push(character);
                     index += character.len_utf8();
                     flow_depth += 1;
@@ -352,6 +360,7 @@ pub(super) fn preprocess_tags(text: &str) -> Result<(String, Vec<TagSite>), ()> 
                     plain_ends_line = false;
                     continue;
                 }
+                node_col = Some(out.len() - line_out_start);
                 out.push(character);
                 index += character.len_utf8();
                 in_plain = true;
@@ -388,6 +397,9 @@ pub(super) fn preprocess_tags(text: &str) -> Result<(String, Vec<TagSite>), ()> 
                 continue;
             }
             if character == ':' && is_mapping_colon(original, index) {
+                if let Some(column) = node_col.take() {
+                    plain_parent_col = column;
+                }
                 out.push(':');
                 index += 1;
                 while index < original.len() && matches!(original.as_bytes()[index], b' ' | b'\t') {
@@ -405,6 +417,7 @@ pub(super) fn preprocess_tags(text: &str) -> Result<(String, Vec<TagSite>), ()> 
                 index += character.len_utf8();
                 continue;
             }
+            node_col = Some(out.len() - line_out_start);
             out.push(character);
             index += character.len_utf8();
             in_plain = true;
@@ -419,7 +432,7 @@ pub(super) fn preprocess_tags(text: &str) -> Result<(String, Vec<TagSite>), ()> 
         if opens_block {
             block_parent = Some(leading_spaces(original));
         } else if in_plain && plain_ends_line && !comment_seen {
-            plain_parent = Some(leading_spaces(original));
+            plain_parent = Some(plain_parent_col);
         } else {
             plain_parent = None;
         }

@@ -23536,6 +23536,133 @@
           }
         ]
       }
+    },
+    {
+      "id": "0855-more.shell.workflow.sequence-mapping-tag",
+      "input": {
+        "op": "shell.workflow",
+        "text": "jobs:\n  test:\n    steps:\n      - name: x\n        shell: !!str bash\n        run: echo hi\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "shell",
+            "value": "bash",
+            "line": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "0856-more.kube.manifest.list-item-tag",
+      "input": {
+        "op": "kube.manifest",
+        "text": "apiVersion: v1\nkind: List\nitems:\n  - name: x\n    apiVersion: !!str batch/v1beta1\n    kind: CronJob\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "api",
+            "value": "v1",
+            "group": "",
+            "version": "v1",
+            "resource": "List",
+            "line": 1,
+            "kindLine": 2
+          },
+          {
+            "kind": "api",
+            "value": "batch/v1beta1",
+            "group": "batch",
+            "version": "v1beta1",
+            "resource": "CronJob",
+            "line": 5,
+            "kindLine": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "0857-more.det.kubernetes.cron-tag-list",
+      "input": {
+        "op": "detector",
+        "detector": "kubernetes",
+        "method": "scan",
+        "files": {
+          "cron.yaml": "apiVersion: v1\nkind: List\nitems:\n  - name: x\n    apiVersion: !!str batch/v1beta1\n    kind: CronJob\n"
+        },
+        "rulesRef": "kubernetes"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "id": "kubernetes.batch.cronjob.v1beta1.removed:cron.yaml:5",
+            "ruleId": "kubernetes.batch.cronjob.v1beta1.removed",
+            "title": "CronJob batch/v1beta1 is no longer served",
+            "summary": "cron.yaml declares batch/v1beta1 CronJob. The Kubernetes Deprecated API Migration Guide states that the batch/v1beta1 API version of CronJob is no longer served as of v1.25, which was released on 2022-08-23.",
+            "severity": "high",
+            "location": {
+              "path": "cron.yaml",
+              "line": 5
+            },
+            "replacement": "batch/v1 CronJob, available since v1.21",
+            "deadline": "2022-08-23",
+            "migration": {
+              "constraints": [
+                "Keep the schedule, job template, and concurrency and history settings unchanged.",
+                "The migration guide lists no notable changes between batch/v1beta1 and batch/v1 for CronJob."
+              ],
+              "steps": [
+                {
+                  "id": "update-api-version",
+                  "title": "Change the CronJob apiVersion",
+                  "instructions": "Change the reported `apiVersion` to `batch/v1` and adjust the fields below that differ between the two versions.",
+                  "targets": "declaration"
+                },
+                {
+                  "id": "align-other-manifests",
+                  "title": "Align other CronJob declarations",
+                  "instructions": "Update every other manifest, Helm template, and kustomize patch or target that names the old API version of CronJob, so the repository agrees.",
+                  "targets": "all"
+                }
+              ],
+              "verification": [
+                {
+                  "command": "kubeconform -strict -summary <manifest-paths>",
+                  "purpose": "Validate the migrated manifests against the schemas of the target Kubernetes version."
+                },
+                {
+                  "command": "kubectl apply --dry-run=server -f <manifest-path>",
+                  "purpose": "Ask a cluster on the target version to accept the migrated manifest without applying it."
+                },
+                {
+                  "command": "helm template <chart-path> | kubeconform -strict -",
+                  "purpose": "For a Helm chart, render it and validate the output."
+                }
+              ]
+            },
+            "sources": [
+              {
+                "title": "Kubernetes Deprecated API Migration Guide",
+                "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
+                "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/a797bfdb122ccd7a941183f28f0663c77d21754e8e03c82257877f387379d441.snapshot",
+                "archivedAt": "2026-12-09",
+                "accessedAt": "2026-12-09"
+              },
+              {
+                "title": "Kubernetes v1.25: Combiner (release announcement, 2022-08-23)",
+                "url": "https://kubernetes.io/blog/2022/08/23/kubernetes-v1-25-release/",
+                "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7300d7c52836547040f540010b4a4d1b0cffabf0/importer-evidence/reverify/2026-12-09/972c883bcbe6094cec975969426861699c2e76f24dfbc133396be2ccfe09488a.snapshot",
+                "archivedAt": "2026-12-09",
+                "accessedAt": "2026-12-09"
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

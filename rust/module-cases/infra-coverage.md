@@ -20,7 +20,7 @@ PATH="/opt/homebrew/Cellar/node@24/24.24.0_1/bin:$PATH" node rust/record-module.
   rust/module-cases/infra.json
 ```
 
-The recording contains 854 cases. `rust/module-cases/infra.mjs` calls the
+The recording contains 857 cases. `rust/module-cases/infra.mjs` calls the
 oracle through `importOriginal`; `rust/module-cases/infra-rules.json` holds the
 canonicalized selected registries used by the fixture detector cases.
 
@@ -42,7 +42,7 @@ cargo test --locked --test infra_regressions
 | Positive and ignored scans | `0832`, `0834`, `0836`, `0838`, `0840` | Each detector scans a fixture with a positive declaration, a no-finding file, ignored files in skipped directories or extensions, and nested boundary files. Findings, locations and order come from the oracle. |
 | Empty scans | `0833`, `0835`, `0837`, `0839`, `0841` | The same fixtures contain no matching declarations, only ignored positive-looking files, and return an empty finding list with no unclassified references. |
 | YAML tags | `0811`–`0818`, `0822`–`0824` | `!!str` and custom tags on Kubernetes `apiVersion`/`kind`, Shell `shell`, Serverless `provider.runtime` and SAM `Runtime`, including line numbers, rejection of custom Serverless tags, and the tagged manifest detector findings. |
-| YAML tag scanner edges | `0842`–`0854` | Multiline quoted line continuation, apostrophes/colons inside plain scalars, block scalar headers with anchors/tags/quoted keys, tags on mapping keys with sibling keys, custom Shell tags, and failed `!!int` conversions rejected by Serverless. |
+| YAML tag scanner edges | `0842`–`0857` | Multiline quoted line continuation, apostrophes/colons inside plain scalars, block scalar headers with anchors/tags/quoted keys, tags on mapping keys with sibling keys, sequence-item mapping tags, Kubernetes List item tags, custom Shell tags, and failed `!!int` conversions rejected by Serverless. |
 | UTF-16 HCL and Terraform lines | `0819`–`0821`, `0825` | `parseTf` long comment line, `prepareHcl` comment and string masking (`# é😀` masks to five spaces), and the detector finding at line 2. |
 
 Kubernetes exports `candidateFiles` in the baseline, so its candidate walk is

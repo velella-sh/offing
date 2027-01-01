@@ -575,6 +575,37 @@ fn yaml_tag_scanner_preserves_quotes_block_scalars_and_key_tags() {
         json!([{"kind": "shell", "value": "bash", "line": 5}])
     );
     assert_eq!(
+        serde_json::to_value(parse_workflow(
+            "jobs:\n  test:\n    steps:\n      - name: x\n        shell: !!str bash\n        run: echo hi\n"
+        ))
+        .unwrap(),
+        json!([{"kind": "shell", "value": "bash", "line": 5}])
+    );
+    let list = "apiVersion: v1\nkind: List\nitems:\n  - name: x\n    apiVersion: !!str batch/v1beta1\n    kind: CronJob\n";
+    assert_eq!(
+        serde_json::to_value(parse_manifest(list)).unwrap(),
+        json!([
+            {
+                "kind": "api",
+                "value": "v1",
+                "group": "",
+                "version": "v1",
+                "resource": "List",
+                "line": 1,
+                "kindLine": 2
+            },
+            {
+                "kind": "api",
+                "value": "batch/v1beta1",
+                "group": "batch",
+                "version": "v1beta1",
+                "resource": "CronJob",
+                "line": 5,
+                "kindLine": 6
+            }
+        ])
+    );
+    assert_eq!(
         serde_json::to_value(parse_serverless_yml(
             "service: don't\nprovider:\n  runtime: !!str nodejs12.x\n"
         ))
