@@ -6,9 +6,14 @@ const fixtureDir = process.env.FIXTURE_DIR;
 const stateDir = process.env.STATE_DIR;
 const ready = path.join(stateDir, "child-ready.txt");
 const exited = path.join(stateDir, "parent-exit.txt");
-const child = spawn(process.execPath, [path.join(fixtureDir, "child.cjs")], {
-  stdio: ["ignore", "inherit", "inherit"],
-});
+const mode = process.env.STDIO_MODE || "inherit";
+const stdio =
+  mode === "fds"
+    ? ["ignore", 1, 2]
+    : mode === "streams"
+      ? ["ignore", process.stdout, process.stderr]
+      : ["ignore", "inherit", "inherit"];
+const child = spawn(process.execPath, [path.join(fixtureDir, "child.cjs")], { stdio });
 child.unref();
 
 function waitForChild() {
