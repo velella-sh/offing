@@ -448,9 +448,29 @@ fn rootfs_reads_fixture_tar_gzip_and_rejects_escapes() {
                 .path,
             "etc/os-release"
         );
+        let runtime_outside = temp_dir("rootfs-runtime-outside");
+        std::fs::create_dir_all(runtime_outside.join("python3.9")).unwrap();
+        let runtime_root = temp_dir("rootfs-runtime-link");
+        std::fs::create_dir_all(runtime_root.join("etc")).unwrap();
+        std::fs::create_dir_all(runtime_root.join("usr")).unwrap();
+        std::fs::write(
+            runtime_root.join("etc/os-release"),
+            "ID=debian\nVERSION_ID=\"13\"\n",
+        )
+        .unwrap();
+        symlink(&runtime_outside, runtime_root.join("usr/lib")).unwrap();
+        let runtime_snapshot = read_rootfs(runtime_root.to_str().unwrap()).unwrap();
+        assert!(
+            runtime_snapshot
+                .runtimes
+                .iter()
+                .all(|runtime| runtime.runtime != "python")
+        );
         let _ = std::fs::remove_dir_all(outside);
         let _ = std::fs::remove_dir_all(root);
         let _ = std::fs::remove_dir_all(inside);
+        let _ = std::fs::remove_dir_all(runtime_outside);
+        let _ = std::fs::remove_dir_all(runtime_root);
     }
 }
 
