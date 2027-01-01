@@ -42,49 +42,6 @@ fn native_memory_limit() -> f64 {
         .unwrap_or(DEFAULT_NATIVE_LIMIT_BYTES)
 }
 
-#[cfg(any(target_os = "linux", test))]
-fn parse_proc_status_rss(status: &str) -> Option<f64> {
-    status.lines().find_map(|line| {
-        let kilobytes = line
-            .strip_prefix("VmRSS:")?
-            .trim()
-            .strip_suffix("kB")?
-            .trim()
-            .parse::<f64>()
-            .ok()?;
-        kilobytes.is_finite().then_some(kilobytes * 1024.0)
-    })
-}
-
-#[cfg(target_os = "linux")]
-fn native_used_bytes() -> Option<f64> {
-    let status = std::fs::read_to_string("/proc/self/status").ok()?;
-    parse_proc_status_rss(&status)
-}
-
-#[cfg(target_os = "macos")]
-fn native_used_bytes() -> Option<f64> {
-    let pid = std::process::id().to_string();
-    let output = std::process::Command::new("ps")
-        .args(["-o", "rss=", "-p", &pid])
-        .output()
-        .ok()?;
-    if !output.status.success() {
-        return None;
-    }
-    let kilobytes = String::from_utf8(output.stdout)
-        .ok()?
-        .trim()
-        .parse::<f64>()
-        .ok()?;
-    Some(kilobytes * 1024.0)
-}
-
-#[cfg(not(any(target_os = "linux", target_os = "macos")))]
-fn native_used_bytes() -> Option<f64> {
-    None
-}
-
 fn default_statistics() -> impl FnMut() -> (f64, f64) {
     let mut sample: Option<(Instant, (f64, f64))> = None;
     move || {
@@ -94,7 +51,8 @@ fn default_statistics() -> impl FnMut() -> (f64, f64) {
         {
             return value;
         }
-        let value = (native_used_bytes().unwrap_or(0.0), native_memory_limit());
+        let used = crate::port::process_memory::used_bytes().unwrap_or(0.0);
+        let value = (used, native_memory_limit());
         sample = Some((now, value));
         value
     }
@@ -198,25 +156,12 @@ mod tests {
     }
 
     #[test]
-    fn reads_linux_rss_from_status_kilobytes_without_page_size() {
-        let status = "Name:\tfixture\nVmRSS:\t   2048 kB\n";
-        assert_eq!(parse_proc_status_rss(status), Some(2048.0 * 1024.0));
-        assert_eq!(parse_proc_status_rss("Name:\tfixture\n"), None);
-        assert_eq!(parse_proc_status_rss("VmRSS:\t NaN kB\n"), None);
-    }
-
-    #[cfg(target_os = "linux")]
-    #[test]
-    fn linux_reads_current_process_rss_from_proc_status() {
-        let used = native_used_bytes().expect("Linux process status reports VmRSS");
-        assert!(used > 0.0, "RSS must be positive, got {used}");
-    }
-
-    #[test]
     fn default_guard_uses_a_native_limit() {
         let mut statistics = default_statistics();
         let (used, limit) = statistics();
         assert!(used.is_finite() && used >= 0.0);
+        #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
+        assert!(used > 0.0, "native memory must be positive, got {used}");
         assert_eq!(limit, DEFAULT_NATIVE_LIMIT_BYTES);
         const { assert!(DEFAULT_NATIVE_LIMIT_BYTES > RESERVED_BYTES) };
     }
