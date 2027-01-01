@@ -63,7 +63,7 @@ impl Parser {
     fn skip_ws(&mut self) {
         while matches!(
             self.peek(),
-            Some(unit) if matches!(unit as u32, 0x20 | 0x09 | 0x0a | 0x0d | 0xfeff)
+            Some(unit) if matches!(unit as u32, 0x20 | 0x09 | 0x0a | 0x0d)
         ) {
             self.index += 1;
         }

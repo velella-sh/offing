@@ -112,6 +112,16 @@ async function op(input, importOriginal) {
       const target = path.posix.resolve("", input.target);
       return { value: { relative: path.posix.relative(input.from, target) } };
     }
+    case "parse.source": {
+      const { parseSource } = await importOriginal("usage/tree-sitter.js");
+      const tree = await parseSource(input.grammar, input.source);
+      if (!tree) return undefined;
+      try {
+        return { error: tree.rootNode.hasError };
+      } finally {
+        tree.delete();
+      }
+    }
     case "source.locate": {
       const mod = await importOriginal("fix/codemods/shared/source.js");
       return {

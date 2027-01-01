@@ -14505,6 +14505,2198 @@
         "kind": "value",
         "value": "The successor version range cannot be represented in the existing npm version style."
       }
+    },
+    {
+      "id": "edits.compose-same-diff",
+      "input": {
+        "op": "edits.compose",
+        "items": [
+          {
+            "path": "a.js",
+            "before": "aaa\n",
+            "edits": [
+              {
+                "start": 0,
+                "end": 1,
+                "replacement": ""
+              }
+            ],
+            "fixer": "first",
+            "combine": true
+          },
+          {
+            "path": "a.js",
+            "before": "aaa\n",
+            "edits": [
+              {
+                "start": 1,
+                "end": 2,
+                "replacement": ""
+              }
+            ],
+            "fixer": "second",
+            "combine": true
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "path": "a.js",
+            "diff": "--- a/a.js\n+++ b/a.js\n@@ -1,1 +1,1 @@\n-aaa\n+a",
+            "fixer": "first"
+          }
+        ]
+      }
+    },
+    {
+      "id": "k8s-bom-public-deployment",
+      "input": {
+        "op": "shared.kubernetes",
+        "text": "﻿apiVersion: extensions/v1beta1\nkind: Deployment\nmetadata:\n  annotations:\n    kompose.cmd: kompose convert -f docker-compose.yml\n    kompose.version: 1.18.0 ()\n  creationTimestamp: null\n  labels:\n    io.kompose.service: backend\n  name: backend\nspec:\n  replicas: 1\n  strategy:\n    type: Recreate\n  template:\n    metadata:\n      creationTimestamp: null\n      labels:\n        io.kompose.service: backend\n    spec:\n      containers:\n        - name: backend\n          image: example/backend\n",
+        "line": 1,
+        "api": {
+          "kind": "Deployment",
+          "from": "extensions/v1beta1",
+          "to": "apps/v1"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "edits": [
+            {
+              "start": 252,
+              "end": 252,
+              "replacement": "selector:\n    matchLabels:\n      io.kompose.service: backend\n  "
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "k8s-doc-start-flow-pdb",
+      "input": {
+        "op": "shared.kubernetes",
+        "text": "--- {apiVersion: policy/v1beta1, kind: PodDisruptionBudget, spec: {selector: {matchLabels: {app: example}}}}\n",
+        "line": 1,
+        "api": {
+          "from": "policy/v1beta1",
+          "kind": "PodDisruptionBudget",
+          "to": "policy/v1"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "edits": []
+        }
+      }
+    },
+    {
+      "id": "k8s-doc-start-flow-second-pdb",
+      "input": {
+        "op": "shared.kubernetes",
+        "text": "--- {apiVersion: policy/v1beta1, kind: PodDisruptionBudget, spec: {selector: {matchLabels: {app: example}}}}\n--- {apiVersion: policy/v1beta1, kind: PodDisruptionBudget, spec: {selector: {matchLabels: {app: example}}}}\n",
+        "line": 2,
+        "api": {
+          "from": "policy/v1beta1",
+          "kind": "PodDisruptionBudget",
+          "to": "policy/v1"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "edits": []
+        }
+      }
+    },
+    {
+      "id": "k8s-doc-start-flow-then-block",
+      "input": {
+        "op": "shared.kubernetes",
+        "text": "--- {apiVersion: policy/v1beta1, kind: PodDisruptionBudget, spec: {selector: {matchLabels: {app: example}}}}\n---\napiVersion: extensions/v1beta1\nkind: Deployment\nmetadata:\n  annotations:\n    kompose.cmd: kompose convert -f docker-compose.yml\n    kompose.version: 1.18.0 ()\n  creationTimestamp: null\n  labels:\n    io.kompose.service: backend\n  name: backend\nspec:\n  replicas: 1\n  strategy:\n    type: Recreate\n  template:\n    metadata:\n      creationTimestamp: null\n      labels:\n        io.kompose.service: backend\n    spec:\n      containers:\n        - name: backend\n          image: example/backend\n",
+        "line": 3,
+        "api": {
+          "from": "extensions/v1beta1",
+          "kind": "Deployment",
+          "to": "apps/v1"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "edits": [
+            {
+              "start": 364,
+              "end": 364,
+              "replacement": "selector:\n    matchLabels:\n      io.kompose.service: backend\n  "
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-node-buffer-idempotency-before-index-js",
+      "input": {
+        "op": "parse.source",
+        "grammar": "javascript",
+        "source": "const { SlowBuffer } = require(\"buffer\");\n\nconst sized = new Buffer(5);\nconst copied = Buffer(\"hello\");\nconst encoded = new Buffer(\"aGVsbG8=\", \"base64\");\nconst fromArray = new Buffer([1, 2, 3]);\nconst slow = new SlowBuffer(16);\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-node-buffer-idempotency-after-index-js",
+      "input": {
+        "op": "parse.source",
+        "grammar": "javascript",
+        "source": "const { SlowBuffer } = require(\"buffer\");\n\nconst sized = Buffer.alloc(5);\nconst copied = Buffer.from(\"hello\");\nconst encoded = Buffer.from(\"aGVsbG8=\", \"base64\");\nconst fromArray = Buffer.from([1, 2, 3]);\nconst slow = Buffer.allocUnsafeSlow(16);\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-node-buffer-refusals-before-index-js",
+      "input": {
+        "op": "parse.source",
+        "grammar": "javascript",
+        "source": "const { SlowBuffer } = require(\"buffer\");\nconst buffer = require(\"buffer\");\nconst value = 5;\n\nnew Buffer(value);\nnew Buffer(value * 2);\nnew Buffer(5, 0, 2);\nnew Buffer(`hi ${value}`);\nnew buffer.SlowBuffer(5);\nSlowBuffer(5);\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-node-buffer-refusals-before-index-ts",
+      "input": {
+        "op": "parse.source",
+        "grammar": "typescript",
+        "source": "// @ts-nocheck\nconst value = 5;\n\nnew Buffer(value as number);\nnew Buffer(value!);\nnew Buffer(<number>value);\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-node-buffer-refusals-after-index-js",
+      "input": {
+        "op": "parse.source",
+        "grammar": "javascript",
+        "source": "const { SlowBuffer } = require(\"buffer\");\nconst buffer = require(\"buffer\");\nconst value = 5;\n\nnew Buffer(value);\nnew Buffer(value * 2);\nnew Buffer(5, 0, 2);\nnew Buffer(`hi ${value}`);\nnew buffer.SlowBuffer(5);\nSlowBuffer(5);\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-node-buffer-refusals-after-index-ts",
+      "input": {
+        "op": "parse.source",
+        "grammar": "typescript",
+        "source": "// @ts-nocheck\nconst value = 5;\n\nnew Buffer(value as number);\nnew Buffer(value!);\nnew Buffer(<number>value);\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-node-buffer-syntax-before-index-js",
+      "input": {
+        "op": "parse.source",
+        "grammar": "javascript",
+        "source": "const { SlowBuffer } = require(\"buffer\");\n\nconst sized = new Buffer(5);\nconst allocated = Buffer(4);\nconst copied = Buffer(\"hello\");\nconst encoded = new Buffer(\"aGVsbG8=\", \"base64\");\nconst fromArray = new Buffer([1, 2, 3]);\nconst copiedArray = Buffer([4, 5]);\nconst template = new Buffer(`hello`);\nconst nested = new Buffer([Buffer(1)]);\nconst slow = new SlowBuffer(16);\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-node-buffer-syntax-before-index-ts",
+      "input": {
+        "op": "parse.source",
+        "grammar": "typescript",
+        "source": "// @ts-nocheck\nimport { SlowBuffer } from \"buffer\";\n\nconst sized: Buffer = new Buffer(5);\nconst allocated: Buffer = Buffer(4);\nconst copied: Buffer = Buffer(\"hello\");\nconst encoded: Buffer = new Buffer(\"aGVsbG8=\", \"base64\");\nconst fromArray: Buffer = new Buffer([1, 2, 3]);\nconst copiedArray: Buffer = Buffer([4, 5]);\nconst template: Buffer = new Buffer(`hello`);\nconst slow = new SlowBuffer(16);\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-node-buffer-syntax-after-index-js",
+      "input": {
+        "op": "parse.source",
+        "grammar": "javascript",
+        "source": "const { SlowBuffer } = require(\"buffer\");\n\nconst sized = Buffer.alloc(5);\nconst allocated = Buffer.alloc(4);\nconst copied = Buffer.from(\"hello\");\nconst encoded = Buffer.from(\"aGVsbG8=\", \"base64\");\nconst fromArray = Buffer.from([1, 2, 3]);\nconst copiedArray = Buffer.from([4, 5]);\nconst template = Buffer.from(`hello`);\nconst nested = Buffer.from([Buffer.alloc(1)]);\nconst slow = Buffer.allocUnsafeSlow(16);\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-node-buffer-syntax-after-index-ts",
+      "input": {
+        "op": "parse.source",
+        "grammar": "typescript",
+        "source": "// @ts-nocheck\nimport { SlowBuffer } from \"buffer\";\n\nconst sized: Buffer = Buffer.alloc(5);\nconst allocated: Buffer = Buffer.alloc(4);\nconst copied: Buffer = Buffer.from(\"hello\");\nconst encoded: Buffer = Buffer.from(\"aGVsbG8=\", \"base64\");\nconst fromArray: Buffer = Buffer.from([1, 2, 3]);\nconst copiedArray: Buffer = Buffer.from([4, 5]);\nconst template: Buffer = Buffer.from(`hello`);\nconst slow = Buffer.allocUnsafeSlow(16);\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-node-renames-idempotency-before-index-js",
+      "input": {
+        "op": "parse.source",
+        "grammar": "javascript",
+        "source": "const nodeOs = require(\"node:os\");\nconst nodePath = require(\"path\");\nconst hooks = require(\"async_hooks\");\nconst nodeCrypto = require(\"crypto\");\n\nconst directory = nodeOs.tmpDir();\nconst long = nodePath._makeLong(\"/tmp/file.txt\");\nconst current = hooks.currentId();\nconst trigger = hooks.triggerId();\nconst hash = nodeCrypto.Hash(\"sha256\");\nconst hmac = nodeCrypto.Hmac(\"sha256\", \"secret\");\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-node-renames-idempotency-after-index-js",
+      "input": {
+        "op": "parse.source",
+        "grammar": "javascript",
+        "source": "const nodeOs = require(\"node:os\");\nconst nodePath = require(\"path\");\nconst hooks = require(\"async_hooks\");\nconst nodeCrypto = require(\"crypto\");\n\nconst directory = nodeOs.tmpdir();\nconst long = nodePath.toNamespacedPath(\"/tmp/file.txt\");\nconst current = hooks.executionAsyncId();\nconst trigger = hooks.triggerAsyncId();\nconst hash = nodeCrypto.createHash(\"sha256\");\nconst hmac = nodeCrypto.createHmac(\"sha256\", \"secret\");\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-node-renames-refusals-before-index-js",
+      "input": {
+        "op": "parse.source",
+        "grammar": "javascript",
+        "source": "const os = require(\"os\");\nconst { tmpDir: renamed } = require(\"os\");\nconst { tmpDir } = require(\"os\");\n\nrenamed();\ntmpDir();\nos.tmpDir?.();\nos?.tmpDir();\nos[\"tmpDir\"]();\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-node-renames-refusals-before-index-ts",
+      "input": {
+        "op": "parse.source",
+        "grammar": "typescript",
+        "source": "// @ts-nocheck -- the fixture deliberately uses APIs that current Node.js typings removed.\nimport * as os from \"node:os\";\nimport { tmpDir as renamed } from \"node:os\";\nimport { tmpDir } from \"node:os\";\n\nrenamed();\ntmpDir();\nos.tmpDir?.();\nos?.tmpDir();\nos[\"tmpDir\"]();\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-node-renames-refusals-after-index-js",
+      "input": {
+        "op": "parse.source",
+        "grammar": "javascript",
+        "source": "const os = require(\"os\");\nconst { tmpDir: renamed } = require(\"os\");\nconst { tmpDir } = require(\"os\");\n\nrenamed();\ntmpDir();\nos.tmpDir?.();\nos?.tmpDir();\nos[\"tmpDir\"]();\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-node-renames-refusals-after-index-ts",
+      "input": {
+        "op": "parse.source",
+        "grammar": "typescript",
+        "source": "// @ts-nocheck -- the fixture deliberately uses APIs that current Node.js typings removed.\nimport * as os from \"node:os\";\nimport { tmpDir as renamed } from \"node:os\";\nimport { tmpDir } from \"node:os\";\n\nrenamed();\ntmpDir();\nos.tmpDir?.();\nos?.tmpDir();\nos[\"tmpDir\"]();\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-node-renames-syntax-before-index-js",
+      "input": {
+        "op": "parse.source",
+        "grammar": "javascript",
+        "source": "const nodeOs = require(\"node:os\");\nconst nodePath = require(\"path\");\nconst hooks = require(\"async_hooks\");\nconst nodeCrypto = require(\"crypto\");\n\nconst directory = nodeOs.tmpDir();\nconst long = nodePath._makeLong(\"/tmp/file.txt\");\nconst current = hooks.currentId();\nconst trigger = hooks.triggerId();\nconst hash = nodeCrypto.Hash(\"sha256\");\nconst hmac = nodeCrypto.Hmac(\"sha256\", \"secret\");\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-node-renames-syntax-before-index-ts",
+      "input": {
+        "op": "parse.source",
+        "grammar": "typescript",
+        "source": "// @ts-nocheck -- the fixture deliberately uses APIs that current Node.js typings removed.\nimport * as nodeOs from \"node:os\";\nimport * as nodePath from \"node:path\";\nimport * as hooks from \"node:async_hooks\";\nimport * as nodeCrypto from \"node:crypto\";\n\nconst directory: string = nodeOs.tmpDir();\nconst long: string = nodePath._makeLong(\"/tmp/file.txt\");\nconst current: number = hooks.currentId();\nconst trigger: number = hooks.triggerId();\nconst hash = nodeCrypto.Hash(\"sha256\");\nconst hmac = nodeCrypto.Hmac(\"sha256\", \"secret\");\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-node-renames-syntax-after-index-js",
+      "input": {
+        "op": "parse.source",
+        "grammar": "javascript",
+        "source": "const nodeOs = require(\"node:os\");\nconst nodePath = require(\"path\");\nconst hooks = require(\"async_hooks\");\nconst nodeCrypto = require(\"crypto\");\n\nconst directory = nodeOs.tmpdir();\nconst long = nodePath.toNamespacedPath(\"/tmp/file.txt\");\nconst current = hooks.executionAsyncId();\nconst trigger = hooks.triggerAsyncId();\nconst hash = nodeCrypto.createHash(\"sha256\");\nconst hmac = nodeCrypto.createHmac(\"sha256\", \"secret\");\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-node-renames-syntax-after-index-ts",
+      "input": {
+        "op": "parse.source",
+        "grammar": "typescript",
+        "source": "// @ts-nocheck -- the fixture deliberately uses APIs that current Node.js typings removed.\nimport * as nodeOs from \"node:os\";\nimport * as nodePath from \"node:path\";\nimport * as hooks from \"node:async_hooks\";\nimport * as nodeCrypto from \"node:crypto\";\n\nconst directory: string = nodeOs.tmpdir();\nconst long: string = nodePath.toNamespacedPath(\"/tmp/file.txt\");\nconst current: number = hooks.executionAsyncId();\nconst trigger: number = hooks.triggerAsyncId();\nconst hash = nodeCrypto.createHash(\"sha256\");\nconst hmac = nodeCrypto.createHmac(\"sha256\", \"secret\");\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-cache-from-source-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import imp\n\ncache = imp.cache_from_source(\"module.py\")\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-cache-from-source-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import importlib.util\n\ncache = importlib.util.cache_from_source(\"module.py\")\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-get-magic-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import imp\n\nmagic = imp.get_magic()\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-get-magic-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import importlib.util\n\nmagic = importlib.util.MAGIC_NUMBER\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-get-tag-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import imp\n\ntag = imp.get_tag()\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-get-tag-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import sys\n\ntag = sys.implementation.cache_tag\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-idempotency-before-index-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import imp\n\nmodule = imp.reload(existing)\ncreated = imp.new_module(\"example\")\nmagic = imp.get_magic()\ntag = imp.get_tag()\ncache = imp.cache_from_source(\"module.py\")\nsource = imp.source_from_cache(\"module.pyc\")\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-idempotency-after-index-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import importlib\nimport types\nimport importlib.util\nimport sys\n\nmodule = importlib.reload(existing)\ncreated = types.ModuleType(\"example\")\nmagic = importlib.util.MAGIC_NUMBER\ntag = sys.implementation.cache_tag\ncache = importlib.util.cache_from_source(\"module.py\")\nsource = importlib.util.source_from_cache(\"module.pyc\")\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-mixed-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import imp\n\nmodule = imp.reload(existing)\nfinder = imp.find_module(\"example\")\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-mixed-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import imp\nimport importlib\n\nmodule = importlib.reload(existing)\nfinder = imp.find_module(\"example\")\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-new-module-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import imp\n\nmodule = imp.new_module(\"example\")\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-new-module-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import types\n\nmodule = types.ModuleType(\"example\")\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-refuse-aliased-import-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import imp as machinery\n\nmodule = machinery.reload(existing)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-refuse-aliased-import-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import imp as machinery\n\nmodule = machinery.reload(existing)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-refuse-from-import-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from imp import reload\n\nmodule = reload(existing)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-refuse-from-import-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from imp import reload\n\nmodule = reload(existing)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-refuse-functions-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import imp\n\nfinder = imp.find_module(\"example\")\nloader = imp.load_module(\"example\", *args)\nsource = imp.load_source(\"example\", \"/tmp/example.py\")\nsuffixes = imp.get_suffixes()\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-refuse-functions-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import imp\n\nfinder = imp.find_module(\"example\")\nloader = imp.load_module(\"example\", *args)\nsource = imp.load_source(\"example\", \"/tmp/example.py\")\nsuffixes = imp.get_suffixes()\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-refuse-keywords-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import imp\n\nmodule = imp.reload(existing, file=sys.stderr)\nmagic = imp.get_magic(flag=True)\ncache = imp.cache_from_source(\"module.py\", True)\nfinder = imp.find_module(\"example\", path=[], descriptor=1)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-refuse-keywords-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import imp\n\nmodule = imp.reload(existing, file=sys.stderr)\nmagic = imp.get_magic(flag=True)\ncache = imp.cache_from_source(\"module.py\", True)\nfinder = imp.find_module(\"example\", path=[], descriptor=1)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-refuse-multiple-import-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import os, imp\n\nmodule = imp.reload(existing)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-refuse-multiple-import-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import os, imp\n\nmodule = imp.reload(existing)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-refuse-rebinding-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import imp\n\nreload_module = imp.reload\n\nmodule = reload_module(existing)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-refuse-rebinding-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import imp\n\nreload_module = imp.reload\n\nmodule = reload_module(existing)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-reload-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import imp\n\nmodule = imp.reload(existing)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-reload-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import importlib\n\nmodule = importlib.reload(existing)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-source-from-cache-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import imp\n\nsource = imp.source_from_cache(\"module.pyc\")\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-imp-source-from-cache-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import importlib.util\n\nsource = importlib.util.source_from_cache(\"module.pyc\")\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-renames-idempotency-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import configparser\nimport io\nimport unittest\n\n\nclass Example(unittest.TestCase):\n    def test_value(self):\n        self.assertEquals(actual, expected)\n\n\nparser = configparser.SafeConfigParser()\nstream = io.OpenWrapper(path)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-renames-idempotency-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import configparser\nimport io\nimport unittest\n\n\nclass Example(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(actual, expected)\n\n\nparser = configparser.ConfigParser()\nstream = io.open(path)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-renames-mixed-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from unittest import TestCase\n\n\nclass Example(TestCase):\n    def test_mixed(self):\n        self.assertDictContainsSubset({\"a\": 1}, actual)\n        self.assertEquals(actual, expected)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-renames-mixed-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from unittest import TestCase\n\n\nclass Example(TestCase):\n    def test_mixed(self):\n        self.assertDictContainsSubset({\"a\": 1}, actual)\n        self.assertEqual(actual, expected)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-renames-module-renames-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import configparser\nimport io\n\nfrom configparser import SafeConfigParser\nfrom io import OpenWrapper\n\nqualified_parser = configparser.SafeConfigParser()\nparser = SafeConfigParser()\nwrapper = io.OpenWrapper\nbuiltin = OpenWrapper\nfactory = configparser.SafeConfigParser\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-renames-module-renames-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import configparser\nimport io\n\nfrom configparser import ConfigParser\nfrom io import open\n\nqualified_parser = configparser.ConfigParser()\nparser = ConfigParser()\nwrapper = io.open\nbuiltin = open\nfactory = configparser.ConfigParser\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-renames-refuse-assert-dict-contains-subset-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from unittest import TestCase\n\n\nclass Example(TestCase):\n    def test_subset(self):\n        self.assertDictContainsSubset({\"a\": 1}, actual)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-renames-refuse-assert-dict-contains-subset-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from unittest import TestCase\n\n\nclass Example(TestCase):\n    def test_subset(self):\n        self.assertDictContainsSubset({\"a\": 1}, actual)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-renames-refuse-local-binding-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from configparser import SafeConfigParser as Renamed\nfrom io import OpenWrapper as Wrapper\n\nparser = Renamed()\nwrapper = Wrapper()\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-renames-refuse-local-binding-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from configparser import SafeConfigParser as Renamed\nfrom io import OpenWrapper as Wrapper\n\nparser = Renamed()\nwrapper = Wrapper()\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-renames-refuse-non-testcase-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import unittest\n\n\nclass Helper:\n    def check(self):\n        self.assertEquals(actual, expected)\n\n    def check_module(self):\n        unittest.failUnless(flag)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-renames-refuse-non-testcase-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import unittest\n\n\nclass Helper:\n    def check(self):\n        self.assertEquals(actual, expected)\n\n    def check_module(self):\n        unittest.failUnless(flag)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-renames-refuse-not-unittest-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "class Plain:\n    def check(self):\n        self.assertEquals(actual, expected)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-renames-refuse-not-unittest-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "class Plain:\n    def check(self):\n        self.assertEquals(actual, expected)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-renames-testcase-aliases-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import unittest\nfrom unittest import TestCase\n\n\nclass Example(TestCase):\n    def test_aliases(self):\n        self.assertEquals(actual, expected)\n        self.assertNotEquals(actual, expected)\n        self.assert_(flag)\n        self.failUnless(flag)\n        self.failIf(flag)\n        self.failUnlessEqual(actual, expected)\n        self.failIfEqual(actual, expected)\n        self.assertAlmostEquals(actual, expected)\n        self.assertNotAlmostEquals(actual, expected)\n        self.failUnlessAlmostEqual(actual, expected)\n        self.failIfAlmostEqual(actual, expected)\n        self.failUnlessRaises(ValueError, int, \"x\")\n        self.assertRegexpMatches(text, pattern)\n        self.assertNotRegexpMatches(text, pattern)\n        self.assertRaisesRegexp(ValueError, \"x\", int, \"x\")\n        self.assertEqual(actual, expected)\n        helper.assertEquals(actual, expected)\n\n\nclass Inherited(unittest.TestCase):\n    def test_one(self):\n        self.failUnless(flag)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-renames-testcase-aliases-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import unittest\nfrom unittest import TestCase\n\n\nclass Example(TestCase):\n    def test_aliases(self):\n        self.assertEqual(actual, expected)\n        self.assertNotEqual(actual, expected)\n        self.assertTrue(flag)\n        self.assertTrue(flag)\n        self.assertFalse(flag)\n        self.assertEqual(actual, expected)\n        self.assertNotEqual(actual, expected)\n        self.assertAlmostEqual(actual, expected)\n        self.assertNotAlmostEqual(actual, expected)\n        self.assertAlmostEqual(actual, expected)\n        self.assertNotAlmostEqual(actual, expected)\n        self.assertRaises(ValueError, int, \"x\")\n        self.assertRegex(text, pattern)\n        self.assertNotRegex(text, pattern)\n        self.assertRaisesRegex(ValueError, \"x\", int, \"x\")\n        self.assertEqual(actual, expected)\n        helper.assertEqual(actual, expected)\n\n\nclass Inherited(unittest.TestCase):\n    def test_one(self):\n        self.assertTrue(flag)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-alias-utcfromtimestamp-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import datetime as dt\n\nstamp = dt.datetime.utcfromtimestamp(epoch)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-alias-utcfromtimestamp-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import datetime as dt\n\nstamp = dt.datetime.fromtimestamp(epoch, dt.timezone.utc).replace(tzinfo=None)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-alias-utcnow-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import datetime as dt\n\nstamp = dt.datetime.utcnow()\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-alias-utcnow-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import datetime as dt\n\nstamp = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-from-import-utcfromtimestamp-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from datetime import datetime\n\nstamp = datetime.utcfromtimestamp(1234)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-from-import-utcfromtimestamp-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from datetime import datetime, timezone\n\nstamp = datetime.fromtimestamp(1234, timezone.utc).replace(tzinfo=None)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-from-import-utcnow-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from datetime import datetime\n\nstamp = datetime.utcnow()\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-from-import-utcnow-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from datetime import datetime, timezone\n\nstamp = datetime.now(timezone.utc).replace(tzinfo=None)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-idempotency-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import datetime\n\nstamp = datetime.datetime.utcnow()\nthen = datetime.datetime.utcfromtimestamp(epoch)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-idempotency-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import datetime\n\nstamp = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)\nthen = datetime.datetime.fromtimestamp(epoch, datetime.timezone.utc).replace(tzinfo=None)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-mixed-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import datetime\n\nstamp = datetime.datetime.utcnow()\nbroken = datetime.datetime.utcnow(tz)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-mixed-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import datetime\n\nstamp = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)\nbroken = datetime.datetime.utcnow(tz)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-module-utcfromtimestamp-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import datetime\n\nstamp = datetime.datetime.utcfromtimestamp(epoch)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-module-utcfromtimestamp-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import datetime\n\nstamp = datetime.datetime.fromtimestamp(epoch, datetime.timezone.utc).replace(tzinfo=None)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-module-utcnow-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import datetime\n\nstamp = datetime.datetime.utcnow()\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-module-utcnow-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import datetime\n\nstamp = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-refuse-aliased-import-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from datetime import datetime as d\n\nstamp = d.utcnow()\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-refuse-aliased-import-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from datetime import datetime as d\n\nstamp = d.utcnow()\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-refuse-ambiguous-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from datetime import datetime\nimport datetime\n\nstamp = datetime.utcnow()\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-refuse-ambiguous-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from datetime import datetime\nimport datetime\n\nstamp = datetime.utcnow()\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-refuse-arguments-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from datetime import datetime, timezone\n\nstamp = datetime.utcnow(tz)\nempty = datetime.utcfromtimestamp()\nnamed = datetime.utcfromtimestamp(t=1)\nspread = datetime.utcfromtimestamp(*parts)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-refuse-arguments-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from datetime import datetime, timezone\n\nstamp = datetime.utcnow(tz)\nempty = datetime.utcfromtimestamp()\nnamed = datetime.utcfromtimestamp(t=1)\nspread = datetime.utcfromtimestamp(*parts)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-refuse-multiline-import-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from datetime import \\\n    datetime\n\nstamp = datetime.utcnow()\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-refuse-multiline-import-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from datetime import \\\n    datetime\n\nstamp = datetime.utcnow()\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-refuse-parenthesized-import-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from datetime import (\n    datetime,\n)\n\nstamp = datetime.utcnow()\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-refuse-parenthesized-import-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from datetime import (\n    datetime,\n)\n\nstamp = datetime.utcnow()\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-refuse-rebinding-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from datetime import datetime\n\nutcnow = datetime.utcnow\n\nstamp = utcnow()\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-refuse-rebinding-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from datetime import datetime\n\nutcnow = datetime.utcnow\n\nstamp = utcnow()\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-refuse-star-import-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from datetime import *\nimport datetime\n\nprint(datetime.datetime.utcnow())\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-refuse-star-import-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from datetime import *\nimport datetime\n\nprint(datetime.datetime.utcnow())\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-refuse-timezone-conflict-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from datetime import datetime\n\ntimezone = pick_timezone()\n\nstamp = datetime.utcnow()\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-refuse-timezone-conflict-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from datetime import datetime\n\ntimezone = pick_timezone()\n\nstamp = datetime.utcnow()\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-timezone-imported-before-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from datetime import datetime, timezone\n\nstamp = datetime.utcnow()\nearlier = datetime.utcfromtimestamp(99)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-fixture-python-utcnow-timezone-imported-after-app-py",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "from datetime import datetime, timezone\n\nstamp = datetime.now(timezone.utc).replace(tzinfo=None)\nearlier = datetime.fromtimestamp(99, timezone.utc).replace(tzinfo=None)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-inline-js-crlf-unicode",
+      "input": {
+        "op": "parse.source",
+        "grammar": "javascript",
+        "source": "// 😀\r\nconst a = new Buffer(\"héllo\");\r\nconst b = Buffer(3);\r\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-inline-ts-crlf-unicode",
+      "input": {
+        "op": "parse.source",
+        "grammar": "typescript",
+        "source": "// 😀\r\nconst a: Buffer = new Buffer(\"héllo\");\r\nconst b = Buffer(3);\r\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-inline-python-crlf-unicode",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "# 😀\r\nimport configparser\r\nparser = configparser.SafeConfigParser()\r\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": false
+        }
+      }
+    },
+    {
+      "id": "parse-inline-python-syntax-error",
+      "input": {
+        "op": "parse.source",
+        "grammar": "python",
+        "source": "import configparser\n\ndef broken(:\n    configparser.SafeConfigParser()\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "error": true
+        }
+      }
+    },
+    {
+      "id": "fixer-python-renames-existing-usages",
+      "input": {
+        "op": "fixer.plan",
+        "fixer": "python-renames",
+        "files": {
+          "app.py": "import configparser\n\nparser = configparser.SafeConfigParser()\n"
+        },
+        "findings": [
+          {
+            "id": "python.symbol.configparser.safeconfigparser:app.py:3:10",
+            "ruleId": "python.symbol.configparser.safeconfigparser",
+            "detector": "python",
+            "title": "Configparser.SafeConfigParser has been removed",
+            "summary": "",
+            "severity": "high",
+            "confidence": "exact",
+            "location": {
+              "path": "app.py",
+              "line": 3,
+              "column": 10
+            },
+            "sources": [],
+            "usages": [
+              {
+                "kind": "symbol",
+                "language": "python",
+                "symbol": "configparser.SafeConfigParser",
+                "location": {
+                  "path": "app.py",
+                  "line": 3,
+                  "column": 10
+                },
+                "excerpt": "parser = configparser.SafeConfigParser()"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "patches": [
+            {
+              "path": "app.py",
+              "diff": "--- a/app.py\n+++ b/app.py\n@@ -1,3 +1,3 @@\n import configparser\n \n-parser = configparser.SafeConfigParser()\n+parser = configparser.ConfigParser()"
+            }
+          ],
+          "refusals": []
+        }
+      }
+    },
+    {
+      "id": "fixer-python-renames-no-line-column",
+      "input": {
+        "op": "fixer.plan",
+        "fixer": "python-renames",
+        "files": {
+          "app.py": "import configparser\n\nparser = configparser.SafeConfigParser()\n"
+        },
+        "findings": [
+          {
+            "id": "python.symbol.configparser.safeconfigparser:app.py",
+            "ruleId": "python.symbol.configparser.safeconfigparser",
+            "detector": "python",
+            "title": "Configparser.SafeConfigParser has been removed",
+            "summary": "",
+            "severity": "high",
+            "confidence": "exact",
+            "location": {
+              "path": "app.py"
+            },
+            "sources": [],
+            "usages": [
+              {
+                "kind": "symbol",
+                "language": "python",
+                "symbol": "configparser.SafeConfigParser",
+                "location": {
+                  "path": "app.py"
+                },
+                "excerpt": ""
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "patches": [],
+          "refusals": [
+            {
+              "id": "python.symbol.configparser.safeconfigparser:app.py",
+              "ruleId": "python.symbol.configparser.safeconfigparser",
+              "detector": "python",
+              "title": "Configparser.SafeConfigParser has been removed",
+              "summary": "",
+              "severity": "high",
+              "confidence": "exact",
+              "location": {
+                "path": "app.py"
+              },
+              "reason": "The usage has no line and column to rewrite."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fixer-python-renames-syntax-error",
+      "input": {
+        "op": "fixer.plan",
+        "fixer": "python-renames",
+        "files": {
+          "app.py": "import configparser\n\ndef broken(:\n    configparser.SafeConfigParser()\n"
+        },
+        "findings": [
+          {
+            "id": "python.symbol.configparser.safeconfigparser:app.py:4:5",
+            "ruleId": "python.symbol.configparser.safeconfigparser",
+            "detector": "python",
+            "title": "Configparser.SafeConfigParser has been removed",
+            "summary": "",
+            "severity": "high",
+            "confidence": "exact",
+            "location": {
+              "path": "app.py",
+              "line": 4,
+              "column": 5
+            },
+            "sources": [],
+            "usages": [
+              {
+                "kind": "symbol",
+                "language": "python",
+                "symbol": "configparser.SafeConfigParser",
+                "location": {
+                  "path": "app.py",
+                  "line": 4,
+                  "column": 5
+                },
+                "excerpt": "parser = configparser.SafeConfigParser()"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "patches": [],
+          "refusals": [
+            {
+              "id": "python.symbol.configparser.safeconfigparser:app.py:4:5",
+              "ruleId": "python.symbol.configparser.safeconfigparser",
+              "detector": "python",
+              "title": "Configparser.SafeConfigParser has been removed",
+              "summary": "",
+              "severity": "high",
+              "confidence": "exact",
+              "location": {
+                "path": "app.py",
+                "line": 4,
+                "column": 5
+              },
+              "reason": "The source file has syntax errors."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fixer-node-buffer-typescript-crlf-unicode",
+      "input": {
+        "op": "fixer.plan",
+        "fixer": "node-buffer",
+        "files": {
+          "index.ts": "// 😀\r\nconst a: Buffer = new Buffer(\"héllo\");\r\nconst b = Buffer(3);\r\n"
+        },
+        "findings": []
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "patches": [
+            {
+              "path": "index.ts",
+              "diff": "--- a/index.ts\n+++ b/index.ts\n@@ -1,3 +1,3 @@\n // 😀\r\n-const a: Buffer = new Buffer(\"héllo\");\r\n-const b = Buffer(3);\r\n+const a: Buffer = Buffer.from(\"héllo\");\r\n+const b = Buffer.alloc(3);\r"
+            }
+          ],
+          "refusals": []
+        }
+      }
+    },
+    {
+      "id": "fixer-node-renames-typescript-crlf-unicode",
+      "input": {
+        "op": "fixer.plan",
+        "fixer": "node-renames",
+        "files": {
+          "index.ts": "import os = require(\"os\");\r\n// 😀\r\nconst x = os.tmpDir();\r\n"
+        },
+        "findings": []
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "patches": [
+            {
+              "path": "index.ts",
+              "diff": "--- a/index.ts\n+++ b/index.ts\n@@ -1,3 +1,3 @@\n import os = require(\"os\");\r\n // 😀\r\n-const x = os.tmpDir();\r\n+const x = os.tmpdir();\r"
+            }
+          ],
+          "refusals": []
+        }
+      }
+    },
+    {
+      "id": "fixer-python-renames-crlf-unicode",
+      "input": {
+        "op": "fixer.plan",
+        "fixer": "python-renames",
+        "files": {
+          "app.py": "import configparser\r\n# 😀\r\nparser = configparser.SafeConfigParser()\r\n"
+        },
+        "findings": []
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "patches": [
+            {
+              "path": "app.py",
+              "diff": "--- a/app.py\n+++ b/app.py\n@@ -1,3 +1,3 @@\n import configparser\r\n # 😀\r\n-parser = configparser.SafeConfigParser()\r\n+parser = configparser.ConfigParser()\r"
+            }
+          ],
+          "refusals": []
+        }
+      }
+    },
+    {
+      "id": "range-npm-semver-scheme",
+      "input": {
+        "op": "packages.npmRange",
+        "original": "^1.0.0",
+        "vers": "vers:semver/>=2.0.0|<3"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "range-npm-build-meta",
+      "input": {
+        "op": "packages.npmRange",
+        "original": "1.2.3+build.5",
+        "vers": "vers:npm/2.0.0"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "2.0.0"
+      }
+    },
+    {
+      "id": "range-npm-x-range",
+      "input": {
+        "op": "packages.npmRange",
+        "original": "1.x",
+        "vers": "vers:npm/>=2.0.0|<3"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "range-npm-caret-zero",
+      "input": {
+        "op": "packages.npmRange",
+        "original": "^0.2.3",
+        "vers": "vers:npm/>=0.3.0|<0.4"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "range-npm-tilde-prerelease",
+      "input": {
+        "op": "packages.npmRange",
+        "original": "~1.2.3",
+        "vers": "vers:npm/>=2.0.0-beta.1|<2.1"
+      },
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "range-npm-space-separated",
+      "input": {
+        "op": "packages.npmRange",
+        "original": ">=1.0.0 <2.0.0",
+        "vers": "vers:npm/>=2.0.0|<3.0.0"
+      },
+      "expected": {
+        "kind": "value",
+        "value": ">=2.0.0 <3.0.0"
+      }
+    },
+    {
+      "id": "range-py-epoch",
+      "input": {
+        "op": "packages.pythonRange",
+        "original": "==1!1.0",
+        "vers": "vers:pypi/2!2.0"
+      },
+      "expected": {
+        "kind": "error",
+        "name": "VersError",
+        "message": "non-canonical VERS: unencoded reserved character in version \"2!2.0\"",
+        "code": "invalid-version"
+      }
+    },
+    {
+      "id": "range-py-local",
+      "input": {
+        "op": "packages.pythonRange",
+        "original": "==1.0+local",
+        "vers": "vers:pypi/1.0.1"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "==1.0.1"
+      }
+    },
+    {
+      "id": "range-py-exact-pre",
+      "input": {
+        "op": "packages.pythonRange",
+        "original": "==1.0rc1",
+        "vers": "vers:pypi/2.0rc1"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "==2.0rc1"
+      }
+    },
+    {
+      "id": "npm-parser-block-comment",
+      "input": {
+        "op": "packages.npm",
+        "source": "{\"dependencies\":{\"a\":\"1\"}} /* trailing */\n",
+        "from": "a",
+        "to": "b",
+        "vers": "vers:npm/^2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "The package.json is invalid."
+      }
+    },
+    {
+      "id": "npm-parser-trailing-comment",
+      "input": {
+        "op": "packages.npm",
+        "source": "{\"dependencies\":{\"a\":\"1\"}} // trailing\n",
+        "from": "a",
+        "to": "b",
+        "vers": "vers:npm/^2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "The package.json is invalid."
+      }
+    },
+    {
+      "id": "npm-parser-bom-unicode-crlf",
+      "input": {
+        "op": "packages.npm",
+        "source": "﻿{\"dependencies\":{\"a\":\"^1.0.0\",\"ü\":\"1\"}}\r\n",
+        "from": "a",
+        "to": "b",
+        "vers": "vers:npm/^2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "The package.json is invalid."
+      }
+    },
+    {
+      "id": "npm-parser-string-escapes",
+      "input": {
+        "op": "packages.npm",
+        "source": "{\"dependencies\":{\"a\":\"^1.0.0\",\"b\":\"\\u0061\"}}\n",
+        "from": "a",
+        "to": "b",
+        "vers": "vers:npm/^2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "The successor is already declared."
+      }
+    },
+    {
+      "id": "npm-parser-string-surrogate",
+      "input": {
+        "op": "packages.npm",
+        "source": "{\"x\":\"\\uD83D\\uDE00\",\"dependencies\":{\"a\":\"^1.0.0\"}}\n",
+        "from": "a",
+        "to": "b",
+        "vers": "vers:npm/^2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "start": 36,
+            "end": 39,
+            "replacement": "\"b\""
+          },
+          {
+            "start": 40,
+            "end": 48,
+            "replacement": "\"^2\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "npm-parser-invalid-escape",
+      "input": {
+        "op": "packages.npm",
+        "source": "{\"x\":\"\\q\",\"dependencies\":{\"a\":\"^1.0.0\"}}\n",
+        "from": "a",
+        "to": "b",
+        "vers": "vers:npm/^2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "The package.json is invalid."
+      }
+    },
+    {
+      "id": "npm-parser-single-quotes",
+      "input": {
+        "op": "packages.npm",
+        "source": "{'dependencies': {'a': '^1.0.0'}}\n",
+        "from": "a",
+        "to": "b",
+        "vers": "vers:npm/^2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "The package.json is invalid."
+      }
+    },
+    {
+      "id": "npm-parser-duplicate-section",
+      "input": {
+        "op": "packages.npm",
+        "source": "{\"dependencies\":{\"a\":\"1\"},\"dependencies\":{\"a\":\"2\"}}\n",
+        "from": "a",
+        "to": "b",
+        "vers": "vers:npm/^2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "The package.json dependency sections are ambiguous."
+      }
+    },
+    {
+      "id": "npm-parser-duplicate-key",
+      "input": {
+        "op": "packages.npm",
+        "source": "{\"dependencies\":{\"a\":\"1\",\"a\":\"2\"}}\n",
+        "from": "a",
+        "to": "b",
+        "vers": "vers:npm/^2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "The old package does not have one unambiguous direct dependency declaration."
+      }
+    },
+    {
+      "id": "pyproject-parser-crlf-unicode",
+      "input": {
+        "op": "packages.pyproject",
+        "source": "[project]\r\n# 😀\r\ndependencies = [\"old==0.0\", \"other>=1\"]\r\n",
+        "from": "old",
+        "to": "new",
+        "vers": "vers:pypi/2.0.0"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "start": 34,
+            "end": 42,
+            "replacement": "new==2.0.0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pyproject-parser-multiline-array",
+      "input": {
+        "op": "packages.pyproject",
+        "source": "[project]\ndependencies = [\n  'old==0.0',\n  'other>=1',\n]\n",
+        "from": "old",
+        "to": "new",
+        "vers": "vers:pypi/2.0.0"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "start": 30,
+            "end": 38,
+            "replacement": "new==2.0.0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pyproject-parser-inline-comment",
+      "input": {
+        "op": "packages.pyproject",
+        "source": "[project] # c\ndependencies = ['old==0.0'] # keep\n",
+        "from": "old",
+        "to": "new",
+        "vers": "vers:pypi/2.0.0"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "start": 31,
+            "end": 39,
+            "replacement": "new==2.0.0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pyproject-parser-quoted-keys",
+      "input": {
+        "op": "packages.pyproject",
+        "source": "[tool.poetry.dependencies]\n\"old\" = \"0.0\" # 😀\n",
+        "from": "old",
+        "to": "new",
+        "vers": "vers:pypi/2.0.0"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "start": 27,
+            "end": 39,
+            "replacement": "\"new\" = \"2.0.0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pyproject-parser-duplicate-key",
+      "input": {
+        "op": "packages.pyproject",
+        "source": "[project]\ndependencies = ['old==0.0']\ndependencies = ['other==1']\n",
+        "from": "old",
+        "to": "new",
+        "vers": "vers:pypi/2.0.0"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "The pyproject.toml package declaration is missing or invalid."
+      }
+    },
+    {
+      "id": "pyproject-parser-invalid-table",
+      "input": {
+        "op": "packages.pyproject",
+        "source": "[project]\ndependencies = ['old==0.0'\n",
+        "from": "old",
+        "to": "new",
+        "vers": "vers:pypi/2.0.0"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "The pyproject.toml package declaration is missing or invalid."
+      }
+    },
+    {
+      "id": "script-parser-crlf-unicode",
+      "input": {
+        "op": "packages.script",
+        "source": "# /// script\r\n# dependencies = [\"old==1.0\"] # 😀\r\n# ///\r\nprint('héllo')\r\n",
+        "from": "old",
+        "to": "new",
+        "vers": "vers:pypi/2.0.0"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "start": 33,
+            "end": 41,
+            "replacement": "new==2.0.0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "script-parser-outside-string",
+      "input": {
+        "op": "packages.script",
+        "source": "# /// script\n# dependencies = [\"old==1.0\"]\n# ///\nprint(\"old==1.0\")\n",
+        "from": "old",
+        "to": "new",
+        "vers": "vers:pypi/2.0.0"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "start": 32,
+            "end": 40,
+            "replacement": "new==2.0.0"
+          }
+        ]
+      }
     }
   ]
 }

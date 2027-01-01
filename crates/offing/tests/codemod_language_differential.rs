@@ -30,6 +30,7 @@ use offing::port::fix::codemods::shared::source::{
     inside_repository, locate, newline_reason, offset_of, relative_posix, resolve_posix,
 };
 use offing::port::required::{CoreResult, JsError};
+use offing::port::usage::tree_sitter::{Grammar, parse_source};
 use offing::types::{Finding, ScanResult, ScanResultSchemaVersion};
 use serde::Serialize;
 use serde_json::{Value, json};
@@ -325,6 +326,15 @@ fn run_op(input: &Value) -> Result<Outcome, String> {
                     "relative": relative_posix(input["from"].as_str().unwrap_or(""), &target),
                 },
             }))
+        }
+        "parse.source" => {
+            let grammar = Grammar::parse(input["grammar"].as_str().unwrap_or(""))
+                .ok_or_else(|| "unknown grammar".to_owned())?;
+            let source = input["source"].as_str().unwrap_or("");
+            match parse_source(grammar, source, None).map_err(|error| error.message)? {
+                Some(tree) => value_outcome(json!({ "error": tree.root_node().has_error() })),
+                None => Ok(Outcome::Undefined),
+            }
         }
         "source.locate" => {
             let source = input["source"].as_str().unwrap_or("");

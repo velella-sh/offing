@@ -251,6 +251,18 @@ struct Line<'a> {
     indent: usize,
 }
 
+fn make_line(source: &str, mut start: usize, end: usize, strip_bom: bool) -> Line<'_> {
+    if strip_bom && source[start..end].starts_with('\u{feff}') {
+        start += '\u{feff}'.len_utf8();
+    }
+    let text = &source[start..end];
+    Line {
+        start,
+        text,
+        indent: text.bytes().take_while(|byte| *byte == b' ').count(),
+    }
+}
+
 fn make_lines(source: &str) -> Vec<Line<'_>> {
     let mut lines = Vec::new();
     let bytes = source.as_bytes();
@@ -259,12 +271,7 @@ fn make_lines(source: &str) -> Vec<Line<'_>> {
     loop {
         if index >= bytes.len() {
             if start < bytes.len() || (bytes.is_empty() && lines.is_empty()) {
-                let text = &source[start..];
-                lines.push(Line {
-                    start,
-                    text,
-                    indent: text.bytes().take_while(|byte| *byte == b' ').count(),
-                });
+                lines.push(make_line(source, start, bytes.len(), start == 0));
             }
             break;
         }
@@ -274,12 +281,7 @@ fn make_lines(source: &str) -> Vec<Line<'_>> {
             } else {
                 index
             };
-            let text = &source[start..end];
-            lines.push(Line {
-                start,
-                text,
-                indent: text.bytes().take_while(|byte| *byte == b' ').count(),
-            });
+            lines.push(make_line(source, start, end, start == 0));
             start = index + 1;
         }
         index += 1;
@@ -297,6 +299,13 @@ fn is_marker(text: &str, marker: &str) -> bool {
     };
     let rest = rest.trim_start();
     rest.is_empty() || rest.starts_with('#')
+}
+
+fn is_document_start(text: &str) -> bool {
+    let Some(rest) = text.strip_prefix("---") else {
+        return false;
+    };
+    rest.is_empty() || rest.starts_with([' ', '\t', '#'])
 }
 
 fn find_mapping_colon(content: &str) -> Option<usize> {
@@ -1774,7 +1783,7 @@ pub fn parse_all_documents(contents: &str) -> Vec<Document> {
     let mut current: Vec<Line<'_>> = Vec::new();
     let mut started = false;
     for line in lines {
-        if line.indent == 0 && is_marker(line.text, "---") {
+        if line.indent == 0 && is_document_start(line.text) {
             if !current.is_empty() || started {
                 if current.iter().any(|item| !is_blank(item.text)) {
                     segments.push(std::mem::take(&mut current));
@@ -1783,6 +1792,16 @@ pub fn parse_all_documents(contents: &str) -> Vec<Document> {
                 }
             }
             started = true;
+            let rest = &line.text[3..];
+            let content = rest.trim_start_matches([' ', '\t']);
+            if !content.is_empty() && !content.starts_with('#') {
+                let skipped = rest.len() - content.len();
+                current.push(Line {
+                    start: line.start + 3 + skipped,
+                    text: content,
+                    indent: 0,
+                });
+            }
             continue;
         }
         if line.indent == 0 && is_marker(line.text, "...") {
