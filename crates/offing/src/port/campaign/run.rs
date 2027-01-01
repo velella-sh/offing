@@ -11,6 +11,7 @@ use indexmap::IndexMap;
 use serde_json::{Map, Value, json};
 
 use crate::port::agent_drivers::result::read_json_file;
+use crate::port::autopilot::limits::budget::performance_now;
 use crate::port::campaign::document::{invalid_campaign, read_campaign_state};
 use crate::port::campaign::host_config::{campaign_token_names, process_environment};
 use crate::port::campaign::proof::save_campaign_proof;
@@ -449,13 +450,6 @@ impl LocalRunBackend {
         self.create_replay = Some(create_replay);
         self
     }
-}
-
-fn performance_now() -> f64 {
-    use std::sync::OnceLock;
-    use std::time::Instant;
-    static START: OnceLock<Instant> = OnceLock::new();
-    START.get_or_init(Instant::now).elapsed().as_secs_f64() * 1000.0
 }
 
 fn port_error(error: crate::port::offing_error::PortError) -> JsError {
