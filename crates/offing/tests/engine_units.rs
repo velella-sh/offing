@@ -687,6 +687,140 @@ fn coverage_names_ecosystems_and_files_for_matching_inputs() {
 }
 
 #[test]
+fn coverage_walk_sets_truncated_at_its_limit_and_returns_full_coverage_without_one() {
+    let repo = Scratch::new(
+        "coverage-limit",
+        &[
+            ("package.json", "{}\n"),
+            ("a/package.json", "{}\n"),
+            ("b/package.json", "{}\n"),
+            ("c/package.json", "{}\n"),
+            ("d/package.json", "{}\n"),
+            ("e/package.json", "{}\n"),
+        ],
+    );
+    let npm = StubDetector::new("npm", |_| Ok(Vec::new())).with_inputs(inputs(&["package.json"]));
+    let detectors: Vec<&dyn EngineDetector> = vec![&npm];
+    let coverage = build_scan_coverage(repo.path(), &detectors, &[], Some(3.0), None).unwrap();
+    assert_eq!(coverage.truncated, Some(true));
+    let full = build_scan_coverage(repo.path(), &detectors, &[], None, None).unwrap();
+    assert!(full.truncated.is_none());
+    assert!(full.files_read.len() >= 6);
+    assert!(full.files_read.len() > coverage.files_read.len());
+}
+
+#[test]
+fn scan_with_findings_records_coverage_ecosystems_files_and_unsupported() {
+    let repo = Scratch::new(
+        "coverage-findings",
+        &[
+            ("package.json", "{}\n"),
+            ("README.md", "readme\n"),
+            ("b.json", "{}\n"),
+            (".github/workflows/ci.yml", "name: ci\n"),
+        ],
+    );
+    let zeta = StubDetector::new("zeta", |_| Ok(Vec::new()))
+        .with_inputs(inputs(&["package.json"]))
+        .with_analyze(|_| {
+            let mut second = detector_finding("package.json");
+            second.id = "zeta:two".into();
+            second.rule_id = "zeta.other".into();
+            Ok(DetectorAnalysis {
+                findings: vec![detector_finding("package.json"), second],
+                unclassified: vec![
+                    offing::types::DetectorUnclassifiedReference {
+                        component: "x".into(),
+                        reference: "y".into(),
+                        reason: "why".into(),
+                        location: offing::types::SourceLocation {
+                            path: "z.txt".into(),
+                            line: None,
+                            column: None,
+                            json_pointer: None,
+                        },
+                    },
+                    offing::types::DetectorUnclassifiedReference {
+                        component: "x".into(),
+                        reference: "y".into(),
+                        reason: "why".into(),
+                        location: offing::types::SourceLocation {
+                            path: "weird.txt".into(),
+                            line: None,
+                            column: None,
+                            json_pointer: None,
+                        },
+                    },
+                    offing::types::DetectorUnclassifiedReference {
+                        component: "x".into(),
+                        reference: "y".into(),
+                        reason: "why".into(),
+                        location: offing::types::SourceLocation {
+                            path: "a.txt".into(),
+                            line: None,
+                            column: None,
+                            json_pointer: None,
+                        },
+                    },
+                    offing::types::DetectorUnclassifiedReference {
+                        component: "x".into(),
+                        reference: "y".into(),
+                        reason: "why".into(),
+                        location: offing::types::SourceLocation {
+                            path: "a.txt".into(),
+                            line: None,
+                            column: None,
+                            json_pointer: None,
+                        },
+                    },
+                ],
+            })
+        });
+    let alpha = StubDetector::new("alpha", |_| Ok(vec![detector_finding("b.json")]))
+        .with_inputs(inputs(&["b.json"]));
+    let mut options = ScanOptions {
+        no_cache: Some(true),
+        ..Default::default()
+    };
+    let result = scan_repository(repo.path(), &[&zeta, &alpha], Some(&mut options)).unwrap();
+    let coverage = result.coverage.unwrap();
+    assert_eq!(coverage.ecosystems, vec!["alpha", "zeta"]);
+    assert_eq!(
+        coverage.files_read,
+        vec![
+            ".github/workflows/ci.yml",
+            "b.json",
+            "package.json",
+            "README.md"
+        ]
+    );
+    assert_eq!(
+        coverage.unsupported_files,
+        vec!["a.txt", "weird.txt", "z.txt"]
+    );
+    assert_eq!(
+        result
+            .findings
+            .iter()
+            .map(|finding| finding.id.as_str())
+            .collect::<Vec<_>>(),
+        vec!["fixture:b.json", "fixture:package.json", "zeta:two"]
+    );
+}
+
+#[test]
+fn scan_without_detectors_does_not_write_scan_manifest() {
+    let repo = Scratch::new("no-detector-cache", &[]);
+    let cache_dir = Scratch::new("cache-no-detector", &[]);
+    let mut options = ScanOptions {
+        cache_directory: Some(cache_dir.path().to_owned()),
+        ..Default::default()
+    };
+    scan_repository(repo.path(), &[], Some(&mut options)).unwrap();
+    assert_eq!(std::fs::read_dir(cache_dir.path()).unwrap().count(), 0);
+}
+
+#[test]
 fn scan_projects_scans_unique_paths_and_renders_counts() {
     let first = Scratch::new("multi-first", &[]);
     let second = Scratch::new("multi-second", &[]);

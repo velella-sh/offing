@@ -244,6 +244,37 @@ fn evaluates_symbol_matchers_with_the_parser_and_ignores_them_in_the_regex_scann
     assert!(regex[0].usages.is_empty());
 }
 
+#[cfg(unix)]
+#[test]
+fn skips_unreadable_directories_and_keeps_usages_from_the_rest_of_the_tree() {
+    use std::os::unix::fs::PermissionsExt;
+    let repo = TempRepo::new(&[
+        (
+            "src/client.ts",
+            "import legacyRequest from \"request\";\nlegacyRequest.get(\"https://example.com\");\n",
+        ),
+        (
+            "locked/hidden.ts",
+            "import legacyRequest from \"request\";\nlegacyRequest.get(\"https://example.com\");\n",
+        ),
+    ]);
+    let locked = repo.root.join("locked");
+    std::fs::set_permissions(&locked, std::fs::Permissions::from_mode(0o000)).unwrap();
+    let readable = std::fs::read_dir(&locked).is_ok();
+    let analyses = analyze_source_usage(repo.path(), &[request_contract()], None).unwrap();
+    std::fs::set_permissions(&locked, std::fs::Permissions::from_mode(0o700)).unwrap();
+    if readable {
+        return;
+    }
+    assert_eq!(
+        summary(&analyses[0].usages),
+        vec![
+            "import src/client.ts:1 request",
+            "call src/client.ts:2 request.get"
+        ]
+    );
+}
+
 #[test]
 fn keeps_dependency_and_fixture_trees_out_of_ruby_usage_while_reading_them_for_other_languages() {
     let contracts = vec![
