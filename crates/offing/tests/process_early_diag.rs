@@ -35,7 +35,7 @@ fn process_early_exit_diag() {
     let fixture = fixture_dir();
     let parent = fixture.join("parent.cjs");
     let mut results = Vec::new();
-    for mode in ["inherit", "fds", "streams"] {
+    for mode in ["inherit", "detached", "natural", "detached-natural"] {
         let rust_dir = temp_dir(&format!("rust-{mode}"));
         let started = Instant::now();
         let rust_output = offing::port::agent_drivers::process::run_process(

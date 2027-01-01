@@ -13,15 +13,18 @@ const stdio =
     : mode === "streams"
       ? ["ignore", process.stdout, process.stderr]
       : ["ignore", "inherit", "inherit"];
-const child = spawn(process.execPath, [path.join(fixtureDir, "child.cjs")], { stdio });
+const detached = mode.startsWith("detached");
+const natural = mode.endsWith("natural");
+const child = spawn(process.execPath, [path.join(fixtureDir, "child.cjs")], { stdio, detached });
 child.unref();
 
 function waitForChild() {
   if (fs.existsSync(ready)) {
     fs.writeFileSync(exited, "0");
-    process.exit(0);
+    if (!natural) process.exit(0);
+  } else {
+    setTimeout(waitForChild, 10);
   }
-  setTimeout(waitForChild, 10);
 }
 
 waitForChild();
