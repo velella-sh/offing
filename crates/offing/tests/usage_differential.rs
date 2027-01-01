@@ -377,6 +377,7 @@ fn adapter(input: &Value) -> Result<Outcome, String> {
                 } else {
                     None
                 },
+                memory_statistics: None,
             };
             let analyses = analyze_source_usage_with_options(tree.path(), &contracts, &mut options)
                 .map_err(|error| error.message)?;

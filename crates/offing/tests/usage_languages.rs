@@ -194,6 +194,7 @@ fn javascript_alias_density_is_capped_and_ordinary_files_are_not() {
         parser: true,
         file_system: None,
         skips: Some(&mut skips),
+        memory_statistics: None,
     };
     analyze_source_usage_with_options(
         repo.path(),
@@ -810,6 +811,43 @@ fn dart_deferred_prefixes_and_swift_aliases_and_dynamic_lookups() {
             (3, 2, "πNSClassFromString(runtimeName)".to_owned()),
         ]
     );
+}
+
+#[test]
+fn normal_usage_scan_surfaces_scan_memory_exceeded() {
+    let names: Vec<String> = (0..50)
+        .map(|index| format!("src/file-{index}.ts"))
+        .collect();
+    let source = "import request from \"request\";\nrequest.get(\"/\");\n";
+    let files: Vec<(&str, &str)> = names.iter().map(|name| (name.as_str(), source)).collect();
+    let repo = Repo::new(&files);
+    let calls = std::rc::Rc::new(std::cell::Cell::new(0usize));
+    let calls_clone = std::rc::Rc::clone(&calls);
+    let mut options = SourceUsageOptions {
+        parser: true,
+        file_system: None,
+        skips: None,
+        memory_statistics: Some(Box::new(move || {
+            calls_clone.set(calls_clone.get() + 1);
+            (900.0 * 1024.0 * 1024.0, 1000.0 * 1024.0 * 1024.0)
+        })),
+    };
+    let error = analyze_source_usage_with_options(
+        repo.path(),
+        &[js_contract(SourceLanguage::Typescript)],
+        &mut options,
+    )
+    .unwrap_err();
+    assert_eq!(error.name, "ScanMemoryError");
+    assert_eq!(error.code.as_deref(), Some("scan-memory-exceeded"));
+    assert!(
+        error
+            .message
+            .contains("heap reached 900 MB of its 1000 MB limit"),
+        "{}",
+        error.message
+    );
+    assert!(calls.get() > 0);
 }
 
 #[test]

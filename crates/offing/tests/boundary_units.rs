@@ -164,6 +164,70 @@ fn package_with_cle(effective: &str) -> Tree {
 }
 
 #[test]
+fn cle_scheduled_uses_time_of_day_when_scan_timestamp_has_no_seconds() {
+    let fixture =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/cle-ingest/dated-scheduled");
+    let repo = Tree::new("cle-dated-scheduled", &[]);
+    copy_dir(
+        &fixture,
+        &repo.root.join("node_modules").join("dated-widget"),
+    );
+    // TZ=UTC oracle comparisons for the same fixture and effective 2027-01-01T10:00:00Z:
+    // 09:30 -> scheduled/low, 10:00 -> reached/high, 10:30 -> reached/high.
+    let cases = [
+        (
+            "2027-01-01T09:30",
+            Severity::Low,
+            true,
+            "End of life scheduled (maintainer CLE)",
+            "Time-of-day CLE event. Scheduled for 2027-01-01.",
+        ),
+        (
+            "2027-01-01T10:00",
+            Severity::High,
+            false,
+            "End of life (maintainer CLE)",
+            "Time-of-day CLE event. Effective 2027-01-01.",
+        ),
+        (
+            "2027-01-01T10:30",
+            Severity::High,
+            false,
+            "End of life (maintainer CLE)",
+            "Time-of-day CLE event. Effective 2027-01-01.",
+        ),
+    ];
+    for (scan_at, severity, scheduled, title, summary) in cases {
+        let findings = ingest_cle(
+            repo.path(),
+            &CleIngestOptions {
+                scanned_at: scan_at.to_owned(),
+            },
+        )
+        .unwrap();
+        assert_eq!(findings.len(), 1, "{scan_at}");
+        let finding = &findings[0];
+        assert_eq!(
+            finding.id, "cle.endOfLife.npm-dated-widget.1:node_modules/dated-widget/cle.json:1",
+            "{scan_at}"
+        );
+        assert_eq!(
+            finding.rule_id, "cle.endOfLife.npm-dated-widget.1",
+            "{scan_at}"
+        );
+        assert_eq!(
+            finding.location.path, "node_modules/dated-widget/cle.json",
+            "{scan_at}"
+        );
+        assert_eq!(finding.deadline.as_deref(), Some("2027-01-01"), "{scan_at}");
+        assert_eq!(finding.severity, severity, "{scan_at}");
+        assert_eq!(finding.title, title, "{scan_at}");
+        assert_eq!(finding.summary, summary, "{scan_at}");
+        assert_eq!(scheduled, title.contains("scheduled"), "{scan_at}");
+    }
+}
+
+#[test]
 fn cle_scheduled_reached_and_equal_effective_dates_follow_decision_0010() {
     let scan_at = "2025-06-15T12:00:00.000Z";
     let options = CleIngestOptions {
@@ -299,6 +363,42 @@ impl EngineDetector for FileDetector {
             .unwrap(),
         ])
     }
+}
+
+#[test]
+fn kube_target_keeps_removed_apis_per_zero_and_open_minor_bounds() {
+    let repo = Tree::new(
+        "kube-bound",
+        &[(
+            "chart/Chart.yaml",
+            "apiVersion: v2\nname: c\nkubeVersion: \"<1.0\"\n",
+        )],
+    );
+    let findings = vec![
+        kube_finding("v1", "chart/templates/a.yaml", "1.0"),
+        kube_finding("v2", "plain.yaml", "1.0"),
+    ];
+    let kept = apply_kube_target(repo.path(), &findings, None).unwrap();
+    assert_eq!(
+        kept.iter()
+            .map(|finding| finding.id.as_str())
+            .collect::<Vec<_>>(),
+        vec!["v2"]
+    );
+    let repo = Tree::new(
+        "kube-wildcard",
+        &[(
+            "chart/Chart.yaml",
+            "apiVersion: v2\nname: c\nkubeVersion: \"1.x\"\n",
+        )],
+    );
+    let findings = vec![kube_finding("v1", "chart/templates/a.yaml", "1.99")];
+    assert_eq!(
+        apply_kube_target(repo.path(), &findings, None)
+            .unwrap()
+            .len(),
+        1
+    );
 }
 
 #[test]

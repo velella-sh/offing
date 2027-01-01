@@ -1,0 +1,193 @@
+[
+  {
+    "id": "engine-scan-order-findings-unclassified",
+    "input": {
+      "op": "engine.scanRepository",
+      "files": {
+        "package.json": "{}\n",
+        "go.mod": "module example\n",
+        "README.md": "readme\n"
+      },
+      "scannedAt": "2026-01-02T03:04:05.000Z",
+      "noCache": true,
+      "dataVersion": "fixture",
+      "detectors": [
+        {
+          "id": "zeta",
+          "version": "1.0",
+          "inputs": { "fileNames": ["package.json"] },
+          "mode": "analyze",
+          "findings": [
+            {
+              "id": "zeta:two",
+              "ruleId": "zeta.rule",
+              "title": "Second",
+              "summary": "Second finding",
+              "severity": "low",
+              "location": { "path": "package.json", "line": 2 },
+              "sources": [{ "title": "Source", "url": "https://example.com/zeta-two" }]
+            },
+            {
+              "id": "zeta:one",
+              "ruleId": "zeta.rule",
+              "title": "First",
+              "summary": "First finding",
+              "severity": "high",
+              "location": { "path": "package.json", "line": 1 },
+              "sources": [{ "title": "Source", "url": "https://example.com/zeta-one" }]
+            }
+          ],
+          "unclassified": [
+            {
+              "component": "owner/tool",
+              "reference": "bbb",
+              "reason": "unknown-sha",
+              "location": { "path": ".github/workflows/ci.yml", "line": 4 }
+            },
+            {
+              "component": "owner/tool",
+              "reference": "aaa",
+              "reason": "unknown-sha",
+              "location": { "path": ".github/workflows/ci.yml", "line": 2 }
+            }
+          ]
+        },
+        {
+          "id": "alpha",
+          "version": "2.0",
+          "inputs": { "fileNames": ["go.mod"] },
+          "mode": "scan",
+          "findings": [
+            {
+              "id": "alpha:one",
+              "ruleId": "alpha.rule",
+              "title": "Alpha",
+              "summary": "Alpha finding",
+              "severity": "low",
+              "location": { "path": "go.mod", "line": 1 },
+              "sources": [{ "title": "Source", "url": "https://example.com/alpha" }]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "engine-scan-coverage-empty",
+    "input": {
+      "op": "engine.scanRepository",
+      "files": {
+        "package.json": "{}\n",
+        "go.mod": "module example\n",
+        "notes.txt": "notes\n"
+      },
+      "scannedAt": "2026-01-02T03:04:05.000Z",
+      "noCache": true,
+      "dataVersion": "fixture",
+      "detectors": [
+        {
+          "id": "npm",
+          "inputs": { "fileNames": ["package.json"] },
+          "mode": "analyze",
+          "findings": [],
+          "unclassified": []
+        },
+        {
+          "id": "go",
+          "inputs": { "fileNames": ["go.mod"] },
+          "mode": "analyze",
+          "findings": [],
+          "unclassified": [
+            {
+              "component": "app",
+              "reference": "x",
+              "reason": "missing rule",
+              "location": { "path": "mystery.txt", "line": 1 }
+            }
+          ]
+        },
+        {
+          "id": "ignored",
+          "inputs": { "fileNames": ["missing.json"] },
+          "mode": "scan",
+          "findings": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "engine-scan-projects-order-and-dedup",
+    "input": {
+      "op": "engine.scanProjects",
+      "projects": [
+        {
+          "name": "zeta",
+          "files": { "package.json": "{\"name\":\"zeta\"}\n" }
+        },
+        {
+          "name": "alpha",
+          "files": { "package.json": "{\"name\":\"alpha\"}\n" }
+        }
+      ],
+      "order": ["zeta", "alpha", "zeta"],
+      "scannedAt": "2026-01-02T03:04:05.000Z",
+      "noCache": true,
+      "dataVersion": "fixture",
+      "detectors": [
+        {
+          "id": "fixture",
+          "inputs": { "fileNames": ["package.json"] },
+          "mode": "scan",
+          "findings": [
+            {
+              "id": "fixture:one",
+              "ruleId": "fixture.rule",
+              "title": "Fixture",
+              "summary": "Fixture finding",
+              "severity": "low",
+              "location": { "path": "package.json", "line": 1 },
+              "sources": [{ "title": "Source", "url": "https://example.com/fixture" }]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "engine-error-incompatible-detector-scan",
+    "input": {
+      "op": "engine.scanRepository",
+      "files": {},
+      "scannedAt": "2026-01-02T03:04:05.000Z",
+      "noCache": true,
+      "dataVersion": "fixture",
+      "detectors": [
+        {
+          "id": "bad",
+          "apiVersion": "0",
+          "mode": "scan",
+          "findings": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "engine-error-incompatible-detector-projects",
+    "input": {
+      "op": "engine.scanProjects",
+      "projects": [{ "name": "alpha", "files": { "package.json": "{}\n" } }],
+      "order": ["alpha"],
+      "scannedAt": "2026-01-02T03:04:05.000Z",
+      "noCache": true,
+      "dataVersion": "fixture",
+      "detectors": [
+        {
+          "id": "bad",
+          "apiVersion": "0",
+          "mode": "scan",
+          "findings": []
+        }
+      ]
+    }
+  }
+]

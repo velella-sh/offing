@@ -14,7 +14,7 @@ use crate::port::engine::detect::{
 };
 use crate::port::engine::discover::{list_repository_files, resolve_path};
 use crate::port::engine::report::{ScanReport, build_scan_result};
-use crate::port::engine::resolve::{sort_findings, sort_references, with_advisories_value};
+use crate::port::engine::resolve::{sort_findings, sort_references};
 use crate::port::forecast_version::public_finding;
 use crate::port::kube_target::apply_kube_target;
 use crate::port::node_file_system::NodeFileSystem;
@@ -40,7 +40,8 @@ pub use crate::port::engine::resolve::{apply_scan_selection, scan_selector_match
 
 #[derive(Default)]
 pub struct ScanOptions<'a> {
-    pub no_cache: bool,
+    /// `Some(false)` keeps the cache even when `OFFING_NO_CACHE=1`; `None` follows the environment.
+    pub no_cache: Option<bool>,
     pub cache_directory: Option<String>,
     pub file_system: Option<&'a dyn ScanFileSystem>,
     pub cache: Option<&'a mut ScanCache>,
@@ -73,6 +74,16 @@ fn date_millis(value: &str) -> Option<i64> {
 
 fn parse_scanned_at(scanned_at: Option<&str>) -> String {
     scanned_at.map(str::to_owned).unwrap_or_else(now_iso)
+}
+
+fn no_cache_setting(explicit: Option<bool>, custom_file_system_without_cache: bool) -> bool {
+    match explicit {
+        Some(value) => value,
+        None => {
+            custom_file_system_without_cache
+                || std::env::var("OFFING_NO_CACHE").as_deref() == Ok("1")
+        }
+    }
 }
 
 struct ActiveScanData {
@@ -253,6 +264,59 @@ fn public_typed_finding(value: &Value) -> CoreResult<Finding> {
         .map_err(|error| JsError::error(format!("invalid attributed finding: {error}")))
 }
 
+fn advisory_values(value: &Value) -> Option<Vec<String>> {
+    let items = value.as_array()?;
+    Some(
+        items
+            .iter()
+            .map(|item| item.as_str().unwrap_or_default().to_owned())
+            .collect(),
+    )
+}
+
+fn advisories_for(advisories: &Value, rule_id: &str) -> Option<Vec<String>> {
+    match advisories {
+        Value::Object(map) => map.get(rule_id).and_then(advisory_values),
+        Value::Array(entries) => entries.iter().find_map(|entry| {
+            let pair = entry.as_array()?;
+            if pair.len() < 2 || pair[0].as_str() != Some(rule_id) {
+                return None;
+            }
+            advisory_values(&pair[1])
+        }),
+        _ => None,
+    }
+}
+
+/// Adds advisory ids to raw engine findings before private cache carriers are stripped.
+fn with_advisories_value(findings: &[Value], advisories: &Value) -> CoreResult<Vec<Value>> {
+    let mut output = Vec::with_capacity(findings.len());
+    for finding in findings {
+        let ids = finding
+            .get("ruleId")
+            .and_then(Value::as_str)
+            .and_then(|rule_id| advisories_for(advisories, rule_id))
+            .filter(|ids| !ids.is_empty());
+        let Some(ids) = ids else {
+            output.push(finding.clone());
+            continue;
+        };
+        let mut map = match finding {
+            Value::Object(map) => map.clone(),
+            _ => {
+                output.push(finding.clone());
+                continue;
+            }
+        };
+        map.insert(
+            "advisoryIds".into(),
+            Value::Array(ids.into_iter().map(Value::String).collect()),
+        );
+        output.push(Value::Object(map));
+    }
+    Ok(output)
+}
+
 fn flatten_public_findings(analyses: &[DetectorResult]) -> CoreResult<Vec<Finding>> {
     let mut findings = Vec::new();
     for analysis in analyses {
@@ -423,9 +487,7 @@ pub fn scan_repository(
     let file_system_ref = options.file_system;
     // ScanCache owns its filesystem; a caller-supplied one cannot be attached through the Core constructor yet.
     let custom_file_system_without_cache = options.file_system.is_some() && options.cache.is_none();
-    let no_cache = options.no_cache
-        || custom_file_system_without_cache
-        || std::env::var("OFFING_NO_CACHE").as_deref() == Ok("1");
+    let no_cache = no_cache_setting(options.no_cache, custom_file_system_without_cache);
     let scanned_at = options.scanned_at.clone();
     let data_version = options.data_version.clone();
     let repository_settings = options.repository_settings.clone();
@@ -552,9 +614,7 @@ pub fn scan_projects(
     let file_system_ref = options.file_system;
     // ScanCache owns its filesystem; a caller-supplied one cannot be attached through the Core constructor yet.
     let custom_file_system_without_cache = options.file_system.is_some() && options.cache.is_none();
-    let no_cache = options.no_cache
-        || custom_file_system_without_cache
-        || std::env::var("OFFING_NO_CACHE").as_deref() == Ok("1");
+    let no_cache = no_cache_setting(options.no_cache, custom_file_system_without_cache);
     let scanned_at = options.scanned_at.clone();
     let data_version = options.data_version.clone();
     let repository_settings = options.repository_settings.clone();
@@ -617,6 +677,9 @@ pub fn scan_projects(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::port::forecast_version::{forecast_version, public_finding};
+    use crate::port::paid_support::apply_paid_support;
+    use crate::types::Severity;
 
     #[test]
     fn parses_javascript_integer_prefixes() {
@@ -629,5 +692,52 @@ mod tests {
         assert_eq!(parse_js_int(""), None);
         assert_eq!(parse_js_int("\u{feff}5"), Some(5));
         assert_eq!(parse_js_int("\u{85}5"), None);
+    }
+
+    #[test]
+    fn advisories_are_added_before_private_carriers_are_stripped() {
+        let raw = json!({
+            "id": "a",
+            "ruleId": "npm.x",
+            "detector": "npm",
+            "title": "T",
+            "summary": "S",
+            "severity": "low",
+            "confidence": "exact",
+            "location": {"path": "a"},
+            "sources": [],
+            "offingForecastVersion": "3.12",
+            "offingSupport": {
+                "dated": true,
+                "options": [{
+                    "provider": "ubuntu-pro",
+                    "plan": "esm-apps",
+                    "distribution": "ubuntu",
+                    "release": "24.04",
+                    "until": "2034-04-25"
+                }]
+            }
+        });
+        let with_adv = with_advisories_value(&[raw], &json!([["npm.x", ["GHSA-1"]]])).unwrap();
+        assert_eq!(with_adv[0]["advisoryIds"], json!(["GHSA-1"]));
+        let public = public_finding(&with_adv[0]).unwrap();
+        assert!(public.get("offingForecastVersion").is_none());
+        assert!(public.get("offingSupport").is_none());
+        assert_eq!(forecast_version(&public).unwrap().as_deref(), Some("3.12"));
+        let finding: Finding = serde_json::from_value(public).unwrap();
+        let supported = apply_paid_support(
+            &[finding],
+            &[json!({
+                "provider": "ubuntu-pro",
+                "plan": "esm-apps",
+                "distribution": "ubuntu",
+                "release": "24.04",
+                "entitlement": "active"
+            })],
+            "2025-01-01",
+        )
+        .unwrap();
+        assert_eq!(supported[0].severity, Severity::Low);
+        assert_eq!(supported[0].deadline.as_deref(), Some("2034-04-25"));
     }
 }

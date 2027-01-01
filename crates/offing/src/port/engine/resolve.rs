@@ -136,35 +136,6 @@ pub fn with_advisories(findings: &[Finding], advisories: &Value) -> CoreResult<V
     Ok(output)
 }
 
-/// Adds advisory ids to raw engine findings before private cache carriers are stripped.
-pub fn with_advisories_value(findings: &[Value], advisories: &Value) -> CoreResult<Vec<Value>> {
-    let mut output = Vec::with_capacity(findings.len());
-    for finding in findings {
-        let ids = finding
-            .get("ruleId")
-            .and_then(Value::as_str)
-            .and_then(|rule_id| advisories_for(advisories, rule_id))
-            .filter(|ids| !ids.is_empty());
-        let Some(ids) = ids else {
-            output.push(finding.clone());
-            continue;
-        };
-        let mut map = match finding {
-            Value::Object(map) => map.clone(),
-            _ => {
-                output.push(finding.clone());
-                continue;
-            }
-        };
-        map.insert(
-            "advisoryIds".into(),
-            Value::Array(ids.into_iter().map(Value::String).collect()),
-        );
-        output.push(Value::Object(map));
-    }
-    Ok(output)
-}
-
 /// Sorts findings by their stable id so output is deterministic.
 pub fn sort_findings(findings: &[Finding]) -> CoreResult<Vec<Finding>> {
     let mut output = Vec::with_capacity(findings.len());
@@ -178,9 +149,6 @@ pub fn sort_findings(findings: &[Finding]) -> CoreResult<Vec<Finding>> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::port::forecast_version::{forecast_version, public_finding};
-    use crate::port::paid_support::apply_paid_support;
-    use crate::types::Severity;
     use serde_json::json;
 
     #[test]
@@ -195,52 +163,5 @@ mod tests {
         finding.advisory_ids = None;
         let result = with_advisories(&[finding], &json!([["npm.x", ["GHSA-1"]]])).unwrap();
         assert_eq!(result[0].advisory_ids, Some(vec!["GHSA-1".to_owned()]));
-    }
-
-    #[test]
-    fn advisories_are_added_before_private_carriers_are_stripped() {
-        let raw = json!({
-            "id": "a",
-            "ruleId": "npm.x",
-            "detector": "npm",
-            "title": "T",
-            "summary": "S",
-            "severity": "low",
-            "confidence": "exact",
-            "location": {"path": "a"},
-            "sources": [],
-            "offingForecastVersion": "3.12",
-            "offingSupport": {
-                "dated": true,
-                "options": [{
-                    "provider": "ubuntu-pro",
-                    "plan": "esm-apps",
-                    "distribution": "ubuntu",
-                    "release": "24.04",
-                    "until": "2034-04-25"
-                }]
-            }
-        });
-        let with_adv = with_advisories_value(&[raw], &json!([["npm.x", ["GHSA-1"]]])).unwrap();
-        assert_eq!(with_adv[0]["advisoryIds"], json!(["GHSA-1"]));
-        let public = public_finding(&with_adv[0]).unwrap();
-        assert!(public.get("offingForecastVersion").is_none());
-        assert!(public.get("offingSupport").is_none());
-        assert_eq!(forecast_version(&public).unwrap().as_deref(), Some("3.12"));
-        let finding: Finding = serde_json::from_value(public).unwrap();
-        let supported = apply_paid_support(
-            &[finding],
-            &[json!({
-                "provider": "ubuntu-pro",
-                "plan": "esm-apps",
-                "distribution": "ubuntu",
-                "release": "24.04",
-                "entitlement": "active"
-            })],
-            "2025-01-01",
-        )
-        .unwrap();
-        assert_eq!(supported[0].severity, Severity::Low);
-        assert_eq!(supported[0].deadline.as_deref(), Some("2034-04-25"));
     }
 }

@@ -1,6 +1,7 @@
 use std::cell::RefCell;
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
+use std::sync::OnceLock;
 use std::sync::atomic::{AtomicU64, Ordering};
 
 use offing::port::node_file_system::NodeFileSystem;
@@ -385,6 +386,7 @@ fn analysis_reads_the_first_file_before_it_has_statted_the_rest_of_the_tree() {
         parser: true,
         file_system: Some(&fs),
         skips: None,
+        memory_statistics: None,
     };
     let analyses =
         analyze_source_usage_with_options(repo.path(), &[request_contract()], &mut options)
@@ -394,12 +396,78 @@ fn analysis_reads_the_first_file_before_it_has_statted_the_rest_of_the_tree() {
     assert!(at_first > 0 && at_first < 60, "statted {at_first}");
 }
 
-#[test]
-fn parses_the_usage_parity_fixtures_and_lists_engine_differences() {
-    let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/usage-parity");
-    let repo_path = fixture.to_str().unwrap();
-    let corpus_contracts = vec![
-        request_contract(),
+#[derive(Clone, Debug, PartialEq)]
+struct ParityDifferences {
+    shared: Vec<String>,
+    only_regex: Vec<String>,
+    only_tree_sitter: Vec<String>,
+}
+
+struct RepositoryParity {
+    corpus: ParityDifferences,
+    registry: ParityDifferences,
+    invalid_corpus_only_regex: Vec<String>,
+}
+
+fn corpus_contracts() -> Vec<SourceUsageContract> {
+    let mut request_matchers = Vec::new();
+    for language in [SourceLanguage::Javascript, SourceLanguage::Typescript] {
+        request_matchers.push(UsageMatcher::Import {
+            language,
+            module: "request".into(),
+        });
+        request_matchers.push(UsageMatcher::Call {
+            language,
+            module: "request".into(),
+            targets: vec!["default".into(), "get".into(), "post".into()],
+        });
+    }
+    let mut node_matchers = Vec::new();
+    for language in [SourceLanguage::Javascript, SourceLanguage::Typescript] {
+        node_matchers.extend([
+            UsageMatcher::Import {
+                language,
+                module: "node:fs/promises".into(),
+            },
+            UsageMatcher::Call {
+                language,
+                module: "node:fs/promises".into(),
+                targets: ["readFile", "writeFile", "mkdir", "readdir", "rm"]
+                    .iter()
+                    .map(|target| (*target).into())
+                    .collect(),
+            },
+            UsageMatcher::Import {
+                language,
+                module: "node:path".into(),
+            },
+            UsageMatcher::Call {
+                language,
+                module: "node:path".into(),
+                targets: ["join", "resolve", "dirname", "relative"]
+                    .iter()
+                    .map(|target| (*target).into())
+                    .collect(),
+            },
+            UsageMatcher::Import {
+                language,
+                module: "node:assert/strict".into(),
+            },
+            UsageMatcher::Call {
+                language,
+                module: "node:assert/strict".into(),
+                targets: ["default", "equal", "deepEqual"]
+                    .iter()
+                    .map(|target| (*target).into())
+                    .collect(),
+            },
+        ]);
+    }
+    vec![
+        SourceUsageContract {
+            id: "request".into(),
+            matchers: request_matchers,
+        },
         SourceUsageContract {
             id: "requests".into(),
             matchers: vec![
@@ -416,77 +484,298 @@ fn parses_the_usage_parity_fixtures_and_lists_engine_differences() {
         },
         SourceUsageContract {
             id: "node-modules".into(),
-            matchers: vec![
-                UsageMatcher::Import {
-                    language: SourceLanguage::Javascript,
-                    module: "node:fs/promises".into(),
-                },
-                UsageMatcher::Call {
-                    language: SourceLanguage::Javascript,
-                    module: "node:fs/promises".into(),
-                    targets: vec![
-                        "readFile".into(),
-                        "writeFile".into(),
-                        "mkdir".into(),
-                        "readdir".into(),
-                        "rm".into(),
-                    ],
-                },
-                UsageMatcher::Import {
-                    language: SourceLanguage::Javascript,
-                    module: "node:path".into(),
-                },
-                UsageMatcher::Call {
-                    language: SourceLanguage::Javascript,
-                    module: "node:path".into(),
-                    targets: vec![
-                        "join".into(),
-                        "resolve".into(),
-                        "dirname".into(),
-                        "relative".into(),
-                    ],
-                },
-            ],
+            matchers: node_matchers,
         },
-    ];
-    let regex = analyze_source_usage(
-        repo_path,
-        &corpus_contracts,
-        Some(&json!({"parser": false})),
-    )
+    ]
+}
+
+fn registry_contracts() -> Vec<SourceUsageContract> {
+    let value: serde_json::Value = serde_json::from_str(include_str!(
+        "fixtures/usage-parity/registry-contracts.json"
+    ))
     .unwrap();
-    let parsed = analyze_source_usage(repo_path, &corpus_contracts, None).unwrap();
-    let collect = |analyses: &[offing::types::SourceUsageAnalysis]| -> BTreeSet<String> {
-        analyses
-            .iter()
-            .flat_map(|analysis| {
-                analysis.usages.iter().map(move |usage| {
-                    format!(
-                        "{} {} {}:{} {}",
-                        analysis.contract_id,
-                        match usage.kind {
-                            SourceUsageKind::Import => "import",
-                            SourceUsageKind::Call => "call",
-                            SourceUsageKind::ConfigKey => "config-key",
-                            SourceUsageKind::Symbol => "symbol",
-                        },
-                        usage.location.path,
-                        usage.location.line.unwrap_or(0.0) as i64,
-                        usage.symbol
-                    )
-                })
-            })
-            .collect()
-    };
-    let regex_hits = collect(&regex);
-    let parsed_hits = collect(&parsed);
-    let shared: Vec<&String> = regex_hits.intersection(&parsed_hits).collect();
-    let only_regex: Vec<String> = regex_hits.difference(&parsed_hits).cloned().collect();
-    let only_tree: Vec<String> = parsed_hits.difference(&regex_hits).cloned().collect();
-    assert!(shared.len() >= 20);
-    assert_eq!(only_regex, vec!["request call view.tsx:4 request.get"]);
     assert_eq!(
-        only_tree,
+        value["baseline"],
+        "52da4272b3bb7ca75d0ce2c981af70c2c40c07d2"
+    );
+    serde_json::from_value(value["contracts"].clone()).unwrap()
+}
+
+fn usage_kind_name(kind: SourceUsageKind) -> &'static str {
+    match kind {
+        SourceUsageKind::Import => "import",
+        SourceUsageKind::Call => "call",
+        SourceUsageKind::ConfigKey => "config-key",
+        SourceUsageKind::Symbol => "symbol",
+    }
+}
+
+fn parity_identifier(contract_id: &str, usage: &SourceUsage) -> String {
+    format!(
+        "{contract_id} {} {}:{} {}",
+        usage_kind_name(usage.kind),
+        usage.location.path,
+        usage.location.line.unwrap_or(0.0) as i64,
+        usage.symbol
+    )
+}
+
+fn parity_language(path: &Path) -> Option<SourceLanguage> {
+    let extension = path.extension()?.to_str()?.to_ascii_lowercase();
+    match extension.as_str() {
+        "js" | "jsx" | "mjs" | "cjs" => Some(SourceLanguage::Javascript),
+        "ts" | "tsx" | "mts" | "cts" => Some(SourceLanguage::Typescript),
+        "py" => Some(SourceLanguage::Python),
+        _ => None,
+    }
+}
+
+fn parity_files(
+    directory: &Path,
+    root: &Path,
+    files: &mut Vec<(PathBuf, String)>,
+) -> Result<(), String> {
+    let mut entries = std::fs::read_dir(directory)
+        .map_err(|error| error.to_string())?
+        .collect::<Result<Vec<_>, _>>()
+        .map_err(|error| error.to_string())?;
+    entries.sort_by_key(|entry| entry.file_name());
+    for entry in entries {
+        let path = entry.path();
+        let file_type = entry.file_type().map_err(|error| error.to_string())?;
+        if file_type.is_dir() {
+            parity_files(&path, root, files)?;
+        } else if file_type.is_file() && parity_language(&path).is_some() {
+            let relative = path
+                .strip_prefix(root)
+                .map_err(|error| error.to_string())?
+                .to_string_lossy()
+                .replace('\\', "/");
+            files.push((path, relative));
+        }
+    }
+    Ok(())
+}
+
+fn parity_regex_hits(
+    root: &str,
+    contracts: &[SourceUsageContract],
+) -> Result<BTreeSet<String>, String> {
+    let analyses = analyze_source_usage(root, contracts, Some(&json!({"parser": false})))
+        .map_err(|error| error.message)?;
+    Ok(analyses
+        .iter()
+        .flat_map(|analysis| {
+            analysis
+                .usages
+                .iter()
+                .map(move |usage| parity_identifier(&analysis.contract_id, usage))
+        })
+        .collect())
+}
+
+fn parity_parsed_hits(
+    root: &str,
+    contracts: &[SourceUsageContract],
+) -> Result<BTreeSet<String>, String> {
+    let root_path = Path::new(root);
+    let mut files = Vec::new();
+    parity_files(root_path, root_path, &mut files)?;
+    files.sort_by(|left, right| left.1.cmp(&right.1));
+    let mut hits = BTreeSet::new();
+    for (absolute, relative) in files {
+        let source = std::fs::read_to_string(&absolute).map_err(|error| error.to_string())?;
+        let language =
+            parity_language(&absolute).ok_or_else(|| format!("{relative} has no language"))?;
+        let parsed = if language == SourceLanguage::Python {
+            offing::port::usage::python::analyze_python_file(&relative, &source, contracts)
+        } else {
+            offing::port::usage::javascript::analyze_javascript_file(
+                &relative, language, &source, contracts,
+            )
+        }
+        .map_err(|error| error.message)?;
+        let parsed = parsed.ok_or_else(|| format!("{relative} parsed"))?;
+        for (contract_id, usages) in parsed.by_contract {
+            for usage in usages {
+                hits.insert(parity_identifier(&contract_id, &usage));
+            }
+        }
+    }
+    Ok(hits)
+}
+
+fn parity_differences(
+    root: &str,
+    contracts: &[SourceUsageContract],
+) -> Result<ParityDifferences, String> {
+    let regex = parity_regex_hits(root, contracts)?;
+    let parsed = parity_parsed_hits(root, contracts)?;
+    Ok(ParityDifferences {
+        shared: regex.intersection(&parsed).cloned().collect(),
+        only_regex: regex.difference(&parsed).cloned().collect(),
+        only_tree_sitter: parsed.difference(&regex).cloned().collect(),
+    })
+}
+
+fn is_not_a_call_of_the_import(root: &str, entry: &str) -> bool {
+    let parts: Vec<&str> = entry.split(' ').collect();
+    if parts.len() < 4 {
+        return false;
+    }
+    let location = parts[2];
+    let symbol = parts[3];
+    let Some((path, line)) = location.rsplit_once(':') else {
+        return false;
+    };
+    let Ok(line) = line.parse::<usize>() else {
+        return false;
+    };
+    let Ok(source) = std::fs::read_to_string(Path::new(root).join(path)) else {
+        return false;
+    };
+    let lines = offing::port::usage::support::split_lines(&source);
+    let Some(text) = lines.get(line.saturating_sub(1)) else {
+        return false;
+    };
+    let name = symbol.rsplit('.').next().unwrap_or(symbol);
+    let member_call = offing::port::usage::support::regex(&format!(r"\.\s*{name}\s*\("))
+        .ok()
+        .is_some_and(|pattern| pattern.is_match(text).unwrap_or(false))
+        && !offing::port::usage::support::regex(&format!(r"(?<![A-Za-z0-9_$.]){name}\s*\("))
+            .ok()
+            .is_some_and(|pattern| pattern.is_match(text).unwrap_or(false));
+    let signature =
+        offing::port::usage::support::regex(&format!(r"^\s*{name}\s*\(.*\)\s*:\s*[^;]+;\s*$"))
+            .ok()
+            .is_some_and(|pattern| pattern.is_match(text).unwrap_or(false));
+    member_call || signature
+}
+
+fn copy_parity_tree(from: &Path, to: &Path) -> Result<(), String> {
+    std::fs::create_dir_all(to).map_err(|error| error.to_string())?;
+    for entry in std::fs::read_dir(from).map_err(|error| error.to_string())? {
+        let entry = entry.map_err(|error| error.to_string())?;
+        let path = entry.path();
+        let file_type = entry.file_type().map_err(|error| error.to_string())?;
+        if file_type.is_dir() {
+            if entry.file_name() == "node_modules" {
+                continue;
+            }
+            copy_parity_tree(&path, &to.join(entry.file_name()))?;
+        } else if file_type.is_file() {
+            let extension = path.extension().and_then(|value| value.to_str());
+            let allowed = matches!(
+                extension,
+                None | Some("ts" | "tsx" | "js" | "mjs" | "cjs" | "py")
+            );
+            if allowed {
+                std::fs::copy(&path, to.join(entry.file_name()))
+                    .map_err(|error| error.to_string())?;
+            }
+        }
+    }
+    Ok(())
+}
+
+fn compute_repository_parity() -> Result<RepositoryParity, String> {
+    let worktree = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let id = COUNTER.fetch_add(1, Ordering::Relaxed);
+    let root =
+        std::env::temp_dir().join(format!("offing-usage-parity-{}-{id}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&root);
+    std::fs::create_dir_all(&root).map_err(|error| error.to_string())?;
+    let compute = || -> Result<RepositoryParity, String> {
+        for directory in ["src", "tools", "benchmarks", "examples"] {
+            copy_parity_tree(&worktree.join(directory), &root.join(directory))?;
+        }
+        let corpus_contracts = corpus_contracts();
+        let registry = registry_contracts();
+        let corpus_ids: BTreeSet<String> = corpus_contracts
+            .iter()
+            .map(|contract| contract.id.clone())
+            .collect();
+        let registry_ids: BTreeSet<String> = registry
+            .iter()
+            .map(|contract| contract.id.clone())
+            .collect();
+        assert!(
+            corpus_ids.is_disjoint(&registry_ids),
+            "corpus and registry contract ids collide"
+        );
+        let mut all = corpus_contracts;
+        all.extend(registry.clone());
+        let root_text = root.to_str().ok_or("non-UTF-8 corpus root")?;
+        let differences = parity_differences(root_text, &all)?;
+        let keep = |ids: &BTreeSet<String>| {
+            let mine = |entry: &String| {
+                entry
+                    .split_once(' ')
+                    .is_some_and(|(id, _)| ids.contains(id))
+            };
+            ParityDifferences {
+                shared: differences
+                    .shared
+                    .iter()
+                    .filter(|entry| mine(entry))
+                    .cloned()
+                    .collect(),
+                only_regex: differences
+                    .only_regex
+                    .iter()
+                    .filter(|entry| mine(entry))
+                    .cloned()
+                    .collect(),
+                only_tree_sitter: differences
+                    .only_tree_sitter
+                    .iter()
+                    .filter(|entry| mine(entry))
+                    .cloned()
+                    .collect(),
+            }
+        };
+        let corpus = keep(&corpus_ids);
+        let invalid_corpus_only_regex = corpus
+            .only_regex
+            .iter()
+            .filter(|entry| !is_not_a_call_of_the_import(root_text, entry))
+            .cloned()
+            .collect();
+        Ok(RepositoryParity {
+            corpus,
+            registry: keep(&registry_ids),
+            invalid_corpus_only_regex,
+        })
+    };
+    let result = compute();
+    let _ = std::fs::remove_dir_all(&root);
+    result
+}
+
+static REPOSITORY_PARITY: OnceLock<Result<RepositoryParity, String>> = OnceLock::new();
+
+fn repository_parity() -> &'static RepositoryParity {
+    REPOSITORY_PARITY
+        .get_or_init(compute_repository_parity)
+        .as_ref()
+        .unwrap_or_else(|error| panic!("repository parity failed: {error}"))
+}
+
+fn parity_fixture_path() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/usage-parity")
+}
+
+#[test]
+fn parses_the_usage_parity_fixtures_and_lists_engine_differences() {
+    let fixture = parity_fixture_path();
+    let differences = parity_differences(fixture.to_str().unwrap(), &corpus_contracts()).unwrap();
+    assert!(differences.shared.len() >= 20);
+    assert_eq!(
+        differences.only_regex,
+        vec!["request call view.tsx:4 request.get"]
+    );
+    assert_eq!(
+        differences.only_tree_sitter,
         vec![
             "request call modern.mts:10 request.get",
             "request call modern.mts:15 request.get",
@@ -495,4 +784,46 @@ fn parses_the_usage_parity_fixtures_and_lists_engine_differences() {
             "requests call modern.py:6 requests.get",
         ]
     );
+}
+
+#[test]
+fn registry_contracts_on_fixtures_differ_only_by_parser_visible_forms() {
+    let registry = registry_contracts();
+    assert!(registry.len() > 50);
+    let fixture = parity_fixture_path();
+    let differences = parity_differences(fixture.to_str().unwrap(), &registry).unwrap();
+    assert!(differences.shared.len() >= 10);
+    assert_eq!(
+        differences.only_regex,
+        vec!["npm.package.request.deprecated call view.tsx:4 request.get"]
+    );
+    assert_eq!(
+        differences.only_tree_sitter,
+        vec![
+            "npm.package.request.deprecated call modern.mts:10 request.get",
+            "npm.package.request.deprecated call modern.mts:15 request.get",
+            "npm.package.request.deprecated call modern.mts:8 request.post",
+            "npm.package.request.deprecated import modern.mts:5 request",
+        ]
+    );
+}
+
+#[test]
+fn repository_sources_lose_nothing_and_drop_only_false_regex_calls() {
+    let parity = repository_parity();
+    assert!(parity.corpus.shared.len() >= 100);
+    assert!(!parity.corpus.only_regex.is_empty());
+    assert!(
+        parity.invalid_corpus_only_regex.is_empty(),
+        "{:?}",
+        parity.invalid_corpus_only_regex
+    );
+    assert_eq!(parity.corpus.only_tree_sitter, Vec::<String>::new());
+}
+
+#[test]
+fn repository_sources_registry_contracts_agree_between_engines() {
+    let parity = repository_parity();
+    assert_eq!(parity.registry.only_regex, Vec::<String>::new());
+    assert_eq!(parity.registry.only_tree_sitter, Vec::<String>::new());
 }

@@ -9,13 +9,17 @@ use serde_json::Value;
 
 use crate::port::config::load_config;
 use crate::port::detectors::kubernetes::parse_helm::{MAXIMUM_INPUT_BYTES, parse_chart};
-use crate::port::kube_release::{Release, parse_kube_version};
+use crate::port::kube_release::parse_kube_version;
 use crate::port::node_file_system::NodeFileSystem;
 use crate::port::offing_error::{js_join, js_trim, js_truthy, node_fs_error};
 use crate::port::required::{CoreResult, JsError};
 use crate::types::{Finding, ScanFileSystem};
 
 pub const KUBE_VERSION_ENV: &str = "OFFING_KUBE_VERSION";
+
+/// A `[major, minor]` release or bound. Bounds can be negative (`<1.0` is `[1, -1]`) or the JS safe integer limit.
+pub type Release = (i64, i64);
+const MAX_SAFE_MINOR: i64 = 9_007_199_254_740_991;
 
 /// `--kube-version` sets the process target. Kept in memory instead of `std::env::set_var`,
 /// which is unsafe in Rust 2024.
@@ -120,9 +124,9 @@ fn env_kube_version() -> Option<String> {
 /// ```
 pub fn compare(left: &Release, right: &Release) -> i32 {
     let difference = if left.0 != right.0 {
-        i64::from(left.0) - i64::from(right.0)
+        left.0 - right.0
     } else {
-        i64::from(left.1) - i64::from(right.1)
+        left.1 - right.1
     };
     difference.clamp(i64::from(i32::MIN), i64::from(i32::MAX)) as i32
 }
@@ -134,21 +138,19 @@ pub fn upper_bound(comparator: &str) -> Option<Release> {
     let major_text = captures.get(2)?.as_str();
     let minor_text = captures.get(3).map(|group| group.as_str());
     let patch_text = captures.get(4).map(|group| group.as_str());
-    let major = major_text.parse::<u32>().ok()?;
+    let major = major_text.parse::<i64>().ok()?;
     let minor = match minor_text {
-        Some(text) if text.bytes().all(|byte| byte.is_ascii_digit()) => text.parse::<u32>().ok(),
+        Some(text) if text.bytes().all(|byte| byte.is_ascii_digit()) => text.parse::<i64>().ok(),
         _ => None,
     };
     if operator == "<" {
         let patch_positive = patch_text
             .and_then(|text| text.parse::<f64>().ok())
             .is_some_and(|patch| patch > 0.0);
-        let bound = minor
-            .unwrap_or(0)
-            .saturating_sub(u32::from(!patch_positive));
+        let bound = minor.unwrap_or(0) - i64::from(!patch_positive);
         return Some((major, bound));
     }
-    Some((major, minor.unwrap_or(u32::MAX)))
+    Some((major, minor.unwrap_or(MAX_SAFE_MINOR)))
 }
 
 /// The newest release a chart's `kubeVersion` constraint allows. `None` when it is open-ended or uses a form this
@@ -231,7 +233,7 @@ pub fn configured_target(root: &str, settings: Option<&Value>) -> CoreResult<Opt
         .with_code("invalid-argument"));
     };
     match parse_kube_version(text) {
-        Some(release) => Ok(Some(release)),
+        Some((major, minor)) => Ok(Some((i64::from(major), i64::from(minor)))),
         None => Err(JsError::new(
             "OffingError",
             format!("Kubernetes version must look like 1.29, not \"{text}\"."),
@@ -282,11 +284,11 @@ pub fn apply_kube_target(
             removed_in().captures(&finding.summary).map(|captures| {
                 let major = captures
                     .get(1)
-                    .and_then(|group| group.as_str().parse::<u32>().ok())
+                    .and_then(|group| group.as_str().parse::<i64>().ok())
                     .unwrap_or(0);
                 let minor = captures
                     .get(2)
-                    .and_then(|group| group.as_str().parse::<u32>().ok())
+                    .and_then(|group| group.as_str().parse::<i64>().ok())
                     .unwrap_or(0);
                 (major, minor)
             })
@@ -323,7 +325,7 @@ mod tests {
 
     #[test]
     fn reads_chart_constraints_like_baseline() {
-        let cases: [(&str, Option<Release>); 10] = [
+        let cases: [(&str, Option<Release>); 20] = [
             (">=1.19.0-0 <1.22.0-0", Some((1, 21))),
             (">= 1.19, < 1.22.5", Some((1, 22))),
             ("<=1.24", Some((1, 24))),
@@ -334,6 +336,16 @@ mod tests {
             ("^1.19", None),
             ("<1.20 || >=1.25", None),
             ("latest", None),
+            ("<1.0", Some((1, -1))),
+            ("<1.0.0", Some((1, -1))),
+            ("<1.0.1", Some((1, 0))),
+            ("<2", Some((2, -1))),
+            ("<0.0", Some((0, -1))),
+            ("<=1.0", Some((1, 0))),
+            ("~1.0", Some((1, 0))),
+            ("1.x", Some((1, MAX_SAFE_MINOR))),
+            ("1.0 - 1.2", Some((1, 2))),
+            ("*", None),
         ];
         for (constraint, expected) in cases {
             assert_eq!(newest_allowed(constraint), expected, "{constraint}");
@@ -345,5 +357,9 @@ mod tests {
         assert!(compare(&(1, 22), &(1, 21)) > 0);
         assert_eq!(compare(&(1, 21), &(1, 21)), 0);
         assert!(compare(&(1, 20), &(1, 21)) < 0);
+        assert!(compare(&(1, 0), &(1, -1)) > 0);
+        assert_eq!(upper_bound("*"), None);
+        assert_eq!(upper_bound("1.x"), Some((1, MAX_SAFE_MINOR)));
+        assert_eq!(upper_bound("<1.0"), Some((1, -1)));
     }
 }

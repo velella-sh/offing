@@ -122,6 +122,11 @@ fn parse_js_date(text: &str) -> Option<i64> {
     {
         return Some(local.timestamp_millis());
     }
+    if let Ok(value) = chrono::NaiveDateTime::parse_from_str(&normalized, "%Y-%m-%dT%H:%M")
+        && let Some(local) = value.and_local_timezone(chrono::Utc).single()
+    {
+        return Some(local.timestamp_millis());
+    }
     if let Ok(value) = chrono::DateTime::parse_from_rfc2822(text) {
         return Some(value.timestamp_millis());
     }

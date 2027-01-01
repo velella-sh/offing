@@ -21,7 +21,7 @@ use crate::port::usage::impact::impact_for;
 use crate::port::usage::import_readers::file_imports;
 use crate::port::usage::imports::swift_aliases;
 use crate::port::usage::masking::{MaskState, mask_code_line};
-use crate::port::usage::memory_guard::MemoryGuard;
+use crate::port::usage::memory_guard::{HeapStatistics, MemoryGuard, open_memory_guard};
 use crate::port::usage::module_matches::module_matches;
 use crate::port::usage::parsers::parsed_usages;
 use crate::port::usage::php::php_uses;
@@ -55,6 +55,7 @@ pub struct SourceUsageOptions<'a> {
     pub parser: bool,
     pub file_system: Option<&'a dyn crate::types::ScanFileSystem>,
     pub skips: Option<&'a mut Vec<String>>,
+    pub memory_statistics: Option<HeapStatistics>,
 }
 
 impl Default for SourceUsageOptions<'_> {
@@ -63,6 +64,7 @@ impl Default for SourceUsageOptions<'_> {
             parser: true,
             file_system: None,
             skips: None,
+            memory_statistics: None,
         }
     }
 }
@@ -353,6 +355,7 @@ fn analyze_with_file_system(
     parser: bool,
     skips: &mut Option<&mut Vec<String>>,
     file_system: &dyn crate::types::ScanFileSystem,
+    mut guard: MemoryGuard,
 ) -> CoreResult<Vec<SourceUsageAnalysis>> {
     let relevant: HashSet<SourceLanguage> = contracts
         .iter()
@@ -364,7 +367,6 @@ fn analyze_with_file_system(
         })
         .collect();
     let mut recorder = UsageRecorder::new(contracts);
-    let mut guard = MemoryGuard::default_guard();
     let resolved_root = resolve_path(root);
     let mut walk_error: Option<JsError> = None;
     {
@@ -468,7 +470,8 @@ pub fn analyze_source_usage_with_options(
     let file_system = options.file_system.unwrap_or(&default_file_system);
     let parser = options.parser;
     let mut skips = options.skips.take();
-    let result = analyze_with_file_system(root, contracts, parser, &mut skips, file_system);
+    let guard = open_memory_guard(options.memory_statistics.take());
+    let result = analyze_with_file_system(root, contracts, parser, &mut skips, file_system, guard);
     options.skips = skips;
     result
 }
@@ -488,9 +491,23 @@ pub fn analyze_source_usage(
         .and_then(MemoryFileSystem::from_value);
     if let Some(memory) = memory {
         let mut skips = None;
-        return analyze_with_file_system(root, contracts, parser, &mut skips, &memory);
+        return analyze_with_file_system(
+            root,
+            contracts,
+            parser,
+            &mut skips,
+            &memory,
+            open_memory_guard(None),
+        );
     }
     let mut skips = None;
     let default_file_system = NodeFileSystem;
-    analyze_with_file_system(root, contracts, parser, &mut skips, &default_file_system)
+    analyze_with_file_system(
+        root,
+        contracts,
+        parser,
+        &mut skips,
+        &default_file_system,
+        open_memory_guard(None),
+    )
 }

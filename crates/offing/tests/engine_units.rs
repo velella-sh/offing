@@ -353,7 +353,7 @@ fn scan_attributes_confidences_sorts_findings_and_records_no_detector_cache_mani
     .with_version("2.0");
     let mut options = ScanOptions {
         scanned_at: Some("2026-01-02T03:04:05.000Z".into()),
-        no_cache: true,
+        no_cache: Some(true),
         data_version: Some("test-data".into()),
         ..Default::default()
     };
@@ -458,7 +458,7 @@ fn no_cache_skips_cache_writes_and_reports_unclassified_references() {
         })
     });
     let mut options = ScanOptions {
-        no_cache: true,
+        no_cache: Some(true),
         ..Default::default()
     };
     let result = scan_repository(repo.path(), &[&detector], Some(&mut options)).unwrap();
@@ -471,13 +471,192 @@ fn no_cache_skips_cache_writes_and_reports_unclassified_references() {
     );
 }
 
+fn no_cache_scenarios(env_no_cache: bool) {
+    let repo = Scratch::new("tri-state-scan", &[("package.json", "{}\n")]);
+    let calls = Rc::new(RefCell::new(0usize));
+    let calls_clone = Rc::clone(&calls);
+    let detector = StubDetector::new("fixture", move |_| {
+        *calls_clone.borrow_mut() += 1;
+        Ok(vec![detector_finding("package.json")])
+    })
+    .with_inputs(inputs(&["package.json"]))
+    .with_version("1.0");
+
+    let explicit_cache = Scratch::new("tri-state-explicit-cache", &[]);
+    let mut options = ScanOptions {
+        no_cache: Some(false),
+        cache_directory: Some(explicit_cache.path().to_owned()),
+        data_version: Some("v1".into()),
+        scanned_at: Some("2026-01-02T03:04:05.000Z".into()),
+        ..Default::default()
+    };
+    scan_repository(repo.path(), &[&detector], Some(&mut options)).unwrap();
+    assert_eq!(*calls.borrow(), 1);
+    assert!(std::fs::read_dir(explicit_cache.path()).unwrap().count() > 0);
+    scan_repository(repo.path(), &[&detector], Some(&mut options)).unwrap();
+    assert_eq!(*calls.borrow(), 1, "explicit noCache=false reuses cache");
+
+    let counted_cache = Scratch::new("tri-state-small-cache", &[]);
+    let counted_calls = Rc::new(RefCell::new(0usize));
+    let counted_clone = Rc::clone(&counted_calls);
+    let counted = StubDetector::new("fixture", move |_| {
+        *counted_clone.borrow_mut() += 1;
+        Ok(vec![detector_finding("package.json")])
+    })
+    .with_inputs(inputs(&["package.json"]))
+    .with_version("1.0");
+    let mut true_options = ScanOptions {
+        no_cache: Some(true),
+        cache_directory: Some(counted_cache.path().to_owned()),
+        data_version: Some("v1".into()),
+        ..Default::default()
+    };
+    scan_repository(repo.path(), &[&counted], Some(&mut true_options)).unwrap();
+    assert_eq!(*counted_calls.borrow(), 1);
+    assert_eq!(std::fs::read_dir(counted_cache.path()).unwrap().count(), 0);
+
+    let unset_cache = Scratch::new("tri-state-unset-cache", &[]);
+    let unset_calls = Rc::new(RefCell::new(0usize));
+    let unset_clone = Rc::clone(&unset_calls);
+    let unset = StubDetector::new("fixture", move |_| {
+        *unset_clone.borrow_mut() += 1;
+        Ok(vec![detector_finding("package.json")])
+    })
+    .with_inputs(inputs(&["package.json"]))
+    .with_version("1.0");
+    let mut unset_options = ScanOptions {
+        cache_directory: Some(unset_cache.path().to_owned()),
+        data_version: Some("v1".into()),
+        ..Default::default()
+    };
+    scan_repository(repo.path(), &[&unset], Some(&mut unset_options)).unwrap();
+    scan_repository(repo.path(), &[&unset], Some(&mut unset_options)).unwrap();
+    if env_no_cache {
+        assert_eq!(
+            *unset_calls.borrow(),
+            2,
+            "unset noCache follows OFFING_NO_CACHE=1"
+        );
+        assert_eq!(std::fs::read_dir(unset_cache.path()).unwrap().count(), 0);
+    } else {
+        assert_eq!(
+            *unset_calls.borrow(),
+            1,
+            "unset noCache caches when env is off"
+        );
+        assert!(std::fs::read_dir(unset_cache.path()).unwrap().count() > 0);
+    }
+
+    let first = Scratch::new("tri-state-first", &[("package.json", "{}\n")]);
+    let second = Scratch::new(
+        "tri-state-second",
+        &[("package.json", "{\"name\":\"second\"}\n")],
+    );
+    let project_cache = Scratch::new("tri-state-project-cache", &[]);
+    let project_calls = Rc::new(RefCell::new(0usize));
+    let project_clone = Rc::clone(&project_calls);
+    let project_detector = StubDetector::new("fixture", move |_| {
+        *project_clone.borrow_mut() += 1;
+        Ok(vec![detector_finding("package.json")])
+    })
+    .with_inputs(inputs(&["package.json"]))
+    .with_version("1.0");
+    let paths = vec![first.path().to_owned(), second.path().to_owned()];
+    let mut project_options = ScanOptions {
+        no_cache: Some(false),
+        cache_directory: Some(project_cache.path().to_owned()),
+        data_version: Some("v1".into()),
+        ..Default::default()
+    };
+    scan_projects(&paths, &[&project_detector], Some(&mut project_options)).unwrap();
+    assert_eq!(*project_calls.borrow(), 2);
+    scan_projects(&paths, &[&project_detector], Some(&mut project_options)).unwrap();
+    assert_eq!(*project_calls.borrow(), 2, "projects reuse cache");
+    assert!(std::fs::read_dir(project_cache.path()).unwrap().count() > 0);
+
+    let unset_project_cache = Scratch::new("tri-state-project-unset-cache", &[]);
+    let unset_project_calls = Rc::new(RefCell::new(0usize));
+    let unset_project_clone = Rc::clone(&unset_project_calls);
+    let unset_project_detector = StubDetector::new("fixture", move |_| {
+        *unset_project_clone.borrow_mut() += 1;
+        Ok(vec![detector_finding("package.json")])
+    })
+    .with_inputs(inputs(&["package.json"]))
+    .with_version("1.0");
+    let mut unset_project_options = ScanOptions {
+        cache_directory: Some(unset_project_cache.path().to_owned()),
+        data_version: Some("v1".into()),
+        ..Default::default()
+    };
+    scan_projects(
+        &paths,
+        &[&unset_project_detector],
+        Some(&mut unset_project_options),
+    )
+    .unwrap();
+    scan_projects(
+        &paths,
+        &[&unset_project_detector],
+        Some(&mut unset_project_options),
+    )
+    .unwrap();
+    if env_no_cache {
+        assert_eq!(*unset_project_calls.borrow(), 4);
+        assert_eq!(
+            std::fs::read_dir(unset_project_cache.path())
+                .unwrap()
+                .count(),
+            0
+        );
+    } else {
+        assert_eq!(*unset_project_calls.borrow(), 2);
+        assert!(
+            std::fs::read_dir(unset_project_cache.path())
+                .unwrap()
+                .count()
+                > 0
+        );
+    }
+}
+
+#[test]
+fn no_cache_options_follow_explicit_and_env_semantics() {
+    if std::env::var("OFFING_USAGE_CACHE_CHILD").as_deref() == Ok("1") {
+        let env_no_cache = std::env::var("OFFING_NO_CACHE").as_deref() == Ok("1");
+        no_cache_scenarios(env_no_cache);
+        return;
+    }
+    for (label, env_no_cache) in [("on", true), ("off", false)] {
+        let mut command = std::process::Command::new(std::env::current_exe().unwrap());
+        command
+            .args([
+                "--exact",
+                "no_cache_options_follow_explicit_and_env_semantics",
+                "--nocapture",
+            ])
+            .env("OFFING_USAGE_CACHE_CHILD", "1");
+        if env_no_cache {
+            command.env("OFFING_NO_CACHE", "1");
+        } else {
+            command.env_remove("OFFING_NO_CACHE");
+        }
+        let output = command.output().unwrap();
+        assert!(
+            output.status.success(),
+            "{label}: stdout={} stderr={}",
+            String::from_utf8_lossy(&output.stdout),
+            String::from_utf8_lossy(&output.stderr)
+        );
+    }
+}
+
 #[test]
 fn incompatible_detector_stops_before_scanning() {
     let repo = Scratch::new("incompatible", &[]);
     let mut detector = StubDetector::new("bad", |_| Ok(Vec::new()));
     detector.api_version = "0".into();
     let mut options = ScanOptions {
-        no_cache: true,
+        no_cache: Some(true),
         ..Default::default()
     };
     let error = scan_repository(repo.path(), &[&detector], Some(&mut options)).unwrap_err();
@@ -513,7 +692,7 @@ fn scan_projects_scans_unique_paths_and_renders_counts() {
     let second = Scratch::new("multi-second", &[]);
     let detector = StubDetector::new("fixture", |_| Ok(vec![detector_finding("file.txt")]));
     let mut options = ScanOptions {
-        no_cache: true,
+        no_cache: Some(true),
         ..Default::default()
     };
     let result = scan_projects(
