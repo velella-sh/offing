@@ -224,16 +224,17 @@ fn percent_encode_path(path: &str) -> String {
 /// `pathToFileURL(path).href` for native POSIX and Windows paths.
 pub fn path_to_file_url(path: &str) -> String {
     let absolute = js_resolve(&[path]);
-    let normalized = absolute.replace('\\', "/");
     if cfg!(windows) {
+        let normalized = absolute.replace('\\', "/");
         if normalized.starts_with("//") {
             return format!("file:{}", percent_encode_path(&normalized));
         }
         if !normalized.starts_with('/') {
             return format!("file:///{}", percent_encode_path(&normalized));
         }
+        return format!("file://{}", percent_encode_path(&normalized));
     }
-    format!("file://{}", percent_encode_path(&normalized))
+    format!("file://{}", percent_encode_path(&absolute))
 }
 
 fn evidence_source(title: &str, url: String) -> EvidenceSource {
@@ -906,6 +907,15 @@ mod tests {
         assert!(!is_scheduled("not-a-date", scan_at));
         assert!(!is_scheduled("2026-01-01T00:00:00Z", "not-a-date"));
         assert!(is_scheduled("2025-06-15T12:00:01Z", scan_at));
+    }
+
+    #[test]
+    fn encodes_posix_backslashes_in_file_urls() {
+        #[cfg(not(windows))]
+        assert_eq!(
+            path_to_file_url("/repo/a\\b/cle.json"),
+            "file:///repo/a%5Cb/cle.json"
+        );
     }
 
     #[test]
