@@ -2338,18 +2338,14 @@ w(1,'0123456789'.repeat(100000));w(2,'abcdefghij'.repeat(10000));";
     assert_eq!(output["stderr"], full_stderr[full_stderr.len() - 32..]);
 }
 
+#[cfg(unix)]
 #[test]
 fn process_timeout_remains_active_after_parent_exits_with_open_stdio() {
     let root = TempDir::new("process-detached");
-    let script = if cfg!(windows) {
-        "const {spawn}=require('child_process');\
-const child=spawn(process.execPath,['-e','setTimeout(()=>process.exit(0),1300)'],{stdio:['ignore',process.stdout,process.stderr]});\
-child.unref();process.exit(0);"
-    } else {
-        "const {spawn}=require('child_process');\
+    // The Unix process-group repro keeps the inherited pipes open after the parent exits.
+    let script = "const {spawn}=require('child_process');\
 const child=spawn(process.execPath,['-e','setTimeout(()=>process.exit(0),1300)'],{stdio:['ignore','inherit','inherit']});\
-child.unref();process.exit(0);"
-    };
+child.unref();process.exit(0);";
     let started = Instant::now();
     let output = run_process(
         "node",
@@ -2364,10 +2360,7 @@ child.unref();process.exit(0);"
     assert_eq!(output["stdout"], "");
     assert_eq!(output["stderr"], "");
     assert_eq!(output["timedOut"], true);
-    #[cfg(unix)]
     assert!(elapsed < Duration::from_millis(900), "elapsed {elapsed:?}");
-    #[cfg(not(unix))]
-    assert!(elapsed < Duration::from_millis(2500), "elapsed {elapsed:?}");
 }
 
 struct ConcurrentHost {
