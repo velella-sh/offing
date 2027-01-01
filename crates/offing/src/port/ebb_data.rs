@@ -4,6 +4,7 @@ use crate::port::required::{CoreResult, JsError};
 use crate::port::runtime_identity::detector_identity;
 use crate::replay_data::ReplayData;
 use serde_json::{Map, Value, json};
+use std::sync::atomic::{AtomicU64, Ordering as AtomicOrdering};
 use std::sync::{Arc, LazyLock, Mutex, OnceLock};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use velella_ebb::cache_paths::default_cache_directory as ebb_default_cache_directory;
@@ -41,6 +42,12 @@ pub type ExportedDataPinError = DataPinError;
 /// The configured options are kept for cache-directory reporting, as the TypeScript module does.
 static DATA_OPTIONS: LazyLock<Mutex<Value>> =
     LazyLock::new(|| Mutex::new(Value::Object(Map::new())));
+static DATA_GENERATION: AtomicU64 = AtomicU64::new(0);
+
+/// Changes whenever the active data configuration changes, so caches of derived rules refresh.
+pub fn active_data_generation() -> u64 {
+    DATA_GENERATION.load(AtomicOrdering::Acquire)
+}
 
 fn replay_loader() -> CoreResult<Option<Arc<ReplayData>>> {
     static REPLAY: OnceLock<Result<Option<Arc<ReplayData>>, String>> = OnceLock::new();
@@ -128,6 +135,7 @@ pub fn configure_active_data(options: Option<&Value>) -> CoreResult<()> {
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner) = json_options;
     ebb_configure_active_data(parsed);
+    DATA_GENERATION.fetch_add(1, AtomicOrdering::AcqRel);
     Ok(())
 }
 

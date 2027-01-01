@@ -1,5 +1,6 @@
 //! Port of `src/check-dependency.ts`.
 
+use std::cell::RefCell;
 use std::cmp::Ordering;
 use std::collections::{HashMap, HashSet};
 
@@ -10,7 +11,9 @@ use velella_ebb::errors::{EbbError, EbbErrorCode};
 use velella_ebb::purl::{PackageUrl, identity_of, parse_purl};
 use velella_ebb::rule_match::Rule;
 
-use crate::port::ebb_data::{bundled_rules, get_data_status, load_data_file};
+use crate::port::ebb_data::{
+    active_data_generation, bundled_rules, get_data_status, load_data_file,
+};
 use crate::port::lifecycle_event::{is_support_phase_milestone, report_lifecycle_event_text};
 use crate::port::offing_error::{PortError, PortResult};
 use crate::port::required::{JsError, js_string};
@@ -310,10 +313,29 @@ fn report_check(ebb: &EbbInstance, purl: &str, version: Option<&str>) -> PortRes
 
 pub type DependencyChecker = Box<dyn Fn(&Value) -> PortResult<Value>>;
 
+thread_local! {
+    static BUNDLED_CHECKER: RefCell<Option<(u64, DependencyChecker)>> = const { RefCell::new(None) };
+}
+
+fn with_bundled_checker<T>(run: impl FnOnce(&DependencyChecker) -> PortResult<T>) -> PortResult<T> {
+    let generation = active_data_generation();
+    BUNDLED_CHECKER.with(|slot| {
+        let mut slot = slot.borrow_mut();
+        let stale = !matches!(slot.as_ref(), Some((cached, _)) if *cached == generation);
+        if stale {
+            let rules = bundled_rules().map_err(from_js)?;
+            *slot = Some((generation, create_dependency_checker(&rules)));
+        }
+        let (_, checker) = slot.as_ref().expect("bundled checker was just built");
+        run(checker)
+    })
+}
+
 /// The bundled-rules checker used by package-facing modules that never add `data` or usage records.
 pub fn bundled_dependency_checker() -> PortResult<DependencyChecker> {
-    let rules = bundled_rules().map_err(from_js)?;
-    Ok(create_dependency_checker(&rules))
+    Ok(Box::new(|input| {
+        with_bundled_checker(|checker| checker(input))
+    }))
 }
 
 /// Scope Ebb to the caller's registries and preserve Offing's package report categories.
@@ -376,8 +398,7 @@ fn data_info() -> PortResult<Value> {
 /// Checks a single package (and optionally one version) against Offing's bundled lifecycle rules,
 /// without scanning a repository. Deterministic and offline.
 pub fn check_dependency(input: &Value) -> PortResult<Value> {
-    let rules = bundled_rules().map_err(from_js)?;
-    let check = create_dependency_checker(&rules)(input)?;
+    let check = with_bundled_checker(|checker| checker(input))?;
     let data = data_info()?;
     let mut result = match check {
         Value::Object(map) => map,
@@ -392,6 +413,27 @@ pub fn check_dependency(input: &Value) -> PortResult<Value> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn cached_bundled_checker_matches_check_dependency() {
+        let input = serde_json::json!({ "purl": "pkg:npm/request", "version": "2.88.2" });
+        let checker = bundled_dependency_checker().unwrap();
+        let first = checker(&input).unwrap();
+        let second = checker(&input).unwrap();
+        assert_eq!(first, second);
+        let full = check_dependency(&input).unwrap();
+        for key in [
+            "schemaVersion",
+            "purl",
+            "version",
+            "status",
+            "findings",
+            "severity",
+            "message",
+        ] {
+            assert_eq!(first.get(key), full.get(key), "{key}");
+        }
+    }
 
     #[test]
     fn severity_ordering_is_descending_then_rule_id() {

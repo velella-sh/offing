@@ -8,8 +8,8 @@ use indexmap::IndexMap;
 use serde_json::{Map, Value};
 use velella_ebb::types::domain::{DataInfo, EvidenceSource, Severity};
 
-use crate::port::check_dependency::create_dependency_checker;
-use crate::port::ebb_data::{bundled_rules, get_data_status};
+use crate::port::check_dependency::bundled_dependency_checker;
+use crate::port::ebb_data::get_data_status;
 use crate::port::offing_error::{PortError, PortResult, js_json_parse, node_fs_error};
 use crate::port::paths::relative_posix;
 use crate::port::reporters::shared::finding_order;
@@ -145,8 +145,7 @@ pub fn findings_for(path: &str, component: &Value) -> PortResult<Vec<Finding>> {
 /// scanSbom(input: unknown, root: string, path: string): Promise<ScanResult>
 /// ```
 pub fn scan_sbom(input: &Value, root: &str, path: &str) -> PortResult<ScanResult> {
-    let rules = bundled_rules().map_err(from_js)?;
-    let checker = create_dependency_checker(&rules);
+    let checker = bundled_dependency_checker()?;
     let mut unclassified: Vec<UnclassifiedReference> = Vec::new();
     let results = {
         let check = |input: &Value| checker(input);
