@@ -875,7 +875,13 @@ fn vendor_drivers_pin_versions_scope_and_arguments_with_injected_processes() {
     assert!(aider_args.contains(&"--no-auto-commits"));
     assert!(aider_args.contains(&"--file"));
     assert!(aider_args.contains(&"a.txt"));
-    assert!(aider_args.contains(&"/tmp/dir/input-history"));
+    let expected_history = Path::new("/tmp/dir/prompt.md")
+        .parent()
+        .unwrap()
+        .join("input-history")
+        .to_string_lossy()
+        .into_owned();
+    assert!(aider_args.contains(&expected_history.as_str()));
 
     let root = TempDir::new("vendor");
     let worktree = root.join("checkout");
