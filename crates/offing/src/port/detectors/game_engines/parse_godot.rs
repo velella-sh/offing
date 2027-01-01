@@ -1,10 +1,39 @@
-//! Scaffold for `src/detectors/game-engines/parse-godot.ts`.
+//! Port of `src/detectors/game-engines/parse-godot.ts`.
 
-const SOURCE: &str = "src/detectors/game-engines/parse-godot.ts";
+use crate::port::required::{CoreResult, js_trim};
+use regex::Regex;
+use serde_json::{Value, json};
+use std::sync::LazyLock;
 
-/// ```typescript
-/// parseGodotProject(contents: string): Declaration[]
-/// ```
-pub fn parse_godot_project(_contents_1: &str) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "parseGodotProject")
+const MAXIMUM_INPUT_BYTES: usize = 1024 * 1024;
+static FEATURES: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^config/features\s*=\s*PackedStringArray\((.*)\)\s*$").expect("godot features")
+});
+static ENGINE_VERSION: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r#""([0-9]{1,3}\.[0-9]{1,3})""#).expect("godot version"));
+
+pub fn parse_godot_project(contents: &str) -> CoreResult<Vec<Value>> {
+    if contents.len() > MAXIMUM_INPUT_BYTES {
+        return Ok(Vec::new());
+    }
+    let mut section = String::new();
+    for (index, line) in contents.split('\n').enumerate() {
+        let line = line.strip_suffix('\r').unwrap_or(line);
+        if line.starts_with('[') {
+            section = js_trim(line).to_owned();
+        }
+        if section != "[application]" {
+            continue;
+        }
+        let value = FEATURES
+            .captures(line)
+            .and_then(|found| found.get(1))
+            .and_then(|features| ENGINE_VERSION.captures(features.as_str()))
+            .and_then(|found| found.get(1))
+            .map(|found| found.as_str().to_owned());
+        if let Some(value) = value {
+            return Ok(vec![json!({"value": value, "line": (index + 1) as f64})]);
+        }
+    }
+    Ok(Vec::new())
 }

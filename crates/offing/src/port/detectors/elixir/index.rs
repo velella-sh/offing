@@ -1,195 +1,385 @@
-//! Scaffold for `src/detectors/elixir/index.ts`.
+//! Port of `src/detectors/elixir/index.ts`.
 
-const SOURCE: &str = "src/detectors/elixir/index.ts";
+use crate::port::collation::locale_compare;
+use crate::port::detectors::elixir::parse_elixir_runtime::{
+    elixir_declarations, erlang_declarations, parse_tool_versions,
+};
+use crate::port::detectors::elixir::parse_mix_exs::parse_mix_exs;
+use crate::port::detectors::elixir::parse_mix_lock::parse_mix_lock;
+use crate::port::ebb_data::load_data_file;
+use crate::port::paths::relative_posix;
+use crate::port::required::{CoreResult, JsError};
+use crate::port::rule_finding::{rule_finding, sort_findings};
+use crate::port::verdict::rule_covers;
+use crate::port::version_files::mise::{MISE_FILE_NAMES, no_version_data, parse_mise_pins};
+use crate::types::{DetectorAnalysis, DetectorContext, DetectorFinding};
+use indexmap::IndexMap;
+use regex::Regex;
+use serde_json::{Value, json};
+use std::path::Path;
+use std::sync::LazyLock;
 
-/// ```typescript
-/// callback_56_17({ value, line }: { value: string; line: number })
-/// ```
-pub fn callback_56_17(_binding_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_56_17")
+const MAXIMUM_DEPTH: usize = 8;
+const MAXIMUM_FILES: usize = 500;
+const SKIPPED_DIRECTORIES: [&str; 14] = [
+    ".git",
+    "node_modules",
+    "vendor",
+    "dist",
+    "build",
+    "target",
+    ".venv",
+    "venv",
+    "deps",
+    "_build",
+    ".elixir_ls",
+    "fixtures",
+    "__fixtures__",
+    "testdata",
+];
+const ELIXIR_PURL: &str = "pkg:generic/elixir";
+const ERLANG_PURL: &str = "pkg:generic/erlang";
+const HEX_PURL_PREFIX: &str = "pkg:hex/";
+const ELIXIR_FILES: [&str; 5] = [
+    ".tool-versions",
+    "mise.toml",
+    ".mise.toml",
+    "mix.exs",
+    "mix.lock",
+];
+static EXACT_VERSION: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^[1-9][0-9]*(?:\.[0-9]+)?(?:\.[0-9]+)?$").expect("exact version")
+});
+
+fn elixir_files(root: &str) -> Vec<String> {
+    fn walk(directory: &Path, depth: usize, files: &mut Vec<String>) {
+        if depth > MAXIMUM_DEPTH || files.len() >= MAXIMUM_FILES {
+            return;
+        }
+        let Ok(entries) = std::fs::read_dir(directory) else {
+            return;
+        };
+        let mut entries: Vec<(String, std::path::PathBuf, std::fs::FileType)> = entries
+            .filter_map(Result::ok)
+            .filter_map(|entry| {
+                let name = entry.file_name().to_string_lossy().into_owned();
+                let file_type = entry.file_type().ok()?;
+                Some((name, entry.path(), file_type))
+            })
+            .collect();
+        entries.sort_by(|left, right| locale_compare(&left.0, &right.0));
+        for (name, path, file_type) in entries {
+            if file_type.is_symlink() {
+                continue;
+            }
+            if file_type.is_dir() {
+                if !SKIPPED_DIRECTORIES.contains(&name.as_str()) {
+                    walk(&path, depth + 1, files);
+                }
+            } else if file_type.is_file() && ELIXIR_FILES.contains(&name.as_str()) {
+                files.push(path.to_string_lossy().into_owned());
+            }
+        }
+    }
+    let mut files = Vec::new();
+    walk(Path::new(root), 0, &mut files);
+    files
 }
 
-/// ```typescript
-/// callback_57_17({ value, line }: { value: string; line: number })
-/// ```
-pub fn callback_57_17(_binding_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_57_17")
+pub fn elixir_files_typed(root: &str) -> Vec<String> {
+    elixir_files(root)
 }
 
-/// ```typescript
-/// elixirFiles(root: string): Promise<string[]>
-/// ```
-pub fn elixir_files(_root_1: &str) -> crate::StubResult<Vec<String>> {
-    crate::stub(SOURCE, "elixirFiles")
+pub fn first_matching_rule(rules: &[Value], version: &str) -> Option<Value> {
+    for rule in rules {
+        match rule_covers(rule, version) {
+            Ok(true) => return Some(rule.clone()),
+            _ => continue,
+        }
+    }
+    None
 }
 
-/// ```typescript
-/// walk(directory: string, depth: number): Promise<void>
-/// ```
-pub fn elixir_files_walk(_directory_1: &str, _depth_2: f64) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "walk")
+pub fn covers_every_version(rule: &Value) -> bool {
+    let vers = rule.get("vers").and_then(Value::as_str).unwrap_or("");
+    velella_ebb::vers::parse_vers_lenient(vers).is_ok_and(|parsed| parsed.all)
 }
 
-/// ```typescript
-/// callback_74_38(left, right)
-/// ```
-pub fn elixir_files_walk_callback_74_38(
-    _left_1: &serde_json::Value,
-    _right_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_74_38")
+pub fn rule_for_declared(rules: &[Value], value: &str) -> Option<Value> {
+    if EXACT_VERSION.is_match(value) {
+        first_matching_rule(rules, value)
+    } else {
+        rules
+            .iter()
+            .find(|rule| covers_every_version(rule))
+            .cloned()
+    }
 }
 
-/// ```typescript
-/// firstMatchingRule(rules: readonly RegistryV2Rule[], version: string): RegistryV2Rule | undefined
-/// ```
-pub fn first_matching_rule(
-    _rules_1: &[serde_json::Value],
-    _version_2: &str,
-) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "firstMatchingRule")
+fn percent_decode(value: &str) -> CoreResult<String> {
+    let bytes = value.as_bytes();
+    let mut output = Vec::with_capacity(bytes.len());
+    let mut index = 0usize;
+    while index < bytes.len() {
+        if bytes[index] == b'%' {
+            if index + 2 >= bytes.len() {
+                return Err(JsError::new("URIError", "URI malformed"));
+            }
+            let hex = std::str::from_utf8(&bytes[index + 1..index + 3])
+                .ok()
+                .and_then(|text| u8::from_str_radix(text, 16).ok());
+            let Some(byte) = hex else {
+                return Err(JsError::new("URIError", "URI malformed"));
+            };
+            output.push(byte);
+            index += 3;
+        } else {
+            output.push(bytes[index]);
+            index += 1;
+        }
+    }
+    String::from_utf8(output).map_err(|_| JsError::new("URIError", "URI malformed"))
 }
 
-/// ```typescript
-/// coversEveryVersion(rule: RegistryV2Rule): boolean
-/// ```
-pub fn covers_every_version(_rule_1: &serde_json::Value) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "coversEveryVersion")
+pub fn hex_package_rules(rules: &[Value]) -> CoreResult<IndexMap<String, Vec<Value>>> {
+    let mut package_rules: IndexMap<String, Vec<Value>> = IndexMap::new();
+    for rule in rules {
+        let purl = rule.get("purl").and_then(Value::as_str).unwrap_or("");
+        let Some(rest) = purl.strip_prefix(HEX_PURL_PREFIX) else {
+            continue;
+        };
+        let name = percent_decode(rest)?;
+        package_rules.entry(name).or_default().push(rule.clone());
+    }
+    Ok(package_rules)
 }
 
-/// ```typescript
-/// ruleForDeclared(rules: readonly RegistryV2Rule[], value: string): RegistryV2Rule | undefined
-/// ```
-pub fn rule_for_declared(
-    _rules_1: &[serde_json::Value],
-    _value_2: &str,
-) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "ruleForDeclared")
+fn read_utf8(file: &str) -> Option<String> {
+    std::fs::read(file)
+        .ok()
+        .map(|bytes| String::from_utf8_lossy(&bytes).into_owned())
 }
 
-/// ```typescript
-/// hexPackageRules(rules: readonly RegistryV2Rule[]): Map<string, RegistryV2Rule[]>
-/// ```
-pub fn hex_package_rules(_rules_1: &[serde_json::Value]) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "hexPackageRules")
+fn judge_runtime_declarations(
+    path: &str,
+    declarations: &[Value],
+    elixir_rules: &[Value],
+    erlang_rules: &[Value],
+    report: &mut dyn FnMut(&Value, &str, f64, &str) -> CoreResult<()>,
+) -> CoreResult<()> {
+    for declaration in declarations {
+        let kind = declaration
+            .get("kind")
+            .and_then(Value::as_str)
+            .unwrap_or("");
+        let value = declaration
+            .get("value")
+            .and_then(Value::as_str)
+            .unwrap_or("");
+        let line = declaration
+            .get("line")
+            .and_then(Value::as_f64)
+            .unwrap_or(0.0);
+        if kind == "elixir" {
+            if let Some(rule) = first_matching_rule(elixir_rules, value) {
+                let summary = format!(
+                    "{path} pins Elixir {value}. {}",
+                    rule.get("summary").and_then(Value::as_str).unwrap_or("")
+                );
+                report(&rule, path, line, &summary)?;
+            }
+        } else if let Some(rule) = first_matching_rule(erlang_rules, value) {
+            let summary = format!(
+                "{path} pins Erlang/OTP {value}. {}",
+                rule.get("summary").and_then(Value::as_str).unwrap_or("")
+            );
+            report(&rule, path, line, &summary)?;
+        }
+    }
+    Ok(())
 }
 
-/// ```typescript
-/// readUtf8(file: string): Promise<string | undefined>
-/// ```
-pub fn read_utf8(_file_1: &str) -> crate::StubResult<Option<String>> {
-    crate::stub(SOURCE, "readUtf8")
+fn judge_mix_exs(
+    path: &str,
+    contents: &str,
+    elixir_rules: &[Value],
+    package_rules: &IndexMap<String, Vec<Value>>,
+    report: &mut dyn FnMut(&Value, &str, f64, &str) -> CoreResult<()>,
+) -> CoreResult<()> {
+    for declaration in parse_mix_exs(contents)? {
+        let kind = declaration
+            .get("kind")
+            .and_then(Value::as_str)
+            .unwrap_or("");
+        let value = declaration
+            .get("value")
+            .and_then(Value::as_str)
+            .unwrap_or("");
+        let line = declaration
+            .get("line")
+            .and_then(Value::as_f64)
+            .unwrap_or(0.0);
+        if kind == "elixir" {
+            if let Some(rule) = rule_for_declared(elixir_rules, value) {
+                let summary = format!(
+                    "{path} declares Elixir {value}. {}",
+                    rule.get("summary").and_then(Value::as_str).unwrap_or("")
+                );
+                report(&rule, path, line, &summary)?;
+            }
+            continue;
+        }
+        let name = declaration
+            .get("name")
+            .and_then(Value::as_str)
+            .unwrap_or("");
+        for rule in package_rules.get(name).into_iter().flatten() {
+            if covers_every_version(rule) {
+                let summary = format!(
+                    "{path} depends on {name} {value}. {}",
+                    rule.get("summary").and_then(Value::as_str).unwrap_or("")
+                );
+                report(rule, path, line, &summary)?;
+            }
+        }
+    }
+    Ok(())
 }
 
-/// ```typescript
-/// judgeRuntimeDeclarations(path: string, declarations: ElixirRuntimeDeclaration[], elixirRules: readonly RegistryV2Rule[], erlangRules: readonly RegistryV2Rule[], report: Report): void
-/// ```
-pub fn judge_runtime_declarations(
-    _path_1: &str,
-    _declarations_2: &[serde_json::Value],
-    _elixir_rules_3: &[serde_json::Value],
-    _erlang_rules_4: &[serde_json::Value],
-    _report_5: &serde_json::Value,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "judgeRuntimeDeclarations")
+fn judge_mix_lock(
+    path: &str,
+    contents: &str,
+    package_rules: &IndexMap<String, Vec<Value>>,
+    report: &mut dyn FnMut(&Value, &str, f64, &str) -> CoreResult<()>,
+) -> CoreResult<()> {
+    for declaration in parse_mix_lock(contents)? {
+        let name = declaration
+            .get("name")
+            .and_then(Value::as_str)
+            .unwrap_or("");
+        let value = declaration
+            .get("value")
+            .and_then(Value::as_str)
+            .unwrap_or("");
+        let line = declaration
+            .get("line")
+            .and_then(Value::as_f64)
+            .unwrap_or(0.0);
+        let rules = package_rules.get(name).cloned().unwrap_or_default();
+        if let Some(rule) = first_matching_rule(&rules, value) {
+            let summary = format!(
+                "{path} resolves {name} {value}. {}",
+                rule.get("summary").and_then(Value::as_str).unwrap_or("")
+            );
+            report(&rule, path, line, &summary)?;
+        }
+    }
+    Ok(())
 }
 
-/// ```typescript
-/// judgeMixExs(path: string, contents: string, elixirRules: readonly RegistryV2Rule[], packageRules: ReadonlyMap<string, RegistryV2Rule[]>, report: Report): void
-/// ```
-pub fn judge_mix_exs(
-    _path_1: &str,
-    _contents_2: &str,
-    _elixir_rules_3: &[serde_json::Value],
-    _package_rules_4: &serde_json::Value,
-    _report_5: &serde_json::Value,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "judgeMixExs")
+fn mise_elixir_declarations(
+    path: &str,
+    contents: &str,
+    unclassified: &mut Vec<crate::types::DetectorUnclassifiedReference>,
+) -> CoreResult<Vec<Value>> {
+    let mut declarations = Vec::new();
+    for pin in parse_mise_pins(contents)? {
+        let purl = pin.get("purl").and_then(Value::as_str).unwrap_or("");
+        let value = pin.get("value").and_then(Value::as_str).unwrap_or("");
+        let line = pin.get("line").and_then(Value::as_f64).unwrap_or(0.0);
+        let parsed = match purl {
+            ELIXIR_PURL => elixir_declarations(value, line),
+            ERLANG_PURL => erlang_declarations(value, line),
+            _ => continue,
+        };
+        if parsed.is_empty() {
+            unclassified.push(no_version_data(path, line, purl, value)?);
+        }
+        declarations.extend(parsed);
+    }
+    Ok(declarations)
 }
 
-/// ```typescript
-/// judgeMixLock(path: string, contents: string, packageRules: ReadonlyMap<string, RegistryV2Rule[]>, report: Report): void
-/// ```
-pub fn judge_mix_lock(
-    _path_1: &str,
-    _contents_2: &str,
-    _package_rules_3: &serde_json::Value,
-    _report_4: &serde_json::Value,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "judgeMixLock")
+pub fn analyze_with_rules(
+    context: &DetectorContext,
+    rules: &[Value],
+) -> CoreResult<DetectorAnalysis> {
+    let files = elixir_files(&context.root);
+    if files.is_empty() {
+        return Ok(DetectorAnalysis {
+            findings: Vec::new(),
+            unclassified: Vec::new(),
+        });
+    }
+    let elixir_rules: Vec<Value> = rules
+        .iter()
+        .filter(|rule| rule.get("purl").and_then(Value::as_str) == Some(ELIXIR_PURL))
+        .cloned()
+        .collect();
+    let erlang_rules: Vec<Value> = rules
+        .iter()
+        .filter(|rule| rule.get("purl").and_then(Value::as_str) == Some(ERLANG_PURL))
+        .cloned()
+        .collect();
+    let package_rules = hex_package_rules(rules)?;
+    let mut findings = Vec::new();
+    let mut unclassified = Vec::new();
+    for file in files {
+        let Some(contents) = read_utf8(&file) else {
+            continue;
+        };
+        let path = relative_posix(&context.root, &file)?;
+        let name = Path::new(&file)
+            .file_name()
+            .and_then(|name| name.to_str())
+            .unwrap_or("")
+            .to_owned();
+        let mut report =
+            |rule: &Value, report_path: &str, line: f64, summary: &str| -> CoreResult<()> {
+                findings.push(rule_finding(rule, report_path, line, summary)?);
+                Ok(())
+            };
+        if name == ".tool-versions" || MISE_FILE_NAMES.contains(name.as_str()) {
+            let declarations = if name == ".tool-versions" {
+                parse_tool_versions(&contents)?
+            } else {
+                mise_elixir_declarations(&path, &contents, &mut unclassified)?
+            };
+            judge_runtime_declarations(
+                &path,
+                &declarations,
+                &elixir_rules,
+                &erlang_rules,
+                &mut report,
+            )?;
+        } else if name == "mix.exs" {
+            judge_mix_exs(&path, &contents, &elixir_rules, &package_rules, &mut report)?;
+        } else if name == "mix.lock" {
+            judge_mix_lock(&path, &contents, &package_rules, &mut report)?;
+        }
+    }
+    sort_findings(&mut findings)?;
+    Ok(DetectorAnalysis {
+        findings,
+        unclassified,
+    })
 }
 
-/// ```typescript
-/// new(private readonly loadRules: () => Promise<RegistryV2Rule[]> = async () =>
-///       validateRegistryV2(await loadDataFile("registry/elixir.json")).rules)
-/// ```
-pub fn elixir_detector_new(
-    _load_rules_1: Option<&serde_json::Value>,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "new")
+pub fn analyze(context: &DetectorContext) -> CoreResult<DetectorAnalysis> {
+    let data = load_data_file("registry/elixir.json")?;
+    let rules = data
+        .get("rules")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default();
+    analyze_with_rules(context, &rules)
 }
 
-/// ```typescript
-/// callback_208_67()
-/// ```
-pub fn elixir_detector_new_callback_208_67() -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_208_67")
+pub fn scan(context: &DetectorContext) -> CoreResult<Vec<DetectorFinding>> {
+    Ok(analyze(context)?.findings)
 }
 
-/// ```typescript
-/// scan(context: DetectorContext): Promise<DetectorFinding[]>
-/// ```
-pub fn elixir_detector_scan(
-    _context_1: &crate::types::DetectorContext,
-) -> crate::StubResult<Vec<crate::types::DetectorFinding>> {
-    crate::stub(SOURCE, "scan")
-}
-
-/// ```typescript
-/// analyze(context: DetectorContext): Promise<DetectorAnalysis>
-/// ```
-pub fn elixir_detector_analyze(
-    _context_1: &crate::types::DetectorContext,
-) -> crate::StubResult<crate::types::DetectorAnalysis> {
-    crate::stub(SOURCE, "analyze")
-}
-
-/// ```typescript
-/// callback_221_38(rule)
-/// ```
-pub fn elixir_detector_analyze_callback_221_38(
-    _rule_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_221_38")
-}
-
-/// ```typescript
-/// callback_222_38(rule)
-/// ```
-pub fn elixir_detector_analyze_callback_222_38(
-    _rule_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_222_38")
-}
-
-/// ```typescript
-/// report(rule, path, line, summary)
-/// ```
-pub fn elixir_detector_analyze_report(
-    _rule_1: &serde_json::Value,
-    _path_2: &serde_json::Value,
-    _line_3: &serde_json::Value,
-    _summary_4: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "report")
-}
-
-/// ```typescript
-/// callback_258_19(left, right)
-/// ```
-pub fn elixir_detector_analyze_callback_258_19(
-    _left_1: &serde_json::Value,
-    _right_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_258_19")
+#[allow(dead_code)]
+fn _unused_json() -> Value {
+    json!(null)
 }
