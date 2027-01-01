@@ -1,116 +1,136 @@
-//! Scaffold for `src/detector-inputs.ts`.
+//! Port of `src/detector-inputs.ts`.
 
-const SOURCE: &str = "src/detector-inputs.ts";
+use std::collections::{HashMap, HashSet};
+use std::sync::{LazyLock, Mutex};
 
-/// ```typescript
-/// wildcard(pattern: string): RegExp
-/// ```
-pub fn wildcard(_pattern_1: &str) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "wildcard")
+use fancy_regex::Regex;
+
+use crate::port::required::{CoreResult, JsError};
+use crate::types::DetectorInputs;
+
+fn wildcard(pattern: &str) -> CoreResult<Regex> {
+    static CACHE: LazyLock<Mutex<HashMap<String, Regex>>> =
+        LazyLock::new(|| Mutex::new(HashMap::new()));
+    if let Some(compiled) = CACHE
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .get(pattern)
+        .cloned()
+    {
+        return Ok(compiled);
+    }
+    let mut source = String::new();
+    for character in pattern.chars() {
+        if matches!(
+            character,
+            '.' | '+' | '?' | '^' | '$' | '{' | '}' | '(' | ')' | '|' | '[' | ']' | '\\'
+        ) {
+            source.push('\\');
+        }
+        if character == '*' {
+            source.push_str(".*");
+        } else {
+            source.push(character);
+        }
+    }
+    let compiled = Regex::new(&format!("(?i)^{source}$"))
+        .map_err(|error| JsError::syntax_error(format!("invalid wildcard: {error}")))?;
+    CACHE
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .insert(pattern.to_owned(), compiled.clone());
+    Ok(compiled)
 }
 
-/// ```typescript
-/// trimTrailingSlashes(value: string): string
-/// ```
-pub fn trim_trailing_slashes(_value_1: &str) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "trimTrailingSlashes")
+/// Drops trailing `/` characters in linear time.
+pub fn trim_trailing_slashes(value: &str) -> String {
+    let trimmed = value.trim_end_matches('/');
+    trimmed.to_owned()
 }
 
-/// ```typescript
-/// compileInputs(inputs: DetectorInputs): CompiledInputs
-/// ```
-pub fn compile_inputs(
-    _inputs_1: &crate::types::DetectorInputs,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "compileInputs")
+/// Lowercased extensions derived once for input declarations.
+fn extensions(inputs: &DetectorInputs) -> Vec<String> {
+    inputs
+        .extensions
+        .iter()
+        .flatten()
+        .chain(inputs.source_extensions.iter().flatten())
+        .map(|extension| extension.to_lowercase())
+        .collect()
 }
 
-/// ```typescript
-/// callback_38_88(extension)
-/// ```
-pub fn compile_inputs_callback_38_88(
-    _extension_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_38_88")
+fn directory_prefixes(inputs: &DetectorInputs) -> Vec<String> {
+    inputs
+        .directories
+        .iter()
+        .flatten()
+        .map(|directory| format!("{}/", trim_trailing_slashes(directory)))
+        .collect()
 }
 
-/// ```typescript
-/// directoryPrefixes(inputs: DetectorInputs, compiled: CompiledInputs): readonly string[]
-/// ```
-pub fn directory_prefixes(
-    _inputs_1: &crate::types::DetectorInputs,
-    _compiled_2: &serde_json::Value,
-) -> crate::StubResult<Vec<String>> {
-    crate::stub(SOURCE, "directoryPrefixes")
+/// Whether `path` is a file `inputs` declares.
+pub fn declares_input(inputs: &DetectorInputs, path: &str) -> CoreResult<bool> {
+    let normalized = path.replace('\\', "/");
+    let normalized = normalized.strip_prefix("./").unwrap_or(&normalized);
+    let base = normalized
+        .rsplit_once('/')
+        .map_or(normalized, |(_, base)| base)
+        .to_lowercase();
+    for pattern in inputs.file_names.iter().flatten() {
+        if wildcard(pattern)?
+            .is_match(&base)
+            .map_err(|error| JsError::error(error.to_string()))?
+        {
+            return Ok(true);
+        }
+    }
+    if extensions(inputs)
+        .iter()
+        .any(|extension| base.ends_with(extension))
+    {
+        return Ok(true);
+    }
+    Ok(directory_prefixes(inputs)
+        .iter()
+        .any(|prefix| normalized.starts_with(prefix) || normalized.contains(&format!("/{prefix}"))))
 }
 
-/// ```typescript
-/// callback_48_51(directory)
-/// ```
-pub fn directory_prefixes_callback_48_51(
-    _directory_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_48_51")
+/// Git's case-insensitive bracket expression for ASCII letters.
+pub fn git_case_pattern(text: &str) -> String {
+    let mut pattern = String::with_capacity(text.len());
+    for character in text.chars() {
+        if character.is_ascii_alphabetic() {
+            pattern.push('[');
+            pattern.push(character.to_ascii_lowercase());
+            pattern.push(character.to_ascii_uppercase());
+            pattern.push(']');
+        } else {
+            pattern.push(character);
+        }
+    }
+    pattern
 }
 
-/// ```typescript
-/// declaresInput(inputs: DetectorInputs, path: string): boolean
-/// ```
-pub fn declares_input(
-    _inputs_1: &crate::types::DetectorInputs,
-    _path_2: &str,
-) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "declaresInput")
-}
-
-/// ```typescript
-/// callback_63_34(pattern)
-/// ```
-pub fn declares_input_callback_63_34(
-    _pattern_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_63_34")
-}
-
-/// ```typescript
-/// callback_64_32(extension)
-/// ```
-pub fn declares_input_callback_64_32(
-    _extension_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_64_32")
-}
-
-/// ```typescript
-/// callback_66_5(prefix)
-/// ```
-pub fn declares_input_callback_66_5(
-    _prefix_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_66_5")
-}
-
-/// ```typescript
-/// gitCasePattern(text: string): string
-/// ```
-pub fn git_case_pattern(_text_1: &str) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "gitCasePattern")
-}
-
-/// ```typescript
-/// callback_71_36(letter)
-/// ```
-pub fn git_case_pattern_callback_71_36(
-    _letter_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_71_36")
-}
-
-/// ```typescript
-/// detectorSparsePatterns(declarations: readonly DetectorInputs[]): string[]
-/// ```
-pub fn detector_sparse_patterns(
-    _declarations_1: &[crate::types::DetectorInputs],
-) -> crate::StubResult<Vec<String>> {
-    crate::stub(SOURCE, "detectorSparsePatterns")
+/// Non-cone Git sparse checkout patterns for a set of detector input declarations.
+pub fn detector_sparse_patterns(declarations: &[DetectorInputs]) -> CoreResult<Vec<String>> {
+    let mut patterns = HashSet::new();
+    for inputs in declarations {
+        for name in inputs.file_names.iter().flatten() {
+            patterns.insert(git_case_pattern(name));
+        }
+        for extension in inputs
+            .extensions
+            .iter()
+            .flatten()
+            .chain(inputs.source_extensions.iter().flatten())
+        {
+            patterns.insert(format!("*{}", git_case_pattern(extension)));
+        }
+        for directory in inputs.directories.iter().flatten() {
+            patterns.insert(format!("{}/", trim_trailing_slashes(directory)));
+        }
+    }
+    let mut sorted: Vec<String> = patterns.into_iter().collect();
+    sorted.sort();
+    Ok(sorted)
 }

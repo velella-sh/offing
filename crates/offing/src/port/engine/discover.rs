@@ -1,225 +1,348 @@
-//! Scaffold for `src/engine/discover.ts`.
+//! Port of `src/engine/discover.ts`.
 
-const SOURCE: &str = "src/engine/discover.ts";
+use std::collections::BTreeSet;
 
-/// ```typescript
-/// isSkippedScanDirectory(name: string): boolean
-/// ```
-pub fn is_skipped_scan_directory(_name_1: &str) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "isSkippedScanDirectory")
+use crate::port::collation::locale_compare;
+use crate::port::detector_inputs::{declares_input, trim_trailing_slashes};
+use crate::port::engine::detect::EngineDetector;
+use crate::port::node_file_system::NodeFileSystem;
+use crate::port::offing_error::{js_join, js_resolve};
+use crate::port::paths::{child_posix_path, relative_posix};
+use crate::port::required::{CoreResult, JsError};
+use crate::port::usage::support::js_string_cmp;
+use crate::types::{DetectorInputs, ScanCoverage, ScanFileSystem};
+
+/// Matches `CLE_FILE_NAME` in cle-ingest without importing that module into the engine.
+const CLE_COVERAGE_FILE: &str = "cle.json";
+
+pub const COVERAGE_WALK_LIMIT: f64 = 20_000.0;
+
+/// Vendored and build trees the coverage walk does not enter.
+const COVERAGE_SKIPPED_DIRECTORIES: [&str; 17] = [
+    ".git",
+    ".hg",
+    ".venv",
+    "venv",
+    "node_modules",
+    "vendor",
+    "dist",
+    "build",
+    "target",
+    "coverage",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".tox",
+    "fixtures",
+    "__fixtures__",
+    "testdata",
+];
+
+/// Vendored and build trees repository scan file listing skips.
+const SCAN_SKIPPED_DIRECTORIES: [&str; 14] = [
+    ".git",
+    ".hg",
+    ".venv",
+    "venv",
+    "node_modules",
+    "vendor",
+    "dist",
+    "build",
+    "target",
+    "coverage",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".tox",
+];
+
+/// True when a repository listing skips this directory name.
+pub fn is_skipped_scan_directory(name: &str) -> bool {
+    SCAN_SKIPPED_DIRECTORIES.contains(&name)
 }
 
-/// ```typescript
-/// errorCode(error: unknown): string | undefined
-/// ```
-pub fn error_code(_error_1: &serde_json::Value) -> crate::StubResult<Option<String>> {
-    crate::stub(SOURCE, "errorCode")
+fn io_error_code(error: &std::io::Error) -> Option<&'static str> {
+    match error.kind() {
+        std::io::ErrorKind::PermissionDenied => Some("EACCES"),
+        std::io::ErrorKind::NotFound => Some("ENOENT"),
+        std::io::ErrorKind::NotADirectory => Some("ENOTDIR"),
+        _ => None,
+    }
 }
 
-/// ```typescript
-/// listCoverageFiles(root: string, walkLimit: number, fileSystem: ScanFileSystem): Promise<{ files: string[]; truncated: boolean }>
-/// ```
-pub fn list_coverage_files(
-    _root_1: &str,
-    _walk_limit_2: f64,
-    _file_system_3: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "listCoverageFiles")
+fn skipped_read(error: &std::io::Error) -> bool {
+    io_error_code(error).is_some()
 }
 
-/// ```typescript
-/// walk(directory: string, prefix: string): Promise<void>
-/// ```
-pub fn list_coverage_files_walk(_directory_1: &str, _prefix_2: &str) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "walk")
+pub(crate) fn resolve_path(path: &str) -> String {
+    js_resolve(&[path])
 }
 
-/// ```typescript
-/// callback_97_18(left, right)
-/// ```
-pub fn list_coverage_files_walk_callback_97_18(
-    _left_1: &serde_json::Value,
-    _right_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_97_18")
+pub(crate) fn join_path(left: &str, right: &str) -> String {
+    js_join(&[left, right])
 }
 
-/// ```typescript
-/// listRepositoryFiles(root: string, fileSystem: ScanFileSystem, excludedDirectory?: string): Promise<string[]>
-/// ```
+fn list_coverage_files(
+    root: &str,
+    walk_limit: f64,
+    file_system: &dyn ScanFileSystem,
+) -> CoreResult<(Vec<String>, bool)> {
+    let mut files = Vec::new();
+    let mut visited = 0u64;
+    let mut truncated = false;
+    let limit = walk_limit as u64;
+    walk_coverage(
+        root,
+        "",
+        &mut files,
+        &mut visited,
+        &mut truncated,
+        limit,
+        file_system,
+    )?;
+    Ok((files, truncated))
+}
+
+fn walk_coverage(
+    directory: &str,
+    prefix: &str,
+    files: &mut Vec<String>,
+    visited: &mut u64,
+    truncated: &mut bool,
+    limit: u64,
+    file_system: &dyn ScanFileSystem,
+) -> CoreResult<()> {
+    if *visited >= limit {
+        *truncated = true;
+        return Ok(());
+    }
+    let entries = match file_system.read_directory(directory) {
+        Ok(entries) => entries,
+        Err(error) if skipped_read(&error) => return Ok(()),
+        Err(error) => return Err(JsError::error(error.to_string())),
+    };
+    let mut entries = entries;
+    entries.sort_by(|left, right| js_string_cmp(&left.name, &right.name));
+    for entry in entries {
+        if *visited >= limit {
+            *truncated = true;
+            return Ok(());
+        }
+        *visited += 1;
+        if entry.is_directory {
+            if !COVERAGE_SKIPPED_DIRECTORIES.contains(&entry.name.as_str()) {
+                let child = join_path(directory, &entry.name);
+                let child_prefix = child_posix_path(prefix, &entry.name)?;
+                walk_coverage(
+                    &child,
+                    &child_prefix,
+                    files,
+                    visited,
+                    truncated,
+                    limit,
+                    file_system,
+                )?;
+            }
+            continue;
+        }
+        if entry.is_file {
+            let child_prefix = child_posix_path(prefix, &entry.name)?;
+            files.push(child_prefix);
+        }
+    }
+    Ok(())
+}
+
+/// Repository-relative paths under `root`, skipping build and vendor directories.
 pub fn list_repository_files(
-    _root_1: &str,
-    _file_system_2: &serde_json::Value,
-    _excluded_directory_3: Option<&str>,
-) -> crate::StubResult<Vec<String>> {
-    crate::stub(SOURCE, "listRepositoryFiles")
+    root: &str,
+    file_system: &dyn ScanFileSystem,
+    excluded_directory: Option<&str>,
+) -> CoreResult<Vec<String>> {
+    let physical = |path: &str| {
+        file_system
+            .real_path(path)
+            .unwrap_or_else(|_| path.to_owned())
+    };
+    let base = resolve_path(root);
+    let excluded = excluded_directory
+        .map(|excluded| -> CoreResult<String> {
+            let physical_root = physical(root);
+            let physical_excluded = physical(excluded);
+            let relative = relative_posix(&physical_root, &physical_excluded)?;
+            Ok(js_resolve(&[&base, &relative]))
+        })
+        .transpose()?;
+    let mut files = Vec::new();
+    walk_repository(&base, "", excluded.as_deref(), &mut files, file_system)?;
+    Ok(files)
 }
 
-/// ```typescript
-/// physicalPath(path: string)
-/// ```
-pub fn list_repository_files_physical_path(_path_1: &str) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "physicalPath")
+fn walk_repository(
+    directory: &str,
+    prefix: &str,
+    excluded: Option<&str>,
+    files: &mut Vec<String>,
+    file_system: &dyn ScanFileSystem,
+) -> CoreResult<()> {
+    let entries = match file_system.read_directory(directory) {
+        Ok(entries) => entries,
+        Err(error) if skipped_read(&error) => return Ok(()),
+        Err(error) => return Err(JsError::error(error.to_string())),
+    };
+    let mut entries = entries;
+    entries.sort_by(|left, right| js_string_cmp(&left.name, &right.name));
+    for entry in entries {
+        if entry.is_directory {
+            let path = join_path(directory, &entry.name);
+            if excluded != Some(path.as_str())
+                && !SCAN_SKIPPED_DIRECTORIES.contains(&entry.name.as_str())
+            {
+                let child_prefix = child_posix_path(prefix, &entry.name)?;
+                walk_repository(&path, &child_prefix, excluded, files, file_system)?;
+            }
+            continue;
+        }
+        if entry.is_file {
+            files.push(child_posix_path(prefix, &entry.name)?);
+        }
+    }
+    Ok(())
 }
 
-/// ```typescript
-/// callback_124_76()
-/// ```
-pub fn list_repository_files_physical_path_callback_124_76() -> crate::StubResult<serde_json::Value>
-{
-    crate::stub(SOURCE, "callback_124_76")
+fn coverage_inputs(detector: &dyn EngineDetector) -> Option<DetectorInputs> {
+    let inputs = detector.inputs()?;
+    if detector.id() == "cle" {
+        return Some(DetectorInputs {
+            file_names: Some(vec![CLE_COVERAGE_FILE.to_owned()]),
+            extensions: None,
+            directories: Some(vec!["node_modules".to_owned()]),
+            source_extensions: None,
+        });
+    }
+    Some(DetectorInputs {
+        file_names: inputs.file_names.clone(),
+        extensions: inputs.extensions.clone(),
+        directories: inputs.directories.clone(),
+        source_extensions: None,
+    })
 }
 
-/// ```typescript
-/// walk(directory: string, prefix: string): Promise<void>
-/// ```
-pub fn list_repository_files_walk(_directory_1: &str, _prefix_2: &str) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "walk")
+fn matched_via_file_name_or_directory(inputs: &DetectorInputs, path: &str) -> CoreResult<bool> {
+    let narrowed = DetectorInputs {
+        file_names: inputs.file_names.clone(),
+        extensions: None,
+        directories: inputs.directories.clone(),
+        source_extensions: None,
+    };
+    declares_input(&narrowed, path)
 }
 
-/// ```typescript
-/// callback_139_18(left, right)
-/// ```
-pub fn list_repository_files_walk_callback_139_18(
-    _left_1: &serde_json::Value,
-    _right_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_139_18")
-}
-
-/// ```typescript
-/// coverageInputs(detector: Detector): DetectorInputs | undefined
-/// ```
-pub fn coverage_inputs(
-    _detector_1: &serde_json::Value,
-) -> crate::StubResult<Option<crate::types::DetectorInputs>> {
-    crate::stub(SOURCE, "coverageInputs")
-}
-
-/// ```typescript
-/// matchedViaFileNameOrDirectory(inputs: DetectorInputs, path: string): boolean
-/// ```
-pub fn matched_via_file_name_or_directory(
-    _inputs_1: &crate::types::DetectorInputs,
-    _path_2: &str,
-) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "matchedViaFileNameOrDirectory")
-}
-
-/// ```typescript
-/// buildScanCoverage(root: string, detectors: readonly Detector[], unsupportedFiles: readonly string[], walkLimit = COVERAGE_WALK_LIMIT, fileSystem: ScanFileSystem = nodeFileSystem): Promise<ScanCoverage>
-/// ```
+/// Which detectors matched files on disk, which of those files they declare, and which
+/// unclassified paths were seen.
 pub fn build_scan_coverage(
-    _root_1: &str,
-    _detectors_2: &[serde_json::Value],
-    _unsupported_files_3: &[String],
-    _walk_limit_4: Option<&serde_json::Value>,
-    _file_system_5: Option<&serde_json::Value>,
-) -> crate::StubResult<crate::types::ScanCoverage> {
-    crate::stub(SOURCE, "buildScanCoverage")
+    root: &str,
+    detectors: &[&dyn EngineDetector],
+    unsupported_files: &[String],
+    walk_limit: Option<f64>,
+    file_system: Option<&dyn ScanFileSystem>,
+) -> CoreResult<ScanCoverage> {
+    let with_inputs: Vec<(&dyn EngineDetector, DetectorInputs)> = detectors
+        .iter()
+        .filter_map(|detector| coverage_inputs(*detector).map(|inputs| (*detector, inputs)))
+        .collect();
+    let sort_unsupported = |values: &[String]| {
+        let mut sorted = values.to_vec();
+        sorted.sort_by(|left, right| locale_compare(left, right));
+        sorted
+    };
+    if with_inputs.is_empty() {
+        return Ok(ScanCoverage {
+            ecosystems: Vec::new(),
+            files_read: Vec::new(),
+            unsupported_files: sort_unsupported(unsupported_files),
+            truncated: None,
+        });
+    }
+    let directory_prefixes: Vec<String> = with_inputs
+        .iter()
+        .flat_map(|(_, inputs)| {
+            inputs
+                .directories
+                .clone()
+                .unwrap_or_default()
+                .into_iter()
+                .map(|directory| format!("{}/", trim_trailing_slashes(&directory)))
+        })
+        .collect();
+    let default_fs = NodeFileSystem;
+    let file_system = file_system.unwrap_or(&default_fs);
+    let (files, truncated) =
+        list_coverage_files(root, walk_limit.unwrap_or(COVERAGE_WALK_LIMIT), file_system)?;
+    let mut ecosystems = Vec::new();
+    let mut files_read = BTreeSet::new();
+    for (detector, inputs) in &with_inputs {
+        let matched: Vec<&String> = files
+            .iter()
+            .filter(|path| {
+                if !declares_input(inputs, path).unwrap_or(false) {
+                    return false;
+                }
+                if matched_via_file_name_or_directory(inputs, path).unwrap_or(false) {
+                    return true;
+                }
+                !directory_prefixes.iter().any(|prefix| {
+                    path.as_str() == prefix.strip_suffix('/').unwrap_or(prefix)
+                        || path.starts_with(prefix)
+                })
+            })
+            .collect();
+        if matched.is_empty() {
+            continue;
+        }
+        ecosystems.push(detector.id().to_owned());
+        for path in matched {
+            files_read.insert(path.clone());
+        }
+    }
+    ecosystems.sort_by(|left, right| locale_compare(left, right));
+    let mut files_read: Vec<String> = files_read.into_iter().collect();
+    files_read.sort_by(|left, right| locale_compare(left, right));
+    let mut unsupported: Vec<String> = unsupported_files.to_vec();
+    unsupported.sort_by(|left, right| locale_compare(left, right));
+    unsupported.dedup();
+    Ok(ScanCoverage {
+        ecosystems,
+        files_read,
+        unsupported_files: unsupported,
+        truncated: truncated.then_some(true),
+    })
 }
 
-/// ```typescript
-/// callback_191_40(detector)
-/// ```
-pub fn build_scan_coverage_callback_191_40(
-    _detector_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_191_40")
-}
-
-/// ```typescript
-/// callback_199_52(left, right)
-/// ```
-pub fn build_scan_coverage_callback_199_52(
-    _left_1: &serde_json::Value,
-    _right_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_199_52")
-}
-
-/// ```typescript
-/// callback_202_48({ inputs })
-/// ```
-pub fn build_scan_coverage_callback_202_48(
-    _binding_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_202_48")
-}
-
-/// ```typescript
-/// callback_203_36(directory)
-/// ```
-pub fn build_scan_coverage_callback_202_48_callback_203_36(
-    _directory_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_203_36")
-}
-
-/// ```typescript
-/// callback_209_34(path)
-/// ```
-pub fn build_scan_coverage_callback_209_34(
-    _path_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_209_34")
-}
-
-/// ```typescript
-/// callback_213_38(prefix)
-/// ```
-pub fn build_scan_coverage_callback_209_34_callback_213_38(
-    _prefix_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_213_38")
-}
-
-/// ```typescript
-/// callback_220_33(left, right)
-/// ```
-pub fn build_scan_coverage_callback_220_33(
-    _left_1: &serde_json::Value,
-    _right_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_220_33")
-}
-
-/// ```typescript
-/// callback_221_36(left, right)
-/// ```
-pub fn build_scan_coverage_callback_221_36(
-    _left_1: &serde_json::Value,
-    _right_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_221_36")
-}
-
-/// ```typescript
-/// callback_222_59(left, right)
-/// ```
-pub fn build_scan_coverage_callback_222_59(
-    _left_1: &serde_json::Value,
-    _right_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_222_59")
-}
-
-/// ```typescript
-/// findRepositories(directory: string, fileSystem: ScanFileSystem = nodeFileSystem): Promise<string[]>
-/// ```
+/// The immediate subdirectories of `directory` that are Git repositories, sorted by name.
 pub fn find_repositories(
-    _directory_1: &str,
-    _file_system_2: Option<&serde_json::Value>,
-) -> crate::StubResult<Vec<String>> {
-    crate::stub(SOURCE, "findRepositories")
-}
-
-/// ```typescript
-/// callback_240_28(left, right)
-/// ```
-pub fn find_repositories_callback_240_28(
-    _left_1: &serde_json::Value,
-    _right_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_240_28")
+    directory: &str,
+    file_system: Option<&dyn ScanFileSystem>,
+) -> CoreResult<Vec<String>> {
+    let default_fs = NodeFileSystem;
+    let file_system = file_system.unwrap_or(&default_fs);
+    let root = resolve_path(directory);
+    let entries = file_system
+        .read_directory(&root)
+        .map_err(|error| JsError::error(error.to_string()))?;
+    let mut repositories = Vec::new();
+    for entry in entries {
+        if !entry.is_directory {
+            continue;
+        }
+        let candidate = join_path(&root, &entry.name);
+        if file_system
+            .exists(&join_path(&candidate, ".git"))
+            .unwrap_or(false)
+        {
+            repositories.push(candidate);
+        }
+    }
+    repositories.sort_by(|left, right| locale_compare(left, right));
+    Ok(repositories)
 }

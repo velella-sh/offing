@@ -1,0 +1,1268 @@
+[
+  {
+    "id": "mask-ruby-end",
+    "input": {
+      "op": "mask",
+      "language": "ruby",
+      "lines": [
+        "gem = 1",
+        "__END__",
+        "data = 'text'"
+      ]
+    }
+  },
+  {
+    "id": "mask-ruby-heredoc",
+    "input": {
+      "op": "mask",
+      "language": "ruby",
+      "lines": [
+        "text = <<EOS",
+        "plain line",
+        "EOS",
+        "after = 1"
+      ]
+    }
+  },
+  {
+    "id": "mask-ruby-percent-carry",
+    "input": {
+      "op": "mask",
+      "language": "ruby",
+      "lines": [
+        "a = %w[one",
+        "two]",
+        "b = 1"
+      ]
+    }
+  },
+  {
+    "id": "mask-ruby-quote-carry",
+    "input": {
+      "op": "mask",
+      "language": "ruby",
+      "lines": [
+        "a = 'unclosed",
+        "b'; c = 2;"
+      ]
+    }
+  },
+  {
+    "id": "mask-php-heredoc",
+    "input": {
+      "op": "mask",
+      "language": "php",
+      "lines": [
+        "$t = <<<EOT",
+        "body",
+        "EOT;",
+        "x = 1;"
+      ]
+    }
+  },
+  {
+    "id": "mask-swift-nested",
+    "input": {
+      "op": "mask",
+      "language": "swift",
+      "lines": [
+        "/* outer /* inner */ still */ x = 1",
+        "y = 2"
+      ]
+    }
+  },
+  {
+    "id": "mask-swift-multiline",
+    "input": {
+      "op": "mask",
+      "language": "swift",
+      "lines": [
+        "a = \"\"\"text",
+        "still",
+        "end\"\"\" more"
+      ]
+    }
+  },
+  {
+    "id": "mask-csharp-verbatim",
+    "input": {
+      "op": "mask",
+      "language": "csharp",
+      "lines": [
+        "a = @\"unclosed",
+        "b\"; c = 2;"
+      ]
+    }
+  },
+  {
+    "id": "mask-rust-literals",
+    "input": {
+      "op": "mask",
+      "language": "rust",
+      "lines": [
+        "let a = 'c';",
+        "let b = `raw`;"
+      ]
+    }
+  },
+  {
+    "id": "mask-python-comment",
+    "input": {
+      "op": "mask",
+      "language": "python",
+      "lines": [
+        "x = `not a string`  # note",
+        "y = \"a\""
+      ]
+    }
+  },
+  {
+    "id": "mask-java-block",
+    "input": {
+      "op": "mask",
+      "language": "java",
+      "lines": [
+        "int a = 1; /* open",
+        "still open */ int b = 2;"
+      ]
+    }
+  },
+  {
+    "id": "imports-js-default",
+    "input": {
+      "op": "imports",
+      "language": "javascript",
+      "lines": [
+        "import legacy from \"request\";",
+        "const { post: send } = require('request');"
+      ]
+    }
+  },
+  {
+    "id": "imports-python",
+    "input": {
+      "op": "imports",
+      "language": "python",
+      "lines": [
+        "import requests as http",
+        "from requests import get, post as send"
+      ]
+    }
+  },
+  {
+    "id": "imports-php",
+    "input": {
+      "op": "imports",
+      "language": "php",
+      "lines": [
+        "use Foo\\Bar as Alias;",
+        "require 'Foo/extra.php';"
+      ]
+    }
+  },
+  {
+    "id": "imports-go",
+    "input": {
+      "op": "imports",
+      "language": "go",
+      "lines": [
+        "import (",
+        "\tlegacy \"example.com/old/sub\"",
+        "\t_ \"example.com/side\"",
+        ")"
+      ]
+    }
+  },
+  {
+    "id": "imports-java",
+    "input": {
+      "op": "imports",
+      "language": "java",
+      "lines": [
+        "import static java.util.Collections.emptyList;",
+        "import a.b.*;"
+      ]
+    }
+  },
+  {
+    "id": "imports-rust-multiline",
+    "input": {
+      "op": "imports",
+      "language": "rust",
+      "lines": [
+        "use failure::{err_msg, format_err};",
+        "extern crate failure as f;"
+      ]
+    }
+  },
+  {
+    "id": "imports-dart",
+    "input": {
+      "op": "imports",
+      "language": "dart",
+      "lines": [
+        "import 'package:flutter/material.dart' as m show Widget, State;"
+      ]
+    }
+  },
+  {
+    "id": "js-import-forms",
+    "input": {
+      "op": "js.imports",
+      "lines": [
+        "import legacyRequest from \"request\";",
+        "import { get as fetchIt, post } from 'request';",
+        "const { post: send } = require(\"request\");",
+        "const loaded = import(\"request\");"
+      ]
+    }
+  },
+  {
+    "id": "php-uses",
+    "input": {
+      "op": "php.uses",
+      "lines": [
+        "use Foo\\Bar;",
+        "use Foo\\{Baz, Qux as Quux};",
+        "use Swift_Mailer as Mailer;",
+        "use Mailer as Sender;"
+      ]
+    }
+  },
+  {
+    "id": "php-requires",
+    "input": {
+      "op": "php.requires",
+      "lines": [
+        "require \"Foo\"",
+        "require_once($file)",
+        "include 'Foo/file.php';",
+        "include_once $file;"
+      ]
+    }
+  },
+  {
+    "id": "php-variable-calls",
+    "input": {
+      "op": "php.variableCalls",
+      "lines": [
+        "new $class",
+        "$class::method()",
+        "$message = \"require $path\";"
+      ]
+    }
+  },
+  {
+    "id": "php-call-forms",
+    "input": {
+      "op": "php.callForms",
+      "target": "Zend\\Stdlib\\ArrayUtils::merge",
+      "aliases": [
+        {
+          "local": "Utils",
+          "target": "Zend\\Stdlib\\ArrayUtils"
+        },
+        {
+          "local": "Lists",
+          "target": "Zend\\Stdlib\\ArrayUtils"
+        },
+        {
+          "local": "Stdlib",
+          "target": "Zend\\Stdlib"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ruby-invocations",
+    "input": {
+      "op": "ruby.invocations",
+      "lines": [
+        "require \"json\"",
+        "Kernel.require 'json/add/core'",
+        "gem \"json\", \">= 2\"",
+        "autoload :JSON, \"json\"",
+        "require_relative \"json\"",
+        "require %q{json}"
+      ]
+    }
+  },
+  {
+    "id": "ruby-aliases",
+    "input": {
+      "op": "ruby.aliases",
+      "lines": [
+        "Parser = JSON",
+        "parser = ::JSON",
+        "Legacy = Parser",
+        "def run(text)"
+      ]
+    }
+  },
+  {
+    "id": "ruby-receivers",
+    "input": {
+      "op": "ruby.receivers",
+      "target": "JSON.parse",
+      "aliases": [
+        {
+          "local": "Parser",
+          "target": "JSON"
+        },
+        {
+          "local": "Legacy",
+          "target": "JSON"
+        }
+      ]
+    }
+  },
+  {
+    "id": "rust-imports",
+    "input": {
+      "op": "rust.imports",
+      "lines": [
+        "extern crate failure as f;",
+        "use failure::{",
+        "    self,",
+        "    Backtrace,",
+        "};",
+        "pub use ::failure::err_msg;"
+      ]
+    }
+  },
+  {
+    "id": "dart-imports",
+    "input": {
+      "op": "dart.imports",
+      "lines": [
+        "import 'package:flutter/material.dart' as m show Widget, State;",
+        "import 'dart:async';",
+        "import 'relative.dart';"
+      ]
+    }
+  },
+  {
+    "id": "guard-go",
+    "input": {
+      "op": "guard",
+      "path": "a.go",
+      "source": "package main\nimport (\n\tlegacy \"example.com/old\"\n)\nfunc main() { legacy.Do() }\n"
+    }
+  },
+  {
+    "id": "guard-java",
+    "input": {
+      "op": "guard",
+      "path": "A.java",
+      "source": "import com.example.Legacy;\nclass A { void f() { Legacy.run(); new Legacy(); } }\n"
+    }
+  },
+  {
+    "id": "guard-csharp",
+    "input": {
+      "op": "guard",
+      "path": "A.cs",
+      "source": "using Legacy = Old.Sdk.Client;\nclass A { void F() { new Legacy(); Legacy.Run(); } }\n"
+    }
+  },
+  {
+    "id": "module-matches",
+    "input": {
+      "op": "moduleMatches",
+      "actual": "requests.adapters",
+      "expected": "requests",
+      "language": "python"
+    }
+  },
+  {
+    "id": "config-key",
+    "input": {
+      "op": "configKeyMatch",
+      "line": "  test_suite = nose.collector",
+      "matcher": {
+        "kind": "config-key",
+        "language": "ini",
+        "key": "test_suite",
+        "valueIncludes": "nose.collector"
+      }
+    }
+  },
+  {
+    "id": "impact",
+    "input": {
+      "op": "impactFor",
+      "usages": [
+        {
+          "kind": "call",
+          "language": "javascript",
+          "symbol": "x",
+          "location": {
+            "path": "a.js",
+            "line": 1
+          },
+          "excerpt": "x"
+        },
+        {
+          "kind": "call",
+          "language": "javascript",
+          "symbol": "y",
+          "location": {
+            "path": "b.js",
+            "line": 1
+          },
+          "excerpt": "y"
+        }
+      ]
+    }
+  },
+  {
+    "id": "checkout-ignored",
+    "input": {
+      "op": "checkoutIgnored",
+      "path": "vendor/bundle/a.rb"
+    }
+  },
+  {
+    "id": "detector-inputs-trim",
+    "input": {
+      "op": "detectorInputs",
+      "call": "trim",
+      "value": "vendor///"
+    }
+  },
+  {
+    "id": "detector-inputs-declares",
+    "input": {
+      "op": "detectorInputs",
+      "call": "declares",
+      "inputs": {
+        "fileNames": [
+          "package.json",
+          "requirements*.txt"
+        ],
+        "extensions": [
+          ".csproj"
+        ],
+        "sourceExtensions": [
+          ".ts"
+        ],
+        "directories": [
+          ".github/workflows"
+        ]
+      },
+      "path": "sub/.github/workflows/x.yml"
+    }
+  },
+  {
+    "id": "detector-inputs-sparse",
+    "input": {
+      "op": "detectorInputs",
+      "call": "sparse",
+      "declarations": [
+        {
+          "fileNames": [
+            "Package.json"
+          ],
+          "extensions": [
+            ".Ts"
+          ],
+          "directories": [
+            "src/"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "engine-index",
+    "input": {
+      "op": "engineHelpers",
+      "call": "buildRepoFileIndex",
+      "repoFiles": [
+        "src/App.TS",
+        "package.json",
+        "packages\\api\\package.json",
+        "a.b.c",
+        ".env",
+        "Makefile"
+      ]
+    }
+  },
+  {
+    "id": "engine-fingerprints-equal",
+    "input": {
+      "op": "engineHelpers",
+      "call": "fingerprintsEqual",
+      "recorded": [
+        {
+          "path": "a.json",
+          "size": 1,
+          "mtimeMs": 10
+        }
+      ],
+      "live": [
+        {
+          "path": "a.json",
+          "size": 1,
+          "mtimeMs": 10
+        }
+      ]
+    }
+  },
+  {
+    "id": "engine-hashes-equal",
+    "input": {
+      "op": "engineHelpers",
+      "call": "contentHashesEqual",
+      "recorded": [
+        {
+          "path": "a.json",
+          "hash": "abc"
+        }
+      ],
+      "live": [
+        {
+          "path": "a.json",
+          "hash": "abc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "engine-confidence-lock",
+    "input": {
+      "op": "engineHelpers",
+      "call": "defaultConfidence",
+      "finding": {
+        "id": "f",
+        "ruleId": "r",
+        "title": "t",
+        "summary": "s",
+        "severity": "low",
+        "location": {
+          "path": "nested/package-lock.json"
+        },
+        "sources": []
+      }
+    }
+  },
+  {
+    "id": "engine-disable-cache",
+    "input": {
+      "op": "engineHelpers",
+      "call": "shouldDisable",
+      "detector": {
+        "apiVersion": "offing.detector.v1",
+        "id": "f",
+        "inputs": {
+          "directories": [
+            "node_modules////"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "diff-parse-range",
+    "input": {
+      "op": "diffHelpers",
+      "call": "parseRange",
+      "range": ".x..y"
+    }
+  },
+  {
+    "id": "diff-parse-range-bad",
+    "input": {
+      "op": "diffHelpers",
+      "call": "parseRange",
+      "range": "main...HEAD"
+    }
+  },
+  {
+    "id": "diff-compare",
+    "input": {
+      "op": "diffHelpers",
+      "call": "compareFindings",
+      "base": [
+        {
+          "id": "a",
+          "ruleId": "r",
+          "detector": "fixture",
+          "title": "Title",
+          "summary": "s",
+          "severity": "low",
+          "confidence": "exact",
+          "location": {
+            "path": "package.json",
+            "line": 1
+          },
+          "sources": []
+        },
+        {
+          "id": "b",
+          "ruleId": "r",
+          "detector": "fixture",
+          "title": "Title",
+          "summary": "s",
+          "severity": "low",
+          "confidence": "exact",
+          "location": {
+            "path": "package.json",
+            "line": 2
+          },
+          "sources": []
+        }
+      ],
+      "head": [
+        {
+          "id": "c",
+          "ruleId": "r",
+          "detector": "fixture",
+          "title": "Title",
+          "summary": "s",
+          "severity": "low",
+          "confidence": "exact",
+          "location": {
+            "path": "package.json",
+            "line": 9
+          },
+          "sources": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "diff-render",
+    "input": {
+      "op": "diffHelpers",
+      "call": "renderDiffText",
+      "result": {
+        "schemaVersion": "offing.diff.v1",
+        "base": "main",
+        "head": "HEAD",
+        "introduced": [
+          {
+            "id": "n",
+            "ruleId": "r",
+            "detector": "fixture",
+            "title": "Title",
+            "summary": "new one",
+            "severity": "high",
+            "confidence": "exact",
+            "location": {
+              "path": "a.json",
+              "line": 3
+            },
+            "sources": []
+          }
+        ],
+        "fixed": [
+          {
+            "id": "o",
+            "ruleId": "r",
+            "detector": "fixture",
+            "title": "Title",
+            "summary": "old one",
+            "severity": "high",
+            "confidence": "exact",
+            "location": {
+              "path": "a.json"
+            },
+            "sources": []
+          }
+        ],
+        "unchanged": 2
+      }
+    }
+  },
+  {
+    "id": "diff-stderr-buffer",
+    "input": {
+      "op": "diffHelpers",
+      "call": "stderrMessage",
+      "error": {
+        "buffer": "  boom \n"
+      }
+    }
+  },
+  {
+    "id": "kube-newest",
+    "input": {
+      "op": "kube",
+      "call": "newestAllowed",
+      "constraint": ">= 1.19, < 1.22.5"
+    }
+  },
+  {
+    "id": "kube-open",
+    "input": {
+      "op": "kube",
+      "call": "newestAllowed",
+      "constraint": ">=1.19.0-0"
+    }
+  },
+  {
+    "id": "cle-events-fixture",
+    "input": {
+      "op": "cleEvents",
+      "document": {
+        "$schema": "https://tc54.org/schemas/cle/cle-1.0.0.schema.json",
+        "identifier": "pkg:npm/legacy-widget",
+        "updatedAt": "2024-06-01T00:00:00Z",
+        "definitions": {
+          "support": [
+            {
+              "id": "standard",
+              "description": "Standard support until end of life."
+            }
+          ]
+        },
+        "events": [
+          {
+            "id": 2,
+            "type": "endOfLife",
+            "effective": "2024-01-01T00:00:00Z",
+            "published": "2023-06-01T00:00:00Z",
+            "versions": [
+              {
+                "range": "vers:npm/<2.0.0"
+              }
+            ],
+            "description": "The 1.x line is end of life; migrate to 2.x.",
+            "references": [
+              "https://example.com/legacy-widget/eol"
+            ]
+          },
+          {
+            "id": 1,
+            "type": "released",
+            "effective": "2020-01-01T00:00:00Z",
+            "published": "2020-01-01T00:00:00Z",
+            "version": "1.0.0"
+          }
+        ]
+      },
+      "purl": "pkg:npm/legacy-widget",
+      "version": "1.2.0",
+      "asOf": "2025-06-15"
+    }
+  },
+  {
+    "id": "analyze-js-alias",
+    "input": {
+      "op": "analyze.js",
+      "path": "alias.js",
+      "source": "import request from \"request\";\nconst get = request.get;\nconst { post: send } = request;\nconst again = request;\nget(url);\nsend(url);\nagain.get(url);\nagain(options);\nconst { get: finalGet } = again;\nfinalGet(url);\n",
+      "contracts": [
+        {
+          "id": "request",
+          "matchers": [
+            {
+              "kind": "import",
+              "language": "javascript",
+              "module": "request"
+            },
+            {
+              "kind": "call",
+              "language": "javascript",
+              "module": "request",
+              "targets": [
+                "default",
+                "get",
+                "post"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "analyze-js-multiline-unicode",
+    "input": {
+      "op": "analyze.js",
+      "path": "multiline.ts",
+      "language": "typescript",
+      "source": "const label = \"héllo 😀\"; import request from \"request\";\nrequest\n  .get(\n    label,\n  );\nconst client = new request\n  .Client();\nrequest?.post(label);\n(request as any).get(label);\nrequest!.get(label);\n",
+      "contracts": [
+        {
+          "id": "request",
+          "matchers": [
+            {
+              "kind": "import",
+              "language": "typescript",
+              "module": "request"
+            },
+            {
+              "kind": "call",
+              "language": "typescript",
+              "module": "request",
+              "targets": [
+                "default",
+                "get",
+                "post",
+                "Client"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "analyze-js-symbol-option",
+    "input": {
+      "op": "analyze.js",
+      "path": "x.js",
+      "source": "const fs = require(\"fs\");\nfs.rmdir(\"d\", { recursive: true }, cb);\nfs.rmdir(\"d\", cb);\nfs.rmdirSync(\"d\", { recursive: true });\n",
+      "contracts": [
+        {
+          "id": "r",
+          "matchers": [
+            {
+              "kind": "symbol",
+              "language": "javascript",
+              "module": "fs",
+              "symbol": "rmdir",
+              "shape": "option",
+              "option": "recursive",
+              "argument": 1
+            },
+            {
+              "kind": "symbol",
+              "language": "javascript",
+              "module": "fs",
+              "symbol": "rmdirSync",
+              "shape": "option",
+              "option": "recursive"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "analyze-python-aliases",
+    "input": {
+      "op": "analyze.py",
+      "path": "alias.py",
+      "source": "import requests\nget = requests.get\nsession = requests\nfetch = session.get\nget(url)\nsession.post(url)\nfetch(url)\nsession(options)\n",
+      "contracts": [
+        {
+          "id": "requests",
+          "matchers": [
+            {
+              "kind": "import",
+              "language": "python",
+              "module": "requests"
+            },
+            {
+              "kind": "call",
+              "language": "python",
+              "module": "requests",
+              "targets": [
+                "default",
+                "get",
+                "post",
+                "Session"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "analyze-python-symbol-option",
+    "input": {
+      "op": "analyze.py",
+      "path": "x.py",
+      "source": "import shutil\nshutil.rmtree(\"d\", onerror=h)\nshutil.rmtree(\"d\", False, h)\nshutil.rmtree(\"d\", onexc=h)\n",
+      "contracts": [
+        {
+          "id": "r",
+          "matchers": [
+            {
+              "kind": "symbol",
+              "language": "python",
+              "module": "shutil",
+              "symbol": "rmtree",
+              "shape": "option",
+              "option": "onerror",
+              "argument": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "source-ts-request",
+    "input": {
+      "op": "source",
+      "files": {
+        "src/client.ts": "import legacyRequest from \"request\";\nlegacyRequest.get(\"https://example.com\");\nconst text = \"legacyRequest.post()\";\n// legacyRequest.post(\"ignored\");\n",
+        "src/worker.cjs": "const { post: send } = require(\"request\");\nsend({ url: \"https://example.com\" });\n",
+        "node_modules/request/index.js": "module.exports = request;\nrequest.get();\n"
+      },
+      "contracts": [
+        {
+          "id": "request",
+          "matchers": [
+            {
+              "kind": "import",
+              "language": "typescript",
+              "module": "request"
+            },
+            {
+              "kind": "call",
+              "language": "typescript",
+              "module": "request",
+              "targets": [
+                "default",
+                "get",
+                "post"
+              ]
+            },
+            {
+              "kind": "import",
+              "language": "javascript",
+              "module": "request"
+            },
+            {
+              "kind": "call",
+              "language": "javascript",
+              "module": "request",
+              "targets": [
+                "default",
+                "get",
+                "post"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "source-python-config",
+    "input": {
+      "op": "source",
+      "files": {
+        "app.py": "import nose as legacy\nlegacy.run()\nfrom nose import main as nose_main\nnose_main()\n",
+        "settings.py": "TEST_RUNNER = \"django_nose.NoseTestSuiteRunner\"\n",
+        "setup.cfg": "[aliases]\ntest_suite = nose.collector\n"
+      },
+      "contracts": [
+        {
+          "id": "nose",
+          "matchers": [
+            {
+              "kind": "import",
+              "language": "python",
+              "module": "nose"
+            },
+            {
+              "kind": "call",
+              "language": "python",
+              "module": "nose",
+              "targets": [
+                "run",
+                "main"
+              ]
+            },
+            {
+              "kind": "config-key",
+              "language": "ini",
+              "key": "test_suite",
+              "valueIncludes": "nose.collector"
+            }
+          ]
+        },
+        {
+          "id": "django-nose",
+          "matchers": [
+            {
+              "kind": "config-key",
+              "language": "python",
+              "key": "TEST_RUNNER",
+              "valueIncludes": "django_nose"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "source-symbol-and-regex",
+    "input": {
+      "op": "source",
+      "files": {
+        "src/app.js": "import { render } from 'react-dom';\nrender(app, root);\n"
+      },
+      "contracts": [
+        {
+          "id": "react-dom-render",
+          "matchers": [
+            {
+              "kind": "symbol",
+              "language": "javascript",
+              "module": "react-dom",
+              "symbol": "render",
+              "shape": "call"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "source-symbol-regex-disabled",
+    "input": {
+      "op": "source",
+      "parser": false,
+      "files": {
+        "src/app.js": "import { render } from 'react-dom';\nrender(app, root);\n"
+      },
+      "contracts": [
+        {
+          "id": "react-dom-render",
+          "matchers": [
+            {
+              "kind": "symbol",
+              "language": "javascript",
+              "module": "react-dom",
+              "symbol": "render",
+              "shape": "call"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "source-go",
+    "input": {
+      "op": "source",
+      "files": {
+        "main.go": "package main\n\nimport \"example.com/old\"\n\nfunc main() {\n\told.Do()\n\told.Other()\n}\n",
+        "svc/svc.go": "package svc\n\nimport (\n\t\"fmt\"\n\tlegacy \"example.com/old/sub\"\n\t_ \"example.com/old/side\"\n)\n\nfunc f() { legacy.Run(); fmt.Println(\"old.Do()\") }\n"
+      },
+      "contracts": [
+        {
+          "id": "old",
+          "matchers": [
+            {
+              "kind": "import",
+              "language": "go",
+              "module": "example.com/old"
+            },
+            {
+              "kind": "call",
+              "language": "go",
+              "module": "example.com/old",
+              "targets": [
+                "Do",
+                "Run"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "source-ruby",
+    "input": {
+      "op": "source",
+      "files": {
+        "lib/app.rb": "require 'json'\ndef run(text)\n  parsed = JSON.parse(text)\n  JSON::generate(parsed)\n  Parser = JSON\n  parser = ::JSON\n  Legacy = Parser\n  Parser.parse(text)\n  parser.generate(text)\n  Legacy.dump(text)\nend\n",
+        "vendor/bundle/json.rb": "require 'json'\nJSON.parse(x)\n",
+        "fixtures/sample.rb": "require 'json'\n"
+      },
+      "contracts": [
+        {
+          "id": "json",
+          "matchers": [
+            {
+              "kind": "import",
+              "language": "ruby",
+              "module": "json"
+            },
+            {
+              "kind": "call",
+              "language": "ruby",
+              "module": "json",
+              "targets": [
+                "JSON.parse",
+                "JSON.generate",
+                "JSON.dump"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "source-php",
+    "input": {
+      "op": "source",
+      "files": {
+        "lib/app.php": "use Swift_Mailer as Mailer;\nuse Mailer as Sender;\nnew Sender($transport);\nSender::newInstance($transport);\n",
+        "vendor/mail.php": "new Swift_Mailer($transport);\n",
+        "lib/comment.php": "<?php\n// new Swift_Mailer();\n$msg = \"new Swift_Mailer()\";\n"
+      },
+      "contracts": [
+        {
+          "id": "Swift_Mailer",
+          "matchers": [
+            {
+              "kind": "import",
+              "language": "php",
+              "module": "Swift_Mailer"
+            },
+            {
+              "kind": "call",
+              "language": "php",
+              "module": "Swift_Mailer",
+              "targets": [
+                "new Swift_Mailer",
+                "Swift_Mailer::newInstance"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "source-rust",
+    "input": {
+      "op": "source",
+      "files": {
+        "src/lib.rs": "use failure::{err_msg, format_err};\nuse failure as f;\nfn run<'a>(text: &'a str) -> Result<(), failure::Error> {\n    let a = err_msg(\"x\");\n    let b = f::err_msg(\"y\");\n    let c = failure::err_msg(\"z\");\n    let d = format_err!(\"{}\", text);\n    // failure::err_msg(\"comment\");\n    let s = \"failure::err_msg(x)\";\n    Err(a)\n}\n"
+      },
+      "contracts": [
+        {
+          "id": "failure",
+          "matchers": [
+            {
+              "kind": "import",
+              "language": "rust",
+              "module": "failure"
+            },
+            {
+              "kind": "call",
+              "language": "rust",
+              "module": "failure",
+              "targets": [
+                "err_msg",
+                "format_err"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "source-dart",
+    "input": {
+      "op": "source",
+      "files": {
+        "lib/a.dart": "import 'package:flutter/material.dart' as m;\nvoid f() { m.Widget(); }\n"
+      },
+      "contracts": [
+        {
+          "id": "flutter",
+          "matchers": [
+            {
+              "kind": "import",
+              "language": "dart",
+              "module": "flutter"
+            },
+            {
+              "kind": "call",
+              "language": "dart",
+              "module": "flutter",
+              "targets": [
+                "Widget"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "source-java",
+    "input": {
+      "op": "source",
+      "files": {
+        "src/A.java": "import com.example.Legacy;\nclass A { void f() { Legacy.run(); new Legacy(); } }\n"
+      },
+      "contracts": [
+        {
+          "id": "legacy",
+          "matchers": [
+            {
+              "kind": "import",
+              "language": "java",
+              "module": "com.example.Legacy"
+            },
+            {
+              "kind": "call",
+              "language": "java",
+              "module": "com.example.Legacy",
+              "targets": [
+                "run"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "dynamic-php",
+    "input": {
+      "op": "dynamic",
+      "language": "php",
+      "files": {
+        "lib/app.php": "require $path\nrequire_once($file)\ninclude $path\ninclude_once $file\nrequire \"{$dir}/file.php\"\nrequire \"a\" . \"b\"\nnew $class\n$class::method()\nrequire 'Swift_Mailer'\nuse Swift_Mailer;\n// require $path\n$message = \"require $path\";\nnew Swift_Mailer();\nrequire_relative \"Swift_Mailer\"\n"
+      }
+    }
+  },
+  {
+    "id": "dynamic-ruby",
+    "input": {
+      "op": "dynamic",
+      "language": "ruby",
+      "files": {
+        "lib/app.rb": "require \"json\"\nrequire name\nload path\nrequire_relative \"local\"\n"
+      }
+    }
+  },
+  {
+    "id": "dynamic-dart",
+    "input": {
+      "op": "dynamic",
+      "language": "dart",
+      "files": {
+        "lib/a.dart": "import 'dart:mirrors';\nvoid f() { Function.apply(fn, args); reflectClass(Foo); }\n",
+        "lib/b.dart": "void g() { Function.apply(fn, args); reflectClass(Foo); }\n"
+      }
+    }
+  },
+  {
+    "id": "dynamic-swift",
+    "input": {
+      "op": "dynamic",
+      "language": "swift",
+      "files": {
+        "Sources/a.swift": "let c = NSClassFromString(\"Foo\")\nlet s = Selector(\"run\")\n"
+      }
+    }
+  }
+]

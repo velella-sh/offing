@@ -1,42 +1,86 @@
-//! Scaffold for `src/usage/binding-budget.ts`.
+//! Port of `src/usage/binding-budget.ts`.
 
-const SOURCE: &str = "src/usage/binding-budget.ts";
+use std::collections::HashSet;
 
-/// ```typescript
-/// addBinding(binding: ImportBinding): boolean
-/// ```
-pub fn binding_budget_add_binding(_binding_1: &serde_json::Value) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "addBinding")
+use tree_sitter::Node;
+
+use crate::port::usage::imports::Binding;
+
+/// Shared ceiling for tree-sitter usage analysis so one generated file cannot exhaust the heap.
+pub const MAXIMUM_IMPORT_BINDINGS: usize = 1_024;
+
+/// One variable alias capture: `local` or `pattern` aliases `value`.
+pub struct AliasCapture<'tree> {
+    pub local: Option<String>,
+    pub pattern: Option<Node<'tree>>,
+    pub value: Node<'tree>,
 }
 
-/// ```typescript
-/// addAlias(alias: AliasCapture<Node>): void
-/// ```
-pub fn binding_budget_add_alias(_alias_1: &serde_json::Value) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "addAlias")
+/// Collects import bindings, alias captures, and callees with a ceiling on distinct bindings.
+pub struct BindingBudget<'tree> {
+    pub bindings: Vec<Binding>,
+    pub aliases: Vec<AliasCapture<'tree>>,
+    pub callees: Vec<Node<'tree>>,
+    seen_bindings: HashSet<(String, String, String)>,
+    pub capped: bool,
 }
 
-/// ```typescript
-/// addCallee(node: Node): void
-/// ```
-pub fn binding_budget_add_callee(_node_1: &serde_json::Value) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "addCallee")
+impl Default for BindingBudget<'_> {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
-/// ```typescript
-/// usageAnalysisSkip(path: string): string
-/// ```
-pub fn usage_analysis_skip(_path_1: &str) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "usageAnalysisSkip")
+impl<'tree> BindingBudget<'tree> {
+    pub fn new() -> Self {
+        Self {
+            bindings: Vec::new(),
+            aliases: Vec::new(),
+            callees: Vec::new(),
+            seen_bindings: HashSet::new(),
+            capped: false,
+        }
+    }
+
+    pub fn add_binding(&mut self, binding: Binding) -> bool {
+        let key = (
+            binding.module.clone(),
+            binding.local.clone(),
+            binding.imported.clone(),
+        );
+        if self.seen_bindings.contains(&key) {
+            return false;
+        }
+        if self.bindings.len() >= MAXIMUM_IMPORT_BINDINGS {
+            self.capped = true;
+            return false;
+        }
+        self.seen_bindings.insert(key);
+        self.bindings.push(binding);
+        true
+    }
+
+    pub fn add_alias(&mut self, alias: AliasCapture<'tree>) {
+        self.aliases.push(alias);
+    }
+
+    pub fn add_callee(&mut self, node: Node<'tree>) {
+        self.callees.push(node);
+    }
 }
 
-/// ```typescript
-/// noteCappedUsage(skips: string[] | undefined, path: string, capped: boolean | undefined): void
-/// ```
-pub fn note_capped_usage(
-    _skips_1: Option<&[String]>,
-    _path_2: &str,
-    _capped_3: Option<bool>,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "noteCappedUsage")
+/// One human-readable skip line for a file whose usage analysis hit a budget.
+pub fn usage_analysis_skip(path: &str) -> String {
+    format!(
+        "{path}: usage analysis capped so a minified or generated file cannot exhaust memory; import and call matches in this file may be incomplete"
+    )
+}
+
+/// Appends the skip line when analysis was capped and the caller wants skips recorded.
+pub fn note_capped_usage(skips: Option<&mut Vec<String>>, path: &str, capped: Option<bool>) {
+    if capped == Some(true)
+        && let Some(skips) = skips
+    {
+        skips.push(usage_analysis_skip(path));
+    }
 }
