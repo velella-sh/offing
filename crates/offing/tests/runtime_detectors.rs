@@ -1491,10 +1491,7 @@ fn dotnet_default_path_order_places_z_before_ohm_sign() {
 fn java_default_path_order_places_halfwidth_katakana_before_cjk() {
     let repo = TempRepo::with_files(
         "order-katakana-java",
-        &[
-            ("ｱ/.java-version", "16\n"),
-            ("中文/.java-version", "16\n"),
-        ],
+        &[("ｱ/.java-version", "16\n"), ("中文/.java-version", "16\n")],
     );
     let analysis = java_detector_analyze(&context(repo.path())).unwrap();
     assert_eq!(
