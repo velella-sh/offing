@@ -5343,5 +5343,41 @@
         }
       }
     }
+  },
+  {
+    "id": "0586:npm-lock-pnpm-flow-anchor-alias",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "lockfileVersion: '9.0'\nsnapshots:\n  web-kit@1.0.0:\n    dependencies: &deps {request: 2.88.2}\n  other-kit@1.0.0: {dependencies: *deps}\n  request@2.88.2: {}\n",
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "id": "0587:npm-analyze-pnpm-flow-anchor-alias-dependency-path",
+    "input": {
+      "op": "npm.analyze",
+      "files": {
+        "package.json": "{\"dependencies\":{\"other-kit\":\"^1.0.0\"}}\n",
+        "pnpm-lock.yaml": "lockfileVersion: '9.0'\nsnapshots:\n  web-kit@1.0.0:\n    dependencies: &deps {request: 2.88.2}\n  other-kit@1.0.0: {dependencies: *deps}\n  request@2.88.2: {}\n"
+      }
+    }
+  },
+  {
+    "id": "0588:npm-lock-pnpm-flow-undefined-alias-skipped",
+    "input": {
+      "op": "npm.lock",
+      "lockfiles": [
+        null,
+        null,
+        "lockfileVersion: '9.0'\nsnapshots:\n  bad@1.0.0: {dependencies: *missing}\n---\nlockfileVersion: '9.0'\nsnapshots:\n  good@1.0.0:\n    dependencies:\n      request: 2.88.2\n  request@2.88.2: {}\n",
+        null,
+        null
+      ]
+    }
   }
 ]

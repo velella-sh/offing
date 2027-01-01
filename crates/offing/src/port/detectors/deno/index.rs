@@ -160,6 +160,14 @@ pub fn analyze_with_rules(
     context: &DetectorContext,
     rules: &[Value],
 ) -> CoreResult<DetectorAnalysis> {
+    analyze_with_rules_observed(context, rules, &mut |_| {})
+}
+
+pub fn analyze_with_rules_observed(
+    context: &DetectorContext,
+    rules: &[Value],
+    on_read: &mut dyn FnMut(&str),
+) -> CoreResult<DetectorAnalysis> {
     let files = deno_bun_files(&context.root)?;
     if files.is_empty() {
         return Ok(DetectorAnalysis {
@@ -171,11 +179,12 @@ pub fn analyze_with_rules(
     let mut findings = Vec::new();
     let mut unclassified = Vec::new();
     for file in files {
+        let path = relative_posix(&context.root, &file)?;
+        on_read(&path);
         let Ok(bytes) = std::fs::read(&file) else {
             continue;
         };
         let contents = String::from_utf8_lossy(&bytes).into_owned();
-        let path = relative_posix(&context.root, &file)?;
         let name = std::path::Path::new(&file)
             .file_name()
             .map(|name| name.to_string_lossy().into_owned())

@@ -515,15 +515,15 @@ fn split_key(text: &str) -> Option<(String, String)> {
 struct Flow<'a> {
     chars: Vec<char>,
     position: usize,
-    _marker: std::marker::PhantomData<&'a ()>,
+    anchors: &'a mut HashMap<String, Value>,
 }
 
 impl<'a> Flow<'a> {
-    fn new(text: &str) -> Self {
+    fn new(text: &str, anchors: &'a mut HashMap<String, Value>) -> Self {
         Self {
             chars: text.chars().collect(),
             position: 0,
-            _marker: std::marker::PhantomData,
+            anchors,
         }
     }
 
@@ -566,6 +566,18 @@ impl<'a> Flow<'a> {
         None
     }
 
+    fn anchor_name(&mut self) -> Option<String> {
+        self.position += 1;
+        let start = self.position;
+        while let Some(character) = self.peek() {
+            if character.is_whitespace() || matches!(character, ',' | '}' | ']' | '[' | '{') {
+                break;
+            }
+            self.position += 1;
+        }
+        (self.position > start).then(|| self.chars[start..self.position].iter().collect())
+    }
+
     fn parse_value(&mut self, depth: usize) -> Option<Value> {
         if depth >= 512 {
             return None;
@@ -575,6 +587,31 @@ impl<'a> Flow<'a> {
             '{' => self.parse_map(depth + 1),
             '[' => self.parse_seq(depth + 1),
             quote @ ('\'' | '"') => self.parse_quoted(quote),
+            '*' => {
+                self.position += 1;
+                let start = self.position;
+                while let Some(character) = self.peek() {
+                    if character.is_whitespace() || matches!(character, ',' | '}' | ']') {
+                        break;
+                    }
+                    self.position += 1;
+                }
+                if self.position == start {
+                    return None;
+                }
+                let name: String = self.chars[start..self.position].iter().collect();
+                self.anchors.get(&name).cloned()
+            }
+            '&' => {
+                let name = self.anchor_name()?;
+                self.skip();
+                if self.peek().is_none() || matches!(self.peek(), Some(',' | '}' | ']')) {
+                    return None;
+                }
+                let value = self.parse_value(depth)?;
+                self.anchors.insert(name, value.clone());
+                Some(value)
+            }
             _ => {
                 let start = self.position;
                 while let Some(character) = self.peek() {
@@ -680,8 +717,8 @@ impl<'a> Flow<'a> {
     }
 }
 
-fn flow_value(text: &str) -> Option<Value> {
-    let mut parser = Flow::new(text);
+fn flow_value(text: &str, anchors: &mut HashMap<String, Value>) -> Option<Value> {
+    let mut parser = Flow::new(text, anchors);
     let value = parser.parse_value(0)?;
     parser.skip();
     if parser.position != parser.chars.len() {
@@ -750,9 +787,9 @@ fn looks_like_mapping(text: &str) -> bool {
     split_key(text).is_some()
 }
 
-fn scalar_after(after: &str) -> Option<Value> {
+fn scalar_after(after: &str, anchors: &mut HashMap<String, Value>) -> Option<Value> {
     if after.starts_with(['{', '[', '\'', '"']) {
-        flow_value(after)
+        flow_value(after, anchors)
     } else {
         Some(plain_scalar(after))
     }
@@ -833,7 +870,7 @@ fn parse_sequence(
                 _ => Value::Null,
             }
         } else if rest.starts_with(['{', '[']) {
-            scalar_after(&rest)?
+            scalar_after(&rest, anchors)?
         } else if looks_like_mapping(&rest) {
             let (key, after) = split_key(&rest)?;
             let mut map = Map::new();
@@ -845,7 +882,7 @@ fn parse_sequence(
                     _ => Value::Null,
                 }
             } else {
-                scalar_after(&after)?
+                scalar_after(&after, anchors)?
             };
             map.insert(key, first);
             while let Some(next) = lines.get(*index) {
@@ -869,7 +906,7 @@ fn parse_sequence(
             }
             Value::Object(map)
         } else if rest.starts_with(['{', '[', '\'', '"']) {
-            scalar_after(&rest)?
+            scalar_after(&rest, anchors)?
         } else {
             let mut combined = rest.clone();
             while let Some(next) = lines.get(*index) {
@@ -939,7 +976,7 @@ fn parse_mapping(
                 _ => Value::Null,
             }
         } else if after.starts_with(['{', '[', '\'', '"']) {
-            scalar_after(&after)?
+            scalar_after(&after, anchors)?
         } else {
             let mut combined = after;
             while let Some(next) = lines.get(*index) {

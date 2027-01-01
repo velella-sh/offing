@@ -14695,6 +14695,162 @@
           "unclassified": []
         }
       }
+    },
+    {
+      "id": "0586:npm-lock-pnpm-flow-anchor-alias",
+      "input": {
+        "op": "npm.lock",
+        "lockfiles": [
+          null,
+          null,
+          "lockfileVersion: '9.0'\nsnapshots:\n  web-kit@1.0.0:\n    dependencies: &deps {request: 2.88.2}\n  other-kit@1.0.0: {dependencies: *deps}\n  request@2.88.2: {}\n",
+          null,
+          null
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "versions": {
+            "web-kit": [
+              "1.0.0"
+            ],
+            "other-kit": [
+              "1.0.0"
+            ],
+            "request": [
+              "2.88.2"
+            ]
+          },
+          "graph": {
+            "web-kit": [
+              "request"
+            ],
+            "other-kit": [
+              "request"
+            ],
+            "request": []
+          }
+        }
+      }
+    },
+    {
+      "id": "0587:npm-analyze-pnpm-flow-anchor-alias-dependency-path",
+      "input": {
+        "op": "npm.analyze",
+        "files": {
+          "package.json": "{\"dependencies\":{\"other-kit\":\"^1.0.0\"}}\n",
+          "pnpm-lock.yaml": "lockfileVersion: '9.0'\nsnapshots:\n  web-kit@1.0.0:\n    dependencies: &deps {request: 2.88.2}\n  other-kit@1.0.0: {dependencies: *deps}\n  request@2.88.2: {}\n"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "findings": [
+            {
+              "id": "npm.package.request.deprecated:package.json:1",
+              "ruleId": "npm.package.request.deprecated",
+              "title": "request is deprecated",
+              "summary": "request is not declared directly; other-kit (declared in dependencies as ^1.0.0) pulls it in; resolved: 2.88.2. The package is fully deprecated and no new changes are expected.",
+              "severity": "high",
+              "confidence": "inferred-from-lock",
+              "location": {
+                "path": "package.json",
+                "line": 1
+              },
+              "dependencyPath": [
+                "other-kit",
+                "request"
+              ],
+              "replacement": "Native fetch or a maintained HTTP client",
+              "deadline": "2020-02-11",
+              "migration": {
+                "constraints": [
+                  "Preserve request method, headers, authentication, redirects, timeouts, retries, proxy behavior, streaming, and response/error semantics used by each call site."
+                ],
+                "steps": [
+                  {
+                    "id": "choose-http-client",
+                    "title": "Choose the target HTTP client",
+                    "instructions": "Select native fetch or one maintained client whose behavior covers the affected request usages.",
+                    "targets": "all"
+                  },
+                  {
+                    "id": "replace-request-calls",
+                    "title": "Rewrite request usages",
+                    "instructions": "Translate callbacks, options, response handling, errors, and streams at every reported import and call.",
+                    "targets": "usages"
+                  },
+                  {
+                    "id": "replace-request-dependency",
+                    "title": "Replace the dependency",
+                    "instructions": "Remove request from package metadata and add the selected maintained client only if native fetch is insufficient.",
+                    "targets": "declaration"
+                  }
+                ],
+                "verification": [
+                  {
+                    "command": "npm run test --if-present",
+                    "purpose": "Run HTTP behavior and repository tests when defined."
+                  },
+                  {
+                    "command": "npm run build --if-present",
+                    "purpose": "Verify imports, types, and the build remain valid."
+                  }
+                ]
+              },
+              "sources": [
+                {
+                  "title": "request package deprecation notice",
+                  "url": "https://www.npmjs.com/package/request",
+                  "accessedAt": "2026-12-06",
+                  "archiveUrl": "https://web.archive.org/web/20260325022525/https://www.npmjs.com/package/request",
+                  "archivedAt": "2026-03-25"
+                }
+              ],
+              "usages": [],
+              "impact": {
+                "usageCount": 0,
+                "affectedFiles": 0,
+                "level": "none"
+              }
+            }
+          ],
+          "unclassified": []
+        }
+      }
+    },
+    {
+      "id": "0588:npm-lock-pnpm-flow-undefined-alias-skipped",
+      "input": {
+        "op": "npm.lock",
+        "lockfiles": [
+          null,
+          null,
+          "lockfileVersion: '9.0'\nsnapshots:\n  bad@1.0.0: {dependencies: *missing}\n---\nlockfileVersion: '9.0'\nsnapshots:\n  good@1.0.0:\n    dependencies:\n      request: 2.88.2\n  request@2.88.2: {}\n",
+          null,
+          null
+        ]
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "versions": {
+            "good": [
+              "1.0.0"
+            ],
+            "request": [
+              "2.88.2"
+            ]
+          },
+          "graph": {
+            "good": [
+              "request"
+            ],
+            "request": []
+          }
+        }
+      }
     }
   ]
 }

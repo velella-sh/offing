@@ -1,12 +1,145 @@
 mod package_common;
 
 use offing::port::detectors::{deno, go, rust};
+use offing::types::DetectorInputs;
 use package_common::{
     TempRepo, TestBoundary, analysis_triplets, assert_detector_conformance,
     assert_deterministic_analysis, context, empty_boundary, registry_rules, summary_of, triple,
     usage_json,
 };
 use serde_json::json;
+
+fn wildcard_matches(pattern: &str, text: &str) -> bool {
+    let pattern: Vec<char> = pattern.to_lowercase().chars().collect();
+    let text: Vec<char> = text.to_lowercase().chars().collect();
+    let (mut pattern_index, mut text_index) = (0, 0);
+    let mut star = None;
+    let mut retry = 0;
+    while text_index < text.len() {
+        if pattern_index < pattern.len() && pattern[pattern_index] == text[text_index] {
+            pattern_index += 1;
+            text_index += 1;
+        } else if pattern_index < pattern.len() && pattern[pattern_index] == '*' {
+            star = Some(pattern_index);
+            pattern_index += 1;
+            retry = text_index;
+        } else if let Some(position) = star {
+            pattern_index = position + 1;
+            retry += 1;
+            text_index = retry;
+        } else {
+            return false;
+        }
+    }
+    while pattern_index < pattern.len() && pattern[pattern_index] == '*' {
+        pattern_index += 1;
+    }
+    pattern_index == pattern.len()
+}
+
+fn declares_input(inputs: &DetectorInputs, path: &str) -> bool {
+    let normalized = path.replace('\\', "/");
+    let normalized = normalized.strip_prefix("./").unwrap_or(&normalized);
+    let base = normalized
+        .rsplit('/')
+        .next()
+        .unwrap_or(normalized)
+        .to_lowercase();
+    if inputs
+        .file_names
+        .iter()
+        .flatten()
+        .any(|pattern| wildcard_matches(pattern, &base))
+    {
+        return true;
+    }
+    if inputs
+        .extensions
+        .iter()
+        .chain(inputs.source_extensions.iter())
+        .flatten()
+        .any(|extension| base.ends_with(&extension.to_lowercase()))
+    {
+        return true;
+    }
+    inputs.directories.iter().flatten().any(|directory| {
+        let prefix = format!("{}/", directory.trim_end_matches('/'));
+        normalized.starts_with(&prefix) || normalized.contains(&format!("/{prefix}"))
+    })
+}
+
+fn check_declared_inputs(inputs: &DetectorInputs, reads: &[String]) -> Result<(), String> {
+    let mut paths = reads.to_vec();
+    paths.sort_by(|left, right| left.encode_utf16().cmp(right.encode_utf16()));
+    paths.dedup();
+    let undeclared: Vec<String> = paths
+        .into_iter()
+        .filter(|path| !declares_input(inputs, path))
+        .collect();
+    if undeclared.is_empty() {
+        Ok(())
+    } else {
+        Err(format!(
+            "read {}, which its inputs do not declare",
+            undeclared
+                .iter()
+                .map(|path| format!("\"{path}\""))
+                .collect::<Vec<_>>()
+                .join(", ")
+        ))
+    }
+}
+
+#[test]
+fn deno_fixtures_declare_every_opened_input() {
+    let rules = registry_rules("deno");
+    let inputs: DetectorInputs =
+        serde_json::from_value(deno::index::deno_detector_inputs()).unwrap();
+    for (fixture, expected_reads) in [
+        ("zero", vec![".bun-version", ".tool-versions", "deno.json"]),
+        (
+            "negative",
+            vec![".bun-version", ".tool-versions", "bunfig.toml", "deno.json"],
+        ),
+    ] {
+        let repo = TempRepo::fixture(
+            &format!("deno-inputs-{fixture}"),
+            &format!("tests/fixtures/deno/{fixture}"),
+        );
+        repo.write(&[("README.md", "not a deno or bun declaration\n")]);
+        assert!(
+            std::path::Path::new(repo.path())
+                .join("README.md")
+                .is_file(),
+            "the negative control needs an undeclared, finding-free fixture file"
+        );
+        let mut reads = Vec::new();
+        let analysis =
+            deno::index::analyze_with_rules_observed(&context(repo.path()), &rules, &mut |path| {
+                reads.push(path.to_owned())
+            })
+            .unwrap();
+        assert!(analysis.findings.is_empty(), "{fixture}");
+        assert!(analysis.unclassified.is_empty(), "{fixture}");
+        let mut sorted = reads.clone();
+        sorted.sort_by(|left, right| left.encode_utf16().cmp(right.encode_utf16()));
+        sorted.dedup();
+        assert_eq!(
+            sorted,
+            expected_reads
+                .iter()
+                .map(|path| (*path).to_owned())
+                .collect::<Vec<_>>(),
+            "{fixture} reads"
+        );
+        check_declared_inputs(&inputs, &reads).unwrap();
+
+        let mut rejected = reads.clone();
+        rejected.push("README.md".to_owned());
+        let error = check_declared_inputs(&inputs, &rejected).unwrap_err();
+        assert_eq!(error, "read \"README.md\", which its inputs do not declare");
+    }
+}
 
 #[test]
 fn deno_detector_reports_fixture_pins() {
