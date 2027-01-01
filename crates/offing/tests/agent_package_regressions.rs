@@ -86,6 +86,8 @@ fn partial_semver_prereleases_do_not_claim_a_checkable_version() {
     for (spec, version) in [
         ("pkg@1.2.3-beta", "1.2.3-beta"),
         ("pkg@^1.2.3-beta", "1.2.3-beta"),
+        ("pkg@1.2.x-beta", "1.2.0"),
+        ("pkg@1.x.x-beta", "1.0.0"),
     ] {
         let package = parse_npm_package(spec).unwrap();
         assert_eq!(package.version.as_deref(), Some(version), "{spec}");
@@ -117,10 +119,24 @@ fn instruction_audit_cli_reports_node_parse_args_errors() {
         missing.message,
         "Option '--format <value>' argument missing"
     );
-    let unknown = run_instruction_audit(&["--bogus".to_owned()]).unwrap_err();
-    assert_eq!(
-        unknown.code.as_deref(),
-        Some("ERR_PARSE_ARGS_UNKNOWN_OPTION")
-    );
-    assert!(unknown.message.starts_with("Unknown option '--bogus'."));
+    for (argument, name) in [
+        ("--bogus", "--bogus"),
+        ("--bogus=x", "--bogus"),
+        ("-xyz", "-x"),
+        ("-x=y", "-x"),
+        ("--=x", "--=x"),
+    ] {
+        let unknown = run_instruction_audit(&[argument.to_owned()]).unwrap_err();
+        assert_eq!(
+            unknown.code.as_deref(),
+            Some("ERR_PARSE_ARGS_UNKNOWN_OPTION")
+        );
+        assert!(
+            unknown
+                .message
+                .starts_with(&format!("Unknown option '{name}'.")),
+            "{}",
+            unknown.message
+        );
+    }
 }

@@ -310,13 +310,13 @@ fn report_check(ebb: &EbbInstance, purl: &str, version: Option<&str>) -> PortRes
 
 pub type DependencyChecker = Box<dyn Fn(&Value) -> PortResult<Value>>;
 
-/// Scope Ebb to the caller's registries and preserve Offing's package report categories.
 /// The bundled-rules checker used by package-facing modules that never add `data` or usage records.
 pub fn bundled_dependency_checker() -> PortResult<DependencyChecker> {
     let rules = bundled_rules().map_err(from_js)?;
     Ok(create_dependency_checker(&rules))
 }
 
+/// Scope Ebb to the caller's registries and preserve Offing's package report categories.
 pub fn create_dependency_checker(rules: &[Value]) -> DependencyChecker {
     // Support-phase milestones alone do not contribute to Offing's out-of-support gates.
     let eligible: Vec<Value> = rules

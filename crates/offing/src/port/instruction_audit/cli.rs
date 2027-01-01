@@ -22,10 +22,25 @@ fn parse_args_error(code: &str, message: impl Into<String>) -> PortError {
 }
 
 fn unknown_option(argument: &str) -> PortError {
+    let name = if let Some(rest) = argument.strip_prefix("--") {
+        if rest.starts_with('=') {
+            argument.to_owned()
+        } else {
+            argument
+                .split_once('=')
+                .map(|(name, _)| name)
+                .unwrap_or(argument)
+                .to_owned()
+        }
+    } else if argument.len() > 1 {
+        argument.chars().take(2).collect()
+    } else {
+        argument.to_owned()
+    };
     parse_args_error(
         "ERR_PARSE_ARGS_UNKNOWN_OPTION",
         format!(
-            "Unknown option '{argument}'. To specify a positional argument starting with a '-', place it at the end of the command after '--', as in '-- \"{argument}\"'"
+            "Unknown option '{name}'. To specify a positional argument starting with a '-', place it at the end of the command after '--', as in '-- \"{name}\"'"
         ),
     )
 }
@@ -191,16 +206,26 @@ mod tests {
         let boolean = parse_args(&args(&["--json=true"])).unwrap_err();
         assert_eq!(boolean.message, "Option '--json' does not take an argument");
 
-        let unknown = parse_args(&args(&["--bogus"])).unwrap_err();
-        assert_eq!(unknown.name, "TypeError");
-        assert_eq!(
-            unknown.code.as_deref(),
-            Some("ERR_PARSE_ARGS_UNKNOWN_OPTION")
-        );
-        assert_eq!(
-            unknown.message,
-            "Unknown option '--bogus'. To specify a positional argument starting with a '-', place it at the end of the command after '--', as in '-- \"--bogus\"'"
-        );
+        for (argument, name) in [
+            ("--bogus", "--bogus"),
+            ("--bogus=x", "--bogus"),
+            ("-xyz", "-x"),
+            ("-x=y", "-x"),
+            ("--=x", "--=x"),
+        ] {
+            let unknown = parse_args(&args(&[argument])).unwrap_err();
+            assert_eq!(unknown.name, "TypeError");
+            assert_eq!(
+                unknown.code.as_deref(),
+                Some("ERR_PARSE_ARGS_UNKNOWN_OPTION")
+            );
+            assert_eq!(
+                unknown.message,
+                format!(
+                    "Unknown option '{name}'. To specify a positional argument starting with a '-', place it at the end of the command after '--', as in '-- \"{name}\"'"
+                )
+            );
+        }
 
         let ambiguous = parse_args(&args(&["--format", "--json"])).unwrap_err();
         assert_eq!(

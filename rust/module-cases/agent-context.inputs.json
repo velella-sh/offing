@@ -5420,5 +5420,19 @@
       "op": "guard.parseNpmPackage",
       "spec": "pkg@^1.2.3-beta"
     }
+  },
+  {
+    "id": "guard.npmPackage.pkg@1.2.x-beta",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "pkg@1.2.x-beta"
+    }
+  },
+  {
+    "id": "guard.npmPackage.pkg@1.x.x-beta",
+    "input": {
+      "op": "guard.parseNpmPackage",
+      "spec": "pkg@1.x.x-beta"
+    }
   }
 ]
