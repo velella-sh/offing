@@ -1,333 +1,762 @@
-//! Scaffold for `src/lineage/index.ts`.
+//! Port of `src/lineage/index.ts`.
 
-const SOURCE: &str = "src/lineage/index.ts";
+use std::collections::{HashMap, HashSet};
 
-/// ```typescript
-/// nameWithTag(image: ImageReference): string
-/// ```
-pub fn name_with_tag(_image_1: &serde_json::Value) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "nameWithTag")
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
+
+use crate::port::detectors::container::image_lifecycle::{
+    ImageReference, ImageRules, image_lifecycle, image_reference, is_official_application_image,
+    lifecycle_matches, load_image_rules,
+};
+use crate::port::detectors::container::parse_dockerfile::DockerfileCopy;
+use crate::port::detectors::container::parse_image::is_interpolated;
+use crate::port::lifecycle_event::report_lifecycle_event;
+use crate::port::lineage::inputs::{
+    ImageBuild, LineageDocument, LineageInputs, read_lineage_inputs,
+};
+use crate::port::required::{CoreResult, JsError, js_string};
+
+const MAXIMUM_LINKS: usize = 128;
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Producer {
+    pub path: String,
+    pub line: usize,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub repository: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub commit: Option<String>,
 }
 
-/// ```typescript
-/// digestKey(image: ImageReference): string
-/// ```
-pub fn digest_key(_image_1: &serde_json::Value) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "digestKey")
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LineageLink {
+    pub reference: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub resolved_reference: Option<String>,
+    pub path: String,
+    pub line: usize,
+    pub stage: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub repository: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub digest: Option<String>,
+    pub parents: Vec<usize>,
+    pub relationship: String,
+    pub status: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rule_id: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub deadline: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reason: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub base_os: Option<Value>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub matching_tags: Option<Vec<String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tag_lookup_incomplete: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub producer: Option<Producer>,
 }
 
-/// ```typescript
-/// documentKey(inputs: LineageInputs, doc: LineageDocument): string
-/// ```
-pub fn document_key(
-    _inputs_1: &serde_json::Value,
-    _doc_2: &serde_json::Value,
-) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "documentKey")
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ImageChain {
+    pub image: String,
+    pub path: String,
+    pub line: usize,
+    pub stage: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub repository: Option<String>,
+    pub links: Vec<LineageLink>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub truncated: Option<bool>,
 }
 
-/// ```typescript
-/// targetKey({ inputs, document, index }: BuildTarget): string
-/// ```
-pub fn target_key(_binding_1: &serde_json::Value) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "targetKey")
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct DigestTags {
+    pub tags: Vec<String>,
+    pub complete: bool,
 }
 
-/// ```typescript
-/// publishedTargets(inputs: LineageInputs): BuildTarget[]
-/// ```
-pub fn published_targets(
-    _inputs_1: &serde_json::Value,
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "publishedTargets")
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ImageLineage {
+    pub schema_version: String,
+    pub chains: Vec<ImageChain>,
 }
 
-/// ```typescript
-/// callback_90_50(doc)
-/// ```
-pub fn published_targets_callback_90_50(
-    _doc_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_90_50")
+#[derive(Clone, Debug)]
+struct BuildTarget {
+    inputs: LineageInputs,
+    document: LineageDocument,
+    index: usize,
+    build: Option<ImageBuild>,
 }
 
-/// ```typescript
-/// callback_91_32(build)
-/// ```
-pub fn published_targets_callback_91_32(
-    _build_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_91_32")
+struct GraphContext {
+    rules: ImageRules,
+    producers: HashMap<String, Vec<BuildTarget>>,
+    targets: HashMap<String, Vec<BuildTarget>>,
+    digest_tags: HashMap<String, DigestTags>,
 }
 
-/// ```typescript
-/// repositoryOf(inputs: LineageInputs): { repository?: string }
-/// ```
-pub fn repository_of(_inputs_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "repositoryOf")
+#[derive(Clone, Debug)]
+struct LinkOrigin {
+    reference: String,
+    path: String,
+    line: usize,
+    stage: Option<String>,
+    relationship: String,
+    repository: Option<String>,
 }
 
-/// ```typescript
-/// producerFor(producers: ReadonlyMap<string, BuildTarget[]>, image: ImageReference): BuildTarget | undefined
-/// ```
-pub fn producer_for(
-    _producers_1: &serde_json::Value,
-    _image_2: &serde_json::Value,
-) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "producerFor")
+#[derive(Clone, Debug, Default)]
+struct Classified {
+    status: String,
+    rule_id: Option<String>,
+    deadline: Option<String>,
+    reason: Option<String>,
 }
 
-/// ```typescript
-/// callback_109_33(entry)
-/// ```
-pub fn producer_for_callback_109_33(
-    _entry_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_109_33")
+pub fn name_with_tag(image: &ImageReference) -> String {
+    format!(
+        "{}/{}:{}",
+        image.registry,
+        image.repository,
+        image.tag.as_deref().unwrap_or("latest")
+    )
 }
 
-/// ```typescript
-/// indexTarget(context: GraphContext, target: BuildTarget): void
-/// ```
-pub fn index_target(
-    _context_1: &serde_json::Value,
-    _target_2: &serde_json::Value,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "indexTarget")
+pub fn digest_key(image: &ImageReference) -> String {
+    format!(
+        "{}/{}@{}",
+        image.registry,
+        image.repository,
+        image.digest.as_deref().unwrap_or("undefined")
+    )
 }
 
-/// ```typescript
-/// classify(image: ImageReference, context: GraphContext): Pick<LineageLink, "status" | "ruleId" | "deadline" | "reason">
-/// ```
-pub fn classify(
-    _image_1: &serde_json::Value,
-    _context_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "classify")
+fn document_key(inputs: &LineageInputs, document: &LineageDocument) -> String {
+    let host = inputs
+        .repository
+        .as_ref()
+        .map(|repository| Value::String(repository.host.clone()))
+        .unwrap_or(Value::Null);
+    let name = inputs
+        .repository
+        .as_ref()
+        .map(|repository| Value::String(repository.name.clone()))
+        .unwrap_or(Value::Null);
+    serde_json::to_string(&Value::Array(vec![
+        host,
+        name,
+        Value::String(document.path.clone()),
+    ]))
+    .unwrap_or_default()
 }
 
-/// ```typescript
-/// classifyUnresolved(value: string): Pick<LineageLink, "status" | "reason">
-/// ```
-pub fn classify_unresolved(_value_1: &str) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "classifyUnresolved")
+fn target_key(target: &BuildTarget) -> String {
+    format!(
+        "{}:{}",
+        document_key(&target.inputs, &target.document),
+        target.index
+    )
 }
 
-/// ```typescript
-/// digestLink(link: LineageLink, image: ImageReference, context: GraphContext): { link: LineageLink; image?: ImageReference }
-/// ```
-pub fn digest_link(
-    _link_1: &serde_json::Value,
-    _image_2: &serde_json::Value,
-    _context_3: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "digestLink")
+fn published_targets(inputs: &LineageInputs) -> Vec<BuildTarget> {
+    let documents: HashMap<&str, &LineageDocument> = inputs
+        .documents
+        .iter()
+        .map(|document| (document.path.as_str(), document))
+        .collect();
+    let mut result = Vec::new();
+    for build in &inputs.builds {
+        let Some(document) = documents.get(build.path.as_str()).copied() else {
+            continue;
+        };
+        if let Some(repository) = &inputs.repository
+            && let Some(source) = &build.evidence.source
+            && source != &format!("{}/{}", repository.host, repository.name)
+        {
+            continue;
+        }
+        result.push(BuildTarget {
+            inputs: inputs.clone(),
+            document: document.clone(),
+            index: build.stage,
+            build: Some(build.clone()),
+        });
+    }
+    result
 }
 
-/// ```typescript
-/// imageLink(origin: LinkOrigin, value: string, context: GraphContext): { link: LineageLink; image?: ImageReference }
-/// ```
-pub fn image_link(
-    _origin_1: &serde_json::Value,
-    _value_2: &str,
-    _context_3: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "imageLink")
+fn repository_of(inputs: &LineageInputs) -> Option<String> {
+    inputs
+        .repository
+        .as_ref()
+        .map(|repository| repository.name.clone())
 }
 
-/// ```typescript
-/// impliedBaseOs(image: ImageReference): LineageLink["baseOs"]
-/// ```
-pub fn implied_base_os(_image_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "impliedBaseOs")
+fn producer_for(
+    producers: &HashMap<String, Vec<BuildTarget>>,
+    image: &ImageReference,
+) -> Option<BuildTarget> {
+    if image.tag.is_none() || image.tag.as_deref() == Some("latest") {
+        return None;
+    }
+    let matches = producers.get(&name_with_tag(image))?;
+    let first = matches.first()?;
+    let first_key = target_key(first);
+    if matches.iter().all(|entry| target_key(entry) == first_key) {
+        Some(first.clone())
+    } else {
+        None
+    }
 }
 
-/// ```typescript
-/// new(private readonly context: GraphContext)
-/// ```
-pub fn chain_builder_new(_context_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "new")
+fn index_target(context: &mut GraphContext, target: &BuildTarget) {
+    let Some(build) = &target.build else {
+        return;
+    };
+    let Some(image) = image_reference(&build.reference) else {
+        return;
+    };
+    context
+        .producers
+        .entry(name_with_tag(&image))
+        .or_default()
+        .push(target.clone());
+    context
+        .targets
+        .entry(document_key(&target.inputs, &target.document))
+        .or_default()
+        .push(target.clone());
 }
 
-/// ```typescript
-/// append(link: LineageLink, parent?: number): number | undefined
-/// ```
-pub fn chain_builder_append(
-    _link_1: &serde_json::Value,
-    _parent_2: Option<f64>,
-) -> crate::StubResult<Option<f64>> {
-    crate::stub(SOURCE, "append")
+fn classify(image: &ImageReference, context: &GraphContext) -> CoreResult<Classified> {
+    let lifecycle = image_lifecycle(image, &context.rules)?;
+    let rule = lifecycle_matches(&lifecycle)
+        .first()
+        .map(|entry| entry.rule.clone());
+    if let Some(rule) = rule {
+        let event = rule.get("event").cloned().unwrap_or(Value::Null);
+        let status = match report_lifecycle_event(&event)? {
+            Value::String(text) => text,
+            other => js_string(Some(&other)),
+        };
+        return Ok(Classified {
+            status,
+            rule_id: rule.get("id").and_then(Value::as_str).map(str::to_owned),
+            deadline: rule
+                .get("deadline")
+                .and_then(Value::as_str)
+                .map(str::to_owned),
+            reason: None,
+        });
+    }
+    if let Some(reason) = lifecycle.reason {
+        return Ok(Classified {
+            status: "unknown".into(),
+            rule_id: None,
+            deadline: None,
+            reason: Some(reason),
+        });
+    }
+    if image.tag.is_none() || image.tag.as_deref() == Some("latest") {
+        return Ok(Classified {
+            status: "unknown".into(),
+            rule_id: None,
+            deadline: None,
+            reason: Some("The image does not name a release tag.".into()),
+        });
+    }
+    Ok(Classified {
+        status: "no-data".into(),
+        rule_id: None,
+        deadline: None,
+        reason: Some("No reviewed lifecycle rule covers this release line.".into()),
+    })
 }
 
-/// ```typescript
-/// image(origin: LinkOrigin, value: string, parent?: number): void
-/// ```
-pub fn chain_builder_image(
-    _origin_1: &serde_json::Value,
-    _value_2: &str,
-    _parent_3: Option<f64>,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "image")
+fn classify_unresolved(value: &str) -> Classified {
+    Classified {
+        status: "unknown".into(),
+        rule_id: None,
+        deadline: None,
+        reason: Some(if is_interpolated(value).unwrap_or(false) {
+            "A build argument or variable has no usable literal default.".into()
+        } else {
+            "The reference does not name a recognized image.".into()
+        }),
+    }
 }
 
-/// ```typescript
-/// alias(origin: LinkOrigin, parent?: number): number | undefined
-/// ```
-pub fn chain_builder_alias(
-    _origin_1: &serde_json::Value,
-    _parent_2: Option<f64>,
-) -> crate::StubResult<Option<f64>> {
-    crate::stub(SOURCE, "alias")
+fn apply_classified(link: &mut LineageLink, classified: Classified) {
+    link.status = classified.status;
+    link.rule_id = classified.rule_id;
+    link.deadline = classified.deadline;
+    link.reason = classified.reason;
 }
 
-/// ```typescript
-/// copy(target: BuildTarget, copy: { reference: string; line: number; stage?: number }, parent: number): void
-/// ```
-pub fn chain_builder_copy(
-    _target_1: &serde_json::Value,
-    _copy_2: &serde_json::Value,
-    _parent_3: f64,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "copy")
+fn digest_link(
+    mut link: LineageLink,
+    image: &ImageReference,
+    context: &GraphContext,
+) -> CoreResult<(LineageLink, Option<ImageReference>)> {
+    let found = context.digest_tags.get(&digest_key(image));
+    let tags: Vec<String> = found.map(|tags| tags.tags.clone()).unwrap_or_default();
+    if found.is_some_and(|found| found.complete)
+        && tags.len() == 1
+        && let Some(tag) = tags.first()
+    {
+        let mut resolved = image.clone();
+        resolved.tag = Some(tag.clone());
+        let classified = classify(&resolved, context)?;
+        apply_classified(&mut link, classified);
+        link.matching_tags = Some(tags);
+        return Ok((link, Some(resolved)));
+    }
+    link.reason =
+        Some("Add the release tag next to the digest to identify the release line.".into());
+    if let Some(found) = found
+        && !found.complete
+    {
+        link.tag_lookup_incomplete = Some(true);
+    }
+    if !tags.is_empty() {
+        link.matching_tags = Some(tags);
+    }
+    Ok((link, None))
 }
 
-/// ```typescript
-/// stage(target: BuildTarget, parent?: number): void
-/// ```
-pub fn chain_builder_stage(
-    _target_1: &serde_json::Value,
-    _parent_2: Option<f64>,
-) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "stage")
+fn image_link(
+    origin: &LinkOrigin,
+    value: &str,
+    context: &GraphContext,
+) -> CoreResult<(LineageLink, Option<ImageReference>)> {
+    let mut base = LineageLink {
+        reference: origin.reference.clone(),
+        resolved_reference: if origin.reference == value {
+            None
+        } else {
+            Some(value.to_owned())
+        },
+        path: origin.path.clone(),
+        line: origin.line,
+        stage: origin.stage.clone(),
+        repository: origin.repository.clone(),
+        digest: None,
+        parents: Vec::new(),
+        relationship: origin.relationship.clone(),
+        status: String::new(),
+        rule_id: None,
+        deadline: None,
+        reason: None,
+        base_os: None,
+        matching_tags: None,
+        tag_lookup_incomplete: None,
+        producer: None,
+    };
+    let Some(image) = image_reference(value) else {
+        apply_classified(&mut base, classify_unresolved(value));
+        return Ok((base, None));
+    };
+    base.digest = image.digest.clone();
+    if image.digest.is_some() && image.tag.is_none() {
+        base.status = "unknown".into();
+        return digest_link(base, &image, context);
+    }
+    let classified = classify(&image, context)?;
+    apply_classified(&mut base, classified);
+    Ok((base, Some(image)))
 }
 
-/// ```typescript
-/// inDependencyOrder(links: LineageLink[]): LineageLink[]
-/// ```
-pub fn in_dependency_order(
-    _links_1: &[serde_json::Value],
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "inDependencyOrder")
+fn implied_base_os(image: &ImageReference) -> Option<Value> {
+    if !is_official_application_image(image) {
+        return None;
+    }
+    let Some(tag) = image.tag.as_deref() else {
+        return Some(json!("no-data"));
+    };
+    if tag == "latest" {
+        return Some(json!("no-data"));
+    }
+    let full = match &image.digest {
+        Some(digest) => format!("{tag}@{digest}"),
+        None => tag.to_owned(),
+    };
+    let result = velella_ebb::image_variants::base_image_of(
+        &format!("pkg:docker/{}", image.repository),
+        &full,
+    );
+    if result.get("status").and_then(Value::as_str) == Some("known") {
+        Some(result)
+    } else {
+        Some(json!("no-data"))
+    }
 }
 
-/// ```typescript
-/// emit(index: number): number
-/// ```
-pub fn in_dependency_order_emit(_index_1: f64) -> crate::StubResult<f64> {
-    crate::stub(SOURCE, "emit")
+struct ChainBuilder<'a> {
+    context: &'a GraphContext,
+    stages: HashMap<String, usize>,
+    ancestors: HashSet<String>,
+    links: Vec<LineageLink>,
+    truncated: bool,
 }
 
-/// ```typescript
-/// callback_301_63(a, b)
-/// ```
-pub fn in_dependency_order_emit_callback_301_63(
-    _a_1: &serde_json::Value,
-    _b_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_301_63")
+impl<'a> ChainBuilder<'a> {
+    fn new(context: &'a GraphContext) -> Self {
+        Self {
+            context,
+            stages: HashMap::new(),
+            ancestors: HashSet::new(),
+            links: Vec::new(),
+            truncated: false,
+        }
+    }
+
+    fn append(&mut self, mut link: LineageLink, parent: Option<usize>) -> Option<usize> {
+        if self.links.len() >= MAXIMUM_LINKS {
+            self.truncated = true;
+            return None;
+        }
+        if let Some(parent) = parent {
+            link.parents.push(parent);
+        }
+        self.links.push(link);
+        Some(self.links.len() - 1)
+    }
+
+    fn image(&mut self, origin: LinkOrigin, value: &str, parent: Option<usize>) -> CoreResult<()> {
+        let (mut link, image) = image_link(&origin, value, self.context)?;
+        let producer = image
+            .as_ref()
+            .and_then(|image| producer_for(&self.context.producers, image));
+        if let Some(image) = &image
+            && producer.is_none()
+            && let Some(base_os) = implied_base_os(image)
+        {
+            link.base_os = Some(base_os);
+        }
+        let index = self.append(link, parent);
+        let Some(index) = index else {
+            return Ok(());
+        };
+        if let Some(producer) = producer {
+            if let Some(producer_build) = &producer.build {
+                self.links[index].producer = Some(Producer {
+                    path: producer_build.evidence.path.clone(),
+                    line: producer_build.evidence.line,
+                    source: producer_build.evidence.source.clone(),
+                    repository: producer
+                        .inputs
+                        .repository
+                        .as_ref()
+                        .map(|repository| repository.name.clone()),
+                    commit: producer
+                        .inputs
+                        .repository
+                        .as_ref()
+                        .map(|repository| repository.commit.clone()),
+                });
+            }
+            self.stage(&producer, Some(index))?;
+        }
+        Ok(())
+    }
+
+    fn alias(&mut self, origin: LinkOrigin, parent: Option<usize>) -> Option<usize> {
+        let link = LineageLink {
+            reference: origin.reference,
+            resolved_reference: None,
+            path: origin.path,
+            line: origin.line,
+            stage: origin.stage,
+            repository: origin.repository,
+            digest: None,
+            parents: Vec::new(),
+            relationship: origin.relationship,
+            status: "not-applicable".into(),
+            rule_id: None,
+            deadline: None,
+            reason: None,
+            base_os: None,
+            matching_tags: None,
+            tag_lookup_incomplete: None,
+            producer: None,
+        };
+        self.append(link, parent)
+    }
+
+    fn copy(
+        &mut self,
+        target: &BuildTarget,
+        copy: &DockerfileCopy,
+        parent: usize,
+    ) -> CoreResult<()> {
+        let origin = LinkOrigin {
+            reference: copy.reference.clone(),
+            path: target.document.path.clone(),
+            line: copy.line,
+            stage: target
+                .document
+                .stages
+                .get(target.index)
+                .map(|stage| stage.name.clone()),
+            relationship: "copy".into(),
+            repository: repository_of(&target.inputs),
+        };
+        if copy.stage.is_none() {
+            self.image(origin, &copy.reference, Some(parent))?;
+        } else {
+            let index = self.alias(origin, Some(parent));
+            if let Some(index) = index {
+                let mut next = target.clone();
+                next.index = copy.stage.unwrap_or(0);
+                self.stage(&next, Some(index))?;
+            }
+        }
+        Ok(())
+    }
+
+    fn stage(&mut self, target: &BuildTarget, parent: Option<usize>) -> CoreResult<()> {
+        let document = target.document.clone();
+        let Some(stage) = document.stages.get(target.index).cloned() else {
+            return Ok(());
+        };
+        let key = target_key(target);
+        if let Some(existing) = self.stages.get(&key).copied()
+            && let Some(parent) = parent
+        {
+            if self.ancestors.contains(&key) {
+                self.truncated = true;
+            } else if let Some(link) = self.links.get_mut(existing) {
+                link.parents.push(parent);
+            }
+            return Ok(());
+        }
+        let origin = LinkOrigin {
+            reference: stage.reference.clone(),
+            path: document.path.clone(),
+            line: stage.line,
+            stage: Some(stage.name.clone()),
+            relationship: "from".into(),
+            repository: repository_of(&target.inputs),
+        };
+        let next = self.links.len();
+        if next >= MAXIMUM_LINKS {
+            self.truncated = true;
+            return Ok(());
+        }
+        self.ancestors.insert(key.clone());
+        self.stages.insert(key.clone(), next);
+        if stage.parent.is_none() && stage.resolved.to_lowercase() != "scratch" {
+            self.image(origin, &stage.resolved, parent)?;
+        } else {
+            self.alias(origin, parent);
+        }
+        if self.links.len() > next {
+            if let Some(parent_index) = stage.parent {
+                let mut next_target = target.clone();
+                next_target.index = parent_index;
+                self.stage(&next_target, Some(next))?;
+            }
+            for copy in &stage.copies {
+                if self.truncated && self.links.len() >= MAXIMUM_LINKS {
+                    break;
+                }
+                self.copy(target, copy, next)?;
+            }
+        }
+        self.ancestors.remove(&key);
+        Ok(())
+    }
 }
 
-/// ```typescript
-/// callback_306_17(_, index)
-/// ```
-pub fn in_dependency_order_callback_306_17(
-    _unnamed_1: &serde_json::Value,
-    _index_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_306_17")
+fn emit_link(
+    index: usize,
+    links: &[LineageLink],
+    ordered: &mut Vec<LineageLink>,
+    indices: &mut HashMap<usize, usize>,
+) -> CoreResult<usize> {
+    if let Some(existing) = indices.get(&index) {
+        return Ok(*existing);
+    }
+    let Some(link) = links.get(index) else {
+        return Err(JsError::error("Invalid image lineage edge."));
+    };
+    let mut unique_parents: Vec<usize> = Vec::new();
+    for parent in &link.parents {
+        if !unique_parents.contains(parent) {
+            unique_parents.push(*parent);
+        }
+    }
+    let mut mapped = Vec::new();
+    for parent in unique_parents {
+        mapped.push(emit_link(parent, links, ordered, indices)?);
+    }
+    mapped.sort_unstable();
+    let mut copy = link.clone();
+    copy.parents = mapped;
+    let next = ordered.len();
+    ordered.push(copy);
+    indices.insert(index, next);
+    Ok(next)
 }
 
-/// ```typescript
-/// describeChain(builder: ChainBuilder, origin: Omit<ImageChain, "links" | "truncated">): ImageChain
-/// ```
-pub fn describe_chain(
-    _builder_1: &serde_json::Value,
-    _origin_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "describeChain")
+pub fn in_dependency_order(links: &[LineageLink]) -> CoreResult<Vec<LineageLink>> {
+    let mut ordered = Vec::new();
+    let mut indices = HashMap::new();
+    for index in 0..links.len() {
+        emit_link(index, links, &mut ordered, &mut indices)?;
+    }
+    Ok(ordered)
 }
 
-/// ```typescript
-/// stageChain(target: BuildTarget, stage: LineageDocument["stages"][number], context: GraphContext): ImageChain
-/// ```
-pub fn stage_chain(
-    _target_1: &serde_json::Value,
-    _stage_2: &serde_json::Value,
-    _context_3: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "stageChain")
+fn describe_chain(builder: &ChainBuilder<'_>, mut origin: ImageChain) -> CoreResult<ImageChain> {
+    origin.links = in_dependency_order(&builder.links)?;
+    origin.truncated = builder.truncated.then_some(true);
+    Ok(origin)
 }
 
-/// ```typescript
-/// documentChains(inputs: LineageInputs, document: LineageDocument, context: GraphContext): ImageChain[]
-/// ```
-pub fn document_chains(
-    _inputs_1: &serde_json::Value,
-    _document_2: &serde_json::Value,
-    _context_3: &serde_json::Value,
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "documentChains")
+fn stage_chain(
+    target: &BuildTarget,
+    stage: &crate::port::detectors::container::parse_dockerfile::DockerfileStage,
+    context: &GraphContext,
+) -> CoreResult<ImageChain> {
+    let mut builder = ChainBuilder::new(context);
+    builder.stage(target, None)?;
+    let image = target
+        .build
+        .as_ref()
+        .map(|build| build.reference.clone())
+        .unwrap_or_else(|| format!("{}:{}", target.document.path, stage.name));
+    describe_chain(
+        &builder,
+        ImageChain {
+            image,
+            path: target.document.path.clone(),
+            line: stage.line,
+            stage: Some(stage.name.clone()),
+            repository: repository_of(&target.inputs),
+            links: Vec::new(),
+            truncated: None,
+        },
+    )
 }
 
-/// ```typescript
-/// callback_328_42(declaration)
-/// ```
-pub fn document_chains_callback_328_42(
-    _declaration_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_328_42")
+fn document_chains(
+    inputs: &LineageInputs,
+    document: &LineageDocument,
+    context: &GraphContext,
+) -> CoreResult<Vec<ImageChain>> {
+    if document.kind != "dockerfile" {
+        let mut chains = Vec::new();
+        for declaration in &document.declarations {
+            let kind = declaration
+                .get("kind")
+                .and_then(Value::as_str)
+                .unwrap_or("");
+            if kind != "image" && kind != "dynamic" {
+                continue;
+            }
+            let value = declaration
+                .get("value")
+                .and_then(Value::as_str)
+                .unwrap_or("");
+            let line = declaration.get("line").and_then(Value::as_u64).unwrap_or(1) as usize;
+            let mut builder = ChainBuilder::new(context);
+            let origin = LinkOrigin {
+                reference: value.to_owned(),
+                path: document.path.clone(),
+                line,
+                stage: None,
+                relationship: "image".into(),
+                repository: repository_of(inputs),
+            };
+            builder.image(origin, value, None)?;
+            chains.push(describe_chain(
+                &builder,
+                ImageChain {
+                    image: value.to_owned(),
+                    path: document.path.clone(),
+                    line,
+                    stage: None,
+                    repository: repository_of(inputs),
+                    links: Vec::new(),
+                    truncated: None,
+                },
+            )?);
+        }
+        return Ok(chains);
+    }
+    if document.stages.is_empty() {
+        return Ok(Vec::new());
+    }
+    let last = document.stages.len() - 1;
+    let targets = context
+        .targets
+        .get(&document_key(inputs, document))
+        .cloned()
+        .unwrap_or_default();
+    let selected = if targets.iter().any(|target| target.index == last) {
+        targets
+    } else {
+        let mut selected = targets;
+        selected.push(BuildTarget {
+            inputs: inputs.clone(),
+            document: document.clone(),
+            index: last,
+            build: None,
+        });
+        selected
+    };
+    let mut chains = Vec::new();
+    for target in selected {
+        let Some(stage) = document.stages.get(target.index) else {
+            continue;
+        };
+        chains.push(stage_chain(&target, stage, context)?);
+    }
+    Ok(chains)
 }
 
-/// ```typescript
-/// callback_338_33({ index })
-/// ```
-pub fn document_chains_callback_338_33(
-    _binding_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_338_33")
-}
-
-/// ```typescript
-/// callback_341_27(target)
-/// ```
-pub fn document_chains_callback_341_27(
-    _target_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_341_27")
-}
-
-/// ```typescript
-/// buildImageLineage(repositories: readonly LineageInputs[], rules: ImageRules, digestTags: ReadonlyMap<string, DigestTags> = new Map()): ImageLineage
-/// ```
 pub fn build_image_lineage(
-    _repositories_1: &[serde_json::Value],
-    _rules_2: &serde_json::Value,
-    _digest_tags_3: Option<&serde_json::Value>,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "buildImageLineage")
+    repositories: &[LineageInputs],
+    rules: &ImageRules,
+    digest_tags: Option<&HashMap<String, DigestTags>>,
+) -> CoreResult<ImageLineage> {
+    let mut context = GraphContext {
+        rules: rules.clone(),
+        producers: HashMap::new(),
+        targets: HashMap::new(),
+        digest_tags: digest_tags.cloned().unwrap_or_default(),
+    };
+    for inputs in repositories {
+        for target in published_targets(inputs) {
+            index_target(&mut context, &target);
+        }
+    }
+    let mut chains = Vec::new();
+    for inputs in repositories {
+        for document in &inputs.documents {
+            chains.extend(document_chains(inputs, document, &context)?);
+        }
+    }
+    Ok(ImageLineage {
+        schema_version: "offing.lineage.v1".into(),
+        chains,
+    })
 }
 
-/// ```typescript
-/// callback_363_34(inputs)
-/// ```
-pub fn build_image_lineage_callback_363_34(
-    _inputs_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_363_34")
-}
-
-/// ```typescript
-/// callback_363_71(doc)
-/// ```
-pub fn build_image_lineage_callback_363_34_callback_363_71(
-    _doc_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_363_71")
-}
-
-/// ```typescript
-/// repositoryLineage(path: string): Promise<ImageLineage>
-/// ```
-pub fn repository_lineage(_path_1: &str) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "repositoryLineage")
+pub fn repository_lineage(path: &str) -> CoreResult<ImageLineage> {
+    let inputs = read_lineage_inputs(path)?;
+    let rules = load_image_rules()?;
+    build_image_lineage(std::slice::from_ref(&inputs), &rules, None)
 }
