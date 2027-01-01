@@ -464,12 +464,8 @@ fn sbom_file_value(input: &Value) -> Result<Outcome, String> {
 fn sbom_scan_file_value(input: &Value) -> Result<Outcome, String> {
     let temp = TempDir::new("differential-sbom-scan-file");
     write_files(&temp, input)?;
-    let root = temp.text();
-    let path = temp
-        .path()
-        .join(string(input, "file")?)
-        .to_string_lossy()
-        .into_owned();
+    let root = temp.text().replace('\\', "/");
+    let path = format!("{}/{}", root, string(input, "file")?.replace('\\', "/"));
     let result = match string(input, "format")? {
         "cyclonedx" => scan_cyclone_dx_file(&path),
         "spdx" => scan_spdx_file(&path),
