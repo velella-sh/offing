@@ -14,9 +14,9 @@ use crate::port::detectors::github_actions_matrix::{Node, ScalarValue};
 use crate::port::detectors::rust::parse_cargo_toml::parse_cargo_toml;
 use crate::port::detectors::rust::parse_rust_toolchain::parse_rust_toolchain;
 use crate::port::drift::types::{
-    DriftCollector, PinKind, RuntimePin, js_is_whitespace, js_trim, json_line, json_str, map_node,
-    node_text, parse_image_ref, path_basename, posix_dirname, read_text_optional, split_crlf_lines,
-    walk_files, yaml_document,
+    DriftCollector, PinKind, RuntimePin, js_fancy_regex, js_is_whitespace, js_regex, js_trim,
+    json_line, json_str, map_node, node_text, parse_image_ref, path_basename, posix_dirname,
+    read_text_optional, split_crlf_lines, walk_files, yaml_document,
 };
 use crate::port::paths::relative_posix;
 use crate::port::required::CoreResult;
@@ -43,42 +43,42 @@ const IMAGE_SOURCES: &[&str] = &[
 ];
 
 static DOCKERFILE_NAME: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(
+    js_regex(
         r"^(?:Dockerfile|Containerfile)(?:\.[A-Za-z0-9_.-]+)?$|\.(?:Dockerfile|Containerfile)$",
     )
     .expect("dockerfile")
 });
 static WORKFLOW_NAME: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)\.ya?ml$").expect("workflow"));
+    LazyLock::new(|| js_regex(r"(?i)\.ya?ml$").expect("workflow"));
 static DTOLNAY: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^dtolnay/rust-toolchain(?:@(.+))?$").expect("dtolnay"));
+    LazyLock::new(|| js_regex(r"(?i)^dtolnay/rust-toolchain(?:@(.+))?$").expect("dtolnay"));
 static ACTIONS_RS: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^actions-rs/toolchain@").expect("actions-rs"));
+    LazyLock::new(|| js_regex(r"(?i)^actions-rs/toolchain@").expect("actions-rs"));
 static RUST_RELEASE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^1\.(\d+)(?:\.\d+)?([-+][A-Za-z0-9_.+-]+)?$").expect("release"));
+    LazyLock::new(|| js_regex(r"^1\.(\d+)(?:\.\d+)?([-+][A-Za-z0-9_.+-]+)?$").expect("release"));
 static MOVING_CHANNEL: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^(?:stable|beta|nightly)(?:-|$)").expect("channel"));
+    LazyLock::new(|| js_regex(r"(?i)^(?:stable|beta|nightly)(?:-|$)").expect("channel"));
 static SOURCE_PREFIX: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(?:ref|path):").expect("source prefix"));
+    LazyLock::new(|| js_regex(r"^(?:ref|path):").expect("source prefix"));
 static DOCKER_ENV: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^\s*channel\s*=").expect("channel line"));
+    LazyLock::new(|| js_regex(r"^\s*channel\s*=").expect("channel line"));
 static ALIGN_IMAGE_RE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r#"(\brust:)([^\s"']+)"#).expect("align image"));
+    LazyLock::new(|| js_regex(r#"(\brust:)([^\s"']+)"#).expect("align image"));
 static ALIGN_CHANNEL: LazyLock<FancyRegex> = LazyLock::new(|| {
-    FancyRegex::new(r#"^(\s*channel\s*=\s*)(["'])([^"']*)\2(.*)$"#).expect("align channel")
+    js_fancy_regex(r#"^(\s*channel\s*=\s*)(["'])([^"']*)\2(.*)$"#).expect("align channel")
 });
 static ALIGN_TOOLCHAIN_FILE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(\s*)(\S+)(\s*(?:#.*)?)$").expect("align toolchain file"));
+    LazyLock::new(|| js_regex(r"^(\s*)(\S+)(\s*(?:#.*)?)$").expect("align toolchain file"));
 static ALIGN_TOOL_VERSIONS: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(\s*rust\s+)(\S+)(\s*(?:#.*)?)$").expect("align tools"));
+    LazyLock::new(|| js_regex(r"^(\s*rust\s+)(\S+)(\s*(?:#.*)?)$").expect("align tools"));
 static ALIGN_DTOLNAY: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(
+    js_regex(
         r#"^(\s*(?:-\s*)?uses\s*:\s*["']?dtolnay/rust-toolchain@)([^\s"'#]+)(["']?(?:\s+#.*)?)$"#,
     )
     .expect("align dtolnay")
 });
 static ALIGN_TOOLCHAIN_INPUT: LazyLock<FancyRegex> = LazyLock::new(|| {
-    FancyRegex::new(r#"^(\s*(?:-\s+)?toolchain\s*:\s*)(["']?)([^"'\s#]+)\2(\s*(?:#.*)?)$"#)
+    js_fancy_regex(r#"^(\s*(?:-\s+)?toolchain\s*:\s*)(["']?)([^"'\s#]+)\2(\s*(?:#.*)?)$"#)
         .expect("align toolchain input")
 });
 

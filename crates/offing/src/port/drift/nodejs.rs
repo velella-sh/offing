@@ -16,9 +16,9 @@ use crate::port::detectors::github_actions_matrix::{Node, Scalar, ScalarValue};
 use crate::port::detectors::github_actions_node::setup_node_versions;
 use crate::port::drift::dockerfile_arg::arg_images;
 use crate::port::drift::types::{
-    DriftCollector, ImageReference, PinKind, RuntimePin, js_trim, js_trim_start, map_node,
-    node_lts_codename, node_text, parse_image_ref, path_basename, posix_dirname,
-    read_text_optional, split_crlf_lines, walk_files, yaml_document,
+    DriftCollector, ImageReference, PinKind, RuntimePin, js_fancy_regex, js_regex, js_trim,
+    js_trim_start, map_node, node_lts_codename, node_text, parse_image_ref, path_basename,
+    posix_dirname, read_text_optional, split_crlf_lines, walk_files, yaml_document,
 };
 use crate::port::paths::relative_posix;
 use crate::port::required::CoreResult;
@@ -57,52 +57,49 @@ const SOURCE_CIRCLECI: &str = "CircleCI image";
 const SOURCE_AZURE: &str = "Azure Pipelines container";
 
 static DOCKERFILE_NAME: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(
+    js_regex(
         r"^(?:Dockerfile|Containerfile)(?:\.[A-Za-z0-9_.-]+)?$|\.(?:Dockerfile|Containerfile)$",
     )
     .expect("dockerfile name")
 });
 static WORKFLOW_NAME: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)\.ya?ml$").expect("workflow name"));
+    LazyLock::new(|| js_regex(r"(?i)\.ya?ml$").expect("workflow name"));
 static NODE_FEATURE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r#""(?:ghcr\.io/devcontainers/features/node(?::[^"]*)?|node)"\s*:\s*\{"#)
+    js_regex(r#""(?:ghcr\.io/devcontainers/features/node(?::[^"]*)?|node)"\s*:\s*\{"#)
         .expect("node feature")
 });
 static NODE_FEATURE_VERSION: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r#""version"\s*:\s*(?:"([^"]*)"|(\d+(?:\.\d+)*))"#).expect("node feature version")
+    js_regex(r#""version"\s*:\s*(?:"([^"]*)"|(\d+(?:\.\d+)*))"#).expect("node feature version")
 });
 static CODENAME_VERSION: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^lts/(.*)$").expect("lts version"));
+    LazyLock::new(|| js_regex(r"(?i)^lts/(.*)$").expect("lts version"));
 static FLOATING_VERSION: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^(?:lts|latest|current|node)$").expect("floating"));
+    LazyLock::new(|| js_regex(r"(?i)^(?:lts|latest|current|node)$").expect("floating"));
 static VERSION_VALUE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)^v?(\d+)(?:\.(?:\d+|[x*])){0,2}(?:[-+][0-9A-Za-z.-]+)?$")
-        .expect("node version")
+    js_regex(r"(?i)^v?(\d+)(?:\.(?:\d+|[x*])){0,2}(?:[-+][0-9A-Za-z.-]+)?$").expect("node version")
 });
 static CODENAME_TAG: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)^lts[-/]([a-z]+)((?:[-.][0-9A-Za-z_.-]+)?)$").expect("lts tag")
+    js_regex(r"(?i)^lts[-/]([a-z]+)((?:[-.][0-9A-Za-z_.-]+)?)$").expect("lts tag")
 });
 static FLOATING_TAG: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)^(?:lts|latest|current|node)(?:$|[-.])").expect("floating tag")
+    js_regex(r"(?i)^(?:lts|latest|current|node)(?:$|[-.])").expect("floating tag")
 });
 static TAG_VERSION: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^v?(\d+)((?:\.\d+){0,2})((?:[-+].*)?)$").expect("tag"));
+    LazyLock::new(|| js_regex(r"^v?(\d+)((?:\.\d+){0,2})((?:[-+].*)?)$").expect("tag"));
 static LOWER_BOUND: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?:^|[\s,|])(\^|~>|~|>=|>|=)?\s*v?(\d+)").expect("lower bound"));
+    LazyLock::new(|| js_regex(r"(?:^|[\s,|])(\^|~>|~|>=|>|=)?\s*v?(\d+)").expect("lower bound"));
 static DYNAMIC_IMAGE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)^(?:[a-z0-9.-]+/)?(?:library/)?(?:node|cimg/node|circleci/node)(?::|@|$)")
+    js_regex(r"(?i)^(?:[a-z0-9.-]+/)?(?:library/)?(?:node|cimg/node|circleci/node)(?::|@|$)")
         .expect("dynamic node image")
 });
 static ALIGN_IMAGE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^(\s*FROM\s+(?:--\S+\s+)*)(\S+)(.*)$").expect("align image"));
-static ALIGN_TOOL_VERSIONS: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^(\s*nodejs\s+)(\S+)(\s*(?:#.*)?)$").expect("align tool versions")
-});
-static ALIGN_VOLTA: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r#"^(\s*"node"\s*:\s*")([^"]*)("\s*,?\s*)$"#).expect("align volta")
-});
+    LazyLock::new(|| js_regex(r"(?i)^(\s*FROM\s+(?:--\S+\s+)*)(\S+)(.*)$").expect("align image"));
+static ALIGN_TOOL_VERSIONS: LazyLock<Regex> =
+    LazyLock::new(|| js_regex(r"^(\s*nodejs\s+)(\S+)(\s*(?:#.*)?)$").expect("align tool versions"));
+static ALIGN_VOLTA: LazyLock<Regex> =
+    LazyLock::new(|| js_regex(r#"^(\s*"node"\s*:\s*")([^"]*)("\s*,?\s*)$"#).expect("align volta"));
 static ALIGN_SETUP_NODE: LazyLock<FancyRegex> = LazyLock::new(|| {
-    FancyRegex::new(r#"^(\s*(?:-\s*)?node-version\s*:\s*)(["']?)([^"'#\s]+)\2(\s*(?:#.*)?)$"#)
+    js_fancy_regex(r#"^(\s*(?:-\s*)?node-version\s*:\s*)(["']?)([^"'#\s]+)\2(\s*(?:#.*)?)$"#)
         .expect("align setup node")
 });
 
@@ -175,7 +172,7 @@ fn resolve_version(value: &str) -> ResolvedVersion {
     }
     if let Some(found) = CODENAME_VERSION.captures(trimmed) {
         let raw_name = found.get(1).map(|m| m.as_str()).unwrap_or("");
-        let name = raw_name.trim().to_lowercase();
+        let name = js_trim(raw_name).to_lowercase();
         if name == "*" || name.is_empty() {
             return resolved_unresolved(format!(
                 "\"{trimmed}\" selects the current LTS line, which Offing does not resolve offline"

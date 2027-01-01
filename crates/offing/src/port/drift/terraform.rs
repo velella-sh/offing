@@ -15,9 +15,9 @@ use crate::port::detectors::terraform::parse_version_files::{
     parse_terraform_version_file, parse_tool_versions_terraform,
 };
 use crate::port::drift::types::{
-    DriftCollector, PinKind, RuntimePin, js_is_whitespace, js_trim, json_line, json_str, map_node,
-    node_text, parse_image_ref, path_basename, posix_dirname, read_text_optional, split_crlf_lines,
-    walk_files, yaml_document,
+    DriftCollector, PinKind, RuntimePin, js_is_whitespace, js_regex, js_trim, json_line, json_str,
+    map_node, node_text, parse_image_ref, path_basename, posix_dirname, read_text_optional,
+    split_crlf_lines, walk_files, yaml_document,
 };
 use crate::port::paths::relative_posix;
 use crate::port::required::CoreResult;
@@ -41,38 +41,38 @@ const REQUIRED_SOURCE: &str = "terraform required_version";
 const SETUP_TERRAFORM_SOURCE: &str = "hashicorp/setup-terraform terraform_version";
 
 static DOCKERFILE_NAME: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(
+    js_regex(
         r"^(?:Dockerfile|Containerfile)(?:\.[A-Za-z0-9_.-]+)?$|\.(?:Dockerfile|Containerfile)$",
     )
     .expect("dockerfile")
 });
 static WORKFLOW_NAME: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)\.ya?ml$").expect("workflow"));
+    LazyLock::new(|| js_regex(r"(?i)\.ya?ml$").expect("workflow"));
 static SETUP_TERRAFORM: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^hashicorp/setup-terraform@").expect("setup terraform"));
+    LazyLock::new(|| js_regex(r"(?i)^hashicorp/setup-terraform@").expect("setup terraform"));
 static RELEASE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(\d+)\.(\d+)(?:\.\d+)?$").expect("release"));
+    LazyLock::new(|| js_regex(r"^(\d+)\.(\d+)(?:\.\d+)?$").expect("release"));
 static DOCKER_TAG: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(\d+)\.(\d+)(?:\.\d+)?([-+].*)?$").expect("docker tag"));
+    LazyLock::new(|| js_regex(r"^(\d+)\.(\d+)(?:\.\d+)?([-+].*)?$").expect("docker tag"));
 static CONSTRAINT_PART: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^(>=|>|<=|<|!=|=|~>)?\s*(\d+\.\d+(?:\.\d+)?(?:-[0-9A-Za-z.-]+)?)$")
+    js_regex(r"^(>=|>|<=|<|!=|=|~>)?\s*(\d+\.\d+(?:\.\d+)?(?:-[0-9A-Za-z.-]+)?)$")
         .expect("constraint part")
 });
 static ALIGN_RELEASE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(\d+)\.(\d+)(?:\.(\d+))?$").expect("align release"));
+    LazyLock::new(|| js_regex(r"^(\d+)\.(\d+)(?:\.(\d+))?$").expect("align release"));
 static ALIGN_VERSION_FILE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(\s*)(\S+)(\s*(?:#.*)?)$").expect("align version file"));
+    LazyLock::new(|| js_regex(r"^(\s*)(\S+)(\s*(?:#.*)?)$").expect("align version file"));
 static ALIGN_TOOL_VERSIONS: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^(\s*terraform\s+)(\S+)(\s*(?:#.*)?)$").expect("align tool versions")
+    js_regex(r"^(\s*terraform\s+)(\S+)(\s*(?:#.*)?)$").expect("align tool versions")
 });
 static ALIGN_SETUP_TERRAFORM: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r#"^(\s*(?:-\s+)?terraform_version:\s*)(["']?)([^"'\s#]+)(["']?)(.*)$"#)
+    js_regex(r#"^(\s*(?:-\s+)?terraform_version:\s*)(["']?)([^"'\s#]+)(["']?)(.*)$"#)
         .expect("align setup terraform")
 });
 static ALIGN_FROM: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^(\s*FROM\s+(?:--\S+\s+)*)(\S+)(.*)$").expect("align from"));
+    LazyLock::new(|| js_regex(r"(?i)^(\s*FROM\s+(?:--\S+\s+)*)(\S+)(.*)$").expect("align from"));
 static EXACT_REQUIRED: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(=\s*)?(\d+\.\d+(?:\.\d+)?)$").expect("exact required"));
+    LazyLock::new(|| js_regex(r"^(=\s*)?(\d+\.\d+(?:\.\d+)?)$").expect("exact required"));
 
 fn file_kind(name: &str, directory: &str) -> Option<&'static str> {
     if name == ".terraform-version" {
@@ -99,21 +99,12 @@ fn file_kind(name: &str, directory: &str) -> Option<&'static str> {
     }
 }
 
-fn normalize_number(digits: &str) -> String {
-    let trimmed = digits.trim_start_matches('0');
-    if trimmed.is_empty() {
-        "0".to_owned()
-    } else {
-        trimmed.to_owned()
-    }
-}
-
 fn release_from_version(value: &str) -> Option<String> {
     let captures = RELEASE.captures(js_trim(value))?;
     Some(format!(
         "{}.{}",
-        normalize_number(captures.get(1)?.as_str()),
-        normalize_number(captures.get(2)?.as_str())
+        captures.get(1)?.as_str(),
+        captures.get(2)?.as_str()
     ))
 }
 
@@ -127,8 +118,8 @@ fn release_from_docker_tag(tag: &str) -> DockerRelease {
         Some(captures) => DockerRelease {
             release: Some(format!(
                 "{}.{}",
-                normalize_number(captures.get(1).map(|m| m.as_str()).unwrap_or("0")),
-                normalize_number(captures.get(2).map(|m| m.as_str()).unwrap_or("0"))
+                captures.get(1).map(|m| m.as_str()).unwrap_or("0"),
+                captures.get(2).map(|m| m.as_str()).unwrap_or("0")
             )),
             variant: captures.get(3).map(|m| m.as_str()).unwrap_or("").to_owned(),
         },
@@ -258,7 +249,7 @@ fn constraint_pin(
 
 fn selects_one_line(part: &ConstraintPart) -> bool {
     if part.operator == "~>" {
-        return Regex::new(r"^\d+\.\d+\.\d+$")
+        return js_regex(r"^\d+\.\d+\.\d+$")
             .map(|regex| regex.is_match(&part.version))
             .unwrap_or(false);
     }

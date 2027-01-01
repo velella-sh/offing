@@ -20,8 +20,9 @@ use crate::port::detectors::java::parse_pins::{
 };
 use crate::port::detectors::java::parse_pom::parse_pom;
 use crate::port::drift::types::{
-    DriftCollector, PinKind, RuntimePin, js_trim, json_line, json_str, map_node, node_text,
-    parse_image_ref, path_basename, read_text_optional, walk_files, yaml_document,
+    DriftCollector, PinKind, RuntimePin, js_fancy_regex, js_regex, js_trim, json_line, json_str,
+    map_node, node_text, parse_image_ref, path_basename, read_text_optional, walk_files,
+    yaml_document,
 };
 use crate::port::paths::relative_posix;
 use crate::port::required::CoreResult;
@@ -48,39 +49,39 @@ const FLOATING_REASON: &str = "the value is floating, which Offing does not reso
 const EXPRESSION_REASON: &str = "the value is an expression, which Offing does not expand";
 
 static DOCKERFILE_NAME: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(
+    js_regex(
         r"^(?:Dockerfile|Containerfile)(?:\.[A-Za-z0-9_.-]+)?$|\.(?:Dockerfile|Containerfile)$",
     )
     .expect("dockerfile")
 });
 static IMAGE_FAMILY: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)(?:^|[\/:])(?:eclipse-temurin|temurin|openjdk|amazoncorretto|corretto|maven|gradle)(?:[:\/@]|$)")
+    js_regex(r"(?i)(?:^|[\/:])(?:eclipse-temurin|temurin|openjdk|amazoncorretto|corretto|maven|gradle)(?:[:\/@]|$)")
         .expect("image family")
 });
 static BUILD_JDK_TAG: LazyLock<FancyRegex> = LazyLock::new(|| {
-    FancyRegex::new(
+    js_fancy_regex(
         r"(?i)(jdk[-_]?|(?:eclipse-temurin|temurin|amazoncorretto|corretto|openjdk|zulu|liberica|sapmachine)[-_])(\d+)(?=$|[-_])",
     )
     .expect("build jdk tag")
 });
 static SETUP_JAVA: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^actions/setup-java@").expect("setup java"));
+    LazyLock::new(|| js_regex(r"(?i)^actions/setup-java@").expect("setup java"));
 static MATRIX_REFERENCE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^\$\{\{\s*matrix\.([A-Za-z0-9_-]+)\s*\}\}$").expect("matrix reference")
+    js_regex(r"^\$\{\{\s*matrix\.([A-Za-z0-9_-]+)\s*\}\}$").expect("matrix reference")
 });
 static FLOATING_VALUE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^(?:latest|system|lts|default)$").expect("floating value"));
+    LazyLock::new(|| js_regex(r"(?i)^(?:latest|system|lts|default)$").expect("floating value"));
 static LEADING_JDK: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^(\d+(?:\.\d+)*)(?:\.(?:x|\*))?").expect("leading jdk"));
+    LazyLock::new(|| js_regex(r"(?i)^(\d+(?:\.\d+)*)(?:\.(?:x|\*))?").expect("leading jdk"));
 static BUILD_FILE_NAME: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)\.ya?ml$").expect("yaml"));
-static TOKEN: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"[^\s"'#]+"#).expect("token"));
+    LazyLock::new(|| js_regex(r"(?i)\.ya?ml$").expect("yaml"));
+static TOKEN: LazyLock<Regex> = LazyLock::new(|| js_regex(r#"[^\s"'#]+"#).expect("token"));
 static ALIGN_SDKMANRC: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(\s*java\s*=\s*)(\S+)(\s*)$").expect("align sdkmanrc"));
+    LazyLock::new(|| js_regex(r"^(\s*java\s*=\s*)(\S+)(\s*)$").expect("align sdkmanrc"));
 static ALIGN_TOOL_VERSIONS: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(\s*java\s+)(\S+)(.*)$").expect("align tool versions"));
+    LazyLock::new(|| js_regex(r"^(\s*java\s+)(\S+)(.*)$").expect("align tool versions"));
 static ALIGN_SETUP_JAVA: LazyLock<FancyRegex> = LazyLock::new(|| {
-    FancyRegex::new(r#"^(\s*(?:-\s*)?java-version\s*:\s*)(["']?)([^"'#\s]+)(\2)(.*)$"#)
+    js_fancy_regex(r#"^(\s*(?:-\s*)?java-version\s*:\s*)(["']?)([^"'#\s]+)(\2)(.*)$"#)
         .expect("align setup java")
 });
 
@@ -589,7 +590,12 @@ fn align_image_line(line_text: &str, raw: &str, release: &str) -> Option<String>
             .rev()
             .take_while(|byte| matches!(byte, b']' | b')' | b'}' | b',' | b';'))
             .count();
-        let core = &token[leading..token.len().saturating_sub(trailing)];
+        let end = token.len().saturating_sub(trailing);
+        let core = if leading <= end {
+            &token[leading..end]
+        } else {
+            ""
+        };
         let Some(reference) = parse_image_ref(core) else {
             continue;
         };

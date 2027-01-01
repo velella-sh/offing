@@ -15,7 +15,7 @@ use crate::port::detectors::go::parse_go_mod::parse_go_mod;
 use crate::port::detectors::go::parse_go_work::parse_go_work;
 use crate::port::drift::dockerfile_arg::arg_images;
 use crate::port::drift::types::{
-    DriftCollector, PinKind, RuntimePin, js_is_whitespace, js_trim, map_node, node_text,
+    DriftCollector, PinKind, RuntimePin, js_is_whitespace, js_regex, js_trim, map_node, node_text,
     parse_image_ref, path_basename, posix_dirname, read_text_optional, split_crlf_lines,
     walk_files, yaml_document,
 };
@@ -37,37 +37,36 @@ const SKIPPED_DIRECTORIES: &[&str] = &[
 ];
 
 static DOCKERFILE_NAME: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(
+    js_regex(
         r"^(?:Dockerfile|Containerfile)(?:\.[A-Za-z0-9_.-]+)?$|\.(?:Dockerfile|Containerfile)$",
     )
     .expect("dockerfile")
 });
 static WORKFLOW_NAME: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)\.ya?ml$").expect("workflow"));
+    LazyLock::new(|| js_regex(r"(?i)\.ya?ml$").expect("workflow"));
 static SETUP_GO: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^actions/setup-go@").expect("setup go"));
+    LazyLock::new(|| js_regex(r"(?i)^actions/setup-go@").expect("setup go"));
 static MATRIX_REFERENCE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^\$\{\{\s*matrix\.([A-Za-z0-9_-]+)\s*\}\}$").expect("matrix reference")
+    js_regex(r"^\$\{\{\s*matrix\.([A-Za-z0-9_-]+)\s*\}\}$").expect("matrix reference")
 });
 static GO_VERSION: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^\d+\.\d+(?:\.\d+)?(?:rc\d+)?$").expect("go version"));
-static DOCKER_TAG: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^(\d+)\.(\d+)(?:\.\d+)?(?:rc\d+)?([-+].*)?$").expect("docker tag")
-});
+    LazyLock::new(|| js_regex(r"^\d+\.\d+(?:\.\d+)?(?:rc\d+)?$").expect("go version"));
+static DOCKER_TAG: LazyLock<Regex> =
+    LazyLock::new(|| js_regex(r"^(\d+)\.(\d+)(?:\.\d+)?(?:rc\d+)?([-+].*)?$").expect("docker tag"));
 static RELEASE_FROM_VERSION: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(?:go)?(\d+)\.(\d+)(?:\.\d+)?(?:rc\d+)?$").expect("go release"));
+    LazyLock::new(|| js_regex(r"^(?:go)?(\d+)\.(\d+)(?:\.\d+)?(?:rc\d+)?$").expect("go release"));
 static SOURCE_PREFIX: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(?:ref|path):").expect("source prefix"));
+    LazyLock::new(|| js_regex(r"^(?:ref|path):").expect("source prefix"));
 static ALIGN_TOOLCHAIN: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(\s*toolchain\s+)(\S+)(.*)$").expect("align toolchain"));
+    LazyLock::new(|| js_regex(r"^(\s*toolchain\s+)(\S+)(.*)$").expect("align toolchain"));
 static ALIGN_GO_VERSION: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(\s*)(\S+)(\s*(?:#.*)?)$").expect("align go version"));
+    LazyLock::new(|| js_regex(r"^(\s*)(\S+)(\s*(?:#.*)?)$").expect("align go version"));
 static ALIGN_TOOL_VERSIONS: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(\s*golang\s+)(\S+)(\s*(?:#.*)?)$").expect("align tools"));
+    LazyLock::new(|| js_regex(r"^(\s*golang\s+)(\S+)(\s*(?:#.*)?)$").expect("align tools"));
 static ALIGN_FROM: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^(\s*FROM\s+(?:--\S+\s+)*)(\S+)(.*)$").expect("align from"));
+    LazyLock::new(|| js_regex(r"(?i)^(\s*FROM\s+(?:--\S+\s+)*)(\S+)(.*)$").expect("align from"));
 static ALIGN_SETUP_GO: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r#"^(\s*(?:-\s+)?go-version:\s*)(["']?)([^"'\s#]+)(["']?)(.*)$"#)
+    js_regex(r#"^(\s*(?:-\s+)?go-version:\s*)(["']?)([^"'\s#]+)(["']?)(.*)$"#)
         .expect("align setup go")
 });
 
@@ -98,21 +97,12 @@ fn file_kind(name: &str, directory: &str) -> Option<&'static str> {
     }
 }
 
-fn normalize_number(digits: &str) -> String {
-    let trimmed = digits.trim_start_matches('0');
-    if trimmed.is_empty() {
-        "0".to_owned()
-    } else {
-        trimmed.to_owned()
-    }
-}
-
 fn release_from_version(value: &str) -> Option<String> {
     let captures = RELEASE_FROM_VERSION.captures(js_trim(value))?;
     Some(format!(
         "{}.{}",
-        normalize_number(captures.get(1)?.as_str()),
-        normalize_number(captures.get(2)?.as_str())
+        captures.get(1)?.as_str(),
+        captures.get(2)?.as_str()
     ))
 }
 
@@ -126,8 +116,8 @@ fn release_from_docker_tag(tag: &str) -> DockerRelease {
         Some(captures) => DockerRelease {
             release: Some(format!(
                 "{}.{}",
-                normalize_number(captures.get(1).map(|m| m.as_str()).unwrap_or("0")),
-                normalize_number(captures.get(2).map(|m| m.as_str()).unwrap_or("0"))
+                captures.get(1).map(|m| m.as_str()).unwrap_or("0"),
+                captures.get(2).map(|m| m.as_str()).unwrap_or("0")
             )),
             variant: captures.get(3).map(|m| m.as_str()).unwrap_or("").to_owned(),
         },

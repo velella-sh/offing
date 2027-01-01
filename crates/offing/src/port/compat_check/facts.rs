@@ -16,7 +16,9 @@ use crate::port::detectors::java::parse_pom::parse_pom;
 use crate::port::detectors::java::parse_wrapper::parse_wrapper;
 use crate::port::detectors::npm::lockfiles::index::collect_lock_data;
 use crate::port::detectors::npm::lockfiles::shared::ResolvedVersions;
-use crate::port::detectors::package_support::resolve_path;
+use crate::port::detectors::package_support::{
+    js_ordered_keys, replace_lone_surrogates, resolve_path,
+};
 use crate::port::detectors::python::parse_lockfiles::collect_lockfiles;
 use crate::port::detectors::python::parse_pyproject::collect_pyproject_dependencies;
 use crate::port::detectors::python::shared::{parse_requirement, parse_toml_document};
@@ -25,7 +27,7 @@ use crate::port::drift::java::JAVA_COLLECTOR;
 use crate::port::drift::nodejs::NODEJS_DRIFT_COLLECTOR;
 use crate::port::drift::python::PYTHON_COLLECTOR;
 use crate::port::drift::types::{
-    DriftSource, parse_image_ref, posix_dirname, posix_join, split_crlf_lines,
+    DriftSource, js_regex, parse_image_ref, posix_dirname, posix_join, split_crlf_lines,
 };
 use crate::port::engine::discover::list_repository_files;
 use crate::port::node_file_system::NodeFileSystem;
@@ -166,7 +168,10 @@ pub fn fact(
 
 fn object_like(value: Option<&Value>) -> Map<String, Value> {
     match value {
-        Some(Value::Object(map)) => map.clone(),
+        Some(Value::Object(map)) => js_ordered_keys(map)
+            .into_iter()
+            .filter_map(|key| map.get(&key).map(|item| (key, item.clone())))
+            .collect(),
         Some(Value::Array(items)) => items
             .iter()
             .enumerate()
@@ -177,7 +182,7 @@ fn object_like(value: Option<&Value>) -> Map<String, Value> {
 }
 
 fn json(contents: &str) -> Map<String, Value> {
-    match serde_json::from_str::<Value>(contents) {
+    match serde_json::from_str::<Value>(&replace_lone_surrogates(contents)) {
         Ok(value) => object_like(Some(&value)),
         Err(_) => Map::new(),
     }
@@ -227,7 +232,7 @@ fn locked_version(
 }
 
 static EXACT_NPM: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^v?(\d+\.\d+\.\d+(?:-[A-Za-z0-9_.]+)?)$").expect("npm exact"));
+    LazyLock::new(|| js_regex(r"^v?(\d+\.\d+\.\d+(?:-[A-Za-z0-9_.]+)?)$").expect("npm exact"));
 
 pub fn npm_facts(
     repository: &Repository,
@@ -285,7 +290,7 @@ pub struct PythonDependency {
 }
 
 static REQUIREMENT_COMMENT: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?P<space>\s)#.*$").expect("requirement comment"));
+    LazyLock::new(|| js_regex(r"(?P<space>\s)#.*$").expect("requirement comment"));
 
 fn strip_requirement_comment(text: &str) -> String {
     match REQUIREMENT_COMMENT.captures(text) {
@@ -335,16 +340,15 @@ pub fn python_dependencies(file: &RepositoryFile) -> Vec<PythonDependency> {
 }
 
 static EXACT_PYTHON: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(
+    js_regex(
         r"^\s*={2,3}\s*(\d+(?:\.\d+)*(?:(?:a|b|rc|\.post)\d+)?)(?:\+([A-Za-z0-9_]+))?\s*(?:;.*)?$",
     )
     .expect("python exact")
 });
-static PYTORCH_INDEX: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"download\.pytorch\.org/whl/(cu\d+|cpu)\b").expect("pytorch index")
-});
+static PYTORCH_INDEX: LazyLock<Regex> =
+    LazyLock::new(|| js_regex(r"download\.pytorch\.org/whl/(cu\d+|cpu)\b").expect("pytorch index"));
 static REQUIREMENTS_NAME: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^requirements.*\.txt$").expect("requirements name"));
+    LazyLock::new(|| js_regex(r"^requirements.*\.txt$").expect("requirements name"));
 
 pub fn python_facts(
     repository: &Repository,
@@ -602,16 +606,16 @@ pub fn build_file_facts(file: &RepositoryFile) -> CoreResult<Vec<VersionFact>> {
 }
 
 static BUILD_FILE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(
+    js_regex(
         r"^(?:pom\.xml|(?:build|settings)\.gradle(?:\.kts)?|gradle-wrapper\.properties|libs\.versions\.toml)$",
     )
     .expect("build file")
 });
 static COMPOSE_FILE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^(?:docker-)?compose[A-Za-z0-9_.-]*\.ya?ml$").expect("compose file")
+    js_regex(r"^(?:docker-)?compose[A-Za-z0-9_.-]*\.ya?ml$").expect("compose file")
 });
 static IMAGE_VERSION: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^\d+(?:\.\d+)?").expect("image version"));
+    LazyLock::new(|| js_regex(r"^\d+(?:\.\d+)?").expect("image version"));
 
 fn database_purl(repository: &str) -> Option<&'static str> {
     match repository {

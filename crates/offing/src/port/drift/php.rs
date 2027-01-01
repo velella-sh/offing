@@ -18,9 +18,9 @@ use crate::port::detectors::php::parse_php_runtime::{
     MAXIMUM_INPUT_BYTES, PINNED_PHP_VERSION, parse_php_version, parse_tool_versions,
 };
 use crate::port::drift::types::{
-    DriftCollector, ImageReference, PinKind, Resolved, RuntimePin, js_trim, json_line, json_str,
-    map_node, node_text, parse_image_ref, path_basename, posix_dirname, read_text_optional,
-    split_crlf_lines, walk_files, yaml_document,
+    DriftCollector, ImageReference, PinKind, Resolved, RuntimePin, js_fancy_regex, js_regex,
+    js_trim, json_line, json_str, map_node, node_text, parse_image_ref, path_basename,
+    posix_dirname, read_text_optional, split_crlf_lines, walk_files, yaml_document,
 };
 use crate::port::paths::relative_posix;
 use crate::port::required::CoreResult;
@@ -49,36 +49,35 @@ const SOURCE_GITLAB: &str = "GitLab CI image";
 const SOURCE_CIRCLECI: &str = "CircleCI image";
 
 static DOCKERFILE_NAME: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(
+    js_regex(
         r"^(?:Dockerfile|Containerfile)(?:\.[A-Za-z0-9_.-]+)?$|\.(?:Dockerfile|Containerfile)$",
     )
     .expect("dockerfile")
 });
 static WORKFLOW_NAME: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)\.ya?ml$").expect("workflow"));
+    LazyLock::new(|| js_regex(r"(?i)\.ya?ml$").expect("workflow"));
 static SETUP_PHP: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^shivammathur/setup-php@").expect("setup php"));
+    LazyLock::new(|| js_regex(r"(?i)^shivammathur/setup-php@").expect("setup php"));
 static MATRIX_REFERENCE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^\$\{\{\s*matrix\.([A-Za-z0-9_-]+)\s*\}\}$").expect("matrix reference")
+    js_regex(r"^\$\{\{\s*matrix\.([A-Za-z0-9_-]+)\s*\}\}$").expect("matrix reference")
 });
 static PHP_VERSION: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^(?:php-)?(\d+)\.(\d+)(?:\.\d+)?(?:[-+][0-9A-Za-z._-]+)?$").expect("php version")
+    js_regex(r"^(?:php-)?(\d+)\.(\d+)(?:\.\d+)?(?:[-+][0-9A-Za-z._-]+)?$").expect("php version")
 });
 static FLOOR_BOUND: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?:^|[\s,|])(?:\^|~>|~|>=|>|=)?\s*v?(\d+)(?:\.(\d+|[x*]))?").expect("floor bound")
+    js_regex(r"(?:^|[\s,|])(?:\^|~>|~|>=|>|=)?\s*v?(\d+)(?:\.(\d+|[x*]))?").expect("floor bound")
 });
 static TAG_VERSION: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(\d+\.\d+)(?:\.\d+)?((?:[-+].*)?)$").expect("tag version"));
-static OPEN_MINOR: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^[x*]$").expect("open minor"));
+    LazyLock::new(|| js_regex(r"^(\d+\.\d+)(?:\.\d+)?((?:[-+].*)?)$").expect("tag version"));
+static OPEN_MINOR: LazyLock<Regex> = LazyLock::new(|| js_regex(r"(?i)^[x*]$").expect("open minor"));
 static ALIGN_IMAGE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^(\s*FROM\s+(?:--\S+\s+)*)(\S+)(.*)$").expect("align image"));
+    LazyLock::new(|| js_regex(r"(?i)^(\s*FROM\s+(?:--\S+\s+)*)(\S+)(.*)$").expect("align image"));
 static ALIGN_COMPOSER: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r#"("php"\s*:\s*")([^"]*)(")"#).expect("align composer"));
+    LazyLock::new(|| js_regex(r#"("php"\s*:\s*")([^"]*)(")"#).expect("align composer"));
 static ALIGN_TOOL_VERSIONS: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(\s*php\s+)([^\s#]+)(\s*(?:#.*)?)$").expect("align tools"));
+    LazyLock::new(|| js_regex(r"^(\s*php\s+)([^\s#]+)(\s*(?:#.*)?)$").expect("align tools"));
 static ALIGN_SETUP_PHP: LazyLock<FancyRegex> = LazyLock::new(|| {
-    FancyRegex::new(r#"^(\s*(?:-\s*)?php-version\s*:\s*)(["']?)([^"'\s#]+)\2(\s*(?:#.*)?)$"#)
+    js_fancy_regex(r#"^(\s*(?:-\s*)?php-version\s*:\s*)(["']?)([^"'\s#]+)\2(\s*(?:#.*)?)$"#)
         .expect("align setup php")
 });
 

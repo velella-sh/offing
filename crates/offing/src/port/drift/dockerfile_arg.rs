@@ -7,20 +7,18 @@ use indexmap::IndexMap;
 use regex::Regex;
 use serde::{Deserialize, Serialize};
 
-use crate::port::drift::types::split_crlf_lines;
+use crate::port::drift::types::{js_fancy_regex, js_regex, split_crlf_lines};
 
 static ARG: LazyLock<FancyRegex> = LazyLock::new(|| {
-    FancyRegex::new(r#"^\s*ARG\s+([A-Za-z_][A-Za-z0-9_]*)=(["']?)([^"'\s]+)\2\s*$"#)
+    js_fancy_regex(r#"(?i)^\s*ARG\s+([A-Za-z_][A-Za-z0-9_]*)=(["']?)([^"'\s]+)\2\s*$"#)
         .expect("dockerfile arg")
 });
 static FROM: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^\s*FROM\s+(?:--\S+\s+)*(\S+)").expect("dockerfile from"));
-static WHOLE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^\$\{?([A-Za-z_][A-Za-z0-9_]*)\}?$").expect("whole arg reference")
-});
-static VARIABLE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^\$\{?([A-Za-z_][A-Za-z0-9_]*)\}?").expect("arg reference prefix")
-});
+    LazyLock::new(|| js_regex(r"(?i)^\s*FROM\s+(?:--\S+\s+)*(\S+)").expect("dockerfile from"));
+static WHOLE: LazyLock<Regex> =
+    LazyLock::new(|| js_regex(r"^\$\{?([A-Za-z_][A-Za-z0-9_]*)\}?$").expect("whole arg reference"));
+static VARIABLE: LazyLock<Regex> =
+    LazyLock::new(|| js_regex(r"^\$\{?([A-Za-z_][A-Za-z0-9_]*)\}?").expect("arg reference prefix"));
 
 /// A Dockerfile `ARG` default that names the runtime image of a later `FROM`.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -33,7 +31,7 @@ pub struct ArgImage {
 pub fn arg_images(contents: &str, images: &[String]) -> Vec<ArgImage> {
     let mut defaults: IndexMap<String, ArgImage> = IndexMap::new();
     let mut found: IndexMap<usize, ArgImage> = IndexMap::new();
-    let named = Regex::new(&format!(
+    let named = js_regex(&format!(
         r"^(?:docker\.io/)?(?:library/)?(?:{})(?::(.*))?$",
         images.join("|")
     ))

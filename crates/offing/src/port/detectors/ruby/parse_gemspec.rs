@@ -8,10 +8,10 @@ use serde::{Deserialize, Serialize};
 pub use crate::port::detectors::ruby::parse_ruby_runtime::{
     MAXIMUM_INPUT_BYTES, MAXIMUM_LINE_LENGTH,
 };
-use crate::port::drift::types::{js_trim, js_trim_start, split_crlf_lines};
+use crate::port::drift::types::{js_regex, js_trim, js_trim_start, split_crlf_lines};
 
 static ASSIGNMENT: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^\s*[A-Za-z_][A-Za-z0-9_]*\.required_ruby_version\s*=\s*(.*)$")
+    js_regex(r"^\s*[A-Za-z_][A-Za-z0-9_]*\.required_ruby_version\s*=\s*(.*)$")
         .expect("gemspec assignment")
 });
 
@@ -66,17 +66,17 @@ pub enum AssignmentValue {
     Undefined,
 }
 
+static COMMENT_TAIL: LazyLock<Regex> =
+    LazyLock::new(|| js_regex(r"^\s*(?:#.*)?$").expect("comment tail"));
+static WRAPPED_COMMENT_TAIL: LazyLock<Regex> =
+    LazyLock::new(|| js_regex(r"^\s*\)\s*(?:#.*)?$").expect("wrapped comment tail"));
+
 fn is_comment_tail(rest: &str) -> bool {
-    let tail = js_trim_start(rest);
-    tail.is_empty() || tail.starts_with('#')
+    COMMENT_TAIL.is_match(rest)
 }
 
 fn is_wrapped_comment_tail(rest: &str) -> bool {
-    let tail = js_trim_start(rest);
-    match tail.strip_prefix(')') {
-        Some(after) => is_comment_tail(after),
-        None => false,
-    }
+    WRAPPED_COMMENT_TAIL.is_match(rest)
 }
 
 /// Read a supported required_ruby_version expression, or undefined for an unsupported one.

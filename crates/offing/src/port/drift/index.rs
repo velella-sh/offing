@@ -14,7 +14,7 @@ use crate::port::drift::ruby::RUBY_DRIFT_COLLECTOR;
 use crate::port::drift::rust::RUST_DRIFT_COLLECTOR;
 use crate::port::drift::terraform::TERRAFORM_COLLECTOR;
 use crate::port::drift::types::{
-    DriftCollector, DriftReport, DriftSource, PinKind, RuntimeDrift, RuntimePin,
+    DriftCollector, DriftReport, DriftSource, PinKind, RuntimeDrift, RuntimePin, js_trim,
 };
 use crate::port::required::CoreResult;
 
@@ -59,9 +59,42 @@ pub fn compare_releases(a: &str, b: &str) -> f64 {
 }
 
 fn js_number(text: &str) -> f64 {
-    let trimmed = text.trim();
+    let trimmed = js_trim(text);
     if trimmed.is_empty() {
         return 0.0;
+    }
+    let prefixed = trimmed
+        .strip_prefix("0x")
+        .or_else(|| trimmed.strip_prefix("0X"))
+        .map(|digits| (digits, 16));
+    let prefixed = prefixed
+        .or_else(|| {
+            trimmed
+                .strip_prefix("0b")
+                .or_else(|| trimmed.strip_prefix("0B"))
+                .map(|digits| (digits, 2))
+        })
+        .or_else(|| {
+            trimmed
+                .strip_prefix("0o")
+                .or_else(|| trimmed.strip_prefix("0O"))
+                .map(|digits| (digits, 8))
+        });
+    if let Some((digits, radix)) = prefixed {
+        if digits.is_empty() || digits.starts_with(['+', '-']) {
+            return f64::NAN;
+        }
+        return u128::from_str_radix(digits, radix)
+            .map(|value| value as f64)
+            .unwrap_or(f64::NAN);
+    }
+    match trimmed {
+        "Infinity" | "+Infinity" => return f64::INFINITY,
+        "-Infinity" => return f64::NEG_INFINITY,
+        _ => {}
+    }
+    if trimmed.to_ascii_lowercase().contains("inf") {
+        return f64::NAN;
     }
     trimmed.parse::<f64>().unwrap_or(f64::NAN)
 }

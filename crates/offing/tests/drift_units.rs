@@ -7,14 +7,21 @@ use offing::port::compat_check::facts::{
 use offing::port::detectors::ruby::parse_gemspec::parse_gemspec;
 use offing::port::drift::dockerfile_arg::arg_images;
 use offing::port::drift::dotnet::align as align_dotnet;
+use offing::port::drift::go::collect as collect_go;
 use offing::port::drift::index::{
     DRIFT_COLLECTORS, analyze_drift, compare_releases, lowest_in_scope, scope_contains,
 };
-use offing::port::drift::java::setup_java_versions;
+use offing::port::drift::java::{align as align_java, setup_java_versions};
+use offing::port::drift::nodejs::NODEJS_DRIFT_COLLECTOR;
 use offing::port::drift::php::{align as align_php, setup_php_versions};
-use offing::port::drift::python::{align as align_python, setup_python_versions};
-use offing::port::drift::ruby::{align as align_ruby, setup_ruby_versions};
-use offing::port::drift::types::{DriftCollector, PinKind, RuntimePin};
+use offing::port::drift::python::{
+    align as align_python, collect as collect_python, setup_python_versions,
+};
+use offing::port::drift::ruby::{
+    align as align_ruby, collect as collect_ruby, setup_ruby_versions,
+};
+use offing::port::drift::terraform::collect as collect_terraform;
+use offing::port::drift::types::{DriftCollector, PinKind, RuntimePin, js_pattern, js_regex};
 use offing::port::required::CoreResult;
 use offing::types::{IncompatibilityDomain, IncompatibilitySource, SourceLocation};
 use package_common::TempRepo;
@@ -294,11 +301,36 @@ fn scoped_floor_conflicts_use_the_nearest_applicable_scope() {
 }
 
 #[test]
+fn js_pattern_translation_preserves_js_whitespace_and_dot_semantics() {
+    let pattern = r"^(\s*elixir\s+)([^\s#]+)(\s*(?:#.*)?)$";
+    let regex = js_regex(pattern).unwrap();
+    assert!(regex.is_match("elixir 1.17-otp-27"));
+    assert!(js_pattern(r"^\s*$").contains(r"\x{FEFF}"));
+    let image = js_regex(r#"(\brust:)([^\s"']+)"#).unwrap();
+    let captured = image
+        .captures("FROM rust:1.80.0 AS build")
+        .and_then(|captures| captures.get(0))
+        .map(|matched| matched.as_str().to_owned());
+    assert_eq!(captured.as_deref(), Some("rust:1.80.0"));
+    let dot = js_regex(r"^a.*$").unwrap();
+    assert!(dot.is_match("a"));
+    assert!(!dot.is_match("a\r"));
+    assert!(!dot.is_match("a\n"));
+    assert!(!dot.is_match("a\u{2028}"));
+    assert!(!dot.is_match("a\u{2029}"));
+    assert!(js_regex(r"^\s*$").unwrap().is_match("\u{feff}"));
+    assert!(js_regex(r"^\d+$").unwrap().is_match("123"));
+    assert!(!js_regex(r"^\d+$").unwrap().is_match("１２"));
+}
+
+#[test]
 fn compare_releases_orders_numeric_parts_and_falls_back_to_text() {
     assert_eq!(compare_releases("3.9", "3.11"), -2.0);
     assert_eq!(compare_releases("1.2", "1.2.0"), 0.0);
     assert!(compare_releases("1.21", "1.22") < 0.0);
     assert!(compare_releases("lts", "main") < 0.0);
+    assert_eq!(compare_releases("0x10", "16"), 0.0);
+    assert_eq!(compare_releases("0x10", "17"), -1.0);
 }
 
 #[test]
@@ -345,6 +377,15 @@ fn gemspec_parser_handles_quotes_requirement_new_comments_and_junk() {
             { "value": "~> 3.2", "line": 2 }
         ])
     );
+    assert!(parse_gemspec("spec.required_ruby_version = \">= 3.1.0\"\r").is_empty());
+    assert_eq!(
+        serde_json::to_value(parse_gemspec(
+            "\u{feff}spec.required_ruby_version = \">= 3.1.0\""
+        ))
+        .unwrap(),
+        json!([{ "value": ">= 3.1.0", "line": 1 }])
+    );
+    assert!(parse_gemspec("spec.required_ruby_version = \">= 3.1.0\" # ok\u{2028}x").is_empty());
     for junk in [
         "spec.required_ruby_version = \">= 3.1.0\n",
         "spec.required_ruby_version = Gem::Requirement.new(\">= 3.1.0\n",
@@ -384,6 +425,110 @@ fn dockerfile_arg_images_only_reports_arguments_a_from_uses() {
     );
     let other = arg_images("ARG VER=1.2\nFROM golang:${VER}\n", &["node".to_owned()]);
     assert!(other.is_empty());
+    let lowercase = arg_images("arg NODE=18\nfrom node:${NODE}\n", &images);
+    assert_eq!(
+        serde_json::to_value(lowercase).unwrap(),
+        json!([{ "line": 1, "value": "18" }])
+    );
+    let bom = arg_images("\u{feff}ARG NODE=18\nFROM node:${NODE}\n", &images);
+    assert_eq!(
+        serde_json::to_value(bom).unwrap(),
+        json!([{ "line": 1, "value": "18" }])
+    );
+}
+
+#[test]
+fn collector_releases_keep_leading_zeroes_as_written() {
+    let go = TempRepo::with_files("go-zero", &[(".go-version", "01.02\n")]);
+    assert_eq!(
+        serde_json::to_value(collect_go(go.path()).unwrap()).unwrap(),
+        json!([{
+            "path": ".go-version",
+            "line": 1,
+            "source": ".go-version",
+            "raw": "01.02",
+            "kind": "pin",
+            "release": "01.02"
+        }])
+    );
+    let ruby = TempRepo::with_files("ruby-zero", &[(".ruby-version", "3.02\n")]);
+    assert_eq!(
+        serde_json::to_value(collect_ruby(ruby.path()).unwrap()).unwrap(),
+        json!([{
+            "path": ".ruby-version",
+            "line": 1,
+            "source": ".ruby-version",
+            "raw": "3.02",
+            "kind": "pin",
+            "release": "3.02"
+        }])
+    );
+    let terraform = TempRepo::with_files("tf-zero", &[(".terraform-version", "01.09.0\n")]);
+    assert_eq!(
+        serde_json::to_value(collect_terraform(terraform.path()).unwrap()).unwrap(),
+        json!([{
+            "path": ".terraform-version",
+            "line": 1,
+            "source": ".terraform-version",
+            "raw": "01.09.0",
+            "kind": "pin",
+            "scope": ".",
+            "release": "01.09"
+        }])
+    );
+}
+
+#[test]
+fn align_rejects_crlf_line_endings_like_the_typescript_regexes() {
+    let node = released(
+        pin("Dockerfile", 1, "Dockerfile FROM", "18", PinKind::Pin),
+        "18",
+    );
+    let node_align = NODEJS_DRIFT_COLLECTOR.align.unwrap();
+    assert_eq!(node_align(&node, "FROM node:18\r", "20"), None);
+    let pipfile = pin("Pipfile", 1, "Pipfile requires", "3.11", PinKind::Pin);
+    assert_eq!(
+        align_python(&pipfile, "python_version = \"3.11\" # x\r", "3.12"),
+        None
+    );
+    let php = pin(".php-version", 1, ".php-version", "php-8.2", PinKind::Pin);
+    assert_eq!(
+        align_php(&php, "php-8.2\r", "8.3"),
+        Some("php-8.3".to_owned())
+    );
+}
+
+#[test]
+fn java_align_handles_all_punctuation_tokens_without_panicking() {
+    let pin = released(
+        pin("Dockerfile", 1, "Dockerfile FROM", "8", PinKind::Pin),
+        "8",
+    );
+    assert_eq!(
+        align_java(&pin, "FROM ,, openjdk:8", "17"),
+        Some("FROM ,, openjdk:17".to_owned())
+    );
+    assert_eq!(align_java(&pin, "FROM ,,, openjdk:7", "17"), None);
+}
+
+#[test]
+fn invalid_python_toml_rejects_collection() {
+    let repo = TempRepo::with_files(
+        "bad-toml",
+        &[
+            ("Pipfile", "[requires\npython_version = \"3.11\"\n"),
+            (".python-version", "3.12\n"),
+        ],
+    );
+    assert!(collect_python(repo.path()).is_err());
+    let pyproject = TempRepo::with_files(
+        "bad-pyproject",
+        &[
+            ("pyproject.toml", "[project\nrequires-python = \">=3.12\"\n"),
+            (".python-version", "3.12\n"),
+        ],
+    );
+    assert!(collect_python(pyproject.path()).is_err());
 }
 
 #[test]

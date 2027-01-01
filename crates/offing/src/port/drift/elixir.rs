@@ -16,9 +16,9 @@ use crate::port::detectors::elixir::parse_elixir_runtime::{
 use crate::port::detectors::elixir::parse_mix_exs::parse_mix_exs;
 use crate::port::detectors::github_actions_matrix::{Node, Scalar, ScalarValue};
 use crate::port::drift::types::{
-    DriftCollector, ImageReference, PinKind, Resolved, RuntimePin, js_is_whitespace, js_trim,
-    json_line, json_str, map_node, node_text, parse_image_ref, path_basename, posix_dirname,
-    read_text_optional, split_crlf_lines, walk_files, yaml_document,
+    DriftCollector, ImageReference, PinKind, Resolved, RuntimePin, js_fancy_regex,
+    js_is_whitespace, js_regex, js_trim, json_line, json_str, map_node, node_text, parse_image_ref,
+    path_basename, posix_dirname, read_text_optional, split_crlf_lines, walk_files, yaml_document,
 };
 use crate::port::paths::relative_posix;
 use crate::port::required::CoreResult;
@@ -50,58 +50,57 @@ const SOURCE_GITLAB: &str = "GitLab CI image";
 const SOURCE_CIRCLECI: &str = "CircleCI image";
 
 static DOCKERFILE_NAME: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(
+    js_regex(
         r"^(?:Dockerfile|Containerfile)(?:\.[A-Za-z0-9_.-]+)?$|\.(?:Dockerfile|Containerfile)$",
     )
     .expect("dockerfile")
 });
 static WORKFLOW_NAME: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)\.ya?ml$").expect("workflow"));
+    LazyLock::new(|| js_regex(r"(?i)\.ya?ml$").expect("workflow"));
 static SETUP_BEAM: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^erlef/setup-beam@").expect("setup beam"));
+    LazyLock::new(|| js_regex(r"(?i)^erlef/setup-beam@").expect("setup beam"));
 static MATRIX_REFERENCE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^\$\{\{\s*matrix\.([A-Za-z0-9_-]+)\s*\}\}$").expect("matrix reference")
+    js_regex(r"^\$\{\{\s*matrix\.([A-Za-z0-9_-]+)\s*\}\}$").expect("matrix reference")
 });
 static PINNED_ELIXIR: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^[1-9][0-9]*\.[0-9]+(?:\.[0-9]+)?(?:-otp-[1-9][0-9]*)?$").expect("pinned elixir")
+    js_regex(r"^[1-9][0-9]*\.[0-9]+(?:\.[0-9]+)?(?:-otp-[1-9][0-9]*)?$").expect("pinned elixir")
 });
-static PINNED_ERLANG: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^[1-9][0-9]*(?:\.[0-9]+)?(?:\.[0-9]+)?$").expect("pinned erlang")
-});
+static PINNED_ERLANG: LazyLock<Regex> =
+    LazyLock::new(|| js_regex(r"^[1-9][0-9]*(?:\.[0-9]+)?(?:\.[0-9]+)?$").expect("pinned erlang"));
 static ELIXIR_IMAGE_TAG: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^([1-9][0-9]*\.[0-9]+(?:\.\d+)*)(?:(-otp-)([1-9][0-9]*(?:\.\d+)*))?((?:[-+][0-9A-Za-z._-]+)?)$")
+    js_regex(r"^([1-9][0-9]*\.[0-9]+(?:\.\d+)*)(?:(-otp-)([1-9][0-9]*(?:\.\d+)*))?((?:[-+][0-9A-Za-z._-]+)?)$")
         .expect("elixir image tag")
 });
 static HEXPM_IMAGE_TAG: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^([1-9][0-9]*\.[0-9]+(?:\.\d+)*)-erlang-([1-9][0-9]*(?:\.\d+)*)(?:-[0-9A-Za-z][0-9A-Za-z._-]*)?$")
+    js_regex(r"^([1-9][0-9]*\.[0-9]+(?:\.\d+)*)-erlang-([1-9][0-9]*(?:\.\d+)*)(?:-[0-9A-Za-z][0-9A-Za-z._-]*)?$")
         .expect("hexpm image tag")
 });
 static FLOOR_BOUND: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?:~>|>=|==|>)\s*([1-9][0-9]*)\.([0-9]+)").expect("floor bound"));
+    LazyLock::new(|| js_regex(r"(?:~>|>=|==|>)\s*([1-9][0-9]*)\.([0-9]+)").expect("floor bound"));
 static OTP_INPUT: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(?:OTP-)?([1-9][0-9]*(?:\.\d+)*)$").expect("otp input"));
+    LazyLock::new(|| js_regex(r"^(?:OTP-)?([1-9][0-9]*(?:\.\d+)*)$").expect("otp input"));
 static OTP_SUFFIX: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"-otp-[1-9][0-9]*(?:\.\d+)*$").expect("otp suffix"));
+    LazyLock::new(|| js_regex(r"-otp-[1-9][0-9]*(?:\.\d+)*$").expect("otp suffix"));
 static ALIGN_ELIXIR_VERSION: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(\s*)(\S+)(\s*(?:#.*)?)$").expect("align elixir version"));
+    LazyLock::new(|| js_regex(r"^(\s*)(\S+)(\s*(?:#.*)?)$").expect("align elixir version"));
 static ALIGN_TOOL_ELIXIR: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(\s*elixir\s+)([^\s#]+)(\s*(?:#.*)?)$").expect("align elixir"));
+    LazyLock::new(|| js_regex(r"^(\s*elixir\s+)([^\s#]+)(\s*(?:#.*)?)$").expect("align elixir"));
 static ALIGN_TOOL_ERLANG: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(\s*erlang\s+)([^\s#]+)(\s*(?:#.*)?)$").expect("align erlang"));
+    LazyLock::new(|| js_regex(r"^(\s*erlang\s+)([^\s#]+)(\s*(?:#.*)?)$").expect("align erlang"));
 static ALIGN_OTP_TOOL: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^(\s*elixir\s+)(\S+?)(-otp-)([1-9][0-9]*(?:\.\d+)*)(\s*(?:#.*)?)$")
+    js_regex(r"^(\s*elixir\s+)(\S+?)(-otp-)([1-9][0-9]*(?:\.\d+)*)(\s*(?:#.*)?)$")
         .expect("align otp tool")
 });
 static ALIGN_OTP_VERSION: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^(\s*)(\S+?)(-otp-)([1-9][0-9]*(?:\.\d+)*)(\s*(?:#.*)?)$")
+    js_regex(r"^(\s*)(\S+?)(-otp-)([1-9][0-9]*(?:\.\d+)*)(\s*(?:#.*)?)$")
         .expect("align otp version")
 });
 static ALIGN_SETUP_ELIXIR: LazyLock<FancyRegex> = LazyLock::new(|| {
-    FancyRegex::new(r#"^(\s*(?:-\s*)?elixir-version\s*:\s*)(["']?)([^"'\s#]+)\2(\s*(?:#.*)?)$"#)
+    js_fancy_regex(r#"^(\s*(?:-\s*)?elixir-version\s*:\s*)(["']?)([^"'\s#]+)\2(\s*(?:#.*)?)$"#)
         .expect("align setup elixir")
 });
 static ALIGN_SETUP_OTP: LazyLock<FancyRegex> = LazyLock::new(|| {
-    FancyRegex::new(r#"^(\s*(?:-\s*)?otp-version\s*:\s*)(["']?)([^"'\s#]+)\2(\s*(?:#.*)?)$"#)
+    js_fancy_regex(r#"^(\s*(?:-\s*)?otp-version\s*:\s*)(["']?)([^"'\s#]+)\2(\s*(?:#.*)?)$"#)
         .expect("align setup otp")
 });
 

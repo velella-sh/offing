@@ -179,12 +179,80 @@ pub fn js_trim_start(text: &str) -> &str {
     text.trim_start_matches(js_is_whitespace)
 }
 
-/// JavaScript `string.split(/\r?\n/)`.
+const JS_SPACE_INNER: &str = r"\x{0009}-\x{000D} \x{00A0}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}\x{FEFF}";
+const JS_NON_SPACE_CLASS: &str = r"[^\x{0009}-\x{000D} \x{00A0}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}\x{FEFF}]";
+const JS_DOT_CLASS: &str = r"[^\n\r\x{2028}\x{2029}]";
+
+/// Rewrites a JavaScript regular expression source into the equivalent Rust `regex` source for
+/// whitespace, dot, digit, and word classes. Lookarounds and backreferences are left for `fancy_regex`.
+pub fn js_pattern(pattern: &str) -> String {
+    let mut output = String::with_capacity(pattern.len() + 64);
+    let mut chars = pattern.chars();
+    let mut in_class = false;
+    while let Some(character) = chars.next() {
+        if character == '\\' {
+            let Some(next) = chars.next() else {
+                output.push('\\');
+                break;
+            };
+            match next {
+                's' if in_class => output.push_str(JS_SPACE_INNER),
+                's' => {
+                    output.push('[');
+                    output.push_str(JS_SPACE_INNER);
+                    output.push(']');
+                }
+                'S' if in_class => output.push_str(r"\s\S"),
+                'S' => output.push_str(JS_NON_SPACE_CLASS),
+                'd' if in_class => output.push_str("0-9"),
+                'd' => output.push_str("[0-9]"),
+                'w' if in_class => output.push_str("A-Za-z0-9_"),
+                'w' => output.push_str("[A-Za-z0-9_]"),
+                _ => {
+                    output.push('\\');
+                    output.push(next);
+                }
+            }
+        } else if in_class {
+            if character == ']' {
+                in_class = false;
+            }
+            output.push(character);
+        } else if character == '[' {
+            in_class = true;
+            output.push(character);
+        } else if character == '.' {
+            output.push_str(JS_DOT_CLASS);
+        } else {
+            output.push(character);
+        }
+    }
+    output
+}
+
+/// JavaScript `string.split(/\r?\n/)`: only a CR before LF is removed, never a trailing lone CR.
 pub fn split_crlf_lines(contents: &str) -> Vec<&str> {
-    contents
-        .split('\n')
-        .map(|line| line.strip_suffix('\r').unwrap_or(line))
+    let segments: Vec<&str> = contents.split('\n').collect();
+    let last = segments.len().saturating_sub(1);
+    segments
+        .into_iter()
+        .enumerate()
+        .map(|(index, line)| {
+            if index < last {
+                line.strip_suffix('\r').unwrap_or(line)
+            } else {
+                line
+            }
+        })
         .collect()
+}
+
+pub fn js_regex(pattern: &str) -> Result<regex::Regex, regex::Error> {
+    regex::Regex::new(&js_pattern(pattern))
+}
+
+pub fn js_fancy_regex(pattern: &str) -> Result<fancy_regex::Regex, fancy_regex::Error> {
+    fancy_regex::Regex::new(&js_pattern(pattern))
 }
 
 pub fn path_basename(path: &str) -> String {

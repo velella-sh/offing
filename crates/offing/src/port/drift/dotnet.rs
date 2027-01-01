@@ -16,8 +16,9 @@ use crate::port::detectors::dotnet::parse_msbuild::parse_msbuild;
 use crate::port::detectors::github_actions_dotnet::setup_dotnet_versions;
 use crate::port::detectors::github_actions_matrix::{Node, ScalarValue};
 use crate::port::drift::types::{
-    DriftCollector, ImageReference, PinKind, Resolved, RuntimePin, js_trim, json_line, json_str,
-    parse_image_ref, path_basename, posix_dirname, read_text_optional, walk_files, yaml_document,
+    DriftCollector, ImageReference, PinKind, Resolved, RuntimePin, js_regex, js_trim, json_line,
+    json_str, parse_image_ref, path_basename, posix_dirname, read_text_optional, walk_files,
+    yaml_document,
 };
 use crate::port::paths::relative_posix;
 use crate::port::required::CoreResult;
@@ -50,53 +51,52 @@ const DOTNET_IMAGES: &[&str] = &[
 ];
 
 static DOCKERFILE_NAME: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(
+    js_regex(
         r"^(?:Dockerfile|Containerfile)(?:\.[A-Za-z0-9_.-]+)?$|\.(?:Dockerfile|Containerfile)$",
     )
     .expect("dockerfile")
 });
 static PROJECT_FILE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)\.(?:cs|fs|vb)proj$").expect("project file"));
+    LazyLock::new(|| js_regex(r"(?i)\.(?:cs|fs|vb)proj$").expect("project file"));
 static AZURE_PIPELINES_NAME: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^azure-pipelines\.ya?ml$").expect("azure"));
+    LazyLock::new(|| js_regex(r"(?i)^azure-pipelines\.ya?ml$").expect("azure"));
 static WORKFLOW_NAME: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)\.ya?ml$").expect("workflow"));
+    LazyLock::new(|| js_regex(r"(?i)\.ya?ml$").expect("workflow"));
 static DOTNET_IMAGE_PREFIX: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(
+    js_regex(
         r"(?i)^mcr\.microsoft\.com/dotnet/(?:core/)?(?:sdk|aspnet|runtime|runtime-deps)(?::|@|$)",
     )
     .expect("dotnet image prefix")
 });
 static VERSION_MATCH: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)^v?(\d+)(?:\.(\d+))?(?:\.(?:\d+|x|\*|\dxx))?").expect("dotnet version")
+    js_regex(r"(?i)^v?(\d+)(?:\.(\d+))?(?:\.(?:\d+|x|\*|\dxx))?").expect("dotnet version")
 });
 static TAG_MATCH: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^v?(\d+)(?:\.(\d+))?").expect("dotnet tag"));
+    LazyLock::new(|| js_regex(r"^v?(\d+)(?:\.(\d+))?").expect("dotnet tag"));
 static COREAPP: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^netcoreapp(\d+)\.(\d+)$").expect("coreapp"));
+    LazyLock::new(|| js_regex(r"^netcoreapp(\d+)\.(\d+)$").expect("coreapp"));
 static MODERN: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^net(\d+)\.(\d+)(?:-.*)?$").expect("modern"));
+    LazyLock::new(|| js_regex(r"^net(\d+)\.(\d+)(?:-.*)?$").expect("modern"));
 static NET_FRAMEWORK: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^net4\d{1,2}(?:-.*)?$").expect("net framework"));
-static OLD_NET: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^net[1-3]\d?$").expect("old net"));
-static RELEASE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^\d+\.\d+$").expect("release"));
-static MINOR_OPEN: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^[x*]$").expect("open minor"));
+    LazyLock::new(|| js_regex(r"^net4\d{1,2}(?:-.*)?$").expect("net framework"));
+static OLD_NET: LazyLock<Regex> = LazyLock::new(|| js_regex(r"^net[1-3]\d?$").expect("old net"));
+static RELEASE: LazyLock<Regex> = LazyLock::new(|| js_regex(r"^\d+\.\d+$").expect("release"));
+static MINOR_OPEN: LazyLock<Regex> = LazyLock::new(|| js_regex(r"(?i)^[x*]$").expect("open minor"));
 static ALIGN_MONIKER: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^(net\d+\.\d+)((?:-.*)?)$").expect("align moniker"));
+    LazyLock::new(|| js_regex(r"(?i)^(net\d+\.\d+)((?:-.*)?)$").expect("align moniker"));
 static ALIGN_NET: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^net(?:standard|coreapp)").expect("align net"));
+    LazyLock::new(|| js_regex(r"(?i)^net(?:standard|coreapp)").expect("align net"));
 static TARGET_FRAMEWORK: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)^(\s*<TargetFramework\b[^>]*>)([^<]*)(<\/TargetFramework\s*>.*)$")
+    js_regex(r"(?i)^(\s*<TargetFramework\b[^>]*>)([^<]*)(<\/TargetFramework\s*>.*)$")
         .expect("target framework")
 });
 static ALIGN_FROM: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)^(\s*FROM\s+(?:--\S+\s+)*)(\S+)([\s\S]*)$").expect("align from")
+    js_regex(r"(?i)^(\s*FROM\s+(?:--\S+\s+)*)(\S+)([\s\S]*)$").expect("align from")
 });
 static DOTNET_TAG_PREFIX: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^\d+\.\d+(?:\.\d+)?").expect("dotnet tag prefix"));
+    LazyLock::new(|| js_regex(r"^\d+\.\d+(?:\.\d+)?").expect("dotnet tag prefix"));
 static ALIGN_SETUP_DOTNET: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r#"^(\s*(?:-\s+)?dotnet-version\s*:\s*)(["']?)([^"'\s#]+)(["']?)(\s*(?:#.*)?)$"#)
+    js_regex(r#"^(\s*(?:-\s+)?dotnet-version\s*:\s*)(["']?)([^"'\s#]+)(["']?)(\s*(?:#.*)?)$"#)
         .expect("align setup dotnet")
 });
 

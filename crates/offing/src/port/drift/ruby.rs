@@ -21,9 +21,9 @@ use crate::port::detectors::ruby::parse_ruby_runtime::{
     MAXIMUM_INPUT_BYTES, PINNED_RUBY_VERSION, parse_ruby_version, parse_tool_versions,
 };
 use crate::port::drift::types::{
-    DriftCollector, ImageReference, PinKind, RuntimePin, js_is_whitespace, js_trim, json_line,
-    json_str, map_node, node_text, parse_image_ref, path_basename, posix_dirname,
-    read_text_optional, split_crlf_lines, walk_files, yaml_document,
+    DriftCollector, ImageReference, PinKind, RuntimePin, js_fancy_regex, js_is_whitespace,
+    js_regex, js_trim, json_line, json_str, map_node, node_text, parse_image_ref, path_basename,
+    posix_dirname, read_text_optional, split_crlf_lines, walk_files, yaml_document,
 };
 use crate::port::paths::relative_posix;
 use crate::port::required::CoreResult;
@@ -53,37 +53,36 @@ const SOURCE_GITLAB: &str = "GitLab CI image";
 const SOURCE_CIRCLECI: &str = "CircleCI image";
 
 static DOCKERFILE_NAME: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(
+    js_regex(
         r"^(?:Dockerfile|Containerfile)(?:\.[A-Za-z0-9_.-]+)?$|\.(?:Dockerfile|Containerfile)$",
     )
     .expect("dockerfile")
 });
-static WORKFLOW_NAME: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"\.ya?ml$").expect("workflow"));
+static WORKFLOW_NAME: LazyLock<Regex> = LazyLock::new(|| js_regex(r"\.ya?ml$").expect("workflow"));
 static GEMFILE_RUBY: LazyLock<FancyRegex> = LazyLock::new(|| {
-    FancyRegex::new(r#"^\s*ruby\s+(["'])([^"'#]*)\1\s*(?:#.*)?$"#).expect("gemfile ruby")
+    js_fancy_regex(r#"^\s*ruby\s+(["'])([^"'#]*)\1\s*(?:#.*)?$"#).expect("gemfile ruby")
 });
 static FLOOR_CLAUSE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^\s*(?:>=|>|=|~>)?\s*v?(\d+)\.(\d+)(?:\.\d+)*(?:p\d+)?\s*$").expect("floor clause")
+    js_regex(r"^\s*(?:>=|>|=|~>)?\s*v?(\d+)\.(\d+)(?:\.\d+)*(?:p\d+)?\s*$").expect("floor clause")
 });
 static SETUP_RUBY: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^ruby/setup-ruby@").expect("setup ruby"));
+    LazyLock::new(|| js_regex(r"(?i)^ruby/setup-ruby@").expect("setup ruby"));
 static MATRIX_REFERENCE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^\$\{\{\s*matrix\.([A-Za-z0-9_-]+)\s*\}\}$").expect("matrix reference")
+    js_regex(r"^\$\{\{\s*matrix\.([A-Za-z0-9_-]+)\s*\}\}$").expect("matrix reference")
 });
 static TAG_VERSION: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(v?)(\d+\.\d+)(?:\.\d+)?(?:p\d+)?(.*)$").expect("tag version"));
+    LazyLock::new(|| js_regex(r"^(v?)(\d+\.\d+)(?:\.\d+)?(?:p\d+)?(.*)$").expect("tag version"));
 static RELEASE_OF: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(?:ruby-)?(\d+)\.(\d+)").expect("ruby release"));
+    LazyLock::new(|| js_regex(r"^(?:ruby-)?(\d+)\.(\d+)").expect("ruby release"));
 static RUBY_VERSION_BODY: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^\s*ruby\s+(\S+)\s*$").expect("ruby version body"));
+    LazyLock::new(|| js_regex(r"^\s*ruby\s+(\S+)\s*$").expect("ruby version body"));
 static ALIGN_TOOL_VERSIONS: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(\s*ruby\s+)([^\s#]+)(\s*(?:#.*)?)$").expect("align tools"));
+    LazyLock::new(|| js_regex(r"^(\s*ruby\s+)([^\s#]+)(\s*(?:#.*)?)$").expect("align tools"));
 static ALIGN_GEMFILE: LazyLock<FancyRegex> = LazyLock::new(|| {
-    FancyRegex::new(r#"^(\s*ruby\s+)(["'])([^"']*)\2(\s*(?:#.*)?)$"#).expect("align gemfile")
+    js_fancy_regex(r#"^(\s*ruby\s+)(["'])([^"']*)\2(\s*(?:#.*)?)$"#).expect("align gemfile")
 });
 static ALIGN_SETUP_RUBY: LazyLock<FancyRegex> = LazyLock::new(|| {
-    FancyRegex::new(r#"^(\s*(?:-\s*)?ruby-version\s*:\s*)(["']?)([^"'\s#]+)\2(\s*(?:#.*)?)$"#)
+    js_fancy_regex(r#"^(\s*(?:-\s*)?ruby-version\s*:\s*)(["']?)([^"'\s#]+)\2(\s*(?:#.*)?)$"#)
         .expect("align setup ruby")
 });
 
@@ -125,28 +124,23 @@ fn ruby_files(root: &str) -> Vec<(&'static str, String)> {
     walk_files(root, SKIPPED_DIRECTORIES, &file_kind)
 }
 
-fn normalize_number(digits: &str) -> String {
-    let trimmed = digits.trim_start_matches('0');
-    if trimmed.is_empty() {
-        "0".to_owned()
-    } else {
-        trimmed.to_owned()
-    }
-}
-
 fn release_of(value: &str) -> Option<String> {
     let captures = RELEASE_OF.captures(js_trim(value))?;
-    let major = normalize_number(captures.get(1)?.as_str());
-    let minor = normalize_number(captures.get(2)?.as_str());
-    Some(format!("{major}.{minor}"))
+    Some(format!(
+        "{}.{}",
+        captures.get(1)?.as_str(),
+        captures.get(2)?.as_str()
+    ))
 }
 
 fn floor_release(value: &str) -> Option<String> {
     for clause in value.split(',') {
         if let Some(captures) = FLOOR_CLAUSE.captures(clause) {
-            let major = normalize_number(captures.get(1)?.as_str());
-            let minor = normalize_number(captures.get(2)?.as_str());
-            return Some(format!("{major}.{minor}"));
+            return Some(format!(
+                "{}.{}",
+                captures.get(1)?.as_str(),
+                captures.get(2)?.as_str()
+            ));
         }
     }
     None

@@ -15,12 +15,12 @@ use crate::port::detectors::container::parse_dockerfile::{
 use crate::port::detectors::github_actions_matrix::{Node, Scalar, ScalarValue};
 use crate::port::drift::dockerfile_arg::arg_images;
 use crate::port::drift::types::{
-    DriftCollector, ImageReference, PinKind, Resolved, RuntimePin, js_is_whitespace, js_trim,
-    js_trim_start, map_node, node_text, parse_image_ref, path_basename, read_text_optional,
-    split_crlf_lines, walk_files, yaml_document,
+    DriftCollector, ImageReference, PinKind, Resolved, RuntimePin, js_fancy_regex,
+    js_is_whitespace, js_regex, js_trim, js_trim_start, map_node, node_text, parse_image_ref,
+    path_basename, read_text_optional, split_crlf_lines, walk_files, yaml_document,
 };
 use crate::port::paths::relative_posix;
-use crate::port::required::CoreResult;
+use crate::port::required::{CoreResult, JsError};
 use crate::port::version_files::conda::parse_conda_environment;
 
 const ROOT_FILES: &[&str] = &[
@@ -50,74 +50,72 @@ const SKIPPED_DIRECTORIES: &[&str] = &[
 const PYTHON_CI_IMAGES: &[&str] = &["library/python", "cimg/python", "circleci/python"];
 
 static DOCKERFILE_NAME: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(
+    js_regex(
         r"^(?:Dockerfile|Containerfile)(?:\.[A-Za-z0-9_.-]+)?$|\.(?:Dockerfile|Containerfile)$",
     )
     .expect("dockerfile")
 });
 static AZURE_PIPELINES_NAME: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^azure-pipelines\.ya?ml$").expect("azure"));
+    LazyLock::new(|| js_regex(r"^azure-pipelines\.ya?ml$").expect("azure"));
 static ENVIRONMENT_NAME: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^environment\.ya?ml$").expect("environment"));
+    LazyLock::new(|| js_regex(r"^environment\.ya?ml$").expect("environment"));
 static WORKFLOW_PATH: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^\.github/workflows/[^/]+\.ya?ml$").expect("workflow"));
+    LazyLock::new(|| js_regex(r"^\.github/workflows/[^/]+\.ya?ml$").expect("workflow"));
 static PYTHON_IMAGE_PREFIX: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)^(?:[a-z0-9.-]+/)?(?:library/|cimg/|circleci/)?python(?::|@|$)")
+    js_regex(r"(?i)^(?:[a-z0-9.-]+/)?(?:library/|cimg/|circleci/)?python(?::|@|$)")
         .expect("python image prefix")
 });
 static PYTHON_PREFIX: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^python[-_ ]?").expect("python prefix"));
+    LazyLock::new(|| js_regex(r"(?i)^python[-_ ]?").expect("python prefix"));
 static VERSION: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^v?(\d+)(?:\.(\d+|x|\*))?(?:\.(\d+|x|\*))?(?:[-+._a-zA-Z].*)?$")
+    js_regex(r"^v?(\d+)(?:\.(\d+|x|\*))?(?:\.(\d+|x|\*))?(?:[-+._a-zA-Z].*)?$")
         .expect("python version")
 });
 static LOWER_BOUND: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^\s*(>=|<=|===|==|!=|~=|~|\^|>|<)?\s*v?(\d+)(?:\.(\d+|x|\*))?(?:\.(\d+|x|\*))?.*$")
+    js_regex(r"^\s*(>=|<=|===|==|!=|~=|~|\^|>|<)?\s*v?(\d+)(?:\.(\d+|x|\*))?(?:\.(\d+|x|\*))?.*$")
         .expect("lower bound")
 });
 static TAG_VERSION: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(\d+(?:\.\d+){0,2})").expect("tag version"));
-static OPEN_MINOR: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^[x*]$").expect("open minor"));
+    LazyLock::new(|| js_regex(r"^(\d+(?:\.\d+){0,2})").expect("tag version"));
+static OPEN_MINOR: LazyLock<Regex> = LazyLock::new(|| js_regex(r"(?i)^[x*]$").expect("open minor"));
 static HEADER: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^\s*\[([^\]]+)\]\s*(?:#.*)?$").expect("toml header"));
+    LazyLock::new(|| js_regex(r"^\s*\[([^\]]+)\]\s*(?:#.*)?$").expect("toml header"));
 static INI_HEADER: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^\s*\[([^\]]+)\]\s*$").expect("ini header"));
+    LazyLock::new(|| js_regex(r"^\s*\[([^\]]+)\]\s*$").expect("ini header"));
 static INI_OPTION: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^(\s*)([A-Za-z0-9_-]+)\s*[=:]\s*(.*)$").expect("ini option"));
-static SECTION_LINE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^\s*\[").expect("section line"));
+    LazyLock::new(|| js_regex(r"^(\s*)([A-Za-z0-9_-]+)\s*[=:]\s*(.*)$").expect("ini option"));
+static SECTION_LINE: LazyLock<Regex> = LazyLock::new(|| js_regex(r"^\s*\[").expect("section line"));
 static TOOL_VERSIONS_ENTRY: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^\s*python\s+(.+?)\s*$").expect("tool versions"));
+    LazyLock::new(|| js_regex(r"^\s*python\s+(.+?)\s*$").expect("tool versions"));
 static RUNTIME_TXT: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^\s*python[-_]\s*(\S+)\s*$").expect("runtime txt"));
+    LazyLock::new(|| js_regex(r"^\s*python[-_]\s*(\S+)\s*$").expect("runtime txt"));
 static SETUP_PY: LazyLock<FancyRegex> = LazyLock::new(|| {
-    FancyRegex::new(r#"\bpython_requires\s*=\s*(["'])([^"'\\\r\n]*)\1"#).expect("setup.py")
+    js_fancy_regex(r#"\bpython_requires\s*=\s*(["'])([^"'\\\r\n]*)\1"#).expect("setup.py")
 });
 static SETUP_PYTHON: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^actions/setup-python@").expect("setup python"));
+    LazyLock::new(|| js_regex(r"(?i)^actions/setup-python@").expect("setup python"));
 static MATRIX_REFERENCE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^\$\{\{\s*matrix\.([A-Za-z0-9_-]+)\s*\}\}$").expect("matrix reference")
+    js_regex(r"^\$\{\{\s*matrix\.([A-Za-z0-9_-]+)\s*\}\}$").expect("matrix reference")
 });
 static ALIGN_VERSION: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)^(\s*)(python[-_]?)?(v?\d+(?:\.\d+)*)(\s*)$").expect("align version")
+    js_regex(r"(?i)^(\s*)(python[-_]?)?(v?\d+(?:\.\d+)*)(\s*)$").expect("align version")
 });
 static ALIGN_TOOL_VERSIONS: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)^(\s*python\s+)(\S+)(\s*(?:#.*)?\s*)$").expect("align tool versions")
+    js_regex(r"(?i)^(\s*python\s+)(\S+)(\s*(?:#.*)?\s*)$").expect("align tool versions")
 });
 static ALIGN_RUNTIME_TXT: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^(\s*python[-_])(\S+)(\s*)$").expect("align runtime txt"));
+    LazyLock::new(|| js_regex(r"(?i)^(\s*python[-_])(\S+)(\s*)$").expect("align runtime txt"));
 static ALIGN_PIPFILE: LazyLock<FancyRegex> = LazyLock::new(|| {
-    FancyRegex::new(
+    js_fancy_regex(
         r#"^(\s*(?:python_version|python_full_version)\s*=\s*)(["'])([^"']*)\2(\s*(?:#.*)?)$"#,
     )
     .expect("align pipfile")
 });
 static ALIGN_DOCKERFILE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)^(\s*FROM\s+(?:--\S+\s+)*)(\S+)([\s\S]*)$").expect("align dockerfile")
+    js_regex(r"(?i)^(\s*FROM\s+(?:--\S+\s+)*)(\S+)([\s\S]*)$").expect("align dockerfile")
 });
 static ALIGN_SETUP_PYTHON: LazyLock<FancyRegex> = LazyLock::new(|| {
-    FancyRegex::new(r#"^(\s*python-version\s*:\s*)(["']?)([^"'#\s]+)\2(\s*(?:#.*)?)$"#)
+    js_fancy_regex(r#"^(\s*python-version\s*:\s*)(["']?)([^"'#\s]+)\2(\s*(?:#.*)?)$"#)
         .expect("align setup python")
 });
 
@@ -262,7 +260,7 @@ fn add_pin(
 
 fn toml_line(lines: &[&str], section: &str, key: &str) -> Option<usize> {
     let mut current = String::new();
-    let pattern = Regex::new(&format!(r"^\s*{}\s*=", regex::escape(key))).ok()?;
+    let pattern = js_regex(&format!(r"^\s*{}\s*=", regex::escape(key))).ok()?;
     for (index, line) in lines.iter().enumerate() {
         if let Some(captures) = HEADER.captures(line) {
             let header = captures.get(1).map(|m| m.as_str()).unwrap_or("");
@@ -390,13 +388,20 @@ fn collect_runtime_txt(pins: &mut Vec<RuntimePin>, path: &str, lines: &[&str]) {
     }
 }
 
-fn collect_pipfile(pins: &mut Vec<RuntimePin>, path: &str, contents: &str, lines: &[&str]) {
-    let Some(document) = crate::port::detectors::python::shared::parse_toml_document(contents)
-    else {
-        return;
-    };
+fn parse_toml_required(contents: &str) -> CoreResult<Value> {
+    crate::port::detectors::python::shared::parse_toml_document(contents)
+        .ok_or_else(|| JsError::error("Invalid TOML document"))
+}
+
+fn collect_pipfile(
+    pins: &mut Vec<RuntimePin>,
+    path: &str,
+    contents: &str,
+    lines: &[&str],
+) -> CoreResult<()> {
+    let document = parse_toml_required(contents)?;
     let Some(requires) = document.get("requires").and_then(Value::as_object) else {
-        return;
+        return Ok(());
     };
     for key in ["python_version", "python_full_version"] {
         let Some(value) = requires.get(key).and_then(Value::as_str) else {
@@ -415,13 +420,16 @@ fn collect_pipfile(pins: &mut Vec<RuntimePin>, path: &str, contents: &str, lines
             );
         }
     }
+    Ok(())
 }
 
-fn collect_pyproject_toml(pins: &mut Vec<RuntimePin>, path: &str, contents: &str, lines: &[&str]) {
-    let Some(document) = crate::port::detectors::python::shared::parse_toml_document(contents)
-    else {
-        return;
-    };
+fn collect_pyproject_toml(
+    pins: &mut Vec<RuntimePin>,
+    path: &str,
+    contents: &str,
+    lines: &[&str],
+) -> CoreResult<()> {
+    let document = parse_toml_required(contents)?;
     let requires = document
         .get("project")
         .and_then(Value::as_object)
@@ -464,6 +472,7 @@ fn collect_pyproject_toml(pins: &mut Vec<RuntimePin>, path: &str, contents: &str
             None,
         );
     }
+    Ok(())
 }
 
 fn collect_setup_cfg(pins: &mut Vec<RuntimePin>, path: &str, lines: &[&str]) {
@@ -504,18 +513,23 @@ fn collect_setup_py(pins: &mut Vec<RuntimePin>, path: &str, lines: &[&str]) {
 }
 
 /// Read root-level Python version sources from one file's contents.
-pub fn collect_root_files(pins: &mut Vec<RuntimePin>, path: &str, contents: &str) {
+pub fn collect_root_files(
+    pins: &mut Vec<RuntimePin>,
+    path: &str,
+    contents: &str,
+) -> CoreResult<()> {
     let lines = split_crlf_lines(contents);
     match path_basename(path).as_str() {
         ".python-version" => collect_python_version_file(pins, path, &lines),
         ".tool-versions" => collect_tool_versions_entries(pins, path, &lines),
         "runtime.txt" => collect_runtime_txt(pins, path, &lines),
-        "Pipfile" => collect_pipfile(pins, path, contents, &lines),
-        "pyproject.toml" => collect_pyproject_toml(pins, path, contents, &lines),
+        "Pipfile" => collect_pipfile(pins, path, contents, &lines)?,
+        "pyproject.toml" => collect_pyproject_toml(pins, path, contents, &lines)?,
         "setup.cfg" => collect_setup_cfg(pins, path, &lines),
         "setup.py" => collect_setup_py(pins, path, &lines),
         _ => {}
     }
+    Ok(())
 }
 
 fn collect_dockerfile(pins: &mut Vec<RuntimePin>, path: &str, contents: &str) {
@@ -1002,7 +1016,7 @@ fn align_dockerfile_from_line(_pin: &RuntimePin, line_text: &str, release: &str)
         return None;
     }
     let tag = image.tag.as_deref()?;
-    let replaced = Regex::new(r"^\d+(?:\.\d+){0,2}")
+    let replaced = js_regex(r"^\d+(?:\.\d+){0,2}")
         .ok()?
         .replace(tag, release)
         .into_owned();
@@ -1054,7 +1068,7 @@ pub fn collect(root: &str) -> CoreResult<Vec<RuntimePin>> {
             continue;
         };
         match kind {
-            "root" => collect_root_files(&mut pins, &path, &contents),
+            "root" => collect_root_files(&mut pins, &path, &contents)?,
             "dockerfile" => collect_dockerfile(&mut pins, &path, &contents),
             "gitlab" => collect_gitlab(&mut pins, &path, &contents),
             "circleci" => collect_circleci(&mut pins, &path, &contents),
