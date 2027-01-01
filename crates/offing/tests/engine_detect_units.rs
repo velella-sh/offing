@@ -592,6 +592,19 @@ fn only_changed_files_are_reparsed_then_all_changed_files_when_cache_is_stale() 
 }
 
 #[test]
+fn cross_file_detectors_name_the_ecosystem_detectors() {
+    let ids: std::collections::BTreeSet<&str> = CROSS_FILE_DETECTORS.into_iter().collect();
+    assert!(
+        ids.len() >= 15,
+        "expected at least 15 distinct cross-file detectors, got {}",
+        ids.len()
+    );
+    for id in ["npm", "python", "go", "rust", "java"] {
+        assert!(ids.contains(id), "missing cross-file detector: {id}");
+    }
+}
+
+#[test]
 fn cross_file_detector_reruns_against_repository_root_when_one_input_changes() {
     for detector_id in CROSS_FILE_DETECTORS {
         let root = Scratch::new(
