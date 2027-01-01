@@ -497,6 +497,35 @@ fn set_tag_source(scalar: &mut Scalar, tag: &str) {
     scalar.source = Some(format!("{TAG_SENTINEL}{tag}"));
 }
 
+fn parse_yaml_int(raw: &str) -> Option<i64> {
+    let text = raw.trim();
+    if let Ok(value) = text.parse::<i64>() {
+        return Some(value);
+    }
+    let (negative, unsigned) = match text.strip_prefix('-') {
+        Some(rest) => (true, rest),
+        None => (false, text.strip_prefix('+').unwrap_or(text)),
+    };
+    let (digits, radix) = unsigned
+        .strip_prefix("0x")
+        .or_else(|| unsigned.strip_prefix("0X"))
+        .map(|rest| (rest, 16))
+        .or_else(|| {
+            unsigned
+                .strip_prefix("0o")
+                .or_else(|| unsigned.strip_prefix("0O"))
+                .map(|rest| (rest, 8))
+        })
+        .or_else(|| {
+            unsigned
+                .strip_prefix("0b")
+                .or_else(|| unsigned.strip_prefix("0B"))
+                .map(|rest| (rest, 2))
+        })?;
+    let value = i64::from_str_radix(digits, radix).ok()?;
+    Some(if negative { -value } else { value })
+}
+
 fn apply_scalar_tag(scalar: &mut Scalar, offset: usize, tag: &str, rewritten: &str) {
     if tag == "tag:yaml.org,2002:str" || !tag.starts_with("tag:yaml.org,2002:") {
         let raw = scalar_raw(scalar, rewritten, offset);
@@ -525,7 +554,7 @@ fn apply_scalar_tag(scalar: &mut Scalar, offset: usize, tag: &str, rewritten: &s
         }
         "tag:yaml.org,2002:int" => {
             let raw = scalar_raw(scalar, rewritten, offset);
-            if let Ok(number) = raw.trim().parse::<i64>() {
+            if let Some(number) = parse_yaml_int(&raw) {
                 scalar.value = ScalarValue::Number(serde_json::Number::from(number));
                 scalar.source = Some(raw);
             } else {

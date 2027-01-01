@@ -1,587 +1,791 @@
-//! Scaffold for `src/drift/terraform.ts`.
+//! Port of `src/drift/terraform.ts`.
 
-const SOURCE: &str = "src/drift/terraform.ts";
+use std::sync::LazyLock;
 
-/// ```typescript
-/// matches(name)
-/// ```
-pub fn matches(_name_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "matches")
+use regex::Regex;
+
+use crate::port::detectors::ci_images::parse_circleci::parse_circleci;
+use crate::port::detectors::ci_images::parse_gitlab_ci::gitlab_references;
+use crate::port::detectors::container::parse_dockerfile::DockerfileDeclaration;
+use crate::port::detectors::github_actions_matrix::{Node, ScalarValue};
+use crate::port::detectors::terraform::parse_terraform::parse_terraform_file;
+use crate::port::detectors::terraform::parse_version_files::{
+    parse_terraform_version_file, parse_tool_versions_terraform,
+};
+use crate::port::drift::types::{
+    DriftCollector, PinKind, RuntimePin, dockerfile_declarations, js_is_whitespace, js_regex,
+    js_trim, json_line, json_str, map_node, native_dirname, native_parent_basename, node_text,
+    parse_image_ref, path_basename, read_text_optional, split_crlf_lines, walk_files,
+    yaml_document,
+};
+use crate::port::paths::relative_posix;
+use crate::port::required::CoreResult;
+
+const SKIPPED_DIRECTORIES: &[&str] = &[
+    ".git",
+    "node_modules",
+    "vendor",
+    "dist",
+    "build",
+    "target",
+    ".venv",
+    "venv",
+    "fixtures",
+    "__fixtures__",
+    "testdata",
+    ".terraform",
+];
+const TERRAFORM_IMAGE: &str = "hashicorp/terraform";
+const REQUIRED_SOURCE: &str = "terraform required_version";
+const SETUP_TERRAFORM_SOURCE: &str = "hashicorp/setup-terraform terraform_version";
+
+static DOCKERFILE_NAME: LazyLock<Regex> = LazyLock::new(|| {
+    js_regex(
+        r"^(?:Dockerfile|Containerfile)(?:\.[A-Za-z0-9_.-]+)?$|\.(?:Dockerfile|Containerfile)$",
+    )
+    .expect("dockerfile")
+});
+static WORKFLOW_NAME: LazyLock<Regex> =
+    LazyLock::new(|| js_regex(r"(?i)\.ya?ml$").expect("workflow"));
+static SETUP_TERRAFORM: LazyLock<Regex> =
+    LazyLock::new(|| js_regex(r"(?i)^hashicorp/setup-terraform@").expect("setup terraform"));
+static RELEASE: LazyLock<Regex> =
+    LazyLock::new(|| js_regex(r"^(\d+)\.(\d+)(?:\.\d+)?$").expect("release"));
+static DOCKER_TAG: LazyLock<Regex> =
+    LazyLock::new(|| js_regex(r"^(\d+)\.(\d+)(?:\.\d+)?([-+].*)?$").expect("docker tag"));
+static CONSTRAINT_PART: LazyLock<Regex> = LazyLock::new(|| {
+    js_regex(r"^(>=|>|<=|<|!=|=|~>)?\s*(\d+\.\d+(?:\.\d+)?(?:-[0-9A-Za-z.-]+)?)$")
+        .expect("constraint part")
+});
+static ALIGN_RELEASE: LazyLock<Regex> =
+    LazyLock::new(|| js_regex(r"^(\d+)\.(\d+)(?:\.(\d+))?$").expect("align release"));
+static ALIGN_VERSION_FILE: LazyLock<Regex> =
+    LazyLock::new(|| js_regex(r"^(\s*)(\S+)(\s*(?:#.*)?)$").expect("align version file"));
+static ALIGN_TOOL_VERSIONS: LazyLock<Regex> = LazyLock::new(|| {
+    js_regex(r"^(\s*terraform\s+)(\S+)(\s*(?:#.*)?)$").expect("align tool versions")
+});
+static ALIGN_SETUP_TERRAFORM: LazyLock<Regex> = LazyLock::new(|| {
+    js_regex(r#"^(\s*(?:-\s+)?terraform_version:\s*)(["']?)([^"'\s#]+)(["']?)(.*)$"#)
+        .expect("align setup terraform")
+});
+static ALIGN_FROM: LazyLock<Regex> =
+    LazyLock::new(|| js_regex(r"(?i)^(\s*FROM\s+(?:--\S+\s+)*)(\S+)(.*)$").expect("align from"));
+static EXACT_REQUIRED: LazyLock<Regex> =
+    LazyLock::new(|| js_regex(r"^(=\s*)?(\d+\.\d+(?:\.\d+)?)$").expect("exact required"));
+
+fn file_kind(name: &str, directory: &str) -> Option<&'static str> {
+    if name == ".terraform-version" {
+        Some("terraform-version")
+    } else if name == ".tool-versions" {
+        Some("tool-versions")
+    } else if name.ends_with(".tf") {
+        Some("tf")
+    } else if DOCKERFILE_NAME.is_match(name) {
+        Some("dockerfile")
+    } else if name == ".gitlab-ci.yml" {
+        Some("gitlab")
+    } else if name == "azure-pipelines.yml" {
+        Some("azure")
+    } else if name == "config.yml" && path_basename(directory) == ".circleci" {
+        Some("circleci")
+    } else if WORKFLOW_NAME.is_match(name)
+        && path_basename(directory) == "workflows"
+        && native_parent_basename(directory) == ".github"
+    {
+        Some("workflow")
+    } else {
+        None
+    }
 }
 
-/// ```typescript
-/// matches(name)
-/// ```
-pub fn matches_2(_name_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "matches")
+fn release_from_version(value: &str) -> Option<String> {
+    let captures = RELEASE.captures(js_trim(value))?;
+    Some(format!(
+        "{}.{}",
+        captures.get(1)?.as_str(),
+        captures.get(2)?.as_str()
+    ))
 }
 
-/// ```typescript
-/// matches(name)
-/// ```
-pub fn matches_3(_name_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "matches")
+struct DockerRelease {
+    release: Option<String>,
+    variant: String,
 }
 
-/// ```typescript
-/// matches(name)
-/// ```
-pub fn matches_4(_name_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "matches")
+fn release_from_docker_tag(tag: &str) -> DockerRelease {
+    match DOCKER_TAG.captures(tag) {
+        Some(captures) => DockerRelease {
+            release: Some(format!(
+                "{}.{}",
+                captures.get(1).map(|m| m.as_str()).unwrap_or("0"),
+                captures.get(2).map(|m| m.as_str()).unwrap_or("0")
+            )),
+            variant: captures.get(3).map(|m| m.as_str()).unwrap_or("").to_owned(),
+        },
+        None => DockerRelease {
+            release: None,
+            variant: String::new(),
+        },
+    }
 }
 
-/// ```typescript
-/// matches(name)
-/// ```
-pub fn matches_5(_name_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "matches")
+fn newer_release<'a>(a: &'a str, b: &'a str) -> &'a str {
+    let mut a_parts = a.split('.');
+    let a_major = a_parts.next().unwrap_or("0");
+    let a_minor = a_parts.next().unwrap_or("0");
+    let mut b_parts = b.split('.');
+    let b_major = b_parts.next().unwrap_or("0");
+    let b_minor = b_parts.next().unwrap_or("0");
+    if a_major != b_major {
+        let left = a_major.parse::<f64>().unwrap_or(f64::NAN);
+        let right = b_major.parse::<f64>().unwrap_or(f64::NAN);
+        return if left > right { a } else { b };
+    }
+    let left = a_minor.parse::<f64>().unwrap_or(f64::NAN);
+    let right = b_minor.parse::<f64>().unwrap_or(f64::NAN);
+    if left >= right { a } else { b }
 }
 
-/// ```typescript
-/// matches(name)
-/// ```
-pub fn matches_6(_name_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "matches")
+fn version_pin(
+    path: &str,
+    scope: &str,
+    line: usize,
+    source: &str,
+    raw: &str,
+    kind: PinKind,
+) -> RuntimePin {
+    let mut pin = RuntimePin::new(path, line, source, raw, kind);
+    pin.scope = Some(scope.to_owned());
+    if let Some(release) = release_from_version(raw) {
+        pin.release = Some(release);
+    } else {
+        pin.unresolved = Some(format!("\"{raw}\" is not a Terraform release line"));
+    }
+    pin
 }
 
-/// ```typescript
-/// matches(name, directory)
-/// ```
-pub fn matches_7(
-    _name_1: &serde_json::Value,
-    _directory_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "matches")
+fn terraform_image_tag(value: &str) -> Option<Option<String>> {
+    if let Some(reference) = parse_image_ref(value) {
+        if reference.registry != "docker.io" || reference.repository != TERRAFORM_IMAGE {
+            return None;
+        }
+        return Some(reference.tag);
+    }
+    let without_digest = value.split('@').next().unwrap_or("");
+    let slash = without_digest.rfind('/').map(|i| i as isize).unwrap_or(-1);
+    let colon = without_digest.rfind(':').map(|i| i as isize).unwrap_or(-1);
+    let repository = if colon > slash {
+        &without_digest[..colon as usize]
+    } else {
+        without_digest
+    }
+    .to_lowercase();
+    if repository != TERRAFORM_IMAGE {
+        return None;
+    }
+    Some(if colon > slash {
+        Some(without_digest[colon as usize + 1..].to_owned())
+    } else {
+        None
+    })
 }
 
-/// ```typescript
-/// matches(name, directory)
-/// ```
-pub fn matches_8(
-    _name_1: &serde_json::Value,
-    _directory_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "matches")
+fn image_pin(path: &str, line: usize, source: &str, value: &str) -> Option<RuntimePin> {
+    let tag = terraform_image_tag(value)?;
+    match tag {
+        None => Some({
+            let mut pin = RuntimePin::new(path, line, source, value, PinKind::Pin);
+            pin.unresolved =
+                Some("the image has no tag, so it follows the latest release".to_owned());
+            pin
+        }),
+        Some(tag) => {
+            let parts = release_from_docker_tag(&tag);
+            let mut pin = RuntimePin::new(path, line, source, &tag, PinKind::Pin);
+            if let Some(release) = parts.release {
+                pin.release = Some(release);
+            } else {
+                pin.unresolved = Some(format!("\"{tag}\" does not name a Terraform release line"));
+            }
+            Some(pin)
+        }
+    }
 }
 
-/// ```typescript
-/// fileKind(name: string, directory: string): RepositoryFileKind | undefined
-/// ```
-pub fn file_kind(
-    _name_1: &str,
-    _directory_2: &str,
-) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "fileKind")
+struct ConstraintPart {
+    operator: String,
+    version: String,
 }
 
-/// ```typescript
-/// repositoryFiles(root: string): Promise<RepositoryFile[]>
-/// ```
-pub fn repository_files(_root_1: &str) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "repositoryFiles")
+fn constraint_parts(value: &str) -> Option<Vec<ConstraintPart>> {
+    let mut parts = Vec::new();
+    for part in value.split(',') {
+        let captures = CONSTRAINT_PART.captures(js_trim(part))?;
+        parts.push(ConstraintPart {
+            operator: captures.get(1).map(|m| m.as_str()).unwrap_or("").to_owned(),
+            version: captures.get(2)?.as_str().to_owned(),
+        });
+    }
+    if parts.is_empty() { None } else { Some(parts) }
 }
 
-/// ```typescript
-/// walk(directory: string, depth: number): Promise<void>
-/// ```
-pub fn repository_files_walk(_directory_1: &str, _depth_2: f64) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "walk")
+#[allow(clippy::too_many_arguments)]
+fn constraint_pin(
+    path: &str,
+    scope: &str,
+    line: usize,
+    raw: &str,
+    kind: PinKind,
+    release: Option<String>,
+    unresolved: Option<String>,
+) -> RuntimePin {
+    let mut pin = RuntimePin::new(path, line, REQUIRED_SOURCE, raw, kind);
+    pin.scope = Some(scope.to_owned());
+    pin.release = release;
+    pin.unresolved = unresolved;
+    pin
 }
 
-/// ```typescript
-/// callback_98_38(left, right)
-/// ```
-pub fn repository_files_walk_callback_98_38(
-    _left_1: &serde_json::Value,
-    _right_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_98_38")
+fn selects_one_line(part: &ConstraintPart) -> bool {
+    if part.operator == "~>" {
+        return js_regex(r"^\d+\.\d+\.\d+$")
+            .map(|regex| regex.is_match(&part.version))
+            .unwrap_or(false);
+    }
+    (part.operator.is_empty() || part.operator == "=") && RELEASE.is_match(&part.version)
 }
 
-/// ```typescript
-/// releaseFromVersion(value: string): string | undefined
-/// ```
-pub fn release_from_version(_value_1: &str) -> crate::StubResult<Option<String>> {
-    crate::stub(SOURCE, "releaseFromVersion")
+fn single_constraint_pin(
+    path: &str,
+    scope: &str,
+    line: usize,
+    value: &str,
+    parts: &[ConstraintPart],
+) -> Option<RuntimePin> {
+    if parts.len() != 1 {
+        return None;
+    }
+    let part = parts.first()?;
+    if !selects_one_line(part) {
+        return None;
+    }
+    Some(match release_from_version(&part.version) {
+        Some(release) => {
+            constraint_pin(path, scope, line, value, PinKind::Pin, Some(release), None)
+        }
+        None => constraint_pin(
+            path,
+            scope,
+            line,
+            value,
+            PinKind::Pin,
+            None,
+            Some(format!(
+                "\"{}\" is not a Terraform release line",
+                part.version
+            )),
+        ),
+    })
 }
 
-/// ```typescript
-/// releaseFromDockerTag(tag: string): { release?: string; variant: string }
-/// ```
-pub fn release_from_docker_tag(_tag_1: &str) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "releaseFromDockerTag")
+fn greatest_lower_bound(parts: &[ConstraintPart]) -> Option<String> {
+    let mut floor: Option<String> = None;
+    for part in parts {
+        if part.operator != ">=" && part.operator != ">" && part.operator != "~>" {
+            continue;
+        }
+        if let Some(release) = release_from_version(&part.version)
+            && (floor.is_none()
+                || newer_release(&release, floor.as_deref().unwrap_or("")) == release.as_str())
+        {
+            floor = Some(release);
+        }
+    }
+    floor
 }
 
-/// ```typescript
-/// newerRelease(a: string, b: string): string
-/// ```
-pub fn newer_release(_a_1: &str, _b_2: &str) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "newerRelease")
+fn required_version_pin(path: &str, scope: &str, line: usize, value: &str) -> RuntimePin {
+    let Some(parts) = constraint_parts(value) else {
+        return constraint_pin(
+            path,
+            scope,
+            line,
+            value,
+            PinKind::Floor,
+            None,
+            Some(format!("\"{value}\" is not a Terraform version constraint")),
+        );
+    };
+    if let Some(single) = single_constraint_pin(path, scope, line, value, &parts) {
+        return single;
+    }
+    match greatest_lower_bound(&parts) {
+        Some(floor) => constraint_pin(path, scope, line, value, PinKind::Floor, Some(floor), None),
+        None => constraint_pin(
+            path,
+            scope,
+            line,
+            value,
+            PinKind::Floor,
+            None,
+            Some(format!("\"{value}\" states no minimum version")),
+        ),
+    }
 }
 
-/// ```typescript
-/// versionPin(path: string, scope: string, line: number, source: string, raw: string, kind: "pin" | "floor"): RuntimePin
-/// ```
-pub fn version_pin(
-    _path_1: &str,
-    _scope_2: &str,
-    _line_3: f64,
-    _source_4: &str,
-    _raw_5: &str,
-    _kind_6: &str,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "versionPin")
+fn container_image_pin(path: &str, node: Option<&Node>) -> Vec<RuntimePin> {
+    let Some(node) = node else {
+        return Vec::new();
+    };
+    let entry = if node.is_map() {
+        map_node(node, "image")
+    } else {
+        Some(node)
+    };
+    let Some(entry) = entry else {
+        return Vec::new();
+    };
+    let Some(value) = node_text(entry) else {
+        return Vec::new();
+    };
+    image_pin(path, entry.line, "GitHub Actions container", &value)
+        .into_iter()
+        .collect()
 }
 
-/// ```typescript
-/// terraformImageTag(value: string): { tag?: string } | undefined
-/// ```
-pub fn terraform_image_tag(_value_1: &str) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "terraformImageTag")
+fn job_pins(path: &str, jobs: &Node) -> Vec<RuntimePin> {
+    let mut pins = Vec::new();
+    for job in jobs.map_entries().unwrap_or(&[]) {
+        if !job.value.is_map() {
+            continue;
+        }
+        pins.extend(container_image_pin(path, map_node(&job.value, "container")));
+        if let Some(services) = map_node(&job.value, "services").filter(|node| node.is_map()) {
+            for service in services.map_entries().unwrap_or(&[]) {
+                pins.extend(container_image_pin(path, Some(&service.value)));
+            }
+        }
+        if let Some(steps) = map_node(&job.value, "steps").filter(|node| node.is_seq()) {
+            for step in steps.seq_items().unwrap_or(&[]) {
+                pins.extend(setup_terraform_pins(path, step));
+            }
+        }
+    }
+    pins
 }
 
-/// ```typescript
-/// imagePin(path: string, line: number, source: string, value: string): RuntimePin | undefined
-/// ```
-pub fn image_pin(
-    _path_1: &str,
-    _line_2: f64,
-    _source_3: &str,
-    _value_4: &str,
-) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "imagePin")
+fn setup_terraform_pins(path: &str, step: &Node) -> Vec<RuntimePin> {
+    if !step.is_map() {
+        return Vec::new();
+    }
+    let Some(uses) = map_node(step, "uses").and_then(|node| match node.scalar()? {
+        crate::port::detectors::github_actions_matrix::Scalar {
+            value: ScalarValue::String(text),
+            ..
+        } => Some(text.as_str()),
+        _ => None,
+    }) else {
+        return Vec::new();
+    };
+    if !SETUP_TERRAFORM.is_match(uses) {
+        return Vec::new();
+    }
+    let Some(inputs) = map_node(step, "with").filter(|node| node.is_map()) else {
+        return Vec::new();
+    };
+    let Some(version) = map_node(inputs, "terraform_version") else {
+        return Vec::new();
+    };
+    let Some(value) = node_text(version) else {
+        return Vec::new();
+    };
+    if value.is_empty() {
+        return Vec::new();
+    }
+    let mut pin = RuntimePin::new(
+        path,
+        version.line,
+        SETUP_TERRAFORM_SOURCE,
+        &value,
+        PinKind::Pin,
+    );
+    if let Some(release) = release_from_version(&value) {
+        pin.release = Some(release);
+    } else {
+        pin.unresolved = Some(format!("\"{value}\" is not a Terraform release line"));
+    }
+    vec![pin]
 }
 
-/// ```typescript
-/// constraintParts(value: string): ConstraintPart[] | undefined
-/// ```
-pub fn constraint_parts(_value_1: &str) -> crate::StubResult<Option<Vec<serde_json::Value>>> {
-    crate::stub(SOURCE, "constraintParts")
+fn workflow_pins(path: &str, contents: &str) -> Vec<RuntimePin> {
+    let Some(document) = yaml_document(contents) else {
+        return Vec::new();
+    };
+    if !document.contents.is_map() {
+        return Vec::new();
+    }
+    let Some(jobs) = map_node(&document.contents, "jobs").filter(|node| node.is_map()) else {
+        return Vec::new();
+    };
+    job_pins(path, jobs)
 }
 
-/// ```typescript
-/// constraintPin(path: string, scope: string, line: number, raw: string, kind: "pin" | "floor", release: string | undefined, unresolved: string | undefined): RuntimePin
-/// ```
-pub fn constraint_pin(
-    _path_1: &str,
-    _scope_2: &str,
-    _line_3: f64,
-    _raw_4: &str,
-    _kind_5: &str,
-    _release_6: Option<&str>,
-    _unresolved_7: Option<&str>,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "constraintPin")
+fn azure_container_images(contents: &str) -> Vec<(String, usize)> {
+    let Some(document) = yaml_document(contents) else {
+        return Vec::new();
+    };
+    if !document.contents.is_map() {
+        return Vec::new();
+    }
+    let mut images = Vec::new();
+    fn add(node: Option<&Node>, images: &mut Vec<(String, usize)>) {
+        let Some(node) = node else { return };
+        if let Some(scalar) = node.scalar() {
+            if let ScalarValue::String(value) = &scalar.value {
+                images.push((value.clone(), node.line));
+            }
+        } else if node.is_map() {
+            add(map_node(node, "image"), images);
+        }
+    }
+    fn jobs(node: Option<&Node>, images: &mut Vec<(String, usize)>) {
+        let Some(node) = node else { return };
+        let Some(items) = node.seq_items() else {
+            return;
+        };
+        for job in items {
+            if job.is_map() {
+                add(map_node(job, "container"), images);
+            }
+        }
+    }
+    let root = &document.contents;
+    add(map_node(root, "container"), &mut images);
+    jobs(map_node(root, "jobs"), &mut images);
+    if let Some(stages) = map_node(root, "stages")
+        && let Some(items) = stages.seq_items()
+    {
+        for stage in items {
+            if stage.is_map() {
+                jobs(map_node(stage, "jobs"), &mut images);
+            }
+        }
+    }
+    images
 }
 
-/// ```typescript
-/// selectsOneLine(part: ConstraintPart): boolean
-/// ```
-pub fn selects_one_line(_part_1: &serde_json::Value) -> crate::StubResult<bool> {
-    crate::stub(SOURCE, "selectsOneLine")
+fn first_entry(contents: &str) -> Option<(String, usize)> {
+    let stripped = contents.strip_prefix('\u{feff}').unwrap_or(contents);
+    for (index, raw) in split_crlf_lines(stripped).into_iter().enumerate() {
+        let text = js_trim(match raw.find('#') {
+            Some(hash) => &raw[..hash],
+            None => raw,
+        });
+        if !text.is_empty() {
+            return Some((text.to_owned(), index + 1));
+        }
+    }
+    None
 }
 
-/// ```typescript
-/// singleConstraintPin(path: string, scope: string, line: number, value: string, parts: readonly ConstraintPart[]): RuntimePin | undefined
-/// ```
-pub fn single_constraint_pin(
-    _path_1: &str,
-    _scope_2: &str,
-    _line_3: f64,
-    _value_4: &str,
-    _parts_5: &[serde_json::Value],
-) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "singleConstraintPin")
+fn terraform_version_file_pins(
+    path: &str,
+    scope: &str,
+    contents: &str,
+) -> CoreResult<Vec<RuntimePin>> {
+    let declarations = parse_terraform_version_file(contents)?;
+    if !declarations.is_empty() {
+        return Ok(declarations
+            .iter()
+            .map(|declaration| {
+                version_pin(
+                    path,
+                    scope,
+                    json_line(declaration),
+                    ".terraform-version",
+                    json_str(declaration, "value"),
+                    PinKind::Pin,
+                )
+            })
+            .collect());
+    }
+    let Some((text, line)) = first_entry(contents) else {
+        return Ok(Vec::new());
+    };
+    let stripped = contents.strip_prefix('\u{feff}').unwrap_or(contents);
+    let entries = split_crlf_lines(stripped)
+        .into_iter()
+        .filter(|raw| {
+            let value = match raw.find('#') {
+                Some(hash) => &raw[..hash],
+                None => raw,
+            };
+            !js_trim(value).is_empty()
+        })
+        .count();
+    let mut pin = RuntimePin::new(path, line, ".terraform-version", &text, PinKind::Pin);
+    pin.scope = Some(scope.to_owned());
+    pin.unresolved = Some(if entries > 1 {
+        "the file states more than one version".to_owned()
+    } else {
+        format!("\"{text}\" is not a concrete Terraform version")
+    });
+    Ok(vec![pin])
 }
 
-/// ```typescript
-/// greatestLowerBound(parts: readonly ConstraintPart[]): string | undefined
-/// ```
-pub fn greatest_lower_bound(_parts_1: &[serde_json::Value]) -> crate::StubResult<Option<String>> {
-    crate::stub(SOURCE, "greatestLowerBound")
+fn tool_versions_pins(path: &str, scope: &str, contents: &str) -> CoreResult<Vec<RuntimePin>> {
+    let declarations = parse_tool_versions_terraform(contents)?;
+    if !declarations.is_empty() {
+        return Ok(declarations
+            .iter()
+            .map(|declaration| {
+                version_pin(
+                    path,
+                    scope,
+                    json_line(declaration),
+                    ".tool-versions",
+                    json_str(declaration, "value"),
+                    PinKind::Pin,
+                )
+            })
+            .collect());
+    }
+    for (index, raw) in split_crlf_lines(contents).into_iter().enumerate() {
+        let stripped = match raw.find('#') {
+            Some(hash) => &raw[..hash],
+            None => raw,
+        };
+        let text = js_trim(stripped);
+        let fields: Vec<&str> = if text.is_empty() {
+            vec![""]
+        } else {
+            text.split(js_is_whitespace)
+                .filter(|f| !f.is_empty())
+                .collect()
+        };
+        if fields.first().copied() != Some("terraform") {
+            continue;
+        }
+        let value = fields.get(1).copied();
+        let mut pin = RuntimePin::new(
+            path,
+            index + 1,
+            ".tool-versions",
+            value.unwrap_or("terraform"),
+            PinKind::Pin,
+        );
+        pin.scope = Some(scope.to_owned());
+        pin.unresolved = Some(match value {
+            None => "the terraform entry has no version".to_owned(),
+            Some(value) => format!("\"{value}\" is not a concrete Terraform version"),
+        });
+        return Ok(vec![pin]);
+    }
+    Ok(Vec::new())
 }
 
-/// ```typescript
-/// requiredVersionPin(path: string, scope: string, line: number, value: string): RuntimePin
-/// ```
-pub fn required_version_pin(
-    _path_1: &str,
-    _scope_2: &str,
-    _line_3: f64,
-    _value_4: &str,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "requiredVersionPin")
+fn tf_pins(path: &str, scope: &str, contents: &str) -> Vec<RuntimePin> {
+    let mut pins = Vec::new();
+    for declaration in parse_terraform_file(contents) {
+        if declaration.kind != "required_version" {
+            continue;
+        }
+        pins.push(required_version_pin(
+            path,
+            scope,
+            declaration.line,
+            &declaration.value,
+        ));
+    }
+    pins
 }
 
-/// ```typescript
-/// textOf(node: unknown): string | undefined
-/// ```
-pub fn text_of(_node_1: &serde_json::Value) -> crate::StubResult<Option<String>> {
-    crate::stub(SOURCE, "textOf")
+fn dockerfile_pins(path: &str, contents: &str, absolute: &str) -> Vec<RuntimePin> {
+    let mut pins = Vec::new();
+    for declaration in dockerfile_declarations(contents) {
+        if let DockerfileDeclaration::Image { value, line } = declaration
+            && let Some(pin) = image_pin(
+                path,
+                line,
+                &format!("{} FROM", path_basename(absolute)),
+                &value,
+            )
+        {
+            pins.push(pin);
+        }
+    }
+    pins
 }
 
-/// ```typescript
-/// containerImagePin(path: string, node: unknown, lineOf: LineOf): RuntimePin[]
-/// ```
-pub fn container_image_pin(
-    _path_1: &str,
-    _node_2: &serde_json::Value,
-    _line_of_3: &serde_json::Value,
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "containerImagePin")
+fn image_pins(path: &str, source: &str, items: &[(String, usize)]) -> Vec<RuntimePin> {
+    let mut pins = Vec::new();
+    for (value, line) in items {
+        if let Some(pin) = image_pin(path, *line, source, value) {
+            pins.push(pin);
+        }
+    }
+    pins
 }
 
-/// ```typescript
-/// jobContainerPins(path: string, job: YAMLMap, lineOf: LineOf): RuntimePin[]
-/// ```
-pub fn job_container_pins(
-    _path_1: &str,
-    _job_2: &serde_json::Value,
-    _line_of_3: &serde_json::Value,
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "jobContainerPins")
+fn align_version_file(_pin: &RuntimePin, line_text: &str, full: &str) -> Option<String> {
+    let found = ALIGN_VERSION_FILE.captures(line_text)?;
+    Some(format!(
+        "{}{full}{}",
+        found.get(1)?.as_str(),
+        found.get(3).map(|m| m.as_str()).unwrap_or("")
+    ))
 }
 
-/// ```typescript
-/// setupTerraformPins(path: string, step: unknown, lineOf: LineOf): RuntimePin[]
-/// ```
-pub fn setup_terraform_pins(
-    _path_1: &str,
-    _step_2: &serde_json::Value,
-    _line_of_3: &serde_json::Value,
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "setupTerraformPins")
+fn align_tool_versions(line_text: &str, full: &str) -> Option<String> {
+    let found = ALIGN_TOOL_VERSIONS.captures(line_text)?;
+    Some(format!(
+        "{}{full}{}",
+        found.get(1)?.as_str(),
+        found.get(3).map(|m| m.as_str()).unwrap_or("")
+    ))
 }
 
-/// ```typescript
-/// jobPins(path: string, jobs: YAMLMap, lineOf: LineOf): RuntimePin[]
-/// ```
-pub fn job_pins(
-    _path_1: &str,
-    _jobs_2: &serde_json::Value,
-    _line_of_3: &serde_json::Value,
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "jobPins")
+fn align_setup_terraform(line_text: &str, full: &str) -> Option<String> {
+    let found = ALIGN_SETUP_TERRAFORM.captures(line_text)?;
+    Some(format!(
+        "{}{}{}{}{}",
+        found.get(1)?.as_str(),
+        found.get(2)?.as_str(),
+        full,
+        found.get(4)?.as_str(),
+        found.get(5).map(|m| m.as_str()).unwrap_or("")
+    ))
 }
 
-/// ```typescript
-/// workflowPins(path: string, contents: string): RuntimePin[]
-/// ```
-pub fn workflow_pins(
-    _path_1: &str,
-    _contents_2: &str,
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "workflowPins")
+fn align_from_line(line_text: &str, full: &str) -> Option<String> {
+    let found = ALIGN_FROM.captures(line_text)?;
+    let prefix = found.get(1)?.as_str();
+    let image_text = found.get(2)?.as_str();
+    let rest = found.get(3).map(|m| m.as_str()).unwrap_or("");
+    let reference = parse_image_ref(image_text)?;
+    if reference.digest.is_some()
+        || reference.registry != "docker.io"
+        || reference.repository != TERRAFORM_IMAGE
+        || reference.tag.is_none()
+    {
+        return None;
+    }
+    let parts = release_from_docker_tag(reference.tag.as_deref().unwrap_or(""));
+    parts.release?;
+    Some(format!(
+        "{prefix}{TERRAFORM_IMAGE}:{full}{}{rest}",
+        parts.variant
+    ))
 }
 
-/// ```typescript
-/// lineOf(node)
-/// ```
-pub fn workflow_pins_line_of(_node_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "lineOf")
+fn align_required_version(pin: &RuntimePin, line_text: &str, full: &str) -> Option<String> {
+    let exact = EXACT_REQUIRED.captures(js_trim(&pin.raw))?;
+    if !line_text.contains(&pin.raw) {
+        return None;
+    }
+    let replacement = if exact.get(1).is_some() {
+        format!("= {full}")
+    } else {
+        full.to_owned()
+    };
+    Some(line_text.replacen(&pin.raw, &replacement, 1))
 }
 
-/// ```typescript
-/// azureContainerImages(contents: string): Array<{ value: string; line: number }>
-/// ```
-pub fn azure_container_images(_contents_1: &str) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "azureContainerImages")
+pub fn align(pin: &RuntimePin, line_text: &str, release: &str) -> Option<String> {
+    if pin.kind != PinKind::Pin {
+        return None;
+    }
+    let trimmed_release = js_trim(release);
+    let target = ALIGN_RELEASE.captures(trimmed_release)?;
+    let full = if target.get(3).is_none() {
+        format!("{}.{}.0", target.get(1)?.as_str(), target.get(2)?.as_str())
+    } else {
+        trimmed_release.to_owned()
+    };
+    match pin.source.as_str() {
+        ".terraform-version" => align_version_file(pin, line_text, &full),
+        ".tool-versions" => align_tool_versions(line_text, &full),
+        SETUP_TERRAFORM_SOURCE => align_setup_terraform(line_text, &full),
+        source if source.ends_with(" FROM") => align_from_line(line_text, &full),
+        REQUIRED_SOURCE => align_required_version(pin, line_text, &full),
+        _ => None,
+    }
 }
 
-/// ```typescript
-/// add(node: unknown): void
-/// ```
-pub fn azure_container_images_add(_node_1: &serde_json::Value) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "add")
+fn scope_of(root: &str, path: &str) -> CoreResult<String> {
+    let directory = relative_posix(root, &native_dirname(path))?;
+    Ok(if directory.is_empty() {
+        ".".to_owned()
+    } else {
+        directory
+    })
 }
 
-/// ```typescript
-/// jobs(node: unknown): void
-/// ```
-pub fn azure_container_images_jobs(_node_1: &serde_json::Value) -> crate::StubResult<()> {
-    crate::stub(SOURCE, "jobs")
+fn collect_pins_for_kind(
+    kind: &str,
+    path: &str,
+    scope: &str,
+    contents: &str,
+    absolute: &str,
+) -> CoreResult<Vec<RuntimePin>> {
+    match kind {
+        "terraform-version" => terraform_version_file_pins(path, scope, contents),
+        "tool-versions" => tool_versions_pins(path, scope, contents),
+        "tf" => Ok(tf_pins(path, scope, contents)),
+        "dockerfile" => Ok(dockerfile_pins(path, contents, absolute)),
+        "workflow" => Ok(workflow_pins(path, contents)),
+        "gitlab" => {
+            let items: Vec<(String, usize)> = gitlab_references(contents)
+                .into_iter()
+                .map(|item| (item.value, item.line))
+                .collect();
+            Ok(image_pins(path, "GitLab CI image", &items))
+        }
+        "circleci" => {
+            let parsed = parse_circleci(contents);
+            let mut items: Vec<(String, usize)> = parsed
+                .declarations
+                .into_iter()
+                .map(|item| (item.value, item.line))
+                .collect();
+            items.extend(
+                parsed
+                    .unclassified
+                    .into_iter()
+                    .map(|item| (item.value, item.line)),
+            );
+            Ok(image_pins(path, "CircleCI image", &items))
+        }
+        "azure" => Ok(image_pins(
+            path,
+            "Azure Pipelines container",
+            &azure_container_images(contents),
+        )),
+        _ => Ok(Vec::new()),
+    }
 }
 
-/// ```typescript
-/// firstEntry(contents: string): { text: string; line: number } | undefined
-/// ```
-pub fn first_entry(_contents_1: &str) -> crate::StubResult<Option<serde_json::Value>> {
-    crate::stub(SOURCE, "firstEntry")
+pub fn collect(root: &str) -> CoreResult<Vec<RuntimePin>> {
+    let mut pins = Vec::new();
+    for (kind, file) in walk_files(root, SKIPPED_DIRECTORIES, &file_kind) {
+        let Some(contents) = read_text_optional(&file) else {
+            continue;
+        };
+        let path = relative_posix(root, &file)?;
+        let scope = scope_of(root, &file)?;
+        pins.extend(collect_pins_for_kind(
+            kind, &path, &scope, &contents, &file,
+        )?);
+    }
+    Ok(pins)
 }
 
-/// ```typescript
-/// terraformVersionFilePins(path: string, scope: string, contents: string): RuntimePin[]
-/// ```
-pub fn terraform_version_file_pins(
-    _path_1: &str,
-    _scope_2: &str,
-    _contents_3: &str,
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "terraformVersionFilePins")
-}
+pub const TERRAFORM_COLLECTOR: DriftCollector = DriftCollector {
+    runtime: "terraform",
+    collect,
+    align: Some(align),
+};
 
-/// ```typescript
-/// callback_404_29(declaration)
-/// ```
-pub fn terraform_version_file_pins_callback_404_29(
-    _declaration_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_404_29")
-}
-
-/// ```typescript
-/// callback_412_13(raw)
-/// ```
-pub fn terraform_version_file_pins_callback_412_13(
-    _raw_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_412_13")
-}
-
-/// ```typescript
-/// toolVersionsPins(path: string, scope: string, contents: string): RuntimePin[]
-/// ```
-pub fn tool_versions_pins(
-    _path_1: &str,
-    _scope_2: &str,
-    _contents_3: &str,
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "toolVersionsPins")
-}
-
-/// ```typescript
-/// callback_430_29(declaration)
-/// ```
-pub fn tool_versions_pins_callback_430_29(
-    _declaration_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_430_29")
-}
-
-/// ```typescript
-/// alignVersionFile(_pin: RuntimePin, lineText: string, full: string): string | undefined
-/// ```
-pub fn align_version_file(
-    _pin_1: &serde_json::Value,
-    _line_text_2: &str,
-    _full_3: &str,
-) -> crate::StubResult<Option<String>> {
-    crate::stub(SOURCE, "alignVersionFile")
-}
-
-/// ```typescript
-/// alignToolVersions(_pin: RuntimePin, lineText: string, full: string): string | undefined
-/// ```
-pub fn align_tool_versions(
-    _pin_1: &serde_json::Value,
-    _line_text_2: &str,
-    _full_3: &str,
-) -> crate::StubResult<Option<String>> {
-    crate::stub(SOURCE, "alignToolVersions")
-}
-
-/// ```typescript
-/// alignSetupTerraform(_pin: RuntimePin, lineText: string, full: string): string | undefined
-/// ```
-pub fn align_setup_terraform(
-    _pin_1: &serde_json::Value,
-    _line_text_2: &str,
-    _full_3: &str,
-) -> crate::StubResult<Option<String>> {
-    crate::stub(SOURCE, "alignSetupTerraform")
-}
-
-/// ```typescript
-/// alignFromLine(_pin: RuntimePin, lineText: string, full: string): string | undefined
-/// ```
-pub fn align_from_line(
-    _pin_1: &serde_json::Value,
-    _line_text_2: &str,
-    _full_3: &str,
-) -> crate::StubResult<Option<String>> {
-    crate::stub(SOURCE, "alignFromLine")
-}
-
-/// ```typescript
-/// alignRequiredVersion(pin: RuntimePin, lineText: string, full: string): string | undefined
-/// ```
-pub fn align_required_version(
-    _pin_1: &serde_json::Value,
-    _line_text_2: &str,
-    _full_3: &str,
-) -> crate::StubResult<Option<String>> {
-    crate::stub(SOURCE, "alignRequiredVersion")
-}
-
-/// ```typescript
-/// appliesTo(source)
-/// ```
-pub fn applies_to(_source_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "appliesTo")
-}
-
-/// ```typescript
-/// appliesTo(source)
-/// ```
-pub fn applies_to_2(_source_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "appliesTo")
-}
-
-/// ```typescript
-/// appliesTo(source)
-/// ```
-pub fn applies_to_3(_source_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "appliesTo")
-}
-
-/// ```typescript
-/// appliesTo(source)
-/// ```
-pub fn applies_to_4(_source_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "appliesTo")
-}
-
-/// ```typescript
-/// appliesTo(source)
-/// ```
-pub fn applies_to_5(_source_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "appliesTo")
-}
-
-/// ```typescript
-/// align(pin: RuntimePin, lineText: string, release: string): string | undefined
-/// ```
-pub fn align(
-    _pin_1: &serde_json::Value,
-    _line_text_2: &str,
-    _release_3: &str,
-) -> crate::StubResult<Option<String>> {
-    crate::stub(SOURCE, "align")
-}
-
-/// ```typescript
-/// callback_512_33(entry)
-/// ```
-pub fn align_callback_512_33(_entry_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_512_33")
-}
-
-/// ```typescript
-/// scopeOf(root: string, path: string): string
-/// ```
-pub fn scope_of(_root_1: &str, _path_2: &str) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "scopeOf")
-}
-
-/// ```typescript
-/// tfPins(path: string, scope: string, contents: string): RuntimePin[]
-/// ```
-pub fn tf_pins(
-    _path_1: &str,
-    _scope_2: &str,
-    _contents_3: &str,
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "tfPins")
-}
-
-/// ```typescript
-/// dockerfilePins(path: string, contents: string, absolute: string): RuntimePin[]
-/// ```
-pub fn dockerfile_pins(
-    _path_1: &str,
-    _contents_2: &str,
-    _absolute_3: &str,
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "dockerfilePins")
-}
-
-/// ```typescript
-/// imagePins(path: string, source: string, items: readonly { value: string; line: number }[]): RuntimePin[]
-/// ```
-pub fn image_pins(
-    _path_1: &str,
-    _source_2: &str,
-    _items_3: &[serde_json::Value],
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "imagePins")
-}
-
-/// ```typescript
-/// circleciPins(path: string, contents: string): RuntimePin[]
-/// ```
-pub fn circleci_pins(
-    _path_1: &str,
-    _contents_2: &str,
-) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "circleciPins")
-}
-
-/// ```typescript
-/// dockerfile(path, _scope, contents, absolute)
-/// ```
-pub fn dockerfile(
-    _path_1: &serde_json::Value,
-    _scope_2: &serde_json::Value,
-    _contents_3: &serde_json::Value,
-    _absolute_4: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "dockerfile")
-}
-
-/// ```typescript
-/// workflow(path, _scope, contents)
-/// ```
-pub fn workflow(
-    _path_1: &serde_json::Value,
-    _scope_2: &serde_json::Value,
-    _contents_3: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "workflow")
-}
-
-/// ```typescript
-/// gitlab(path, _scope, contents)
-/// ```
-pub fn gitlab(
-    _path_1: &serde_json::Value,
-    _scope_2: &serde_json::Value,
-    _contents_3: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "gitlab")
-}
-
-/// ```typescript
-/// circleci(path, _scope, contents)
-/// ```
-pub fn circleci(
-    _path_1: &serde_json::Value,
-    _scope_2: &serde_json::Value,
-    _contents_3: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "circleci")
-}
-
-/// ```typescript
-/// azure(path, _scope, contents)
-/// ```
-pub fn azure(
-    _path_1: &serde_json::Value,
-    _scope_2: &serde_json::Value,
-    _contents_3: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "azure")
-}
-
-/// ```typescript
-/// readText(path: string): Promise<string | undefined>
-/// ```
-pub fn read_text(_path_1: &str) -> crate::StubResult<Option<String>> {
-    crate::stub(SOURCE, "readText")
-}
-
-/// ```typescript
-/// collect(root: string): Promise<RuntimePin[]>
-/// ```
-pub fn collect(_root_1: &str) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "collect")
+pub fn terraform_collector() -> DriftCollector {
+    TERRAFORM_COLLECTOR
 }
