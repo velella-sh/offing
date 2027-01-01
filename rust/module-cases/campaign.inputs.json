@@ -1,0 +1,5983 @@
+[
+  {
+    "id": "treemap-basic",
+    "input": {
+      "op": "treemap",
+      "findings": [
+        {
+          "location": {
+            "path": "src/b.ts"
+          },
+          "severity": "high"
+        },
+        {
+          "location": {
+            "path": "src/a.ts"
+          },
+          "severity": "critical"
+        },
+        {
+          "location": {
+            "path": "src/a.ts"
+          },
+          "severity": "low"
+        },
+        {
+          "location": {
+            "path": "package.json"
+          },
+          "severity": "medium"
+        },
+        {
+          "location": {
+            "path": "src/deep/c.ts"
+          },
+          "severity": "info"
+        }
+      ]
+    }
+  },
+  {
+    "id": "treemap-proportional",
+    "input": {
+      "op": "treemap",
+      "findings": [
+        {
+          "location": {
+            "path": "src/critical.ts"
+          },
+          "severity": "critical"
+        },
+        {
+          "location": {
+            "path": "src/critical.ts"
+          },
+          "severity": "critical"
+        },
+        {
+          "location": {
+            "path": "src/high.ts"
+          },
+          "severity": "high"
+        },
+        {
+          "location": {
+            "path": "src/medium.ts"
+          },
+          "severity": "medium"
+        },
+        {
+          "location": {
+            "path": "src/low.ts"
+          },
+          "severity": "low"
+        },
+        {
+          "location": {
+            "path": "src/info.ts"
+          },
+          "severity": "info"
+        },
+        {
+          "location": {
+            "path": "docs/guide.md"
+          },
+          "severity": "critical"
+        },
+        {
+          "location": {
+            "path": "package.json"
+          },
+          "severity": "medium"
+        }
+      ],
+      "options": {
+        "width": 400,
+        "height": 200
+      }
+    }
+  },
+  {
+    "id": "treemap-dimension-floor",
+    "input": {
+      "op": "treemap",
+      "findings": [
+        {
+          "location": {
+            "path": "a.ts"
+          },
+          "severity": "high"
+        }
+      ],
+      "options": {
+        "width": 10,
+        "height": 5
+      }
+    }
+  },
+  {
+    "id": "treemap-dimension-fraction",
+    "input": {
+      "op": "treemap",
+      "findings": [
+        {
+          "location": {
+            "path": "a.ts"
+          },
+          "severity": "high"
+        }
+      ],
+      "options": {
+        "width": 500.4,
+        "height": 180.6
+      }
+    }
+  },
+  {
+    "id": "treemap-empty",
+    "input": {
+      "op": "treemap",
+      "findings": []
+    }
+  },
+  {
+    "id": "treemap-svg-basic",
+    "input": {
+      "op": "treemapSvg",
+      "findings": [
+        {
+          "location": {
+            "path": "src/a&b<\"c'>.ts"
+          },
+          "severity": "high"
+        },
+        {
+          "location": {
+            "path": "package.json"
+          },
+          "severity": "critical"
+        }
+      ]
+    }
+  },
+  {
+    "id": "treemap-svg-empty",
+    "input": {
+      "op": "treemapSvg",
+      "findings": []
+    }
+  },
+  {
+    "id": "treemap-id",
+    "input": {
+      "op": "treemapId",
+      "path": "src/a.ts"
+    }
+  },
+  {
+    "id": "treemap-id-unicode",
+    "input": {
+      "op": "treemapId",
+      "path": "src/é.ts"
+    }
+  },
+  {
+    "id": "treemap-constants",
+    "input": {
+      "op": "treemapConstants"
+    }
+  },
+  {
+    "id": "watch-summary-empty",
+    "input": {
+      "op": "watchSummarize",
+      "findings": []
+    }
+  },
+  {
+    "id": "watch-summary-mixed",
+    "input": {
+      "op": "watchSummarize",
+      "findings": [
+        {
+          "id": "a",
+          "severity": "critical",
+          "deadline": "2027-03-01"
+        },
+        {
+          "id": "b",
+          "severity": "high",
+          "deadline": "2026-01-02"
+        },
+        {
+          "id": "c",
+          "severity": "high"
+        },
+        {
+          "id": "d",
+          "severity": "info",
+          "deadline": "2027-02-01"
+        },
+        {
+          "id": "e",
+          "severity": "medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "watch-summary-info",
+    "input": {
+      "op": "watchSummarize",
+      "findings": [
+        {
+          "id": "a",
+          "severity": "info"
+        }
+      ]
+    }
+  },
+  {
+    "id": "watch-render-not-ran",
+    "input": {
+      "op": "watchRender",
+      "digest": {
+        "schemaVersion": "offing.watch.v1",
+        "ran": false,
+        "projects": 2,
+        "changes": [],
+        "failed": []
+      }
+    }
+  },
+  {
+    "id": "watch-render-no-projects",
+    "input": {
+      "op": "watchRender",
+      "digest": {
+        "schemaVersion": "offing.watch.v1",
+        "ran": true,
+        "projects": 0,
+        "changes": [],
+        "failed": []
+      }
+    }
+  },
+  {
+    "id": "watch-render-no-changes-one",
+    "input": {
+      "op": "watchRender",
+      "digest": {
+        "schemaVersion": "offing.watch.v1",
+        "ran": true,
+        "projects": 1,
+        "changes": [],
+        "failed": []
+      }
+    }
+  },
+  {
+    "id": "watch-render-no-changes-many",
+    "input": {
+      "op": "watchRender",
+      "digest": {
+        "schemaVersion": "offing.watch.v1",
+        "ran": true,
+        "projects": 3,
+        "changes": [],
+        "failed": []
+      }
+    }
+  },
+  {
+    "id": "watch-render-one-change",
+    "input": {
+      "op": "watchRender",
+      "digest": {
+        "schemaVersion": "offing.watch.v1",
+        "ran": true,
+        "projects": 1,
+        "changes": [
+          {
+            "project": "/repo",
+            "finding": {
+              "id": "a",
+              "ruleId": "r",
+              "detector": "d",
+              "title": "Old runtime",
+              "summary": "s",
+              "severity": "high",
+              "confidence": "exact",
+              "location": {
+                "path": "package.json",
+                "line": 3
+              },
+              "sources": [],
+              "deadline": "2027-03-01"
+            }
+          }
+        ],
+        "failed": []
+      }
+    }
+  },
+  {
+    "id": "watch-render-many-changes-failed",
+    "input": {
+      "op": "watchRender",
+      "digest": {
+        "schemaVersion": "offing.watch.v1",
+        "ran": true,
+        "projects": 2,
+        "changes": [
+          {
+            "project": "/a",
+            "finding": {
+              "id": "a",
+              "ruleId": "r",
+              "detector": "d",
+              "title": "One",
+              "summary": "s",
+              "severity": "critical",
+              "confidence": "exact",
+              "location": {
+                "path": "Dockerfile"
+              },
+              "sources": []
+            }
+          },
+          {
+            "project": "/b",
+            "finding": {
+              "id": "b",
+              "ruleId": "r",
+              "detector": "d",
+              "title": "Two",
+              "summary": "s",
+              "severity": "low",
+              "confidence": "exact",
+              "location": {
+                "path": "x"
+              },
+              "sources": [],
+              "deadline": "2026-01-01"
+            }
+          }
+        ],
+        "failed": [
+          {
+            "project": "/c",
+            "reason": "boom"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "watch-state-file-home",
+    "input": {
+      "op": "watchStateFile",
+      "home": "/home/test"
+    }
+  },
+  {
+    "id": "watch-state-file-xdg",
+    "input": {
+      "op": "watchStateFile",
+      "home": "/home/test",
+      "xdg": "/tmp/xdg"
+    }
+  },
+  {
+    "id": "board-trend-all",
+    "input": {
+      "op": "watchBoardTrend",
+      "current": 10
+    }
+  },
+  {
+    "id": "board-trend-worse",
+    "input": {
+      "op": "watchBoardTrend",
+      "current": 12,
+      "previous": 10
+    }
+  },
+  {
+    "id": "board-trend-better",
+    "input": {
+      "op": "watchBoardTrend",
+      "current": 8,
+      "previous": 10
+    }
+  },
+  {
+    "id": "board-trend-same",
+    "input": {
+      "op": "watchBoardTrend",
+      "current": 10,
+      "previous": 10
+    }
+  },
+  {
+    "id": "board-compare-score",
+    "input": {
+      "op": "watchBoardCompare",
+      "left": {
+        "project": "/a",
+        "summary": {
+          "score": 8,
+          "bySeverity": {
+            "info": 0,
+            "low": 0,
+            "medium": 0,
+            "high": 2,
+            "critical": 0
+          }
+        }
+      },
+      "right": {
+        "project": "/b",
+        "summary": {
+          "score": 4,
+          "bySeverity": {
+            "info": 0,
+            "low": 0,
+            "medium": 0,
+            "high": 1,
+            "critical": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "board-compare-deadline",
+    "input": {
+      "op": "watchBoardCompare",
+      "left": {
+        "project": "/a",
+        "summary": {
+          "score": 4,
+          "bySeverity": {
+            "info": 0,
+            "low": 0,
+            "medium": 0,
+            "high": 1,
+            "critical": 0
+          },
+          "nextDeadline": "2027-02-01"
+        }
+      },
+      "right": {
+        "project": "/b",
+        "summary": {
+          "score": 4,
+          "bySeverity": {
+            "info": 0,
+            "low": 0,
+            "medium": 0,
+            "high": 1,
+            "critical": 0
+          },
+          "nextDeadline": "2027-01-01"
+        }
+      }
+    }
+  },
+  {
+    "id": "board-compare-undated",
+    "input": {
+      "op": "watchBoardCompare",
+      "left": {
+        "project": "/a",
+        "summary": {
+          "score": 4,
+          "bySeverity": {
+            "info": 0,
+            "low": 0,
+            "medium": 0,
+            "high": 1,
+            "critical": 0
+          }
+        }
+      },
+      "right": {
+        "project": "/b",
+        "summary": {
+          "score": 4,
+          "bySeverity": {
+            "info": 0,
+            "low": 0,
+            "medium": 0,
+            "high": 1,
+            "critical": 0
+          },
+          "nextDeadline": "2027-01-01"
+        }
+      }
+    }
+  },
+  {
+    "id": "board-compare-project",
+    "input": {
+      "op": "watchBoardCompare",
+      "left": {
+        "project": "/a",
+        "summary": {
+          "score": 4,
+          "bySeverity": {
+            "info": 0,
+            "low": 0,
+            "medium": 0,
+            "high": 1,
+            "critical": 0
+          }
+        }
+      },
+      "right": {
+        "project": "/b",
+        "summary": {
+          "score": 4,
+          "bySeverity": {
+            "info": 0,
+            "low": 0,
+            "medium": 0,
+            "high": 1,
+            "critical": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "board-bars-empty",
+    "input": {
+      "op": "watchBoardBars",
+      "bySeverity": {
+        "info": 0,
+        "low": 0,
+        "medium": 0,
+        "high": 0,
+        "critical": 0
+      }
+    }
+  },
+  {
+    "id": "board-bars-caps",
+    "input": {
+      "op": "watchBoardBars",
+      "bySeverity": {
+        "info": 2,
+        "low": 0,
+        "medium": 0,
+        "high": 1,
+        "critical": 12
+      }
+    }
+  },
+  {
+    "id": "board-bars-color",
+    "input": {
+      "op": "watchBoardBars",
+      "bySeverity": {
+        "info": 1,
+        "low": 1,
+        "medium": 1,
+        "high": 1,
+        "critical": 2
+      },
+      "options": {
+        "color": true
+      }
+    }
+  },
+  {
+    "id": "board-bars-color-empty",
+    "input": {
+      "op": "watchBoardBars",
+      "bySeverity": {
+        "info": 0,
+        "low": 0,
+        "medium": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "options": {
+        "color": true
+      }
+    }
+  },
+  {
+    "id": "board-rank",
+    "input": {
+      "op": "watchBoardRank",
+      "scanned": [
+        {
+          "project": "/z/alpha",
+          "summary": {
+            "score": 4,
+            "bySeverity": {
+              "info": 0,
+              "low": 0,
+              "medium": 0,
+              "high": 1,
+              "critical": 0
+            },
+            "nextDeadline": "2027-06-01"
+          }
+        },
+        {
+          "project": "/a/beta",
+          "summary": {
+            "score": 4,
+            "bySeverity": {
+              "info": 0,
+              "low": 0,
+              "medium": 0,
+              "high": 1,
+              "critical": 0
+            },
+            "nextDeadline": "2027-01-01"
+          }
+        },
+        {
+          "project": "/m/gamma",
+          "summary": {
+            "score": 4,
+            "bySeverity": {
+              "info": 0,
+              "low": 0,
+              "medium": 0,
+              "high": 1,
+              "critical": 0
+            },
+            "nextDeadline": "2027-01-01"
+          }
+        },
+        {
+          "project": "/m/delta",
+          "summary": {
+            "score": 8,
+            "bySeverity": {
+              "info": 0,
+              "low": 0,
+              "medium": 0,
+              "high": 0,
+              "critical": 1
+            },
+            "nextDeadline": "2028-01-01"
+          }
+        },
+        {
+          "project": "/u/undated",
+          "summary": {
+            "score": 4,
+            "bySeverity": {
+              "info": 0,
+              "low": 0,
+              "medium": 0,
+              "high": 1,
+              "critical": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "board-rank-previous",
+    "input": {
+      "op": "watchBoardRank",
+      "scanned": [
+        {
+          "project": "/a",
+          "summary": {
+            "score": 8,
+            "bySeverity": {
+              "info": 0,
+              "low": 0,
+              "medium": 0,
+              "high": 2,
+              "critical": 0
+            }
+          }
+        },
+        {
+          "project": "/b",
+          "summary": {
+            "score": 2,
+            "bySeverity": {
+              "info": 0,
+              "low": 0,
+              "medium": 1,
+              "high": 0,
+              "critical": 0
+            }
+          }
+        },
+        {
+          "project": "/c",
+          "summary": {
+            "score": 4,
+            "bySeverity": {
+              "info": 0,
+              "low": 0,
+              "medium": 2,
+              "high": 0,
+              "critical": 0
+            }
+          }
+        },
+        {
+          "project": "/d",
+          "summary": {
+            "score": 1,
+            "bySeverity": {
+              "info": 0,
+              "low": 1,
+              "medium": 0,
+              "high": 0,
+              "critical": 0
+            }
+          }
+        }
+      ],
+      "previous": {
+        "/a": {
+          "score": 4,
+          "bySeverity": {
+            "info": 0,
+            "low": 0,
+            "medium": 0,
+            "high": 1,
+            "critical": 0
+          }
+        },
+        "/b": {
+          "score": 8,
+          "bySeverity": {
+            "info": 0,
+            "low": 0,
+            "medium": 0,
+            "high": 0,
+            "critical": 1
+          }
+        },
+        "/c": {
+          "score": 4,
+          "bySeverity": {
+            "info": 0,
+            "low": 0,
+            "medium": 2,
+            "high": 0,
+            "critical": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "board-render-empty",
+    "input": {
+      "op": "watchBoardRender",
+      "board": {
+        "schemaVersion": "offing.watch-board.v1",
+        "projects": 0,
+        "rows": [],
+        "failed": []
+      }
+    }
+  },
+  {
+    "id": "board-render-rows",
+    "input": {
+      "op": "watchBoardRender",
+      "board": {
+        "schemaVersion": "offing.watch-board.v1",
+        "projects": 2,
+        "rows": [
+          {
+            "rank": 1,
+            "project": "/a/very-long-project",
+            "name": "very-long-project",
+            "score": 8,
+            "bySeverity": {
+              "info": 0,
+              "low": 0,
+              "medium": 0,
+              "high": 1,
+              "critical": 1
+            },
+            "nextDeadline": "2027-01-01",
+            "trend": "worse",
+            "trendArrow": "▲"
+          },
+          {
+            "rank": 2,
+            "project": "/b/short",
+            "name": "short",
+            "score": 2,
+            "bySeverity": {
+              "info": 0,
+              "low": 0,
+              "medium": 1,
+              "high": 0,
+              "critical": 0
+            },
+            "trend": "same",
+            "trendArrow": "●"
+          }
+        ],
+        "failed": [
+          {
+            "project": "/c",
+            "reason": "boom"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "board-render-color",
+    "input": {
+      "op": "watchBoardRender",
+      "board": {
+        "schemaVersion": "offing.watch-board.v1",
+        "projects": 1,
+        "rows": [
+          {
+            "rank": 1,
+            "project": "/a",
+            "name": "alpha",
+            "score": 4,
+            "bySeverity": {
+              "info": 0,
+              "low": 0,
+              "medium": 0,
+              "high": 1,
+              "critical": 0
+            },
+            "nextDeadline": "2027-01-01",
+            "trend": "better",
+            "trendArrow": "▼"
+          }
+        ],
+        "failed": []
+      },
+      "options": {
+        "color": true
+      }
+    }
+  },
+  {
+    "id": "tracking-constants",
+    "input": {
+      "op": "trackingConstants"
+    }
+  },
+  {
+    "id": "tracking-render-initial",
+    "input": {
+      "op": "trackingRender",
+      "findings": [
+        {
+          "id": "later:1",
+          "severity": "high",
+          "title": "Later",
+          "location": {
+            "path": "package.json",
+            "line": 7
+          },
+          "deadline": "2026-02-01",
+          "replacement": "node@22"
+        },
+        {
+          "id": "sooner:1",
+          "severity": "critical",
+          "title": "Sooner",
+          "location": {
+            "path": "Dockerfile",
+            "line": 2
+          },
+          "deadline": "2026-01-01"
+        },
+        {
+          "id": "undated:1",
+          "severity": "low",
+          "title": "No date",
+          "location": {
+            "path": "a/package.json"
+          }
+        },
+        {
+          "id": "escaped:1",
+          "severity": "low",
+          "title": "Back\\slash | pipe",
+          "location": {
+            "path": "package.json",
+            "line": 9
+          },
+          "deadline": "2026-04-01",
+          "replacement": "a\\b | c"
+        }
+      ],
+      "options": {
+        "repository": "o/r",
+        "serverUrl": "https://github.com",
+        "ref": "abc",
+        "today": "2026-10-29"
+      }
+    }
+  },
+  {
+    "id": "tracking-render-plain",
+    "input": {
+      "op": "trackingRender",
+      "findings": [
+        {
+          "id": "a:1",
+          "severity": "low",
+          "title": "No link",
+          "location": {
+            "path": "dir/file.ts",
+            "line": 3
+          }
+        }
+      ],
+      "options": {
+        "today": "2026-10-29"
+      }
+    }
+  },
+  {
+    "id": "tracking-render-prefix",
+    "input": {
+      "op": "trackingRender",
+      "findings": [
+        {
+          "id": "a:1",
+          "severity": "high",
+          "title": "One",
+          "location": {
+            "path": "package.json",
+            "line": 3
+          }
+        }
+      ],
+      "options": {
+        "repository": "o/r",
+        "serverUrl": "https://github.com",
+        "ref": "abc",
+        "today": "2026-10-29",
+        "pathPrefix": "services/api"
+      }
+    }
+  },
+  {
+    "id": "tracking-event-undefined",
+    "input": {
+      "op": "trackingEventAllowed"
+    }
+  },
+  {
+    "id": "tracking-event-schedule",
+    "input": {
+      "op": "trackingEventAllowed",
+      "event": "schedule"
+    }
+  },
+  {
+    "id": "tracking-event-dispatch",
+    "input": {
+      "op": "trackingEventAllowed",
+      "event": "workflow_dispatch"
+    }
+  },
+  {
+    "id": "tracking-event-pull-request",
+    "input": {
+      "op": "trackingEventAllowed",
+      "event": "pull_request"
+    }
+  },
+  {
+    "id": "tracking-snapshot-missing",
+    "input": {
+      "op": "trackingSnapshot",
+      "body": "no marker"
+    }
+  },
+  {
+    "id": "tracking-snapshot-invalid-base64",
+    "input": {
+      "op": "trackingSnapshot",
+      "body": "<!-- offing-tracking-snapshot: !!! -->"
+    }
+  },
+  {
+    "id": "tracking-snapshot-bad-schema",
+    "input": {
+      "op": "trackingSnapshot",
+      "body": "<!-- offing-tracking-snapshot: eyJzY2hlbWFWZXJzaW9uIjoieCIsImZpbmRpbmdzIjpbXX0= -->"
+    }
+  },
+  {
+    "id": "policy-cache-key",
+    "input": {
+      "op": "policyCacheKey",
+      "revisions": {
+        "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "provenance": {
+        "evaluatedAt": "2026-12-28T00:00:00Z",
+        "engineVersion": "0.1.9",
+        "ebbDataVersion": "x",
+        "scanConfigDigest": "c",
+        "baselineDigest": "d",
+        "policyDigest": "e",
+        "selection": {
+          "kind": "local",
+          "tip": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "last": 5
+        }
+      }
+    }
+  },
+  {
+    "id": "policy-remote-selection-github",
+    "input": {
+      "op": "policyRemoteSelection",
+      "input": "github:owner/repo",
+      "last": 5
+    }
+  },
+  {
+    "id": "policy-remote-selection-gitlab",
+    "input": {
+      "op": "policyRemoteSelection",
+      "input": "gitlab:group/sub/repo",
+      "last": 10
+    }
+  },
+  {
+    "id": "policy-remote-selection-case",
+    "input": {
+      "op": "policyRemoteSelection",
+      "input": "GitHub:Owner/Repo",
+      "last": 2
+    }
+  },
+  {
+    "id": "policy-remote-selection-bad-provider",
+    "input": {
+      "op": "policyRemoteSelection",
+      "input": "bitbucket:owner/repo",
+      "last": 2
+    }
+  },
+  {
+    "id": "policy-remote-selection-bad-repo",
+    "input": {
+      "op": "policyRemoteSelection",
+      "input": "github:owner",
+      "last": 2
+    }
+  },
+  {
+    "id": "policy-remote-selection-bad-part",
+    "input": {
+      "op": "policyRemoteSelection",
+      "input": "gitlab:group/-bad",
+      "last": 2
+    }
+  },
+  {
+    "id": "policy-remote-history-order",
+    "input": {
+      "op": "policyRemoteHistory",
+      "selection": {
+        "kind": "remote",
+        "provider": "github",
+        "repository": "o/r",
+        "last": 3
+      },
+      "changes": [
+        {
+          "number": 1,
+          "mergedAt": 100,
+          "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        {
+          "number": 3,
+          "mergedAt": 300,
+          "base": "cccccccccccccccccccccccccccccccccccccccc",
+          "head": "dddddddddddddddddddddddddddddddddddddddd"
+        },
+        {
+          "number": 2,
+          "mergedAt": 200,
+          "base": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "head": "ffffffffffffffffffffffffffffffffffffffff"
+        },
+        {
+          "number": 2,
+          "mergedAt": 200,
+          "base": "1111111111111111111111111111111111111111",
+          "head": "2222222222222222222222222222222222222222"
+        }
+      ]
+    }
+  },
+  {
+    "id": "policy-remote-history-reasons",
+    "input": {
+      "op": "policyRemoteHistory",
+      "selection": {
+        "kind": "remote",
+        "provider": "gitlab",
+        "repository": "g/p",
+        "last": 5
+      },
+      "changes": [
+        {
+          "number": 1,
+          "mergedAt": 5
+        },
+        {
+          "number": 2,
+          "mergedAt": 4,
+          "base": "not-a-sha",
+          "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        {
+          "number": 3,
+          "mergedAt": 3,
+          "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "head": "bad"
+        },
+        {
+          "number": 4,
+          "mergedAt": 2,
+          "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        {
+          "number": 1,
+          "mergedAt": 1,
+          "base": "cccccccccccccccccccccccccccccccccccccccc",
+          "head": "dddddddddddddddddddddddddddddddddddddddd"
+        }
+      ]
+    }
+  },
+  {
+    "id": "policy-remote-history-limit-invalid",
+    "input": {
+      "op": "policyRemoteHistory",
+      "selection": {
+        "kind": "remote",
+        "provider": "github",
+        "repository": "o/r",
+        "last": 0
+      },
+      "changes": []
+    }
+  },
+  {
+    "id": "policy-report-complete",
+    "input": {
+      "op": "policyReport",
+      "provenance": {
+        "evaluatedAt": "2026-12-28T00:00:00Z",
+        "engineVersion": "0.1.9",
+        "ebbDataVersion": "ebb",
+        "scanConfigDigest": "cfg",
+        "selection": {
+          "kind": "local",
+          "tip": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "last": 5
+        }
+      },
+      "policies": [
+        {
+          "id": "observe",
+          "mode": "observe"
+        },
+        {
+          "id": "protect",
+          "mode": "protect"
+        }
+      ],
+      "run": {
+        "timing": {
+          "scanned": 2,
+          "cacheHits": 1,
+          "medianMs": 12.5,
+          "p95Ms": 20,
+          "runner": {
+            "platform": "linux",
+            "arch": "x64",
+            "node": "v24"
+          }
+        },
+        "stopReason": "complete",
+        "outcomes": [
+          {
+            "state": "unknown",
+            "sample": {
+              "id": "s0",
+              "unit": {
+                "kind": "commit",
+                "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "state": "unknown",
+              "reason": "root-commit"
+            }
+          },
+          {
+            "state": "evaluated",
+            "sample": {
+              "id": "s1",
+              "unit": {
+                "kind": "commit",
+                "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              },
+              "state": "ready",
+              "revisions": {
+                "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              }
+            },
+            "evidence": {
+              "introduced": [
+                {
+                  "id": "a",
+                  "fixable": true
+                },
+                {
+                  "id": "b",
+                  "fixable": false
+                }
+              ],
+              "existing": [
+                {
+                  "id": "b",
+                  "fixable": false
+                },
+                {
+                  "id": "c",
+                  "fixable": true
+                }
+              ],
+              "resolved": [
+                {
+                  "id": "d"
+                }
+              ]
+            },
+            "decisions": [
+              {
+                "policy": {
+                  "id": "observe",
+                  "mode": "observe"
+                },
+                "decision": {
+                  "policy": {
+                    "id": "observe",
+                    "mode": "observe"
+                  },
+                  "status": "policy-fail"
+                }
+              },
+              {
+                "policy": {
+                  "id": "protect",
+                  "mode": "protect"
+                },
+                "decision": {
+                  "policy": {
+                    "id": "protect",
+                    "mode": "protect"
+                  },
+                  "status": "policy-fail"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "policy-report-empty",
+    "input": {
+      "op": "policyReport",
+      "provenance": {
+        "evaluatedAt": "2026-12-28T00:00:00Z",
+        "engineVersion": "0.1.9",
+        "ebbDataVersion": "ebb",
+        "scanConfigDigest": "cfg",
+        "selection": {
+          "kind": "local",
+          "tip": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "last": 5
+        }
+      },
+      "policies": [
+        {
+          "id": "observe",
+          "mode": "observe"
+        }
+      ],
+      "run": {
+        "timing": {
+          "scanned": 0,
+          "cacheHits": 0,
+          "medianMs": null,
+          "p95Ms": null,
+          "runner": {
+            "platform": "linux",
+            "arch": "x64",
+            "node": "v24"
+          }
+        },
+        "stopReason": "complete",
+        "outcomes": []
+      }
+    }
+  },
+  {
+    "id": "policy-markdown-report",
+    "input": {
+      "op": "policyMarkdown",
+      "report": {
+        "schemaVersion": "offing.policy-replay.v1",
+        "timeBasis": "current-policy-on-historical-code",
+        "replayBenchmark": {
+          "provenance": {
+            "evaluatedAt": "2026-12-28T00:00:00Z",
+            "engineVersion": "0.1.9",
+            "ebbDataVersion": "ebb",
+            "scanConfigDigest": "cfg",
+            "selection": {
+              "kind": "local",
+              "tip": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "last": 5
+            }
+          },
+          "counts": {
+            "evaluated": 1,
+            "unknown": 1,
+            "excluded": 0,
+            "noData": 0,
+            "unsupported": 0,
+            "errors": 0,
+            "pending": 0,
+            "policies": [
+              {
+                "policy": {
+                  "id": "observe",
+                  "mode": "observe"
+                },
+                "blocked": 1
+              },
+              {
+                "policy": {
+                  "id": "protect",
+                  "mode": "protect",
+                  "threshold": "high"
+                },
+                "blocked": 1
+              }
+            ]
+          },
+          "timing": {
+            "scanned": 2,
+            "cacheHits": 1,
+            "medianMs": 12.5,
+            "p95Ms": 20,
+            "runner": {
+              "platform": "linux",
+              "arch": "x64",
+              "node": "v24"
+            }
+          },
+          "stopReason": "complete"
+        },
+        "findings": {
+          "introduced": 2,
+          "existing": 2,
+          "repeated": 1,
+          "fixable": 2,
+          "resolved": 1
+        },
+        "samples": [
+          {
+            "state": "unknown",
+            "sample": {
+              "id": "s0",
+              "unit": {
+                "kind": "commit",
+                "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "state": "unknown",
+              "reason": "root-commit"
+            }
+          },
+          {
+            "state": "evaluated",
+            "sample": {
+              "id": "s1",
+              "unit": {
+                "kind": "commit",
+                "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              },
+              "state": "ready",
+              "revisions": {
+                "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              }
+            },
+            "decisions": [
+              {
+                "policy": {
+                  "id": "observe",
+                  "mode": "observe"
+                },
+                "decision": {
+                  "schemaVersion": "offing.ci-decision.v1",
+                  "policy": {
+                    "id": "observe",
+                    "mode": "observe"
+                  },
+                  "status": "policy-fail",
+                  "exitCode": 1,
+                  "reason": "Decision reason.",
+                  "findings": {
+                    "introduced": [],
+                    "existing": [],
+                    "resolved": []
+                  }
+                }
+              },
+              {
+                "policy": {
+                  "id": "protect",
+                  "mode": "protect",
+                  "threshold": "high"
+                },
+                "decision": {
+                  "schemaVersion": "offing.ci-decision.v1",
+                  "policy": {
+                    "id": "protect",
+                    "mode": "protect",
+                    "threshold": "high"
+                  },
+                  "status": "policy-fail",
+                  "exitCode": 1,
+                  "reason": "Decision reason.",
+                  "findings": {
+                    "introduced": [],
+                    "existing": [],
+                    "resolved": []
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "suggestion": {
+          "mode": "protect",
+          "reason": "Protect would stop introduced risks while leaving existing risks visible."
+        }
+      }
+    }
+  },
+  {
+    "id": "policy-compare-same",
+    "input": {
+      "op": "policyCompare",
+      "current": {
+        "schemaVersion": "offing.policy-replay.v1",
+        "timeBasis": "current-policy-on-historical-code",
+        "replayBenchmark": {
+          "provenance": {
+            "evaluatedAt": "2026-12-28T00:00:00Z",
+            "engineVersion": "0.1.9",
+            "ebbDataVersion": "ebb",
+            "scanConfigDigest": "cfg",
+            "selection": {
+              "kind": "local",
+              "tip": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "last": 5
+            }
+          },
+          "counts": {
+            "evaluated": 1,
+            "unknown": 1,
+            "excluded": 0,
+            "noData": 0,
+            "unsupported": 0,
+            "errors": 0,
+            "pending": 0,
+            "policies": [
+              {
+                "policy": {
+                  "id": "observe",
+                  "mode": "observe"
+                },
+                "blocked": 1
+              },
+              {
+                "policy": {
+                  "id": "protect",
+                  "mode": "protect",
+                  "threshold": "high"
+                },
+                "blocked": 1
+              }
+            ]
+          },
+          "timing": {
+            "scanned": 2,
+            "cacheHits": 1,
+            "medianMs": 12.5,
+            "p95Ms": 20,
+            "runner": {
+              "platform": "linux",
+              "arch": "x64",
+              "node": "v24"
+            }
+          },
+          "stopReason": "complete"
+        },
+        "findings": {
+          "introduced": 2,
+          "existing": 2,
+          "repeated": 1,
+          "fixable": 2,
+          "resolved": 1
+        },
+        "samples": [
+          {
+            "state": "unknown",
+            "sample": {
+              "id": "s0",
+              "unit": {
+                "kind": "commit",
+                "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "state": "unknown",
+              "reason": "root-commit"
+            }
+          },
+          {
+            "state": "evaluated",
+            "sample": {
+              "id": "s1",
+              "unit": {
+                "kind": "commit",
+                "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              },
+              "state": "ready",
+              "revisions": {
+                "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              }
+            },
+            "decisions": [
+              {
+                "policy": {
+                  "id": "observe",
+                  "mode": "observe"
+                },
+                "decision": {
+                  "schemaVersion": "offing.ci-decision.v1",
+                  "policy": {
+                    "id": "observe",
+                    "mode": "observe"
+                  },
+                  "status": "policy-fail",
+                  "exitCode": 1,
+                  "reason": "Decision reason.",
+                  "findings": {
+                    "introduced": [],
+                    "existing": [],
+                    "resolved": []
+                  }
+                }
+              },
+              {
+                "policy": {
+                  "id": "protect",
+                  "mode": "protect",
+                  "threshold": "high"
+                },
+                "decision": {
+                  "schemaVersion": "offing.ci-decision.v1",
+                  "policy": {
+                    "id": "protect",
+                    "mode": "protect",
+                    "threshold": "high"
+                  },
+                  "status": "policy-fail",
+                  "exitCode": 1,
+                  "reason": "Decision reason.",
+                  "findings": {
+                    "introduced": [],
+                    "existing": [],
+                    "resolved": []
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "suggestion": {
+          "mode": "protect",
+          "reason": "Protect would stop introduced risks while leaving existing risks visible."
+        }
+      },
+      "saved": "{\"schemaVersion\":\"offing.policy-replay.v1\",\"timeBasis\":\"current-policy-on-historical-code\",\"replayBenchmark\":{\"provenance\":{\"evaluatedAt\":\"2026-12-28T00:00:00Z\",\"engineVersion\":\"0.1.9\",\"ebbDataVersion\":\"ebb\",\"scanConfigDigest\":\"cfg\",\"selection\":{\"kind\":\"local\",\"tip\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"last\":5}},\"counts\":{\"evaluated\":1,\"unknown\":1,\"excluded\":0,\"noData\":0,\"unsupported\":0,\"errors\":0,\"pending\":0,\"policies\":[{\"policy\":{\"id\":\"observe\",\"mode\":\"observe\"},\"blocked\":1},{\"policy\":{\"id\":\"protect\",\"mode\":\"protect\",\"threshold\":\"high\"},\"blocked\":1}]},\"timing\":{\"scanned\":2,\"cacheHits\":1,\"medianMs\":12.5,\"p95Ms\":20,\"runner\":{\"platform\":\"linux\",\"arch\":\"x64\",\"node\":\"v24\"}},\"stopReason\":\"complete\"},\"findings\":{\"introduced\":2,\"existing\":2,\"repeated\":1,\"fixable\":2,\"resolved\":1},\"samples\":[{\"state\":\"unknown\",\"sample\":{\"id\":\"s0\",\"unit\":{\"kind\":\"commit\",\"head\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},\"state\":\"unknown\",\"reason\":\"root-commit\"}},{\"state\":\"evaluated\",\"sample\":{\"id\":\"s1\",\"unit\":{\"kind\":\"commit\",\"head\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"},\"state\":\"ready\",\"revisions\":{\"base\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"head\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}},\"decisions\":[{\"policy\":{\"id\":\"observe\",\"mode\":\"observe\"},\"decision\":{\"schemaVersion\":\"offing.ci-decision.v1\",\"policy\":{\"id\":\"observe\",\"mode\":\"observe\"},\"status\":\"policy-fail\",\"exitCode\":1,\"reason\":\"Decision reason.\",\"findings\":{\"introduced\":[],\"existing\":[],\"resolved\":[]}}},{\"policy\":{\"id\":\"protect\",\"mode\":\"protect\",\"threshold\":\"high\"},\"decision\":{\"schemaVersion\":\"offing.ci-decision.v1\",\"policy\":{\"id\":\"protect\",\"mode\":\"protect\",\"threshold\":\"high\"},\"status\":\"policy-fail\",\"exitCode\":1,\"reason\":\"Decision reason.\",\"findings\":{\"introduced\":[],\"existing\":[],\"resolved\":[]}}}]}],\"suggestion\":{\"mode\":\"protect\",\"reason\":\"Protect would stop introduced risks while leaving existing risks visible.\"}}"
+    }
+  },
+  {
+    "id": "policy-compare-bad-json",
+    "input": {
+      "op": "policyCompare",
+      "current": {
+        "schemaVersion": "offing.policy-replay.v1",
+        "timeBasis": "current-policy-on-historical-code",
+        "replayBenchmark": {
+          "provenance": {
+            "evaluatedAt": "2026-12-28T00:00:00Z",
+            "engineVersion": "0.1.9",
+            "ebbDataVersion": "ebb",
+            "scanConfigDigest": "cfg",
+            "selection": {
+              "kind": "local",
+              "tip": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "last": 5
+            }
+          },
+          "counts": {
+            "evaluated": 1,
+            "unknown": 1,
+            "excluded": 0,
+            "noData": 0,
+            "unsupported": 0,
+            "errors": 0,
+            "pending": 0,
+            "policies": [
+              {
+                "policy": {
+                  "id": "observe",
+                  "mode": "observe"
+                },
+                "blocked": 1
+              },
+              {
+                "policy": {
+                  "id": "protect",
+                  "mode": "protect",
+                  "threshold": "high"
+                },
+                "blocked": 1
+              }
+            ]
+          },
+          "timing": {
+            "scanned": 2,
+            "cacheHits": 1,
+            "medianMs": 12.5,
+            "p95Ms": 20,
+            "runner": {
+              "platform": "linux",
+              "arch": "x64",
+              "node": "v24"
+            }
+          },
+          "stopReason": "complete"
+        },
+        "findings": {
+          "introduced": 2,
+          "existing": 2,
+          "repeated": 1,
+          "fixable": 2,
+          "resolved": 1
+        },
+        "samples": [
+          {
+            "state": "unknown",
+            "sample": {
+              "id": "s0",
+              "unit": {
+                "kind": "commit",
+                "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "state": "unknown",
+              "reason": "root-commit"
+            }
+          },
+          {
+            "state": "evaluated",
+            "sample": {
+              "id": "s1",
+              "unit": {
+                "kind": "commit",
+                "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              },
+              "state": "ready",
+              "revisions": {
+                "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              }
+            },
+            "decisions": [
+              {
+                "policy": {
+                  "id": "observe",
+                  "mode": "observe"
+                },
+                "decision": {
+                  "schemaVersion": "offing.ci-decision.v1",
+                  "policy": {
+                    "id": "observe",
+                    "mode": "observe"
+                  },
+                  "status": "policy-fail",
+                  "exitCode": 1,
+                  "reason": "Decision reason.",
+                  "findings": {
+                    "introduced": [],
+                    "existing": [],
+                    "resolved": []
+                  }
+                }
+              },
+              {
+                "policy": {
+                  "id": "protect",
+                  "mode": "protect",
+                  "threshold": "high"
+                },
+                "decision": {
+                  "schemaVersion": "offing.ci-decision.v1",
+                  "policy": {
+                    "id": "protect",
+                    "mode": "protect",
+                    "threshold": "high"
+                  },
+                  "status": "policy-fail",
+                  "exitCode": 1,
+                  "reason": "Decision reason.",
+                  "findings": {
+                    "introduced": [],
+                    "existing": [],
+                    "resolved": []
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "suggestion": {
+          "mode": "protect",
+          "reason": "Protect would stop introduced risks while leaving existing risks visible."
+        }
+      },
+      "saved": "not json"
+    }
+  },
+  {
+    "id": "policy-compare-schema",
+    "input": {
+      "op": "policyCompare",
+      "current": {
+        "schemaVersion": "offing.policy-replay.v1",
+        "timeBasis": "current-policy-on-historical-code",
+        "replayBenchmark": {
+          "provenance": {
+            "evaluatedAt": "2026-12-28T00:00:00Z",
+            "engineVersion": "0.1.9",
+            "ebbDataVersion": "ebb",
+            "scanConfigDigest": "cfg",
+            "selection": {
+              "kind": "local",
+              "tip": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "last": 5
+            }
+          },
+          "counts": {
+            "evaluated": 1,
+            "unknown": 1,
+            "excluded": 0,
+            "noData": 0,
+            "unsupported": 0,
+            "errors": 0,
+            "pending": 0,
+            "policies": [
+              {
+                "policy": {
+                  "id": "observe",
+                  "mode": "observe"
+                },
+                "blocked": 1
+              },
+              {
+                "policy": {
+                  "id": "protect",
+                  "mode": "protect",
+                  "threshold": "high"
+                },
+                "blocked": 1
+              }
+            ]
+          },
+          "timing": {
+            "scanned": 2,
+            "cacheHits": 1,
+            "medianMs": 12.5,
+            "p95Ms": 20,
+            "runner": {
+              "platform": "linux",
+              "arch": "x64",
+              "node": "v24"
+            }
+          },
+          "stopReason": "complete"
+        },
+        "findings": {
+          "introduced": 2,
+          "existing": 2,
+          "repeated": 1,
+          "fixable": 2,
+          "resolved": 1
+        },
+        "samples": [
+          {
+            "state": "unknown",
+            "sample": {
+              "id": "s0",
+              "unit": {
+                "kind": "commit",
+                "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "state": "unknown",
+              "reason": "root-commit"
+            }
+          },
+          {
+            "state": "evaluated",
+            "sample": {
+              "id": "s1",
+              "unit": {
+                "kind": "commit",
+                "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              },
+              "state": "ready",
+              "revisions": {
+                "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              }
+            },
+            "decisions": [
+              {
+                "policy": {
+                  "id": "observe",
+                  "mode": "observe"
+                },
+                "decision": {
+                  "schemaVersion": "offing.ci-decision.v1",
+                  "policy": {
+                    "id": "observe",
+                    "mode": "observe"
+                  },
+                  "status": "policy-fail",
+                  "exitCode": 1,
+                  "reason": "Decision reason.",
+                  "findings": {
+                    "introduced": [],
+                    "existing": [],
+                    "resolved": []
+                  }
+                }
+              },
+              {
+                "policy": {
+                  "id": "protect",
+                  "mode": "protect",
+                  "threshold": "high"
+                },
+                "decision": {
+                  "schemaVersion": "offing.ci-decision.v1",
+                  "policy": {
+                    "id": "protect",
+                    "mode": "protect",
+                    "threshold": "high"
+                  },
+                  "status": "policy-fail",
+                  "exitCode": 1,
+                  "reason": "Decision reason.",
+                  "findings": {
+                    "introduced": [],
+                    "existing": [],
+                    "resolved": []
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "suggestion": {
+          "mode": "protect",
+          "reason": "Protect would stop introduced risks while leaving existing risks visible."
+        }
+      },
+      "saved": "{\"schemaVersion\":\"wrong\"}"
+    }
+  },
+  {
+    "id": "policy-compare-time",
+    "input": {
+      "op": "policyCompare",
+      "current": {
+        "schemaVersion": "offing.policy-replay.v1",
+        "timeBasis": "current-policy-on-historical-code",
+        "replayBenchmark": {
+          "provenance": {
+            "evaluatedAt": "2026-12-28T00:00:00Z",
+            "engineVersion": "0.1.9",
+            "ebbDataVersion": "ebb",
+            "scanConfigDigest": "cfg",
+            "selection": {
+              "kind": "local",
+              "tip": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "last": 5
+            }
+          },
+          "counts": {
+            "evaluated": 1,
+            "unknown": 1,
+            "excluded": 0,
+            "noData": 0,
+            "unsupported": 0,
+            "errors": 0,
+            "pending": 0,
+            "policies": [
+              {
+                "policy": {
+                  "id": "observe",
+                  "mode": "observe"
+                },
+                "blocked": 1
+              },
+              {
+                "policy": {
+                  "id": "protect",
+                  "mode": "protect",
+                  "threshold": "high"
+                },
+                "blocked": 1
+              }
+            ]
+          },
+          "timing": {
+            "scanned": 2,
+            "cacheHits": 1,
+            "medianMs": 12.5,
+            "p95Ms": 20,
+            "runner": {
+              "platform": "linux",
+              "arch": "x64",
+              "node": "v24"
+            }
+          },
+          "stopReason": "complete"
+        },
+        "findings": {
+          "introduced": 2,
+          "existing": 2,
+          "repeated": 1,
+          "fixable": 2,
+          "resolved": 1
+        },
+        "samples": [
+          {
+            "state": "unknown",
+            "sample": {
+              "id": "s0",
+              "unit": {
+                "kind": "commit",
+                "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "state": "unknown",
+              "reason": "root-commit"
+            }
+          },
+          {
+            "state": "evaluated",
+            "sample": {
+              "id": "s1",
+              "unit": {
+                "kind": "commit",
+                "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              },
+              "state": "ready",
+              "revisions": {
+                "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              }
+            },
+            "decisions": [
+              {
+                "policy": {
+                  "id": "observe",
+                  "mode": "observe"
+                },
+                "decision": {
+                  "schemaVersion": "offing.ci-decision.v1",
+                  "policy": {
+                    "id": "observe",
+                    "mode": "observe"
+                  },
+                  "status": "policy-fail",
+                  "exitCode": 1,
+                  "reason": "Decision reason.",
+                  "findings": {
+                    "introduced": [],
+                    "existing": [],
+                    "resolved": []
+                  }
+                }
+              },
+              {
+                "policy": {
+                  "id": "protect",
+                  "mode": "protect",
+                  "threshold": "high"
+                },
+                "decision": {
+                  "schemaVersion": "offing.ci-decision.v1",
+                  "policy": {
+                    "id": "protect",
+                    "mode": "protect",
+                    "threshold": "high"
+                  },
+                  "status": "policy-fail",
+                  "exitCode": 1,
+                  "reason": "Decision reason.",
+                  "findings": {
+                    "introduced": [],
+                    "existing": [],
+                    "resolved": []
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "suggestion": {
+          "mode": "protect",
+          "reason": "Protect would stop introduced risks while leaving existing risks visible."
+        }
+      },
+      "saved": "{\"schemaVersion\":\"offing.policy-replay.v1\",\"timeBasis\":\"current-policy-on-historical-code\",\"replayBenchmark\":{\"provenance\":{\"evaluatedAt\":\"2026-12-29T00:00:00Z\",\"engineVersion\":\"0.1.9\",\"ebbDataVersion\":\"ebb\",\"scanConfigDigest\":\"cfg\",\"selection\":{\"kind\":\"local\",\"tip\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"last\":5}},\"counts\":{\"evaluated\":1,\"unknown\":1,\"excluded\":0,\"noData\":0,\"unsupported\":0,\"errors\":0,\"pending\":0,\"policies\":[{\"policy\":{\"id\":\"observe\",\"mode\":\"observe\"},\"blocked\":1},{\"policy\":{\"id\":\"protect\",\"mode\":\"protect\",\"threshold\":\"high\"},\"blocked\":1}]},\"timing\":{\"scanned\":2,\"cacheHits\":1,\"medianMs\":12.5,\"p95Ms\":20,\"runner\":{\"platform\":\"linux\",\"arch\":\"x64\",\"node\":\"v24\"}},\"stopReason\":\"complete\"},\"findings\":{\"introduced\":2,\"existing\":2,\"repeated\":1,\"fixable\":2,\"resolved\":1},\"samples\":[{\"state\":\"unknown\",\"sample\":{\"id\":\"s0\",\"unit\":{\"kind\":\"commit\",\"head\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},\"state\":\"unknown\",\"reason\":\"root-commit\"}},{\"state\":\"evaluated\",\"sample\":{\"id\":\"s1\",\"unit\":{\"kind\":\"commit\",\"head\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"},\"state\":\"ready\",\"revisions\":{\"base\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"head\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}},\"decisions\":[{\"policy\":{\"id\":\"observe\",\"mode\":\"observe\"},\"decision\":{\"schemaVersion\":\"offing.ci-decision.v1\",\"policy\":{\"id\":\"observe\",\"mode\":\"observe\"},\"status\":\"policy-fail\",\"exitCode\":1,\"reason\":\"Decision reason.\",\"findings\":{\"introduced\":[],\"existing\":[],\"resolved\":[]}}},{\"policy\":{\"id\":\"protect\",\"mode\":\"protect\",\"threshold\":\"high\"},\"decision\":{\"schemaVersion\":\"offing.ci-decision.v1\",\"policy\":{\"id\":\"protect\",\"mode\":\"protect\",\"threshold\":\"high\"},\"status\":\"policy-fail\",\"exitCode\":1,\"reason\":\"Decision reason.\",\"findings\":{\"introduced\":[],\"existing\":[],\"resolved\":[]}}}]}],\"suggestion\":{\"mode\":\"protect\",\"reason\":\"Protect would stop introduced risks while leaving existing risks visible.\"}}"
+    }
+  },
+  {
+    "id": "policy-compare-engine",
+    "input": {
+      "op": "policyCompare",
+      "current": {
+        "schemaVersion": "offing.policy-replay.v1",
+        "timeBasis": "current-policy-on-historical-code",
+        "replayBenchmark": {
+          "provenance": {
+            "evaluatedAt": "2026-12-28T00:00:00Z",
+            "engineVersion": "0.2.0",
+            "ebbDataVersion": "ebb",
+            "scanConfigDigest": "cfg",
+            "selection": {
+              "kind": "local",
+              "tip": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "last": 5
+            }
+          },
+          "counts": {
+            "evaluated": 1,
+            "unknown": 1,
+            "excluded": 0,
+            "noData": 0,
+            "unsupported": 0,
+            "errors": 0,
+            "pending": 0,
+            "policies": [
+              {
+                "policy": {
+                  "id": "observe",
+                  "mode": "observe"
+                },
+                "blocked": 1
+              },
+              {
+                "policy": {
+                  "id": "protect",
+                  "mode": "protect",
+                  "threshold": "high"
+                },
+                "blocked": 1
+              }
+            ]
+          },
+          "timing": {
+            "scanned": 2,
+            "cacheHits": 1,
+            "medianMs": 12.5,
+            "p95Ms": 20,
+            "runner": {
+              "platform": "linux",
+              "arch": "x64",
+              "node": "v24"
+            }
+          },
+          "stopReason": "complete"
+        },
+        "findings": {
+          "introduced": 2,
+          "existing": 2,
+          "repeated": 1,
+          "fixable": 2,
+          "resolved": 1
+        },
+        "samples": [
+          {
+            "state": "unknown",
+            "sample": {
+              "id": "s0",
+              "unit": {
+                "kind": "commit",
+                "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "state": "unknown",
+              "reason": "root-commit"
+            }
+          },
+          {
+            "state": "evaluated",
+            "sample": {
+              "id": "s1",
+              "unit": {
+                "kind": "commit",
+                "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              },
+              "state": "ready",
+              "revisions": {
+                "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              }
+            },
+            "decisions": [
+              {
+                "policy": {
+                  "id": "observe",
+                  "mode": "observe"
+                },
+                "decision": {
+                  "schemaVersion": "offing.ci-decision.v1",
+                  "policy": {
+                    "id": "observe",
+                    "mode": "observe"
+                  },
+                  "status": "policy-fail",
+                  "exitCode": 1,
+                  "reason": "Decision reason.",
+                  "findings": {
+                    "introduced": [],
+                    "existing": [],
+                    "resolved": []
+                  }
+                }
+              },
+              {
+                "policy": {
+                  "id": "protect",
+                  "mode": "protect",
+                  "threshold": "high"
+                },
+                "decision": {
+                  "schemaVersion": "offing.ci-decision.v1",
+                  "policy": {
+                    "id": "protect",
+                    "mode": "protect",
+                    "threshold": "high"
+                  },
+                  "status": "policy-fail",
+                  "exitCode": 1,
+                  "reason": "Decision reason.",
+                  "findings": {
+                    "introduced": [],
+                    "existing": [],
+                    "resolved": []
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "suggestion": {
+          "mode": "protect",
+          "reason": "Protect would stop introduced risks while leaving existing risks visible."
+        }
+      },
+      "saved": "{\"schemaVersion\":\"offing.policy-replay.v1\",\"timeBasis\":\"current-policy-on-historical-code\",\"replayBenchmark\":{\"provenance\":{\"evaluatedAt\":\"2026-12-28T00:00:00Z\",\"engineVersion\":\"0.1.9\",\"ebbDataVersion\":\"ebb\",\"scanConfigDigest\":\"cfg\",\"selection\":{\"kind\":\"local\",\"tip\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"last\":5}},\"counts\":{\"evaluated\":1,\"unknown\":1,\"excluded\":0,\"noData\":0,\"unsupported\":0,\"errors\":0,\"pending\":0,\"policies\":[{\"policy\":{\"id\":\"observe\",\"mode\":\"observe\"},\"blocked\":1},{\"policy\":{\"id\":\"protect\",\"mode\":\"protect\",\"threshold\":\"high\"},\"blocked\":1}]},\"timing\":{\"scanned\":2,\"cacheHits\":1,\"medianMs\":12.5,\"p95Ms\":20,\"runner\":{\"platform\":\"linux\",\"arch\":\"x64\",\"node\":\"v24\"}},\"stopReason\":\"complete\"},\"findings\":{\"introduced\":2,\"existing\":2,\"repeated\":1,\"fixable\":2,\"resolved\":1},\"samples\":[{\"state\":\"unknown\",\"sample\":{\"id\":\"s0\",\"unit\":{\"kind\":\"commit\",\"head\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},\"state\":\"unknown\",\"reason\":\"root-commit\"}},{\"state\":\"evaluated\",\"sample\":{\"id\":\"s1\",\"unit\":{\"kind\":\"commit\",\"head\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"},\"state\":\"ready\",\"revisions\":{\"base\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"head\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}},\"decisions\":[{\"policy\":{\"id\":\"observe\",\"mode\":\"observe\"},\"decision\":{\"schemaVersion\":\"offing.ci-decision.v1\",\"policy\":{\"id\":\"observe\",\"mode\":\"observe\"},\"status\":\"policy-fail\",\"exitCode\":1,\"reason\":\"Decision reason.\",\"findings\":{\"introduced\":[],\"existing\":[],\"resolved\":[]}}},{\"policy\":{\"id\":\"protect\",\"mode\":\"protect\",\"threshold\":\"high\"},\"decision\":{\"schemaVersion\":\"offing.ci-decision.v1\",\"policy\":{\"id\":\"protect\",\"mode\":\"protect\",\"threshold\":\"high\"},\"status\":\"policy-fail\",\"exitCode\":1,\"reason\":\"Decision reason.\",\"findings\":{\"introduced\":[],\"existing\":[],\"resolved\":[]}}}]}],\"suggestion\":{\"mode\":\"protect\",\"reason\":\"Protect would stop introduced risks while leaving existing risks visible.\"}}"
+    }
+  },
+  {
+    "id": "policy-compare-selection",
+    "input": {
+      "op": "policyCompare",
+      "current": {
+        "schemaVersion": "offing.policy-replay.v1",
+        "timeBasis": "current-policy-on-historical-code",
+        "replayBenchmark": {
+          "provenance": {
+            "evaluatedAt": "2026-12-28T00:00:00Z",
+            "engineVersion": "0.1.9",
+            "ebbDataVersion": "ebb",
+            "scanConfigDigest": "cfg",
+            "selection": {
+              "kind": "local",
+              "tip": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "last": 5
+            }
+          },
+          "counts": {
+            "evaluated": 1,
+            "unknown": 1,
+            "excluded": 0,
+            "noData": 0,
+            "unsupported": 0,
+            "errors": 0,
+            "pending": 0,
+            "policies": [
+              {
+                "policy": {
+                  "id": "observe",
+                  "mode": "observe"
+                },
+                "blocked": 1
+              },
+              {
+                "policy": {
+                  "id": "protect",
+                  "mode": "protect",
+                  "threshold": "high"
+                },
+                "blocked": 1
+              }
+            ]
+          },
+          "timing": {
+            "scanned": 2,
+            "cacheHits": 1,
+            "medianMs": 12.5,
+            "p95Ms": 20,
+            "runner": {
+              "platform": "linux",
+              "arch": "x64",
+              "node": "v24"
+            }
+          },
+          "stopReason": "complete"
+        },
+        "findings": {
+          "introduced": 2,
+          "existing": 2,
+          "repeated": 1,
+          "fixable": 2,
+          "resolved": 1
+        },
+        "samples": [
+          {
+            "state": "unknown",
+            "sample": {
+              "id": "s0",
+              "unit": {
+                "kind": "commit",
+                "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "state": "unknown",
+              "reason": "root-commit"
+            }
+          },
+          {
+            "state": "evaluated",
+            "sample": {
+              "id": "s1",
+              "unit": {
+                "kind": "commit",
+                "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              },
+              "state": "ready",
+              "revisions": {
+                "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              }
+            },
+            "decisions": [
+              {
+                "policy": {
+                  "id": "observe",
+                  "mode": "observe"
+                },
+                "decision": {
+                  "schemaVersion": "offing.ci-decision.v1",
+                  "policy": {
+                    "id": "observe",
+                    "mode": "observe"
+                  },
+                  "status": "policy-fail",
+                  "exitCode": 1,
+                  "reason": "Decision reason.",
+                  "findings": {
+                    "introduced": [],
+                    "existing": [],
+                    "resolved": []
+                  }
+                }
+              },
+              {
+                "policy": {
+                  "id": "protect",
+                  "mode": "protect",
+                  "threshold": "high"
+                },
+                "decision": {
+                  "schemaVersion": "offing.ci-decision.v1",
+                  "policy": {
+                    "id": "protect",
+                    "mode": "protect",
+                    "threshold": "high"
+                  },
+                  "status": "policy-fail",
+                  "exitCode": 1,
+                  "reason": "Decision reason.",
+                  "findings": {
+                    "introduced": [],
+                    "existing": [],
+                    "resolved": []
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "suggestion": {
+          "mode": "protect",
+          "reason": "Protect would stop introduced risks while leaving existing risks visible."
+        }
+      },
+      "saved": "{\"schemaVersion\":\"offing.policy-replay.v1\",\"timeBasis\":\"current-policy-on-historical-code\",\"replayBenchmark\":{\"provenance\":{\"evaluatedAt\":\"2026-12-28T00:00:00Z\",\"engineVersion\":\"0.1.9\",\"ebbDataVersion\":\"ebb\",\"scanConfigDigest\":\"cfg\",\"selection\":{\"kind\":\"local\",\"tip\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"last\":3}},\"counts\":{\"evaluated\":1,\"unknown\":1,\"excluded\":0,\"noData\":0,\"unsupported\":0,\"errors\":0,\"pending\":0,\"policies\":[{\"policy\":{\"id\":\"observe\",\"mode\":\"observe\"},\"blocked\":1},{\"policy\":{\"id\":\"protect\",\"mode\":\"protect\",\"threshold\":\"high\"},\"blocked\":1}]},\"timing\":{\"scanned\":2,\"cacheHits\":1,\"medianMs\":12.5,\"p95Ms\":20,\"runner\":{\"platform\":\"linux\",\"arch\":\"x64\",\"node\":\"v24\"}},\"stopReason\":\"complete\"},\"findings\":{\"introduced\":2,\"existing\":2,\"repeated\":1,\"fixable\":2,\"resolved\":1},\"samples\":[{\"state\":\"unknown\",\"sample\":{\"id\":\"s0\",\"unit\":{\"kind\":\"commit\",\"head\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},\"state\":\"unknown\",\"reason\":\"root-commit\"}},{\"state\":\"evaluated\",\"sample\":{\"id\":\"s1\",\"unit\":{\"kind\":\"commit\",\"head\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"},\"state\":\"ready\",\"revisions\":{\"base\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"head\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}},\"decisions\":[{\"policy\":{\"id\":\"observe\",\"mode\":\"observe\"},\"decision\":{\"schemaVersion\":\"offing.ci-decision.v1\",\"policy\":{\"id\":\"observe\",\"mode\":\"observe\"},\"status\":\"policy-fail\",\"exitCode\":1,\"reason\":\"Decision reason.\",\"findings\":{\"introduced\":[],\"existing\":[],\"resolved\":[]}}},{\"policy\":{\"id\":\"protect\",\"mode\":\"protect\",\"threshold\":\"high\"},\"decision\":{\"schemaVersion\":\"offing.ci-decision.v1\",\"policy\":{\"id\":\"protect\",\"mode\":\"protect\",\"threshold\":\"high\"},\"status\":\"policy-fail\",\"exitCode\":1,\"reason\":\"Decision reason.\",\"findings\":{\"introduced\":[],\"existing\":[],\"resolved\":[]}}}]}],\"suggestion\":{\"mode\":\"protect\",\"reason\":\"Protect would stop introduced risks while leaving existing risks visible.\"}}"
+    }
+  },
+  {
+    "id": "policy-compare-multiple",
+    "input": {
+      "op": "policyCompare",
+      "current": {
+        "schemaVersion": "offing.policy-replay.v1",
+        "timeBasis": "current-policy-on-historical-code",
+        "replayBenchmark": {
+          "provenance": {
+            "evaluatedAt": "2026-12-28T00:00:00Z",
+            "engineVersion": "0.2.0",
+            "ebbDataVersion": "ebb",
+            "scanConfigDigest": "cfg",
+            "selection": {
+              "kind": "local",
+              "tip": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "last": 5
+            },
+            "policyDigest": "new"
+          },
+          "counts": {
+            "evaluated": 1,
+            "unknown": 1,
+            "excluded": 0,
+            "noData": 0,
+            "unsupported": 0,
+            "errors": 0,
+            "pending": 0,
+            "policies": [
+              {
+                "policy": {
+                  "id": "observe",
+                  "mode": "observe"
+                },
+                "blocked": 1
+              },
+              {
+                "policy": {
+                  "id": "protect",
+                  "mode": "protect",
+                  "threshold": "high"
+                },
+                "blocked": 1
+              }
+            ]
+          },
+          "timing": {
+            "scanned": 2,
+            "cacheHits": 1,
+            "medianMs": 12.5,
+            "p95Ms": 20,
+            "runner": {
+              "platform": "linux",
+              "arch": "x64",
+              "node": "v24"
+            }
+          },
+          "stopReason": "complete"
+        },
+        "findings": {
+          "introduced": 2,
+          "existing": 2,
+          "repeated": 1,
+          "fixable": 2,
+          "resolved": 1
+        },
+        "samples": [
+          {
+            "state": "unknown",
+            "sample": {
+              "id": "s0",
+              "unit": {
+                "kind": "commit",
+                "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "state": "unknown",
+              "reason": "root-commit"
+            }
+          },
+          {
+            "state": "evaluated",
+            "sample": {
+              "id": "s1",
+              "unit": {
+                "kind": "commit",
+                "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              },
+              "state": "ready",
+              "revisions": {
+                "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              }
+            },
+            "decisions": [
+              {
+                "policy": {
+                  "id": "observe",
+                  "mode": "observe"
+                },
+                "decision": {
+                  "schemaVersion": "offing.ci-decision.v1",
+                  "policy": {
+                    "id": "observe",
+                    "mode": "observe"
+                  },
+                  "status": "policy-fail",
+                  "exitCode": 1,
+                  "reason": "Decision reason.",
+                  "findings": {
+                    "introduced": [],
+                    "existing": [],
+                    "resolved": []
+                  }
+                }
+              },
+              {
+                "policy": {
+                  "id": "protect",
+                  "mode": "protect",
+                  "threshold": "high"
+                },
+                "decision": {
+                  "schemaVersion": "offing.ci-decision.v1",
+                  "policy": {
+                    "id": "protect",
+                    "mode": "protect",
+                    "threshold": "high"
+                  },
+                  "status": "policy-fail",
+                  "exitCode": 1,
+                  "reason": "Decision reason.",
+                  "findings": {
+                    "introduced": [],
+                    "existing": [],
+                    "resolved": []
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "suggestion": {
+          "mode": "protect",
+          "reason": "Protect would stop introduced risks while leaving existing risks visible."
+        }
+      },
+      "saved": "{\"schemaVersion\":\"offing.policy-replay.v1\",\"timeBasis\":\"current-policy-on-historical-code\",\"replayBenchmark\":{\"provenance\":{\"evaluatedAt\":\"2026-12-28T00:00:00Z\",\"engineVersion\":\"0.1.9\",\"ebbDataVersion\":\"ebb\",\"scanConfigDigest\":\"cfg\",\"selection\":{\"kind\":\"local\",\"tip\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"last\":5}},\"counts\":{\"evaluated\":1,\"unknown\":1,\"excluded\":0,\"noData\":0,\"unsupported\":0,\"errors\":0,\"pending\":0,\"policies\":[{\"policy\":{\"id\":\"observe\",\"mode\":\"observe\"},\"blocked\":1},{\"policy\":{\"id\":\"protect\",\"mode\":\"protect\",\"threshold\":\"high\"},\"blocked\":1}]},\"timing\":{\"scanned\":2,\"cacheHits\":1,\"medianMs\":12.5,\"p95Ms\":20,\"runner\":{\"platform\":\"linux\",\"arch\":\"x64\",\"node\":\"v24\"}},\"stopReason\":\"complete\"},\"findings\":{\"introduced\":2,\"existing\":2,\"repeated\":1,\"fixable\":2,\"resolved\":1},\"samples\":[{\"state\":\"unknown\",\"sample\":{\"id\":\"s0\",\"unit\":{\"kind\":\"commit\",\"head\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},\"state\":\"unknown\",\"reason\":\"root-commit\"}},{\"state\":\"evaluated\",\"sample\":{\"id\":\"s1\",\"unit\":{\"kind\":\"commit\",\"head\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"},\"state\":\"ready\",\"revisions\":{\"base\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"head\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}},\"decisions\":[{\"policy\":{\"id\":\"observe\",\"mode\":\"observe\"},\"decision\":{\"schemaVersion\":\"offing.ci-decision.v1\",\"policy\":{\"id\":\"observe\",\"mode\":\"observe\"},\"status\":\"policy-fail\",\"exitCode\":1,\"reason\":\"Decision reason.\",\"findings\":{\"introduced\":[],\"existing\":[],\"resolved\":[]}}},{\"policy\":{\"id\":\"protect\",\"mode\":\"protect\",\"threshold\":\"high\"},\"decision\":{\"schemaVersion\":\"offing.ci-decision.v1\",\"policy\":{\"id\":\"protect\",\"mode\":\"protect\",\"threshold\":\"high\"},\"status\":\"policy-fail\",\"exitCode\":1,\"reason\":\"Decision reason.\",\"findings\":{\"introduced\":[],\"existing\":[],\"resolved\":[]}}}]}],\"suggestion\":{\"mode\":\"protect\",\"reason\":\"Protect would stop introduced risks while leaving existing risks visible.\"}}"
+    }
+  },
+  {
+    "id": "policy-run-evaluated-cache-hit",
+    "input": {
+      "op": "policyRun",
+      "provenance": {
+        "evaluatedAt": "2026-12-28T00:00:00Z",
+        "engineVersion": "0.1.9",
+        "ebbDataVersion": "ebb",
+        "scanConfigDigest": "cfg",
+        "selection": {
+          "kind": "local",
+          "tip": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "last": 5
+        }
+      },
+      "policies": [
+        {
+          "id": "observe",
+          "mode": "observe"
+        }
+      ],
+      "budgetMs": 10000,
+      "concurrency": 2,
+      "cache": {
+        "[\"offing-replay-scan-v1\",\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"2026-12-28T00:00:00Z\",\"0.1.9\",\"ebb\",\"cfg\",null,null]": {
+          "score": 1
+        }
+      },
+      "scans": {
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": {
+          "kind": "scanned",
+          "value": {
+            "score": 7
+          }
+        },
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb..cccccccccccccccccccccccccccccccccccccccc": {
+          "kind": "scanned",
+          "value": {
+            "score": 9
+          }
+        }
+      },
+      "samples": [
+        {
+          "id": "s1",
+          "unit": {
+            "kind": "commit",
+            "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "state": "ready",
+          "revisions": {
+            "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        },
+        {
+          "id": "s2",
+          "unit": {
+            "kind": "commit",
+            "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "state": "ready",
+          "revisions": {
+            "base": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "head": "cccccccccccccccccccccccccccccccccccccccc"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "policy-run-errors",
+    "input": {
+      "op": "policyRun",
+      "provenance": {
+        "evaluatedAt": "2026-12-28T00:00:00Z",
+        "engineVersion": "0.1.9",
+        "ebbDataVersion": "ebb",
+        "scanConfigDigest": "cfg",
+        "selection": {
+          "kind": "local",
+          "tip": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "last": 5
+        }
+      },
+      "policies": [
+        {
+          "id": "observe",
+          "mode": "observe"
+        }
+      ],
+      "budgetMs": 10000,
+      "concurrency": 2,
+      "cache": {},
+      "scans": {
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": "throw",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb..cccccccccccccccccccccccccccccccccccccccc": {
+          "kind": "unsupported",
+          "reason": "no runner"
+        },
+        "cccccccccccccccccccccccccccccccccccccccc..dddddddddddddddddddddddddddddddddddddddd": {
+          "kind": "scanned",
+          "value": {
+            "score": 1
+          }
+        }
+      },
+      "samples": [
+        {
+          "id": "s1",
+          "unit": {
+            "kind": "commit",
+            "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "state": "ready",
+          "revisions": {
+            "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        },
+        {
+          "id": "s2",
+          "unit": {
+            "kind": "commit",
+            "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "state": "ready",
+          "revisions": {
+            "base": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "head": "cccccccccccccccccccccccccccccccccccccccc"
+          }
+        },
+        {
+          "id": "s3",
+          "unit": {
+            "kind": "commit",
+            "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "state": "ready",
+          "revisions": {
+            "base": "cccccccccccccccccccccccccccccccccccccccc",
+            "head": "dddddddddddddddddddddddddddddddddddddddd"
+          }
+        }
+      ],
+      "evaluateThrows": {
+        "observe": true
+      }
+    }
+  },
+  {
+    "id": "policy-run-budget-error",
+    "input": {
+      "op": "policyRun",
+      "provenance": {
+        "evaluatedAt": "2026-12-28T00:00:00Z",
+        "engineVersion": "0.1.9",
+        "ebbDataVersion": "ebb",
+        "scanConfigDigest": "cfg",
+        "selection": {
+          "kind": "local",
+          "tip": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "last": 5
+        }
+      },
+      "policies": [
+        {
+          "id": "observe",
+          "mode": "observe"
+        }
+      ],
+      "budgetMs": 0,
+      "concurrency": 2,
+      "cache": {},
+      "scans": {},
+      "samples": [
+        {
+          "id": "s1",
+          "unit": {
+            "kind": "commit",
+            "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "state": "ready",
+          "revisions": {
+            "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "policy-run-concurrency-error",
+    "input": {
+      "op": "policyRun",
+      "provenance": {
+        "evaluatedAt": "2026-12-28T00:00:00Z",
+        "engineVersion": "0.1.9",
+        "ebbDataVersion": "ebb",
+        "scanConfigDigest": "cfg",
+        "selection": {
+          "kind": "local",
+          "tip": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "last": 5
+        }
+      },
+      "policies": [
+        {
+          "id": "observe",
+          "mode": "observe"
+        }
+      ],
+      "budgetMs": 10000,
+      "concurrency": 0,
+      "cache": {},
+      "scans": {},
+      "samples": [
+        {
+          "id": "s1",
+          "unit": {
+            "kind": "commit",
+            "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "state": "ready",
+          "revisions": {
+            "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "policy-run-unknown-excluded",
+    "input": {
+      "op": "policyRun",
+      "provenance": {
+        "evaluatedAt": "2026-12-28T00:00:00Z",
+        "engineVersion": "0.1.9",
+        "ebbDataVersion": "ebb",
+        "scanConfigDigest": "cfg",
+        "selection": {
+          "kind": "local",
+          "tip": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "last": 5
+        }
+      },
+      "policies": [
+        {
+          "id": "observe",
+          "mode": "observe"
+        }
+      ],
+      "budgetMs": 10000,
+      "concurrency": 2,
+      "cache": {},
+      "scans": {},
+      "samples": [
+        {
+          "id": "s0",
+          "unit": {
+            "kind": "commit",
+            "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "state": "unknown",
+          "reason": "root-commit"
+        },
+        {
+          "id": "x",
+          "unit": {
+            "kind": "pull-request",
+            "number": 1
+          },
+          "state": "excluded",
+          "reason": "duplicate-request"
+        }
+      ]
+    }
+  },
+  {
+    "id": "policy-run-duplicate-active",
+    "input": {
+      "op": "policyRun",
+      "provenance": {
+        "evaluatedAt": "2026-12-28T00:00:00Z",
+        "engineVersion": "0.1.9",
+        "ebbDataVersion": "ebb",
+        "scanConfigDigest": "cfg",
+        "selection": {
+          "kind": "local",
+          "tip": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "last": 5
+        }
+      },
+      "policies": [
+        {
+          "id": "observe",
+          "mode": "observe"
+        }
+      ],
+      "budgetMs": 10000,
+      "concurrency": 2,
+      "cache": {},
+      "scans": {
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": {
+          "kind": "scanned",
+          "value": {
+            "score": 5
+          }
+        }
+      },
+      "samples": [
+        {
+          "id": "s1",
+          "unit": {
+            "kind": "commit",
+            "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "state": "ready",
+          "revisions": {
+            "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        },
+        {
+          "id": "s2",
+          "unit": {
+            "kind": "commit",
+            "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "state": "ready",
+          "revisions": {
+            "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "policy-run-time-budget-wait",
+    "input": {
+      "op": "policyRun",
+      "provenance": {
+        "evaluatedAt": "2026-12-28T00:00:00Z",
+        "engineVersion": "0.1.9",
+        "ebbDataVersion": "ebb",
+        "scanConfigDigest": "cfg",
+        "selection": {
+          "kind": "local",
+          "tip": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "last": 5
+        }
+      },
+      "policies": [
+        {
+          "id": "observe",
+          "mode": "observe"
+        }
+      ],
+      "budgetMs": 50,
+      "concurrency": 1,
+      "cache": {},
+      "scans": {
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": {
+          "kind": "scanned",
+          "value": {
+            "score": 1
+          }
+        },
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb..cccccccccccccccccccccccccccccccccccccccc": "wait"
+      },
+      "samples": [
+        {
+          "id": "s1",
+          "unit": {
+            "kind": "commit",
+            "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "state": "ready",
+          "revisions": {
+            "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        },
+        {
+          "id": "s2",
+          "unit": {
+            "kind": "commit",
+            "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "state": "ready",
+          "revisions": {
+            "base": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "head": "cccccccccccccccccccccccccccccccccccccccc"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "budget-limits",
+    "input": {
+      "op": "budget",
+      "budget": {
+        "run": {
+          "wallTimeMs": 1000,
+          "turns": 5,
+          "tokens": 1000,
+          "costCents": 500
+        },
+        "turn": {
+          "wallTimeMs": 200,
+          "turns": 2,
+          "tokens": 300,
+          "costCents": 100
+        }
+      },
+      "started": 1000,
+      "steps": [
+        {
+          "op": "begin"
+        }
+      ]
+    }
+  },
+  {
+    "id": "budget-finish-once",
+    "input": {
+      "op": "budget",
+      "budget": {
+        "run": {
+          "wallTimeMs": 1000,
+          "turns": 5,
+          "tokens": 1000,
+          "costCents": 500
+        },
+        "turn": {
+          "wallTimeMs": 200,
+          "turns": 2,
+          "tokens": 300,
+          "costCents": 100
+        }
+      },
+      "started": 1000,
+      "steps": [
+        {
+          "op": "begin",
+          "checks": [
+            {
+              "turns": 1,
+              "tokens": 10,
+              "costCents": 5
+            }
+          ],
+          "finishes": [
+            {
+              "turns": 1,
+              "tokens": 10,
+              "costCents": 5
+            },
+            {
+              "turns": 1,
+              "tokens": 10,
+              "costCents": 5
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "budget-turn-stops",
+    "input": {
+      "op": "budget",
+      "budget": {
+        "run": {
+          "wallTimeMs": 1000,
+          "turns": 5,
+          "tokens": 1000,
+          "costCents": 500
+        },
+        "turn": {
+          "wallTimeMs": 200,
+          "turns": 2,
+          "tokens": 300,
+          "costCents": 100
+        }
+      },
+      "started": 1000,
+      "steps": [
+        {
+          "op": "begin",
+          "finishes": [
+            {
+              "turns": 0,
+              "tokens": 10,
+              "costCents": 5
+            }
+          ]
+        },
+        {
+          "op": "begin",
+          "finishes": [
+            {
+              "turns": 1,
+              "tokens": 301,
+              "costCents": 5
+            }
+          ]
+        },
+        {
+          "op": "begin",
+          "finishes": [
+            {
+              "turns": 1,
+              "tokens": 10,
+              "costCents": 101
+            }
+          ]
+        },
+        {
+          "op": "begin",
+          "finishes": [
+            {
+              "turns": 3,
+              "tokens": 10,
+              "costCents": 5
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "budget-run-stops",
+    "input": {
+      "op": "budget",
+      "budget": {
+        "run": {
+          "wallTimeMs": 1000,
+          "turns": 1,
+          "tokens": 10,
+          "costCents": 10
+        },
+        "turn": {
+          "wallTimeMs": 200,
+          "turns": 5,
+          "tokens": 300,
+          "costCents": 100
+        }
+      },
+      "started": 1000,
+      "steps": [
+        {
+          "op": "begin",
+          "finishes": [
+            {
+              "turns": 1,
+              "tokens": 10,
+              "costCents": 10
+            }
+          ]
+        },
+        {
+          "op": "begin"
+        }
+      ]
+    }
+  },
+  {
+    "id": "budget-active",
+    "input": {
+      "op": "budget",
+      "budget": {
+        "run": {
+          "wallTimeMs": 1000,
+          "turns": 5,
+          "tokens": 1000,
+          "costCents": 500
+        },
+        "turn": {
+          "wallTimeMs": 200,
+          "turns": 2,
+          "tokens": 300,
+          "costCents": 100
+        }
+      },
+      "started": 1000,
+      "steps": [
+        {
+          "op": "begin"
+        },
+        {
+          "op": "begin"
+        }
+      ]
+    }
+  },
+  {
+    "id": "budget-walltime",
+    "input": {
+      "op": "budget",
+      "budget": {
+        "run": {
+          "wallTimeMs": 1000,
+          "turns": 5,
+          "tokens": 1000,
+          "costCents": 500
+        },
+        "turn": {
+          "wallTimeMs": 200,
+          "turns": 2,
+          "tokens": 300,
+          "costCents": 100
+        }
+      },
+      "started": 1000,
+      "steps": [
+        {
+          "op": "begin",
+          "checks": [
+            {
+              "turns": 1,
+              "tokens": 10,
+              "costCents": 5
+            }
+          ],
+          "finishes": [
+            {
+              "turns": 1,
+              "tokens": 10,
+              "costCents": 5
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "budget-invalid-usage",
+    "input": {
+      "op": "budget",
+      "budget": {
+        "run": {
+          "wallTimeMs": 1000,
+          "turns": 5,
+          "tokens": 1000,
+          "costCents": 500
+        },
+        "turn": {
+          "wallTimeMs": 200,
+          "turns": 2,
+          "tokens": 300,
+          "costCents": 100
+        }
+      },
+      "started": 1000,
+      "steps": [
+        {
+          "op": "begin",
+          "checks": [
+            {
+              "turns": -1,
+              "tokens": 10,
+              "costCents": 5
+            }
+          ]
+        },
+        {
+          "op": "begin",
+          "finishes": [
+            {
+              "turns": 1,
+              "tokens": 10,
+              "costCents": -5
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "budget-run-expired",
+    "input": {
+      "op": "budget",
+      "budget": {
+        "run": {
+          "wallTimeMs": 1000,
+          "turns": 5,
+          "tokens": 1000,
+          "costCents": 500
+        },
+        "turn": {
+          "wallTimeMs": 200,
+          "turns": 2,
+          "tokens": 300,
+          "costCents": 100
+        }
+      },
+      "started": 1000,
+      "steps": [
+        {
+          "op": "clock",
+          "at": 2001
+        },
+        {
+          "op": "begin"
+        }
+      ]
+    }
+  },
+  {
+    "id": "budget-cost-turn",
+    "input": {
+      "op": "budget",
+      "budget": {
+        "run": {
+          "wallTimeMs": 1000,
+          "turns": 5,
+          "tokens": 1000,
+          "costCents": 500
+        },
+        "turn": {
+          "wallTimeMs": 200,
+          "turns": 2,
+          "tokens": 300,
+          "costCents": 50
+        }
+      },
+      "started": 1000,
+      "steps": [
+        {
+          "op": "begin",
+          "finishes": [
+            {
+              "turns": 1,
+              "tokens": 10,
+              "costCents": 51
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "host-token-names",
+    "input": {
+      "op": "hostTokenNames",
+      "env": {
+        "OFFING_CAMPAIGN_TOKEN_A": "x",
+        "offing_campaign_token_b": "y",
+        "OTHER": "z",
+        "OFFING_CAMPAIGN_TOKEN_": "w"
+      }
+    }
+  },
+  {
+    "id": "host-credential-ok",
+    "input": {
+      "op": "hostCredential",
+      "env": {
+        "TOKEN": "abc-._~"
+      },
+      "name": "TOKEN"
+    }
+  },
+  {
+    "id": "host-credential-missing",
+    "input": {
+      "op": "hostCredential",
+      "env": {},
+      "name": "TOKEN"
+    }
+  },
+  {
+    "id": "host-credential-space",
+    "input": {
+      "op": "hostCredential",
+      "env": {
+        "TOKEN": "a b"
+      },
+      "name": "TOKEN"
+    }
+  },
+  {
+    "id": "host-credential-long",
+    "input": {
+      "op": "hostCredential",
+      "env": {
+        "TOKEN": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "name": "TOKEN"
+    }
+  },
+  {
+    "id": "host-permissions-ok",
+    "input": {
+      "op": "hostPermissions",
+      "value": {
+        "campaign": "c1",
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "o/r",
+            "baseBranch": "main",
+            "tokenEnv": "OFFING_CAMPAIGN_TOKEN_A",
+            "actorId": 7
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "host-permissions-extra",
+    "input": {
+      "op": "hostPermissions",
+      "value": {
+        "campaign": "c1",
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "o/r",
+            "baseBranch": "main",
+            "tokenEnv": "OFFING_CAMPAIGN_TOKEN_A",
+            "actorId": 7,
+            "extra": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "host-permissions-empty",
+    "input": {
+      "op": "hostPermissions",
+      "value": {
+        "campaign": "c1",
+        "repositories": []
+      }
+    }
+  },
+  {
+    "id": "host-permissions-branch",
+    "input": {
+      "op": "hostPermissions",
+      "value": {
+        "campaign": "c1",
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "o/r",
+            "baseBranch": "bad..branch",
+            "tokenEnv": "OFFING_CAMPAIGN_TOKEN_A",
+            "actorId": 7
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "host-permissions-token-name",
+    "input": {
+      "op": "hostPermissions",
+      "value": {
+        "campaign": "c1",
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "o/r",
+            "baseBranch": "main",
+            "tokenEnv": "GITHUB_TOKEN",
+            "actorId": 7
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "host-permissions-path",
+    "input": {
+      "op": "hostPermissions",
+      "value": {
+        "campaign": "c1",
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "-bad/repo",
+            "baseBranch": "main",
+            "tokenEnv": "OFFING_CAMPAIGN_TOKEN_A",
+            "actorId": 7
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "host-permissions-file-missing",
+    "input": {
+      "op": "hostPermissions"
+    }
+  },
+  {
+    "id": "host-permissions-invalid-json",
+    "input": {
+      "op": "hostPermissions",
+      "raw": "{"
+    }
+  },
+  {
+    "id": "operations-permission-ok",
+    "input": {
+      "op": "operationsPermission",
+      "value": {
+        "campaign": "c1",
+        "repository": "o/r",
+        "tokenEnv": "OFFING_CAMPAIGN_TOKEN_A",
+        "actorId": 7
+      }
+    }
+  },
+  {
+    "id": "operations-permission-nested",
+    "input": {
+      "op": "operationsPermission",
+      "value": {
+        "campaign": "c1",
+        "repository": "o/r/x",
+        "tokenEnv": "OFFING_CAMPAIGN_TOKEN_A",
+        "actorId": 7
+      }
+    }
+  },
+  {
+    "id": "operations-permission-missing",
+    "input": {
+      "op": "operationsPermission",
+      "value": {
+        "campaign": "c1"
+      }
+    }
+  },
+  {
+    "id": "approved-targets-github",
+    "input": {
+      "op": "approvedTargets",
+      "state": {
+        "id": "c1",
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "o/r",
+            "baseBranch": "main",
+            "tokenEnv": "OFFING_CAMPAIGN_TOKEN_A",
+            "actorId": 7
+          }
+        ]
+      },
+      "permissions": {
+        "campaign": "c1",
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "o/r",
+            "baseBranch": "main",
+            "tokenEnv": "OFFING_CAMPAIGN_TOKEN_A",
+            "actorId": 7
+          }
+        ]
+      },
+      "env": {
+        "OFFING_CAMPAIGN_TOKEN_A": "tok"
+      }
+    }
+  },
+  {
+    "id": "approved-targets-campaign-mismatch",
+    "input": {
+      "op": "approvedTargets",
+      "state": {
+        "id": "c1",
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "o/r",
+            "baseBranch": "main",
+            "tokenEnv": "OFFING_CAMPAIGN_TOKEN_A",
+            "actorId": 7
+          }
+        ]
+      },
+      "permissions": {
+        "campaign": "c2",
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "o/r",
+            "baseBranch": "main",
+            "tokenEnv": "OFFING_CAMPAIGN_TOKEN_A",
+            "actorId": 7
+          }
+        ]
+      },
+      "env": {
+        "OFFING_CAMPAIGN_TOKEN_A": "tok"
+      }
+    }
+  },
+  {
+    "id": "approved-targets-unknown",
+    "input": {
+      "op": "approvedTargets",
+      "state": {
+        "id": "c1",
+        "repositories": []
+      },
+      "permissions": {
+        "campaign": "c1",
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "o/r",
+            "baseBranch": "main",
+            "tokenEnv": "OFFING_CAMPAIGN_TOKEN_A",
+            "actorId": 7
+          }
+        ]
+      },
+      "env": {
+        "OFFING_CAMPAIGN_TOKEN_A": "tok"
+      }
+    }
+  },
+  {
+    "id": "approved-targets-token-origin",
+    "input": {
+      "op": "approvedTargets",
+      "state": {
+        "id": "c1",
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "o/r",
+            "baseBranch": "main",
+            "tokenEnv": "OFFING_CAMPAIGN_TOKEN_A",
+            "actorId": 7
+          },
+          {
+            "host": "https://gitlab.com",
+            "name": "g/p",
+            "baseBranch": "main",
+            "tokenEnv": "OFFING_CAMPAIGN_TOKEN_A",
+            "actorId": 7
+          }
+        ]
+      },
+      "permissions": {
+        "campaign": "c1",
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "o/r",
+            "baseBranch": "main",
+            "tokenEnv": "OFFING_CAMPAIGN_TOKEN_A",
+            "actorId": 7
+          },
+          {
+            "host": "https://gitlab.com",
+            "name": "g/p",
+            "baseBranch": "main",
+            "tokenEnv": "OFFING_CAMPAIGN_TOKEN_A",
+            "actorId": 7
+          }
+        ]
+      },
+      "env": {
+        "OFFING_CAMPAIGN_TOKEN_A": "tok"
+      }
+    }
+  },
+  {
+    "id": "approved-targets-gitlab",
+    "input": {
+      "op": "approvedTargets",
+      "state": {
+        "id": "c1",
+        "repositories": [
+          {
+            "host": "https://gitlab.com",
+            "name": "g/sub/p",
+            "baseBranch": "main",
+            "tokenEnv": "OFFING_CAMPAIGN_TOKEN_A",
+            "actorId": 7
+          }
+        ]
+      },
+      "permissions": {
+        "campaign": "c1",
+        "repositories": [
+          {
+            "host": "https://gitlab.com",
+            "name": "g/sub/p",
+            "baseBranch": "main",
+            "tokenEnv": "OFFING_CAMPAIGN_TOKEN_A",
+            "actorId": 7
+          }
+        ]
+      },
+      "env": {
+        "OFFING_CAMPAIGN_TOKEN_A": "tok"
+      }
+    }
+  },
+  {
+    "id": "approved-targets-bad-origin",
+    "input": {
+      "op": "approvedTargets",
+      "state": {
+        "id": "c1",
+        "repositories": [
+          {
+            "host": "https://github.com/",
+            "name": "o/r",
+            "baseBranch": "main",
+            "tokenEnv": "OFFING_CAMPAIGN_TOKEN_A",
+            "actorId": 7
+          }
+        ]
+      },
+      "permissions": {
+        "campaign": "c1",
+        "repositories": [
+          {
+            "host": "https://github.com/",
+            "name": "o/r",
+            "baseBranch": "main",
+            "tokenEnv": "OFFING_CAMPAIGN_TOKEN_A",
+            "actorId": 7
+          }
+        ]
+      },
+      "env": {
+        "OFFING_CAMPAIGN_TOKEN_A": "tok"
+      }
+    }
+  },
+  {
+    "id": "http-get",
+    "input": {
+      "op": "campaignHttp",
+      "base": "https://api.github.com/",
+      "authorization": {
+        "authorization": "Bearer t"
+      },
+      "responses": [
+        {
+          "body": {
+            "ok": 1
+          }
+        }
+      ],
+      "calls": [
+        {
+          "endpoint": "repos/o/r"
+        }
+      ]
+    }
+  },
+  {
+    "id": "http-post",
+    "input": {
+      "op": "campaignHttp",
+      "base": "https://api.github.com/",
+      "authorization": {
+        "authorization": "Bearer t"
+      },
+      "responses": [
+        {
+          "body": {
+            "id": 1
+          }
+        }
+      ],
+      "calls": [
+        {
+          "endpoint": "repos/o/r/issues",
+          "options": {
+            "method": "POST",
+            "body": {
+              "title": "x"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "http-escape",
+    "input": {
+      "op": "campaignHttp",
+      "base": "https://api.github.com/api/v3/",
+      "authorization": {},
+      "responses": [
+        {
+          "body": {}
+        }
+      ],
+      "calls": [
+        {
+          "endpoint": "https://evil.test/x"
+        },
+        {
+          "endpoint": "../../other"
+        }
+      ]
+    }
+  },
+  {
+    "id": "http-network-error",
+    "input": {
+      "op": "campaignHttp",
+      "base": "https://api.github.com/",
+      "authorization": {},
+      "responses": [
+        {
+          "networkError": true
+        }
+      ],
+      "calls": [
+        {
+          "endpoint": "user"
+        }
+      ]
+    }
+  },
+  {
+    "id": "http-absent",
+    "input": {
+      "op": "campaignHttp",
+      "base": "https://api.github.com/",
+      "authorization": {},
+      "responses": [
+        {
+          "status": 404,
+          "body": {
+            "message": "no"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "endpoint": "x",
+          "options": {
+            "absent": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "http-unavailable",
+    "input": {
+      "op": "campaignHttp",
+      "base": "https://api.github.com/",
+      "authorization": {},
+      "responses": [
+        {
+          "status": 403,
+          "body": {}
+        }
+      ],
+      "calls": [
+        {
+          "endpoint": "x",
+          "options": {
+            "unavailable": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "http-404-error",
+    "input": {
+      "op": "campaignHttp",
+      "base": "https://api.github.com/",
+      "authorization": {},
+      "responses": [
+        {
+          "status": 404,
+          "body": {}
+        }
+      ],
+      "calls": [
+        {
+          "endpoint": "x"
+        }
+      ]
+    }
+  },
+  {
+    "id": "http-rate-retry",
+    "input": {
+      "op": "campaignHttp",
+      "base": "https://api.github.com/",
+      "authorization": {},
+      "now": 1000005000,
+      "responses": [
+        {
+          "status": 403,
+          "headers": {
+            "x-ratelimit-remaining": "0",
+            "x-ratelimit-reset": "1000006"
+          },
+          "body": {}
+        },
+        {
+          "body": {
+            "ok": true
+          }
+        }
+      ],
+      "calls": [
+        {
+          "endpoint": "x"
+        }
+      ]
+    }
+  },
+  {
+    "id": "http-rate-exhaust",
+    "input": {
+      "op": "campaignHttp",
+      "base": "https://api.github.com/",
+      "authorization": {},
+      "now": 1000005000,
+      "responses": [
+        {
+          "status": 403,
+          "headers": {
+            "x-ratelimit-remaining": "0",
+            "x-ratelimit-reset": "1000006"
+          },
+          "body": {}
+        },
+        {
+          "status": 403,
+          "headers": {
+            "x-ratelimit-remaining": "0",
+            "x-ratelimit-reset": "1000006"
+          },
+          "body": {}
+        },
+        {
+          "status": 403,
+          "headers": {
+            "x-ratelimit-remaining": "0",
+            "x-ratelimit-reset": "1000006"
+          },
+          "body": {}
+        }
+      ],
+      "calls": [
+        {
+          "endpoint": "x"
+        }
+      ]
+    }
+  },
+  {
+    "id": "http-rate-bare",
+    "input": {
+      "op": "campaignHttp",
+      "base": "https://api.github.com/",
+      "authorization": {},
+      "now": 1000005000,
+      "responses": [
+        {
+          "status": 429,
+          "body": {}
+        },
+        {
+          "body": {
+            "ok": true
+          }
+        }
+      ],
+      "calls": [
+        {
+          "endpoint": "x"
+        }
+      ]
+    }
+  },
+  {
+    "id": "http-rate-long",
+    "input": {
+      "op": "campaignHttp",
+      "base": "https://api.github.com/",
+      "authorization": {},
+      "now": 1000005000,
+      "responses": [
+        {
+          "status": 429,
+          "headers": {
+            "retry-after": "200"
+          },
+          "body": {}
+        }
+      ],
+      "calls": [
+        {
+          "endpoint": "x"
+        }
+      ]
+    }
+  },
+  {
+    "id": "http-invalid-json",
+    "input": {
+      "op": "campaignHttp",
+      "base": "https://api.github.com/",
+      "authorization": {},
+      "responses": [
+        {
+          "body": "not json"
+        }
+      ],
+      "calls": [
+        {
+          "endpoint": "x"
+        }
+      ]
+    }
+  },
+  {
+    "id": "http-too-large",
+    "input": {
+      "op": "campaignHttp",
+      "base": "https://api.github.com/",
+      "authorization": {},
+      "responses": [
+        {
+          "repeat": 2097153
+        }
+      ],
+      "calls": [
+        {
+          "endpoint": "x"
+        }
+      ]
+    }
+  },
+  {
+    "id": "forge-open-success-actions",
+    "input": {
+      "op": "forge",
+      "target": {
+        "repo": "o/r",
+        "baseBranch": "main",
+        "gitlab": false,
+        "origin": "https://api.github.com/",
+        "token": "tok",
+        "actorId": 7
+      },
+      "responses": [
+        {
+          "body": {
+            "id": 42,
+            "full_name": "o/r",
+            "archived": false,
+            "default_branch": "main"
+          }
+        },
+        {
+          "body": {
+            "id": 7
+          }
+        },
+        {
+          "status": 404,
+          "body": {}
+        },
+        {
+          "body": {
+            "name": "feature",
+            "commit": {
+              "sha": "abc"
+            }
+          }
+        },
+        {
+          "body": []
+        },
+        {
+          "body": {
+            "number": 9
+          }
+        }
+      ],
+      "actions": [
+        {
+          "call": "branch",
+          "name": "missing"
+        },
+        {
+          "call": "branch",
+          "name": "feature"
+        },
+        {
+          "call": "find",
+          "branch": "feature"
+        },
+        {
+          "call": "create",
+          "expected": {
+            "branch": "offing-campaign/x",
+            "baseBranch": "main",
+            "head": "abc",
+            "bodySha256": "s"
+          },
+          "title": "T",
+          "body": "B"
+        }
+      ]
+    }
+  },
+  {
+    "id": "forge-open-wrong-identity",
+    "input": {
+      "op": "forge",
+      "target": {
+        "repo": "o/r",
+        "baseBranch": "main",
+        "gitlab": false,
+        "origin": "https://api.github.com/",
+        "token": "tok",
+        "actorId": 7
+      },
+      "responses": [
+        {
+          "body": {
+            "id": 42,
+            "full_name": "o/other",
+            "archived": false,
+            "default_branch": "main"
+          }
+        }
+      ],
+      "actions": []
+    }
+  },
+  {
+    "id": "forge-open-archived",
+    "input": {
+      "op": "forge",
+      "target": {
+        "repo": "o/r",
+        "baseBranch": "main",
+        "gitlab": false,
+        "origin": "https://api.github.com/",
+        "token": "tok",
+        "actorId": 7
+      },
+      "responses": [
+        {
+          "body": {
+            "id": 42,
+            "full_name": "o/r",
+            "archived": true,
+            "default_branch": "main"
+          }
+        }
+      ],
+      "actions": []
+    }
+  },
+  {
+    "id": "forge-open-wrong-branch",
+    "input": {
+      "op": "forge",
+      "target": {
+        "repo": "o/r",
+        "baseBranch": "main",
+        "gitlab": false,
+        "origin": "https://api.github.com/",
+        "token": "tok",
+        "actorId": 7
+      },
+      "responses": [
+        {
+          "body": {
+            "id": 42,
+            "full_name": "o/r",
+            "archived": false,
+            "default_branch": "dev"
+          }
+        }
+      ],
+      "actions": []
+    }
+  },
+  {
+    "id": "forge-open-wrong-actor",
+    "input": {
+      "op": "forge",
+      "target": {
+        "repo": "o/r",
+        "baseBranch": "main",
+        "gitlab": false,
+        "origin": "https://api.github.com/",
+        "token": "tok",
+        "actorId": 7
+      },
+      "responses": [
+        {
+          "body": {
+            "id": 42,
+            "full_name": "o/r",
+            "archived": false,
+            "default_branch": "main"
+          }
+        },
+        {
+          "body": {
+            "id": 8
+          }
+        }
+      ],
+      "actions": []
+    }
+  },
+  {
+    "id": "forge-open-network",
+    "input": {
+      "op": "forge",
+      "target": {
+        "repo": "o/r",
+        "baseBranch": "main",
+        "gitlab": false,
+        "origin": "https://api.github.com/",
+        "token": "tok",
+        "actorId": 7
+      },
+      "responses": [
+        {
+          "networkError": true
+        }
+      ],
+      "actions": []
+    }
+  },
+  {
+    "id": "forge-request-valid",
+    "input": {
+      "op": "forge",
+      "target": {
+        "repo": "o/r",
+        "baseBranch": "main",
+        "gitlab": false,
+        "origin": "https://api.github.com/",
+        "token": "tok",
+        "actorId": 7
+      },
+      "responses": [
+        {
+          "body": {
+            "id": 42,
+            "full_name": "o/r",
+            "archived": false,
+            "default_branch": "main"
+          }
+        },
+        {
+          "body": {
+            "id": 7
+          }
+        },
+        {
+          "body": {
+            "number": 9,
+            "state": "open",
+            "merged": false,
+            "body": "line\n<!-- offing-campaign:key -->",
+            "user": {
+              "id": 7
+            },
+            "head": {
+              "ref": "offing-campaign/key",
+              "sha": "abc",
+              "repo": {
+                "id": 42
+              }
+            },
+            "base": {
+              "ref": "main",
+              "repo": {
+                "id": 42
+              }
+            }
+          }
+        },
+        {
+          "body": {
+            "number": 9,
+            "state": "closed",
+            "merged": true,
+            "body": "line\n<!-- offing-campaign:key -->",
+            "user": {
+              "id": 7
+            },
+            "head": {
+              "ref": "offing-campaign/key",
+              "sha": "abc",
+              "repo": {
+                "id": 42
+              }
+            },
+            "base": {
+              "ref": "main",
+              "repo": {
+                "id": 42
+              }
+            }
+          }
+        }
+      ],
+      "actions": [
+        {
+          "call": "request",
+          "number": 9,
+          "expected": {
+            "branch": "offing-campaign/key",
+            "baseBranch": "main",
+            "head": "abc",
+            "bodySha256": "c232994ed71601b709db13d6623d1e1fdada9d4bd17496f0567b1e15c73a2e2e"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "forge-request-mismatch",
+    "input": {
+      "op": "forge",
+      "target": {
+        "repo": "o/r",
+        "baseBranch": "main",
+        "gitlab": false,
+        "origin": "https://api.github.com/",
+        "token": "tok",
+        "actorId": 7
+      },
+      "responses": [
+        {
+          "body": {
+            "id": 42,
+            "full_name": "o/r",
+            "archived": false,
+            "default_branch": "main"
+          }
+        },
+        {
+          "body": {
+            "id": 7
+          }
+        },
+        {
+          "body": {
+            "number": 9,
+            "state": "open",
+            "merged": false,
+            "body": "other",
+            "user": {
+              "id": 7
+            },
+            "head": {
+              "ref": "offing-campaign/key",
+              "sha": "abc",
+              "repo": {
+                "id": 42
+              }
+            },
+            "base": {
+              "ref": "main",
+              "repo": {
+                "id": 42
+              }
+            }
+          }
+        }
+      ],
+      "actions": [
+        {
+          "call": "request",
+          "number": 9,
+          "expected": {
+            "branch": "offing-campaign/key",
+            "baseBranch": "main",
+            "head": "abc",
+            "bodySha256": "c232994ed71601b709db13d6623d1e1fdada9d4bd17496f0567b1e15c73a2e2e"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "forge-request-bad-state",
+    "input": {
+      "op": "forge",
+      "target": {
+        "repo": "o/r",
+        "baseBranch": "main",
+        "gitlab": false,
+        "origin": "https://api.github.com/",
+        "token": "tok",
+        "actorId": 7
+      },
+      "responses": [
+        {
+          "body": {
+            "id": 42,
+            "full_name": "o/r",
+            "archived": false,
+            "default_branch": "main"
+          }
+        },
+        {
+          "body": {
+            "id": 7
+          }
+        },
+        {
+          "body": {
+            "number": 9,
+            "state": "weird",
+            "merged": false,
+            "body": "line\n<!-- offing-campaign:key -->",
+            "user": {
+              "id": 7
+            },
+            "head": {
+              "ref": "offing-campaign/key",
+              "sha": "abc",
+              "repo": {
+                "id": 42
+              }
+            },
+            "base": {
+              "ref": "main",
+              "repo": {
+                "id": 42
+              }
+            }
+          }
+        }
+      ],
+      "actions": [
+        {
+          "call": "request",
+          "number": 9,
+          "expected": {
+            "branch": "offing-campaign/key",
+            "baseBranch": "main",
+            "head": "abc",
+            "bodySha256": "c232994ed71601b709db13d6623d1e1fdada9d4bd17496f0567b1e15c73a2e2e"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "forge-find-many",
+    "input": {
+      "op": "forge",
+      "target": {
+        "repo": "o/r",
+        "baseBranch": "main",
+        "gitlab": false,
+        "origin": "https://api.github.com/",
+        "token": "tok",
+        "actorId": 7
+      },
+      "responses": [
+        {
+          "body": {
+            "id": 42,
+            "full_name": "o/r",
+            "archived": false,
+            "default_branch": "main"
+          }
+        },
+        {
+          "body": {
+            "id": 7
+          }
+        },
+        {
+          "body": [
+            {
+              "iid": 1
+            },
+            {
+              "iid": 2
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "call": "find",
+          "branch": "b"
+        }
+      ]
+    }
+  },
+  {
+    "id": "forge-find-one",
+    "input": {
+      "op": "forge",
+      "target": {
+        "repo": "o/r",
+        "baseBranch": "main",
+        "gitlab": false,
+        "origin": "https://api.github.com/",
+        "token": "tok",
+        "actorId": 7
+      },
+      "responses": [
+        {
+          "body": {
+            "id": 42,
+            "full_name": "o/r",
+            "archived": false,
+            "default_branch": "main"
+          }
+        },
+        {
+          "body": {
+            "id": 7
+          }
+        },
+        {
+          "body": [
+            {
+              "number": 5
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "call": "find",
+          "branch": "b"
+        }
+      ]
+    }
+  },
+  {
+    "id": "forge-close",
+    "input": {
+      "op": "forge",
+      "target": {
+        "repo": "o/r",
+        "baseBranch": "main",
+        "gitlab": false,
+        "origin": "https://api.github.com/",
+        "token": "tok",
+        "actorId": 7
+      },
+      "responses": [
+        {
+          "body": {
+            "id": 42,
+            "full_name": "o/r",
+            "archived": false,
+            "default_branch": "main"
+          }
+        },
+        {
+          "body": {
+            "id": 7
+          }
+        },
+        {
+          "body": {}
+        }
+      ],
+      "actions": [
+        {
+          "call": "close",
+          "number": 9
+        }
+      ]
+    }
+  },
+  {
+    "id": "forge-signals-github",
+    "input": {
+      "op": "forge",
+      "target": {
+        "repo": "o/r",
+        "baseBranch": "main",
+        "gitlab": false,
+        "origin": "https://api.github.com/",
+        "token": "tok",
+        "actorId": 7
+      },
+      "responses": [
+        {
+          "body": {
+            "id": 42,
+            "full_name": "o/r",
+            "archived": false,
+            "default_branch": "main"
+          }
+        },
+        {
+          "body": {
+            "id": 7
+          }
+        },
+        {
+          "body": {
+            "total_count": 1,
+            "check_runs": [
+              {
+                "head_sha": "abc",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          }
+        },
+        {
+          "body": {
+            "total_count": 0,
+            "state": "pending"
+          }
+        },
+        {
+          "body": []
+        }
+      ],
+      "actions": [
+        {
+          "call": "signals",
+          "number": 9,
+          "head": "abc",
+          "found": {}
+        }
+      ]
+    }
+  },
+  {
+    "id": "forge-gitlab-open-signals",
+    "input": {
+      "op": "forge",
+      "target": {
+        "repo": "g/p",
+        "baseBranch": "main",
+        "gitlab": true,
+        "origin": "https://gitlab.com",
+        "token": "tok",
+        "actorId": 7
+      },
+      "responses": [
+        {
+          "body": {
+            "id": 42,
+            "path_with_namespace": "g/p",
+            "archived": false,
+            "default_branch": "main"
+          }
+        },
+        {
+          "body": {
+            "id": 7
+          }
+        },
+        {
+          "status": 404,
+          "body": {}
+        },
+        {
+          "body": {
+            "approvals": true
+          }
+        }
+      ],
+      "actions": [
+        {
+          "call": "signals",
+          "number": 9,
+          "head": "abc",
+          "found": {
+            "head_pipeline": {
+              "sha": "abc",
+              "status": "success"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "run-transition",
+    "input": {
+      "op": "campaignRun",
+      "action": "transition",
+      "state": {
+        "id": "c1",
+        "batching": {
+          "size": 2,
+          "concurrency": 2,
+          "minGapMinutes": 5,
+          "maxFailureRate": 0.5
+        },
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "o/r0",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r1",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r2",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 2,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r3",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 2,
+            "status": "queued",
+            "transitions": []
+          }
+        ]
+      },
+      "status": "running",
+      "clock": 1764291600000
+    }
+  },
+  {
+    "id": "run-transition-earlier-clock",
+    "input": {
+      "op": "campaignRun",
+      "action": "transition",
+      "state": {
+        "id": "c1",
+        "batching": {
+          "size": 2,
+          "concurrency": 2,
+          "minGapMinutes": 5,
+          "maxFailureRate": 0.5
+        },
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "o/r0",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "failed",
+            "transitions": [
+              {
+                "from": "queued",
+                "to": "failed",
+                "at": "2026-11-28T01:00:00.000Z"
+              }
+            ]
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r1",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r2",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 2,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r3",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 2,
+            "status": "queued",
+            "transitions": []
+          }
+        ]
+      },
+      "status": "queued",
+      "clock": 1764291000000
+    }
+  },
+  {
+    "id": "run-gap",
+    "input": {
+      "op": "campaignRun",
+      "action": "gap",
+      "state": {
+        "id": "c1",
+        "batching": {
+          "size": 2,
+          "concurrency": 2,
+          "minGapMinutes": 5,
+          "maxFailureRate": 0.5
+        },
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "o/r0",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "failed",
+            "transitions": [
+              {
+                "from": "queued",
+                "to": "failed",
+                "at": "2026-11-28T01:00:00.000Z"
+              }
+            ]
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r1",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r2",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 2,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r3",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 2,
+            "status": "queued",
+            "transitions": []
+          }
+        ]
+      },
+      "batch": 2,
+      "now": 1764291900000
+    }
+  },
+  {
+    "id": "run-gap-open",
+    "input": {
+      "op": "campaignRun",
+      "action": "gap",
+      "state": {
+        "id": "c1",
+        "batching": {
+          "size": 2,
+          "concurrency": 2,
+          "minGapMinutes": 5,
+          "maxFailureRate": 0.5
+        },
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "o/r0",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "failed",
+            "transitions": [
+              {
+                "from": "queued",
+                "to": "failed",
+                "at": "2026-11-28T01:00:00.000Z"
+              }
+            ]
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r1",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r2",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 2,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r3",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 2,
+            "status": "queued",
+            "transitions": []
+          }
+        ]
+      },
+      "batch": 2,
+      "now": 1764293100000
+    }
+  },
+  {
+    "id": "run-control-pause",
+    "input": {
+      "op": "campaignRun",
+      "action": "control",
+      "state": {
+        "id": "c1",
+        "batching": {
+          "size": 2,
+          "concurrency": 2,
+          "minGapMinutes": 5,
+          "maxFailureRate": 0.5
+        },
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "o/r0",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r1",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r2",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 2,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r3",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 2,
+            "status": "queued",
+            "transitions": []
+          }
+        ]
+      },
+      "control": "pause"
+    }
+  },
+  {
+    "id": "run-control-resume",
+    "input": {
+      "op": "campaignRun",
+      "action": "control",
+      "state": {
+        "id": "c1",
+        "batching": {
+          "size": 2,
+          "concurrency": 2,
+          "minGapMinutes": 5,
+          "maxFailureRate": 0.5
+        },
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "o/r0",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r1",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r2",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 2,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r3",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 2,
+            "status": "queued",
+            "transitions": []
+          }
+        ],
+        "rollout": {
+          "state": "paused"
+        }
+      },
+      "control": "resume"
+    }
+  },
+  {
+    "id": "run-control-retry-one",
+    "input": {
+      "op": "campaignRun",
+      "action": "control",
+      "state": {
+        "id": "c1",
+        "batching": {
+          "size": 2,
+          "concurrency": 2,
+          "minGapMinutes": 5,
+          "maxFailureRate": 0.5
+        },
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "o/r0",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "failed",
+            "transitions": [
+              {
+                "from": "queued",
+                "to": "failed",
+                "at": "2026-11-28T01:00:00.000Z"
+              }
+            ]
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r1",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r2",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 2,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r3",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 2,
+            "status": "queued",
+            "transitions": []
+          }
+        ]
+      },
+      "control": "retry",
+      "repository": "o/r0",
+      "clock": 1764291600000
+    }
+  },
+  {
+    "id": "run-control-retry-ambiguous",
+    "input": {
+      "op": "campaignRun",
+      "action": "control",
+      "state": {
+        "id": "c1",
+        "batching": {
+          "size": 2,
+          "concurrency": 2,
+          "minGapMinutes": 5,
+          "maxFailureRate": 0.5
+        },
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "o/r0",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "failed",
+            "transitions": [
+              {
+                "from": "queued",
+                "to": "failed",
+                "at": "2026-11-28T01:00:00.000Z"
+              }
+            ]
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r1",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r2",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 2,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r3",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 2,
+            "status": "queued",
+            "transitions": []
+          }
+        ]
+      },
+      "control": "retry",
+      "repository": "r0",
+      "clock": 1764291600000
+    }
+  },
+  {
+    "id": "run-control-retry-all",
+    "input": {
+      "op": "campaignRun",
+      "action": "control",
+      "state": {
+        "id": "c1",
+        "batching": {
+          "size": 2,
+          "concurrency": 2,
+          "minGapMinutes": 5,
+          "maxFailureRate": 0.5
+        },
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "o/r0",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "failed",
+            "transitions": [
+              {
+                "from": "queued",
+                "to": "failed",
+                "at": "2026-11-28T01:00:00.000Z"
+              }
+            ]
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r1",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r2",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 2,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r3",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 2,
+            "status": "queued",
+            "transitions": []
+          }
+        ],
+        "checkedBatch": 2
+      },
+      "control": "retry",
+      "clock": 1764291600000
+    }
+  },
+  {
+    "id": "run-control-cancel",
+    "input": {
+      "op": "campaignRun",
+      "action": "control",
+      "state": {
+        "id": "c1",
+        "batching": {
+          "size": 2,
+          "concurrency": 2,
+          "minGapMinutes": 5,
+          "maxFailureRate": 0.5
+        },
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "o/r0",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r1",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r2",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 2,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r3",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 2,
+            "status": "queued",
+            "transitions": []
+          }
+        ]
+      },
+      "control": "cancel",
+      "clock": 1764291600000
+    }
+  },
+  {
+    "id": "run-control-cancelled-error",
+    "input": {
+      "op": "campaignRun",
+      "action": "control",
+      "state": {
+        "id": "c1",
+        "batching": {
+          "size": 2,
+          "concurrency": 2,
+          "minGapMinutes": 5,
+          "maxFailureRate": 0.5
+        },
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "o/r0",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r1",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r2",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 2,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r3",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 2,
+            "status": "queued",
+            "transitions": []
+          }
+        ],
+        "rollout": {
+          "state": "cancelled"
+        }
+      },
+      "control": "resume"
+    }
+  },
+  {
+    "id": "run-campaign-one-batch",
+    "input": {
+      "op": "campaignRun",
+      "action": "run",
+      "state": {
+        "id": "c1",
+        "batching": {
+          "size": 2,
+          "concurrency": 2,
+          "minGapMinutes": 5,
+          "maxFailureRate": 0.5
+        },
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "o/r0",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r1",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r2",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 2,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r3",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 2,
+            "status": "queued",
+            "transitions": []
+          }
+        ]
+      },
+      "clock": 1764291600000,
+      "oneBatch": true,
+      "checkpoint": "run1"
+    }
+  },
+  {
+    "id": "run-campaign-pause-limit",
+    "input": {
+      "op": "campaignRun",
+      "action": "run",
+      "state": {
+        "id": "c1",
+        "batching": {
+          "size": 2,
+          "concurrency": 2,
+          "minGapMinutes": 5,
+          "maxFailureRate": 0
+        },
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "o/r0",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r1",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r2",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r3",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "queued",
+            "transitions": []
+          }
+        ]
+      },
+      "clock": 1764291600000,
+      "outcomes": {
+        "o/r0": {
+          "status": "failed",
+          "reason": "bad"
+        },
+        "o/r1": {
+          "status": "failed",
+          "reason": "bad"
+        },
+        "o/r2": {
+          "status": "failed",
+          "reason": "bad"
+        },
+        "o/r3": {
+          "status": "failed",
+          "reason": "bad"
+        }
+      }
+    }
+  },
+  {
+    "id": "run-campaign-no-pending",
+    "input": {
+      "op": "campaignRun",
+      "action": "run",
+      "state": {
+        "id": "c1",
+        "batching": {
+          "size": 2,
+          "concurrency": 2,
+          "minGapMinutes": 5,
+          "maxFailureRate": 0.5
+        },
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "o/r0",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "verified",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r1",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "verified",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r2",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 2,
+            "status": "verified",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r3",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 2,
+            "status": "verified",
+            "transitions": []
+          }
+        ]
+      },
+      "clock": 1764291600000
+    }
+  },
+  {
+    "id": "run-inputs-valid",
+    "input": {
+      "op": "runInputs",
+      "raw": "[{\"host\":\"https://github.com\",\"name\":\"o/r\",\"checkout\":\"./repo\",\"recording\":\"turns.json\",\"finding\":\"f1\"}]"
+    }
+  },
+  {
+    "id": "run-inputs-duplicate",
+    "input": {
+      "op": "runInputs",
+      "raw": "[{\"host\":\"https://github.com\",\"name\":\"o/r\",\"checkout\":\"./repo\",\"recording\":\"turns.json\",\"finding\":\"f1\"},{\"host\":\"https://github.com\",\"name\":\"o/r\",\"checkout\":\"./repo2\",\"recording\":\"turns.json\",\"finding\":\"f2\"}]"
+    }
+  },
+  {
+    "id": "run-inputs-invalid",
+    "input": {
+      "op": "runInputs",
+      "raw": "[]"
+    }
+  },
+  {
+    "id": "run-inputs-missing",
+    "input": {
+      "op": "runInputs"
+    }
+  },
+  {
+    "id": "run-inputs-extra",
+    "input": {
+      "op": "runInputs",
+      "raw": "[{\"host\":\"h\",\"name\":\"n\",\"checkout\":\"c\",\"recording\":\"r\",\"finding\":\"f\",\"extra\":1}]"
+    }
+  },
+  {
+    "id": "plan-tests-pass-empty",
+    "input": {
+      "op": "planUtilities",
+      "action": "testsPass",
+      "runs": []
+    }
+  },
+  {
+    "id": "plan-tests-pass",
+    "input": {
+      "op": "planUtilities",
+      "action": "testsPass",
+      "runs": [
+        {
+          "name": "t",
+          "command": [
+            "node",
+            "test"
+          ],
+          "attempts": [
+            {
+              "status": "passed",
+              "failures": [],
+              "totals": {
+                "failed": 0
+              },
+              "exitCode": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "plan-tests-pass-mixed",
+    "input": {
+      "op": "planUtilities",
+      "action": "testsPass",
+      "runs": [
+        {
+          "name": "t",
+          "command": [
+            "node",
+            "test"
+          ],
+          "attempts": [
+            {
+              "status": "passed",
+              "failures": [],
+              "totals": {
+                "failed": 0
+              },
+              "exitCode": 0
+            }
+          ]
+        },
+        {
+          "name": "t",
+          "command": [
+            "node",
+            "test"
+          ],
+          "attempts": [
+            {
+              "status": "failed",
+              "failures": [
+                {
+                  "name": "a",
+                  "message": "m",
+                  "file": null
+                }
+              ],
+              "totals": {
+                "failed": 1
+              },
+              "exitCode": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "plan-latest-failures",
+    "input": {
+      "op": "planUtilities",
+      "action": "latestFailures",
+      "runs": [
+        {
+          "name": "t",
+          "command": [
+            "node",
+            "test"
+          ],
+          "attempts": [
+            {
+              "status": "failed",
+              "failures": [
+                {
+                  "name": "a",
+                  "message": "m",
+                  "file": "a.test.js"
+                }
+              ],
+              "totals": {
+                "failed": 1
+              },
+              "exitCode": 1
+            }
+          ]
+        },
+        {
+          "name": "t",
+          "command": [
+            "node",
+            "test"
+          ],
+          "attempts": [
+            {
+              "status": "passed",
+              "failures": [],
+              "totals": {
+                "failed": 0
+              },
+              "exitCode": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "plan-accepts-baseline-pass",
+    "input": {
+      "op": "planUtilities",
+      "action": "acceptsBaseline",
+      "runs": [
+        {
+          "name": "t",
+          "command": [
+            "node",
+            "test"
+          ],
+          "attempts": [
+            {
+              "status": "passed",
+              "failures": [],
+              "totals": {
+                "failed": 0
+              },
+              "exitCode": 0
+            }
+          ]
+        }
+      ],
+      "allowed": []
+    }
+  },
+  {
+    "id": "plan-accepts-baseline-fail-allowed",
+    "input": {
+      "op": "planUtilities",
+      "action": "acceptsBaseline",
+      "runs": [
+        {
+          "name": "t",
+          "command": [
+            "node",
+            "test"
+          ],
+          "attempts": [
+            {
+              "status": "failed",
+              "failures": [
+                {
+                  "name": "a",
+                  "message": "m",
+                  "file": null
+                }
+              ],
+              "totals": {
+                "failed": 1
+              },
+              "exitCode": 1
+            }
+          ]
+        }
+      ],
+      "allowed": [
+        "a"
+      ]
+    }
+  },
+  {
+    "id": "plan-accepts-baseline-fail-not-allowed",
+    "input": {
+      "op": "planUtilities",
+      "action": "acceptsBaseline",
+      "runs": [
+        {
+          "name": "t",
+          "command": [
+            "node",
+            "test"
+          ],
+          "attempts": [
+            {
+              "status": "failed",
+              "failures": [
+                {
+                  "name": "a",
+                  "message": "m",
+                  "file": null
+                }
+              ],
+              "totals": {
+                "failed": 1
+              },
+              "exitCode": 1
+            }
+          ]
+        }
+      ],
+      "allowed": []
+    }
+  },
+  {
+    "id": "plan-accepts-baseline-duplicate",
+    "input": {
+      "op": "planUtilities",
+      "action": "acceptsBaseline",
+      "runs": [
+        {
+          "name": "t",
+          "command": [
+            "node",
+            "test"
+          ],
+          "attempts": [
+            {
+              "status": "failed",
+              "failures": [
+                {
+                  "name": "a",
+                  "message": "m",
+                  "file": null
+                }
+              ],
+              "totals": {
+                "failed": 1
+              },
+              "exitCode": 1
+            }
+          ]
+        },
+        {
+          "name": "t",
+          "command": [
+            "node",
+            "test"
+          ],
+          "attempts": [
+            {
+              "status": "failed",
+              "failures": [
+                {
+                  "name": "a",
+                  "message": "m",
+                  "file": null
+                }
+              ],
+              "totals": {
+                "failed": 1
+              },
+              "exitCode": 1
+            }
+          ]
+        }
+      ],
+      "allowed": [
+        "a"
+      ]
+    }
+  },
+  {
+    "id": "plan-accepts-baseline-mixed",
+    "input": {
+      "op": "planUtilities",
+      "action": "acceptsBaseline",
+      "runs": [
+        {
+          "name": "t",
+          "command": [
+            "node",
+            "test"
+          ],
+          "attempts": [
+            {
+              "status": "passed",
+              "failures": [],
+              "totals": {
+                "failed": 0
+              },
+              "exitCode": 0
+            }
+          ]
+        },
+        {
+          "name": "t",
+          "command": [
+            "node",
+            "test"
+          ],
+          "attempts": [
+            {
+              "status": "failed",
+              "failures": [
+                {
+                  "name": "a",
+                  "message": "m",
+                  "file": null
+                }
+              ],
+              "totals": {
+                "failed": 1
+              },
+              "exitCode": 1
+            }
+          ]
+        }
+      ],
+      "allowed": [
+        "a"
+      ]
+    }
+  },
+  {
+    "id": "plan-accepts-baseline-unnamed",
+    "input": {
+      "op": "planUtilities",
+      "action": "acceptsBaseline",
+      "runs": [
+        {
+          "name": "t",
+          "command": [
+            "node",
+            "test"
+          ],
+          "attempts": [
+            {
+              "status": "failed",
+              "failures": [
+                {
+                  "name": "(unnamed test)",
+                  "message": "m",
+                  "file": null
+                }
+              ],
+              "totals": {
+                "failed": 1
+              },
+              "exitCode": 1
+            }
+          ]
+        }
+      ],
+      "allowed": [
+        "(unnamed test)"
+      ]
+    }
+  },
+  {
+    "id": "plan-replay-prompt",
+    "input": {
+      "op": "planUtilities",
+      "action": "replayLoopPrompt",
+      "packets": [
+        {
+          "findingId": "f1",
+          "title": "SECRET",
+          "affectedFiles": [
+            "a.ts"
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "name": "t",
+          "command": [
+            "node",
+            "test"
+          ],
+          "attempts": [
+            {
+              "status": "failed",
+              "failures": [
+                {
+                  "name": "SECRET",
+                  "message": "bad SECRET",
+                  "file": "SECRET.js"
+                }
+              ],
+              "totals": {
+                "failed": 1
+              },
+              "exitCode": 1
+            }
+          ]
+        }
+      ],
+      "files": [
+        "SECRET.ts"
+      ]
+    }
+  },
+  {
+    "id": "run-campaign-snapshots",
+    "input": {
+      "op": "campaignRun",
+      "action": "run",
+      "state": {
+        "id": "c1",
+        "batching": {
+          "size": 2,
+          "concurrency": 1,
+          "minGapMinutes": 5,
+          "maxFailureRate": 0.5
+        },
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "o/r0",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r1",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "queued",
+            "transitions": []
+          }
+        ]
+      },
+      "clock": 1764291600000,
+      "oneBatch": true,
+      "checkpoint": "run7",
+      "captureSnapshots": true,
+      "outcomes": {
+        "o/r0": {
+          "status": "failed",
+          "reason": "test-failure"
+        },
+        "o/r1": {
+          "status": "verified"
+        }
+      }
+    }
+  }
+]
