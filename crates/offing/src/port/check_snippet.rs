@@ -1,7 +1,5 @@
 //! Port of `src/check-snippet.ts`.
 
-use std::sync::atomic::{AtomicUsize, Ordering};
-
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
@@ -10,6 +8,7 @@ use crate::port::fix_hint::with_fix_hints;
 use crate::port::offing_error::{PortError, PortResult};
 use crate::port::required::{CoreResult, JsError, js_trim, required};
 use crate::port::snippet_runtime::SnippetProjectFile;
+use crate::port::temp_dir::TempDir;
 use crate::types::{Finding, ScanResult};
 
 pub const CHECK_SNIPPET_SCHEMA_VERSION: &str = "offing.check-snippet.v1";
@@ -120,46 +119,6 @@ fn from_js(error: JsError) -> PortError {
     }
 }
 
-fn private_temp_dir(prefix: &str) -> std::io::Result<std::path::PathBuf> {
-    use std::collections::hash_map::RandomState;
-    use std::hash::{BuildHasher, Hasher};
-    static NEXT: AtomicUsize = AtomicUsize::new(0);
-    loop {
-        let mut hasher = RandomState::new().build_hasher();
-        hasher.write_usize(NEXT.fetch_add(1, Ordering::Relaxed));
-        hasher.write_u32(std::process::id());
-        let path = std::env::temp_dir().join(format!("{prefix}-{:016x}", hasher.finish()));
-        let mut builder = std::fs::DirBuilder::new();
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::DirBuilderExt;
-            builder.mode(0o700);
-        }
-        match builder.create(&path) {
-            Ok(()) => return Ok(path),
-            Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => continue,
-            Err(error) => return Err(error),
-        }
-    }
-}
-
-struct TempRoot {
-    path: std::path::PathBuf,
-}
-
-impl TempRoot {
-    fn new() -> Self {
-        let path = private_temp_dir("offing-snippet").expect("create snippet temp directory");
-        Self { path }
-    }
-}
-
-impl Drop for TempRoot {
-    fn drop(&mut self) {
-        let _ = std::fs::remove_dir_all(&self.path);
-    }
-}
-
 /// The scan boundary injected while `src/detectors/index.ts` belongs to another package.
 pub type SnippetScan<'a> = &'a dyn Fn(&str) -> CoreResult<ScanResult>;
 
@@ -187,13 +146,13 @@ pub fn check_snippet(input: &SnippetInput, scan: Option<SnippetScan<'_>>) -> Por
             "deferred: src/detectors/index.ts builtInDetectors is not wired yet",
         ));
     };
-    let root = TempRoot::new();
-    let target = root.path.join(path);
+    let root = TempDir::new("snippet");
+    let target = root.path().join(path);
     if let Some(parent) = target.parent() {
         std::fs::create_dir_all(parent).map_err(|error| PortError::plain(error.to_string()))?;
     }
     std::fs::write(&target, content).map_err(|error| PortError::plain(error.to_string()))?;
-    let directory = root.path.to_string_lossy().into_owned();
+    let directory = root.path().to_string_lossy().into_owned();
     let result = scan(&directory).map_err(from_js)?;
     // The injected scan stands for `options.scan`, where TypeScript skips symbol findings.
     let symbols: Vec<Finding> = Vec::new();

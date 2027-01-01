@@ -1,8 +1,10 @@
 //! Port of `src/image-scan/archive.ts`.
 
-use std::borrow::Cow;
+use std::cell::Cell;
 use std::collections::{HashMap, HashSet};
-use std::io::Read;
+use std::fs::File;
+use std::io::{self, BufReader, Cursor, Read};
+use std::rc::Rc;
 use std::sync::LazyLock;
 
 use flate2::read::MultiGzDecoder;
@@ -118,14 +120,13 @@ fn posix_basename(path: &str) -> &str {
 }
 
 #[derive(Clone, Debug)]
-pub struct TarEntry<'a> {
+pub struct TarEntry {
     pub path: String,
     pub type_flag: u8,
     pub size: u64,
-    pub data: &'a [u8],
 }
 
-impl TarEntry<'_> {
+impl TarEntry {
     fn is_directory(&self) -> bool {
         self.type_flag == b'5'
     }
@@ -133,6 +134,13 @@ impl TarEntry<'_> {
     fn is_regular(&self) -> bool {
         matches!(self.type_flag, b'0' | 0 | b'7')
     }
+}
+
+/// ```typescript
+/// regular(entry: ReadEntry): boolean
+/// ```
+pub fn regular(entry: &TarEntry) -> bool {
+    entry.is_regular()
 }
 
 fn field_text(bytes: &[u8]) -> String {
@@ -195,87 +203,234 @@ fn parse_pax(data: &[u8]) -> PortResult<HashMap<String, String>> {
     Ok(values)
 }
 
-fn decode_stream(data: &[u8]) -> PortResult<Cow<'_, [u8]>> {
-    if data.starts_with(&[0x1f, 0x8b]) {
-        let decoder = MultiGzDecoder::new(data);
-        let mut limited = decoder.take(MAX_ARCHIVE_BYTES.saturating_add(1));
-        let mut output = Vec::new();
-        limited
-            .read_to_end(&mut output)
-            .map_err(|error| plain(error.to_string()))?;
-        if output.len() as u64 > MAX_ARCHIVE_BYTES {
+struct CountingReader<R> {
+    inner: R,
+    bytes: Rc<Cell<u64>>,
+}
+
+impl<R: Read> Read for CountingReader<R> {
+    fn read(&mut self, buffer: &mut [u8]) -> io::Result<usize> {
+        let read = self.inner.read(buffer)?;
+        self.bytes.set(self.bytes.get().saturating_add(read as u64));
+        Ok(read)
+    }
+}
+
+struct RatioLimitedReader<R> {
+    inner: R,
+    compressed: Rc<Cell<u64>>,
+    output: u64,
+}
+
+impl<R: Read> Read for RatioLimitedReader<R> {
+    fn read(&mut self, buffer: &mut [u8]) -> io::Result<usize> {
+        let read = self.inner.read(buffer)?;
+        if read == 0 {
+            return Ok(0);
+        }
+        self.output = self.output.saturating_add(read as u64);
+        if self.output > MAX_ARCHIVE_BYTES {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidData,
+                "Image archive exceeds the entry or size limit.",
+            ));
+        }
+        let compressed = self.compressed.get().max(1);
+        if self.output > compressed.saturating_mul(1000) {
+            let ratio = self.output as f64 / compressed as f64;
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidData,
+                format!("max decompression ratio exceeded: {ratio:.2} > 1000"),
+            ));
+        }
+        Ok(read)
+    }
+}
+
+fn decode_stream<'a, R: Read + 'a>(mut reader: R) -> PortResult<Box<dyn Read + 'a>> {
+    let mut prefix = Vec::with_capacity(2);
+    let mut byte = [0u8; 1];
+    while prefix.len() < 2 {
+        match reader.read(&mut byte) {
+            Ok(0) => break,
+            Ok(_) => prefix.push(byte[0]),
+            Err(error) if error.kind() == io::ErrorKind::Interrupted => {}
+            Err(error) => return Err(plain(error.to_string())),
+        }
+    }
+    let gzip = prefix.len() == 2 && prefix[0] == 0x1f && prefix[1] == 0x8b;
+    let stream = Cursor::new(prefix).chain(reader);
+    if gzip {
+        let compressed = Rc::new(Cell::new(0));
+        let counting = CountingReader {
+            inner: stream,
+            bytes: Rc::clone(&compressed),
+        };
+        let decoder = MultiGzDecoder::new(counting);
+        Ok(Box::new(RatioLimitedReader {
+            inner: decoder,
+            compressed,
+            output: 0,
+        }))
+    } else {
+        Ok(Box::new(stream))
+    }
+}
+
+fn read_exact_or_truncated<R: Read>(reader: &mut R, mut buffer: &mut [u8]) -> PortResult<()> {
+    while !buffer.is_empty() {
+        match reader.read(buffer) {
+            Ok(0) => return Err(plain("Image archive was truncated while reading.")),
+            Ok(read) => {
+                let (_, rest) = buffer.split_at_mut(read);
+                buffer = rest;
+            }
+            Err(error) if error.kind() == io::ErrorKind::Interrupted => {}
+            Err(error) => return Err(plain(error.to_string())),
+        }
+    }
+    Ok(())
+}
+
+fn skip_exact<R: Read>(reader: &mut R, mut remaining: u64) -> PortResult<()> {
+    let mut buffer = [0u8; 64 * 1024];
+    while remaining > 0 {
+        let want = remaining.min(buffer.len() as u64) as usize;
+        match reader.read(&mut buffer[..want]) {
+            Ok(0) => return Err(plain("Image archive was truncated while reading.")),
+            Ok(read) => remaining -= read as u64,
+            Err(error) if error.kind() == io::ErrorKind::Interrupted => {}
+            Err(error) => return Err(plain(error.to_string())),
+        }
+    }
+    Ok(())
+}
+
+fn skip_padding<R: Read>(reader: &mut R, size: u64) -> PortResult<()> {
+    let padding = (512 - size % 512) % 512;
+    skip_exact(reader, padding)
+}
+
+fn read_block<R: Read>(reader: &mut R, block: &mut [u8; 512]) -> PortResult<bool> {
+    let mut filled = 0;
+    while filled < block.len() {
+        match reader.read(&mut block[filled..]) {
+            Ok(0) => return Ok(false),
+            Ok(read) => filled += read,
+            Err(error) if error.kind() == io::ErrorKind::Interrupted => {}
+            Err(error) => return Err(plain(error.to_string())),
+        }
+    }
+    Ok(true)
+}
+
+struct BoundedReader<'a, R> {
+    inner: &'a mut R,
+    remaining: u64,
+}
+
+impl<R: Read> Read for BoundedReader<'_, R> {
+    fn read(&mut self, buffer: &mut [u8]) -> io::Result<usize> {
+        if self.remaining == 0 {
+            return Ok(0);
+        }
+        let limit = usize::try_from(self.remaining)
+            .unwrap_or(usize::MAX)
+            .min(buffer.len());
+        let read = self.inner.read(&mut buffer[..limit])?;
+        self.remaining -= read as u64;
+        Ok(read)
+    }
+}
+
+struct TarStream<R> {
+    reader: R,
+    next_path: Option<String>,
+}
+
+impl<R: Read> TarStream<R> {
+    fn new(reader: R) -> Self {
+        Self {
+            reader,
+            next_path: None,
+        }
+    }
+
+    fn next_entry(&mut self) -> PortResult<Option<TarEntry>> {
+        loop {
+            let mut block = [0u8; 512];
+            if !read_block(&mut self.reader, &mut block)? {
+                return Ok(None);
+            }
+            if block.iter().all(|byte| *byte == 0) {
+                return Ok(None);
+            }
+            let mut name = field_text(&block[..100]);
+            let prefix = field_text(&block[345..500]);
+            if !prefix.is_empty() {
+                name = format!("{prefix}/{name}");
+            }
+            let size = octal_or_binary(&block[124..136]).unwrap_or(0);
+            let type_flag = block[156];
+            let path = self.next_path.take().unwrap_or(name);
+            if !matches!(type_flag, b'L' | b'x' | b'g') {
+                return Ok(Some(TarEntry {
+                    path,
+                    type_flag,
+                    size,
+                }));
+            }
+            if size > MAX_TAR_META_BYTES {
+                return Err(plain("Image metadata exceeds the size limit."));
+            }
+            let body = self.read_body(size)?;
+            match type_flag {
+                b'L' => self.next_path = Some(field_text(&body)),
+                _ => {
+                    let fields = parse_pax(&body)?;
+                    if let Some(path) = fields.get("path") {
+                        self.next_path = Some(path.clone());
+                    }
+                }
+            }
+        }
+    }
+
+    fn read_body(&mut self, size: u64) -> PortResult<Vec<u8>> {
+        if size > MAX_ARCHIVE_BYTES {
             return Err(plain("Image archive exceeds the entry or size limit."));
         }
-        Ok(Cow::Owned(output))
-    } else {
-        Ok(Cow::Borrowed(data))
-    }
-}
-
-fn parse_tar(data: &[u8]) -> PortResult<Vec<TarEntry<'_>>> {
-    let mut entries = Vec::new();
-    let mut at = 0usize;
-    let mut next_path: Option<String> = None;
-    let mut next_size: Option<u64> = None;
-    while at + 512 <= data.len() {
-        let header = &data[at..at + 512];
-        if header.iter().all(|byte| *byte == 0) {
-            break;
-        }
-        let mut name = field_text(&header[..100]);
-        let prefix = field_text(&header[345..500]);
-        if !prefix.is_empty() {
-            name = format!("{prefix}/{name}");
-        }
-        let size = octal_or_binary(&header[124..136]).unwrap_or(0);
-        let type_flag = header[156];
-        let size_value = next_size.take().unwrap_or(size);
-        let path_value = next_path.take().unwrap_or(name);
-        if matches!(type_flag, b'L' | b'x' | b'g') && size_value > MAX_TAR_META_BYTES {
-            return Err(plain("Image metadata exceeds the size limit."));
-        }
-        let data_start = at + 512;
-        let size_usize = usize::try_from(size_value)
+        let length = usize::try_from(size)
             .map_err(|_| plain("Image archive was truncated while reading."))?;
-        let data_end = data_start
-            .checked_add(size_usize)
-            .ok_or_else(|| plain("Image archive was truncated while reading."))?;
-        if data_end > data.len() {
-            return Err(plain("Image archive was truncated while reading."));
-        }
-        let body = &data[data_start..data_end];
-        at = data_start
-            .checked_add(size_usize.div_ceil(512).saturating_mul(512))
-            .ok_or_else(|| plain("Image archive was truncated while reading."))?;
-        match type_flag {
-            b'L' => {
-                next_path = Some(field_text(body));
-                continue;
-            }
-            b'x' | b'g' => {
-                let fields = parse_pax(body)?;
-                if let Some(path) = fields.get("path") {
-                    next_path = Some(path.clone());
-                }
-                continue;
-            }
-            _ => {}
-        }
-        entries.push(TarEntry {
-            path: path_value,
-            type_flag,
-            size: size_value,
-            data: body,
-        });
+        let mut body = vec![0u8; length];
+        read_exact_or_truncated(&mut self.reader, &mut body)?;
+        skip_padding(&mut self.reader, size)?;
+        Ok(body)
     }
-    Ok(entries)
-}
 
-/// ```typescript
-/// regular(entry: ReadEntry): boolean
-/// ```
-pub fn regular(entry: &TarEntry<'_>) -> bool {
-    entry.is_regular()
+    fn skip_body(&mut self, entry: &TarEntry) -> PortResult<()> {
+        skip_exact(&mut self.reader, entry.size)?;
+        skip_padding(&mut self.reader, entry.size)
+    }
+
+    fn stream_body<T>(
+        &mut self,
+        size: u64,
+        read: impl FnOnce(&mut BoundedReader<'_, R>) -> PortResult<T>,
+    ) -> PortResult<T> {
+        let value = {
+            let mut body = BoundedReader {
+                inner: &mut self.reader,
+                remaining: size,
+            };
+            let value = read(&mut body)?;
+            let remaining = body.remaining;
+            skip_exact(&mut body, remaining)?;
+            value
+        };
+        skip_padding(&mut self.reader, size)?;
+        Ok(value)
+    }
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -292,7 +447,7 @@ pub fn budget() -> Budget {
     Budget::default()
 }
 
-fn consume_entry(limits: &mut Budget, entry: &TarEntry<'_>) -> PortResult<()> {
+fn consume_entry(limits: &mut Budget, entry: &TarEntry) -> PortResult<()> {
     limits.entries += 1;
     limits.payload = limits.payload.saturating_add(entry.size);
     if limits.entries > MAX_ENTRIES || limits.payload > MAX_ARCHIVE_BYTES {
@@ -301,12 +456,17 @@ fn consume_entry(limits: &mut Budget, entry: &TarEntry<'_>) -> PortResult<()> {
     Ok(())
 }
 
-fn metadata(entry: &TarEntry<'_>, limits: &mut Budget) -> PortResult<String> {
+fn metadata<R: Read>(
+    entry: &TarEntry,
+    limits: &mut Budget,
+    tar: &mut TarStream<R>,
+) -> PortResult<String> {
     limits.metadata = limits.metadata.saturating_add(entry.size);
     if entry.size > MAX_METADATA_ENTRY_BYTES || limits.metadata > MAX_METADATA_BYTES {
         return Err(plain("Image metadata exceeds the size limit."));
     }
-    Ok(String::from_utf8_lossy(entry.data).into_owned())
+    let body = tar.read_body(entry.size)?;
+    Ok(String::from_utf8_lossy(&body).into_owned())
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -355,14 +515,24 @@ pub fn parse_manifest(document: &Value) -> PortResult<Manifest> {
     })
 }
 
-fn read_manifest_from(entries: &[TarEntry<'_>], limits: &mut Budget) -> PortResult<Manifest> {
-    for entry in entries {
-        consume_entry(limits, entry)?;
-        if archive_path(&Value::String(entry.path.clone()))? == "manifest.json" && regular(entry) {
-            let text = metadata(entry, limits)?;
+fn open_archive(path: &str) -> PortResult<Box<dyn Read>> {
+    let file = File::open(path).map_err(|error| {
+        plain(crate::port::offing_error::node_fs_error(&error, "open", path).message)
+    })?;
+    decode_stream(BufReader::with_capacity(128 * 1024, file))
+}
+
+fn read_manifest(path: &str) -> PortResult<Manifest> {
+    let mut tar = TarStream::new(open_archive(path)?);
+    let mut limits = budget();
+    while let Some(entry) = tar.next_entry()? {
+        consume_entry(&mut limits, &entry)?;
+        if archive_path(&Value::String(entry.path.clone()))? == "manifest.json" && regular(&entry) {
+            let text = metadata(&entry, &mut limits, &mut tar)?;
             let document = crate::port::offing_error::js_json_parse(&text)?;
             return parse_manifest(&document);
         }
+        tar.skip_body(&entry)?;
     }
     Err(plain(
         "Missing manifest.json; use docker image save to create the archive.",
@@ -387,39 +557,44 @@ fn whiteout(layer: &mut Layer, path: &str, name: &str) {
     }
 }
 
-fn read_layer_bytes(bytes: &[u8], limits: &mut Budget) -> PortResult<Layer> {
-    let decoded = decode_stream(bytes)?;
-    let entries = parse_tar(&decoded)?;
+fn read_layer<R: Read>(source: &mut R, limits: &mut Budget) -> PortResult<Layer> {
+    let decoded = decode_stream(source)?;
+    let mut tar = TarStream::new(decoded);
     let mut layer = Layer::default();
-    for entry in &entries {
-        consume_entry(limits, entry)?;
+    while let Some(entry) = tar.next_entry()? {
+        consume_entry(limits, &entry)?;
         let path = archive_path(&Value::String(entry.path.clone()))?;
-        let path_str = path.as_str();
-        let name = posix_basename(path_str);
+        let name = posix_basename(&path).to_owned();
         if name.starts_with(".wh.") {
-            whiteout(&mut layer, path_str, name);
+            whiteout(&mut layer, &path, &name);
+            tar.skip_body(&entry)?;
             continue;
         }
-        layer.files.shift_remove(path_str);
-        let metadata_file = evidence_file(path_str);
-        let binary = RUNTIME_BINARIES.is_match(path_str);
+        layer.files.shift_remove(&path);
+        let metadata_file = evidence_file(&path);
+        let binary = RUNTIME_BINARIES.is_match(&path);
         if entry.is_directory() {
-            layer.non_directories.remove(path_str);
+            layer.non_directories.remove(&path);
             if metadata_file || binary {
-                layer.evidence_directories.insert(path_str.to_owned());
+                layer.evidence_directories.insert(path.clone());
             }
+            tar.skip_body(&entry)?;
             continue;
         }
-        layer.evidence_directories.remove(path_str);
-        layer.non_directories.insert(path_str.to_owned());
-        if !regular(entry) {
+        layer.evidence_directories.remove(&path);
+        layer.non_directories.insert(path.clone());
+        if !entry.is_regular() {
+            tar.skip_body(&entry)?;
             continue;
         }
         if metadata_file {
-            let text = metadata(entry, limits)?;
-            layer.files.insert(path_str.to_owned(), text);
+            let text = metadata(&entry, limits, &mut tar)?;
+            layer.files.insert(path, text);
         } else if binary {
-            layer.files.insert(path_str.to_owned(), String::new());
+            tar.skip_body(&entry)?;
+            layer.files.insert(path, String::new());
+        } else {
+            tar.skip_body(&entry)?;
         }
     }
     Ok(layer)
@@ -487,23 +662,19 @@ pub fn read_archive(path: &str) -> PortResult<ArchiveContents> {
     if !stat.is_file() || stat.len() > MAX_ARCHIVE_BYTES {
         return Err(plain("Expected a regular image archive up to 8 GiB."));
     }
-    let bytes = std::fs::read(path).map_err(|error| {
-        plain(crate::port::offing_error::node_fs_error(&error, "open", path).message)
-    })?;
-    let decoded = decode_stream(&bytes)?;
-    let entries = parse_tar(&decoded)?;
-    let mut limits = budget();
-    let manifest = read_manifest_from(&entries, &mut limits)?;
+    let manifest = read_manifest(path)?;
+    let mut tar = TarStream::new(open_archive(path)?);
     let mut limits = budget();
     let mut layer_limits = budget();
     let wanted: HashSet<&str> = manifest.layers.iter().map(String::as_str).collect();
     let mut layers: HashMap<String, Layer> = HashMap::new();
     let mut config: Option<Value> = None;
     let mut manifest_seen = false;
-    for entry in &entries {
-        consume_entry(&mut limits, entry)?;
+    while let Some(entry) = tar.next_entry()? {
+        consume_entry(&mut limits, &entry)?;
         let path = archive_path(&Value::String(entry.path.clone()))?;
-        if !regular(entry) {
+        if !regular(&entry) {
+            tar.skip_body(&entry)?;
             continue;
         }
         if path == "manifest.json" {
@@ -511,8 +682,9 @@ pub fn read_archive(path: &str) -> PortResult<ArchiveContents> {
                 return Err(plain("Duplicate image manifest."));
             }
             manifest_seen = true;
+            tar.skip_body(&entry)?;
         } else if path == manifest.config {
-            let text = metadata(entry, &mut limits)?;
+            let text = metadata(&entry, &mut limits, &mut tar)?;
             let value = crate::port::offing_error::js_json_parse(&text)?;
             if config.is_some()
                 || !object(&value)
@@ -525,7 +697,10 @@ pub fn read_archive(path: &str) -> PortResult<ArchiveContents> {
             if layers.contains_key(&path) {
                 return Err(plain(format!("Duplicate image layer {path}.")));
             }
-            layers.insert(path, read_layer_bytes(entry.data, &mut layer_limits)?);
+            let layer = tar.stream_body(entry.size, |body| read_layer(body, &mut layer_limits))?;
+            layers.insert(path, layer);
+        } else {
+            tar.skip_body(&entry)?;
         }
     }
     let Some(config) = config else {

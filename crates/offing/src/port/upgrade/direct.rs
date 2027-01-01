@@ -2,7 +2,6 @@
 
 use std::path::Path;
 use std::sync::LazyLock;
-use std::sync::atomic::{AtomicUsize, Ordering};
 
 use regex::Regex;
 use serde::{Deserialize, Serialize};
@@ -15,6 +14,7 @@ use crate::port::drift::command::{AlignFile, read_align_file};
 use crate::port::jsonc::strip_jsonc;
 use crate::port::offing_error::{PortError, PortResult, js_json_parse, js_resolve, node_fs_error};
 use crate::port::required::js_number;
+use crate::port::temp_dir::TempDir;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct FileChange {
@@ -562,46 +562,6 @@ fn lock_manager_args(lock_name: &str) -> Option<(&'static str, Vec<String>)> {
     })
 }
 
-fn private_temp_dir(prefix: &str) -> std::io::Result<std::path::PathBuf> {
-    use std::collections::hash_map::RandomState;
-    use std::hash::{BuildHasher, Hasher};
-    static NEXT: AtomicUsize = AtomicUsize::new(0);
-    loop {
-        let mut hasher = RandomState::new().build_hasher();
-        hasher.write_usize(NEXT.fetch_add(1, Ordering::Relaxed));
-        hasher.write_u32(std::process::id());
-        let path = std::env::temp_dir().join(format!("{prefix}-{:016x}", hasher.finish()));
-        let mut builder = std::fs::DirBuilder::new();
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::DirBuilderExt;
-            builder.mode(0o700);
-        }
-        match builder.create(&path) {
-            Ok(()) => return Ok(path),
-            Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => continue,
-            Err(error) => return Err(error),
-        }
-    }
-}
-
-struct TempDir {
-    path: std::path::PathBuf,
-}
-
-impl TempDir {
-    fn new(label: &str) -> Self {
-        let path = private_temp_dir(&format!("offing-{label}")).expect("temp dir");
-        Self { path }
-    }
-}
-
-impl Drop for TempDir {
-    fn drop(&mut self) {
-        let _ = std::fs::remove_dir_all(&self.path);
-    }
-}
-
 fn refresh_lock(
     root: &str,
     name: &str,
@@ -635,7 +595,8 @@ fn refresh_lock(
     };
     let cwd = TempDir::new("upgrade");
     let result = (|| -> Result<LockRefresh, String> {
-        std::fs::write(cwd.path.join(&lock_name), &lock_text).map_err(|error| error.to_string())?;
+        std::fs::write(cwd.path().join(&lock_name), &lock_text)
+            .map_err(|error| error.to_string())?;
         let Some((command, args)) = lock_manager_args(&lock_name) else {
             return Err(format!("unsupported lockfile {lock_name}"));
         };
@@ -646,13 +607,14 @@ fn refresh_lock(
                 object.remove("packageManager");
             }
             let copy = serde_json::to_string_pretty(&value).map_err(|error| error.to_string())?;
-            std::fs::write(cwd.path.join("package.json"), format!("{copy}\n"))
+            std::fs::write(cwd.path().join("package.json"), format!("{copy}\n"))
                 .map_err(|error| error.to_string())?;
-            (seams.run)(command, &args, &cwd.path.to_string_lossy())?;
+            (seams.run)(command, &args, &cwd.path().to_string_lossy())?;
         }
-        let after = std::fs::read_to_string(cwd.path.join(&lock_name))
+        let after = std::fs::read_to_string(cwd.path().join(&lock_name))
             .map_err(|error| error.to_string())?;
-        let data = collect_lock_data(&cwd.path.to_string_lossy()).map_err(|error| error.message)?;
+        let data =
+            collect_lock_data(&cwd.path().to_string_lossy()).map_err(|error| error.message)?;
         let locked = data
             .versions
             .get(name)
@@ -688,6 +650,10 @@ fn semver_valid(version: &str) -> Option<String> {
     for index in 1..=3 {
         let part = number(index);
         if part.len() > 1 && part.starts_with('0') {
+            return None;
+        }
+        let value = part.parse::<u64>().ok()?;
+        if value > 9_007_199_254_740_991 {
             return None;
         }
     }

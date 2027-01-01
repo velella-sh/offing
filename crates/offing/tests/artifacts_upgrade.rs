@@ -310,6 +310,20 @@ fn package_target_versions_follow_node_semver_validation() {
             .contains("Give express a full version such as 5.0.0.")
     );
 
+    let too_large = plan_upgrade_with(
+        &root.text(),
+        "express",
+        "9007199254740992.0.0",
+        "2026-01-01",
+        &seams,
+    )
+    .unwrap_err();
+    assert!(
+        too_large
+            .message
+            .contains("Give express a full version such as 5.0.0.")
+    );
+
     let plan = plan_upgrade_with(
         &root.text(),
         "express",

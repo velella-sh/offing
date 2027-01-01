@@ -3,7 +3,6 @@
 use std::io::Read;
 use std::process::{Command, Stdio};
 use std::sync::LazyLock;
-use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
 
 use regex::Regex;
@@ -13,6 +12,7 @@ use crate::port::detectors::container::parse_image::parse_image_reference;
 use crate::port::offing_error::{PortError, PortResult, js_resolve, node_fs_error};
 use crate::port::paths::relative_posix;
 use crate::port::required::js_trim;
+use crate::port::temp_dir::TempDir;
 
 use super::archive::{ArchiveContents, read_archive};
 
@@ -64,47 +64,6 @@ fn read_file(path: &str) -> PortResult<ArchiveContents> {
         return Err(PortError::plain("Expected a regular image archive."));
     }
     read_archive(path)
-}
-
-fn private_temp_dir(prefix: &str) -> std::io::Result<std::path::PathBuf> {
-    use std::collections::hash_map::RandomState;
-    use std::hash::{BuildHasher, Hasher};
-    loop {
-        let mut hasher = RandomState::new().build_hasher();
-        hasher.write_usize(NEXT.fetch_add(1, Ordering::Relaxed));
-        hasher.write_u32(std::process::id());
-        let path = std::env::temp_dir().join(format!("{prefix}-{:016x}", hasher.finish()));
-        let mut builder = std::fs::DirBuilder::new();
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::DirBuilderExt;
-            builder.mode(0o700);
-        }
-        match builder.create(&path) {
-            Ok(()) => return Ok(path),
-            Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => continue,
-            Err(error) => return Err(error),
-        }
-    }
-}
-
-static NEXT: AtomicUsize = AtomicUsize::new(0);
-
-struct TempDirectory {
-    path: std::path::PathBuf,
-}
-
-impl TempDirectory {
-    fn new(label: &str) -> Self {
-        let path = private_temp_dir(&format!("offing-{label}")).expect("temp directory");
-        Self { path }
-    }
-}
-
-impl Drop for TempDirectory {
-    fn drop(&mut self) {
-        let _ = std::fs::remove_dir_all(&self.path);
-    }
 }
 
 fn run_captured(
@@ -177,24 +136,24 @@ fn docker(args: &[&str], cwd: &std::path::Path) -> Result<String, String> {
 }
 
 fn read_local_image(reference: &str, pull: bool) -> PortResult<ArchiveContents> {
-    let cwd = TempDirectory::new("image");
+    let cwd = TempDir::new("image");
     let result = (|| -> Result<ArchiveContents, String> {
         if pull {
-            docker(&["image", "pull", "--quiet", "--", reference], &cwd.path)?;
+            docker(&["image", "pull", "--quiet", "--", reference], cwd.path())?;
         }
         let inspected = docker(
             &["image", "inspect", "--format", "{{.Id}}", "--", reference],
-            &cwd.path,
+            cwd.path(),
         )?;
         let id = js_trim(&inspected).to_owned();
         if !IMAGE_ID.is_match(&id) {
             return Err("Docker did not return one image ID.".into());
         }
-        let archive = cwd.path.join("image.tar");
+        let archive = cwd.path().join("image.tar");
         let archive_text = archive.to_string_lossy().into_owned();
         docker(
             &["image", "save", "--output", &archive_text, "--", &id],
-            &cwd.path,
+            cwd.path(),
         )?;
         read_file(&archive_text).map_err(|error| error.message)
     })();

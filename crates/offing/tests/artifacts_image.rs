@@ -42,10 +42,14 @@ fn tar(records: Vec<(&str, Vec<u8>, u8)>) -> Vec<u8> {
     out
 }
 
-fn gzip(data: &[u8]) -> Vec<u8> {
-    let mut encoder = GzEncoder::new(Vec::new(), Compression::default());
+fn gzip_with(data: &[u8], compression: Compression) -> Vec<u8> {
+    let mut encoder = GzEncoder::new(Vec::new(), compression);
     encoder.write_all(data).unwrap();
     encoder.finish().unwrap()
+}
+
+fn gzip(data: &[u8]) -> Vec<u8> {
+    gzip_with(data, Compression::default())
 }
 
 fn fixture(root: &TempDir) -> String {
@@ -382,6 +386,38 @@ fn archive_reader_rejects_malformed_or_oversized_pax_headers() {
         let error = read_archive(path.to_str().unwrap()).unwrap_err();
         assert!(error.message.contains(message), "{}", error.message);
     }
+}
+
+#[test]
+fn archive_reader_streams_and_enforces_decompression_ratio() {
+    let root = TempDir::new("image-ratio");
+    const BOMB_BYTES: usize = 8 * 1024 * 1024;
+    let bomb_tar = tar(vec![("blob", vec![0u8; BOMB_BYTES], b'0')]);
+
+    root.write_bytes("bomb.tar.gz", &gzip_with(&bomb_tar, Compression::best()));
+    let error = read_archive(root.path().join("bomb.tar.gz").to_str().unwrap()).unwrap_err();
+    assert!(
+        error.message.contains("max decompression ratio exceeded"),
+        "{}",
+        error.message
+    );
+
+    let outer = tar(vec![
+        (
+            "manifest.json",
+            br#"[{"Config":"config.json","Layers":["layer.tar"]}]"#.to_vec(),
+            b'0',
+        ),
+        ("config.json", br#"{"os":"linux"}"#.to_vec(), b'0'),
+        ("layer.tar", gzip_with(&bomb_tar, Compression::best()), b'0'),
+    ]);
+    root.write_bytes("nested.tar", &outer);
+    let error = read_archive(root.path().join("nested.tar").to_str().unwrap()).unwrap_err();
+    assert!(
+        error.message.contains("max decompression ratio exceeded"),
+        "{}",
+        error.message
+    );
 }
 
 #[test]
