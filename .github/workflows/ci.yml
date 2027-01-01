@@ -654,7 +654,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.rust == 'true'
     runs-on: windows-latest
-    timeout-minutes: 10
+    timeout-minutes: 7
     permissions:
       contents: read
     steps:
