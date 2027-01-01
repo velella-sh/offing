@@ -62,9 +62,8 @@ pub fn run(findings: &[DetectorFinding], fixture_root: &str) -> CoreResult<()> {
         let root = js_resolve(&[fixture_root]);
         let target = js_resolve(&[&root, &finding.location.path]);
         let path_from_root = relative_posix(&root, &target)?;
-        let parent_prefix = format!("..{}", std::path::MAIN_SEPARATOR);
         if path_from_root == ".."
-            || path_from_root.starts_with(&parent_prefix)
+            || path_from_root.starts_with("../")
             || Path::new(&path_from_root).is_absolute()
         {
             return Err(JsError::error(format!(

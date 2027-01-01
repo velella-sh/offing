@@ -14,7 +14,7 @@ use crate::port::engine::detect::{
 };
 use crate::port::engine::discover::{list_repository_files, resolve_path};
 use crate::port::engine::report::{ScanReport, build_scan_result};
-use crate::port::engine::resolve::{sort_findings, sort_references, with_advisories};
+use crate::port::engine::resolve::{sort_findings, sort_references, with_advisories_value};
 use crate::port::forecast_version::public_finding;
 use crate::port::kube_target::apply_kube_target;
 use crate::port::node_file_system::NodeFileSystem;
@@ -238,8 +238,20 @@ pub fn resolve_analyses(
     } else {
         advisory_ids_by_rule_id()?
     };
-    let findings = flatten_public_findings(analyses)?;
-    let findings = sort_findings(&with_advisories(&findings, &advisories)?)?;
+    let raw: Vec<Value> = analyses
+        .iter()
+        .flat_map(|analysis| analysis.findings.iter().cloned())
+        .collect();
+    let with_advisories = with_advisories_value(&raw, &advisories)?;
+    let mut findings = Vec::with_capacity(with_advisories.len());
+    for value in with_advisories {
+        let public = public_finding(&value)?;
+        findings.push(
+            serde_json::from_value(public)
+                .map_err(|error| JsError::error(format!("invalid attributed finding: {error}")))?,
+        );
+    }
+    let findings = sort_findings(&findings)?;
     let references: Vec<UnclassifiedReference> = analyses
         .iter()
         .flat_map(|analysis| analysis.unclassified.clone())
@@ -297,8 +309,8 @@ pub fn apply_repository_settings(
     let kube_applied = apply_kube_target(root, findings, settings)?;
     let kept = apply_self_hosted_labels(root, &kube_applied, settings)?;
     let config = match settings {
-        Some(settings) => Some(settings.clone()),
-        None => load_config(Some(root)).ok().flatten(),
+        Some(settings) if !settings.is_null() => Some(settings.clone()),
+        _ => load_config(Some(root)).ok().flatten(),
     };
     let declarations: Vec<Value> = config
         .as_ref()
@@ -379,7 +391,11 @@ pub fn scan_repository(
     let mut defaults = ScanOptions::default();
     let options = options.unwrap_or(&mut defaults);
     let file_system_ref = options.file_system;
-    let no_cache = options.no_cache || std::env::var("OFFING_NO_CACHE").as_deref() == Ok("1");
+    // ScanCache owns its filesystem; a caller-supplied one cannot be attached through the Core constructor yet.
+    let custom_file_system_without_cache = options.file_system.is_some() && options.cache.is_none();
+    let no_cache = options.no_cache
+        || custom_file_system_without_cache
+        || std::env::var("OFFING_NO_CACHE").as_deref() == Ok("1");
     let scanned_at = options.scanned_at.clone();
     let data_version = options.data_version.clone();
     let repository_settings = options.repository_settings.clone();
@@ -490,7 +506,7 @@ pub fn cached_repository_findings(
         &resolved_root,
         &findings,
         None,
-        Some(scanned_at),
+        None,
     )?))
 }
 
@@ -503,7 +519,11 @@ pub fn scan_projects(
     let mut defaults = ScanOptions::default();
     let options = options.unwrap_or(&mut defaults);
     let file_system_ref = options.file_system;
-    let no_cache = options.no_cache || std::env::var("OFFING_NO_CACHE").as_deref() == Ok("1");
+    // ScanCache owns its filesystem; a caller-supplied one cannot be attached through the Core constructor yet.
+    let custom_file_system_without_cache = options.file_system.is_some() && options.cache.is_none();
+    let no_cache = options.no_cache
+        || custom_file_system_without_cache
+        || std::env::var("OFFING_NO_CACHE").as_deref() == Ok("1");
     let scanned_at = options.scanned_at.clone();
     let data_version = options.data_version.clone();
     let repository_settings = options.repository_settings.clone();

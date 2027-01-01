@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 
 use crate::port::required::CoreResult;
-use crate::port::usage::support::{find_utf16, regex, trim, utf16_index};
+use crate::port::usage::support::{find_utf16, is_js_whitespace, regex, trim, utf16_index};
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Binding {
@@ -33,7 +33,7 @@ fn column_of(line: &str, needle: &str) -> f64 {
 fn first_non_space_column(line: &str) -> f64 {
     let byte = line
         .char_indices()
-        .find(|(_, character)| !character.is_whitespace())
+        .find(|(_, character)| !is_js_whitespace(*character))
         .map(|(byte, _)| byte);
     match byte {
         Some(byte) => utf16_index(line, byte) as f64 + 1.0,
@@ -198,7 +198,7 @@ pub fn swift_aliases(masked_lines: &[String]) -> CoreResult<Vec<SwiftAlias>> {
         let cleaned: String = target
             .as_str()
             .chars()
-            .filter(|character| !character.is_whitespace())
+            .filter(|character| !is_js_whitespace(*character))
             .collect();
         aliases.push(SwiftAlias {
             local: local.as_str().to_owned(),

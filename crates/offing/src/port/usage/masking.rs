@@ -7,7 +7,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::port::usage::support::{trim, utf16_len};
+use crate::port::usage::support::{is_js_whitespace, trim, utf16_len};
 use crate::types::SourceLanguage;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -85,10 +85,6 @@ fn char_at_units(units: &[u16], index: usize) -> Option<char> {
         return char::decode_utf16([unit, *low]).next().and_then(Result::ok);
     }
     char::from_u32(unit as u32)
-}
-
-fn is_js_whitespace(character: char) -> bool {
-    character.is_whitespace() || character == '\u{feff}'
 }
 
 fn is_word_unit(unit: u16) -> bool {

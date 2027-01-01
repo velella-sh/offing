@@ -6,7 +6,7 @@ use fancy_regex::Regex;
 use serde::{Deserialize, Serialize};
 
 use crate::port::required::{CoreResult, JsError};
-use crate::port::usage::support::{regex, trim, utf16_index, utf16_len};
+use crate::port::usage::support::{is_js_whitespace, regex, trim, utf16_index, utf16_len};
 
 pub const RUBY_MAX_LINE: usize = 4096;
 const RUBY_MAX_INVOCATIONS: usize = 10_000;
@@ -123,10 +123,6 @@ fn char_at_units(units: &[u16], index: usize) -> Option<char> {
 
 fn unit_at(text: &str, index: usize) -> Option<u16> {
     text.encode_utf16().nth(index)
-}
-
-fn is_js_whitespace(character: char) -> bool {
-    character.is_whitespace() || character == '\u{feff}'
 }
 
 /// The closing delimiter for a percent-literal opener.

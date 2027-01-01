@@ -1,8 +1,79 @@
 //! Package-local helpers for the Source Usage port: JavaScript string units and regexes.
 
+use std::collections::HashMap;
+use std::sync::{LazyLock, Mutex};
+
 use fancy_regex::Regex;
 
 use crate::port::required::{CoreResult, JsError};
+
+/// ECMAScript `\s` character class: WhiteSpace plus LineTerminator, including U+FEFF.
+pub const JS_WHITESPACE_CLASS_BODY: &str = r"\u{9}\u{a}\u{b}\u{c}\u{d}\u{20}\u{a0}\u{1680}\u{2000}-\u{200a}\u{2028}\u{2029}\u{202f}\u{205f}\u{3000}\u{feff}";
+
+/// ECMAScript whitespace predicate for manual scans that mirror `\s`.
+pub fn is_js_whitespace(character: char) -> bool {
+    matches!(
+        character,
+        '\u{9}'..='\u{d}'
+            | '\u{20}'
+            | '\u{a0}'
+            | '\u{1680}'
+            | '\u{2000}'..='\u{200a}'
+            | '\u{2028}'
+            | '\u{2029}'
+            | '\u{202f}'
+            | '\u{205f}'
+            | '\u{3000}'
+            | '\u{feff}'
+    )
+}
+
+/// Rewrites ECMAScript `\s`/`\S` classes to their exact character sets for Rust regexes.
+pub fn js_regex_source(pattern: &str) -> String {
+    let chars: Vec<char> = pattern.chars().collect();
+    let mut output = String::with_capacity(pattern.len() + 32);
+    let mut index = 0usize;
+    let mut in_class = false;
+    while index < chars.len() {
+        let character = chars[index];
+        if character == '\\' {
+            let Some(&next) = chars.get(index + 1) else {
+                output.push(character);
+                break;
+            };
+            match next {
+                's' => {
+                    if in_class {
+                        output.push_str(JS_WHITESPACE_CLASS_BODY);
+                    } else {
+                        output.push('[');
+                        output.push_str(JS_WHITESPACE_CLASS_BODY);
+                        output.push(']');
+                    }
+                }
+                'S' if !in_class => {
+                    output.push_str("[^");
+                    output.push_str(JS_WHITESPACE_CLASS_BODY);
+                    output.push(']');
+                }
+                _ => {
+                    output.push('\\');
+                    output.push(next);
+                }
+            }
+            index += 2;
+            continue;
+        }
+        if character == '[' && !in_class {
+            in_class = true;
+        } else if character == ']' && in_class {
+            in_class = false;
+        }
+        output.push(character);
+        index += 1;
+    }
+    output
+}
 
 /// Number of UTF-16 code units in `text`, matching JavaScript's `String.length`.
 pub fn utf16_len(text: &str) -> usize {
@@ -55,9 +126,26 @@ pub fn split_lines(source: &str) -> Vec<String> {
     lines
 }
 
-/// Compiles a JavaScript-style regular expression with the crate's backtracking engine.
+/// Compiles a JavaScript-style regular expression once per pattern string.
 pub fn regex(pattern: &str) -> CoreResult<Regex> {
-    Regex::new(pattern).map_err(|error| JsError::syntax_error(format!("invalid regex: {error}")))
+    static CACHE: LazyLock<Mutex<HashMap<String, Regex>>> =
+        LazyLock::new(|| Mutex::new(HashMap::new()));
+    if let Some(compiled) = CACHE
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .get(pattern)
+        .cloned()
+    {
+        return Ok(compiled);
+    }
+    let source = js_regex_source(pattern);
+    let compiled = Regex::new(&source)
+        .map_err(|error| JsError::syntax_error(format!("invalid regex: {error}")))?;
+    CACHE
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .insert(pattern.to_owned(), compiled.clone());
+    Ok(compiled)
 }
 
 /// JavaScript `String.prototype.trim` for the whitespace classes the runtime recognizes.
@@ -81,4 +169,29 @@ pub fn find_utf16(text: &str, needle: &str, from_byte: usize) -> Option<usize> {
         let byte = from + found;
         utf16_index(text, byte) + 1
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn js_whitespace_includes_bom_and_excludes_nel() {
+        assert!(is_js_whitespace('\u{feff}'));
+        assert!(is_js_whitespace('\u{2003}'));
+        assert!(!is_js_whitespace('\u{85}'));
+        let pattern = regex(r"^\s*import\s+(\S+)$").unwrap();
+        assert_eq!(
+            pattern
+                .captures("\u{feff}import foo")
+                .unwrap()
+                .unwrap()
+                .get(1)
+                .unwrap()
+                .as_str(),
+            "foo"
+        );
+        let class = regex(r"[\s,]+").unwrap();
+        assert!(class.is_match("\u{feff},").unwrap());
+    }
 }

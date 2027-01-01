@@ -39,19 +39,24 @@ fn upper_bound_pattern() -> &'static Regex {
         })
 }
 
+fn js_regex(pattern: &str) -> Regex {
+    Regex::new(&crate::port::usage::support::js_regex_source(pattern))
+        .expect("valid javascript-compatible regex")
+}
+
 fn hyphen_range() -> &'static Regex {
     static PATTERN: OnceLock<Regex> = OnceLock::new();
-    PATTERN.get_or_init(|| Regex::new(r"\S+\s+-\s+(\S+)").expect("hyphen range regex"))
+    PATTERN.get_or_init(|| js_regex(r"\S+\s+-\s+(\S+)"))
 }
 
 fn operator_space() -> &'static Regex {
     static PATTERN: OnceLock<Regex> = OnceLock::new();
-    PATTERN.get_or_init(|| Regex::new(r"(<=|>=|!=|<|>|=|~|\^)\s+").expect("operator space regex"))
+    PATTERN.get_or_init(|| js_regex(r"(<=|>=|!=|<|>|=|~|\^)\s+"))
 }
 
 fn constraint_split() -> &'static Regex {
     static PATTERN: OnceLock<Regex> = OnceLock::new();
-    PATTERN.get_or_init(|| Regex::new(r"[\s,]+").expect("constraint split regex"))
+    PATTERN.get_or_init(|| js_regex(r"[\s,]+"))
 }
 
 fn io_error(error: std::io::Error, action: &str, path: &str) -> JsError {

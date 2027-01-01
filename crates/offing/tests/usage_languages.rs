@@ -424,6 +424,44 @@ fn python_symbol_matchers_handle_methods_references_and_options() {
 }
 
 #[test]
+fn utf8_bom_counts_as_javascript_whitespace_on_first_lines() {
+    let repo = Repo::new(&[
+        (
+            "A.cs",
+            "\u{feff}using Acme.Storage;\nclass A { void M() { var a = Account.Parse(\"x\"); } }\n",
+        ),
+        ("settings.yaml", "\u{feff}engine: 18\n"),
+    ]);
+    let csharp = contract(
+        "c",
+        vec![
+            import(SourceLanguage::Csharp, "Acme.Storage"),
+            call(SourceLanguage::Csharp, "Acme.Storage", &["Account.Parse"]),
+        ],
+    );
+    let config = contract(
+        "cfg",
+        vec![UsageMatcher::ConfigKey {
+            language: SourceLanguage::Yaml,
+            key: "engine".into(),
+            value_includes: None,
+        }],
+    );
+    let result = analyses(repo.path(), &[csharp, config]);
+    assert_eq!(
+        describe(&result[0].usages),
+        vec![
+            "import A.cs:1:2 Acme.Storage",
+            "call A.cs:2:30 Acme.Storage.Account.Parse",
+        ]
+    );
+    assert_eq!(
+        describe(&result[1].usages),
+        vec!["config-key settings.yaml:1:2 engine"]
+    );
+}
+
+#[test]
 fn csharp_using_aliases_namespace_calls_and_verbatim_strings() {
     let matchers = vec![
         import(SourceLanguage::Csharp, "Acme.Storage"),

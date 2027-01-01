@@ -9,13 +9,16 @@ use offing::port::engine::detect::{
 };
 use offing::port::engine::discover::build_scan_coverage;
 use offing::port::engine::index::{
-    ScanOptions, scan_projects, scan_repository, scan_repository_findings,
+    ScanOptions, apply_repository_settings, cached_repository_findings, scan_projects,
+    scan_repository, scan_repository_findings,
 };
 use offing::port::engine::report::render_multi_scan_text;
+use offing::port::node_file_system::NodeFileSystem;
+use offing::port::paid_support::with_paid_support;
 use offing::port::required::CoreResult;
 use offing::port::scan_cache::ScanCache;
 use offing::types::{
-    Confidence, DetectorAnalysis, DetectorContext, DetectorFinding, DetectorInputs,
+    Confidence, DetectorAnalysis, DetectorContext, DetectorFinding, DetectorInputs, Finding,
     MigrationImpactLevel, ScanFileSystem, Severity,
 };
 use serde_json::json;
@@ -542,6 +545,170 @@ fn scan_projects_scans_unique_paths_and_renders_counts() {
             first.path()
         )
     );
+}
+
+struct PassthroughFileSystem;
+
+impl ScanFileSystem for PassthroughFileSystem {
+    fn read_directory(&self, path: &str) -> std::io::Result<Vec<offing::types::DirectoryEntry>> {
+        NodeFileSystem.read_directory(path)
+    }
+    fn read_bytes(&self, path: &str) -> std::io::Result<Vec<u8>> {
+        NodeFileSystem.read_bytes(path)
+    }
+    fn read_text(&self, path: &str) -> std::io::Result<String> {
+        NodeFileSystem.read_text(path)
+    }
+    fn size(&self, path: &str) -> std::io::Result<u64> {
+        NodeFileSystem.size(path)
+    }
+    fn stat(&self, path: &str) -> std::io::Result<offing::types::FileStat> {
+        NodeFileSystem.stat(path)
+    }
+    fn exists(&self, path: &str) -> std::io::Result<bool> {
+        NodeFileSystem.exists(path)
+    }
+    fn real_path(&self, path: &str) -> std::io::Result<String> {
+        NodeFileSystem.real_path(path)
+    }
+    fn write_text(&self, path: &str, content: &str) -> std::io::Result<()> {
+        NodeFileSystem.write_text(path, content)
+    }
+    fn write_text_atomically(&self, path: &str, content: &str) -> std::io::Result<()> {
+        NodeFileSystem.write_text_atomically(path, content)
+    }
+    fn copy(&self, from: &str, to: &str) -> std::io::Result<()> {
+        NodeFileSystem.copy(from, to)
+    }
+    fn make_temporary_directory(&self, prefix: &str) -> std::io::Result<String> {
+        NodeFileSystem.make_temporary_directory(prefix)
+    }
+    fn remove(&self, path: &str) -> std::io::Result<()> {
+        NodeFileSystem.remove(path)
+    }
+}
+
+#[test]
+fn custom_filesystem_without_cache_does_not_touch_the_host_cache() {
+    let repo = Scratch::new("custom-fs", &[("package.json", "{}\n")]);
+    let cache_dir = Scratch::new("custom-fs-cache", &[]);
+    let detector = StubDetector::new("fixture", |_| Ok(vec![detector_finding("package.json")]))
+        .with_inputs(inputs(&["package.json"]));
+    let file_system = PassthroughFileSystem;
+    let mut options = ScanOptions {
+        file_system: Some(&file_system),
+        cache_directory: Some(cache_dir.path().to_owned()),
+        data_version: Some("v1".into()),
+        ..Default::default()
+    };
+    let result = scan_repository(repo.path(), &[&detector], Some(&mut options)).unwrap();
+    assert_eq!(result.findings.len(), 1);
+    assert_eq!(std::fs::read_dir(cache_dir.path()).unwrap().count(), 0);
+}
+
+fn support_declaration() -> serde_json::Value {
+    json!({
+        "provider": "ubuntu-pro",
+        "plan": "esm-apps",
+        "distribution": "ubuntu",
+        "release": "24.04",
+        "entitlement": "active"
+    })
+}
+
+fn support_evidence(until: &str) -> serde_json::Value {
+    json!({
+        "dated": true,
+        "options": [{
+            "provider": "ubuntu-pro",
+            "plan": "esm-apps",
+            "distribution": "ubuntu",
+            "release": "24.04",
+            "until": until
+        }]
+    })
+}
+
+#[test]
+fn null_repository_settings_still_load_paid_support_from_config() {
+    let repo = Scratch::new(
+        "null-settings",
+        &[(
+            ".offing.json",
+            &json!({ "support": [support_declaration()] }).to_string(),
+        )],
+    );
+    let finding: Finding = serde_json::from_value(json!({
+        "id": "fixture:a",
+        "ruleId": "fixture.rule",
+        "detector": "fixture",
+        "title": "Title",
+        "summary": "Summary",
+        "severity": "low",
+        "confidence": "exact",
+        "location": { "path": "a" },
+        "sources": []
+    }))
+    .unwrap();
+    let detection = serde_json::to_value(&finding).unwrap();
+    with_paid_support(&detection, &support_evidence("2024-06-01")).unwrap();
+    let result = apply_repository_settings(
+        repo.path(),
+        &[finding],
+        Some(&serde_json::Value::Null),
+        Some("2024-01-01T00:00:00.000Z"),
+    )
+    .unwrap();
+    assert_eq!(result[0].severity, Severity::Low);
+    assert_eq!(result[0].deadline.as_deref(), Some("2024-06-01"));
+    assert!(
+        result[0]
+            .summary
+            .contains("relies on ubuntu-pro esm-apps support")
+    );
+}
+
+#[test]
+fn cached_findings_use_the_current_date_for_paid_support() {
+    let repo = Scratch::new(
+        "cached-support",
+        &[
+            ("package.json", "{}\n"),
+            (
+                ".offing.json",
+                &json!({ "support": [support_declaration()] }).to_string(),
+            ),
+        ],
+    );
+    let cache_dir = Scratch::new("cached-support-cache", &[]);
+    let mut cache = ScanCache::new(cache_dir.path().to_owned());
+    let detector = StubDetector::new("fixture", |_| {
+        let finding = detector_finding("package.json");
+        let detection = serde_json::to_value(&finding).unwrap();
+        with_paid_support(&detection, &support_evidence("2024-06-01")).unwrap();
+        Ok(vec![finding])
+    })
+    .with_inputs(inputs(&["package.json"]))
+    .with_version("1.0");
+    {
+        let mut options = ScanOptions {
+            cache: Some(&mut cache),
+            data_version: Some("v1".into()),
+            ..Default::default()
+        };
+        scan_repository(repo.path(), &[&detector], Some(&mut options)).unwrap();
+    }
+    let cached = cached_repository_findings(
+        repo.path(),
+        &[&detector],
+        &mut cache,
+        "2024-01-01T00:00:00.000Z",
+        "v1",
+    )
+    .unwrap()
+    .unwrap();
+    assert_eq!(cached[0].severity, Severity::High);
+    assert_eq!(cached[0].deadline.as_deref(), Some("2024-06-01"));
 }
 
 #[test]

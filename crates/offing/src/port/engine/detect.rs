@@ -370,17 +370,21 @@ fn collect_input_paths(
 
 /// The detector's input files, sorted so cache keys stay deterministic.
 pub fn input_files(detector: &dyn EngineDetector, options: &DetectOptions<'_>) -> Vec<String> {
-    let index = options
-        .file_index
-        .clone()
-        .unwrap_or_else(|| build_repo_file_index(&options.repo_files));
+    let fallback;
+    let index = match options.file_index.as_ref() {
+        Some(index) => index,
+        None => {
+            fallback = build_repo_file_index(&options.repo_files);
+            &fallback
+        }
+    };
     let Some(inputs) = detector.inputs() else {
         let mut all = index.all.clone();
         all.sort_by(|left, right| locale_compare(left, right));
         return all;
     };
     let mut matched = HashSet::new();
-    if collect_input_paths(inputs, &index, &mut matched).is_err() {
+    if collect_input_paths(inputs, index, &mut matched).is_err() {
         return Vec::new();
     }
     let mut paths: Vec<String> = matched.into_iter().collect();

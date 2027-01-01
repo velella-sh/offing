@@ -1,6 +1,7 @@
 //! Port of `src/detector-inputs.ts`.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
+use std::sync::{LazyLock, Mutex};
 
 use fancy_regex::Regex;
 
@@ -8,6 +9,16 @@ use crate::port::required::{CoreResult, JsError};
 use crate::types::DetectorInputs;
 
 fn wildcard(pattern: &str) -> CoreResult<Regex> {
+    static CACHE: LazyLock<Mutex<HashMap<String, Regex>>> =
+        LazyLock::new(|| Mutex::new(HashMap::new()));
+    if let Some(compiled) = CACHE
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .get(pattern)
+        .cloned()
+    {
+        return Ok(compiled);
+    }
     let mut source = String::new();
     for character in pattern.chars() {
         if matches!(
@@ -22,8 +33,13 @@ fn wildcard(pattern: &str) -> CoreResult<Regex> {
             source.push(character);
         }
     }
-    Regex::new(&format!("(?i)^{source}$"))
-        .map_err(|error| JsError::syntax_error(format!("invalid wildcard: {error}")))
+    let compiled = Regex::new(&format!("(?i)^{source}$"))
+        .map_err(|error| JsError::syntax_error(format!("invalid wildcard: {error}")))?;
+    CACHE
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .insert(pattern.to_owned(), compiled.clone());
+    Ok(compiled)
 }
 
 /// Drops trailing `/` characters in linear time.

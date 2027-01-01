@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::port::required::CoreResult;
 use crate::port::usage::imports::{Binding, ImportReference};
-use crate::port::usage::support::{regex, trim, utf16_index};
+use crate::port::usage::support::{is_js_whitespace, regex, trim, utf16_index};
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct RustLeaf {
@@ -195,10 +195,6 @@ pub fn rust_leaf_references(leaf: &RustLeaf, line: f64, column: f64) -> Vec<Impo
     }]
 }
 
-fn is_js_space(character: char) -> bool {
-    character.is_whitespace() || character == '\u{feff}'
-}
-
 fn is_ident_start(character: char) -> bool {
     character.is_ascii_alphabetic() || character == '_'
 }
@@ -229,7 +225,7 @@ fn consume_space(text: &str) -> Option<&str> {
     let mut index = 0usize;
     let mut consumed = false;
     for (offset, character) in text.char_indices() {
-        if is_js_space(character) {
+        if is_js_whitespace(character) {
             consumed = true;
             index = offset + character.len_utf8();
         } else {
@@ -288,7 +284,7 @@ pub fn rust_extern_reference(body: &str, line: f64, column: f64) -> Vec<ImportRe
 
 fn search_non_space_plus_one(line: &str) -> f64 {
     for (byte, character) in line.char_indices() {
-        if !is_js_space(character) {
+        if !is_js_whitespace(character) {
             return utf16_index(line, byte) as f64 + 1.0;
         }
     }
