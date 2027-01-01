@@ -53,6 +53,45 @@ fn triplets(analysis: &DetectorAnalysis) -> Vec<(String, String, u64)> {
         .collect()
 }
 
+type FindingRef<'a> = (&'a str, &'a str, u64);
+type UnclassifiedRef<'a> = (&'a str, &'a str, &'a str, u64);
+type GradleExpectation<'a> = (
+    &'a str,
+    &'a [FindingRef<'a>],
+    &'a [UnclassifiedRef<'a>],
+    &'a [FindingRef<'a>],
+    &'a [UnclassifiedRef<'a>],
+);
+
+fn finding_refs(analysis: &DetectorAnalysis) -> Vec<FindingRef<'_>> {
+    analysis
+        .findings
+        .iter()
+        .map(|finding| {
+            (
+                finding.rule_id.as_str(),
+                finding.location.path.as_str(),
+                finding.location.line.unwrap_or(0.0) as u64,
+            )
+        })
+        .collect()
+}
+
+fn unclassified_refs(analysis: &DetectorAnalysis) -> Vec<UnclassifiedRef<'_>> {
+    analysis
+        .unclassified
+        .iter()
+        .map(|reference| {
+            (
+                reference.component.as_str(),
+                reference.reference.as_str(),
+                reference.location.path.as_str(),
+                reference.location.line.unwrap_or(0.0) as u64,
+            )
+        })
+        .collect()
+}
+
 #[test]
 fn android_fixtures_match_baseline_findings_and_are_conformant() {
     let rules = android_rules();
@@ -1397,6 +1436,240 @@ fn ruby_fixtures_injected_rules_usage_and_deferred_boundary() {
             .unwrap()
             .contains(&"Gemfile.lock".to_owned())
     );
+}
+
+#[test]
+fn java_default_path_order_places_z_before_ohm_sign() {
+    let ohm = "\u{2126}";
+    let ohm_java = format!("{ohm}/.java-version");
+    let repo = TempRepo::with_files(
+        "order-ohm-java",
+        &[("z/.java-version", "16\n"), (&ohm_java, "16\n")],
+    );
+    let analysis = java_detector_analyze(&context(repo.path())).unwrap();
+    assert_eq!(
+        triplets(&analysis),
+        vec![
+            (
+                "java.jdk.end-of-support-12-16".to_owned(),
+                "z/.java-version".to_owned(),
+                1
+            ),
+            ("java.jdk.end-of-support-12-16".to_owned(), ohm_java, 1),
+        ]
+    );
+}
+
+#[test]
+fn dotnet_default_path_order_places_z_before_ohm_sign() {
+    let ohm = "\u{2126}";
+    let ohm_global = format!("{ohm}/global.json");
+    let global = r#"{"sdk":{"version":"3.1.426"}}"#;
+    let repo = TempRepo::with_files(
+        "order-ohm-dotnet",
+        &[("z/global.json", global), (&ohm_global, global)],
+    );
+    let analysis = dotnet_detector_analyze(&context(repo.path())).unwrap();
+    assert_eq!(
+        triplets(&analysis),
+        vec![
+            (
+                "dotnet.runtime.end-of-support-3.1".to_owned(),
+                "z/global.json".to_owned(),
+                1
+            ),
+            (
+                "dotnet.runtime.end-of-support-3.1".to_owned(),
+                ohm_global,
+                1
+            ),
+        ]
+    );
+}
+
+#[test]
+fn gradle_corpus_fixtures_match_ts_detector_expectations() {
+    // Detector order is the oracle's; tests/gradle-corpus.test.ts asserts the same tuples
+    // after the scan engine sorts findings by id and references by key.
+    let cases: &[GradleExpectation<'_>] = &[
+        (
+            "01-spring-boot-groovy",
+            &[
+                ("java.jdk.end-of-support-12-16", "build.gradle", 2),
+                (
+                    "java.maven.mysql.mysql-connector-java.relocated",
+                    "build.gradle",
+                    5,
+                ),
+            ],
+            &[(
+                "pkg:generic/gradle",
+                "8.5",
+                "gradle/wrapper/gradle-wrapper.properties",
+                1,
+            )],
+            &[],
+            &[],
+        ),
+        (
+            "02-spring-boot-kotlin-catalog",
+            &[
+                ("java.jdk.end-of-support-12-16", "build.gradle.kts", 5),
+                (
+                    "java.maven.spring-boot.legacy-2x.end-of-support",
+                    "build.gradle.kts",
+                    8,
+                ),
+                (
+                    "java.maven.spring-boot.legacy-2x.end-of-support",
+                    "gradle/libs.versions.toml",
+                    6,
+                ),
+            ],
+            &[],
+            &[],
+            &[],
+        ),
+        (
+            "03-android-compose-kotlin",
+            &[],
+            &[],
+            &[(
+                "android.target-sdk.existing.default-below-35",
+                "build.gradle.kts",
+                4,
+            )],
+            &[
+                (
+                    "pkg:generic/android/agp",
+                    "8.5.2",
+                    "gradle/libs.versions.toml",
+                    2,
+                ),
+                (
+                    "pkg:generic/android/agp",
+                    "8.5.2",
+                    "gradle/libs.versions.toml",
+                    5,
+                ),
+                ("pkg:generic/android/agp", "8.5.2", "settings.gradle.kts", 2),
+            ],
+        ),
+        (
+            "04-android-legacy-groovy",
+            &[],
+            &[],
+            &[
+                (
+                    "android.target-sdk.existing.default-below-35",
+                    "build.gradle",
+                    5,
+                ),
+                ("android.play-billing.version-5", "build.gradle", 10),
+            ],
+            &[],
+        ),
+        (
+            "05-mise-and-tool-versions",
+            &[
+                ("java.jdk.end-of-support-22-24", ".tool-versions", 1),
+                ("java.jdk.end-of-support-12-16", "mise.toml", 2),
+            ],
+            &[],
+            &[],
+            &[],
+        ),
+        ("06-lts-control-catalog", &[], &[], &[], &[]),
+        (
+            "07-multiline-subtable-catalog",
+            &[
+                (
+                    "java.maven.org.slf4j.slf4j-log4j12.relocated",
+                    "build.gradle",
+                    2,
+                ),
+                (
+                    "java.maven.org.slf4j.slf4j-log4j12.relocated",
+                    "gradle/libs.versions.toml",
+                    1,
+                ),
+            ],
+            &[],
+            &[],
+            &[],
+        ),
+        ("08-false-positive-guards", &[], &[], &[], &[]),
+        (
+            "09-wrapper-and-dynamic",
+            &[],
+            &[
+                ("java", "libs.versions.missing.get()", "build.gradle.kts", 2),
+                (
+                    "pkg:generic/gradle",
+                    "7.6.4",
+                    "gradle/wrapper/gradle-wrapper.properties",
+                    1,
+                ),
+            ],
+            &[],
+            &[],
+        ),
+        (
+            "10-android-billing-and-agp-catalog",
+            &[],
+            &[],
+            &[
+                (
+                    "android.target-sdk.new-apps.default-below-36",
+                    "build.gradle.kts",
+                    4,
+                ),
+                ("android.play-billing.version-6", "build.gradle.kts", 8),
+            ],
+            &[
+                (
+                    "pkg:generic/android/agp",
+                    "8.7.0",
+                    "gradle/libs.versions.toml",
+                    2,
+                ),
+                (
+                    "pkg:generic/android/agp",
+                    "8.7.0",
+                    "gradle/libs.versions.toml",
+                    4,
+                ),
+            ],
+        ),
+    ];
+    for (name, java_findings, java_unclassified, android_findings, android_unclassified) in cases {
+        let repo = TempRepo::fixture(
+            &format!("gradle-corpus-{name}"),
+            &format!("tests/fixtures/gradle/repos/{name}"),
+        );
+        let java = java_detector_analyze(&context(repo.path())).unwrap();
+        assert_eq!(
+            finding_refs(&java).as_slice(),
+            *java_findings,
+            "{name} java findings"
+        );
+        assert_eq!(
+            unclassified_refs(&java).as_slice(),
+            *java_unclassified,
+            "{name} java unclassified"
+        );
+        let android = android_detector_analyze(&context(repo.path())).unwrap();
+        assert_eq!(
+            finding_refs(&android).as_slice(),
+            *android_findings,
+            "{name} android findings"
+        );
+        assert_eq!(
+            unclassified_refs(&android).as_slice(),
+            *android_unclassified,
+            "{name} android unclassified"
+        );
+    }
 }
 
 #[test]
