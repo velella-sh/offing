@@ -979,22 +979,37 @@ fn process_timeout_truncate_and_shell_boundaries() {
     assert!(truncated.starts_with(&"a".repeat(8000)));
     assert!(!truncated.starts_with(&"a".repeat(8001)));
     let output = run_process(
-        "printf hello",
-        &[],
+        "git",
+        &["--version".to_owned()],
         &json!({"cwd": std::env::temp_dir().to_string_lossy(), "timeoutMs": 5000}),
-        true,
+        false,
     )
     .unwrap();
     assert_eq!(output["exitCode"], 0);
-    assert_eq!(output["stdout"], "hello");
-    let timed = run_process(
-        "sleep 5",
-        &[],
-        &json!({"cwd": std::env::temp_dir().to_string_lossy(), "timeoutMs": 50}),
-        true,
-    )
-    .unwrap();
-    assert_eq!(timed["timedOut"], true);
+    assert!(
+        output["stdout"]
+            .as_str()
+            .is_some_and(|text| text.starts_with("git version"))
+    );
+    #[cfg(unix)]
+    {
+        let output = run_process(
+            "printf hello",
+            &[],
+            &json!({"cwd": std::env::temp_dir().to_string_lossy(), "timeoutMs": 5000}),
+            true,
+        )
+        .unwrap();
+        assert_eq!(output["stdout"], "hello");
+        let timed = run_process(
+            "sleep 5",
+            &[],
+            &json!({"cwd": std::env::temp_dir().to_string_lossy(), "timeoutMs": 50}),
+            true,
+        )
+        .unwrap();
+        assert_eq!(timed["timedOut"], true);
+    }
 }
 
 fn git(root: &Path, args: &[&str]) -> String {
@@ -1004,7 +1019,10 @@ fn git(root: &Path, args: &[&str]) -> String {
         .env_clear()
         .env("PATH", std::env::var("PATH").unwrap_or_default())
         .env("GIT_CONFIG_NOSYSTEM", "1")
-        .env("GIT_CONFIG_GLOBAL", "/dev/null")
+        .env(
+            "GIT_CONFIG_GLOBAL",
+            root.join("unused-gitconfig").to_string_lossy().into_owned(),
+        )
         .env("GIT_AUTHOR_NAME", "Proof fixture")
         .env("GIT_AUTHOR_EMAIL", "fixture@example.invalid")
         .env("GIT_COMMITTER_NAME", "Proof fixture")
