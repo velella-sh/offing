@@ -108,11 +108,11 @@ pub fn write_inputs(tar: &[u8], directory: &str, selection: &FleetSelection) -> 
         offset += BLOCK + bytes.div_ceil(BLOCK) * BLOCK;
         let entry_type = field(header, 156, 1);
         if entry_type == "x" || entry_type == "L" {
-            override_path = Some(if entry_type == "x" {
-                pax_path(body).unwrap_or_default()
+            override_path = if entry_type == "x" {
+                pax_path(body)
             } else {
-                field(body, 0, body.len())
-            });
+                Some(field(body, 0, body.len()))
+            };
             continue;
         }
         let prefix = field(header, 345, 155);

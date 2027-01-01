@@ -181,12 +181,26 @@ fn validate_node(
             }
         }
     }
-    if let Some(any_of) = object.get("anyOf").and_then(Value::as_array)
-        && !any_of.iter().any(|branch| {
-            validate_node(schemas, root_schema, branch, value, path, formats).is_none()
-        })
-    {
-        return error(path, "anyOf", "must match a schema in anyOf".into());
+    if let Some(any_of) = object.get("anyOf").and_then(Value::as_array) {
+        let mut first_error: Option<ValidationError> = None;
+        let mut passing = false;
+        for branch in any_of {
+            match validate_node(schemas, root_schema, branch, value, path, formats) {
+                Some(issue) => {
+                    if first_error.is_none() {
+                        first_error = Some(issue);
+                    }
+                }
+                None => {
+                    passing = true;
+                    break;
+                }
+            }
+        }
+        if !passing {
+            return first_error
+                .or_else(|| error(path, "anyOf", "must match a schema in anyOf".into()));
+        }
     }
     if let Some(one_of) = object.get("oneOf").and_then(Value::as_array) {
         let mut passing = 0usize;
@@ -341,7 +355,13 @@ fn validate_node(
             for left in 0..items.len() {
                 for right in left + 1..items.len() {
                     if js_equal(&items[left], &items[right]) {
-                        return error(path, "uniqueItems", "must NOT have duplicate items".into());
+                        return error(
+                            path,
+                            "uniqueItems",
+                            format!(
+                                "must NOT have duplicate items (items ## {right} and {left} are identical)"
+                            ),
+                        );
                     }
                 }
             }
@@ -356,22 +376,6 @@ fn validate_node(
                         "required",
                         format!("must have required property '{key}'"),
                     );
-                }
-            }
-        }
-        if let Some(properties) = object.get("properties").and_then(Value::as_object) {
-            for (key, property_schema) in properties {
-                if let Some(property) = map.get(key)
-                    && let Some(error) = validate_node(
-                        schemas,
-                        root_schema,
-                        property_schema,
-                        property,
-                        &path_push(path, key),
-                        formats,
-                    )
-                {
-                    return Some(error);
                 }
             }
         }
@@ -406,6 +410,22 @@ fn validate_node(
                         }
                     }
                     _ => {}
+                }
+            }
+        }
+        if let Some(properties) = object.get("properties").and_then(Value::as_object) {
+            for (key, property_schema) in properties {
+                if let Some(property) = map.get(key)
+                    && let Some(error) = validate_node(
+                        schemas,
+                        root_schema,
+                        property_schema,
+                        property,
+                        &path_push(path, key),
+                        formats,
+                    )
+                {
+                    return Some(error);
                 }
             }
         }

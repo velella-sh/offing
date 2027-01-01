@@ -190,12 +190,16 @@ export async function run(input, importOriginal) {
         });
         const route = routes[url];
         if (!route) return new Response("not routed", { status: 404 });
+        const status = route.status ?? 200;
+        if (options.redirect === "error" && [301, 302, 303, 307, 308].includes(status)) {
+          throw new TypeError("fetch failed");
+        }
         const responseHeaders = route.headers ?? {};
         if (route.body === null || route.body === undefined) {
-          return new Response(null, { status: route.status ?? 200, headers: responseHeaders });
+          return new Response(null, { status, headers: responseHeaders });
         }
         const body = typeof route.body === "string" ? route.body : JSON.stringify(route.body);
-        return new Response(body, { status: route.status ?? 200, headers: responseHeaders });
+        return new Response(body, { status, headers: responseHeaders });
       };
       try {
         const options = { request, wait: async () => undefined, ...(input.api ? { api: input.api } : {}), ...(input.origin ? { origin: input.origin } : {}) };
@@ -361,9 +365,13 @@ export async function run(input, importOriginal) {
         });
         const route = routes[url];
         if (!route) return new Response("not routed", { status: 404 });
-        if (route.body === null || route.body === undefined) return new Response(null, { status: route.status ?? 200 });
+        const status = route.status ?? 200;
+        if (options.redirect === "error" && [301, 302, 303, 307, 308].includes(status)) {
+          throw new TypeError("fetch failed");
+        }
+        if (route.body === null || route.body === undefined) return new Response(null, { status });
         const body = typeof route.body === "string" ? route.body : JSON.stringify(route.body);
-        return new Response(body, { status: route.status ?? 200, headers: route.headers ?? {} });
+        return new Response(body, { status, headers: route.headers ?? {} });
       };
       const host = {
         async fetchFilesAtCommit(repository, commit, directory, selection) {

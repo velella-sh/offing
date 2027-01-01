@@ -241,12 +241,27 @@ fn resolve_url(base: &str, relative: &str) -> String {
     if relative.contains("://") {
         return relative.to_owned();
     }
-    if let Some(rest) = relative.strip_prefix('/') {
-        if let Some(url) = parse_url(base) {
-            let origin = url.origin();
-            return format!("{origin}/{rest}");
+    let (relative, hash) = match relative.split_once('#') {
+        Some((before, after)) => (before, Some(after.to_owned())),
+        None => (relative, None),
+    };
+    let (relative_path, search) = match relative.split_once('?') {
+        Some((before, after)) => (before, Some(after.to_owned())),
+        None => (relative, None),
+    };
+    if let Some(mut url) = parse_url(base) {
+        if relative_path.starts_with('/') {
+            url.pathname = relative_path.to_owned();
+        } else {
+            let directory = match url.pathname.rfind('/') {
+                Some(index) => &url.pathname[..=index],
+                None => "/",
+            };
+            url.pathname = format!("{directory}{relative_path}");
         }
-        return relative.to_owned();
+        url.search = search;
+        url.hash = hash;
+        return url.href();
     }
     if base.ends_with('/') {
         format!("{base}{relative}")

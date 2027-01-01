@@ -1024,10 +1024,37 @@ fn run(input: &Value) -> Result<Outcome, String> {
             let after: offing::types::ScanResult =
                 serde_json::from_value(input.get("after").cloned().unwrap_or(Value::Null))
                     .map_err(|error| error.to_string())?;
-            result_value(offing::port::receipt::build_receipt(
+            let verification = input.get("verification").cloned().unwrap_or(Value::Null);
+            let boundary = offing::port::receipt::FixVerification {
+                resolved: serde_json::from_value(
+                    verification.get("resolved").cloned().unwrap_or(Value::Null),
+                )
+                .map_err(|error| error.to_string())?,
+                remaining: serde_json::from_value(
+                    verification
+                        .get("remaining")
+                        .cloned()
+                        .unwrap_or(Value::Null),
+                )
+                .map_err(|error| error.to_string())?,
+                introduced: serde_json::from_value(
+                    verification
+                        .get("introduced")
+                        .cloned()
+                        .unwrap_or(Value::Null),
+                )
+                .map_err(|error| error.to_string())?,
+                commands: verification
+                    .get("commands")
+                    .and_then(Value::as_array)
+                    .cloned()
+                    .unwrap_or_default(),
+            };
+            result_value(offing::port::receipt::build_receipt_with(
                 &before,
                 &after,
                 input.get("options"),
+                move |_, _| Ok(boundary.clone()),
             ))
         }
         "proofSummary" => result_value(

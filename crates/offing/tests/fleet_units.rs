@@ -227,16 +227,16 @@ struct TestDeps {
 }
 
 impl FleetDependencies for TestDeps {
-    fn base_selection(&self) -> FleetSelection {
+    fn base_selection(&self) -> CoreResult<FleetSelection> {
         let patterns = self.selection_patterns.clone();
         let includes = self.selection_includes.clone();
-        FleetSelection::new(patterns, move |path| {
+        Ok(FleetSelection::new(patterns, move |path| {
             includes.iter().any(|candidate| candidate == path)
-        })
+        }))
     }
 
-    fn campaign_input_paths(&self) -> Vec<String> {
-        vec!["config.json".into()]
+    fn campaign_input_paths(&self) -> CoreResult<Vec<String>> {
+        Ok(vec!["config.json".into()])
     }
 
     fn scan_tree(&self, directory: &str, scanned_at: &str) -> CoreResult<ScanResult> {
@@ -1855,4 +1855,258 @@ fn proof_publication_redacts_secrets_and_keeps_deterministic_files() {
         keys.iter()
             .all(|key| { *key == "offing-proof.json" || key.starts_with("offing-log-") })
     );
+}
+
+#[test]
+fn schema_validation_matches_ajv_first_error_messages() {
+    let root = TempDir::new("schema");
+    let file = root.join("state.json");
+    let state = json!({
+        "schemaVersion": "offing.campaign-state.v1",
+        "id": "node-upgrade",
+        "asOf": "2026-11-27",
+        "batching": {"size": 2, "concurrency": 1, "minGapMinutes": 10, "maxFailureRate": 0.25},
+        "repositories": [{
+            "host": "https://github.com",
+            "name": "example/service",
+            "commit": "a".repeat(40),
+            "batch": 1,
+            "owners": ["@example/platform"],
+            "deadline": null,
+            "codemods": null,
+            "checks": null,
+            "status": "review",
+            "transitions": [
+                {"from": "queued", "to": "running", "at": "2026-11-27T12:00:00.000Z"},
+                {"from": "running", "to": "verified", "at": "2026-11-27T12:01:00.000Z"},
+                {"from": "verified", "to": "review", "at": "2026-11-27T12:02:00.000Z"}
+            ]
+        }],
+        "omissions": []
+    });
+    let mut extra_and_bad_id = state.clone();
+    extra_and_bad_id["id"] = json!("BAD");
+    extra_and_bad_id["extra"] = json!(1);
+    fs::write(&file, extra_and_bad_id.to_string()).unwrap();
+    let error =
+        offing::port::campaign::document::read_campaign_state(&file.to_string_lossy()).unwrap_err();
+    assert_eq!(
+        error.message,
+        "Invalid campaign state at /: must NOT have additional properties."
+    );
+
+    let mut duplicate_owners = state.clone();
+    duplicate_owners["repositories"][0]["owners"] =
+        json!(["@example/platform", "@example/platform"]);
+    fs::write(&file, duplicate_owners.to_string()).unwrap();
+    let error =
+        offing::port::campaign::document::read_campaign_state(&file.to_string_lossy()).unwrap_err();
+    assert_eq!(
+        error.message,
+        "Invalid campaign state at /repositories/0/owners: must NOT have duplicate items (items ## 1 and 0 are identical)."
+    );
+
+    let mut bad_deadline = state.clone();
+    bad_deadline["repositories"][0]["deadline"] = json!(5);
+    fs::write(&file, bad_deadline.to_string()).unwrap();
+    let error =
+        offing::port::campaign::document::read_campaign_state(&file.to_string_lossy()).unwrap_err();
+    assert_eq!(
+        error.message,
+        "Invalid campaign state at /repositories/0/deadline: must be string."
+    );
+
+    let valid = proof_fixture(&"a".repeat(40), &"b".repeat(40), &sha(b""), &sha(b""));
+    let mut bad_test_run = valid["testRuns"][0].clone();
+    bad_test_run["attempts"][0]["totals"] =
+        json!({"tests": -1, "passed": 0, "failed": 0, "skipped": 0});
+    let error = offing::port::proof::document::checked_test_run(&bad_test_run).unwrap_err();
+    assert_eq!(error.message, "Invalid test-run schema (type).");
+}
+
+#[test]
+fn archive_pax_header_without_path_falls_back_to_entry_name() {
+    let root = TempDir::new("archive-pax");
+    let content = "mtime=1\n";
+    let mut length = content.len() + 2;
+    let record = loop {
+        let candidate = format!("{length} {content}");
+        if candidate.len() == length {
+            break candidate;
+        }
+        length = candidate.len();
+    };
+    let mut tar = Vec::new();
+    let mut pax_header = tar_header("PaxHeaders.0/package.json", record.len());
+    pax_header[156] = b'x';
+    tar.extend_from_slice(&pax_header);
+    tar.extend_from_slice(record.as_bytes());
+    let padding = (512 - (record.len() % 512)) % 512;
+    tar.extend(std::iter::repeat_n(0u8, padding));
+    tar.extend_from_slice(&tar_header("prefix/package.json", 2));
+    tar.extend_from_slice(b"{}");
+    tar.extend(std::iter::repeat_n(0u8, 510));
+    tar.extend(std::iter::repeat_n(0u8, 1024));
+    let mut encoder = GzEncoder::new(Vec::new(), Compression::default());
+    encoder.write_all(&tar).unwrap();
+    let compressed = encoder.finish().unwrap();
+    let selection = FleetSelection::new(vec!["package.json".into()], |path| path == "package.json");
+    let written = fetch_archive_tree(Some(&compressed), &root.string(), &selection).unwrap();
+    assert_eq!(written, compressed.len() as f64);
+    assert_eq!(fs::read_to_string(root.join("package.json")).unwrap(), "{}");
+}
+
+struct StaticTreeReader {
+    tree: offing::port::fleet::rollout::topology::WorkflowTree,
+}
+
+impl offing::port::fleet::rollout::topology::TopologyReader for StaticTreeReader {
+    fn read(
+        &self,
+        _location: &offing::port::fleet::rollout::topology::WorkflowLocation,
+    ) -> offing::port::required::CoreResult<
+        Option<offing::port::fleet::rollout::topology::WorkflowTree>,
+    > {
+        Ok(Some(self.tree.clone()))
+    }
+    fn resolve_ref(&self, _repository: &str, _reference: &str) -> Option<Option<String>> {
+        None
+    }
+}
+
+#[test]
+fn topology_distinguishes_missing_and_invalid_called_workflows() {
+    use offing::port::fleet::rollout::topology::{
+        WorkflowLocation, WorkflowTree, parse_rollout_workflow, resolve_topology,
+    };
+    let source = "on: push\njobs:\n  shared:\n    uses: org/shared/.github/workflows/a.yml@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n";
+    let parsed = parse_rollout_workflow(source).unwrap();
+    let commit = "a".repeat(40);
+    let mut root_tree = WorkflowTree::new();
+    root_tree.insert(".github/workflows/ci.yml".into(), Some(parsed));
+    let root_location = WorkflowLocation {
+        repository: "example/root".into(),
+        commit: "1".repeat(40),
+        path: String::new(),
+    };
+
+    let mut invalid_tree = WorkflowTree::new();
+    invalid_tree.insert(".github/workflows/a.yml".into(), None);
+    let invalid = resolve_topology(
+        &root_location,
+        &root_tree,
+        &StaticTreeReader { tree: invalid_tree },
+        9.0,
+    )
+    .unwrap();
+    assert!(invalid.issues.contains("invalid-workflow"));
+    assert!(!invalid.issues.contains("missing-workflow"));
+
+    let missing = resolve_topology(
+        &root_location,
+        &root_tree,
+        &StaticTreeReader {
+            tree: WorkflowTree::new(),
+        },
+        9.0,
+    )
+    .unwrap();
+    assert!(missing.issues.contains("missing-workflow"));
+    assert!(!missing.issues.contains("invalid-workflow"));
+
+    let root_only = StaticTreeReader {
+        tree: WorkflowTree::new(),
+    };
+    let unsupported = resolve_topology(&root_location, &root_tree, &root_only, 0.0);
+    assert!(unsupported.is_ok());
+    let _ = commit;
+}
+
+#[test]
+fn fleet_client_rejects_redirect_status_when_redirect_is_error() {
+    use offing::port::fleet::http::{FleetClient, HttpResponse, Redirect};
+    let transport: Arc<offing::port::fleet::http::Transport> =
+        Arc::new(|_, _, _| Ok(HttpResponse::new(302)));
+    let client = FleetClient::with_clock(
+        Vec::new(),
+        "denied",
+        transport,
+        Arc::new(|_| {}),
+        Arc::new(|| 0.0),
+    );
+    let error = client
+        .request("https://example.test", Redirect::Error)
+        .unwrap_err();
+    assert_eq!(error.message, "Could not contact the fleet host.");
+    let manual = client
+        .request("https://example.test", Redirect::Manual)
+        .unwrap();
+    assert_eq!(manual.status, 302);
+}
+
+#[test]
+fn receipt_and_vendor_deferred_boundaries_require_injected_answers() {
+    use offing::port::agent_drivers::vendors::changed_files;
+    use offing::port::receipt::{FixVerification, build_receipt, build_receipt_with};
+    let before: ScanResult = serde_json::from_value(json!({
+        "schemaVersion": "offing.scan.v1",
+        "root": "/repo",
+        "scannedAt": "2026-10-30T00:00:00.000Z",
+        "findings": [],
+        "diagnostics": []
+    }))
+    .unwrap();
+    let after = before.clone();
+    let error = build_receipt(&before, &after, None).unwrap_err();
+    assert!(error.message.contains("deferred: src/fix/verify.ts"));
+    let boundary = FixVerification {
+        resolved: vec![finding("a.yml", Some(1.0))],
+        remaining: Vec::new(),
+        introduced: Vec::new(),
+        commands: vec![json!({"command": "npm test", "purpose": "run tests"})],
+    };
+    let receipt = build_receipt_with(&before, &after, None, |_, _| Ok(boundary.clone())).unwrap();
+    assert_eq!(receipt["counts"]["resolved"], 1);
+    assert_eq!(receipt["resolved"][0]["id"], "f:a.yml");
+    assert_eq!(receipt["commands"][0]["command"], "npm test");
+    let error = changed_files(".").unwrap_err();
+    assert!(error.message.contains("deferred: src/migrate/worktree.ts"));
+}
+
+#[test]
+fn default_fleet_dependencies_surface_deferred_seams() {
+    use offing::port::fleet::index::{DefaultFleetDependencies, FleetDependencies, scan_fleet};
+    let host = Arc::new(ScanHost {
+        origin: "https://example.test".into(),
+        repos: vec![],
+        heads: HashMap::new(),
+        deny: vec![],
+        fetches: Mutex::new(Vec::new()),
+    });
+    let error = scan_fleet(host, "example", None).unwrap_err();
+    assert_eq!(error.name, "Error");
+    assert!(
+        error
+            .message
+            .contains("deferred: detector-inputs::selection")
+    );
+    let deps = DefaultFleetDependencies;
+    let error = deps.rollup(&[]).unwrap_err();
+    assert!(error.message.contains("deferred: rollup::rollup"));
+}
+
+#[test]
+fn proof_literal_null_and_cooldown_errors_keep_baseline_names() {
+    let root = TempDir::new("proof-null");
+    let file = root.join("proof.json");
+    fs::write(&file, "null").unwrap();
+    let error = offing::port::proof::check::verify_proof(&file.to_string_lossy(), &root.string())
+        .unwrap_err();
+    assert_eq!(error.message, "Invalid proof schema (type).");
+
+    let configured = TempDir::new("cooldown-code");
+    fs::write(configured.join(".offing.json"), "{\"cooldown\": -1}").unwrap();
+    let error = offing::port::cooldown::cooldown_days(&configured.string()).unwrap_err();
+    assert_eq!(error.name, "ConfigError");
+    assert_eq!(error.code.as_deref(), Some("invalid-config"));
 }

@@ -78,7 +78,11 @@ pub fn group_text(group: &Value, host: Option<&str>) -> CoreResult<Vec<String>> 
                 .and_then(Value::as_array)
                 .cloned()
                 .unwrap_or_default();
-            let previous = if index == 0 { 0 } else { HORIZONS[index - 1] };
+            let previous = if index == 0 {
+                0
+            } else {
+                HORIZONS.get(index - 1).copied().unwrap_or(0)
+            };
             lines.push(format!("  {previous}–{months} months: {}", items.len()));
             for item in &items {
                 lines.push(format!("    {}", describe_item(item)?));

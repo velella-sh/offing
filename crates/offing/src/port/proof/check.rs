@@ -108,7 +108,7 @@ fn read_proof(file: &str) -> CoreResult<Value> {
             "Expected a regular proof file with valid UTF-8 JSON up to 8 MiB.",
         ));
     }
-    let Some(value) = json.get("value").filter(|value| !value.is_null()) else {
+    let Some(value) = json.get("value") else {
         return Err(invalid(
             "Expected a regular proof file with valid UTF-8 JSON up to 8 MiB.",
         ));

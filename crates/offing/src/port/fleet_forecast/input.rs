@@ -54,7 +54,11 @@ fn location(value: &Value) -> Option<Value> {
     for key in ["line", "column"] {
         if let Some(value) = object.get(key) {
             let number = value.as_f64()?;
-            if number.fract() != 0.0 || number < 1.0 {
+            if !number.is_finite()
+                || number.fract() != 0.0
+                || number < 1.0
+                || number > 9_007_199_254_740_991.0
+            {
                 return None;
             }
             output.insert(key.into(), Value::from(number as i64));

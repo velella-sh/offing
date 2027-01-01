@@ -18,8 +18,13 @@ fn add_days(date: &str, days: f64) -> CoreResult<String> {
 /// cooldownDays(root: string): Promise<number>
 /// ```
 pub fn cooldown_days(root: &str) -> CoreResult<f64> {
-    let config =
-        load_config(Some(root)).map_err(|error| JsError::new(&error.name, error.message))?;
+    let config = load_config(Some(root)).map_err(|error| {
+        let converted = JsError::new(&error.name, error.message);
+        match error.code {
+            Some(code) => converted.with_code(code),
+            None => converted,
+        }
+    })?;
     Ok(config
         .and_then(|value| value.get("cooldown").and_then(Value::as_f64))
         .unwrap_or(0.0))

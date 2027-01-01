@@ -8,6 +8,7 @@ use crate::port::detectors::npm::manifest::{
 use crate::port::ebb_data::{bundled_rules, load_data_file};
 use crate::port::engine::resolve::sort_references;
 use crate::port::forecast_core::build_forecast_report;
+pub use crate::port::forecast_core::render_forecast_text;
 use crate::port::package_files::read_bounded_file;
 use crate::port::paths::child_posix_path;
 use crate::port::required::{CoreResult, JsError};

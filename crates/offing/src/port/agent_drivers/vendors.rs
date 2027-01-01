@@ -12,7 +12,7 @@ use crate::port::agent_drivers::contract::{AgentDriver, make_result, with_run_fi
 use crate::port::agent_drivers::process::run_process;
 use crate::port::agent_drivers::result::record;
 use crate::port::agent_drivers::usage::read_metrics;
-use crate::port::required::{CoreResult, JsError, js_number, js_trim};
+use crate::port::required::{CoreResult, JsError, js_number};
 
 pub const VENDOR_NAMES: [&str; 4] = ["claude", "codex", "gemini", "aider"];
 const ACTION_CLAUDE_VERSION: &str = "2.1.330";
@@ -265,38 +265,11 @@ pub fn version_of(binary: &str) -> CoreResult<Option<String>> {
 /// ```typescript
 /// changedFiles(cwd: string): Promise<string[]>
 /// ```
-pub fn changed_files(cwd: &str) -> CoreResult<Vec<String>> {
-    // Local mirror of deferred src/migrate/worktree.ts git(...) until that package wires the seam.
-    let output = std::process::Command::new("git")
-        .args([
-            "-c",
-            "core.hooksPath=/dev/null",
-            "-c",
-            "core.fsmonitor=false",
-            "status",
-            "--porcelain=v1",
-            "--no-renames",
-            "--untracked-files=all",
-            "-z",
-        ])
-        .current_dir(cwd)
-        .output()
-        .map_err(|error| JsError::error(error.to_string()))?;
-    if !output.status.success() {
-        let stderr = js_trim(&String::from_utf8_lossy(&output.stderr)).to_owned();
-        if !stderr.is_empty() {
-            return Err(JsError::error(stderr));
-        }
-        return Err(JsError::error("git status failed"));
-    }
-    let text = String::from_utf8_lossy(&output.stdout);
-    let mut files: Vec<String> = text
-        .split('\0')
-        .filter(|entry| !entry.is_empty())
-        .map(|entry| entry.chars().skip(3).collect())
-        .collect();
-    files.sort_by(|left, right| left.encode_utf16().cmp(right.encode_utf16()));
-    Ok(files)
+pub fn changed_files(_cwd: &str) -> CoreResult<Vec<String>> {
+    // Deferred seam: the Migrate package owns src/migrate/worktree.ts git(...).
+    Err(JsError::error(
+        "deferred: src/migrate/worktree.ts git is not wired yet",
+    ))
 }
 
 /// ```typescript

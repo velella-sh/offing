@@ -4432,6 +4432,86 @@
             },
             "after": null
           }
+        },
+        "verification": {
+          "resolved": [
+            {
+              "id": "a",
+              "ruleId": "demo.eol",
+              "detector": "demo",
+              "title": "Title a",
+              "summary": "Summary a",
+              "severity": "high",
+              "confidence": "exact",
+              "location": {
+                "path": "a.yml",
+                "line": 1
+              },
+              "sources": []
+            }
+          ],
+          "remaining": [
+            {
+              "id": "b",
+              "ruleId": "demo.retired",
+              "detector": "demo",
+              "title": "Title b",
+              "summary": "Summary b",
+              "severity": "medium",
+              "confidence": "exact",
+              "location": {
+                "path": "package.json",
+                "line": 7
+              },
+              "sources": [],
+              "migration": {
+                "constraints": [],
+                "steps": [],
+                "verification": [
+                  {
+                    "command": "npm test",
+                    "purpose": "run npm test"
+                  }
+                ]
+              }
+            }
+          ],
+          "introduced": [
+            {
+              "id": "c",
+              "ruleId": "demo.new",
+              "detector": "demo",
+              "title": "Title c",
+              "summary": "Summary c",
+              "severity": "low",
+              "confidence": "exact",
+              "location": {
+                "path": "c.yml",
+                "line": 2
+              },
+              "sources": [],
+              "migration": {
+                "constraints": [],
+                "steps": [],
+                "verification": [
+                  {
+                    "command": "npm run lint",
+                    "purpose": "run npm run lint"
+                  }
+                ]
+              }
+            }
+          ],
+          "commands": [
+            {
+              "command": "npm test",
+              "purpose": "run npm test"
+            },
+            {
+              "command": "npm run lint",
+              "purpose": "run npm run lint"
+            }
+          ]
         }
       },
       "expected": {
@@ -4514,6 +4594,12 @@
           "scannedAt": "2026-10-30T00:00:00.000Z",
           "diagnostics": [],
           "findings": []
+        },
+        "verification": {
+          "resolved": [],
+          "remaining": [],
+          "introduced": [],
+          "commands": []
         }
       },
       "expected": {
@@ -4774,7 +4860,7 @@
           "ok": false,
           "error": {
             "name": "ConfigError",
-            "message": "Remote policy github:example/repo@main: Fleet host returned HTTP 302.",
+            "message": "Remote policy github:example/repo@main: Could not contact the fleet host.",
             "code": "invalid-config"
           },
           "requests": [

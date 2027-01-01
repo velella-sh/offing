@@ -370,7 +370,7 @@ fn pinned_target(
         topology.issues.insert("unsupported-ref".into());
         return None;
     };
-    let Some(commit) = resolved else {
+    let Some(commit) = resolved.filter(|commit| !commit.is_empty()) else {
         topology.issues.insert("inaccessible".into());
         return None;
     };
@@ -413,18 +413,26 @@ fn follow(
         path: location.path.clone(),
     };
     let tree = reader.read(&location_workflow)?;
-    let entry = tree.as_ref().and_then(|tree| tree.get(&location.path));
-    let workflow = entry.and_then(|value| value.as_ref());
-    let Some(workflow) = workflow.filter(|workflow| workflow.callable) else {
-        let issue = if tree.is_none() {
-            "inaccessible"
-        } else if workflow.is_none() {
-            "missing-workflow"
-        } else {
-            "invalid-workflow"
-        };
-        topology.issues.insert(issue.into());
-        return Ok(());
+    let workflow = match tree.as_ref() {
+        None => {
+            topology.issues.insert("inaccessible".into());
+            return Ok(());
+        }
+        Some(tree) => match tree.get(&location.path) {
+            None => {
+                topology.issues.insert("missing-workflow".into());
+                return Ok(());
+            }
+            Some(None) => {
+                topology.issues.insert("invalid-workflow".into());
+                return Ok(());
+            }
+            Some(Some(workflow)) if !workflow.callable => {
+                topology.issues.insert("invalid-workflow".into());
+                return Ok(());
+            }
+            Some(Some(workflow)) => workflow,
+        },
     };
     trace(
         workflow,

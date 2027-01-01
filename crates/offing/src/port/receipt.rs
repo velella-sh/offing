@@ -1,7 +1,5 @@
 //! Port of `src/receipt.ts`.
 
-use std::collections::HashSet;
-
 use serde_json::{Map, Value};
 
 use crate::port::collation::locale_compare;
@@ -50,55 +48,23 @@ fn record_data(scanned: Option<&Value>, override_value: Option<&Value>) -> Value
     }
 }
 
-struct Comparison {
-    resolved: Vec<Finding>,
-    remaining: Vec<Finding>,
-    introduced: Vec<Finding>,
-    commands: Vec<Value>,
+/// The result of the deferred `src/fix/verify.ts` `verifyFix` boundary.
+#[derive(Clone, Debug, Default)]
+pub struct FixVerification {
+    pub resolved: Vec<Finding>,
+    pub remaining: Vec<Finding>,
+    pub introduced: Vec<Finding>,
+    pub commands: Vec<Value>,
 }
 
-fn verify_fix(before: &ScanResult, after: &ScanResult) -> Comparison {
-    // Mirror of `src/fix/verify.ts` until the Fix package wires the shared seam.
-    let previous: HashSet<&str> = before.findings.iter().map(|f| f.id.as_str()).collect();
-    let current: HashSet<&str> = after.findings.iter().map(|f| f.id.as_str()).collect();
-    let resolved: Vec<Finding> = before
-        .findings
-        .iter()
-        .filter(|finding| !current.contains(finding.id.as_str()))
-        .cloned()
-        .collect();
-    let remaining: Vec<Finding> = after
-        .findings
-        .iter()
-        .filter(|finding| previous.contains(finding.id.as_str()))
-        .cloned()
-        .collect();
-    let introduced: Vec<Finding> = after
-        .findings
-        .iter()
-        .filter(|finding| !previous.contains(finding.id.as_str()))
-        .cloned()
-        .collect();
-    let mut commands: Vec<Value> = Vec::new();
-    let mut seen = HashSet::new();
-    for finding in resolved.iter().chain(&remaining).chain(&introduced) {
-        if let Some(migration) = &finding.migration {
-            for command in &migration.verification {
-                if seen.insert(command.command.clone()) {
-                    commands.push(serde_json::json!({
-                        "command": command.command,
-                        "purpose": command.purpose,
-                    }));
-                }
-            }
-        }
-    }
-    Comparison {
-        resolved,
-        remaining,
-        introduced,
-        commands,
-    }
+/// Deferred seam: the Fix package owns `src/fix/verify.ts`.
+pub fn deferred_verify_fix(
+    _before: &ScanResult,
+    _after: &ScanResult,
+) -> CoreResult<FixVerification> {
+    Err(JsError::error(
+        "deferred: src/fix/verify.ts verifyFix is not wired yet",
+    ))
 }
 
 /// ```typescript
@@ -109,7 +75,20 @@ pub fn build_receipt(
     after: &ScanResult,
     options: Option<&Value>,
 ) -> CoreResult<Value> {
-    let comparison = verify_fix(before, after);
+    build_receipt_with(before, after, options, deferred_verify_fix)
+}
+
+/// Builds a receipt using the injected or recorded `verifyFix` boundary answer.
+pub fn build_receipt_with<F>(
+    before: &ScanResult,
+    after: &ScanResult,
+    options: Option<&Value>,
+    verify_fix: F,
+) -> CoreResult<Value>
+where
+    F: FnOnce(&ScanResult, &ScanResult) -> CoreResult<FixVerification>,
+{
+    let comparison = verify_fix(before, after)?;
     let mut resolved: Vec<Value> = comparison
         .resolved
         .iter()

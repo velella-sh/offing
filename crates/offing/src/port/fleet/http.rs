@@ -173,6 +173,10 @@ impl FleetClient {
             }
             let response = (self.transport)(url, &self.headers, redirect)
                 .map_err(|_| FleetHostError::new("Could not contact the fleet host."))?;
+            if redirect == Redirect::Error && matches!(response.status, 301 | 302 | 303 | 307 | 308)
+            {
+                return Err(FleetHostError::new("Could not contact the fleet host."));
+            }
             if response.is_ok() || (redirect == Redirect::Manual && response.status == 302) {
                 return Ok(response);
             }

@@ -1,6 +1,5 @@
 //! Port of `src/fleet/index.ts`.
 
-use std::collections::HashSet;
 use std::path::{Component, Path, PathBuf};
 use std::sync::Arc;
 
@@ -50,9 +49,9 @@ fn truthy(value: Option<&Value>) -> bool {
 
 /// Optional evidence needed for the pinned scan, kept as an injectable boundary.
 pub trait FleetDependencies: Send + Sync {
-    fn base_selection(&self) -> FleetSelection;
-    fn campaign_input_paths(&self) -> Vec<String> {
-        Vec::new()
+    fn base_selection(&self) -> CoreResult<FleetSelection>;
+    fn campaign_input_paths(&self) -> CoreResult<Vec<String>> {
+        Ok(Vec::new())
     }
     fn scan_tree(&self, directory: &str, scanned_at: &str) -> CoreResult<ScanResult>;
     fn observe_scan(
@@ -80,9 +79,11 @@ fn deferred(module: &str, function: &str) -> JsError {
 }
 
 impl FleetDependencies for DefaultFleetDependencies {
-    fn base_selection(&self) -> FleetSelection {
-        // Deferred detector-inputs: production wiring supplies the built-in detector selection.
-        FleetSelection::new(Vec::new(), |_| false)
+    fn base_selection(&self) -> CoreResult<FleetSelection> {
+        Err(deferred("detector-inputs", "selection"))
+    }
+    fn campaign_input_paths(&self) -> CoreResult<Vec<String>> {
+        Err(deferred("campaign/select", "campaignInputPaths"))
     }
     fn scan_tree(&self, _directory: &str, _scanned_at: &str) -> CoreResult<ScanResult> {
         Err(deferred("scan-builtins", "scanWithBuiltIns"))
@@ -108,45 +109,8 @@ impl FleetDependencies for DefaultFleetDependencies {
     fn build_image_lineage(&self, _sources: &[Value], _rules: &[Value]) -> CoreResult<Value> {
         Err(deferred("lineage/index", "buildImageLineage"))
     }
-    fn rollup(&self, entries: &[Value]) -> CoreResult<Value> {
-        let all_empty = entries.iter().all(|entry| {
-            entry
-                .get("report")
-                .and_then(|report| report.get("findings"))
-                .and_then(Value::as_array)
-                .is_none_or(|findings| findings.is_empty())
-        });
-        if !all_empty {
-            return Err(deferred("rollup", "rollup"));
-        }
-        let severities: Map<String, Value> = ["info", "low", "medium", "high", "critical"]
-            .into_iter()
-            .map(|severity| (severity.into(), Value::from(0)))
-            .collect();
-        let mut by_repository = Vec::new();
-        let mut seen = HashSet::new();
-        for entry in entries {
-            let name = string_field(entry, "repository").to_owned();
-            if !seen.insert(name.clone()) {
-                continue;
-            }
-            by_repository.push(serde_json::json!({
-                "name": name,
-                "findings": 0,
-                "severities": severities,
-                "deadlines": [],
-            }));
-        }
-        Ok(serde_json::json!({
-            "schemaVersion": "offing.rollup.v1",
-            "repositories": by_repository.len(),
-            "findings": 0,
-            "severities": severities,
-            "byProduct": [],
-            "byOwner": [],
-            "byRepository": by_repository,
-            "deadlines": [],
-        }))
+    fn rollup(&self, _entries: &[Value]) -> CoreResult<Value> {
+        Err(deferred("rollup", "rollup"))
     }
 }
 
@@ -661,8 +625,8 @@ pub fn fleet_context(
     host: Arc<dyn FleetHost>,
     options: &Value,
     deps: Arc<dyn FleetDependencies>,
-) -> Result<FleetContext, FleetHostError> {
-    let data = get_active_data().map_err(|error| FleetHostError::new(error.message))?;
+) -> CoreResult<FleetContext> {
+    let data = get_active_data()?;
     let data_version = data
         .info
         .get("version")
@@ -689,29 +653,27 @@ pub fn fleet_context(
     if let Some(as_of) = &as_of
         && !velella_ebb::registry::is_iso_date(&Value::String(as_of.clone()))
     {
-        return Err(FleetHostError::new("--as-of needs a date (YYYY-MM-DD)."));
+        return Err(JsError::error("--as-of needs a date (YYYY-MM-DD)."));
     }
     let scanned_at = match &as_of {
         Some(as_of) => format!("{as_of}T00:00:00.000Z"),
         None => Utc::now().to_rfc3339_opts(SecondsFormat::Millis, true),
     };
-    let base_selection = deps.base_selection();
+    let base_selection = deps.base_selection()?;
     let mut parts = vec![
         VERSION.to_owned(),
         data_version.clone(),
         scanned_at.chars().take(10).collect(),
     ];
     parts.extend(base_selection.patterns.iter().cloned());
-    let fingerprint =
-        fleet_cache_key(&parts).map_err(|error| FleetHostError::new(error.message))?;
+    let fingerprint = fleet_cache_key(&parts)?;
     let policy = match options.get("policy").filter(|value| truthy(Some(value))) {
         Some(Value::String(reference)) => {
-            let parsed = parse_policy_reference(reference)
-                .map_err(|error| FleetHostError::new(error.message))?;
+            let parsed = parse_policy_reference(reference)?;
             Some(if parsed.is_some() {
                 reference.clone()
             } else {
-                resolve_path(reference).map_err(|error| FleetHostError::new(error.message))?
+                resolve_path(reference)?
             })
         }
         Some(_) => None,
@@ -721,8 +683,7 @@ pub fn fleet_context(
         Some(directory) => directory.to_owned(),
         None => {
             let env = environment_value();
-            let default = default_cache_directory(Some(&env), None, None)
-                .map_err(|error| FleetHostError::new(error.message))?;
+            let default = default_cache_directory(Some(&env), None, None)?;
             Path::new(&default)
                 .join("fleet-v1")
                 .to_string_lossy()
@@ -750,7 +711,7 @@ pub fn fleet_context(
         image_lineage: truthy(options.get("imageLineage")),
         observe_scan: truthy(options.get("observeScan")),
         selection: base_selection,
-        campaign_paths: deps.campaign_input_paths(),
+        campaign_paths: deps.campaign_input_paths()?,
     })
 }
 
@@ -808,7 +769,7 @@ pub fn scan_fleet(
     host: Arc<dyn FleetHost>,
     namespace: &str,
     options: Option<&Value>,
-) -> Result<Value, FleetHostError> {
+) -> CoreResult<Value> {
     scan_fleet_with(host, namespace, options, Arc::new(DefaultFleetDependencies))
 }
 
@@ -817,7 +778,7 @@ pub fn scan_fleet_with(
     namespace: &str,
     options: Option<&Value>,
     deps: Arc<dyn FleetDependencies>,
-) -> Result<Value, FleetHostError> {
+) -> CoreResult<Value> {
     let empty = Value::Object(Map::new());
     let options = options.unwrap_or(&empty);
     let jobs = match options.get("jobs") {
@@ -826,13 +787,14 @@ pub fn scan_fleet_with(
         Some(_) => f64::NAN,
     };
     if !jobs.is_finite() || jobs.fract() != 0.0 || jobs < 1.0 || jobs > 16.0 {
-        return Err(FleetHostError::new(
+        return Err(JsError::error(
             "Fleet concurrency must be an integer between 1 and 16.",
         ));
     }
     let context = fleet_context(host.clone(), options, deps.clone())?;
     let pins = pins_from_options(options);
-    let inputs = fleet_inputs(host.as_ref(), namespace, pins.as_deref())?;
+    let inputs = fleet_inputs(host.as_ref(), namespace, pins.as_deref())
+        .map_err(|error| JsError::error(error.message))?;
     let mut results = Vec::with_capacity(inputs.len());
     for input in &inputs {
         let result = scan_one(&input.repo, &context, options, input.pin.as_deref());
@@ -854,10 +816,7 @@ fn js_number_value(value: f64) -> Value {
 /// ```typescript
 /// fleetResult(results: readonly RepositoryScan[], context: FleetContext): Promise<FleetResult>
 /// ```
-pub fn fleet_result(
-    results: &[RepositoryScan],
-    context: &FleetContext,
-) -> Result<Value, FleetHostError> {
+pub fn fleet_result(results: &[RepositoryScan], context: &FleetContext) -> CoreResult<Value> {
     let entries: Vec<Value> = results
         .iter()
         .map(|result| {
@@ -867,12 +826,9 @@ pub fn fleet_result(
             })
         })
         .collect();
-    let aggregated = context
-        .deps
-        .rollup(&entries)
-        .map_err(|error| FleetHostError::new(error.message))?;
+    let aggregated = context.deps.rollup(&entries)?;
     let Value::Object(mut fleet) = aggregated else {
-        return Err(FleetHostError::new("Aggregate rollup is not an object."));
+        return Err(JsError::error("Aggregate rollup is not an object."));
     };
     fleet.insert(
         "schemaVersion".into(),
@@ -897,14 +853,8 @@ pub fn fleet_result(
             .iter()
             .filter_map(|result| result.lineage.clone())
             .collect();
-        let rules = context
-            .deps
-            .load_image_rules()
-            .map_err(|error| FleetHostError::new(error.message))?;
-        let lineage = context
-            .deps
-            .build_image_lineage(&sources, &rules)
-            .map_err(|error| FleetHostError::new(error.message))?;
+        let rules = context.deps.load_image_rules()?;
+        let lineage = context.deps.build_image_lineage(&sources, &rules)?;
         fleet.insert("imageLineage".into(), lineage);
     }
     Ok(Value::Object(fleet))

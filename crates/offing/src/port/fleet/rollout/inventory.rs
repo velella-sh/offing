@@ -370,23 +370,40 @@ fn coverage(rows: &[InventoryRow]) -> Value {
 
 fn row_value(row: &InventoryRow) -> Value {
     let mut object = Map::new();
+    let early = matches!(row.status, "skipped" | "inaccessible" | "error");
     object.insert("repository".into(), Value::String(row.repository.clone()));
-    object.insert(
-        "commit".into(),
-        row.commit.clone().map(Value::String).unwrap_or(Value::Null),
-    );
-    object.insert("status".into(), Value::String(row.status.into()));
-    if let Some(reason) = &row.skip_reason {
-        object.insert("skipReason".into(), Value::String(reason.clone()));
+    if early {
+        object.insert(
+            "installations".into(),
+            serde_json::to_value(&row.installations).unwrap_or(Value::Array(Vec::new())),
+        );
+        object.insert(
+            "issues".into(),
+            Value::Array(row.issues.iter().cloned().map(Value::String).collect()),
+        );
+        object.insert(
+            "commit".into(),
+            row.commit.clone().map(Value::String).unwrap_or(Value::Null),
+        );
+        object.insert("status".into(), Value::String(row.status.into()));
+        if let Some(reason) = &row.skip_reason {
+            object.insert("skipReason".into(), Value::String(reason.clone()));
+        }
+    } else {
+        object.insert(
+            "commit".into(),
+            row.commit.clone().map(Value::String).unwrap_or(Value::Null),
+        );
+        object.insert("status".into(), Value::String(row.status.into()));
+        object.insert(
+            "installations".into(),
+            serde_json::to_value(&row.installations).unwrap_or(Value::Array(Vec::new())),
+        );
+        object.insert(
+            "issues".into(),
+            Value::Array(row.issues.iter().cloned().map(Value::String).collect()),
+        );
     }
-    object.insert(
-        "installations".into(),
-        serde_json::to_value(&row.installations).unwrap_or(Value::Array(Vec::new())),
-    );
-    object.insert(
-        "issues".into(),
-        Value::Array(row.issues.iter().cloned().map(Value::String).collect()),
-    );
     Value::Object(object)
 }
 

@@ -10,8 +10,8 @@ pub struct FleetRepository {
     pub name: String,
     pub default_branch: Option<String>,
     pub archived: bool,
-    pub fork: bool,
     pub disabled: bool,
+    pub fork: bool,
     pub topics: Vec<String>,
 }
 
