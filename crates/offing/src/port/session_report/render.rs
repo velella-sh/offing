@@ -1,99 +1,156 @@
-//! Scaffold for `src/session-report/render.ts`.
+//! Port of `src/session-report/render.ts`.
 
-const SOURCE: &str = "src/session-report/render.ts";
+use super::contracts::SessionReport;
 
-/// ```typescript
-/// escapeMarkdown(value: string): string
-/// ```
-pub fn escape_markdown(_value_1: &str) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "escapeMarkdown")
+pub const SESSION_FORMATS: [&str; 3] = ["json", "markdown", "svg"];
+
+pub fn escape_markdown(value: &str) -> String {
+    let mut output = String::new();
+    for character in value.chars() {
+        if matches!(
+            character,
+            '\\' | '`' | '*' | '_' | '[' | ']' | '<' | '>' | '|' | '#'
+        ) {
+            output.push('\\');
+        }
+        output.push(character);
+    }
+    output
 }
 
-/// ```typescript
-/// escapeXml(value: string): string
-/// ```
-pub fn escape_xml(_value_1: &str) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "escapeXml")
+pub fn escape_xml(value: &str) -> String {
+    let mut output = String::new();
+    for character in value.chars() {
+        match character {
+            '&' => output.push_str("&amp;"),
+            '<' => output.push_str("&lt;"),
+            '>' => output.push_str("&gt;"),
+            '"' => output.push_str("&quot;"),
+            '\'' => output.push_str("&apos;"),
+            other => output.push(other),
+        }
+    }
+    output
 }
 
-/// ```typescript
-/// callback_9_72(character)
-/// ```
-pub fn escape_xml_callback_9_72(
-    _character_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_9_72")
+fn note_for(status: &str) -> &'static str {
+    match status {
+        "no-events" => "No events were recorded for this session.",
+        "open" => "No session end was recorded, so this report may be incomplete.",
+        "closed" => "The session end was recorded.",
+        _ => "",
+    }
 }
 
-/// ```typescript
-/// rows({ counts, checks, coverage }: SessionReport): [string, number][]
-/// ```
-pub fn rows(_binding_1: &serde_json::Value) -> crate::StubResult<Vec<serde_json::Value>> {
-    crate::stub(SOURCE, "rows")
+/// The same labelled numbers in every text format.
+pub fn rows(report: &SessionReport) -> Vec<(&'static str, usize)> {
+    vec![
+        ("Recorded preventions", report.counts.preventions),
+        ("Instruction suggestions", report.counts.suggestions),
+        ("Confirmed fixes", report.counts.confirmed_fixes),
+        ("Remaining findings", report.counts.remaining),
+        ("Changes passed", report.checks.passed),
+        ("Changes rejected", report.checks.rejected),
+        ("Changes with no data", report.checks.no_data),
+        ("Changes unsupported", report.checks.unsupported),
+        ("Changes with errors", report.checks.error),
+        ("Events", report.coverage.events),
+        ("Duplicate events", report.coverage.duplicates),
+        ("Unattributed changes", report.coverage.unattributed),
+        ("Unreadable project records", report.coverage.malformed),
+    ]
 }
 
-/// ```typescript
-/// ruleLine(rule: SessionReport["rules"][number]): string
-/// ```
-pub fn rule_line(_rule_1: &serde_json::Value) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "ruleLine")
+pub fn rule_line(rule: &super::contracts::SessionRule) -> String {
+    format!(
+        "{}: {}, rejected {}x{}",
+        rule.rule_id,
+        rule.status,
+        rule.rejections,
+        if rule.suggested { ", suggested" } else { "" }
+    )
 }
 
-/// ```typescript
-/// markdown(report: SessionReport): string
-/// ```
-pub fn markdown(_report_1: &serde_json::Value) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "markdown")
+pub fn markdown(report: &SessionReport) -> String {
+    let mut lines = vec![
+        format!("# Offing session {}", escape_markdown(&report.session)),
+        String::new(),
+        format!("Status: {}. {}", report.status, note_for(&report.status)),
+        String::new(),
+        "| Measure | Count |".to_owned(),
+        "| --- | ---: |".to_owned(),
+    ];
+    lines.extend(
+        rows(report)
+            .into_iter()
+            .map(|(label, count)| format!("| {label} | {count} |")),
+    );
+    lines.push(String::new());
+    if !report.rules.is_empty() {
+        lines.push("## Rules".to_owned());
+        lines.push(String::new());
+        lines.extend(
+            report
+                .rules
+                .iter()
+                .map(|rule| format!("- {}", escape_markdown(&rule_line(rule)))),
+        );
+        lines.push(String::new());
+    }
+    let data = if report.data_versions.is_empty() {
+        "none".to_owned()
+    } else {
+        report.data_versions.join(", ")
+    };
+    lines.push(format!("Ebb data: {}", escape_markdown(&data)));
+    lines.join("\n")
 }
 
-/// ```typescript
-/// callback_47_25([label, count])
-/// ```
-pub fn markdown_callback_47_25(
-    _binding_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_47_25")
+pub fn svg(report: &SessionReport) -> String {
+    let mut lines = vec![
+        format!("Offing session {}", report.session),
+        format!("Status: {}. {}", report.status, note_for(&report.status)),
+    ];
+    lines.extend(
+        rows(report)
+            .into_iter()
+            .map(|(label, count)| format!("{label}: {count}")),
+    );
+    lines.extend(report.rules.iter().map(rule_line));
+    lines.push(format!(
+        "Ebb data: {}",
+        if report.data_versions.is_empty() {
+            "none".to_owned()
+        } else {
+            report.data_versions.join(", ")
+        }
+    ));
+    let height = lines.len() * 20 + 20;
+    let mut output = vec![
+        format!(
+            "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"{height}\" viewBox=\"0 0 640 {height}\" role=\"img\" aria-label=\"{}\">",
+            escape_xml(&lines.join(". "))
+        ),
+        "<rect width=\"100%\" height=\"100%\" fill=\"#fff\"/>".to_owned(),
+    ];
+    output.extend(lines.iter().enumerate().map(|(index, line)| {
+        format!(
+            "<text x=\"16\" y=\"{}\" font-family=\"monospace\" font-size=\"12\" fill=\"#111\">{}</text>",
+            index * 20 + 26,
+            escape_xml(line)
+        )
+    }));
+    output.push("</svg>".to_owned());
+    output.join("")
 }
 
-/// ```typescript
-/// callback_50_46(rule)
-/// ```
-pub fn markdown_callback_50_46(
-    _rule_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_50_46")
-}
-
-/// ```typescript
-/// svg(report: SessionReport): string
-/// ```
-pub fn svg(_report_1: &serde_json::Value) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "svg")
-}
-
-/// ```typescript
-/// callback_60_25([label, count])
-/// ```
-pub fn svg_callback_60_25(_binding_1: &serde_json::Value) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_60_25")
-}
-
-/// ```typescript
-/// callback_69_7(line, index)
-/// ```
-pub fn svg_callback_69_7(
-    _line_1: &serde_json::Value,
-    _index_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_69_7")
-}
-
-/// ```typescript
-/// renderSessionReport(report: SessionReport, format: SessionFormat): string
-/// ```
-pub fn render_session_report(
-    _report_1: &serde_json::Value,
-    _format_2: &serde_json::Value,
-) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "renderSessionReport")
+pub fn render_session_report(report: &SessionReport, format: &str) -> String {
+    if format == "json" {
+        return serde_json::to_string_pretty(report).unwrap_or_else(|_| "{}".to_owned());
+    }
+    if format == "svg" {
+        svg(report)
+    } else {
+        markdown(report)
+    }
 }

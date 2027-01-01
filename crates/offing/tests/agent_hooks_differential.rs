@@ -1,0 +1,282 @@
+use offing::differential::{Outcome, replay};
+use offing::port::agent_hooks::claude_code::{claude_code_feedback, parse_claude_code_payload};
+use offing::port::agent_hooks::cline::{cline_response, parse_cline_payload};
+use offing::port::agent_hooks::codex::{codex_response, parse_codex_payload, patch_file_names};
+use offing::port::agent_hooks::copilot::{copilot_response, parse_copilot_payload};
+use offing::port::agent_hooks::cursor::{cursor_response, parse_cursor_payload};
+use offing::port::agent_hooks::devin::{devin_response, parse_devin_payload};
+use offing::port::agent_hooks::gemini::{gemini_response, parse_gemini_payload};
+use offing::port::agent_hooks::index::findings_for_edit;
+use offing::port::agent_hooks::json_edit::{HookJson, insert_hook, remove_hook};
+use offing::port::agent_hooks::pending_patch::{FilePatch, pending_patches, preview_patch};
+use offing::port::agent_hooks::registry::built_in_host_hooks;
+use offing::port::agent_hooks::setup_report::hooks_file_report;
+use offing::port::agent_hooks::types::{HookEdit, HookFinding, HookResponse};
+use offing::port::init_agents::{
+    self, InitClaudeHooksResult, with_claude_code_post_tool_use, with_codex_post_tool_use,
+    with_copilot_post_tool_use, with_cursor_after_file_edit, with_devin_post_tool_use,
+    with_gemini_after_tool,
+};
+use offing::port::offing_error::{PortError, PortResult};
+use serde::Serialize;
+use serde_json::{Map, Number, Value, json};
+
+const HOOKS: &str = include_str!("../../../rust/module-cases/agent-hooks.json");
+
+fn normal_number(number: Number) -> Value {
+    if number.is_f64()
+        && let Some(value) = number.as_f64()
+        && value.is_finite()
+        && value.fract() == 0.0
+        && value.abs() <= 9_007_199_254_740_991.0
+    {
+        return if value < 0.0 {
+            Value::from(value as i64)
+        } else {
+            Value::from(value as u64)
+        };
+    }
+    Value::Number(number)
+}
+
+fn normalize(value: Value) -> Value {
+    match value {
+        Value::Number(number) => normal_number(number),
+        Value::Array(items) => Value::Array(items.into_iter().map(normalize).collect()),
+        Value::Object(map) => Value::Object(
+            map.into_iter()
+                .map(|(key, item)| (key, normalize(item)))
+                .collect(),
+        ),
+        other => other,
+    }
+}
+
+fn value_outcome<T: Serialize>(value: T) -> Result<Outcome, String> {
+    let value = serde_json::to_value(value).map_err(|error| error.to_string())?;
+    Ok(Outcome::Value {
+        value: normalize(value),
+    })
+}
+
+fn option_outcome<T: Serialize>(value: Option<T>) -> Result<Outcome, String> {
+    match value {
+        Some(value) => value_outcome(value),
+        None => Ok(Outcome::Undefined),
+    }
+}
+
+fn result_outcome<T: Serialize>(result: PortResult<T>) -> Result<Outcome, String> {
+    match result {
+        Ok(value) => value_outcome(value),
+        Err(error) => Ok(error_outcome(error)),
+    }
+}
+
+fn error_outcome(error: PortError) -> Outcome {
+    Outcome::Error {
+        name: error.name,
+        message: error.message,
+        code: error.code,
+    }
+}
+
+fn hook_findings(value: Option<&Value>) -> Result<Vec<HookFinding>, String> {
+    let items = value.and_then(Value::as_array).cloned().unwrap_or_default();
+    HookFinding::from_values(&items).ok_or_else(|| "invalid hook finding fixture".to_owned())
+}
+
+fn host_parse(host: &str, payload: &Value, env: &Value) -> Option<HookEdit> {
+    match host {
+        "claude-code" => parse_claude_code_payload(payload, env),
+        "cline" => parse_cline_payload(payload, env),
+        "codex" => parse_codex_payload(payload, env),
+        "copilot" => parse_copilot_payload(payload),
+        "cursor" => parse_cursor_payload(payload, env),
+        "devin" => parse_devin_payload(payload, env),
+        "gemini" => parse_gemini_payload(payload, env),
+        _ => None,
+    }
+}
+
+fn host_respond(host: &str, findings: &[HookFinding]) -> Option<HookResponse> {
+    Some(match host {
+        "claude-code" => claude_code_feedback(findings),
+        "cline" => cline_response(findings),
+        "codex" => codex_response(findings),
+        "copilot" => copilot_response(findings),
+        "cursor" => cursor_response(findings),
+        "devin" => devin_response(findings),
+        "gemini" => gemini_response(findings),
+        _ => return None,
+    })
+}
+
+fn constant(key: &str) -> Option<Value> {
+    Some(match key {
+        "CLAUDE_CODE_HOOK_COMMAND" => json!(init_agents::CLAUDE_CODE_HOOK_COMMAND),
+        "CODEX_HOOKS_FILE" => json!(init_agents::CODEX_HOOKS_FILE),
+        "CURSOR_RULES_FILE" => json!(init_agents::CURSOR_RULES_FILE),
+        "CURSOR_RULE_PREFIX" => json!(init_agents::CURSOR_RULE_PREFIX),
+        "GEMINI_HOOK_TIMEOUT_MS" => json!(init_agents::GEMINI_HOOK_TIMEOUT_MS),
+        "COPILOT_HOOK_TIMEOUT_SEC" => json!(init_agents::COPILOT_HOOK_TIMEOUT_SEC),
+        "DEVIN_HOOK_MATCHER" => json!(init_agents::DEVIN_HOOK_MATCHER),
+        "CLINE_HOOK_SCRIPT" => json!(init_agents::CLINE_HOOK_SCRIPT),
+        _ => return None,
+    })
+}
+
+fn hooks_adapter(input: &Value) -> Result<Outcome, String> {
+    let op = input
+        .get("op")
+        .and_then(Value::as_str)
+        .ok_or_else(|| "input `op` must be a string".to_owned())?;
+    match op {
+        "findingsForEdit" => {
+            let findings: Vec<offing::types::Finding> = serde_json::from_value(
+                input
+                    .get("findings")
+                    .cloned()
+                    .unwrap_or(Value::Array(Vec::new())),
+            )
+            .map_err(|error| format!("invalid findings fixture: {error}"))?;
+            let edit: HookEdit =
+                serde_json::from_value(input.get("edit").cloned().unwrap_or(Value::Null))
+                    .map_err(|error| format!("invalid hook edit fixture: {error}"))?;
+            value_outcome(findings_for_edit(&findings, &edit))
+        }
+        "host.parse" => {
+            let host = input.get("host").and_then(Value::as_str).unwrap_or("");
+            let payload = input.get("payload").unwrap_or(&Value::Null);
+            let env = input.get("env").cloned().unwrap_or_else(|| json!({}));
+            option_outcome(host_parse(host, payload, &env))
+        }
+        "host.respond" => {
+            let host = input.get("host").and_then(Value::as_str).unwrap_or("");
+            let findings = hook_findings(input.get("findings"))?;
+            let response = host_respond(host, &findings)
+                .ok_or_else(|| format!("unknown host fixture {host}"))?;
+            value_outcome(response)
+        }
+        "codex.patchFileNames" => value_outcome(patch_file_names(
+            input.get("command").and_then(Value::as_str).unwrap_or(""),
+        )),
+        "json.insert" => {
+            let spec: HookJson =
+                serde_json::from_value(input.get("spec").cloned().unwrap_or(Value::Null))
+                    .map_err(|error| format!("invalid hook spec: {error}"))?;
+            result_outcome(insert_hook(
+                input.get("text").and_then(Value::as_str).unwrap_or(""),
+                &spec,
+            ))
+        }
+        "json.remove" => {
+            let spec: HookJson =
+                serde_json::from_value(input.get("spec").cloned().unwrap_or(Value::Null))
+                    .map_err(|error| format!("invalid hook spec: {error}"))?;
+            result_outcome(remove_hook(
+                input.get("text").and_then(Value::as_str).unwrap_or(""),
+                &spec,
+            ))
+        }
+        "pending.patches" => value_outcome(pending_patches(
+            input.get("command").and_then(Value::as_str).unwrap_or(""),
+        )),
+        "pending.preview" => {
+            let patch: FilePatch =
+                serde_json::from_value(input.get("patch").cloned().unwrap_or(Value::Null))
+                    .map_err(|error| format!("invalid patch fixture: {error}"))?;
+            option_outcome(preview_patch(
+                &patch,
+                input.get("original").and_then(Value::as_str).unwrap_or(""),
+            ))
+        }
+        "setup.report" => {
+            let result: InitClaudeHooksResult =
+                serde_json::from_value(input.get("result").cloned().unwrap_or(Value::Null))
+                    .map_err(|error| format!("invalid init result fixture: {error}"))?;
+            let dry_run = input
+                .get("dryRun")
+                .and_then(Value::as_bool)
+                .unwrap_or(false);
+            let remove = input
+                .get("remove")
+                .and_then(Value::as_bool)
+                .unwrap_or(false);
+            let done = input.get("done").and_then(Value::as_str).unwrap_or("");
+            value_outcome(hooks_file_report(&result, dry_run, remove, done))
+        }
+        "registry.builtIn" => {
+            let hooks: Vec<Value> = built_in_host_hooks()
+                .into_iter()
+                .map(|hook| {
+                    json!({
+                        "id": hook.adapter.id,
+                        "stability": hook.stability,
+                        "markers": hook.markers,
+                        "binaries": hook.binaries,
+                    })
+                })
+                .collect();
+            value_outcome(hooks)
+        }
+        "init.merge" => {
+            let function = input.get("fn").and_then(Value::as_str).unwrap_or("");
+            let document = input.get("document").unwrap_or(&Value::Null);
+            match function {
+                "withClaudeCodePostToolUse" => {
+                    result_outcome(with_claude_code_post_tool_use(document))
+                }
+                "withCodexPostToolUse" => result_outcome(with_codex_post_tool_use(document)),
+                "withCursorAfterFileEdit" => result_outcome(with_cursor_after_file_edit(document)),
+                "withCopilotPostToolUse" => result_outcome(with_copilot_post_tool_use(document)),
+                "withGeminiAfterTool" => result_outcome(with_gemini_after_tool(document)),
+                "withDevinPostToolUse" => result_outcome(with_devin_post_tool_use(document)),
+                _ => Err(format!("unknown init merge function {function}")),
+            }
+        }
+        "init.constants" => {
+            let keys = input
+                .get("keys")
+                .and_then(Value::as_array)
+                .cloned()
+                .unwrap_or_default();
+            let mut output = Map::new();
+            for key in keys {
+                let key = key.as_str().unwrap_or("");
+                let value = constant(key).ok_or_else(|| format!("unknown init constant {key}"))?;
+                output.insert(key.to_owned(), value);
+            }
+            Ok(Outcome::Value {
+                value: Value::Object(output),
+            })
+        }
+        _ => Err(format!("unknown agent-hooks adapter op {op}")),
+    }
+}
+
+#[test]
+fn replays_the_agent_hooks_module_recording() {
+    if let Err(failure) = replay(HOOKS, hooks_adapter) {
+        panic!("{failure}");
+    }
+}
+
+#[test]
+fn covers_every_host_and_edit_path() {
+    let recording: Value = serde_json::from_str(HOOKS).unwrap();
+    let cases = recording["cases"].as_array().unwrap();
+    let count = |needle: &str| {
+        cases
+            .iter()
+            .filter(|case| case["input"]["op"].as_str() == Some(needle))
+            .count()
+    };
+    assert_eq!(count("findingsForEdit"), 3);
+    assert_eq!(count("host.parse"), 49);
+    assert_eq!(count("host.respond"), 35);
+    assert_eq!(count("json.insert"), 27);
+    assert_eq!(count("json.remove"), 6);
+    assert_eq!(count("init.merge"), 24);
+    assert_eq!(count("pending.patches"), 3);
+}
