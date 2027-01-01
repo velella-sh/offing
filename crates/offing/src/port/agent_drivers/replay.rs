@@ -81,16 +81,106 @@ pub fn reject_budget(stop: &str) -> JsError {
 // Path and file helpers
 // ---------------------------------------------------------------------------
 
+fn is_path_separator(character: char) -> bool {
+    character == '/' || (cfg!(windows) && character == '\\')
+}
+
 fn js_dirname(path: &str) -> String {
-    let trimmed = path.trim_end_matches('/');
-    if trimmed.is_empty() {
-        return "/".into();
+    if path.is_empty() {
+        return ".".into();
     }
-    match trimmed.rfind('/') {
+    let bytes = path.as_bytes();
+    let root_length = if cfg!(windows) {
+        if path.starts_with("\\\\") || path.starts_with("//") {
+            let mut components = 0;
+            let mut end = 0;
+            for (index, character) in path.char_indices() {
+                if matches!(character, '/' | '\\') && index > end {
+                    components += 1;
+                    if components == 2 {
+                        end = index + character.len_utf8();
+                        break;
+                    }
+                }
+            }
+            end
+        } else if path.len() >= 2 && bytes[1] == b':' {
+            if path.len() >= 3 && (bytes[2] == b'/' || bytes[2] == b'\\') {
+                3
+            } else {
+                2
+            }
+        } else if path.starts_with('/') || path.starts_with('\\') {
+            1
+        } else {
+            0
+        }
+    } else if path.starts_with('/') {
+        1
+    } else {
+        0
+    };
+    let mut end = path.len();
+    while end > root_length
+        && path[..end]
+            .chars()
+            .next_back()
+            .is_some_and(is_path_separator)
+    {
+        end -= 1;
+    }
+    let trimmed = &path[..end];
+    let mut split = None;
+    for (index, character) in trimmed.char_indices() {
+        if is_path_separator(character) {
+            split = Some(index);
+        }
+    }
+    match split {
+        None if root_length > 0 && trimmed.len() == root_length => trimmed.to_owned(),
+        None if root_length > 1
+            && path[..root_length]
+                .chars()
+                .next_back()
+                .is_some_and(is_path_separator) =>
+        {
+            path[..root_length].to_owned()
+        }
         None => ".".into(),
+        Some(index) if index < root_length => path[..root_length].to_owned(),
         Some(0) => "/".into(),
-        Some(index) => trimmed[..index].to_owned(),
+        Some(index) => {
+            let mut dir_end = index;
+            while dir_end > root_length
+                && path[..dir_end]
+                    .chars()
+                    .next_back()
+                    .is_some_and(is_path_separator)
+            {
+                dir_end -= 1;
+            }
+            if dir_end == 0 {
+                "/".into()
+            } else if dir_end < root_length {
+                path[..root_length].to_owned()
+            } else {
+                path[..dir_end].to_owned()
+            }
+        }
     }
+}
+
+fn strip_windows_verbatim(path: String) -> String {
+    #[cfg(windows)]
+    {
+        if let Some(rest) = path.strip_prefix(r"\\?\UNC\") {
+            return format!(r"\\{rest}");
+        }
+        if let Some(rest) = path.strip_prefix(r"\\?\") {
+            return rest.to_owned();
+        }
+    }
+    path
 }
 
 fn relative_path(from: &str, to: &str) -> String {
@@ -121,7 +211,7 @@ fn relative_path(from: &str, to: &str) -> String {
 
 fn realpath(path: &str) -> CoreResult<String> {
     std::fs::canonicalize(path)
-        .map(|resolved| resolved.to_string_lossy().into_owned())
+        .map(|resolved| strip_windows_verbatim(resolved.to_string_lossy().into_owned()))
         .map_err(|error| port_error(node_fs_error(&error, "realpath", path)))
 }
 
@@ -132,7 +222,16 @@ pub fn inside(root: &str, path: &str) -> CoreResult<bool> {
     let joined = js_join(&[root, path]);
     let father = js_dirname(&joined);
     let real_father = realpath(&father)?;
-    Ok(relative_path(root, &real_father) == relative_path(root, &father))
+    let real_relative = relative_path(root, &real_father);
+    let lexical_relative = relative_path(root, &father);
+    #[cfg(windows)]
+    {
+        Ok(real_relative.eq_ignore_ascii_case(&lexical_relative))
+    }
+    #[cfg(not(windows))]
+    {
+        Ok(real_relative == lexical_relative)
+    }
 }
 
 /// ```typescript

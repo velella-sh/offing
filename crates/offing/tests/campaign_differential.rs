@@ -23,9 +23,7 @@ use offing::port::policy_replay::remote::remote_selection;
 use offing::port::policy_replay::report::{
     compare_saved_replay, make_replay_report, render_replay_markdown,
 };
-use offing::port::policy_replay::run::{
-    ReplayEvaluate, ReplayOutcome, ReplayRunOptions, ReplayScan, Scanned, run_replay,
-};
+use offing::port::policy_replay::run::{ReplayOutcome, ReplayRunOptions, Scanned, run_replay};
 use offing::port::required::{CoreResult, JsError};
 use offing::port::treemap;
 use offing::port::watch;
@@ -716,7 +714,7 @@ fn run_op(input: &Value) -> Result<Outcome, String> {
                         _ => Ok(Scanned::NoData("missing".into())),
                     }
                 };
-            let scan_ref: &(dyn ReplayScan<Value> + Sync) = &scan;
+
             let evaluate =
                 move |scan: &Value,
                       policy: &Value,
@@ -737,15 +735,15 @@ fn run_op(input: &Value) -> Result<Outcome, String> {
                         "head": revisions.head,
                     }))
                 };
-            let evaluate_ref: &(dyn ReplayEvaluate<Value, Value> + Sync) = &evaluate;
+            let cache_ref: Arc<dyn ReplayScanCache<Value> + Send + Sync> = Arc::new(cache);
             let options = ReplayRunOptions::new(
-                &provenance,
-                &policies,
+                provenance,
+                policies,
                 budget_ms,
                 concurrency,
-                &cache,
-                scan_ref,
-                evaluate_ref,
+                cache_ref,
+                Arc::new(scan),
+                Arc::new(evaluate),
             );
             match run_replay(&samples, &options) {
                 Ok(run) => {
@@ -1093,9 +1091,20 @@ fn run_op(input: &Value) -> Result<Outcome, String> {
                         .and_then(Value::as_str)
                         .map(str::to_owned),
                 };
+                let capture_snapshots = input
+                    .get("captureSnapshots")
+                    .and_then(Value::as_bool)
+                    .unwrap_or(false);
                 let saves = AtomicUsize::new(0);
-                let save = |_state: &Value| -> CoreResult<()> {
+                let snapshots: Mutex<Vec<String>> = Mutex::new(Vec::new());
+                let save = |state: &Value| -> CoreResult<()> {
                     saves.fetch_add(1, Ordering::SeqCst);
+                    if capture_snapshots {
+                        snapshots.lock().unwrap().push(format!(
+                            "{}\n",
+                            velella_ebb::validate::js::stringify(state, 2)
+                        ));
+                    }
                     Ok(())
                 };
                 let outcome = campaign_run::run_campaign(
@@ -1118,6 +1127,9 @@ fn run_op(input: &Value) -> Result<Outcome, String> {
                 };
                 map.insert("state".into(), state);
                 map.insert("saves".into(), json!(saves.load(Ordering::SeqCst)));
+                if capture_snapshots {
+                    map.insert("snapshots".into(), json!(snapshots.into_inner().unwrap()));
+                }
                 let mut executed_names = executed.lock().unwrap().clone();
                 executed_names.sort();
                 map.insert("executed".into(), json!(executed_names));

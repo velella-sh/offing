@@ -2,7 +2,6 @@
 
 use std::collections::HashSet;
 use std::io::Write;
-use std::path::Path;
 use std::rc::Rc;
 
 use serde_json::{Value, json};
@@ -307,17 +306,85 @@ pub fn replay_progress_line(run: &Value) -> String {
     )
 }
 
+fn path_separator(character: char) -> bool {
+    character == '/' || (cfg!(windows) && character == '\\')
+}
+
 fn dirname(path: &str) -> String {
-    match Path::new(path).parent() {
-        Some(parent) => {
-            let text = parent.to_string_lossy().into_owned();
-            if text.is_empty() {
-                ".".to_owned()
-            } else {
-                text
+    if path.is_empty() {
+        return ".".into();
+    }
+    let bytes = path.as_bytes();
+    let root_length = if cfg!(windows) {
+        if path.starts_with("\\\\") || path.starts_with("//") {
+            let mut components = 0;
+            let mut end = 0;
+            for (index, character) in path.char_indices() {
+                if (character == '/' || character == '\\') && index > end {
+                    components += 1;
+                    if components == 2 {
+                        end = index + character.len_utf8();
+                        break;
+                    }
+                }
             }
+            end
+        } else if path.len() >= 2 && bytes[1] == b':' {
+            if path.len() >= 3 && (bytes[2] == b'/' || bytes[2] == b'\\') {
+                3
+            } else {
+                2
+            }
+        } else if path.starts_with('/') || path.starts_with('\\') {
+            1
+        } else {
+            0
         }
-        None => "/".to_owned(),
+    } else if path.starts_with('/') {
+        1
+    } else {
+        0
+    };
+    let mut end = path.len();
+    while end > root_length && path[..end].chars().next_back().is_some_and(path_separator) {
+        end -= 1;
+    }
+    let trimmed = &path[..end];
+    let split = trimmed
+        .char_indices()
+        .filter(|(_, character)| path_separator(*character))
+        .map(|(index, _)| index)
+        .next_back();
+    match split {
+        None if root_length > 0 && trimmed.len() == root_length => trimmed.to_owned(),
+        None if root_length > 1
+            && path[..root_length]
+                .chars()
+                .next_back()
+                .is_some_and(path_separator) =>
+        {
+            path[..root_length].to_owned()
+        }
+        None => ".".into(),
+        Some(index) if index < root_length => path[..root_length].to_owned(),
+        Some(0) => "/".into(),
+        Some(index) => path[..index].to_owned(),
+    }
+}
+
+fn join_paths(parts: &[&str]) -> String {
+    let rootful = parts
+        .iter()
+        .find(|part| !part.is_empty())
+        .is_some_and(|part| part.starts_with('/') || (cfg!(windows) && part.starts_with('\\')));
+    let joined = crate::port::offing_error::js_join(parts);
+    let rooted = joined.starts_with('/')
+        || (cfg!(windows) && joined.starts_with('\\'))
+        || (cfg!(windows) && joined.as_bytes().get(1) == Some(&b':'));
+    if rootful && !rooted {
+        format!("{}{joined}", std::path::MAIN_SEPARATOR)
+    } else {
+        joined
     }
 }
 
@@ -357,7 +424,7 @@ pub fn replay_result_text(run: &Value, location: &Value) -> CoreResult<(String, 
         ));
         let record_directory =
             dirname(location.get("record").and_then(Value::as_str).unwrap_or(""));
-        let verification_path = crate::port::offing_error::js_join(&[
+        let verification_path = join_paths(&[
             &record_directory,
             &format!("{verification}-verify-result.json"),
         ]);
@@ -660,9 +727,16 @@ mod tests {
         });
         let (text, code) = replay_result_text(&done, &location).unwrap();
         assert_eq!(code, 0.0);
+        let final_verification = if cfg!(windows) {
+            "\\tmp\\run\\final-verify-result.json"
+        } else {
+            "/tmp/run/final-verify-result.json"
+        };
         assert_eq!(
             text,
-            "Replay verified in /tmp/run/checkout.\nBranch: offing/autopilot/ABC123\nRun record: /tmp/run/autopilot-run.v1.json\nWave findings: 0 remaining, 0 introduced.\nVerification: /tmp/run/final-verify-result.json\nAfter review, remove the worktree, then use git branch -D offing/autopilot/ABC123 to discard the branch.\n"
+            format!(
+                "Replay verified in /tmp/run/checkout.\nBranch: offing/autopilot/ABC123\nRun record: /tmp/run/autopilot-run.v1.json\nWave findings: 0 remaining, 0 introduced.\nVerification: {final_verification}\nAfter review, remove the worktree, then use git branch -D offing/autopilot/ABC123 to discard the branch.\n"
+            )
         );
         let stopped = json!({
             "state": "stopped",
@@ -672,7 +746,12 @@ mod tests {
         let (text, code) = replay_result_text(&stopped, &location).unwrap();
         assert_eq!(code, 1.0);
         assert!(text.starts_with("Replay stopped (no-progress) in /tmp/run/checkout."));
-        assert!(text.contains("Verification: /tmp/run/resume-1-verify-result.json"));
+        let resume_verification = if cfg!(windows) {
+            "\\tmp\\run\\resume-1-verify-result.json"
+        } else {
+            "/tmp/run/resume-1-verify-result.json"
+        };
+        assert!(text.contains(&format!("Verification: {resume_verification}")));
         assert!(text.contains("Wave findings: 1 remaining, 2 introduced."));
     }
 

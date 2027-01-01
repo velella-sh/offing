@@ -28,7 +28,7 @@ fn port_error(error: crate::port::offing_error::PortError) -> JsError {
 }
 
 /// The deferred `src/fix/git.ts` git invocation.
-pub trait GitCommand: Send + Sync {
+pub trait GitCommand {
     fn git(&self, root: &str, args: &[String]) -> CoreResult<String>;
 }
 

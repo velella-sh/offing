@@ -5930,5 +5930,54 @@
         "SECRET.ts"
       ]
     }
+  },
+  {
+    "id": "run-campaign-snapshots",
+    "input": {
+      "op": "campaignRun",
+      "action": "run",
+      "state": {
+        "id": "c1",
+        "batching": {
+          "size": 2,
+          "concurrency": 1,
+          "minGapMinutes": 5,
+          "maxFailureRate": 0.5
+        },
+        "repositories": [
+          {
+            "host": "https://github.com",
+            "name": "o/r0",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "queued",
+            "transitions": []
+          },
+          {
+            "host": "https://github.com",
+            "name": "o/r1",
+            "baseBranch": "main",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "batch": 1,
+            "status": "queued",
+            "transitions": []
+          }
+        ]
+      },
+      "clock": 1764291600000,
+      "oneBatch": true,
+      "checkpoint": "run7",
+      "captureSnapshots": true,
+      "outcomes": {
+        "o/r0": {
+          "status": "failed",
+          "reason": "test-failure"
+        },
+        "o/r1": {
+          "status": "verified"
+        }
+      }
+    }
   }
 ]

@@ -206,10 +206,11 @@ mod tests {
         assert_eq!(cache.get(key), None);
         cache.set(key, &json!({"score": 7}));
         assert_eq!(cache.get(key), Some(json!({"score": 7})));
-        assert_eq!(
-            cache.file(key),
-            format!("{root}/{:x}.json", Sha256::digest(key.as_bytes()))
-        );
+        let expected = Path::new(&root)
+            .join(format!("{:x}.json", Sha256::digest(key.as_bytes())))
+            .to_string_lossy()
+            .into_owned();
+        assert_eq!(cache.file(key), expected);
         fs::write(cache.file("invalid"), "{\"other\":1}").unwrap();
         assert_eq!(cache.get("invalid"), None);
         fs::write(cache.file("broken"), "{bad").unwrap();

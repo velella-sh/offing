@@ -586,11 +586,17 @@ mod tests {
         let env = json!({
             "HOME": home,
             "USERPROFILE": home,
-            "XDG_CONFIG_HOME": format!("{home}/.config"),
+            "XDG_CONFIG_HOME": std::path::Path::new(&home).join(".config").to_string_lossy(),
         });
         let options = WatchOptions::default().with_env(env);
-        let safer = format!("{home}/safer");
-        let riskier = format!("{home}/riskier");
+        let safer = std::path::Path::new(&home)
+            .join("safer")
+            .to_string_lossy()
+            .into_owned();
+        let riskier = std::path::Path::new(&home)
+            .join("riskier")
+            .to_string_lossy()
+            .into_owned();
         add_watched(&safer, &options).unwrap();
         add_watched(&riskier, &options).unwrap();
         let first_findings = RefCell::new(vec![

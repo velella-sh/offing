@@ -1,12 +1,14 @@
 //! Port of `src/campaign/run.ts`.
 
+use std::collections::HashSet;
 use std::fs::OpenOptions;
 use std::io::Write;
 use std::path::{Component, Path, PathBuf};
+use std::rc::Rc;
 use std::sync::{Arc, Mutex};
 
 use indexmap::IndexMap;
-use serde_json::{Map, Value};
+use serde_json::{Map, Value, json};
 
 use crate::port::agent_drivers::result::read_json_file;
 use crate::port::campaign::document::{invalid_campaign, read_campaign_state};
@@ -320,103 +322,110 @@ pub fn previous_run(repository: &Value, run_id: &str) -> CampaignResult {
     CampaignResult::Verified
 }
 
-pub type CaptureFn = dyn Fn(&str) -> CoreResult<String> + Send + Sync;
-pub type ConfigureFn = dyn Fn(&[String]) -> CoreResult<()> + Send + Sync;
-pub type RunTestsHook =
-    dyn Fn(&str, f64, Option<Arc<CaptureFn>>) -> CoreResult<Value> + Send + Sync;
-pub type CreateReplayHook = dyn Fn(&str) -> CoreResult<Value> + Send + Sync;
+pub type LocalRunTests = dyn Fn(&str, f64, Option<&crate::port::autopilot::replay::CaptureFn>) -> CoreResult<Vec<Value>>
+    + Send
+    + Sync;
+pub type LocalCreateReplay = dyn Fn(
+        &str,
+        crate::port::autopilot::replay::ReplayDriverOptions,
+    ) -> CoreResult<Box<dyn crate::port::autopilot::replay::ReplayDriver>>
+    + Send
+    + Sync;
 
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct PublishedArtifact {
-    pub files: Vec<(String, String)>,
+/// Deferred Autopilot seams used by local Campaign execution. Production wiring replaces the
+/// default deferred backends once the peer packages land; tests inject local Git and recorded replies.
+pub trait LocalAutopilotBackend: Send + Sync {
+    fn worktree_backend(&self) -> Rc<dyn crate::port::autopilot::worktree::WorktreeBackend>;
+    fn replay_backend(&self) -> Rc<dyn crate::port::autopilot::replay::ReplayBackend>;
 }
 
-pub struct ReplayLoopRequest {
-    pub tree: String,
-    pub evidence_directory: String,
-    pub file: String,
-    pub selection: Value,
-    pub allowed_baseline: Vec<String>,
-    pub started: f64,
-    pub secret_env: Vec<String>,
-    pub evidence: Arc<dyn EvidenceBackend>,
-    pub capture: Arc<CaptureFn>,
-    pub configure: Arc<ConfigureFn>,
-    pub run_tests: Option<Arc<RunTestsHook>>,
-    pub create_replay: Option<Arc<CreateReplayHook>>,
-}
+pub struct DeferredLocalBackend;
 
-fn deferred(module: &str) -> JsError {
-    JsError::error(format!(
-        "{module} is deferred in this port and requires an injected LocalRuntime."
-    ))
-}
-
-pub trait EvidenceBackend: Send + Sync {
-    fn configure(&self, _secret_env: &[String]) -> CoreResult<()> {
-        Err(deferred("autopilot/evidence.configure"))
+impl LocalAutopilotBackend for DeferredLocalBackend {
+    fn worktree_backend(&self) -> Rc<dyn crate::port::autopilot::worktree::WorktreeBackend> {
+        Rc::new(crate::port::autopilot::worktree::DeferredWorktreeBackend)
     }
 
-    fn capture(&self, _raw: &str) -> CoreResult<String> {
-        Err(deferred("autopilot/evidence.capture"))
+    fn replay_backend(&self) -> Rc<dyn crate::port::autopilot::replay::ReplayBackend> {
+        Rc::new(crate::port::autopilot::replay::DeferredReplayBackend::default())
+    }
+}
+
+struct CampaignReplayBackend {
+    inner: Rc<dyn crate::port::autopilot::replay::ReplayBackend>,
+    create_replay: Option<Arc<LocalCreateReplay>>,
+}
+
+impl crate::port::autopilot::replay::ReplayBackend for CampaignReplayBackend {
+    fn plan_backend(&self) -> &dyn crate::port::autopilot::plan::PlanBackend {
+        self.inner.plan_backend()
     }
 
-    fn publish(
+    fn worktree_backend(&self) -> &dyn crate::port::autopilot::worktree::WorktreeBackend {
+        self.inner.worktree_backend()
+    }
+
+    fn prepare_container_test_run(
         &self,
-        _root: &str,
-        _directory: &str,
-        _run: &Value,
-    ) -> CoreResult<PublishedArtifact> {
-        Err(deferred("github_action/autopilot-evidence"))
+        tree: &str,
+        capture: Option<&crate::port::autopilot::replay::CaptureFn>,
+    ) -> CoreResult<crate::port::autopilot::replay::TestPlan> {
+        self.inner.prepare_container_test_run(tree, capture)
+    }
+
+    fn create_replay_driver(
+        &self,
+        file: &str,
+        options: crate::port::autopilot::replay::ReplayDriverOptions,
+    ) -> CoreResult<Box<dyn crate::port::autopilot::replay::ReplayDriver>> {
+        match &self.create_replay {
+            Some(create) => create(file, options),
+            None => self.inner.create_replay_driver(file, options),
+        }
+    }
+
+    fn read_proposal_files(
+        &self,
+        tree: &str,
+        paths: &[String],
+        contains_secret: &dyn Fn(&str) -> bool,
+    ) -> CoreResult<Vec<(String, String)>> {
+        self.inner.read_proposal_files(tree, paths, contains_secret)
+    }
+
+    fn apply_agent_proposal(
+        &self,
+        tree: &str,
+        proposal: &Value,
+        permits: &dyn Fn(&str) -> bool,
+        contains_secret: &dyn Fn(&str) -> bool,
+        check: &dyn Fn() -> Option<String>,
+        finish: &dyn Fn() -> Option<String>,
+    ) -> CoreResult<crate::port::autopilot::replay::ApplyProposalResult> {
+        self.inner
+            .apply_agent_proposal(tree, proposal, permits, contains_secret, check, finish)
+    }
+
+    fn run_container_tests(&self, root: &str) -> CoreResult<Value> {
+        self.inner.run_container_tests(root)
+    }
+
+    fn run_tests(&self) -> Option<crate::port::autopilot::replay::RunTests> {
+        self.inner.run_tests()
     }
 }
-
-pub trait LocalRuntime: Send + Sync {
-    fn start_run(&self, _mode: &str) -> CoreResult<Value> {
-        Err(deferred("autopilot/state"))
-    }
-
-    fn with_worktree(
-        &self,
-        _checkout: &str,
-        _run: &mut Value,
-        _work: &mut dyn FnMut(&str, &str, &mut Value) -> CoreResult<()>,
-    ) -> CoreResult<()> {
-        Err(deferred("autopilot/worktree"))
-    }
-
-    fn load_config(&self, _tree: &str) -> CoreResult<Option<Value>> {
-        Err(deferred("config"))
-    }
-
-    fn evidence(
-        &self,
-        _env: &Value,
-        _secret_env: &[String],
-    ) -> CoreResult<Arc<dyn EvidenceBackend>> {
-        Err(deferred("github_action/autopilot-evidence"))
-    }
-
-    fn run_replay_loop(&self, _request: &ReplayLoopRequest, _run: &mut Value) -> CoreResult<()> {
-        Err(deferred("autopilot/replay"))
-    }
-}
-
-struct DeferredRuntime;
-
-impl LocalRuntime for DeferredRuntime {}
 
 #[derive(Clone)]
 pub struct LocalRunBackend {
-    pub runtime: Arc<dyn LocalRuntime>,
-    pub run_tests: Option<Arc<RunTestsHook>>,
-    pub create_replay: Option<Arc<CreateReplayHook>>,
+    pub autopilot: Arc<dyn LocalAutopilotBackend>,
+    pub run_tests: Option<Arc<LocalRunTests>>,
+    pub create_replay: Option<Arc<LocalCreateReplay>>,
 }
 
 impl Default for LocalRunBackend {
     fn default() -> Self {
         Self {
-            runtime: Arc::new(DeferredRuntime),
+            autopilot: Arc::new(DeferredLocalBackend),
             run_tests: None,
             create_replay: None,
         }
@@ -424,11 +433,21 @@ impl Default for LocalRunBackend {
 }
 
 impl LocalRunBackend {
-    pub fn with_runtime(runtime: Arc<dyn LocalRuntime>) -> Self {
+    pub fn with_autopilot(autopilot: Arc<dyn LocalAutopilotBackend>) -> Self {
         Self {
-            runtime,
+            autopilot,
             ..Self::default()
         }
+    }
+
+    pub fn with_run_tests(mut self, run_tests: Arc<LocalRunTests>) -> Self {
+        self.run_tests = Some(run_tests);
+        self
+    }
+
+    pub fn with_create_replay(mut self, create_replay: Arc<LocalCreateReplay>) -> Self {
+        self.create_replay = Some(create_replay);
+        self
     }
 }
 
@@ -437,6 +456,24 @@ fn performance_now() -> f64 {
     use std::time::Instant;
     static START: OnceLock<Instant> = OnceLock::new();
     START.get_or_init(Instant::now).elapsed().as_secs_f64() * 1000.0
+}
+
+fn port_error(error: crate::port::offing_error::PortError) -> JsError {
+    let converted = JsError::new(&error.name, error.message);
+    match error.code {
+        Some(code) => converted.with_code(code),
+        None => converted,
+    }
+}
+
+struct CheckoutGit {
+    git: crate::port::autopilot::worktree::GitCall,
+}
+
+impl crate::port::github_action::autopilot_evidence::GitCommand for CheckoutGit {
+    fn git(&self, _root: &str, args: &[String]) -> CoreResult<String> {
+        (self.git)(args)
+    }
 }
 
 pub struct LocalCampaign {
@@ -491,86 +528,148 @@ impl CampaignExecution for LocalCampaign {
                 reason: "missing-local-input".to_owned(),
             });
         };
-        let runtime = self.backend.runtime.clone();
-        let mut run = runtime.start_run("prepare")?;
+        let worktree_backend = self.backend.autopilot.worktree_backend();
+        let replay_backend: Rc<dyn crate::port::autopilot::replay::ReplayBackend> =
+            Rc::new(CampaignReplayBackend {
+                inner: self.backend.autopilot.replay_backend(),
+                create_replay: self.backend.create_replay.clone(),
+            });
+        let run_tests = self.backend.run_tests.as_ref().map(|hook| {
+            let hook = Arc::clone(hook);
+            Rc::new(
+                move |tree: &str,
+                      deadline: f64,
+                      capture: Option<&crate::port::autopilot::replay::CaptureFn>| {
+                    hook(tree, deadline, capture)
+                },
+            ) as crate::port::autopilot::replay::RunTests
+        });
         let target = self
             .state
             .get("target")
             .filter(|value| js_truthy(value))
             .cloned();
+        let target_value = target
+            .clone()
+            .and_then(|value| serde_json::from_value(value).ok());
+        let mut run = crate::port::autopilot::state::start_run(&json!("prepare"))?;
         let mut recorded: Option<String> = None;
-        {
-            let mut work =
-                |tree: &str, evidence_directory: &str, run: &mut Value| -> CoreResult<()> {
-                    let checkout_value = run.get("checkout").filter(|value| js_truthy(value));
-                    let base_commit = checkout_value
-                        .and_then(|checkout| checkout.get("baseCommit"))
-                        .and_then(Value::as_str);
-                    let row_commit = row_snapshot.get("commit").and_then(Value::as_str);
-                    if checkout_value.is_none() || base_commit != row_commit {
-                        return Err(invalid_campaign(
-                            "Campaign checkout does not match its pinned commit.",
-                        ));
-                    }
-                    let config = runtime.load_config(tree)?;
-                    let driver = config
-                        .as_ref()
-                        .and_then(|config| config.get("autopilot"))
-                        .and_then(|autopilot| autopilot.get("driver"))
-                        .and_then(Value::as_str);
-                    if driver != Some("replay") {
-                        return Err(invalid_campaign(
-                            "Campaign local execution requires an approved replay driver.",
-                        ));
-                    }
-                    let env = process_environment();
-                    let evidence = runtime.evidence(&env, &self.secret_env)?;
-                    let run_id = run
-                        .get("checkout")
-                        .and_then(|checkout| checkout.get("id"))
-                        .and_then(Value::as_str)
-                        .ok_or_else(|| {
-                            invalid_campaign("Campaign checkout does not match its pinned commit.")
-                        })?
-                        .to_owned();
-                    checkpoint(repository, &run_id)?;
-                    recorded = Some(run_id);
-                    let mut selection = Map::new();
-                    selection.insert("finding".into(), Value::String(matched.finding.clone()));
-                    if let Some(target) = &target {
-                        selection.insert("target".into(), target.clone());
-                    }
-                    let capture_evidence = evidence.clone();
-                    let capture: Arc<CaptureFn> =
-                        Arc::new(move |raw: &str| capture_evidence.capture(raw));
-                    let configure_evidence = evidence.clone();
-                    let configure: Arc<ConfigureFn> = Arc::new(move |secret_env: &[String]| {
-                        configure_evidence.configure(secret_env)
+        let outcome = crate::port::autopilot::worktree::with_autopilot_worktree_with(
+            matched.checkout.as_str(),
+            &mut run,
+            worktree_backend.as_ref(),
+            |tree, checkout, run| {
+                let checkout_value = run.get("checkout").filter(|value| js_truthy(value));
+                let base_commit = checkout_value
+                    .and_then(|checkout| checkout.get("baseCommit"))
+                    .and_then(Value::as_str);
+                let row_commit = row_snapshot.get("commit").and_then(Value::as_str);
+                if checkout_value.is_none() || base_commit != row_commit {
+                    return Err(invalid_campaign(
+                        "Campaign checkout does not match its pinned commit.",
+                    ));
+                }
+                let loaded = crate::port::config::load_config(Some(tree)).map_err(port_error)?;
+                let config = loaded.as_ref().and_then(|config| config.get("autopilot"));
+                let driver = config
+                    .and_then(|autopilot| autopilot.get("driver"))
+                    .and_then(Value::as_str);
+                if driver != Some("replay") {
+                    return Err(invalid_campaign(
+                        "Campaign local execution requires an approved replay driver.",
+                    ));
+                }
+                let env = process_environment();
+                let evidence = Arc::new(Mutex::new(
+                    crate::port::github_action::autopilot_evidence::autopilot_evidence(
+                        &env,
+                        &self.secret_env,
+                    ),
+                ));
+                let canonical_evidence = Arc::clone(&evidence);
+                let capture: crate::port::autopilot::replay::CaptureFn =
+                    Rc::new(move |raw: &str| canonical_evidence.lock().unwrap().capture(raw));
+                let configure_evidence = Arc::clone(&evidence);
+                let configure: Rc<crate::port::autopilot::replay::ConfigureFn> =
+                    Rc::new(move |config: &mut Value| -> CoreResult<()> {
+                        let names: Vec<String> = config
+                            .get("secretEnv")
+                            .and_then(Value::as_array)
+                            .map(|items| {
+                                items
+                                    .iter()
+                                    .filter_map(Value::as_str)
+                                    .map(str::to_owned)
+                                    .collect()
+                            })
+                            .unwrap_or_default();
+                        configure_evidence.lock().unwrap().configure(&names);
+                        Ok(())
                     });
-                    let request = ReplayLoopRequest {
-                        tree: tree.to_owned(),
-                        evidence_directory: evidence_directory.to_owned(),
-                        file: matched.recording.clone(),
-                        selection: Value::Object(selection),
-                        allowed_baseline: Vec::new(),
-                        started: performance_now(),
-                        secret_env: self.secret_env.clone(),
-                        evidence: evidence.clone(),
-                        capture,
-                        configure,
-                        run_tests: self.backend.run_tests.clone(),
-                        create_replay: self.backend.create_replay.clone(),
-                    };
-                    runtime.run_replay_loop(&request, run)?;
-                    if run.get("state").and_then(Value::as_str) == Some("done")
-                        && let Ok(artifact) = evidence.publish(tree, evidence_directory, run)
-                    {
-                        save_campaign_proof(evidence_directory, &row_snapshot, &artifact.files)?;
-                    }
-                    Ok(())
+                let run_id = run
+                    .get("checkout")
+                    .and_then(|checkout| checkout.get("id"))
+                    .and_then(Value::as_str)
+                    .ok_or_else(|| {
+                        invalid_campaign("Campaign checkout does not match its pinned commit.")
+                    })?
+                    .to_owned();
+                checkpoint(repository, &run_id)?;
+                recorded = Some(run_id);
+                let options = crate::port::autopilot::replay::LoopOptions {
+                    file: matched.recording.clone(),
+                    selection: crate::port::autopilot::plan::PlanOptions {
+                        finding: Some(matched.finding.clone()),
+                        target: target_value.clone(),
+                        ..crate::port::autopilot::plan::PlanOptions::default()
+                    },
+                    allowed_baseline: HashSet::new(),
+                    started: performance_now(),
+                    report: None,
+                    create_replay: None,
+                    claude: None,
+                    capture: Some(capture),
+                    configure: Some(configure),
+                    secret_env: Some(self.secret_env.clone()),
                 };
-            let _ = runtime.with_worktree(matched.checkout.as_str(), &mut run, &mut work);
-        }
+                crate::port::autopilot::replay::run_replay_loop(
+                    tree,
+                    checkout,
+                    run,
+                    &options,
+                    run_tests,
+                    &replay_backend,
+                )?;
+                if run.get("state").and_then(Value::as_str) == Some("done") {
+                    let git = CheckoutGit {
+                        git: Rc::clone(&checkout.git),
+                    };
+                    let artifact = evidence.lock().unwrap().publish_with(
+                        tree,
+                        &checkout.evidence_directory,
+                        run,
+                        &git,
+                    );
+                    if let Ok(artifact) = artifact {
+                        let files: Vec<(String, String)> = artifact
+                            .get("files")
+                            .and_then(Value::as_object)
+                            .map(|files| {
+                                files
+                                    .iter()
+                                    .filter_map(|(name, value)| {
+                                        value.as_str().map(|text| (name.clone(), text.to_owned()))
+                                    })
+                                    .collect()
+                            })
+                            .unwrap_or_default();
+                        save_campaign_proof(&checkout.evidence_directory, &row_snapshot, &files)?;
+                    }
+                }
+                Ok(())
+            },
+        );
+        let _ = outcome;
         if run.get("state").and_then(Value::as_str) == Some("done")
             && let Some(run_id) = recorded.as_deref()
         {
@@ -1350,111 +1449,6 @@ mod tests {
         );
         let _ = std::fs::remove_file(&lock);
         let _ = std::fs::remove_file(&file);
-    }
-
-    struct FakeEvidence;
-
-    impl EvidenceBackend for FakeEvidence {
-        fn publish(
-            &self,
-            _root: &str,
-            _directory: &str,
-            _run: &Value,
-        ) -> CoreResult<PublishedArtifact> {
-            Err(JsError::error("publish skipped"))
-        }
-    }
-
-    struct FakeRuntime {
-        base_commit: String,
-        evidence_directory: String,
-    }
-
-    impl LocalRuntime for FakeRuntime {
-        fn start_run(&self, _mode: &str) -> CoreResult<Value> {
-            Ok(json!({"schemaVersion": "offing.autopilot-run.v1", "state": "scan"}))
-        }
-
-        fn with_worktree(
-            &self,
-            _checkout: &str,
-            run: &mut Value,
-            work: &mut dyn FnMut(&str, &str, &mut Value) -> CoreResult<()>,
-        ) -> CoreResult<()> {
-            run["checkout"] = json!({"id": "abc123", "baseCommit": self.base_commit});
-            work("tree", &self.evidence_directory, run)
-        }
-
-        fn load_config(&self, _tree: &str) -> CoreResult<Option<Value>> {
-            Ok(Some(json!({"autopilot": {"driver": "replay"}})))
-        }
-
-        fn evidence(
-            &self,
-            _env: &Value,
-            _secret_env: &[String],
-        ) -> CoreResult<Arc<dyn EvidenceBackend>> {
-            Ok(Arc::new(FakeEvidence))
-        }
-
-        fn run_replay_loop(&self, _request: &ReplayLoopRequest, run: &mut Value) -> CoreResult<()> {
-            run["state"] = json!("done");
-            Ok(())
-        }
-    }
-
-    #[test]
-    fn local_campaign_uses_injected_runtime_and_reuses_previous_run() {
-        let state = state_with_rows(1);
-        let row = state["repositories"][0].clone();
-        let mut inputs = RunInputs::new();
-        inputs.insert(
-            repository_key("https://github.com", "example/repo-0"),
-            LocalInput {
-                checkout: "/tmp/checkout".into(),
-                recording: "/tmp/recording.json".into(),
-                finding: "finding-1".into(),
-            },
-        );
-        let directory = temp_path("checkout-dir");
-        let runtime = Arc::new(FakeRuntime {
-            base_commit: row["commit"].as_str().unwrap().to_owned(),
-            evidence_directory: directory.to_string_lossy().into_owned(),
-        });
-        let campaign = local_campaign(&state, &inputs, LocalRunBackend::with_runtime(runtime));
-        let mut local_row = row;
-        let checkpoint = |_row: &mut Value, _run_id: &str| -> CoreResult<()> { Ok(()) };
-        let outcome = campaign.execute(&mut local_row, &checkpoint).unwrap();
-        assert_eq!(
-            outcome,
-            CampaignResult::Failed {
-                reason: "missing-run-record".into()
-            }
-        );
-
-        let default_campaign = local_campaign(&state, &inputs, LocalRunBackend::default());
-        let error = default_campaign
-            .execute(&mut local_row, &checkpoint)
-            .unwrap_err();
-        assert!(error.message.contains("deferred"), "{}", error.message);
-
-        let missing_campaign = local_campaign(
-            &state,
-            &RunInputs::new(),
-            LocalRunBackend::with_runtime(Arc::new(FakeRuntime {
-                base_commit: String::new(),
-                evidence_directory: String::new(),
-            })),
-        );
-        let outcome = missing_campaign
-            .execute(&mut local_row, &checkpoint)
-            .unwrap();
-        assert_eq!(
-            outcome,
-            CampaignResult::Failed {
-                reason: "missing-local-input".into()
-            }
-        );
     }
 
     #[test]

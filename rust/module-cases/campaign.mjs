@@ -365,6 +365,7 @@ export async function run(input, importOriginal) {
         const state = structuredClone(input.state);
         let now = input.clock ?? 0;
         let saves = 0;
+        const snapshots = [];
         const executed = [];
         let active = 0;
         let peak = 0;
@@ -384,6 +385,7 @@ export async function run(input, importOriginal) {
             execution,
             async () => {
               saves += 1;
+              if (input.captureSnapshots) snapshots.push(JSON.stringify(state, null, 2) + "\n");
             },
             input.oneBatch ?? false,
             () => now,
@@ -394,6 +396,7 @@ export async function run(input, importOriginal) {
           ...(outcome.ok ? { result: outcome.value } : { error: outcome.error }),
           state,
           saves,
+          ...(input.captureSnapshots ? { snapshots } : {}),
           executed: [...executed].sort(),
         };
       }

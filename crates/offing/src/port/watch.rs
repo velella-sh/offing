@@ -13,8 +13,7 @@ use crate::port::collation::locale_compare;
 use crate::port::engine::detect::EngineDetector;
 use crate::port::engine::index::scan_repository_findings;
 use crate::port::i18n::t;
-use crate::port::init_personal::personal_directory;
-use crate::port::offing_error::{js_join, js_resolve};
+use crate::port::offing_error::js_resolve;
 use crate::port::required::{CoreResult, JsError, js_string};
 use crate::port::treemap::{severity_name, severity_weight};
 use crate::types::{Finding, Severity};
@@ -189,13 +188,45 @@ impl WatchState {
     }
 }
 
+fn join_paths(parts: &[&str]) -> String {
+    let rootful = parts
+        .iter()
+        .find(|part| !part.is_empty())
+        .is_some_and(|part| part.starts_with('/') || (cfg!(windows) && part.starts_with('\\')));
+    let joined = crate::port::offing_error::js_join(parts);
+    let rooted = joined.starts_with('/')
+        || (cfg!(windows) && joined.starts_with('\\'))
+        || (cfg!(windows) && joined.as_bytes().get(1) == Some(&b':'));
+    if rootful && !rooted {
+        format!("{}{joined}", std::path::MAIN_SEPARATOR)
+    } else {
+        joined
+    }
+}
+
+fn personal_directory_path(env: &Value) -> String {
+    let home = env
+        .get("HOME")
+        .and_then(Value::as_str)
+        .or_else(|| env.get("USERPROFILE").and_then(Value::as_str))
+        .map(str::to_owned)
+        .or_else(|| std::env::var("HOME").ok())
+        .or_else(|| std::env::var("USERPROFILE").ok())
+        .unwrap_or_default();
+    let base = match env.get("XDG_CONFIG_HOME").and_then(Value::as_str) {
+        Some(value) => value.to_owned(),
+        None => join_paths(&[&home, ".config"]),
+    };
+    join_paths(&[&base, "offing"])
+}
+
 /// ```typescript
 /// watchStateFile(env: NodeJS.ProcessEnv = process.env): string
 /// ```
 pub fn watch_state_file(env: Option<&Value>) -> String {
     let owned = environment();
     let env = env.unwrap_or(&owned);
-    js_join(&[&personal_directory(env), "watch.json"])
+    join_paths(&[&personal_directory_path(env), "watch.json"])
 }
 
 /// ```typescript
@@ -797,15 +828,20 @@ mod tests {
     #[test]
     fn state_file_uses_personal_directory() {
         let home_env = json!({"HOME": "/home/test"});
-        assert_eq!(
-            watch_state_file(Some(&home_env)),
-            "/home/test/.config/offing/watch.json"
-        );
+        let (expected_home, expected_xdg) = if cfg!(windows) {
+            (
+                r"\home\test\.config\offing\watch.json",
+                r"\tmp\xdg\offing\watch.json",
+            )
+        } else {
+            (
+                "/home/test/.config/offing/watch.json",
+                "/tmp/xdg/offing/watch.json",
+            )
+        };
+        assert_eq!(watch_state_file(Some(&home_env)), expected_home);
         let xdg_env = json!({"HOME": "/home/test", "XDG_CONFIG_HOME": "/tmp/xdg"});
-        assert_eq!(
-            watch_state_file(Some(&xdg_env)),
-            "/tmp/xdg/offing/watch.json"
-        );
+        assert_eq!(watch_state_file(Some(&xdg_env)), expected_xdg);
     }
 
     #[test]
@@ -842,8 +878,8 @@ mod tests {
     fn registers_lists_and_removes_projects_once() {
         let (home, env) = temp_env();
         let options = WatchOptions::default().with_env(env);
-        let a = format!("{home}/a");
-        let b = format!("{home}/b");
+        let a = Path::new(&home).join("a").to_string_lossy().into_owned();
+        let b = Path::new(&home).join("b").to_string_lossy().into_owned();
         assert!(add_watched(&b, &options).unwrap());
         assert!(add_watched(&a, &options).unwrap());
         assert!(!add_watched(&a, &options).unwrap());

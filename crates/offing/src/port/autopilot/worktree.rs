@@ -154,10 +154,24 @@ fn remove_file_force(path: &str) -> CoreResult<()> {
     }
 }
 
+fn native_real_path(path: &Path) -> std::io::Result<String> {
+    let resolved = std::fs::canonicalize(path)?;
+    let text = resolved.to_string_lossy().into_owned();
+    #[cfg(windows)]
+    {
+        if let Some(rest) = text.strip_prefix(r"\\?\UNC\") {
+            return Ok(format!(r"\\{rest}"));
+        }
+        if let Some(rest) = text.strip_prefix(r"\\?\") {
+            return Ok(rest.to_owned());
+        }
+    }
+    Ok(text)
+}
+
 fn real_tmpdir() -> CoreResult<String> {
     let raw = std::env::temp_dir();
-    let resolved = std::fs::canonicalize(&raw).unwrap_or(raw);
-    Ok(resolved.to_string_lossy().into_owned())
+    native_real_path(&raw).or_else(|_| Ok(raw.to_string_lossy().into_owned()))
 }
 
 fn random_id_suffix() -> String {
@@ -285,9 +299,7 @@ fn repository_root(git: &Git, path: &str) -> CoreResult<String> {
             None => "",
         }
     };
-    let resolved =
-        std::fs::canonicalize(sliced).map_err(|error| fs_error(&error, "realpath", sliced))?;
-    Ok(resolved.to_string_lossy().into_owned())
+    native_real_path(Path::new(sliced)).map_err(|error| fs_error(&error, "realpath", sliced))
 }
 
 fn dirty_tree_error() -> JsError {
@@ -622,7 +634,16 @@ fn normalized_path(path: &str) -> PathBuf {
 }
 
 fn same_lexical_path(left: &str, right: &str) -> bool {
-    normalized_path(left) == normalized_path(right)
+    let left = normalized_path(left).to_string_lossy().into_owned();
+    let right = normalized_path(right).to_string_lossy().into_owned();
+    #[cfg(windows)]
+    {
+        left.eq_ignore_ascii_case(&right)
+    }
+    #[cfg(not(windows))]
+    {
+        left == right
+    }
 }
 
 fn registered_trees(git: &Git, root: &str, temporary: &str) -> CoreResult<Vec<RunLocation>> {

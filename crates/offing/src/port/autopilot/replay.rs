@@ -40,7 +40,8 @@ pub struct TestPlan {
 }
 
 pub type PhaseTests = Rc<dyn Fn(&str) -> CoreResult<Vec<Value>>>;
-pub type RunTests = Rc<dyn Fn(&str, f64, Option<&Value>) -> CoreResult<Vec<Value>>>;
+pub type CaptureFn = Rc<dyn Fn(&str) -> CoreResult<String>>;
+pub type RunTests = Rc<dyn Fn(&str, f64, Option<&CaptureFn>) -> CoreResult<Vec<Value>>>;
 
 #[derive(Clone, Debug)]
 pub struct ReplayOutput {
@@ -120,7 +121,7 @@ pub trait ReplayBackend {
     fn prepare_container_test_run(
         &self,
         _tree: &str,
-        _capture: Option<&Value>,
+        _capture: Option<&CaptureFn>,
     ) -> CoreResult<TestPlan> {
         Err(JsError::error(
             "deferred: src/test-runners/consumer.ts prepareContainerTestRun is not wired yet",
@@ -298,7 +299,7 @@ pub struct LoopOptions {
     pub report: Option<Rc<ReportFn>>,
     pub create_replay: Option<Rc<CreateReplayDriver>>,
     pub claude: Option<ClaudeOptions>,
-    pub capture: Option<Value>,
+    pub capture: Option<CaptureFn>,
     pub configure: Option<Rc<ConfigureFn>>,
     pub secret_env: Option<Vec<String>>,
 }
@@ -2088,7 +2089,7 @@ mod tests {
         fn prepare_container_test_run(
             &self,
             _tree: &str,
-            _capture: Option<&Value>,
+            _capture: Option<&CaptureFn>,
         ) -> CoreResult<TestPlan> {
             let config = self.config.clone();
             let calls = Rc::clone(&self.test_calls);
@@ -2350,7 +2351,7 @@ mod tests {
             fn prepare_container_test_run(
                 &self,
                 _tree: &str,
-                _capture: Option<&Value>,
+                _capture: Option<&CaptureFn>,
             ) -> CoreResult<TestPlan> {
                 Ok(TestPlan {
                     config: self.config.clone(),
