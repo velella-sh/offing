@@ -1880,6 +1880,158 @@ fn proof_publication_redacts_secrets_and_keeps_deterministic_files() {
 }
 
 #[test]
+fn proof_autopilot_publication_matches_green_and_stopped_fixtures() {
+    use offing::port::autopilot::state::{advance_run, start_run};
+    use offing::port::proof::publish::prepare_autopilot_proof_publication;
+    let root = TempDir::new("proof-fixtures");
+    let repo = root.join("repo");
+    fs::create_dir_all(&repo).unwrap();
+    git(
+        &repo,
+        &[
+            "init",
+            "-q",
+            "--template=",
+            "--initial-branch=fixture",
+            "--object-format=sha1",
+        ],
+    );
+    fs::write(repo.join("edit.txt"), "before\n").unwrap();
+    fs::write(repo.join("remove.txt"), "remove\n").unwrap();
+    git(&repo, &["add", "--all"]);
+    git(
+        &repo,
+        &["-c", "commit.gpgsign=false", "commit", "-qm", "before"],
+    );
+    let base = git(&repo, &["rev-parse", "HEAD"]);
+    fs::remove_file(repo.join("remove.txt")).unwrap();
+    fs::write(repo.join("edit.txt"), "after\n").unwrap();
+    fs::write(repo.join("add.txt"), "new\n").unwrap();
+    git(&repo, &["add", "--all"]);
+    git(
+        &repo,
+        &["-c", "commit.gpgsign=false", "commit", "-qm", "after"],
+    );
+    let head = git(&repo, &["rev-parse", "HEAD"]);
+    let stdout = "fixture stdout\n";
+    let marker = "synthetic receipt fixture secret";
+    for outcome in ["done", "stopped"] {
+        let done = outcome == "done";
+        let stderr = if done {
+            String::new()
+        } else {
+            format!("fixture stderr with {marker}")
+        };
+        let exit = if done { 0 } else { 7 };
+        let test_run = json!({
+            "schemaVersion": "offing.test-run.v1",
+            "command": ["fixture", "test"],
+            "attempts": [{
+                "exitCode": exit,
+                "durationMs": 20,
+                "status": if done { "passed" } else { "failed" },
+                "totals": null,
+                "failures": [],
+                "logs": {
+                    "stdout": {"sha256": sha(stdout.as_bytes()), "tail": stdout},
+                    "stderr": {"sha256": sha(stderr.as_bytes()), "tail": stderr}
+                }
+            }],
+            "flaky": []
+        });
+        let mut run = start_run(&json!("prepare")).unwrap();
+        run["checkout"] = json!({
+            "id": "Fixtur",
+            "branch": "offing/autopilot/Fixtur",
+            "baseCommit": base
+        });
+        for phase in [
+            "plan",
+            "baseline-tests",
+            "codemods",
+            "agent-turn",
+            "tests",
+            "verify",
+        ] {
+            advance_run(&mut run, &json!(phase)).unwrap();
+        }
+        advance_run(
+            &mut run,
+            &if done {
+                json!("done")
+            } else {
+                json!({"stop": "fixture-failed"})
+            },
+        )
+        .unwrap();
+        let proof = proof_fixture(&base, &head, &sha(b"synthetic passing test\n"), &sha(b""));
+        let mut verify = proof["verify"].clone();
+        verify["commands"] = json!([
+            {"command": "fixture test", "purpose": "Checked", "status": "not-run", "exitCode": null, "logSha256": null},
+            {"command": "fixture skipped", "purpose": "Skipped", "status": "not-run", "exitCode": null, "logSha256": null},
+            {"command": "fixture future", "purpose": "Waiting", "status": "not-run", "exitCode": null, "logSha256": null}
+        ]);
+        let evidence = json!({
+            "repo": repo.to_string_lossy(),
+            "verify": verify,
+            "testRuns": [test_run],
+            "agentRuns": proof["agentRuns"],
+            "budget": {"elapsedMs": 30, "costUsd": if done { json!(0) } else { Value::Null }},
+            "tools": proof["tools"],
+            "commandResults": [
+                {"commandIndex": 0, "testRunIndex": 0},
+                {"commandIndex": 1, "testRunIndex": null}
+            ]
+        });
+        let logs = HashMap::from([
+            (sha(stdout.as_bytes()), stdout.to_owned()),
+            (sha(stderr.as_bytes()), stderr.clone()),
+        ]);
+        let source = json!({"TEST_MARKER": marker});
+        let published = prepare_autopilot_proof_publication(
+            &run,
+            &evidence,
+            &logs,
+            &source,
+            &["TEST_MARKER".to_owned()],
+        )
+        .unwrap();
+        let body = published["body"].as_str().unwrap();
+        let display = format!(
+            "{}\n",
+            body.split("\n\n<!-- offing-proof:v1 -->").next().unwrap()
+        );
+        let expected = if done {
+            include_bytes!("../../../tests/fixtures/proof/done.md").as_slice()
+        } else {
+            include_bytes!("../../../tests/fixtures/proof/stopped.md").as_slice()
+        };
+        assert_eq!(display.as_bytes(), expected, "outcome {outcome}");
+        assert!(!body.contains(marker));
+        let files = published["files"].as_object().unwrap();
+        let output: Value =
+            serde_json::from_str(files["offing-proof.json"].as_str().unwrap()).unwrap();
+        assert_eq!(
+            output["verify"]["commands"][0]["status"],
+            if done { "passed" } else { "failed" }
+        );
+        assert_eq!(output["verify"]["commands"][0]["exitCode"], exit);
+        assert_eq!(output["verify"]["commands"][1]["status"], "skipped");
+        assert_eq!(output["verify"]["commands"][2]["status"], "not-run");
+        let redacted_stderr = stderr.replace(marker, "[REDACTED]");
+        let combined = format!("[stdout]\n{stdout}\n[stderr]\n{redacted_stderr}");
+        let key = format!("offing-log-{}.txt", sha(combined.as_bytes()));
+        assert_eq!(
+            files.get(&key).and_then(Value::as_str),
+            Some(combined.as_str())
+        );
+        for contents in files.values().filter_map(Value::as_str) {
+            assert!(!contents.contains(marker));
+        }
+    }
+}
+
+#[test]
 fn schema_validation_matches_ajv_first_error_messages() {
     let root = TempDir::new("schema");
     let file = root.join("state.json");
@@ -2184,6 +2336,32 @@ w(1,'0123456789'.repeat(100000));w(2,'abcdefghij'.repeat(10000));";
     assert_eq!(output["exitCode"], 0);
     assert_eq!(output["stdout"], full_stdout[full_stdout.len() - 32..]);
     assert_eq!(output["stderr"], full_stderr[full_stderr.len() - 32..]);
+}
+
+#[test]
+fn process_timeout_remains_active_after_parent_exits_with_open_stdio() {
+    let root = TempDir::new("process-detached");
+    let script = "const {spawn}=require('child_process');\
+const child=spawn(process.execPath,['-e','setTimeout(()=>process.exit(0),1300)'],{stdio:['ignore','inherit','inherit']});\
+child.unref();process.exit(0);";
+    let started = Instant::now();
+    let output = run_process(
+        "node",
+        &["-e".into(), script.into()],
+        &json!({"cwd": root.string(), "timeoutMs": 150}),
+        false,
+    )
+    .unwrap();
+    let elapsed = started.elapsed();
+    assert_eq!(output["exitCode"], 0);
+    assert_eq!(output["signal"], Value::Null);
+    assert_eq!(output["stdout"], "");
+    assert_eq!(output["stderr"], "");
+    assert_eq!(output["timedOut"], true);
+    #[cfg(unix)]
+    assert!(elapsed < Duration::from_millis(900), "elapsed {elapsed:?}");
+    #[cfg(not(unix))]
+    assert!(elapsed < Duration::from_millis(2500), "elapsed {elapsed:?}");
 }
 
 struct ConcurrentHost {

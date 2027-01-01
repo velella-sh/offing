@@ -2,6 +2,8 @@
 
 use std::io::{Read, Write};
 use std::process::{Command, Stdio};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
 
 use serde_json::Value;
@@ -199,11 +201,16 @@ pub fn run_process(
         .and_then(Value::as_str)
         .map(str::to_owned);
     let mut command = if shell {
-        if cfg!(windows) {
+        #[cfg(windows)]
+        {
+            use std::os::windows::process::CommandExt;
             let mut command = Command::new("cmd");
-            command.args(["/d", "/s", "/c", executable]);
+            command.args(["/d", "/s", "/c"]);
+            command.raw_arg(format!("\"{executable}\""));
             command
-        } else {
+        }
+        #[cfg(not(windows))]
+        {
             let mut command = Command::new("/bin/sh");
             command.args(["-c", executable]);
             command
@@ -242,33 +249,71 @@ pub fn run_process(
     };
     let pid = child.id();
     let deadline = Instant::now() + Duration::from_millis(timeout_ms as u64);
+    let stdout_done = Arc::new(AtomicBool::new(false));
+    let stderr_done = Arc::new(AtomicBool::new(false));
+    let stdin_done = Arc::new(AtomicBool::new(false));
     let stdout_pipe = child.stdout.take();
     let stderr_pipe = child.stderr.take();
-    let stdout_reader = std::thread::spawn(move || read_bounded(stdout_pipe, output_limit));
-    let stderr_reader = std::thread::spawn(move || read_bounded(stderr_pipe, output_limit));
-    let writer = child.stdin.take().map(|mut stdin| {
-        std::thread::spawn(move || {
-            if let Some(text) = input {
-                let _ = stdin.write_all(text.as_bytes());
-            }
-        })
+    let stdout_flag = stdout_done.clone();
+    let stdout_reader = std::thread::spawn(move || {
+        let text = read_bounded(stdout_pipe, output_limit);
+        stdout_flag.store(true, Ordering::Release);
+        text
     });
-    let mut timed_out = false;
-    let status = loop {
-        match child.try_wait() {
-            Ok(Some(status)) => break Some(status),
-            Ok(None) => {
-                if Instant::now() >= deadline {
-                    timed_out = true;
-                    terminate(pid);
-                    let _ = child.kill();
-                    break child.wait().ok();
+    let stderr_flag = stderr_done.clone();
+    let stderr_reader = std::thread::spawn(move || {
+        let text = read_bounded(stderr_pipe, output_limit);
+        stderr_flag.store(true, Ordering::Release);
+        text
+    });
+    let writer = match child.stdin.take() {
+        Some(mut stdin) => {
+            let stdin_flag = stdin_done.clone();
+            Some(std::thread::spawn(move || {
+                if let Some(text) = input {
+                    let _ = stdin.write_all(text.as_bytes());
                 }
-                std::thread::sleep(Duration::from_millis(2));
-            }
-            Err(_) => break None,
+                stdin_flag.store(true, Ordering::Release);
+            }))
+        }
+        None => {
+            stdin_done.store(true, Ordering::Release);
+            None
         }
     };
+    let mut timed_out = false;
+    let mut status = None;
+    let mut child_done = false;
+    loop {
+        if !child_done {
+            match child.try_wait() {
+                Ok(Some(value)) => {
+                    status = Some(value);
+                    child_done = true;
+                }
+                Ok(None) => {}
+                Err(_) => child_done = true,
+            }
+        }
+        let io_done = stdout_done.load(Ordering::Acquire)
+            && stderr_done.load(Ordering::Acquire)
+            && stdin_done.load(Ordering::Acquire);
+        if child_done && io_done {
+            break;
+        }
+        let now = Instant::now();
+        if now >= deadline {
+            timed_out = true;
+            terminate(pid);
+            if !child_done {
+                let _ = child.kill();
+                status = child.wait().ok();
+            }
+            break;
+        }
+        let remaining = deadline.saturating_duration_since(now);
+        std::thread::sleep(remaining.min(Duration::from_millis(2)));
+    }
     if let Some(writer) = writer {
         let _ = writer.join();
     }
