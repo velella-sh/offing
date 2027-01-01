@@ -1,6 +1,9 @@
 //! Port of `src/detectors/cpp/parse-conan.ts`.
 
-use crate::port::required::{CoreResult, js_trim};
+use crate::port::detectors::special_support::{
+    is_js_space, js_space_pattern, js_trim, split_crlf_lines,
+};
+use crate::port::required::CoreResult;
 use regex::Regex;
 use serde_json::{Value, json};
 use std::sync::LazyLock;
@@ -14,25 +17,24 @@ static VERSION: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^[A-Za-z0-9][A-Za-z0-9_.+-]*$").expect("conan version"));
 static SECTION: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^\[([^\[\]]+)\]$").expect("section"));
-static ASSIGNMENT: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^\s*requires\s*=\s*(.*)$").expect("assignment"));
-static CALL: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"self\.requires\s*\(").expect("call"));
+static ASSIGNMENT: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&js_space_pattern(r"^\s*requires\s*=\s*(.*)$")).expect("assignment")
+});
+static CALL: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(&js_space_pattern(r"self\.requires\s*\(")).expect("call"));
 static MARKER: LazyLock<Regex> =
     LazyLock::new(|| Regex::new("^\u{0000}([0-9]+)\u{0000}$").expect("marker"));
 static PREFIXES: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)^(?:r|u|b|f|rb|br|rf|fr)$").expect("prefix"));
 
-fn split_lines(contents: &str) -> Vec<&str> {
-    contents
-        .split('\n')
-        .map(|line| line.strip_suffix('\r').unwrap_or(line))
-        .collect()
+fn split_lines(contents: &str) -> Vec<String> {
+    split_crlf_lines(contents)
 }
 
 fn requirement(raw: &str) -> Option<(String, String)> {
     let reference = js_trim(raw);
     if reference.is_empty()
-        || reference.chars().any(char::is_whitespace)
+        || reference.chars().any(is_js_space)
         || reference.contains('$')
         || reference.contains('}')
         || reference.contains('{')
@@ -74,7 +76,7 @@ pub fn parse_conanfile_txt(contents: &str) -> CoreResult<Vec<Value>> {
         if raw_line.encode_utf16().count() > MAXIMUM_LINE_LENGTH {
             continue;
         }
-        let text = js_trim(raw_line);
+        let text = js_trim(&raw_line);
         if text.is_empty() || text.starts_with('#') {
             continue;
         }
@@ -339,7 +341,8 @@ fn read_call_requirements(declarations: &mut Vec<Value>, scanned: &ScannedLine, 
         let Some(found) = CALL.find(&remaining) else {
             break;
         };
-        let start = search + found.start();
+        let relative = remaining[..found.start()].chars().count();
+        let start = search + relative;
         let matched: Vec<char> = found.as_str().chars().collect();
         let open = start + matched.len() - 1;
         let Some(close) = closing_parenthesis(&scanned.code, open) else {
@@ -372,7 +375,7 @@ pub fn parse_conanfile_py(contents: &str) -> CoreResult<Vec<Value>> {
             continue;
         }
         let line = (index + 1) as f64;
-        let Some(scanned) = scan_python_line(raw_line, &mut state) else {
+        let Some(scanned) = scan_python_line(&raw_line, &mut state) else {
             return Ok(Vec::new());
         };
         read_assignment_requirements(&mut declarations, &scanned, line);

@@ -273,6 +273,25 @@ fn cpp_parsers_and_detector_keep_the_baseline_semantics() {
     )
     .unwrap();
     assert!(malformed_purl.findings.is_empty());
+
+    assert_eq!(
+        parse_cmakelists::parse_cmake_lists("\u{feff}cmake_minimum_required(VERSION 3.4)\n")
+            .unwrap(),
+        vec![json!({"kind": "cmake-minimum-required", "value": "3.4", "line": 1.0})]
+    );
+    assert!(
+        parse_cmakelists::parse_cmake_lists("\u{0085}cmake_minimum_required(VERSION 3.4)\n")
+            .unwrap()
+            .is_empty()
+    );
+    assert_eq!(
+        parse_conan::parse_conanfile_py("café = 1; self.requires(\"zlib/1.2.13\")\n").unwrap(),
+        vec![json!({"kind": "conan-requirement", "name": "zlib", "value": "1.2.13", "line": 1.0})]
+    );
+    assert_eq!(
+        parse_conan::parse_conanfile_py("\u{feff}self.requires(\"zlib/1.2.13\")\n").unwrap(),
+        vec![json!({"kind": "conan-requirement", "name": "zlib", "value": "1.2.13", "line": 1.0})]
+    );
 }
 
 #[test]
@@ -336,6 +355,28 @@ fn dart_parsers_and_detector_keep_exact_lines_and_negative_controls() {
             .all(|finding| finding.rule_id == "dart.sdk.end-of-support-2-and-older")
     );
 
+    assert_eq!(
+        parse_dart_constraint::allowed_dart_lines("\u{feff}>=2.17.0 <3.0.0").unwrap(),
+        Some(vec![
+            "2.17".to_owned(),
+            "2.18".to_owned(),
+            "2.19".to_owned()
+        ])
+    );
+    assert_eq!(
+        parse_dart_constraint::allowed_dart_lines("\u{0085}>=2.17.0 <3.0.0").unwrap(),
+        None
+    );
+    assert_eq!(
+        parse_pubspec_lock::parse_pubspec_lock(
+            "packages:\n  http:\n    version: \"1.0.0\"\n    source: hosted\nsdks:\n  dart: \">=3.0.0 <4.0.0\"\n      extra: x\n"
+        )
+        .unwrap(),
+        vec![
+            json!({"kind": "pub-package", "name": "http", "value": "1.0.0", "line": 3.0}),
+            json!({"kind": "dart-sdk", "value": ">=3.0.0 <4.0.0", "line": 6.0})
+        ]
+    );
     let repo = TempTree::new("dart-fvm");
     repo.write(&[
         (".fvmrc", "{\n  \"flutter\": \"3.29.0\"\n}\n"),
@@ -443,6 +484,22 @@ fn elixir_and_declaration_detectors_preserve_fixture_findings() {
         .len(),
         1
     );
+    assert_eq!(
+        parse_mix_exs::parse_mix_exs("\u{feff}  {:dep, \"~> 1.0}\"}\n").unwrap(),
+        vec![json!({"kind": "package", "name": "dep", "value": "~> 1.0}", "line": 1.0})]
+    );
+    assert_eq!(
+        parse_mix_lock::parse_mix_lock("\"dep\": {:hex, :dep, \"1.0}\"\n").unwrap(),
+        vec![json!({"kind": "locked-package", "name": "dep", "value": "1.0}", "line": 1.0})]
+    );
+    assert_eq!(
+        more_parse::parse_cpanfile("\u{feff}requires 'perl', '5.008001';\n").unwrap()[0]["value"],
+        json!(">= 5.8.1")
+    );
+    let decoded = elixir::index::hex_package_rules(&[json!({"purl": "pkg:hex/a%2Db"})]).unwrap();
+    assert!(decoded.contains_key("a-b"));
+    let error = elixir::index::hex_package_rules(&[json!({"purl": "pkg:hex/a%+1"})]).unwrap_err();
+    assert_eq!(error.name, "URIError");
 
     let game = TempTree::fixture("game-positive", "game-engines/positive");
     assert_eq!(
@@ -591,6 +648,61 @@ fn swift_parsers_and_detector_cover_comments_xcode_and_packages() {
     );
     assert_eq!(swift::index::package_key("file:///tmp/x"), None);
     assert_eq!(swift::index::package_key("local/Fixture"), None);
+    assert_eq!(
+        parse_package_swift::strip_block_comments("/*😀*/"),
+        "      "
+    );
+    assert_eq!(
+        parse_package_swift::blank_strings_and_line_comments("\"😀\""),
+        "\"  \""
+    );
+    assert_eq!(
+        parse_package_swift::parse_package_swift(
+            "let s = \"😀\"; .package(url: \"https://x/a\", from: \"1.0.0\")\n"
+        )
+        .unwrap(),
+        vec![
+            json!({"kind": "package", "url": "https://x/a", "requirement": "from", "value": "1.0.0", "line": 1.0})
+        ]
+    );
+    assert_eq!(
+        parse_package_swift::parse_package_swift(
+            "/*😀*/ .package(url: \"https://x/a\", from: \"1.0.0\")\n"
+        )
+        .unwrap()
+        .len(),
+        1
+    );
+    assert_eq!(
+        swift::index::package_key("https://github.com:443/acme/Example-Library.git"),
+        Some("pkg:swift/github.com/acme/example-library".to_owned())
+    );
+    assert_eq!(
+        swift::index::package_key("http://github.com:80/acme/Example-Library"),
+        Some("pkg:swift/github.com/acme/example-library".to_owned())
+    );
+    assert_eq!(
+        swift::index::package_key("https://github.com:8443/acme/Example-Library"),
+        Some("pkg:swift/github.com:8443/acme/example-library".to_owned())
+    );
+    assert_eq!(
+        swift::index::package_key("https://github.com/x/../acme/./Example-Library.git"),
+        Some("pkg:swift/github.com/acme/example-library".to_owned())
+    );
+    for url in [
+        "https:/github.com/acme/Example-Library",
+        "https:github.com/acme/Example-Library",
+    ] {
+        assert_eq!(
+            swift::index::package_key(url),
+            Some("pkg:swift/github.com/acme/example-library".to_owned()),
+            "{url}"
+        );
+    }
+    assert_eq!(
+        swift::index::package_key("https://github.com/acme/My Lib"),
+        Some("pkg:swift/github.com/acme/my%20lib".to_owned())
+    );
 
     assert_eq!(
         parse_xcode_project::parse_xcode_project_ios_deployment_targets(&xcode_project("12.0"))

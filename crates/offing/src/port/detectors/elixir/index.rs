@@ -15,7 +15,7 @@ use crate::port::version_files::mise::{MISE_FILE_NAMES, no_version_data, parse_m
 use crate::types::{DetectorAnalysis, DetectorContext, DetectorFinding};
 use indexmap::IndexMap;
 use regex::Regex;
-use serde_json::{Value, json};
+use serde_json::Value;
 use std::path::Path;
 use std::sync::LazyLock;
 
@@ -125,13 +125,18 @@ fn percent_decode(value: &str) -> CoreResult<String> {
             if index + 2 >= bytes.len() {
                 return Err(JsError::new("URIError", "URI malformed"));
             }
-            let hex = std::str::from_utf8(&bytes[index + 1..index + 3])
-                .ok()
-                .and_then(|text| u8::from_str_radix(text, 16).ok());
-            let Some(byte) = hex else {
+            let high = bytes[index + 1];
+            let low = bytes[index + 2];
+            if !high.is_ascii_hexdigit() || !low.is_ascii_hexdigit() {
                 return Err(JsError::new("URIError", "URI malformed"));
+            }
+            let digit = |byte: u8| match byte {
+                b'0'..=b'9' => byte - b'0',
+                b'a'..=b'f' => byte - b'a' + 10,
+                b'A'..=b'F' => byte - b'A' + 10,
+                _ => 0,
             };
-            output.push(byte);
+            output.push(digit(high) * 16 + digit(low));
             index += 3;
         } else {
             output.push(bytes[index]);
@@ -377,9 +382,4 @@ pub fn analyze(context: &DetectorContext) -> CoreResult<DetectorAnalysis> {
 
 pub fn scan(context: &DetectorContext) -> CoreResult<Vec<DetectorFinding>> {
     Ok(analyze(context)?.findings)
-}
-
-#[allow(dead_code)]
-fn _unused_json() -> Value {
-    json!(null)
 }

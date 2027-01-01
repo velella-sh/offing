@@ -102,15 +102,62 @@ fn strip_git_suffix(text: &str) -> String {
     GIT_SUFFIX.replace(text, "").into_owned()
 }
 
+fn percent_encode_path(path: &str) -> String {
+    let mut output = String::new();
+    for character in path.chars() {
+        if character == '%'
+            || (character.is_ascii_graphic()
+                && !matches!(character, '"' | '#' | '<' | '>' | '?' | '`' | '{' | '}'))
+        {
+            output.push(character);
+        } else {
+            for byte in character.to_string().as_bytes() {
+                output.push_str(&format!("%{byte:02X}"));
+            }
+        }
+    }
+    output
+}
+
+fn normalize_url_path(path: &str) -> String {
+    let parts: Vec<&str> = path.split('/').collect();
+    let mut output: Vec<String> = Vec::new();
+    for (index, segment) in parts.iter().enumerate() {
+        let last = index + 1 == parts.len();
+        if index == 0 && segment.is_empty() {
+            continue;
+        }
+        match *segment {
+            "." => {
+                if last {
+                    output.push(String::new());
+                }
+            }
+            ".." => {
+                output.pop();
+                if last {
+                    output.push(String::new());
+                }
+            }
+            other => output.push(other.to_owned()),
+        }
+    }
+    format!("/{}", output.join("/"))
+}
+
 /// Parse the subset of URL semantics the baseline uses for SwiftPM package URLs.
 pub fn package_key(url: &str) -> Option<String> {
-    let trimmed = url.trim_matches(|c: char| c.is_ascii_whitespace() || c.is_control());
-    let (scheme, rest) = trimmed.split_once(':')?;
-    if !scheme.eq_ignore_ascii_case("http") && !scheme.eq_ignore_ascii_case("https") {
+    let trimmed = url.trim_matches(|c: char| c.is_whitespace() || c.is_control());
+    let (scheme, after_colon) = trimmed.split_once(':')?;
+    let is_https = if scheme.eq_ignore_ascii_case("https") {
+        true
+    } else if scheme.eq_ignore_ascii_case("http") {
+        false
+    } else {
         return None;
-    }
-    let rest = rest.strip_prefix("//")?;
-    let authority_end = rest.find(['/', '?', '#']).unwrap_or(rest.len());
+    };
+    let rest = after_colon.trim_start_matches(['/', '\\']);
+    let authority_end = rest.find(['/', '\\', '?', '#']).unwrap_or(rest.len());
     let authority = &rest[..authority_end];
     let host_port = authority
         .rsplit_once('@')
@@ -118,15 +165,53 @@ pub fn package_key(url: &str) -> Option<String> {
     if host_port.is_empty() {
         return None;
     }
-    let host = host_port.to_lowercase();
+    let (host_raw, port) = if let Some(stripped) = host_port.strip_prefix('[') {
+        let close = stripped.find(']')?;
+        let host = format!("[{}]", &stripped[..close]);
+        let remainder = &stripped[close + 1..];
+        let port = match remainder.strip_prefix(':') {
+            Some(port) if !port.is_empty() => Some(port.parse::<u32>().ok()?),
+            Some(_) => return None,
+            None if remainder.is_empty() => None,
+            None => return None,
+        };
+        (host, port)
+    } else if let Some((host, port)) = host_port.rsplit_once(':') {
+        if port.is_empty() {
+            return None;
+        }
+        (host.to_owned(), Some(port.parse::<u32>().ok()?))
+    } else {
+        (host_port.to_owned(), None)
+    };
+    if host_raw.is_empty()
+        || host_raw
+            .chars()
+            .any(|character| character.is_whitespace() || character.is_control())
+    {
+        return None;
+    }
+    let host = host_raw.to_lowercase();
+    let default_port = if is_https { 443 } else { 80 };
+    let host = match port {
+        Some(port) if port == default_port => host,
+        Some(port) => format!("{host}:{port}"),
+        None => host,
+    };
     let after = &rest[authority_end..];
-    let path = if after.starts_with('/') {
-        let end = after.find(['?', '#']).unwrap_or(after.len());
-        &after[..end]
+    let raw_path = if after.is_empty() {
+        "/"
+    } else if after.starts_with('/') || after.starts_with('\\') {
+        let path_part = &after[1..];
+        let end = path_part.find(['?', '#']).unwrap_or(path_part.len());
+        &path_part[..end]
     } else {
         "/"
     };
-    let path = strip_git_suffix(path.trim_end_matches('/'));
+    let path_with_slashes = format!("/{}", raw_path.replace('\\', "/").trim_start_matches('/'));
+    let normalized = normalize_url_path(&path_with_slashes);
+    let encoded = percent_encode_path(&normalized);
+    let path = strip_git_suffix(encoded.trim_end_matches('/'));
     if path.is_empty() {
         return None;
     }

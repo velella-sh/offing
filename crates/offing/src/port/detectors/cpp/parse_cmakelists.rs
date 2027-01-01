@@ -1,5 +1,6 @@
 //! Port of `src/detectors/cpp/parse-cmakelists.ts`.
 
+use crate::port::detectors::special_support::{is_js_space, split_crlf_lines};
 use crate::port::required::CoreResult;
 use regex::Regex;
 use serde_json::{Value, json};
@@ -22,14 +23,8 @@ struct Token {
     line: f64,
 }
 
-impl Token {
-    fn to_value(&self) -> Value {
-        json!({"value": self.value, "quoted": self.quoted, "line": self.line})
-    }
-}
-
 fn is_space(character: char) -> bool {
-    character.is_whitespace()
+    is_js_space(character)
 }
 
 struct CommandScanner {
@@ -349,14 +344,13 @@ fn compiler_check(args: &[Token]) -> Option<Value> {
 }
 
 fn read_commands(contents: &str) -> Option<Vec<Vec<Token>>> {
-    let text = contents
-        .split('\n')
+    let text = split_crlf_lines(contents)
+        .into_iter()
         .map(|line| {
-            let line = line.strip_suffix('\r').unwrap_or(line);
             if line.encode_utf16().count() > MAXIMUM_LINE_LENGTH {
                 String::new()
             } else {
-                line.to_owned()
+                line
             }
         })
         .collect::<Vec<_>>()
@@ -396,9 +390,4 @@ pub fn parse_cmake_lists(contents: &str) -> CoreResult<Vec<Value>> {
         }
     }
     Ok(declarations)
-}
-
-#[allow(dead_code)]
-fn tokens_value(tokens: &[Token]) -> Vec<Value> {
-    tokens.iter().map(Token::to_value).collect()
 }

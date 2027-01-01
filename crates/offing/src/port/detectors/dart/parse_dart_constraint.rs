@@ -1,5 +1,6 @@
 //! Port of `src/detectors/dart/parse-dart-constraint.ts`.
 
+use crate::port::detectors::special_support::{js_space_pattern, js_trim};
 use crate::port::required::CoreResult;
 use regex::Regex;
 use std::collections::BTreeSet;
@@ -41,9 +42,15 @@ static TOKEN: LazyLock<Regex> = LazyLock::new(|| {
     )
     .expect("dart token")
 });
-static COMMAS: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\s*,\s*").expect("commas"));
-static OP_SPACE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"\s*(>=|<=|==|!=|~>|[<>=^~])\s+").expect("operator space"));
+static COMMAS: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(&js_space_pattern(r"\s*,\s*")).expect("commas"));
+static OP_SPACE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&js_space_pattern(r"\s*(>=|<=|==|!=|~>|[<>=^~])\s+")).expect("operator space")
+});
+static WS_SPLIT: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(&js_space_pattern(r"\s+")).expect("whitespace split"));
+static ALTERNATIVES: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(&js_space_pattern(r"\s*\|\|?\s*")).expect("alternatives"));
 
 fn compare(left: Version, right: Version) -> f64 {
     if left[0] != right[0] {
@@ -127,13 +134,13 @@ fn clause_range(clause: &str) -> ClauseRange {
 fn group_range(group: &str) -> Option<Range> {
     let joined = OP_SPACE.replace_all(group, "$1");
     let joined = COMMAS.replace_all(&joined, " ");
-    let trimmed = joined.trim();
+    let trimmed = js_trim(&joined);
     if trimmed.is_empty() {
         return None;
     }
     let mut lo = FLOOR;
     let mut hi = CEILING;
-    for clause in trimmed.split_whitespace() {
+    for clause in WS_SPLIT.split(trimmed) {
         match clause_range(clause) {
             ClauseRange::Unreadable => return None,
             ClauseRange::Unnarrowing => continue,
@@ -169,10 +176,7 @@ pub fn allowed_dart_lines(constraint: &str) -> CoreResult<Option<Vec<String>>> {
     {
         return Ok(None);
     }
-    let alternatives: Vec<&str> = Regex::new(r"\s*\|\|?\s*")
-        .expect("alternatives")
-        .split(constraint)
-        .collect();
+    let alternatives: Vec<&str> = ALTERNATIVES.split(constraint).collect();
     let mut lines: BTreeSet<(u32, u32)> = BTreeSet::new();
     for alternative in alternatives {
         let Some(range) = group_range(alternative) else {

@@ -1,6 +1,7 @@
 //! Port of `src/detectors/swift/parse-swift-toolchain.ts`.
 
-use crate::port::required::{CoreResult, js_trim};
+use crate::port::detectors::special_support::{js_trim, split_crlf_lines};
+use crate::port::required::CoreResult;
 use regex::Regex;
 use serde_json::{Value, json};
 use std::sync::LazyLock;
@@ -16,12 +17,11 @@ fn parse_single_pin(contents: &str) -> CoreResult<Vec<Value>> {
         return Ok(Vec::new());
     }
     let mut declarations = Vec::new();
-    for (index, raw_line) in contents.split('\n').enumerate() {
-        let raw_line = raw_line.strip_suffix('\r').unwrap_or(raw_line);
+    for (index, raw_line) in split_crlf_lines(contents).into_iter().enumerate() {
         if raw_line.encode_utf16().count() > MAXIMUM_LINE_LENGTH {
             continue;
         }
-        let value = js_trim(raw_line);
+        let value = js_trim(&raw_line);
         if value.is_empty() || value.starts_with('#') {
             continue;
         }

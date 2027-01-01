@@ -10,6 +10,65 @@ use crate::types::{
 };
 use serde_json::Value;
 
+/// The characters JavaScript's `\s` and `trim` treat as whitespace (unlike Rust, it excludes
+/// U+0085 and includes U+FEFF).
+pub const JS_SPACE_INNER: &str = r"\x{0009}-\x{000D} \x{00A0}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}\x{FEFF}";
+pub const JS_SPACE_CLASS: &str = r"[\x{0009}-\x{000D} \x{00A0}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}\x{FEFF}]";
+
+pub fn is_js_space(character: char) -> bool {
+    matches!(
+        character,
+        '\u{0009}'..='\u{000D}'
+            | ' '
+            | '\u{00A0}'
+            | '\u{1680}'
+            | '\u{2000}'..='\u{200A}'
+            | '\u{2028}'
+            | '\u{2029}'
+            | '\u{202F}'
+            | '\u{205F}'
+            | '\u{3000}'
+            | '\u{FEFF}'
+    )
+}
+
+pub fn js_trim(text: &str) -> &str {
+    text.trim_matches(is_js_space)
+}
+
+pub fn js_trim_start(text: &str) -> &str {
+    text.trim_start_matches(is_js_space)
+}
+
+pub fn js_trim_end(text: &str) -> &str {
+    text.trim_end_matches(is_js_space)
+}
+
+/// Replaces regex `\s` with JavaScript's whitespace class.
+pub fn js_space_pattern(pattern: &str) -> String {
+    pattern.replace(r"\s", JS_SPACE_CLASS)
+}
+
+/// JavaScript's `contents.split(/\r?\n/)`: only a CR before LF is removed, never a trailing lone CR.
+pub fn split_crlf_lines(contents: &str) -> Vec<String> {
+    let chars: Vec<char> = contents.chars().collect();
+    let mut lines = Vec::new();
+    let mut start = 0usize;
+    for (index, character) in chars.iter().enumerate() {
+        if *character == '\n' {
+            let end = if index > start && chars[index - 1] == '\r' {
+                index - 1
+            } else {
+                index
+            };
+            lines.push(chars[start..end].iter().collect());
+            start = index + 1;
+        }
+    }
+    lines.push(chars[start..].iter().collect());
+    lines
+}
+
 pub trait SpecialUsageBoundary {
     fn analyze(
         &self,

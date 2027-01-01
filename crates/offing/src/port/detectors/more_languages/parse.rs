@@ -1,6 +1,9 @@
 //! Port of `src/detectors/more-languages/parse.ts`.
 
-use crate::port::required::{CoreResult, js_trim};
+use crate::port::detectors::special_support::{
+    JS_SPACE_CLASS, JS_SPACE_INNER, js_space_pattern, js_trim, js_trim_start, split_crlf_lines,
+};
+use crate::port::required::CoreResult;
 use fancy_regex::Regex as FancyRegex;
 use regex::Regex;
 use serde_json::{Value, json};
@@ -10,52 +13,75 @@ const MAXIMUM_INPUT_BYTES: usize = 1024 * 1024;
 const MAXIMUM_LINE_LENGTH: usize = 4096;
 
 static LUA_DEPENDENCY: LazyLock<FancyRegex> = LazyLock::new(|| {
-    FancyRegex::new(r#"(["'])lua\s*((?:~>|[<>=~]=?)?\s*\d[^"']*)\1"#).expect("lua dependency")
+    FancyRegex::new(&js_space_pattern(
+        r#"(["'])lua\s*((?:~>|[<>=~]=?)?\s*\d[^"']*)\1"#,
+    ))
+    .expect("lua dependency")
 });
 static LUA_COMMENT: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r#"^([^"']*)--.*$"#).expect("lua comment"));
 static PERL_REQUIREMENT: LazyLock<FancyRegex> = LazyLock::new(|| {
-    FancyRegex::new(r#"^\s*requires\s*\(?\s*(["'])perl\1\s*(?:,|=>)\s*(["']?)([^"';)#]+)\2"#)
-        .expect("perl requirement")
+    FancyRegex::new(&js_space_pattern(
+        r#"^\s*requires\s*\(?\s*(["'])perl\1\s*(?:,|=>)\s*(["']?)([^"';)#]+)\2"#,
+    ))
+    .expect("perl requirement")
 });
-static CLAUSE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^\s*([<>=!]*)\s*(.*?)\s*$").expect("perl clause"));
+static CLAUSE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&js_space_pattern(r"^\s*([<>=!]*)\s*(.*?)\s*$")).expect("perl clause")
+});
 static DECIMAL: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^([0-9]+)\.([0-9]{1,6})$").expect("decimal"));
 static GHC_PIN: LazyLock<FancyRegex> = LazyLock::new(|| {
-    FancyRegex::new(r#"^(?:compiler|resolver|snapshot)\s*:\s*(["']?)ghc-([0-9]+\.[0-9]+\.[0-9]+)\1\s*(?:#.*)?$"#)
-        .expect("ghc pin")
+    FancyRegex::new(&js_space_pattern(
+        r#"^(?:compiler|resolver|snapshot)\s*:\s*(["']?)ghc-([0-9]+\.[0-9]+\.[0-9]+)\1\s*(?:#.*)?$"#,
+    ))
+    .expect("ghc pin")
 });
-static TESTED_WITH: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^\s*tested-with\s*:").expect("tested-with"));
+static TESTED_WITH: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&js_space_pattern(r"(?i)^\s*tested-with\s*:")).expect("tested-with")
+});
 static CABAL_SPLIT: LazyLock<FancyRegex> = LazyLock::new(|| {
-    FancyRegex::new(r",?\s*(?=\b[A-Za-z][\w-]*\s*(?:[<>=^{]))").expect("cabal split")
+    FancyRegex::new(&js_space_pattern(
+        r",?\s*(?=\b[A-Za-z][A-Za-z0-9_-]*\s*(?:[<>=^{]))",
+    ))
+    .expect("cabal split")
 });
-static GHC_ENTRY: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^GHC\s*(.*?)[\s,]*$").expect("ghc entry"));
-static CABAL_SET: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?:==|\^>=)\s*\{([^}]*)\}").expect("cabal set"));
+static GHC_ENTRY: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&format!(
+        r"(?i)^GHC{JS_SPACE_CLASS}*(.*?)[{JS_SPACE_INNER},]*$"
+    ))
+    .expect("ghc entry")
+});
+static CABAL_SET: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&js_space_pattern(r"(?:==|\^>=)\s*\{([^}]*)\}")).expect("cabal set")
+});
 static JULIA_CLAUSE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^\s*([\^~=]?)\s*([0-9]+(?:\.[0-9]+){0,2})\s*$").expect("julia clause")
+    Regex::new(&js_space_pattern(
+        r"^\s*([\^~=]?)\s*([0-9]+(?:\.[0-9]+){0,2})\s*$",
+    ))
+    .expect("julia clause")
 });
-static JULIA_PROJECT: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r#"^julia\s*=\s*"([^"]*)""#).expect("julia project"));
+static JULIA_PROJECT: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&js_space_pattern(r#"^julia\s*=\s*"([^"]*)""#)).expect("julia project")
+});
 static JULIA_MANIFEST: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r#"^julia_version\s*=\s*"([0-9]+\.[0-9]+\.[0-9]+)""#).expect("julia manifest")
+    Regex::new(&js_space_pattern(
+        r#"^julia_version\s*=\s*"([0-9]+\.[0-9]+\.[0-9]+)""#,
+    ))
+    .expect("julia manifest")
 });
 
 fn lines(contents: &str) -> Vec<String> {
     if contents.len() > MAXIMUM_INPUT_BYTES {
         return Vec::new();
     }
-    contents
-        .split('\n')
+    split_crlf_lines(contents)
+        .into_iter()
         .map(|line| {
-            let line = line.strip_suffix('\r').unwrap_or(line);
             if line.encode_utf16().count() > MAXIMUM_LINE_LENGTH {
                 String::new()
             } else {
-                line.to_owned()
+                line
             }
         })
         .collect()
@@ -140,17 +166,17 @@ pub fn parse_cabal(contents: &str) -> CoreResult<Vec<Value>> {
         return Ok(Vec::new());
     };
     let indent =
-        |line: &str| line.encode_utf16().count() - line.trim_start().encode_utf16().count();
+        |line: &str| line.encode_utf16().count() - js_trim_start(line).encode_utf16().count();
     let start_indent = indent(&all[start]);
     let mut field = all[start]
         .split_once(':')
         .map(|(_, rest)| rest.to_owned())
         .unwrap_or_default();
     for line in &all[start + 1..] {
-        if line.trim().is_empty() || indent(line) <= start_indent {
+        if js_trim(line).is_empty() || indent(line) <= start_indent {
             break;
         }
-        if !line.trim_start().starts_with("--") {
+        if !js_trim_start(line).starts_with("--") {
             field.push(' ');
             field.push_str(line);
         }

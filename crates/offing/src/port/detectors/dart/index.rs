@@ -10,7 +10,7 @@ use crate::port::detectors::special_support::{
 };
 use crate::port::ebb_data::load_data_file;
 use crate::port::paths::relative_posix;
-use crate::port::required::{CoreResult, JsError, js_number};
+use crate::port::required::{CoreResult, JsError};
 use crate::port::rule_finding::{rule_finding, sort_findings};
 use crate::port::verdict::rule_covers;
 use crate::types::{
@@ -391,9 +391,4 @@ pub fn analyze(context: &DetectorContext) -> CoreResult<DetectorAnalysis> {
 
 pub fn scan(context: &DetectorContext) -> CoreResult<Vec<DetectorFinding>> {
     Ok(analyze(context)?.findings)
-}
-
-#[allow(dead_code)]
-fn line_text(line: f64) -> String {
-    js_number(line)
 }

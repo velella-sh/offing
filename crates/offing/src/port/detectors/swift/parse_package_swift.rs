@@ -1,5 +1,6 @@
 //! Port of `src/detectors/swift/parse-package-swift.ts`.
 
+use crate::port::detectors::special_support::{js_space_pattern, split_crlf_lines};
 use crate::port::required::CoreResult;
 use regex::Regex;
 use serde_json::{Value, json};
@@ -9,22 +10,32 @@ pub const MAXIMUM_INPUT_BYTES: usize = 1024 * 1024;
 pub const MAXIMUM_LINE_LENGTH: usize = 4096;
 
 static TOOLS_VERSION: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^\s*//\s*swift-tools-version:\s*([0-9]+(?:\.[0-9]+)*)\s*$").expect("tools version")
+    Regex::new(&js_space_pattern(
+        r"^\s*//\s*swift-tools-version:\s*([0-9]+(?:\.[0-9]+)*)\s*$",
+    ))
+    .expect("tools version")
 });
 static PACKAGE_CALL: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"\.package\s*\(").expect("package call"));
-static URL_FIELD: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r#"\burl\s*:\s*("(?:[^"\\]|\\.)*")"#).expect("url field"));
-static FROM_FIELD: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r#"\bfrom\s*:\s*("(?:[^"\\]|\\.)*")"#).expect("from field"));
-static EXACT_FIELD: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r#"\bexact\s*:\s*("(?:[^"\\]|\\.)*")"#).expect("exact field"));
+    LazyLock::new(|| Regex::new(&js_space_pattern(r"\.package\s*\(")).expect("package call"));
+static URL_FIELD: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&js_space_pattern(r#"\burl\s*:\s*("(?:[^"\\]|\\.)*")"#)).expect("url field")
+});
+static FROM_FIELD: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&js_space_pattern(r#"\bfrom\s*:\s*("(?:[^"\\]|\\.)*")"#)).expect("from field")
+});
+static EXACT_FIELD: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&js_space_pattern(r#"\bexact\s*:\s*("(?:[^"\\]|\\.)*")"#)).expect("exact field")
+});
 static DYNAMIC_BODY: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"`|\\\(|Version\s*\(").expect("dynamic body"));
-static PATH_LIKE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"\b(?:path|branch|revision)\s*:").expect("path like"));
+    LazyLock::new(|| Regex::new(&js_space_pattern(r"`|\\\(|Version\s*\(")).expect("dynamic body"));
+static PATH_LIKE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&js_space_pattern(r"\b(?:path|branch|revision)\s*:")).expect("path like")
+});
 static RANGE_LIKE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"\.\.\<?|\.(?:upToNextMajor|upToNextMinor)\s*\(").expect("range like")
+    Regex::new(&js_space_pattern(
+        r"\.\.\<?|\.(?:upToNextMajor|upToNextMinor)\s*\(",
+    ))
+    .expect("range like")
 });
 
 fn blank_chars(contents: &[char], from: usize, to: usize) -> String {
@@ -41,8 +52,10 @@ fn blank_chars(contents: &[char], from: usize, to: usize) -> String {
         while end < to && contents[end] != '\n' && contents[end] != '\r' {
             end += 1;
         }
-        for _ in index..end {
-            output.push(' ');
+        for character in &contents[index..end] {
+            for _ in 0..character.len_utf16() {
+                output.push(' ');
+            }
         }
         index = end;
     }
@@ -50,8 +63,8 @@ fn blank_chars(contents: &[char], from: usize, to: usize) -> String {
 }
 
 pub fn blank_preserving_newlines(contents: &str, from: f64, to: f64) -> String {
-    let chars: Vec<char> = contents.chars().collect();
-    let len = chars.len();
+    let units: Vec<u16> = contents.encode_utf16().collect();
+    let len = units.len();
     let from = if from.is_finite() && from > 0.0 {
         (from as usize).min(len)
     } else {
@@ -62,11 +75,25 @@ pub fn blank_preserving_newlines(contents: &str, from: f64, to: f64) -> String {
     } else {
         0
     };
-    if from >= to {
-        String::new()
-    } else {
-        blank_chars(&chars, from, to)
+    let mut output = String::new();
+    let mut index = from;
+    while index < to {
+        let unit = units[index];
+        if unit == b'\n' as u16 || unit == b'\r' as u16 {
+            output.push(char::from_u32(unit as u32).unwrap_or(' '));
+            index += 1;
+            continue;
+        }
+        let mut end = index + 1;
+        while end < to && units[end] != b'\n' as u16 && units[end] != b'\r' as u16 {
+            end += 1;
+        }
+        for _ in index..end {
+            output.push(' ');
+        }
+        index = end;
     }
+    output
 }
 
 enum StripMode {
@@ -298,14 +325,14 @@ fn string_literal(raw: Option<&str>) -> Option<String> {
     if value.is_empty() { None } else { Some(value) }
 }
 
-fn closing_quote(code: &[char], open: usize) -> isize {
+fn closing_quote(code: &[u16], open: usize) -> isize {
     let mut index = open + 1;
     while index < code.len() {
-        if code[index] == '\\' {
+        if code[index] == b'\\' as u16 {
             index += 2;
             continue;
         }
-        if code[index] == '"' {
+        if code[index] == b'"' as u16 {
             return index as isize;
         }
         index += 1;
@@ -313,20 +340,20 @@ fn closing_quote(code: &[char], open: usize) -> isize {
     -1
 }
 
-fn closing_parenthesis(code: &[char], open: usize) -> isize {
+fn closing_parenthesis(code: &[u16], open: usize) -> isize {
     let mut depth = 0isize;
     let mut index = open;
     while index < code.len() {
         let character = code[index];
-        if character == '"' {
+        if character == b'"' as u16 {
             let closed = closing_quote(code, index);
             if closed < 0 {
                 return -1;
             }
             index = closed as usize;
-        } else if character == '(' {
+        } else if character == b'(' as u16 {
             depth += 1;
-        } else if character == ')' {
+        } else if character == b')' as u16 {
             depth -= 1;
             if depth == 0 {
                 return index as isize;
@@ -363,42 +390,51 @@ fn package_declaration(body: &str, line: f64) -> Option<Value> {
     }))
 }
 
-fn package_from_call(code: &[char], open: usize, line: f64) -> Option<(Option<Value>, usize)> {
+fn package_from_call(code: &[u16], open: usize, line: f64) -> Option<(Option<Value>, usize)> {
     let end = closing_parenthesis(code, open);
     if end < 0 {
         return None;
     }
     let end = end as usize;
-    let body: String = code[open + 1..end].iter().collect();
+    let body = String::from_utf16_lossy(&code[open + 1..end]);
     if DYNAMIC_BODY.is_match(&body) || PATH_LIKE.is_match(&body) || RANGE_LIKE.is_match(&body) {
         return Some((None, end));
     }
     Some((package_declaration(&body, line), end))
 }
 
+fn utf16_to_byte(text: &str, units: usize) -> usize {
+    let mut count = 0usize;
+    for (byte, character) in text.char_indices() {
+        if count >= units {
+            return byte;
+        }
+        count += character.len_utf16();
+    }
+    text.len()
+}
+
 fn packages_on_line(code: &str, masked: &str, line: f64) -> Vec<Value> {
-    let code_chars: Vec<char> = code.chars().collect();
-    let masked_chars: Vec<char> = masked.chars().collect();
+    let code_units: Vec<u16> = code.encode_utf16().collect();
+    let masked_units: Vec<u16> = masked.encode_utf16().collect();
     let mut declarations = Vec::new();
     let mut search_from = 0usize;
-    while search_from < masked_chars.len() {
-        let byte_start: usize = masked_chars[..search_from.min(masked_chars.len())]
-            .iter()
-            .map(|c| c.len_utf8())
-            .sum();
+    while search_from < masked_units.len() {
+        let byte_start = utf16_to_byte(masked, search_from);
         let found = PACKAGE_CALL.find(&masked[byte_start..]);
         let Some(found) = found else {
             break;
         };
         let relative = masked[byte_start..byte_start + found.start()]
-            .chars()
+            .encode_utf16()
             .count();
         let start = search_from + relative;
-        let Some(open) = (start..masked_chars.len()).find(|&index| masked_chars[index] == '(')
+        let Some(open) =
+            (start..masked_units.len()).find(|&index| masked_units[index] == b'(' as u16)
         else {
             break;
         };
-        let Some((declaration, end)) = package_from_call(&code_chars, open, line) else {
+        let Some((declaration, end)) = package_from_call(&code_units, open, line) else {
             break;
         };
         if let Some(declaration) = declaration {
@@ -410,10 +446,7 @@ fn packages_on_line(code: &str, masked: &str, line: f64) -> Vec<Value> {
 }
 
 fn split_lines(contents: &str) -> Vec<String> {
-    contents
-        .split('\n')
-        .map(|line| line.strip_suffix('\r').unwrap_or(line).to_owned())
-        .collect()
+    split_crlf_lines(contents)
 }
 
 pub fn parse_package_swift(contents: &str) -> CoreResult<Vec<Value>> {
@@ -443,7 +476,6 @@ pub fn parse_package_swift(contents: &str) -> CoreResult<Vec<Value>> {
         if !PACKAGE_CALL.is_match(mask_line) {
             continue;
         }
-        let _ = line;
         declarations.extend(packages_on_line(raw_line, mask_line, line));
     }
     Ok(declarations)

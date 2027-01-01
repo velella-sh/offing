@@ -1046,6 +1046,40 @@
       }
     },
     {
+      "id": "cpp.parseCmake.case27",
+      "input": {
+        "op": "cpp.parseCmake",
+        "text": "﻿cmake_minimum_required(VERSION 3.4)\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "cmake-minimum-required",
+            "value": "3.4",
+            "line": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "cpp.parseCmake.case28",
+      "input": {
+        "op": "cpp.parseCmake",
+        "text": "cmake_minimum_required(VERSION 3.4)\r"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "cmake-minimum-required",
+            "value": "3.4",
+            "line": 1
+          }
+        ]
+      }
+    },
+    {
       "id": "cpp.conanTxt.case0",
       "input": {
         "op": "cpp.parseConanTxt",
@@ -1524,6 +1558,42 @@
       "expected": {
         "kind": "value",
         "value": []
+      }
+    },
+    {
+      "id": "cpp.conanPy.case23",
+      "input": {
+        "op": "cpp.parseConanPy",
+        "text": "café = 1; self.requires(\"zlib/1.2.13\")\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "conan-requirement",
+            "name": "zlib",
+            "value": "1.2.13",
+            "line": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "cpp.conanPy.case24",
+      "input": {
+        "op": "cpp.parseConanPy",
+        "text": "﻿self.requires(\"zlib/1.2.13\")\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "conan-requirement",
+            "name": "zlib",
+            "value": "1.2.13",
+            "line": 1
+          }
+        ]
       }
     },
     {
@@ -2960,6 +3030,21 @@
       }
     },
     {
+      "id": "dart.constraint.case22",
+      "input": {
+        "op": "dart.constraint",
+        "text": "﻿>=2.17.0 <3.0.0"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          "2.17",
+          "2.18",
+          "2.19"
+        ]
+      }
+    },
+    {
       "id": "dart.pubspec.case0",
       "input": {
         "op": "dart.parsePubspec",
@@ -3460,6 +3545,29 @@
       "expected": {
         "kind": "value",
         "value": []
+      }
+    },
+    {
+      "id": "dart.pubspecLock.case15",
+      "input": {
+        "op": "dart.parsePubspecLock",
+        "text": "packages:\n  http:\n    version: \"1.0.0\"\n    source: hosted\nsdks:\n  dart: \">=3.0.0 <4.0.0\"\n      extra: x\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "pub-package",
+            "name": "http",
+            "value": "1.0.0",
+            "line": 3
+          },
+          {
+            "kind": "dart-sdk",
+            "value": ">=3.0.0 <4.0.0",
+            "line": 6
+          }
+        ]
       }
     },
     {
@@ -4635,6 +4743,42 @@
       }
     },
     {
+      "id": "elixir.mixExs.edge.brace",
+      "input": {
+        "op": "elixir.parseMixExs",
+        "text": "  {:dep, \"~> 1.0}\"}\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "package",
+            "name": "dep",
+            "value": "~> 1.0}",
+            "line": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "elixir.mixExs.edge.bom",
+      "input": {
+        "op": "elixir.parseMixExs",
+        "text": "﻿{:dep, \"~> 1.0\"}\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "package",
+            "name": "dep",
+            "value": "~> 1.0",
+            "line": 1
+          }
+        ]
+      }
+    },
+    {
       "id": "elixir.mixLock.case.entry",
       "input": {
         "op": "elixir.parseMixLock",
@@ -4672,6 +4816,42 @@
       "expected": {
         "kind": "value",
         "value": []
+      }
+    },
+    {
+      "id": "elixir.mixLock.edge.brace",
+      "input": {
+        "op": "elixir.parseMixLock",
+        "text": "\"dep\": {:hex, :dep, \"1.0}\""
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "locked-package",
+            "name": "dep",
+            "value": "1.0}",
+            "line": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "elixir.mixLock.edge.bom",
+      "input": {
+        "op": "elixir.parseMixLock",
+        "text": "﻿\"dep\": {:hex, :dep, \"1.0.0\", \"abc\", [:mix], [], \"hexpm\"},\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "kind": "locked-package",
+            "name": "dep",
+            "value": "1.0.0",
+            "line": 1
+          }
+        ]
       }
     },
     {
@@ -4752,6 +4932,44 @@
           ],
           "unclassified": []
         }
+      }
+    },
+    {
+      "id": "elixir.analyze.bad-percent",
+      "input": {
+        "op": "elixir.analyze",
+        "rules": [
+          {
+            "id": "elixir.package.example.range",
+            "ecosystem": "elixir",
+            "purl": "pkg:hex/a%+1",
+            "vers": "vers:semver/<1.0.0",
+            "event": "deprecated",
+            "title": "example old line",
+            "summary": "Old line.",
+            "severity": "high",
+            "sources": [
+              {
+                "title": "Example",
+                "url": "https://example.com/example"
+              }
+            ],
+            "provenance": {
+              "observedAt": "2026-10-26",
+              "reviewedAt": "2026-10-26",
+              "reviewer": "test",
+              "method": "manual"
+            }
+          }
+        ],
+        "files": {
+          "mix.exs": "defp deps do\n  [{:example, \"~> 0.1\"}]\nend\n"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "name": "URIError",
+        "message": "URI malformed"
       }
     },
     {
@@ -5265,7 +5483,41 @@
       }
     },
     {
-      "id": "more.juliaManifest.12",
+      "id": "more.cpanfile.12",
+      "input": {
+        "op": "more.parse",
+        "fn": "cpanfile",
+        "text": "﻿requires 'perl', '5.008001';\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "value": ">= 5.8.1",
+            "line": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "more.cabal.13",
+      "input": {
+        "op": "more.parse",
+        "fn": "cabal",
+        "text": "﻿tested-with: GHC == 9.4.7\n"
+      },
+      "expected": {
+        "kind": "value",
+        "value": [
+          {
+            "value": "== 9.4.7",
+            "line": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "more.juliaManifest.14",
       "input": {
         "op": "more.parse",
         "fn": "juliaManifest",
@@ -5929,6 +6181,54 @@
       "input": {
         "op": "swift.parse",
         "fn": "stripComments",
+        "text": "/*😀*/"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "      "
+      }
+    },
+    {
+      "id": "swift.mask.0",
+      "input": {
+        "op": "swift.parse",
+        "fn": "maskStrings",
+        "text": "/*😀*/"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "/*😀*/"
+      }
+    },
+    {
+      "id": "swift.strip.1",
+      "input": {
+        "op": "swift.parse",
+        "fn": "stripComments",
+        "text": "\"😀\""
+      },
+      "expected": {
+        "kind": "value",
+        "value": "\"😀\""
+      }
+    },
+    {
+      "id": "swift.mask.1",
+      "input": {
+        "op": "swift.parse",
+        "fn": "maskStrings",
+        "text": "\"😀\""
+      },
+      "expected": {
+        "kind": "value",
+        "value": "\"  \""
+      }
+    },
+    {
+      "id": "swift.strip.2",
+      "input": {
+        "op": "swift.parse",
+        "fn": "stripComments",
         "text": "x /* a */ y"
       },
       "expected": {
@@ -5937,7 +6237,7 @@
       }
     },
     {
-      "id": "swift.mask.0",
+      "id": "swift.mask.2",
       "input": {
         "op": "swift.parse",
         "fn": "maskStrings",
@@ -5949,7 +6249,7 @@
       }
     },
     {
-      "id": "swift.strip.1",
+      "id": "swift.strip.3",
       "input": {
         "op": "swift.parse",
         "fn": "stripComments",
@@ -5961,7 +6261,7 @@
       }
     },
     {
-      "id": "swift.mask.1",
+      "id": "swift.mask.3",
       "input": {
         "op": "swift.parse",
         "fn": "maskStrings",
@@ -5973,7 +6273,7 @@
       }
     },
     {
-      "id": "swift.strip.2",
+      "id": "swift.strip.4",
       "input": {
         "op": "swift.parse",
         "fn": "stripComments",
@@ -5985,7 +6285,7 @@
       }
     },
     {
-      "id": "swift.mask.2",
+      "id": "swift.mask.4",
       "input": {
         "op": "swift.parse",
         "fn": "maskStrings",
@@ -5997,7 +6297,7 @@
       }
     },
     {
-      "id": "swift.strip.3",
+      "id": "swift.strip.5",
       "input": {
         "op": "swift.parse",
         "fn": "stripComments",
@@ -6009,7 +6309,7 @@
       }
     },
     {
-      "id": "swift.mask.3",
+      "id": "swift.mask.5",
       "input": {
         "op": "swift.parse",
         "fn": "maskStrings",
@@ -6021,7 +6321,7 @@
       }
     },
     {
-      "id": "swift.strip.4",
+      "id": "swift.strip.6",
       "input": {
         "op": "swift.parse",
         "fn": "stripComments",
@@ -6033,7 +6333,7 @@
       }
     },
     {
-      "id": "swift.mask.4",
+      "id": "swift.mask.6",
       "input": {
         "op": "swift.parse",
         "fn": "maskStrings",
@@ -6045,7 +6345,7 @@
       }
     },
     {
-      "id": "swift.strip.5",
+      "id": "swift.strip.7",
       "input": {
         "op": "swift.parse",
         "fn": "stripComments",
@@ -6057,7 +6357,7 @@
       }
     },
     {
-      "id": "swift.mask.5",
+      "id": "swift.mask.7",
       "input": {
         "op": "swift.parse",
         "fn": "maskStrings",
@@ -6069,7 +6369,7 @@
       }
     },
     {
-      "id": "swift.strip.6",
+      "id": "swift.strip.8",
       "input": {
         "op": "swift.parse",
         "fn": "stripComments",
@@ -6081,7 +6381,7 @@
       }
     },
     {
-      "id": "swift.mask.6",
+      "id": "swift.mask.8",
       "input": {
         "op": "swift.parse",
         "fn": "maskStrings",
@@ -6401,6 +6701,126 @@
               "location": {
                 "path": "Package.resolved",
                 "line": 9
+              },
+              "replacement": "example-library 2",
+              "sources": [
+                {
+                  "title": "Example archive notice",
+                  "url": "https://example.com/example-library"
+                }
+              ]
+            }
+          ],
+          "unclassified": []
+        }
+      }
+    },
+    {
+      "id": "swift.analyze.injected-default-port",
+      "input": {
+        "op": "swift.analyze",
+        "rules": [
+          {
+            "id": "swift.package.example-library.deprecated",
+            "ecosystem": "swift",
+            "purl": "pkg:swift/github.com/acme/example-library",
+            "vers": "vers:semver/<2.0.0",
+            "event": "deprecated",
+            "title": "example-library 1.x is deprecated",
+            "summary": "The maintainer archived the package.",
+            "severity": "medium",
+            "replacement": "example-library 2",
+            "sources": [
+              {
+                "title": "Example archive notice",
+                "url": "https://example.com/example-library"
+              }
+            ],
+            "provenance": {
+              "observedAt": "2026-10-20",
+              "reviewedAt": "2026-10-20",
+              "reviewer": "test",
+              "method": "manual"
+            }
+          }
+        ],
+        "files": {
+          "Package.swift": "import PackageDescription\nlet package = Package(dependencies: [\n  .package(url: \"https://github.com:443/acme/Example-Library.git\", exact: \"1.4.0\"),\n])"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "findings": [
+            {
+              "id": "swift.package.example-library.deprecated:Package.swift:3",
+              "ruleId": "swift.package.example-library.deprecated",
+              "title": "example-library 1.x is deprecated",
+              "summary": "Package.swift pins example-library 1.4.0. The maintainer archived the package.",
+              "severity": "medium",
+              "location": {
+                "path": "Package.swift",
+                "line": 3
+              },
+              "replacement": "example-library 2",
+              "sources": [
+                {
+                  "title": "Example archive notice",
+                  "url": "https://example.com/example-library"
+                }
+              ]
+            }
+          ],
+          "unclassified": []
+        }
+      }
+    },
+    {
+      "id": "swift.analyze.injected-dot-segments",
+      "input": {
+        "op": "swift.analyze",
+        "rules": [
+          {
+            "id": "swift.package.example-library.deprecated",
+            "ecosystem": "swift",
+            "purl": "pkg:swift/github.com/acme/example-library",
+            "vers": "vers:semver/<2.0.0",
+            "event": "deprecated",
+            "title": "example-library 1.x is deprecated",
+            "summary": "The maintainer archived the package.",
+            "severity": "medium",
+            "replacement": "example-library 2",
+            "sources": [
+              {
+                "title": "Example archive notice",
+                "url": "https://example.com/example-library"
+              }
+            ],
+            "provenance": {
+              "observedAt": "2026-10-20",
+              "reviewedAt": "2026-10-20",
+              "reviewer": "test",
+              "method": "manual"
+            }
+          }
+        ],
+        "files": {
+          "Package.swift": "import PackageDescription\nlet package = Package(dependencies: [\n  .package(url: \"https://github.com/acme/./Example-Library.git\", exact: \"1.4.0\"),\n])"
+        }
+      },
+      "expected": {
+        "kind": "value",
+        "value": {
+          "findings": [
+            {
+              "id": "swift.package.example-library.deprecated:Package.swift:3",
+              "ruleId": "swift.package.example-library.deprecated",
+              "title": "example-library 1.x is deprecated",
+              "summary": "Package.swift pins example-library 1.4.0. The maintainer archived the package.",
+              "severity": "medium",
+              "location": {
+                "path": "Package.swift",
+                "line": 3
               },
               "replacement": "example-library 2",
               "sources": [

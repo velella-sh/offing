@@ -3,7 +3,8 @@
 use crate::port::collation::locale_compare;
 use crate::port::detectors::dart::parse_pubspec::parse_pubspec;
 use crate::port::detectors::dart::parse_pubspec_lock::parse_pubspec_lock;
-use crate::port::required::{CoreResult, js_trim};
+use crate::port::detectors::special_support::{js_space_pattern, js_trim};
+use crate::port::required::CoreResult;
 use regex::Regex;
 use serde_json::{Value, json};
 use std::path::Path;
@@ -20,6 +21,8 @@ static PREFIX_VERSION: LazyLock<Regex> = LazyLock::new(|| {
     .expect("prefix version")
 });
 static NUMERIC: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^[0-9]+$").expect("numeric"));
+static WS_SPLIT: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(&js_space_pattern(r"\s+")).expect("whitespace split"));
 
 #[derive(Clone, Debug, PartialEq)]
 struct DartVersion {
@@ -239,7 +242,7 @@ fn matches_dart_constraint_typed(version: &str, constraint: &str) -> bool {
     if text.is_empty() {
         return false;
     }
-    text.split_whitespace().all(|term| {
+    WS_SPLIT.split(text).all(|term| {
         if let Some(rest) = term.strip_prefix('^') {
             let Some(minimum) = parse_version_typed(rest) else {
                 return false;

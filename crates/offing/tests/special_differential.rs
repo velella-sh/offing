@@ -25,7 +25,7 @@ use offing::port::required::{CoreResult, JsError};
 use offing::port::upgrade::dart_sdk;
 use offing::types::{DetectorContext, SourceUsage, SourceUsageAnalysis, SourceUsageContract};
 use serde::Serialize;
-use serde_json::{Value, json};
+use serde_json::Value;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -338,33 +338,9 @@ fn adapter(input: &Value) -> Result<Outcome, String> {
         "dartSdk" => {
             let function = text(input, "fn")?;
             match function {
-                "parseVersion" => result_option(dart_sdk::parse_version(text(input, "text")?)),
                 "parseTargetVersion" => {
                     result_option(dart_sdk::parse_target_version(text(input, "text")?))
                 }
-                "compareVersions" => result_value(dart_sdk::compare_versions(
-                    input.get("left").unwrap_or(&Value::Null),
-                    input.get("right").unwrap_or(&Value::Null),
-                )),
-                "comparePrerelease" => {
-                    let left: Vec<String> = serde_json::from_value(
-                        input.get("left").cloned().unwrap_or_else(|| json!([])),
-                    )
-                    .map_err(|error| error.to_string())?;
-                    let right: Vec<String> = serde_json::from_value(
-                        input.get("right").cloned().unwrap_or_else(|| json!([])),
-                    )
-                    .map_err(|error| error.to_string())?;
-                    result_value(dart_sdk::compare_prerelease(&left, &right))
-                }
-                "comparePrereleaseIdentifier" => {
-                    let left = input.get("left").and_then(Value::as_str);
-                    let right = input.get("right").and_then(Value::as_str);
-                    result_value(dart_sdk::compare_prerelease_identifier(left, right))
-                }
-                "caretUpper" => result_value(dart_sdk::caret_upper(
-                    input.get("value").unwrap_or(&Value::Null),
-                )),
                 "matchesConstraint" => result_value(dart_sdk::matches_dart_constraint(
                     text(input, "version")?,
                     text(input, "constraint")?,

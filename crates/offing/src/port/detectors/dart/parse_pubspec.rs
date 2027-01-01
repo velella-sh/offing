@@ -1,6 +1,9 @@
 //! Port of `src/detectors/dart/parse-pubspec.ts`.
 
-use crate::port::required::{CoreResult, js_trim};
+use crate::port::detectors::special_support::{
+    is_js_space, js_space_pattern, js_trim, js_trim_end, js_trim_start, split_crlf_lines,
+};
+use crate::port::required::CoreResult;
 use regex::Regex;
 use serde_json::{Value, json};
 use std::collections::HashSet;
@@ -17,26 +20,18 @@ static TERM: LazyLock<Regex> = LazyLock::new(|| {
     )
     .expect("term")
 });
-static TRAILER: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^\s*(?:#.*)?$").expect("trailer"));
-static COMMENT_START: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\s#").expect("comment"));
-
-fn is_js_space(character: char) -> bool {
-    character.is_whitespace() || character == '\u{feff}'
-}
-
-fn trim_start_js(text: &str) -> &str {
-    text.trim_start_matches(is_js_space)
-}
-
-fn trim_end_js(text: &str) -> &str {
-    text.trim_end_matches(is_js_space)
-}
+static TRAILER: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(&js_space_pattern(r"^\s*(?:#.*)?$")).expect("trailer"));
+static COMMENT_START: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(&js_space_pattern(r"\s#")).expect("comment"));
+static WS_SPLIT: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(&js_space_pattern(r"\s+")).expect("whitespace split"));
 
 fn constraint(text: &str) -> Option<String> {
     if text.is_empty() {
         return None;
     }
-    if text.split_whitespace().all(|term| TERM.is_match(term)) {
+    if WS_SPLIT.split(text).all(|term| TERM.is_match(term)) {
         Some(text.to_owned())
     } else {
         None
@@ -48,7 +43,7 @@ fn next_content_indent(lines: &[String], index: usize) -> Option<usize> {
         if next <= index {
             continue;
         }
-        let body = trim_start_js(raw);
+        let body = js_trim_start(raw);
         if body.is_empty() || body.starts_with('#') {
             continue;
         }
@@ -138,8 +133,8 @@ fn read_scalar(
     }
     let rest: String = chars[column..].iter().collect();
     let text = match COMMENT_START.find(&rest) {
-        Some(found) => trim_end_js(&rest[..found.start()]),
-        None => trim_end_js(&rest),
+        Some(found) => js_trim_end(&rest[..found.start()]),
+        None => js_trim_end(&rest),
     };
     let continued = next_content_indent(lines, index).unwrap_or(0) > key_indent;
     if text.is_empty() || continued || text.starts_with('>') || text.starts_with('|') {
@@ -299,10 +294,7 @@ pub fn parse_pubspec(contents: &str) -> CoreResult<Vec<Value>> {
         return Ok(Vec::new());
     }
     let without_bom = contents.strip_prefix('\u{feff}').unwrap_or(contents);
-    let lines: Vec<String> = without_bom
-        .split('\n')
-        .map(|line| line.strip_suffix('\r').unwrap_or(line).to_owned())
-        .collect();
+    let lines = split_crlf_lines(without_bom);
     let mut state = PubspecState {
         declarations: Vec::new(),
         top_level: HashSet::new(),

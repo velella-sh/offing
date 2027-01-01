@@ -1,5 +1,6 @@
 //! Port of `src/detectors/swift/parse-xcode-project.ts`.
 
+use crate::port::detectors::special_support::{JS_SPACE_INNER, split_crlf_lines};
 use crate::port::required::CoreResult;
 use indexmap::IndexMap;
 use regex::Regex;
@@ -19,9 +20,9 @@ static OBJECT_START: LazyLock<Regex> = LazyLock::new(|| {
 static OBJECT_END: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^\t\t\};$").expect("object end"));
 static FIELD: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(
-        r#"^\t\t\t(isa|productType|buildConfigurationList) = "?([^";\s/]*)"?(?: /\*.*\*/)?;$"#,
-    )
+    Regex::new(&format!(
+        r#"^\t\t\t(isa|productType|buildConfigurationList) = "?([^";/{JS_SPACE_INNER}]*)"?(?: /\*.*\*/)?;$"#
+    ))
     .expect("field")
 });
 static LIST_START: LazyLock<Regex> =
@@ -156,10 +157,7 @@ pub fn parse_xcode_project_ios_deployment_targets(contents: &str) -> CoreResult<
     if contents.len() > MAXIMUM_PROJECT_BYTES {
         return Ok(Vec::new());
     }
-    let lines: Vec<String> = contents
-        .split('\n')
-        .map(|line| line.strip_suffix('\r').unwrap_or(line).to_owned())
-        .collect();
+    let lines = split_crlf_lines(contents);
     let objects_value = project_objects(&lines);
     let objects = objects_value.as_object().cloned().unwrap_or_default();
     let mut declarations = Vec::new();
