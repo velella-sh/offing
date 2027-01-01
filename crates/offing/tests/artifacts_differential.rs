@@ -1,0 +1,549 @@
+mod artifacts_common;
+
+use std::cell::RefCell;
+
+use artifacts_common::{TempDir, repo_fixture};
+use indexmap::IndexMap;
+use offing::differential::{Outcome, replay};
+use offing::port::check_snippet::snippet_input_problem;
+use offing::port::cli_artifact_scan::{artifact_flag, artifact_scan_problem};
+use offing::port::compat_check::evaluate::evaluate_facts;
+use offing::port::compat_check::support::{VersionFact, nearest, open_repository, versions_of};
+use offing::port::drift::command::{DriftCommandSeams, drift_command_with};
+use offing::port::drift::production_claims::{image_tag, repository_claims, value_at};
+use offing::port::image_scan::index::scan_image;
+use offing::port::image_scan::input::{ImageInput, read_image};
+use offing::port::image_scan::inventory::{evidence_file, inventory};
+use offing::port::infra_compat::gpu::evaluate_gpu;
+use offing::port::infra_compat::kubernetes::evaluate_kubernetes;
+use offing::port::inventory::command::{redact_resource, render_inventory_text};
+use offing::port::inventory::index::{inventory_importers, parse_export, run_built_in_inventory};
+use offing::port::inventory::types::{InventoryImporter, InventoryReport};
+use offing::port::offing_error::{PortError, PortResult};
+use offing::port::sbom::input::{ScanInputOptions, scan_ebb_with, scan_sbom_input};
+use offing::port::snippet_runtime::{
+    SnippetProjectFile, snippet_runtime_summary, snippet_target_declarations,
+};
+use offing::port::snippet_symbols::snippet_symbol_findings;
+use offing::port::upgrade::direct::{UpgradeSeams, plan_upgrade_with};
+use offing::types::SourceLanguage;
+use serde::Serialize;
+use serde_json::{Map, Value, json};
+
+const RECORDING: &str = include_str!("../../../rust/module-cases/artifacts.json");
+
+fn normalize(value: Value) -> Value {
+    match value {
+        Value::Number(number) => {
+            if let Some(float) = number.as_f64()
+                && number.is_f64()
+                && float.is_finite()
+                && float.fract() == 0.0
+                && float.abs() <= 9_007_199_254_740_992.0
+            {
+                return Value::Number(serde_json::Number::from(float as i64));
+            }
+            Value::Number(number)
+        }
+        Value::Array(items) => Value::Array(items.into_iter().map(normalize).collect()),
+        Value::Object(map) => Value::Object(
+            map.into_iter()
+                .map(|(key, item)| (key, normalize(item)))
+                .collect(),
+        ),
+        other => other,
+    }
+}
+
+fn value_outcome<T: Serialize>(value: T) -> Result<Outcome, String> {
+    let value = serde_json::to_value(value).map_err(|error| error.to_string())?;
+    Ok(Outcome::Value {
+        value: normalize(value),
+    })
+}
+
+fn port_error_outcome(error: PortError) -> Outcome {
+    Outcome::Error {
+        name: error.name,
+        message: error.message,
+        code: error.code,
+    }
+}
+
+fn result_outcome<T: Serialize>(result: PortResult<T>) -> Result<Outcome, String> {
+    match result {
+        Ok(value) => value_outcome(value),
+        Err(error) => Ok(port_error_outcome(error)),
+    }
+}
+
+fn option_outcome<T: Serialize>(value: Option<T>) -> Result<Outcome, String> {
+    match value {
+        Some(value) => value_outcome(value),
+        None => Ok(Outcome::Undefined),
+    }
+}
+
+fn string<'a>(input: &'a Value, key: &str) -> Result<&'a str, String> {
+    input
+        .get(key)
+        .and_then(Value::as_str)
+        .ok_or_else(|| format!("input `{key}` must be a string"))
+}
+
+fn strings(input: &Value, key: &str) -> Vec<String> {
+    input
+        .get(key)
+        .and_then(Value::as_array)
+        .map(|items| {
+            items
+                .iter()
+                .filter_map(|item| item.as_str().map(str::to_owned))
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+fn write_files(temp: &TempDir, input: &Value) {
+    if let Some(files) = input.get("files").and_then(Value::as_object) {
+        for (path, contents) in files {
+            let text = contents.as_str().unwrap_or_default();
+            temp.write(path, text);
+        }
+    }
+}
+
+fn check_for(spec: &Map<String, Value>, request: &Value) -> PortResult<Value> {
+    let purl = request
+        .get("purl")
+        .and_then(Value::as_str)
+        .unwrap_or_default()
+        .to_owned();
+    let version = request.get("version").and_then(Value::as_str);
+    let versioned = match version {
+        Some(version) => format!("{purl}@{version}"),
+        None => purl.clone(),
+    };
+    let entry = spec.get(&versioned).or_else(|| spec.get(&purl));
+    match entry {
+        None => {
+            let mut value = Map::new();
+            value.insert("schemaVersion".into(), json!("offing.check.v1"));
+            value.insert("purl".into(), Value::String(purl));
+            if let Some(version) = version {
+                value.insert("version".into(), Value::String(version.to_owned()));
+            }
+            value.insert("status".into(), json!("no-data"));
+            value.insert("findings".into(), json!([]));
+            value.insert(
+                "message".into(),
+                json!(format!("No lifecycle rule matches {versioned}.")),
+            );
+            Ok(Value::Object(value))
+        }
+        Some(entry) => {
+            if let Some(error) = entry.get("error") {
+                let message = error
+                    .get("message")
+                    .and_then(Value::as_str)
+                    .unwrap_or_default()
+                    .to_owned();
+                let name = error
+                    .get("name")
+                    .and_then(Value::as_str)
+                    .unwrap_or("CheckDependencyError");
+                let code = error
+                    .get("code")
+                    .and_then(Value::as_str)
+                    .unwrap_or("invalid-purl");
+                Err(PortError::named(name, code, message))
+            } else {
+                Ok(entry.clone())
+            }
+        }
+    }
+}
+
+fn sbom_scan(input: &Value) -> Result<Outcome, String> {
+    let document = input.get("document").cloned().unwrap_or(Value::Null);
+    let api = input.get("api").and_then(Value::as_str).unwrap_or("auto");
+    let spec = input.get("check").and_then(Value::as_object);
+    let missing: RefCell<Vec<Value>> = RefCell::new(Vec::new());
+    let results = {
+        let mut missing_callback = |name: &str, pointer: &str| {
+            missing
+                .borrow_mut()
+                .push(json!({ "name": name, "pointer": pointer }));
+        };
+        let check_callback = |request: &Value| -> PortResult<Value> {
+            match spec {
+                Some(spec) => check_for(spec, request),
+                None => Ok(Value::Null),
+            }
+        };
+        let mut options = ScanInputOptions {
+            check: None,
+            on_missing_purl: Some(&mut missing_callback),
+            on_component: None,
+        };
+        if spec.is_some() {
+            options.check = Some(&check_callback);
+        }
+        match api {
+            "cyclonedx" => scan_ebb_with(&document, &mut options, "cyclonedx"),
+            "spdx" => scan_ebb_with(&document, &mut options, "spdx"),
+            _ => scan_sbom_input(&document, &mut options),
+        }
+    };
+    let missing = missing.into_inner();
+    match results {
+        Ok(results) => {
+            let results: Vec<Value> = results
+                .into_iter()
+                .map(|mut result| {
+                    if let Some(object) = result.as_object_mut() {
+                        object.remove("data");
+                    }
+                    result
+                })
+                .collect();
+            value_outcome(json!({ "results": results, "missing": missing }))
+        }
+        Err(error) => Ok(port_error_outcome(error)),
+    }
+}
+
+fn image_root(input: &Value) -> Result<(TempDir, String), String> {
+    let archive = repo_fixture(string(input, "archivePath")?);
+    let bytes = std::fs::read(&archive).map_err(|error| error.to_string())?;
+    let temp = TempDir::new("differential-image");
+    temp.write_bytes("fixture.tar.gz", &bytes);
+    let root = temp.text();
+    Ok((temp, root))
+}
+
+fn inventory_importer_value(input: &Value) -> Result<Outcome, String> {
+    let id = string(input, "importer")?;
+    let file = string(input, "file")?;
+    let document = input.get("document").cloned().unwrap_or(Value::Null);
+    let importers = inventory_importers();
+    let importer = importers
+        .iter()
+        .find(|candidate| candidate.id == id)
+        .ok_or_else(|| format!("unknown importer {id}"))?;
+    let detected = importer.detect(&document, file);
+    let items = if detected {
+        importer.items(&document, file)
+    } else {
+        Vec::new()
+    };
+    value_outcome(json!({
+        "id": importer.id,
+        "registries": importer.registries,
+        "detected": detected,
+        "items": items,
+    }))
+}
+
+fn inventory_run_value(input: &Value) -> Result<Outcome, String> {
+    let temp = TempDir::new("differential-inventory");
+    write_files(&temp, input);
+    let files = input
+        .get("files")
+        .and_then(Value::as_object)
+        .map(|map| {
+            map.keys()
+                .map(|name| temp.path().join(name).to_string_lossy().into_owned())
+                .collect::<Vec<_>>()
+        })
+        .unwrap_or_default();
+    let only = input.get("only").and_then(Value::as_str);
+    let report = match run_built_in_inventory(&files, only) {
+        Ok(report) => report,
+        Err(error) => return Ok(port_error_outcome(error)),
+    };
+    let base = |path: &str| path.rsplit(['/', '\\']).next().unwrap_or(path).to_owned();
+    let results: Vec<Value> = report
+        .results
+        .iter()
+        .map(|result| {
+            let mut item = result.item.clone();
+            item.file = base(&item.file);
+            json!({ "item": item, "check": result.check })
+        })
+        .collect();
+    let unrecognized: Vec<String> = report.unrecognized.iter().map(|path| base(path)).collect();
+    value_outcome(json!({
+        "schemaVersion": report.schema_version,
+        "results": results,
+        "unrecognized": unrecognized,
+    }))
+}
+
+fn repository_value(input: &Value, kind: &str) -> Result<Outcome, String> {
+    let temp = TempDir::new(&format!("differential-{kind}"));
+    write_files(&temp, input);
+    let root = temp.text();
+    let _ = kind;
+    value_outcome(repository_claims(&root))
+}
+
+fn compat_repository_value(input: &Value, kind: &str) -> Result<Outcome, String> {
+    let temp = TempDir::new(&format!("differential-{kind}"));
+    write_files(&temp, input);
+    let root = temp.text();
+    let repository = match open_repository(&root, None) {
+        Ok(repository) => repository,
+        Err(error) => return Ok(port_error_outcome(error)),
+    };
+    match kind {
+        "gpu" => {
+            let facts: Vec<VersionFact> =
+                serde_json::from_value(input.get("facts").cloned().unwrap_or_else(|| json!([])))
+                    .map_err(|error| error.to_string())?;
+            result_outcome(evaluate_gpu(&repository, &facts))
+        }
+        _ => result_outcome(evaluate_kubernetes(&repository)),
+    }
+}
+
+fn drift_command_value(input: &Value) -> Result<Outcome, String> {
+    let args = strings(input, "args");
+    let analyze = |_: &str, _: Option<&str>| -> PortResult<Value> {
+        Err(PortError::plain("adapter: analyze seam"))
+    };
+    let production = |_: &str, _: &[String]| -> PortResult<Value> {
+        Err(PortError::plain("adapter: production seam"))
+    };
+    let render = |_: &Value| String::new();
+    let mut stdout = Vec::new();
+    let mut stderr = Vec::new();
+    let seams = DriftCommandSeams {
+        collectors: Vec::new(),
+        analyze: &analyze,
+        production_drift: &production,
+        render_production_drift: &render,
+        stdout: &mut stdout,
+        stderr: &mut stderr,
+    };
+    let code = match drift_command_with(&args, seams) {
+        Ok(code) => code,
+        Err(error) => return Ok(port_error_outcome(error)),
+    };
+    let stdout = String::from_utf8_lossy(&stdout).into_owned();
+    let stderr = String::from_utf8_lossy(&stderr).into_owned();
+    value_outcome(json!({ "code": code, "stdout": stdout, "stderr": stderr }))
+}
+
+fn language_from(value: &str) -> Result<SourceLanguage, String> {
+    Ok(match value {
+        "go" => SourceLanguage::Go,
+        "java" => SourceLanguage::Java,
+        "csharp" => SourceLanguage::Csharp,
+        "python" => SourceLanguage::Python,
+        "javascript" => SourceLanguage::Javascript,
+        "typescript" => SourceLanguage::Typescript,
+        other => return Err(format!("unknown language {other}")),
+    })
+}
+
+fn js_error_outcome(error: offing::port::required::JsError) -> Outcome {
+    Outcome::Error {
+        name: error.name,
+        message: error.message,
+        code: error.code,
+    }
+}
+
+fn upgrade_validation_value(input: &Value) -> Result<Outcome, String> {
+    let temp = TempDir::new("differential-upgrade");
+    write_files(&temp, input);
+    let name = string(input, "name")?;
+    let version = string(input, "version")?;
+    let seams = UpgradeSeams::minimal();
+    match plan_upgrade_with(&temp.text(), name, version, "2026-01-01", &seams) {
+        Ok(plan) => value_outcome(plan),
+        Err(error) => Ok(port_error_outcome(error)),
+    }
+}
+
+fn artifacts_adapter(input: &Value) -> Result<Outcome, String> {
+    let op = string(input, "op")?;
+    match op {
+        "sbom.scan" => sbom_scan(input),
+        "image.read" => {
+            let (_temp, root) = image_root(input)?;
+            let image = read_image(
+                &ImageInput {
+                    target: "fixture.tar.gz".into(),
+                    pull: false,
+                },
+                &root,
+                false,
+            );
+            match image {
+                Ok(contents) => value_outcome(json!({
+                    "config": contents.config,
+                    "files": contents.files,
+                })),
+                Err(error) => Ok(port_error_outcome(error)),
+            }
+        }
+        "image.scan" => {
+            let (_temp, root) = image_root(input)?;
+            match scan_image(
+                &ImageInput {
+                    target: "fixture.tar.gz".into(),
+                    pull: false,
+                },
+                Some(&root),
+                false,
+            ) {
+                Ok(result) => {
+                    let value = serde_json::to_value(&result).map_err(|error| error.to_string())?;
+                    value_outcome(json!({
+                        "schemaVersion": value["schemaVersion"].clone(),
+                        "image": value.get("image").cloned().unwrap_or(Value::Null),
+                        "findings": value["findings"].clone(),
+                        "diagnostics": value["diagnostics"].clone(),
+                        "coverage": value.get("coverage").cloned().unwrap_or(Value::Null),
+                    }))
+                }
+                Err(error) => Ok(port_error_outcome(error)),
+            }
+        }
+        "image.inventory" => {
+            let config = input.get("config").cloned().unwrap_or(Value::Null);
+            let mut files = IndexMap::new();
+            if let Some(map) = input.get("files").and_then(Value::as_object) {
+                for (path, contents) in map {
+                    files.insert(
+                        path.clone(),
+                        contents.as_str().unwrap_or_default().to_owned(),
+                    );
+                }
+            }
+            result_outcome(inventory(&config, &files))
+        }
+        "image.evidenceFile" => value_outcome(
+            strings(input, "paths")
+                .iter()
+                .map(|path| evidence_file(path))
+                .collect::<Vec<_>>(),
+        ),
+        "inventory.parseExport" => value_outcome(parse_export(string(input, "text")?)),
+        "inventory.importer" => inventory_importer_value(input),
+        "inventory.run" => inventory_run_value(input),
+        "inventory.redact" => value_outcome(redact_resource(string(input, "resource")?)),
+        "inventory.renderText" => {
+            let report: InventoryReport =
+                serde_json::from_value(input.get("report").cloned().unwrap_or(Value::Null))
+                    .map_err(|error| format!("invalid inventory report: {error}"))?;
+            let color = input.get("color").and_then(Value::as_bool);
+            value_outcome(render_inventory_text(&report, color))
+        }
+        "compat.evaluateFacts" => {
+            let facts: Vec<VersionFact> =
+                serde_json::from_value(input.get("facts").cloned().unwrap_or_else(|| json!([])))
+                    .map_err(|error| format!("invalid facts: {error}"))?;
+            result_outcome(evaluate_facts(&facts))
+        }
+        "compat.versionsOf" => {
+            let fact: VersionFact =
+                serde_json::from_value(input.get("fact").cloned().unwrap_or(Value::Null))
+                    .map_err(|error| format!("invalid fact: {error}"))?;
+            value_outcome(versions_of(&fact))
+        }
+        "compat.nearest" => {
+            let subject: VersionFact =
+                serde_json::from_value(input.get("subject").cloned().unwrap_or(Value::Null))
+                    .map_err(|error| format!("invalid subject: {error}"))?;
+            let candidates: Vec<VersionFact> = serde_json::from_value(
+                input
+                    .get("candidates")
+                    .cloned()
+                    .unwrap_or_else(|| json!([])),
+            )
+            .map_err(|error| format!("invalid candidates: {error}"))?;
+            value_outcome(nearest(&subject, &candidates))
+        }
+        "compat.gpu" => compat_repository_value(input, "gpu"),
+        "compat.kubernetes" => compat_repository_value(input, "kubernetes"),
+        "drift.valueAt" => value_outcome(value_at(
+            input.get("document").unwrap_or(&Value::Null),
+            string(input, "pointer")?,
+        )),
+        "drift.imageTag" => option_outcome(image_tag(
+            input.get("document").unwrap_or(&Value::Null),
+            string(input, "pointer")?,
+        )),
+        "drift.repositoryClaims" => repository_value(input, "claims"),
+        "drift.command" => drift_command_value(input),
+        "snippet.inputProblem" => option_outcome(snippet_input_problem(
+            string(input, "path")?,
+            string(input, "content")?,
+        )),
+        "snippet.runtime" => {
+            let language = language_from(string(input, "language")?)?;
+            let project: SnippetProjectFile =
+                serde_json::from_value(input.get("project").cloned().unwrap_or(Value::Null))
+                    .map_err(|error| format!("invalid project: {error}"))?;
+            match snippet_target_declarations(&language, &project) {
+                Ok(declarations) => value_outcome(declarations),
+                Err(error) => Ok(js_error_outcome(error)),
+            }
+        }
+        "snippet.runtimeSummary" => {
+            let registry = string(input, "registry")?;
+            let rule = input.get("rule").cloned().unwrap_or(Value::Null);
+            let path = string(input, "path")?;
+            let declarations =
+                serde_json::from_value::<Vec<offing::port::snippet_runtime::TargetDeclaration>>(
+                    input
+                        .get("declarations")
+                        .cloned()
+                        .unwrap_or_else(|| json!([])),
+                )
+                .map_err(|error| format!("invalid declarations: {error}"))?;
+            match snippet_runtime_summary(registry, &rule, path, &declarations) {
+                Ok(summary) => option_outcome(summary),
+                Err(error) => Ok(js_error_outcome(error)),
+            }
+        }
+        "snippet.symbolFindings" => {
+            let path = string(input, "path")?;
+            let content = string(input, "content")?;
+            let event = input.get("event").and_then(Value::as_str);
+            let project = match input.get("project") {
+                Some(value) if !value.is_null() => Some(
+                    serde_json::from_value::<SnippetProjectFile>(value.clone())
+                        .map_err(|error| format!("invalid project: {error}"))?,
+                ),
+                _ => None,
+            };
+            match snippet_symbol_findings(path, content, event, project.as_ref()) {
+                Ok(findings) => value_outcome(findings),
+                Err(error) => Ok(js_error_outcome(error)),
+            }
+        }
+        "upgrade.validation" => upgrade_validation_value(input),
+        "cli.artifactFlag" => {
+            let state = json!({ "args": strings(input, "args") });
+            option_outcome(artifact_flag(&state))
+        }
+        "cli.artifactScanProblem" => {
+            let state = json!({
+                "args": strings(input, "args"),
+                "command": input.get("command").and_then(Value::as_str).unwrap_or("scan"),
+                "positional": strings(input, "positional"),
+            });
+            option_outcome(artifact_scan_problem(&state, string(input, "flag")?))
+        }
+        other => Err(format!("unknown artifacts adapter op {other}")),
+    }
+}
+
+#[test]
+fn replays_the_typescript_artifacts_recording() {
+    replay(RECORDING, artifacts_adapter).unwrap();
+}
