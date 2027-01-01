@@ -1,54 +1,153 @@
-//! Scaffold for `src/instruction-audit/report.ts`.
+//! Port of `src/instruction-audit/report.ts`.
 
-const SOURCE: &str = "src/instruction-audit/report.ts";
+use regex::Regex;
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use std::sync::LazyLock;
 
-/// ```typescript
-/// inline(value: string): string
-/// ```
-pub fn inline(_value_1: &str) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "inline")
+use super::discover::{Candidate, InputIssue};
+
+pub const INSTRUCTION_AUDIT_SCHEMA_VERSION: &str = "offing.instruction-audit.v1";
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct InstructionEvidence {
+    pub path: String,
+    pub section: Vec<String>,
+    pub line: i64,
+    pub kind: String,
+    pub status: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reason: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rule_id: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub severity: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source: Option<Value>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub replacement: Option<String>,
 }
 
-/// ```typescript
-/// callback_27_35(character)
-/// ```
-pub fn inline_callback_27_35(
-    _character_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_27_35")
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct InstructionReport {
+    pub schema_version: String,
+    pub ebb_data_version: String,
+    pub files: Vec<Candidate>,
+    pub evidence: Vec<InstructionEvidence>,
+    pub issues: Vec<InputIssue>,
 }
 
-/// ```typescript
-/// evidenceLine(item: InstructionEvidence): string
-/// ```
-pub fn evidence_line(_item_1: &serde_json::Value) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "evidenceLine")
+static HTTP_URL_PATTERN: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^https?://[^\s<>]+$").expect("url pattern"));
+
+pub fn inline(value: &str) -> String {
+    let mut cleaned = String::new();
+    for character in value.chars() {
+        let code = character as u32;
+        if code < 32 || code == 127 {
+            cleaned.push(' ');
+        } else {
+            cleaned.push(character);
+        }
+    }
+    let mut output = String::new();
+    for character in cleaned.chars() {
+        if matches!(
+            character,
+            '\\' | '`' | '*' | '_' | '{' | '}' | '[' | ']' | '<' | '>' | '|'
+        ) {
+            output.push('\\');
+        }
+        output.push(character);
+    }
+    output
 }
 
-/// ```typescript
-/// renderInstructionAudit(report: InstructionReport, json: boolean): string
-/// ```
-pub fn render_instruction_audit(
-    _report_1: &serde_json::Value,
-    _json_2: bool,
-) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "renderInstructionAudit")
+fn non_empty(value: Option<&String>) -> Option<&str> {
+    value.map(String::as_str).filter(|text| !text.is_empty())
 }
 
-/// ```typescript
-/// callback_48_43({ status })
-/// ```
-pub fn render_instruction_audit_callback_48_43(
-    _binding_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_48_43")
+pub fn evidence_line(item: &InstructionEvidence) -> String {
+    let section = if item.section.is_empty() {
+        String::new()
+    } else {
+        format!(
+            " · {}",
+            item.section
+                .iter()
+                .map(|part| inline(part))
+                .collect::<Vec<_>>()
+                .join(" / ")
+        )
+    };
+    let detail = if let Some(title) = non_empty(item.title.as_ref()) {
+        format!(
+            " · {} ({})",
+            inline(title),
+            item.severity.as_deref().unwrap_or("info")
+        )
+    } else if let Some(reason) = non_empty(item.reason.as_ref()) {
+        format!(" · {reason}")
+    } else {
+        String::new()
+    };
+    let source = item
+        .source
+        .as_ref()
+        .and_then(|source| source.get("url"))
+        .and_then(Value::as_str)
+        .filter(|url| HTTP_URL_PATTERN.is_match(url))
+        .map(|url| format!(" · <{url}>"))
+        .unwrap_or_default();
+    let remediation = non_empty(item.replacement.as_ref())
+        .map(|replacement| format!(" · Replacement {}", inline(replacement)))
+        .unwrap_or_default();
+    format!(
+        "- {}:{}{} · {} · {}{}{}{}",
+        inline(&item.path),
+        item.line,
+        section,
+        item.kind,
+        item.status,
+        detail,
+        source,
+        remediation
+    )
 }
 
-/// ```typescript
-/// callback_55_26({ path, reason })
-/// ```
-pub fn render_instruction_audit_callback_55_26(
-    _binding_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_55_26")
+pub fn render_instruction_audit(report: &InstructionReport, json: bool) -> String {
+    if json {
+        let mut output = serde_json::to_string_pretty(report).unwrap_or_else(|_| "{}".to_owned());
+        output.push('\n');
+        return output;
+    }
+    let findings = report
+        .evidence
+        .iter()
+        .filter(|item| item.status == "finding")
+        .count();
+    let mut lines = vec![
+        "# Offing instruction audit".to_owned(),
+        String::new(),
+        format!(
+            "{} files, {} findings · Ebb {}",
+            report.files.len(),
+            findings,
+            inline(&report.ebb_data_version)
+        ),
+        String::new(),
+    ];
+    lines.extend(report.evidence.iter().map(evidence_line));
+    lines.extend(
+        report
+            .issues
+            .iter()
+            .map(|issue| format!("- {} · {}", inline(&issue.path), issue.reason)),
+    );
+    lines.push(String::new());
+    lines.join("\n")
 }

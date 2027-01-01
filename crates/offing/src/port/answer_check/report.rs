@@ -1,51 +1,150 @@
-//! Scaffold for `src/answer-check/report.ts`.
+//! Port of `src/answer-check/report.ts`.
 
-const SOURCE: &str = "src/answer-check/report.ts";
+use regex::Regex;
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use std::sync::LazyLock;
 
-/// ```typescript
-/// inline(value: string): string
-/// ```
-pub fn inline(_value_1: &str) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "inline")
+use super::scan::{AnswerCheck, AnswerFinding};
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AnswerBlockReport {
+    pub number: usize,
+    pub kind: String,
+    pub line: i64,
+    pub content_line: i64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub virtual_path: Option<String>,
+    pub checks: Vec<AnswerCheck>,
 }
 
-/// ```typescript
-/// renderCheck(check: AnswerCheck): string[]
-/// ```
-pub fn render_check(_check_1: &serde_json::Value) -> crate::StubResult<Vec<String>> {
-    crate::stub(SOURCE, "renderCheck")
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AnswerCounts {
+    pub checked: usize,
+    pub with_findings: usize,
+    pub skipped: usize,
+    pub errors: usize,
 }
 
-/// ```typescript
-/// callback_28_27({ line, ruleId, title, severity, sources, replacement, suggestedVersion, fixCommand })
-/// ```
-pub fn render_check_callback_28_27(
-    _binding_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_28_27")
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AnswerReport {
+    pub schema_version: String,
+    pub ebb_data_version: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub truncated: Option<String>,
+    pub counts: AnswerCounts,
+    pub blocks: Vec<AnswerBlockReport>,
 }
 
-/// ```typescript
-/// callback_29_42({ url })
-/// ```
-pub fn render_check_callback_28_27_callback_29_42(
-    _binding_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_29_42")
+static CONTROL_PATTERN: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"[\p{Cc}\p{Cf}]").expect("control pattern"));
+static HTTP_URL_PATTERN: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^https?://[^\s<>]+$").expect("url pattern"));
+
+pub fn inline(value: &str) -> String {
+    let cleaned = CONTROL_PATTERN.replace_all(value, " ");
+    let mut output = String::new();
+    for character in cleaned.chars() {
+        if matches!(
+            character,
+            '\\' | '`' | '*' | '_' | '{' | '}' | '[' | ']' | '<' | '>' | '|'
+        ) {
+            output.push('\\');
+        }
+        output.push(character);
+    }
+    output
 }
 
-/// ```typescript
-/// renderAnswerMarkdown(report: AnswerReport): string
-/// ```
-pub fn render_answer_markdown(_report_1: &serde_json::Value) -> crate::StubResult<String> {
-    crate::stub(SOURCE, "renderAnswerMarkdown")
+fn truthy_text(value: Option<&String>) -> Option<&str> {
+    value.map(String::as_str).filter(|text| !text.is_empty())
 }
 
-/// ```typescript
-/// callback_48_30({ number, line, virtualPath, checks })
-/// ```
-pub fn render_answer_markdown_callback_48_30(
-    _binding_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_48_30")
+fn render_finding(finding: &AnswerFinding) -> String {
+    let references: Vec<String> = finding
+        .sources
+        .iter()
+        .filter_map(|source| source.get("url").and_then(Value::as_str))
+        .filter(|url| HTTP_URL_PATTERN.is_match(url))
+        .map(|url| format!("<{url}>"))
+        .collect();
+    let mut advice: Vec<String> = Vec::new();
+    if let Some(replacement) = truthy_text(finding.replacement.as_ref()) {
+        advice.push(format!("Replacement {}", inline(replacement)));
+    }
+    if let Some(version) = truthy_text(finding.suggested_version.as_ref()) {
+        advice.push(format!("Suggested version {}", inline(version)));
+    }
+    if let Some(command) = truthy_text(finding.fix_command.as_ref()) {
+        advice.push(format!("Suggested command {}", inline(command)));
+    }
+    let mut details = vec![format!(
+        "{} ({}, {})",
+        inline(&finding.title),
+        finding.severity,
+        inline(&finding.rule_id)
+    )];
+    details.extend(references);
+    details.extend(advice);
+    format!("  - Line {} · {}", finding.line, details.join(" · "))
+}
+
+pub fn render_check(check: &AnswerCheck) -> Vec<String> {
+    let reason = check
+        .reason
+        .as_deref()
+        .filter(|reason| !reason.is_empty())
+        .map(|reason| format!(" · {reason}"))
+        .unwrap_or_default();
+    let mut lines = vec![format!(
+        "- Line {} · {}{}",
+        check.line, check.outcome, reason
+    )];
+    lines.extend(check.findings.iter().map(render_finding));
+    lines
+}
+
+pub fn render_answer_markdown(report: &AnswerReport) -> String {
+    let counts = &report.counts;
+    let mut lines = vec![
+        "# Offing answer check".to_owned(),
+        String::new(),
+        format!(
+            "{} checked, {} with findings, {} skipped, {} with errors · Ebb {}",
+            counts.checked,
+            counts.with_findings,
+            counts.skipped,
+            counts.errors,
+            inline(&report.ebb_data_version)
+        ),
+    ];
+    if let Some(truncated) = report
+        .truncated
+        .as_deref()
+        .filter(|value| !value.is_empty())
+    {
+        lines.push(String::new());
+        lines.push(format!("Input truncated · {truncated}"));
+    }
+    for block in &report.blocks {
+        lines.push(String::new());
+        let path = block
+            .virtual_path
+            .as_deref()
+            .filter(|value| !value.is_empty())
+            .map(|path| format!(" · {}", inline(path)))
+            .unwrap_or_default();
+        lines.push(format!(
+            "## Block {} · Line {}{}",
+            block.number, block.line, path
+        ));
+        lines.push(String::new());
+        for check in &block.checks {
+            lines.extend(render_check(check));
+        }
+    }
+    lines.join("\n")
 }

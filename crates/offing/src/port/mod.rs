@@ -290,6 +290,8 @@ pub mod pr_comment;
 
 pub mod predicted;
 
+pub mod process_memory;
+
 pub mod prompt_segment;
 
 pub mod proof;

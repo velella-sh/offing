@@ -1,0 +1,1 @@
+- Expose native process memory statistics for the Rust Source Usage memory guard, with Windows working set support.

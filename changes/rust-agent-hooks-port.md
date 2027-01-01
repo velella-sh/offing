@@ -1,0 +1,1 @@
+- Port the Agent Hooks Wave 2 package modules to Rust with baseline module recordings.

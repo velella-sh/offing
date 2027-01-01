@@ -1,32 +1,39 @@
-//! Scaffold for `src/agent-hooks/index.ts`.
+//! Port of `src/agent-hooks/index.ts`.
 
-const SOURCE: &str = "src/agent-hooks/index.ts";
+use crate::port::agent_hooks::types::{HookEdit, HookResponse};
+use crate::port::collation::locale_compare;
+use crate::types::Finding;
+use std::collections::HashSet;
 
-/// ```typescript
-/// findingsForEdit(findings: readonly Finding[], edit: HookEdit): Finding[]
-/// ```
-pub fn findings_for_edit(
-    _findings_1: &[crate::types::Finding],
-    _edit_2: &serde_json::Value,
-) -> crate::StubResult<Vec<crate::types::Finding>> {
-    crate::stub(SOURCE, "findingsForEdit")
+/// Keeps the findings located in the files the agent just changed, in a stable order.
+pub fn findings_for_edit(findings: &[Finding], edit: &HookEdit) -> Vec<Finding> {
+    let files: HashSet<&str> = edit.files.iter().map(String::as_str).collect();
+    let mut matched: Vec<Finding> = findings
+        .iter()
+        .filter(|finding| files.contains(finding.location.path.as_str()))
+        .cloned()
+        .collect();
+    matched.sort_by(|left, right| {
+        locale_compare(&left.location.path, &right.location.path)
+            .then_with(|| {
+                left.location
+                    .line
+                    .unwrap_or(0.0)
+                    .partial_cmp(&right.location.line.unwrap_or(0.0))
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            })
+            .then_with(|| locale_compare(&left.id, &right.id))
+    });
+    matched
 }
 
-/// ```typescript
-/// callback_10_13(finding)
-/// ```
-pub fn findings_for_edit_callback_10_13(
-    _finding_1: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_10_13")
-}
+/// A hook must never break the agent's session: any internal error becomes a silent, successful response.
+pub const FAIL_OPEN: HookResponse = HookResponse {
+    stdout: String::new(),
+    stderr: String::new(),
+    exit_code: 0,
+};
 
-/// ```typescript
-/// callback_12_7(a, b)
-/// ```
-pub fn findings_for_edit_callback_12_7(
-    _a_1: &serde_json::Value,
-    _b_2: &serde_json::Value,
-) -> crate::StubResult<serde_json::Value> {
-    crate::stub(SOURCE, "callback_12_7")
+pub fn fail_open() -> HookResponse {
+    FAIL_OPEN
 }
